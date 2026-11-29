@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
+using Voidstrap.Core;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
 using Voidstrap.Models;
@@ -1017,6 +1018,17 @@ public partial class Watcher : IDisposable
 
     private static bool AnotherRobloxRunning(int exitedProcessId)
     {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            foreach (int processId in UnixSystem.ProcessIds())
+            {
+                if (processId != exitedProcessId
+                    && UnixSystem.ProcessName(processId)?.StartsWith("RobloxPlayer", StringComparison.OrdinalIgnoreCase) == true)
+                    return true;
+            }
+            return false;
+        }
+
         Process[] processes = Process.GetProcessesByName(Voidstrap.Utility.Platform.RobloxPlayerProcessName);
         bool found = false;
         foreach (Process process in processes)
