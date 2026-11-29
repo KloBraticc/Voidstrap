@@ -1187,6 +1187,23 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "sha2",
+    "version": "0.11.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://static.crates.io/crates/sha2/sha2-0.11.2.crate",
+    "documents": [
+      {
+        "path": "texts/a9040321c3712d8fd0b0.txt",
+        "source": "https://static.crates.io/crates/sha2/sha2-0.11.2.crate: sha2-0.11.2/LICENSE-APACHE"
+      },
+      {
+        "path": "texts/831e0f43ad0bf014c1c4.txt",
+        "source": "https://static.crates.io/crates/sha2/sha2-0.11.2.crate: sha2-0.11.2/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "simd-adler32",
     "version": "0.3.10",
     "license": "MIT",
@@ -1420,6 +1437,19 @@
       {
         "path": "texts/573f5227db835cd30bbd.txt",
         "source": "https://static.crates.io/crates/weezl/weezl-0.1.12.crate: weezl-0.1.12/LICENSE-MIT"
+      }
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zip",
+    "version": "9.8.2",
+    "license": "MIT",
+    "source": "https://static.crates.io/crates/zip/zip-9.8.2.crate",
+    "documents": [
+      {
+        "path": "texts/58545fed1565e42d687a.txt",
+        "source": "https://static.crates.io/crates/zip/zip-9.8.2.crate: zip-9.8.2/LICENSE"
       }
     ]
   },
@@ -4181,6 +4211,19 @@
   },
   {
     "ecosystem": "nuget",
+    "name": "Acornima",
+    "version": "1.9.1",
+    "license": "BSD-3-Clause",
+    "source": "https://www.nuget.org/packages/Acornima/1.9.1",
+    "documents": [
+      {
+        "path": "texts/4182d3e7ce42f69b01f3.txt",
+        "source": "https://raw.githubusercontent.com/adams85/acornima/6261d94091f18d6ab31eebc149916b6ba070d427/LICENSE"
+      }
+    ]
+  },
+  {
+    "ecosystem": "nuget",
     "name": "AvalonEdit",
     "version": "6.3.1.120",
     "license": "MIT",
@@ -4195,35 +4238,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia",
-    "version": "12.0.0",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia/12.0.0",
-    "documents": [
-      {
-        "path": "texts/f23a867400ecb62ec598.txt",
-        "source": "NuGet copyright and declared MIT expression"
-      }
-    ]
-  },
-  {
-    "ecosystem": "nuget",
-    "name": "Avalonia",
-    "version": "12.1.2",
-    "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia/12.1.2",
-    "documents": [
-      {
-        "path": "texts/f23a867400ecb62ec598.txt",
-        "source": "NuGet copyright and declared MIT expression"
-      }
-    ]
-  },
-  {
-    "ecosystem": "nuget",
-    "name": "Avalonia",
-    "version": "12.1.3",
-    "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia/12.1.3",
+    "source": "https://www.nuget.org/packages/Avalonia/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4247,12 +4264,12 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.BuildServices",
-    "version": "11.3.2",
+    "version": "12.0.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.BuildServices/11.3.2",
+    "source": "https://www.nuget.org/packages/Avalonia.BuildServices/12.0.0",
     "documents": [
       {
-        "path": "texts/e1b314642f231cf30bd8.txt",
+        "path": "texts/0cf41e6d8e6d0bfcd303.txt",
         "source": "NuGet copyright and declared MIT expression"
       }
     ]
@@ -4260,9 +4277,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Controls.WebView",
-    "version": "12.1.0",
+    "version": "12.1.2",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Controls.WebView/12.1.0",
+    "source": "https://www.nuget.org/packages/Avalonia.Controls.WebView/12.1.2",
     "documents": [
       {
         "path": "texts/7ad777a605fc9e6410ba.txt",
@@ -4273,9 +4290,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Desktop",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Desktop/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.Desktop/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4286,22 +4303,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.FreeDesktop",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.FreeDesktop/12.1.2",
-    "documents": [
-      {
-        "path": "texts/f23a867400ecb62ec598.txt",
-        "source": "NuGet copyright and declared MIT expression"
-      }
-    ]
-  },
-  {
-    "ecosystem": "nuget",
-    "name": "Avalonia.FreeDesktop",
-    "version": "12.1.3",
-    "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.FreeDesktop/12.1.3",
+    "source": "https://www.nuget.org/packages/Avalonia.FreeDesktop/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4312,9 +4316,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.FreeDesktop.AtSpi",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.FreeDesktop.AtSpi/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.FreeDesktop.AtSpi/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4325,9 +4329,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.HarfBuzz",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.HarfBuzz/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.HarfBuzz/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4338,9 +4342,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Native",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Native/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.Native/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4351,22 +4355,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Remote.Protocol",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.1.2",
-    "documents": [
-      {
-        "path": "texts/f23a867400ecb62ec598.txt",
-        "source": "NuGet copyright and declared MIT expression"
-      }
-    ]
-  },
-  {
-    "ecosystem": "nuget",
-    "name": "Avalonia.Remote.Protocol",
-    "version": "12.1.3",
-    "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.1.3",
+    "source": "https://www.nuget.org/packages/Avalonia.Remote.Protocol/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4377,9 +4368,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Skia",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Skia/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.Skia/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4390,9 +4381,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Themes.Fluent",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Themes.Fluent/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.Themes.Fluent/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4403,9 +4394,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Wayland",
-    "version": "12.1.4",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Wayland/12.1.4",
+    "source": "https://www.nuget.org/packages/Avalonia.Wayland/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4416,9 +4407,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.Win32",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.Win32/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.Win32/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4429,9 +4420,9 @@
   {
     "ecosystem": "nuget",
     "name": "Avalonia.X11",
-    "version": "12.1.2",
+    "version": "12.2.0",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/Avalonia.X11/12.1.2",
+    "source": "https://www.nuget.org/packages/Avalonia.X11/12.2.0",
     "documents": [
       {
         "path": "texts/f23a867400ecb62ec598.txt",
@@ -4591,6 +4582,19 @@
   },
   {
     "ecosystem": "nuget",
+    "name": "Jint",
+    "version": "4.18.1",
+    "license": "BSD-2-Clause",
+    "source": "https://www.nuget.org/packages/Jint/4.18.1",
+    "documents": [
+      {
+        "path": "texts/7fd0f56c1bc3ac00b50e.txt",
+        "source": "https://raw.githubusercontent.com/sebastienros/jint/f170b5d52a802d8988cd0d19e4ec9ecaa0e6474a/LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "ecosystem": "nuget",
     "name": "LibreWPF.Interop",
     "version": "0.1.0-preview.48",
     "license": "MIT",
@@ -4661,9 +4665,9 @@
   {
     "ecosystem": "nuget",
     "name": "MicroCom.Runtime",
-    "version": "0.11.6",
+    "version": "0.11.7",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/MicroCom.Runtime/0.11.6",
+    "source": "https://www.nuget.org/packages/MicroCom.Runtime/0.11.7",
     "documents": [
       {
         "path": "texts/2e5e356a04414cfb6770.txt",
@@ -6293,9 +6297,9 @@
   {
     "ecosystem": "nuget",
     "name": "ZstdSharp.Port",
-    "version": "0.8.8",
+    "version": "0.9.1",
     "license": "MIT",
-    "source": "https://www.nuget.org/packages/ZstdSharp.Port/0.8.8",
+    "source": "https://www.nuget.org/packages/ZstdSharp.Port/0.9.1",
     "documents": [
       {
         "path": "texts/be056db302293709dcbd.txt",
