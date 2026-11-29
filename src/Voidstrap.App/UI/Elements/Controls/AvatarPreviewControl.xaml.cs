@@ -22,9 +22,7 @@ namespace Voidstrap.UI.Elements.Controls
 
         private const int BackdropSegments = 64;
 
-        private const int SoftwareFrameLimit = 1024;
-
-        private const double SoftwareSupersample = 2.0;
+        private const int SoftwareFrameLimit = 512;
 
         private const double RotateDegreesPerSecond = 14.0;
 
@@ -92,6 +90,10 @@ namespace Voidstrap.UI.Elements.Controls
         private int[] _softwareFrame = [];
 
         private bool _softwarePending;
+
+        private bool _softwareRequested;
+
+        private CancellationTokenSource? _softwareCancellation;
 
         private DispatcherTimer? _rotateTimer;
 
@@ -187,9 +189,12 @@ namespace Voidstrap.UI.Elements.Controls
                 scene = null;
             }
             bool show = scene != null;
+            CancelSoftwareRender();
+            if (show && _renderer != null)
+                _softwareCancellation = new CancellationTokenSource();
             Viewport.Visibility = show && Supports3D ? Visibility.Visible : Visibility.Collapsed;
-            SoftwareView.Visibility = show && !Supports3D ? Visibility.Visible : Visibility.Collapsed;
-            FlatHost.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+            SoftwareView.Visibility = Visibility.Collapsed;
+            FlatHost.Visibility = show && Supports3D ? Visibility.Collapsed : Visibility.Visible;
             ResetButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             RotateButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             UpdateRotateTimer();
@@ -321,37 +326,72 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void RequestSoftwareRender()
         {
-            if (_renderer == null || _softwarePending)
+            if (_softwareCancellation == null || !IsLoaded)
+                return;
+            _softwareRequested = true;
+            if (_softwarePending)
                 return;
             _softwarePending = true;
-            Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(RenderSoftware));
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RenderSoftware));
         }
 
-        private void RenderSoftware()
+        private void CancelSoftwareRender()
+        {
+            _softwareCancellation?.Cancel();
+            _softwareCancellation?.Dispose();
+            _softwareCancellation = null;
+            _softwareRequested = false;
+        }
+
+        private async void RenderSoftware()
         {
             const string LOG_IDENT = "AvatarPreviewControl::RenderSoftware";
-            _softwarePending = false;
-            if (_renderer == null || Scene == null)
-                return;
+            CancellationToken token = _softwareCancellation?.Token ?? default;
             try
             {
+                if (!_softwareRequested || _renderer == null || !IsLoaded)
+                    return;
+                _softwareRequested = false;
                 DpiScale dpi = VisualTreeHelper.GetDpi(this);
-                int width = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualWidth * dpi.DpiScaleX * SoftwareSupersample));
-                int height = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualHeight * dpi.DpiScaleY * SoftwareSupersample));
+                int width = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualWidth * dpi.DpiScaleX));
+                int height = Math.Min(SoftwareFrameLimit, (int)Math.Ceiling(ActualHeight * dpi.DpiScaleY));
                 if (width <= 0 || height <= 0)
+                    return;
+                if (_softwareFrame.Length != width * height)
+                    _softwareFrame = new int[width * height];
+                int[] frame = _softwareFrame;
+                Action<int[], CancellationToken> render = _renderer.CaptureFrame(width, height, Camera.Position, Camera.LookDirection, Camera.UpDirection, Camera.FieldOfView);
+                await Task.Run(() => render(frame, token));
+                if (token.IsCancellationRequested || !IsLoaded)
                     return;
                 if (_softwareBitmap == null || _softwareBitmap.PixelWidth != width || _softwareBitmap.PixelHeight != height)
                 {
                     _softwareBitmap = new WriteableBitmap(width, height, 96.0, 96.0, PixelFormats.Pbgra32, null);
-                    _softwareFrame = new int[width * height];
                     SoftwareView.Source = _softwareBitmap;
                 }
-                _renderer.Render(_softwareFrame, width, height, Camera.Position, Camera.LookDirection, Camera.UpDirection, Camera.FieldOfView);
-                _softwareBitmap.WritePixels(new Int32Rect(0, 0, width, height), _softwareFrame, width * 4, 0);
+                _softwareBitmap.WritePixels(new Int32Rect(0, 0, width, height), frame, width * 4, 0);
+                SoftwareView.Visibility = Visibility.Visible;
+                FlatHost.Visibility = Visibility.Collapsed;
             }
             catch (Exception ex)
             {
-                App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + ex.Message);
+                if (!token.IsCancellationRequested)
+                {
+                    App.Logger?.WriteLine(LOG_IDENT, "The 3D avatar could not be drawn: " + ex.Message);
+                    CancelSoftwareRender();
+                    StopRotateTimer();
+                    SoftwareView.Visibility = Visibility.Collapsed;
+                    FlatHost.Visibility = Visibility.Visible;
+                    ResetButton.Visibility = Visibility.Collapsed;
+                    RotateButton.Visibility = Visibility.Collapsed;
+                    Cursor = null;
+                }
+            }
+            finally
+            {
+                _softwarePending = false;
+                if (_softwareRequested)
+                    RequestSoftwareRender();
             }
         }
 
@@ -361,20 +401,27 @@ namespace Voidstrap.UI.Elements.Controls
             if (run && _rotateTimer == null)
             {
                 _lastRotateTick = DateTime.UtcNow;
-                _rotateTimer = new DispatcherTimer(DispatcherPriority.Render) { Interval = RotateInterval };
+                _rotateTimer = new DispatcherTimer(Supports3D ? DispatcherPriority.Render : DispatcherPriority.Background) { Interval = RotateInterval };
                 _rotateTimer.Tick += OnRotateTick;
                 _rotateTimer.Start();
             }
-            else if (!run && _rotateTimer != null)
-            {
-                _rotateTimer.Stop();
-                _rotateTimer.Tick -= OnRotateTick;
-                _rotateTimer = null;
-            }
+            else if (!run)
+                StopRotateTimer();
+        }
+
+        private void StopRotateTimer()
+        {
+            if (_rotateTimer == null)
+                return;
+            _rotateTimer.Stop();
+            _rotateTimer.Tick -= OnRotateTick;
+            _rotateTimer = null;
         }
 
         private void OnRotateTick(object? sender, EventArgs e)
         {
+            if (_softwarePending)
+                return;
             DateTime now = DateTime.UtcNow;
             double elapsed = Math.Min((now - _lastRotateTick).TotalSeconds, 0.25);
             _lastRotateTick = now;
@@ -408,11 +455,13 @@ namespace Voidstrap.UI.Elements.Controls
             if (Scene != null && _pieces == null)
                 ApplyScene(false);
             UpdateRotateTimer();
+            RequestSoftwareRender();
         }
 
         private void OnPreviewUnloaded(object sender, RoutedEventArgs e)
         {
-            UpdateRotateTimer();
+            StopRotateTimer();
+            CancelSoftwareRender();
             _pieces = null;
             _particles = null;
             _renderer?.SetAvatar(null);

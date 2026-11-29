@@ -39,8 +39,8 @@ internal sealed class AvatarSoftwareRenderer
     {
         for (int i = 0; i < _avatar.Count && i < transforms.Count; i++)
         {
-            _avatar[i].Transform = transforms[i];
-            _avatar[i].Moved = !transforms[i].IsIdentity;
+            Matrix3D transform = transforms[i];
+            _avatar[i] = _avatar[i] with { Transform = transform, Moved = !transform.IsIdentity };
         }
     }
 
@@ -48,13 +48,14 @@ internal sealed class AvatarSoftwareRenderer
     {
         if (index < 0 || index >= _avatar.Count || _avatar[index].Positions.Length != positions.Count * 3)
             return;
-        float[] target = _avatar[index].Positions;
+        float[] target = new float[positions.Count * 3];
         for (int i = 0; i < positions.Count; i++)
         {
             target[i * 3] = (float)positions[i].X;
             target[i * 3 + 1] = (float)positions[i].Y;
             target[i * 3 + 2] = (float)positions[i].Z;
         }
+        _avatar[index] = _avatar[index] with { Positions = target };
     }
 
     public void SetEffects(IEnumerable<GeometryModel3D> models)
@@ -71,7 +72,17 @@ internal sealed class AvatarSoftwareRenderer
         _backdrop = meshes.FirstOrDefault();
     }
 
-    public void Render(int[] frame, int width, int height, Point3D origin, Vector3D look, Vector3D upDirection, double fieldOfView)
+    public Action<int[], CancellationToken> CaptureFrame(int width, int height, Point3D origin, Vector3D look, Vector3D upDirection, double fieldOfView)
+    {
+        List<Mesh> meshes = new(_avatar.Count + _effects.Count + 1);
+        if (_backdrop != null)
+            meshes.Add(_backdrop);
+        meshes.AddRange(_avatar);
+        meshes.AddRange(_effects);
+        return (frame, token) => Render(frame, meshes, width, height, origin, look, upDirection, fieldOfView, token);
+    }
+
+    private void Render(int[] frame, List<Mesh> meshes, int width, int height, Point3D origin, Vector3D look, Vector3D upDirection, double fieldOfView, CancellationToken token)
     {
         Array.Clear(frame);
         if (_depth.Length != frame.Length)
@@ -89,12 +100,12 @@ internal sealed class AvatarSoftwareRenderer
         double tanX = Math.Tan(fieldOfView * Math.PI / 360.0);
         double tanY = tanX * height / width;
         View view = new(origin, forward, right, up, tanX, tanY, width, height);
-        if (_backdrop != null)
-            Draw(_backdrop, frame, view);
-        foreach (Mesh mesh in _avatar)
-            Draw(mesh, frame, view);
-        foreach (Mesh mesh in _effects)
-            Draw(mesh, frame, view);
+        foreach (Mesh mesh in meshes)
+        {
+            if (token.IsCancellationRequested)
+                return;
+            Draw(mesh, frame, view, token);
+        }
     }
 
     private static Vector3D Normalized(Vector3D vector)
@@ -228,7 +239,7 @@ internal sealed class AvatarSoftwareRenderer
         return new Texture(pixels, width, height);
     }
 
-    private void Draw(Mesh mesh, int[] frame, View view)
+    private void Draw(Mesh mesh, int[] frame, View view, CancellationToken token)
     {
         int count = mesh.Light.Length;
         if (_projected.Length < count * 3)
@@ -237,6 +248,8 @@ internal sealed class AvatarSoftwareRenderer
         Matrix3D move = mesh.Transform;
         for (int i = 0; i < count; i++)
         {
+            if ((i & 255) == 0 && token.IsCancellationRequested)
+                return;
             double sx = mesh.Positions[i * 3];
             double sy = mesh.Positions[i * 3 + 1];
             double sz = mesh.Positions[i * 3 + 2];
@@ -269,6 +282,8 @@ internal sealed class AvatarSoftwareRenderer
         int[] indices = mesh.Indices;
         for (int t = 0; t + 2 < indices.Length; t += 3)
         {
+            if ((t & 255) == 0 && token.IsCancellationRequested)
+                return;
             int a = indices[t];
             int b = indices[t + 1];
             int c = indices[t + 2];
@@ -304,6 +319,8 @@ internal sealed class AvatarSoftwareRenderer
             float vc = mesh.Coords[c * 2 + 1] * cz;
             for (int y = minY; y <= maxY; y++)
             {
+                if ((y & 15) == 0 && token.IsCancellationRequested)
+                    return;
                 float py = y + 0.5f;
                 int row = y * view.Width;
                 for (int x = minX; x <= maxX; x++)
@@ -427,7 +444,7 @@ internal sealed class AvatarSoftwareRenderer
         }
     }
 
-    private sealed class Mesh
+    private sealed record Mesh
     {
         public required float[] Positions { get; init; }
 
