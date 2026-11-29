@@ -145,6 +145,7 @@ internal static class WindowAudit
         AuditLanguageSelectorDropdowns();
         AuditLinuxOverlays();
         AuditLinuxSessionDock();
+        AuditLinuxSessionDockArtwork();
         AuditExpanderChevron();
 #if CROSSPLAT
 		AuditExpanderReveal();
@@ -4416,6 +4417,81 @@ internal static class WindowAudit
             probe?.Close();
             Pump(120);
         }
+    }
+
+    private static void AuditLinuxSessionDockArtwork()
+    {
+        if (!Platform.UsesLinuxHost || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"))
+            || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+            return;
+
+        using Integrations.ActivityWatcher activity = new();
+        var dock = new UI.Elements.Overlay.SessionDock(activity, _ => { }, null) { Left = 10, Top = 10 };
+        try
+        {
+            var dockType = typeof(UI.Elements.Overlay.SessionDock);
+            object card = dockType.GetMethod("AddExperienceCard", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(dock, ["Roblox", 0L, true])!;
+            MethodInfo update = dockType.GetMethod("UpdateExperienceCardImage", BindingFlags.Static | BindingFlags.NonPublic)!;
+            update.Invoke(null, [card, MakeDockArtwork(2), false]);
+            dock.Show();
+            dockType.GetMethod("SetDeckVisibility", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(dock, [true, false]);
+            byte[] pixels = new byte[16 * 1024 * 1024];
+            string fallbackState = string.Empty;
+            bool fallback = PumpUntil(() => DockArtworkPresented(dock, pixels, 2, out fallbackState), 3000);
+            update.Invoke(null, [card, MakeDockArtwork(1), true]);
+            string coverState = string.Empty;
+            bool cover = PumpUntil(() => DockArtworkPresented(dock, pixels, 1, out coverState), 3000);
+            Emit(fallback && cover
+                ? "session dock artwork audit: PASS, fallback and cover pixels presented"
+                : $"session dock artwork audit: FAIL, fallback {fallback} ({fallbackState}), cover {cover} ({coverState}), UI {DescribeDockArtworkFixture(dock, card)}");
+        }
+        finally
+        {
+            dock.Close();
+        }
+    }
+
+    private static string DescribeDockArtworkFixture(Window dock, object card)
+    {
+        Border artwork = (Border)card.GetType().GetProperty("Artwork")!.GetValue(card)!;
+        Image? image = card.GetType().GetProperty("ArtworkImage")!.GetValue(card) as Image;
+        ScrollViewer scroll = (ScrollViewer)dock.FindName("DeckScroll")!;
+        StackPanel cards = (StackPanel)dock.FindName("DeckCards")!;
+        return $"cards {cards.Children.Count}, opacity {cards.Opacity}, scroll {scroll.Visibility}/{scroll.ActualWidth:0}x{scroll.ActualHeight:0}, artwork {artwork.ActualWidth:0}x{artwork.ActualHeight:0}, image {image?.ActualWidth:0}x{image?.ActualHeight:0} from {image?.Source?.Width:0}x{image?.Source?.Height:0}";
+    }
+
+    private static BitmapSource MakeDockArtwork(int channel)
+    {
+        const int size = 32;
+        byte[] pixels = new byte[size * size * 4];
+        for (int index = 0; index < pixels.Length; index += 4)
+        {
+            pixels[index + channel] = 255;
+            pixels[index + 3] = 255;
+        }
+        return BitmapSource.Create(size, size, 96, 96, PixelFormats.Bgra32, null, pixels, size * 4);
+    }
+
+    private static bool DockArtworkPresented(Window dock, byte[] pixels, int channel, out string state)
+    {
+        nint handle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(dock.Title);
+        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureWindowBgra32(handle, pixels, out int width, out int height))
+        {
+            state = $"capture failed, handle 0x{handle:X}";
+            return false;
+        }
+
+        int matching = 0;
+        int maxExpected = 0;
+        for (int index = 0; index < width * height * 4; index += 4)
+        {
+            maxExpected = Math.Max(maxExpected, pixels[index + channel]);
+            if (pixels[index + channel] >= 150 && pixels[index] < 75 && pixels[index + (3 - channel)] < 75)
+                matching++;
+        }
+        state = $"{width}x{height}, {matching} saturated pixels, max {maxExpected}";
+        return matching >= 5000;
     }
 
     private static void AuditLinuxSessionDock()

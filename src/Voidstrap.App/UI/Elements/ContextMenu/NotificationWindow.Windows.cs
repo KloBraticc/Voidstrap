@@ -48,7 +48,6 @@ public partial class NotificationWindow
         if (_notificationTracker == null)
         {
             _notificationTracker = RobloxWindowTracker.Acquire();
-            RobloxWindowTracker.Changed += OnNotificationBoundsChanged;
             DismissButton.MouseLeftButtonDown += OnDismissNotification;
             MouseMove += OnNotificationMouse;
             MouseLeave += OnNotificationMouse;
@@ -110,6 +109,7 @@ public partial class NotificationWindow
             if (bounds.Foreground)
                 ReturnFocusToRoblox();
             OverlayDiagnostics.RegisterOverlayHandle(_notificationHandle);
+            RobloxWindowTracker.Changed += OnNotificationBoundsChanged;
             UpdateLayout();
             Size travel = new(Math.Max(1, ActualWidth), Math.Max(1, ActualHeight));
             int intro = Voidstrap.UI.NotificationStyle.Length(appearance, true);

@@ -135,6 +135,8 @@ internal static class LinuxSessionHandoff
 
     private static string? Read(string file)
     {
+        if (!File.Exists(file))
+            return null;
         try
         {
             string text = File.ReadAllText(file).Trim();

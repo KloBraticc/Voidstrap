@@ -18,6 +18,7 @@ public partial class SessionDock
     private const int DeckCardLimit = 8;
     private const double DockSizeMultiplier = 1.32;
     private const int CardStaggerMilliseconds = 36;
+    private const double ExperienceCardRadius = 14;
     private readonly List<ExperienceCard> _experienceCards = new();
     private readonly ServerMatchmaker? _gameMatchmaker;
     private CancellationTokenSource? _deckRequest;
@@ -35,8 +36,16 @@ public partial class SessionDock
     private static readonly TimeSpan CardHoverLength = TimeSpan.FromMilliseconds(150);
     private const double DeckSlideDistance = 26;
 
-    private sealed record ExperienceCard(Button Button, Border Artwork, Image Icon, StackPanel Labels, TextBlock Caption, TextBlock Title, bool IsCurrent)
+    private sealed class ExperienceCard(Button button, Border artwork, Image artworkImage, Image icon, StackPanel labels, TextBlock caption, TextBlock title, bool isCurrent)
     {
+        public Button Button { get; } = button;
+        public Border Artwork { get; } = artwork;
+        public Image ArtworkImage { get; set; } = artworkImage;
+        public Image Icon { get; } = icon;
+        public StackPanel Labels { get; } = labels;
+        public TextBlock Caption { get; } = caption;
+        public TextBlock Title { get; } = title;
+        public bool IsCurrent { get; } = isCurrent;
         public ScaleTransform Scale { get; } = new();
         public TranslateTransform Offset { get; } = new();
         public TranslateTransform Entrance { get; } = new();
@@ -274,8 +283,9 @@ public partial class SessionDock
 
     private ExperienceCard AddExperienceCard(string name, long placeId, bool featured)
     {
-        CornerRadius radius = new(14);
-        Border artwork = new() { CornerRadius = radius };
+        CornerRadius radius = new(ExperienceCardRadius);
+        Image artworkImage = CreateArtworkImage();
+        Border artwork = new() { CornerRadius = radius, ClipToBounds = true, Child = artworkImage };
         Grid content = new();
         content.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(26, 31, 44)), CornerRadius = radius });
         content.Children.Add(artwork);
@@ -327,7 +337,7 @@ public partial class SessionDock
         AutomationProperties.SetName(button, name);
         button.Click += ExperienceCard_Click;
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
-        ExperienceCard card = new(button, artwork, icon, labels, caption, title, featured);
+        ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
         _experienceCards.Add(card);
         SizeExperienceCard(card, VisualSide != OverlayDockSide.None);
@@ -393,10 +403,18 @@ public partial class SessionDock
             card.Icon.Source = image;
         if (cover || !card.HasCover)
         {
-            card.Artwork.Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill };
-            DynamicRenderSystem.SetPortableBrushImage(card.Artwork, image);
+            card.ArtworkImage = CreateArtworkImage(image);
+            card.Artwork.Child = card.ArtworkImage;
             card.HasCover = cover;
         }
+    }
+
+    private static Image CreateArtworkImage(ImageSource? source = null)
+    {
+        Image image = new() { Source = source, Stretch = Stretch.UniformToFill, IsHitTestVisible = false };
+        image.SizeChanged += (_, e) =>
+            image.Clip = new RectangleGeometry(new Rect(new Point(), e.NewSize), ExperienceCardRadius, ExperienceCardRadius);
+        return image;
     }
 
     private void SizeExperienceCard(ExperienceCard card, bool sideways)

@@ -89,6 +89,11 @@ namespace Voidstrap.UI.Elements.Overlay
         private void Window_SourceInitialized(object? sender, EventArgs e)
         {
             MakeClickThrough();
+            if (PortableOverlay.Active)
+            {
+                _notificationHandle = PortableOverlay.Handle(this);
+                Voidstrap.Integrations.Overlays.OverlayDiagnostics.RegisterOverlayHandle(_notificationHandle);
+            }
         }
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)

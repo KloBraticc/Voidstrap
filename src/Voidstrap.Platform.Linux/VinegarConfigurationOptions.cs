@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Voidstrap.Core;
 
 namespace Voidstrap.Platform.Linux;
 
@@ -128,6 +129,14 @@ public static class StudioProcessNames
 
 	public static bool AnyRunning()
 	{
+		if (OperatingSystem.IsLinux() || OperatingSystem.IsFreeBSD())
+		{
+			foreach (int processId in UnixSystem.ProcessIds())
+				if (IsStudio(UnixSystem.ProcessName(processId)))
+					return true;
+			return false;
+		}
+
 		Process[] processes;
 		try
 		{
