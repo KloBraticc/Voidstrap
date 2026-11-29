@@ -78,6 +78,7 @@ curl -fsSL https://voidstrapp.pages.dev/install.sh | sh
 * [MCP](#mcp)
 * [Contributing](#contributing)
 * [Inspiration and credits](#inspiration--credits)
+* [How to contact me?](#how-to-contact-me)
 * [License](#license)
 
 ## Building
@@ -577,6 +578,14 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 - **[Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor)** by ful1e5, used for custom cursors.
 
 <p align="left"><a href="#readme-top">« back to top »</a></p>
+
+## How to contact me?
+
+This section is mostly for Roblox support in case they need to reach out to me.
+
+* **Discord:** `livlyyyy`
+
+I do not like being contacted through Gmail. If you have my email, please do not contact me there as I will not respond about 80% of the time. I only handle contact through Discord. If you are a Roblox developer, please verify with proof that you are one or else I will not accept the message.
 
 ## License
 
