@@ -15,7 +15,7 @@ internal static class LinuxWindowReveal
 
 	internal static bool IsPending(Window window) => PendingWindows.TryGetValue(window, out _);
 
-	private static readonly MethodInfo? InitializeHidden = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+	internal static readonly MethodInfo? InitializeHidden = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
 		"InitializeHidden",
 		BindingFlags.Instance | BindingFlags.NonPublic
 	);

@@ -7,6 +7,7 @@ public static partial class MacOSWindow
 	private const string ObjectiveC = "/usr/lib/libobjc.A.dylib";
 	private const nuint MiniaturizableMask = 1 << 2;
 	private const nuint LeftMouseDownEvent = 1;
+	private const nuint WindowAnimationBehaviorNone = 2;
 
 	[StructLayout(LayoutKind.Sequential)]
 	public struct Rect
@@ -41,6 +42,12 @@ public static partial class MacOSWindow
 		nuint mask = SendMask(window, sel_registerName("styleMask"));
 		if ((mask & MiniaturizableMask) == 0)
 			SetMask(window, sel_registerName("setStyleMask:"), mask | MiniaturizableMask);
+	}
+
+	public static void DisableAnimation(nint window)
+	{
+		if (window != 0)
+			SetMask(window, sel_registerName("setAnimationBehavior:"), WindowAnimationBehaviorNone);
 	}
 
 	public static void Minimize(nint window)

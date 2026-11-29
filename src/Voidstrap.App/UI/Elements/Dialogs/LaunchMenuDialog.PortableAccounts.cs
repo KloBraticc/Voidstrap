@@ -33,7 +33,7 @@ public partial class LaunchMenuDialog
         PortableMenuWindow menu = new(this, AccountSelectorButton, PortableAccountCard, AccountMenuWidth, AccountMenuMaxHeight);
         _portableAccountMenu = menu;
         menu.Closed += OnPortableAccountMenuClosed;
-        menu.Show();
+        menu.ShowMenu();
         PortableAccountCard.Focus();
     }
 
@@ -96,9 +96,7 @@ public partial class LaunchMenuDialog
     {
         if (_portableAccountMenu is not { } menu)
             return;
-        menu.Close();
-        if (restoreFocus)
-            AccountSelectorButton.Focus();
+        menu.Dismiss(restoreFocus);
     }
 
     private void OnPortableAccountMenuClosed(object? sender, EventArgs e)

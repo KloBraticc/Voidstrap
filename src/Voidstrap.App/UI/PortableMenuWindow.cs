@@ -5,6 +5,8 @@ using System.Windows.Media;
 using System.Windows.Media.ProGPU;
 #endif
 using System.Windows.Threading;
+using Voidstrap.Platform.Linux;
+using Voidstrap.Platform.MacOS;
 using Voidstrap.Utility;
 
 namespace Voidstrap.UI;
@@ -12,6 +14,7 @@ namespace Voidstrap.UI;
 internal sealed class PortableMenuWindow : Window
 {
     private readonly FrameworkElement _anchor;
+    private nint _x11Popup;
 
     public PortableMenuWindow(Window owner, FrameworkElement anchor, FrameworkElement content, double width, double maxHeight)
     {
@@ -67,10 +70,72 @@ internal sealed class PortableMenuWindow : Window
         Content = content;
     }
 
+#if CROSSPLAT
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        PrepareNativeHost();
+    }
+
+    private void PrepareNativeHost()
+    {
+        if (LinuxWindowReveal.InitializeHidden is not { } initialize
+            || !ProGpuWpfDiagnostics.TryGetWindowHost(this, out var host)
+            || host is null
+            || !ProGpuWpfDiagnostics.TryGetWindowHost(Owner, out var ownerHost)
+            || ownerHost?.SilkWindow is not { } ownerWindow
+            || ownerWindow.Native is not { } native
+            || (native.X11 == null && native.Cocoa == null))
+        {
+            return;
+        }
+
+        try
+        {
+            initialize.Invoke(host, null);
+            if (host.SilkWindow is not { } popupWindow)
+                return;
+
+            if (popupWindow.Native?.X11 is { } x11
+                && ownerHost.PlatformServices.WindowDecorations.TryConfigurePopupOwner(ownerWindow, popupWindow))
+            {
+                _x11Popup = (nint)x11.Window;
+            }
+            else if (OperatingSystem.IsMacOS() && popupWindow.Native?.Cocoa is { } cocoa)
+            {
+                MacOSWindow.DisableAnimation(cocoa);
+            }
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("PortableMenuWindow", "Could not prepare the native popup: " + ex.GetBaseException().Message);
+        }
+    }
+#endif
+
+    internal void ShowMenu()
+    {
+        Show();
+        if (_x11Popup != 0)
+            LinuxWindowInterop.TryFocusWindow(_x11Popup);
+    }
+
+    internal void Dismiss(bool restoreFocus)
+    {
+        Window owner = Owner;
+        Close();
+        if (restoreFocus)
+        {
+            if (_x11Popup != 0)
+                owner.Activate();
+            _anchor.Focus();
+        }
+    }
+
     private static Rect GetWorkArea(Window owner, Point anchorOrigin, Matrix fromDevice)
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost
-            && Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetMonitorWorkAreaAt(
+            && LinuxWindowInterop.TryGetMonitorWorkAreaAt(
                 (int)anchorOrigin.X, (int)anchorOrigin.Y, out int left, out int top, out int width, out int height)
             && width > 0 && height > 0)
         {
@@ -82,8 +147,8 @@ internal sealed class PortableMenuWindow : Window
             nint native = MacWindowMode.ResolveNativeWindow(owner);
             if (native != 0)
             {
-                var workArea = Voidstrap.Platform.MacOS.MacOSWindow.GetWorkArea(native);
-                double screenHeight = Voidstrap.Platform.MacOS.MacOSWindow.PrimaryScreenHeight();
+                var workArea = MacOSWindow.GetWorkArea(native);
+                double screenHeight = MacOSWindow.PrimaryScreenHeight();
                 if (workArea.Width > 0 && workArea.Height > 0 && screenHeight > 0)
                     return new Rect(workArea.X, screenHeight - workArea.Y - workArea.Height, workArea.Width, workArea.Height);
             }
@@ -97,8 +162,7 @@ internal sealed class PortableMenuWindow : Window
         if (e.Key == Key.Escape)
         {
             e.Handled = true;
-            Close();
-            _anchor.Focus();
+            Dismiss(restoreFocus: true);
         }
         base.OnPreviewKeyDown(e);
     }

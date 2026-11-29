@@ -7137,6 +7137,10 @@ internal static class WindowAudit
             throw new InvalidOperationException("The empty account hint requires scrolling");
         if (Window.GetWindow(card)?.Owner != dialog || dialog.RenderSize != closedSize)
             throw new InvalidOperationException("The portable account menu changed the launcher bounds");
+        if (LinuxWindowMode.ResolveExactNativeWindow(dialog) != 0
+            && Window.GetWindow(card) is { } menu
+            && !Voidstrap.Platform.Linux.LinuxWindowInterop.IsOverrideRedirectWindow(LinuxWindowMode.ResolveExactNativeWindow(menu)))
+            throw new InvalidOperationException("The account menu is managed as a regular X11 window");
         AssertLaunchAccountBounds(dialog.PortableAccountEmpty, card);
         AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
 
