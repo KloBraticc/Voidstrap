@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
@@ -13,6 +14,7 @@ public static partial class UnixSystem
 	private const int KernProcArgs = 7;
 	private const int KernProcPathname = 12;
 	private const int PermissionDenied = 1;
+	private const int InterruptedSystemCall = 4;
 	private const int CurrentDirectory = -100;
 
 	public static int OpenNonBlocking { get; } = HostSystem.IsFreeBSD ? 0x4 : 0x800;
@@ -191,15 +193,55 @@ public static partial class UnixSystem
 	private static string ProcPath(int processId, string name) =>
 		"/proc/" + processId.ToString(CultureInfo.InvariantCulture) + "/" + name;
 
-	private static string? ReadProcFile(int processId, string name)
+	public static string? ReadProcFile(int processId, string name)
 	{
+		if (!HostSystem.UsesLinuxHost || processId <= 0 || string.IsNullOrEmpty(name)
+			|| name is "." or ".." || name.AsSpan().ContainsAny('/', '\\', '\0'))
+			return null;
+		return ReadProcText(ProcPath(processId, name));
+	}
+
+	private static unsafe string? ReadProcText(string path)
+	{
+		int descriptor = OpenReadOnly(path, OpenCloseOnExec);
+		if (descriptor < 0)
+			return null;
+
 		try
 		{
-			return File.ReadAllText(ProcPath(processId, name));
+			Span<byte> buffer = stackalloc byte[4096];
+			ArrayBufferWriter<byte>? overflow = null;
+			int used = 0;
+			fixed (byte* bytes = buffer)
+			{
+				while (true)
+				{
+					nint read = Read(descriptor, bytes + used, (nuint)(buffer.Length - used));
+					if (read == 0)
+						break;
+					if (read < 0)
+					{
+						if (Marshal.GetLastPInvokeError() == InterruptedSystemCall)
+							continue;
+						return null;
+					}
+					used += (int)read;
+					if (used == buffer.Length)
+					{
+						overflow ??= new(buffer.Length);
+						overflow.Write(buffer);
+						used = 0;
+					}
+				}
+			}
+			if (overflow is null)
+				return Encoding.UTF8.GetString(buffer[..used]);
+			overflow.Write(buffer[..used]);
+			return Encoding.UTF8.GetString(overflow.WrittenSpan);
 		}
-		catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+		finally
 		{
-			return null;
+			Close(descriptor);
 		}
 	}
 
@@ -333,6 +375,15 @@ public static partial class UnixSystem
 
 	[LibraryImport("libc", EntryPoint = "kill", SetLastError = true)]
 	private static partial int Kill(int processId, int signal);
+
+	[LibraryImport("libc", EntryPoint = "open", StringMarshalling = StringMarshalling.Utf8)]
+	private static partial int OpenReadOnly(string path, int flags);
+
+	[LibraryImport("libc", EntryPoint = "read", SetLastError = true)]
+	private static unsafe partial nint Read(int descriptor, byte* buffer, nuint count);
+
+	[LibraryImport("libc", EntryPoint = "close")]
+	private static partial int Close(int descriptor);
 
 	[LibraryImport("libc", EntryPoint = "sysctl", SetLastError = true)]
 	private static partial int Sysctl(int[] name, uint nameLength, byte[]? oldValue, ref nuint oldLength, nint newValue, nuint newLength);

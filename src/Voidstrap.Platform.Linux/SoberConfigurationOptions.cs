@@ -1,3 +1,6 @@
+using System.Globalization;
+using Voidstrap.Core;
+
 namespace Voidstrap.Platform.Linux;
 
 public enum SoberGraphicsOptimizationMode
@@ -140,16 +143,16 @@ public sealed class LinuxSoberProcessProbe : ISoberProcessProbe
 
 	private const string LiveSoberProbe = """
 		for file in /proc/[0-9]*/comm; do
-			IFS= read -r name < "$file" 2>/dev/null || continue
+			IFS= read -r name 2>/dev/null < "$file" || continue
 			if [ "$name" != sober ]; then
 				matched=
 				while IFS= read -r group; do
 					case "$group" in *org.vinegarhq.Sober*) matched=1; break ;; esac
-				done < "${file%/comm}/cgroup" 2>/dev/null
+				done 2>/dev/null < "${file%/comm}/cgroup"
 				[ "$matched" = 1 ] || continue
 				[ "$(readlink "${file%/comm}/exe" 2>/dev/null)" = /app/bin/sober ] || continue
 			fi
-			IFS= read -r status < "${file%/comm}/stat" 2>/dev/null || continue
+			IFS= read -r status 2>/dev/null < "${file%/comm}/stat" || continue
 			case "${status##*) }" in Z*|X*) continue ;; esac
 			printf 'running\n'
 			exit 0
@@ -160,24 +163,16 @@ public sealed class LinuxSoberProcessProbe : ISoberProcessProbe
 	{
 		foreach (int processId in GetSandboxProcessIds())
 		{
-			try
-			{
-				string directory = Path.Combine("/proc", processId.ToString(System.Globalization.CultureInfo.InvariantCulture));
-				if (!string.Equals(File.ReadAllText(Path.Combine(directory, "comm")).Trim(), SoberProcessName, StringComparison.Ordinal)
-					&& !(string.Equals(new FileInfo(Path.Combine(directory, "exe")).LinkTarget, "/app/bin/sober", StringComparison.Ordinal)
-						&& File.ReadAllText(Path.Combine(directory, "cgroup")).Contains(SoberApplicationId, StringComparison.OrdinalIgnoreCase)))
-					continue;
-				string status = File.ReadAllText(Path.Combine(directory, "stat"));
-				int state = status.LastIndexOf(')') + 2;
-				if (state >= 2 && state < status.Length && status[state] is not ('Z' or 'X'))
-					return true;
-			}
-			catch (IOException)
-			{
-			}
-			catch (UnauthorizedAccessException)
-			{
-			}
+			string exe = "/proc/" + processId.ToString(CultureInfo.InvariantCulture) + "/exe";
+			if (!string.Equals(UnixSystem.ReadProcFile(processId, "comm")?.Trim(), SoberProcessName, StringComparison.Ordinal)
+				&& !(string.Equals(new FileInfo(exe).LinkTarget, "/app/bin/sober", StringComparison.Ordinal) && IsSoberCgroup(processId)))
+				continue;
+			string? status = UnixSystem.ReadProcFile(processId, "stat");
+			if (status is null)
+				continue;
+			int state = status.LastIndexOf(')') + 2;
+			if (state >= 2 && state < status.Length && status[state] is not ('Z' or 'X'))
+				return true;
 		}
 		return false;
 	}
@@ -185,53 +180,20 @@ public sealed class LinuxSoberProcessProbe : ISoberProcessProbe
 	public static IReadOnlyList<int> GetSandboxProcessIds()
 	{
 		List<int> processIds = [];
-		string[] directories;
-		try
-		{
-			directories = Directory.GetDirectories("/proc");
-		}
-		catch (Exception)
-		{
+		if (!HostSystem.UsesLinuxHost)
 			return processIds;
-		}
-
-		foreach (string directory in directories)
+		foreach (int processId in UnixSystem.ProcessIds())
 		{
-			string name = Path.GetFileName(directory);
-			if (name.Length == 0
-				|| !char.IsAsciiDigit(name[0])
-				|| !int.TryParse(name, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int processId))
-				continue;
-
-			try
-			{
-				if (File.ReadAllText(Path.Combine(directory, "cgroup")).Contains(SoberApplicationId, StringComparison.OrdinalIgnoreCase))
-				{
-					processIds.Add(processId);
-					continue;
-				}
-			}
-			catch (IOException)
-			{
-			}
-			catch (UnauthorizedAccessException)
-			{
-			}
-			try
-			{
-				if (string.Equals(File.ReadAllText(Path.Combine(directory, "comm")).Trim(), SoberProcessName, StringComparison.OrdinalIgnoreCase))
-					processIds.Add(processId);
-			}
-			catch (IOException)
-			{
-			}
-			catch (UnauthorizedAccessException)
-			{
-			}
+			if (IsSoberCgroup(processId)
+				|| string.Equals(UnixSystem.ReadProcFile(processId, "comm")?.Trim(), SoberProcessName, StringComparison.OrdinalIgnoreCase))
+				processIds.Add(processId);
 		}
 
 		return processIds;
 	}
+
+	private static bool IsSoberCgroup(int processId) =>
+		UnixSystem.ReadProcFile(processId, "cgroup")?.Contains(SoberApplicationId, StringComparison.OrdinalIgnoreCase) == true;
 
 	public async Task<bool> IsRunningAsync(CancellationToken cancellationToken = default)
 	{
