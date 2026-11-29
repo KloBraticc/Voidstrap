@@ -7027,9 +7027,10 @@ internal static class WindowAudit
         setAccounts.Invoke(viewModel, [new List<SavedAccount>(), null]);
 
         Wpf.Ui.Controls.Button selector = dialog.AccountSelectorButton;
+        double closedHeight = dialog.LaunchMenuLayout.ActualHeight;
         selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
         Border card = dialog.PortableAccountCard;
-        if (!PumpUntil(() => card.IsVisible && card.ActualHeight > 0, 4000))
+        if (!PumpUntil(() => card.IsVisible && card.ActualHeight > 0 && IsLaunchAccountMenuBelow(dialog), 4000))
             throw new InvalidOperationException("The portable account menu did not open");
         if (!dialog.PortableAccountEmpty.IsVisible || dialog.PortableAccountEmpty.ActualHeight <= 0
             || dialog.PortableAccountScroll.Visibility != Visibility.Collapsed)
@@ -7047,6 +7048,8 @@ internal static class WindowAudit
             throw new InvalidOperationException("The portable account list did not scroll to its last row");
         AssertLaunchAccountBounds(card, dialog.LaunchMenuLayout);
         AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
+        if (!IsLaunchAccountMenuBelow(dialog))
+            throw new InvalidOperationException("The long account list moved away from its selector");
 
         selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
         if (!PumpUntil(() => dialog.PortableAccountLayer.Visibility == Visibility.Collapsed, 4000))
@@ -7063,8 +7066,17 @@ internal static class WindowAudit
             RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent,
         };
         card.RaiseEvent(escape);
-        if (!escape.Handled || dialog.PortableAccountLayer.Visibility != Visibility.Collapsed)
+        if (!escape.Handled || !PumpUntil(() => dialog.PortableAccountLayer.Visibility == Visibility.Collapsed
+                && Math.Abs(dialog.LaunchMenuLayout.ActualHeight - closedHeight) < 0.5, 4000))
             throw new InvalidOperationException("Escape did not dismiss the portable account menu");
+    }
+
+    private static bool IsLaunchAccountMenuBelow(LaunchMenuDialog dialog)
+    {
+        Point anchor = dialog.AccountSelectorButton.TranslatePoint(
+            new Point(dialog.AccountSelectorButton.ActualWidth, dialog.AccountSelectorButton.ActualHeight), dialog.LaunchMenuLayout);
+        Point menu = dialog.PortableAccountCard.TranslatePoint(new Point(dialog.PortableAccountCard.ActualWidth, 0), dialog.LaunchMenuLayout);
+        return menu.Y >= anchor.Y && Math.Abs(menu.X - anchor.X) < 0.5;
     }
 
     private static void AssertLaunchAccountBounds(FrameworkElement element, FrameworkElement container)

@@ -36,6 +36,12 @@ public partial class LaunchMenuDialog : WpfUiWindow
         _viewModel.CloseWindowRequest += OnCloseWindowRequest;
         base.DataContext = _viewModel;
         InitializeComponent();
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+        {
+            Background = Brushes.Transparent;
+            LauncherBackdrop.CornerRadius = PortableLauncherBackground.CornerRadius;
+            PortableLauncherBackground.Visibility = Visibility.Visible;
+        }
         base.Loaded += OnLoaded;
         base.Closing += OnClosing;
         base.Closed += OnClosed;

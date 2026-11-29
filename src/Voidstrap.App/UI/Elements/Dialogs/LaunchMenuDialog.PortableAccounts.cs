@@ -10,6 +10,7 @@ namespace Voidstrap.UI.Elements.Dialogs;
 public partial class LaunchMenuDialog
 {
     private const double AccountMenuWidth = 248;
+    private const double AccountMenuMaxHeight = 248;
     private const double AccountMenuInset = 8;
     private const double AccountMenuGap = 4;
 
@@ -98,20 +99,25 @@ public partial class LaunchMenuDialog
     private void PositionPortableAccountMenu()
     {
         double width = Math.Min(AccountMenuWidth, LaunchMenuLayout.ActualWidth - 2 * AccountMenuInset);
-        double heightLimit = LaunchMenuLayout.ActualHeight - 2 * AccountMenuInset;
-        if (width <= 0 || heightLimit <= 0)
+        if (width <= 0 || LauncherBackdrop.ActualHeight <= 0)
             return;
+
+        Rect anchor = AccountSelectorButton.TransformToAncestor(LaunchMenuLayout)
+            .TransformBounds(new Rect(AccountSelectorButton.RenderSize));
+        double top = anchor.Bottom + AccountMenuGap;
+        Rect workArea = Voidstrap.Utility.ScreenMetrics.WorkArea;
+        double heightLimit = workArea.Height > top + AccountMenuInset
+            ? Math.Min(AccountMenuMaxHeight, workArea.Height - top - AccountMenuInset)
+            : AccountMenuMaxHeight;
         PortableAccountCard.Width = width;
         PortableAccountCard.MaxHeight = heightLimit;
         PortableAccountCard.Measure(new Size(width, heightLimit));
-        double height = PortableAccountCard.DesiredSize.Height;
-        Point anchor = AccountSelectorButton.TranslatePoint(new Point(), LaunchMenuLayout);
-        double bottom = anchor.Y + AccountSelectorButton.ActualHeight + AccountMenuGap;
-        bool fitsBelow = bottom + height <= LaunchMenuLayout.ActualHeight - AccountMenuInset;
-        double left = fitsBelow ? anchor.X + AccountSelectorButton.ActualWidth - width : anchor.X - width - AccountMenuGap;
-        double top = fitsBelow ? bottom : anchor.Y;
-        Canvas.SetLeft(PortableAccountCard, Math.Clamp(left, AccountMenuInset, LaunchMenuLayout.ActualWidth - AccountMenuInset - width));
-        Canvas.SetTop(PortableAccountCard, Math.Clamp(top, AccountMenuInset, Math.Max(AccountMenuInset, LaunchMenuLayout.ActualHeight - AccountMenuInset - height)));
+        double requiredHeight = top + PortableAccountCard.DesiredSize.Height + AccountMenuInset;
+        Canvas.SetLeft(PortableAccountCard, Math.Clamp(anchor.Right - width, AccountMenuInset, LaunchMenuLayout.ActualWidth - AccountMenuInset - width));
+        Canvas.SetTop(PortableAccountCard, top);
+        PortableAccountSpace.Height = Math.Max(0, requiredHeight - LauncherBackdrop.ActualHeight);
+        if (workArea.Contains(new Point(Left, Top)) && Top + requiredHeight > workArea.Bottom)
+            Top = Math.Max(workArea.Top, workArea.Bottom - requiredHeight);
     }
 
     private void ClosePortableAccountMenu(bool restoreFocus = false)
@@ -119,6 +125,7 @@ public partial class LaunchMenuDialog
         if (!IsPortableAccountMenuOpen)
             return;
         PortableAccountLayer.Visibility = Visibility.Collapsed;
+        PortableAccountSpace.Height = 0;
         PortableAccountRows.Children.Clear();
         PortableAccountScroll.ScrollToTop();
         if (restoreFocus)
