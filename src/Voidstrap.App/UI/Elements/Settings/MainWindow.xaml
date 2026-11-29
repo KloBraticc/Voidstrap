@@ -538,7 +538,7 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <Grid Name="SidebarHost" Row="1" Column="0" Margin="0,0,5,0" Panel.ZIndex="60">
-        <ui:NavigationFluent Name="RootNavigation" ClipToBounds="True" Width="225" SelectedPageIndex="1" TransitionType="FadeInWithSlideLeft" TransitionDuration="150" Frame="{Binding ElementName=RootFrame}">
+        <ui:NavigationFluent Name="RootNavigation" ClipToBounds="True" Width="225" SelectedPageIndex="1" TransitionType="FadeInWithSlideLeft" TransitionDuration="380" Frame="{Binding ElementName=RootFrame}">
           <ui:NavigationFluent.Resources>
             <Style TargetType="{x:Type ui:NavigationItem}">
               <Setter Property="Cache" Value="False" />
