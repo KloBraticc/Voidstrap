@@ -66,6 +66,15 @@ public static class Program
             return;
         }
 
+#if CROSSPLAT
+        if (Utility.Platform.UsesLinuxHost)
+        {
+            Silk.NET.Windowing.Glfw.GlfwWindowing.Use();
+            Silk.NET.Input.Glfw.GlfwInput.RegisterPlatform();
+            Silk.NET.Input.InputWindowExtensions.ShouldLoadFirstPartyPlatforms(false);
+        }
+#endif
+
         long startupStart = Stopwatch.GetTimestamp();
         App.StartJitProfile(cmdLineArgs);
         App.NoteMainEntered();

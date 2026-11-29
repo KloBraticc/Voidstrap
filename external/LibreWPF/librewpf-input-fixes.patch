@@ -1513,7 +1513,7 @@ index 6b43bad3..89beaafd 100644
  
      private sealed class QueuedOperation : IWpfDispatcherOperation
 diff --git a/src/ProGPU.Wpf/ProGpuWpfWindowHost.cs b/src/ProGPU.Wpf/ProGpuWpfWindowHost.cs
-index 005ed707..46901a33 100644
+index 005ed707..684ed57b 100644
 --- a/src/ProGPU.Wpf/ProGpuWpfWindowHost.cs
 +++ b/src/ProGPU.Wpf/ProGpuWpfWindowHost.cs
 @@ -28,6 +28,7 @@ public unsafe sealed class ProGpuWpfWindowHost : IDisposable
@@ -2084,12 +2084,12 @@ index 005ed707..46901a33 100644
 +
 +    private void SignalNativeLoopWakeup()
 +    {
-+        try
++        lock (_nativeLoopSignal)
 +        {
-+            _nativeLoopSignal.Release();
-+        }
-+        catch (SemaphoreFullException)
-+        {
++            if (_nativeLoopSignal.CurrentCount == 0)
++            {
++                _nativeLoopSignal.Release();
++            }
 +        }
 +    }
 +
