@@ -661,6 +661,14 @@ The [LICENSES](LICENSES) folder holds the GPL 3.0 license for Voidstrap's own co
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/voidstrap-wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/voidstrap-wordmark-light.svg">
+    <img src="assets/readme/voidstrap-wordmark-light.svg" alt="Voidstrap" height="28">
+  </picture>
+</p>
+
 [shield-repo-downloads]:  https://img.shields.io/github/downloads/KloBraticc/Voidstrap/latest/total?color=981bfe
 [shield-repo-total]:      https://img.shields.io/github/downloads/KloBraticc/Voidstrap/total?color=8a2be2
 [shield-repo-latest]:     https://img.shields.io/github/v/release/KloBraticc/Voidstrap?color=7a39fb
