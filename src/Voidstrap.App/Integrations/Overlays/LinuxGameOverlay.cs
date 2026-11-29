@@ -2,10 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.MemoryMappedFiles;
-using System.Reflection;
 using System.Threading;
 using System.Windows;
-using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace Voidstrap.Integrations.Overlays;
 
@@ -53,24 +52,36 @@ internal static class LinuxGameOverlay
     private static int _slot;
     private static uint _sequence;
     private static string _signature = "";
-    private static nint[] _windows = Array.Empty<nint>();
+    private static volatile nint[] _windows = Array.Empty<nint>();
+    private static volatile nint[] _painted = Array.Empty<nint>();
+    private static readonly object WindowGate = new();
     private static readonly HashSet<nint> Concealed = new();
-    private static volatile HashSet<nint> _native = new();
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<nint, double> Opacity = new();
 
     public static bool SetWindowOpacity(nint handle, double opacity)
     {
-        Opacity[handle] = Math.Clamp(opacity, 0, 1);
-        if (Active && Concealed.Contains(handle))
-            return Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, 0);
-        return Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, opacity);
+        if (handle == 0)
+            return false;
+        opacity = Math.Clamp(opacity, 0, 1);
+        lock (WindowGate)
+        {
+            if (opacity == 1)
+                Opacity.TryRemove(handle, out _);
+            else
+                Opacity[handle] = opacity;
+            if (Active && Concealed.Contains(handle))
+                opacity = 0;
+            return Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, opacity);
+        }
     }
 
     private static byte[] _capture = Array.Empty<byte>();
     private static int _ticks;
     private static int _rendering;
+    private static int _refreshPending;
+    private static volatile bool _active;
 
-    public static bool Active { get; private set; }
+    public static bool Active => _active;
 
     public static bool WantsLayer => Voidstrap.Utility.Platform.UsesLinuxHost;
 
@@ -106,14 +117,15 @@ internal static class LinuxGameOverlay
 
     public static void Start()
     {
+        const string LOG_IDENT = "LinuxGameOverlay::Start";
         lock (Gate)
         {
             if (_view == null || _timer != null)
                 return;
-            Active = true;
+            _active = true;
             _signature = "";
             _timer = new Timer(OnTick, null, 0, 33);
-            App.Logger.WriteLine("LinuxGameOverlay", "Showing the Voidstrap overlay windows inside the game frame");
+            App.Logger.WriteLine(LOG_IDENT, "The in game Vulkan overlay worker started");
         }
     }
 
@@ -122,32 +134,40 @@ internal static class LinuxGameOverlay
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
             return;
-        application.Dispatcher.BeginInvoke(
-            new Action(() =>
-            {
-                foreach (nint handle in Concealed)
-                    Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(
-                        handle,
-                        Opacity.TryGetValue(handle, out double opacity) ? opacity : 1
-                    );
-                Concealed.Clear();
-            })
-        );
+        application.Dispatcher.BeginInvoke(new Action(RestoreWindows));
+    }
+
+    private static void RestoreWindows()
+    {
+        lock (WindowGate)
+        {
+            if (Active)
+                return;
+            foreach (nint handle in Concealed)
+                Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(
+                    handle,
+                    Opacity.TryGetValue(handle, out double opacity) ? opacity : 1
+                );
+            Concealed.Clear();
+        }
     }
 
     public static void Stop()
     {
-        RevealWindows();
         lock (Gate)
         {
             _timer?.Dispose();
             _timer = null;
-            Active = false;
+            lock (WindowGate)
+            {
+                _active = false;
+                _windows = Array.Empty<nint>();
+            }
+            _painted = Array.Empty<nint>();
             if (_view != null)
             {
                 _view.Write(24, 0u);
                 _view.Write(28, 0u);
-                _view.Flush();
             }
             _view?.Dispose();
             _view = null;
@@ -163,6 +183,7 @@ internal static class LinuxGameOverlay
                 _path = null;
             }
         }
+        RevealWindows();
     }
 
     private static string? InstallLayer()
@@ -308,62 +329,120 @@ internal static class LinuxGameOverlay
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
             return;
-        application.Dispatcher.BeginInvoke(
-            new Action(() =>
+        if (Interlocked.Exchange(ref _refreshPending, 1) != 0)
+            return;
+        try
+        {
+            application.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(CollectWindows));
+        }
+        catch (InvalidOperationException)
+        {
+            Interlocked.Exchange(ref _refreshPending, 0);
+        }
+    }
+
+    private static void CollectWindows()
+    {
+        try
+        {
+            if (!Active || Application.Current is not { } application)
+                return;
+            List<nint> handles = new();
+            foreach (Window window in application.Windows)
             {
-                List<nint> handles = new();
-                HashSet<nint> native = new();
-                foreach (Window window in application.Windows)
-                {
-                    if (!window.IsVisible || window.ShowInTaskbar || !window.Topmost)
-                        continue;
-                    nint handle = Voidstrap.UI.LinuxWindowMode.ResolveExactNativeWindow(window);
-                    if (handle == 0)
-                        continue;
+                if (
+                    !window.IsVisible
+                    || window.ShowInTaskbar
+                    || !window.Topmost
+                    || !LinuxOverlaySurface.IsOverlayWindow(window)
+                    || Voidstrap.UI.PortableOverlay.IsDesktopSurface(window)
+                )
+                    continue;
+                nint handle = Voidstrap.UI.LinuxWindowMode.ResolveExactNativeWindow(window);
+                if (handle != 0)
                     handles.Add(handle);
-                    if (window.GetType().Name.StartsWith("Session", StringComparison.Ordinal) || window.Title == "Session dimmer")
-                        native.Add(handle);
-                    else if (Active && Concealed.Add(handle))
-                        Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, 0);
+            }
+            lock (WindowGate)
+            {
+                if (!Active)
+                    return;
+                nint[] painted = _painted;
+                Concealed.RemoveWhere(handle => RestoreUnpaintedWindow(handle, handles, painted));
+                foreach (nint handle in painted)
+                {
+                    if (
+                        handles.Contains(handle)
+                        && !Concealed.Contains(handle)
+                        && Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(handle, 0)
+                    )
+                        Concealed.Add(handle);
                 }
-                _native = native;
                 _windows = handles.ToArray();
-            })
+            }
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _refreshPending, 0);
+        }
+    }
+
+    private static bool RestoreUnpaintedWindow(nint handle, List<nint> handles, nint[] painted)
+    {
+        if (handles.Contains(handle) && Array.IndexOf(painted, handle) >= 0)
+            return false;
+        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.IsLiveWindow(handle))
+        {
+            Opacity.TryRemove(handle, out _);
+            return true;
+        }
+        return Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetWindowOpacity(
+            handle,
+            Opacity.TryGetValue(handle, out double opacity) ? opacity : 1
         );
     }
 
     private static void Render()
     {
-        MemoryMappedViewAccessor? view = _view;
-        if (view == null)
+        MemoryMappedViewAccessor? view;
+        int width;
+        int height;
+        lock (Gate)
+        {
+            view = _view;
+            if (!Active || view == null)
+                return;
+            width = (int)view.ReadUInt32(48);
+            height = (int)view.ReadUInt32(52);
+        }
+        if (width <= 0 || height <= 0)
             return;
         if (_ticks++ % 8 == 0)
             RefreshWindows();
-        int width = (int)view.ReadUInt32(48);
-        int height = (int)view.ReadUInt32(52);
-        if (width <= 0 || height <= 0)
+        nint[] windows = _windows;
+        if (windows.Length == 0)
+        {
+            PublishInvisible(view);
             return;
+        }
         width = Math.Min(width, MaxEdge);
         height = Math.Min(height, MaxEdge);
 
+        RobloxWindowRect game = RobloxWindowTracker.Current;
+        (int gameLeft, int gameTop, int gameWidth, int gameHeight) =
+            game.Valid && game.Width > 0 && game.Height > 0 ? (game.Left, game.Top, game.Width, game.Height) : (0, 0, width, height);
         if (
-            !Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetPrimaryMonitorBounds(
-                out int monitorLeft,
-                out int monitorTop,
-                out int monitorWidth,
-                out int monitorHeight
+            !game.Valid
+            && Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetPrimaryMonitorBounds(
+                out int monitorLeft, out int monitorTop, out int monitorWidth, out int monitorHeight
             )
-            || monitorWidth <= 0
-            || monitorHeight <= 0
+            && monitorWidth > 0
+            && monitorHeight > 0
         )
         {
-            monitorLeft = 0;
-            monitorTop = 0;
-            monitorWidth = width;
-            monitorHeight = height;
+            (gameLeft, gameTop, gameWidth, gameHeight) = (monitorLeft, monitorTop, monitorWidth, monitorHeight);
         }
-        double scaleX = (double)width / monitorWidth;
-        double scaleY = (double)height / monitorHeight;
+        double scaleX = (double)width / gameWidth;
+        double scaleY = (double)height / gameHeight;
 
         if (_width != width || _height != height || _pixels.Length != width * height * 4)
         {
@@ -376,13 +455,14 @@ internal static class LinuxGameOverlay
             Array.Clear(_pixels);
         }
 
-        bool visible = false;
+        List<nint> painted = new(windows.Length);
         System.Text.StringBuilder signature = new();
-        signature.Append(width).Append('x').Append(height);
-        HashSet<nint> native = _native;
-        foreach (nint window in _windows)
+        signature.Append(width).Append('x').Append(height).Append(',').Append(gameLeft).Append(',')
+            .Append(gameTop).Append(',').Append(gameWidth).Append(',').Append(gameHeight);
+        foreach (nint window in windows)
         {
-            if (native.Contains(window))
+            double windowOpacity = Opacity.TryGetValue(window, out double stored) ? stored : 1;
+            if (windowOpacity <= 0)
                 continue;
             if (
                 !Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureOverlayPremultiplied(
@@ -411,29 +491,48 @@ internal static class LinuxGameOverlay
                 .Append(captureHeight)
                 .Append(',')
                 .Append(hash);
-            double windowOpacity = Opacity.TryGetValue(window, out double stored) ? stored : 1;
-            if (windowOpacity <= 0)
-                continue;
             signature.Append(',').Append((int)(windowOpacity * 100));
-            visible |= Composite(left - monitorLeft, top - monitorTop, captureWidth, captureHeight, scaleX, scaleY, windowOpacity);
+            if (Composite(left - gameLeft, top - gameTop, captureWidth, captureHeight, scaleX, scaleY, windowOpacity))
+                painted.Add(window);
+        }
+        if (painted.Count == 0)
+        {
+            PublishInvisible(view);
+            return;
         }
         string current = signature.ToString();
         if (current == _signature && _ticks % 4 != 0)
             return;
-        _signature = current;
+        lock (Gate)
+        {
+            if (view != _view)
+                return;
+            int slot = _slot ^ 1;
+            long offset = HeaderSize + slot * SlotSize;
+            view.WriteArray(offset, _pixels, 0, _pixels.Length);
+            view.Write(16, (uint)width);
+            view.Write(20, (uint)height);
+            Thread.MemoryBarrier();
+            view.Write(12, (uint)slot);
+            _slot = slot;
+            Thread.MemoryBarrier();
+            view.Write(8, ++_sequence);
+            view.Write(24, 1u);
+            _signature = current;
+            _painted = painted.ToArray();
+        }
+    }
 
-        int slot = _slot ^ 1;
-        long offset = HeaderSize + slot * SlotSize;
-        view.WriteArray(offset, _pixels, 0, _pixels.Length);
-        view.Write(16, (uint)width);
-        view.Write(20, (uint)height);
-        view.Write(24, visible ? 1u : 0u);
-        Thread.MemoryBarrier();
-        view.Write(12, (uint)slot);
-        _slot = slot;
-        Thread.MemoryBarrier();
-        view.Write(8, ++_sequence);
-        view.Flush();
+    private static void PublishInvisible(MemoryMappedViewAccessor view)
+    {
+        lock (Gate)
+        {
+            if (view != _view || _painted.Length == 0)
+                return;
+            view.Write(24, 0u);
+            _signature = "";
+            _painted = Array.Empty<nint>();
+        }
     }
 
     private static bool Composite(int left, int top, int sourceWidth, int sourceHeight, double scaleX, double scaleY, double opacity)

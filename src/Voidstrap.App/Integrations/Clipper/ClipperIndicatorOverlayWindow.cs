@@ -291,7 +291,7 @@ public sealed partial class ClipperIndicatorOverlayWindow : Window
         }
         else if (PortableOverlay.Active)
         {
-            PortableOverlay.Prepare(this);
+            PortableOverlay.Prepare(this, compositeIntoGame: true);
             PortableOverlay.MarkPassive(this);
         }
         UpdateVisualState(ClipperService.GetStatus());

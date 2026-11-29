@@ -17,7 +17,10 @@ internal static class PortableOverlay
     {
         public nint Handle;
         public (int Left, int Top, int Width, int Height)? Bounds;
+        public (int Width, int Height, int Radius)? RoundedCorners;
+        public bool ClickThrough;
         public bool Passive;
+        public bool DesktopSurface;
     }
 
     private static readonly ConditionalWeakTable<Window, State> States = new();
@@ -26,10 +29,11 @@ internal static class PortableOverlay
 
     public static DpiScale Scale(Visual visual) => Active ? new DpiScale(1, 1) : VisualTreeHelper.GetDpi(visual);
 
-    public static void Prepare(Window window)
+    public static void Prepare(Window window, bool compositeIntoGame = false)
     {
         if (!Active)
             return;
+        States.GetOrCreateValue(window).DesktopSurface = !compositeIntoGame;
         LinuxWebImageSource.AttachWindow(window);
         LinuxOverlaySurface.ReleaseMainWindowClaim(window);
         LinuxWindowUpdatePump.Attach(window);
@@ -41,6 +45,8 @@ internal static class PortableOverlay
         window.Topmost = true;
     }
 
+    public static bool IsDesktopSurface(Window window) => States.TryGetValue(window, out State? state) && state.DesktopSurface;
+
     public static nint Handle(Window window)
     {
         nint handle = Voidstrap.Utility.Platform.UsesLinuxHost ? LinuxWindowMode.ResolveExactNativeWindow(window)
@@ -49,21 +55,55 @@ internal static class PortableOverlay
         if (handle != state.Handle)
         {
             OverlayDiagnostics.UnregisterOverlayHandle(state.Handle);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                LinuxWindowInterop.ForgetPreparedOverlayWindow(state.Handle);
             state.Handle = handle;
             state.Bounds = null;
+            state.RoundedCorners = null;
             if (handle != 0)
             {
                 OverlayDiagnostics.RegisterOverlayHandle(handle);
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 {
                     LinuxWindowInterop.TryPrepareOverlayWindow(handle);
-                    LinuxWindowInterop.TryResetInputShape(handle);
+                    ApplyLinuxInputShape(handle, state.ClickThrough);
                 }
                 else
                     MacOSOverlayWindow.Configure(handle, false, MacOSOverlayWindow.InteractiveWindowLevel);
             }
         }
         return handle;
+    }
+
+    public static void SetLinuxClickThrough(Window window, bool clickThrough)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return;
+        nint handle = Handle(window);
+        State state = States.GetOrCreateValue(window);
+        if (state.ClickThrough == clickThrough)
+            return;
+        state.ClickThrough = clickThrough;
+        ApplyLinuxInputShape(handle, clickThrough);
+    }
+
+    private static void ApplyLinuxInputShape(nint handle, bool clickThrough)
+    {
+        if (clickThrough)
+            LinuxWindowInterop.TrySetClickThrough(handle);
+        else
+            LinuxWindowInterop.TryResetInputShape(handle);
+    }
+
+    public static void SetLinuxRoundedCorners(Window window, int width, int height, int radius)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return;
+        nint handle = Handle(window);
+        State state = States.GetOrCreateValue(window);
+        var corners = (width, height, radius);
+        if (state.RoundedCorners != corners && LinuxWindowInterop.TrySetRoundedCorners(handle, width, height, radius))
+            state.RoundedCorners = corners;
     }
 
     public static void Place(Window window, double left, double top, double width, double height, bool wake = true, bool raise = true)

@@ -585,15 +585,7 @@ public static partial class LinuxWindowInterop
 		try
 		{
 			lock (Sync)
-			{
-				nint active = GetActiveWindow(display);
-				if (active == 0)
-					return true;
-				return XGetWindowAttributes(display, active, out XWindowAttributes attributes) != 0
-					&& attributes.OverrideRedirect != 0
-					&& attributes.Width <= 1
-					&& attributes.Height <= 1;
-			}
+				return IsNativeFocusProxy(display, GetActiveWindow(display));
 		}
 		catch (Exception)
 		{
@@ -601,38 +593,60 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
-	private static nint _focusAnchor;
+	public static nint GetSessionFocusWindow()
+	{
+		nint display = Display;
+		if (display == 0)
+			return 0;
+		lock (Sync)
+			return GetSessionFocusWindow(display);
+	}
 
-	public static bool HasFocusAnchor => _focusAnchor != 0;
+	private static nint GetSessionFocusWindow(nint display)
+	{
+		XGetInputFocus(display, out nint focused, out _);
+		return focused > 1 && focused != XDefaultRootWindow(display) ? focused : GetActiveWindow(display);
+	}
+
+	private static bool IsNativeFocusProxy(nint display, nint window) =>
+		window == 0 || (XGetWindowAttributes(display, window, out XWindowAttributes attributes) != 0
+			&& attributes.OverrideRedirect != 0
+			&& attributes.Width == 1
+			&& attributes.Height == 1);
+
+	private static nint _focusAnchor;
+	private static long _focusAnchorGraceUntil;
 
 	public static nint FocusAnchor => _focusAnchor;
 
-	private static long _focusAnchorRequested;
-	private static bool _focusAnchorSeen;
-
-	public static bool IsFocusAnchorHolding()
+	public static bool IsNativeSessionForeground(nint focused, bool overlayFocused)
 	{
-		nint anchor = _focusAnchor;
-		if (anchor == 0)
+		nint display = Display;
+		if (display == 0)
 			return false;
-		nint active = GetActiveTopLevelWindow();
-		if (active == anchor)
+		lock (Sync)
 		{
-			_focusAnchorSeen = true;
-			return true;
+			long now = Environment.TickCount64;
+			if (overlayFocused || (_focusAnchor != 0 && focused == _focusAnchor))
+			{
+				_focusAnchorGraceUntil = now + 650;
+				return true;
+			}
+			return (_focusAnchor == 0 || now < _focusAnchorGraceUntil) && IsNativeFocusProxy(display, focused);
 		}
-		return !_focusAnchorSeen && Environment.TickCount64 - _focusAnchorRequested < 3500;
 	}
 
 	public static bool TryTakeFocusFromNativeWindow(int left, int top)
 	{
 		nint display = Display;
-		if (display == 0 || !IsNativeWindowActive())
+		if (display == 0)
 			return false;
 		try
 		{
 			lock (Sync)
 			{
+				if (!IsNativeFocusProxy(display, GetSessionFocusWindow(display)))
+					return false;
 				nint root = XDefaultRootWindow(display);
 				if (_focusAnchor == 0)
 				{
@@ -652,17 +666,20 @@ public static partial class LinuxWindowInterop
 					_ = XMapWindow(display, _focusAnchor);
 					_ = XSync(display, 0);
 				}
-				_focusAnchorRequested = Environment.TickCount64;
-				_focusAnchorSeen = false;
+				_focusAnchorGraceUntil = Environment.TickCount64 + 1200;
 				nint requested = _focusAnchor;
+				RequestActivation(requested);
 				_ = Task.Run(async () =>
 				{
-					for (int attempt = 0; attempt < 20; attempt++)
+					for (int attempt = 0; attempt < 5; attempt++)
 					{
-						if (_focusAnchor != requested || GetActiveTopLevelWindow() == requested)
-							return;
-						RequestActivation(requested);
 						await Task.Delay(150).ConfigureAwait(false);
+						lock (Sync)
+						{
+							if (_focusAnchor != requested || !IsNativeFocusProxy(display, GetSessionFocusWindow(display)))
+								return;
+							RequestActivation(requested);
+						}
 					}
 				});
 				return true;

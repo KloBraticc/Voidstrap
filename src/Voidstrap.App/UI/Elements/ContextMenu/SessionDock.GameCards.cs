@@ -233,7 +233,7 @@ public partial class SessionDock
                 App.Logger.WriteLine(LOG_IDENT, "Could not refresh recent game details: " + ex.Message);
             }
             token.ThrowIfCancellationRequested();
-            if (current.UniverseDetails?.Data?.Name is { Length: > 0 } currentName)
+            if (ReferenceEquals(_data, current) && current.UniverseDetails?.Data?.Name is { Length: > 0 } currentName)
             {
                 SetText(featured.Title, currentName);
                 AutomationProperties.SetName(featured.Button, currentName);
@@ -245,16 +245,7 @@ public partial class SessionDock
                 cards.Add((game, AddExperienceCard(game.GameName, placeId, false)));
             }
 
-            Dictionary<long, string> artwork = new();
-            try
-            {
-                artwork = await UniverseDetails.FetchArtworkUrlsAsync(cards.Select(item => GetUniverseId(item.Game)), token);
-            }
-            catch (Exception ex) when (!token.IsCancellationRequested)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Could not load game covers: " + ex.Message);
-            }
-            await Task.WhenAll(cards.Select(item => LoadExperienceCardImagesAsync(item.Game, item.Card, artwork, token)));
+            await Task.WhenAll(LoadExperienceCardIconsAsync(cards, token), LoadExperienceCardCoversAsync(cards, token));
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested)
         {
@@ -271,7 +262,7 @@ public partial class SessionDock
         }
     }
 
-    private static long GetUniverseId(ActivityData game) => game.UniverseDetails?.Data?.Id ?? game.UniverseId;
+    private static long GetUniverseId(ActivityData game) => game.UniverseDetails?.Data?.Id is > 0 and long id ? id : game.UniverseId;
 
     private static IEnumerable<ActivityData> SelectRecentCardGames(ActivityData current, IEnumerable<ActivityData> recent)
     {
@@ -349,29 +340,52 @@ public partial class SessionDock
     private static void BindDeckText(FrameworkElement element, DependencyProperty property, string key) =>
         element.SetBinding(property, new Binding($"[{key}]") { Source = LocalizedStrings.Instance, Mode = BindingMode.OneWay });
 
-    private async Task LoadExperienceCardImagesAsync(
-        ActivityData game, ExperienceCard card, Dictionary<long, string> artwork, CancellationToken token
-    )
+    private static async Task LoadExperienceCardIconsAsync(List<(ActivityData Game, ExperienceCard Card)> cards, CancellationToken token)
     {
-        const string LOG_IDENT = "SessionDock::LoadExperienceCardImagesAsync";
-        async Task LoadImageAsync(string? url, int width, bool cover)
+        const string LOG_IDENT = "SessionDock::LoadExperienceCardIconsAsync";
+        await Task.WhenAll(cards.Select(item => LoadExperienceCardImageAsync(item.Card, item.Game.UniverseDetails?.Thumbnail?.ImageUrl, false, token)));
+        var missing = cards.Where(item => item.Card.Icon.Source == null && GetUniverseId(item.Game) > 0).ToList();
+        if (missing.Count == 0)
+            return;
+        try
         {
-            try
-            {
-                BitmapSource? image = await SafeImaging.FromHttpAsync(url, width, token);
-                if (!token.IsCancellationRequested && image != null)
-                    UpdateExperienceCardImage(card, image, cover);
-            }
-            catch (Exception ex) when (!token.IsCancellationRequested)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Could not load game artwork: " + ex.Message);
-            }
+            Dictionary<long, string> icons = await UniverseDetails.FetchIconUrlsAsync(missing.Select(item => GetUniverseId(item.Game)), token);
+            await Task.WhenAll(missing.Select(item => LoadExperienceCardImageAsync(item.Card, icons.GetValueOrDefault(GetUniverseId(item.Game)), false, token)));
         }
-
-        string? coverUrl = artwork.GetValueOrDefault(GetUniverseId(game));
-        Task icon = card.Icon.Source != null ? Task.CompletedTask : LoadImageAsync(game.UniverseDetails?.Thumbnail?.ImageUrl, 128, false);
-        await Task.WhenAll(icon, LoadImageAsync(coverUrl, 600, true));
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not refresh game icons: " + ex.Message);
+        }
     }
+
+    private static async Task LoadExperienceCardCoversAsync(List<(ActivityData Game, ExperienceCard Card)> cards, CancellationToken token)
+    {
+        const string LOG_IDENT = "SessionDock::LoadExperienceCardCoversAsync";
+        try
+        {
+            Dictionary<long, string> artwork = await UniverseDetails.FetchArtworkUrlsAsync(cards.Select(item => GetUniverseId(item.Game)), token);
+            await Task.WhenAll(cards.Select(item => LoadExperienceCardImageAsync(item.Card, artwork.GetValueOrDefault(GetUniverseId(item.Game)), true, token)));
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not load game covers: " + ex.Message);
+        }
+    }
+
+    private static async Task LoadExperienceCardImageAsync(ExperienceCard card, string? url, bool cover, CancellationToken token)
+    {
+        if (!cover && card.Icon.Source != null)
+            return;
+        BitmapSource? image = await LoadDockArtworkAsync(url, cover ? 600 : 128, token);
+        token.ThrowIfCancellationRequested();
+        if (image != null && (cover || card.Icon.Source == null))
+            UpdateExperienceCardImage(card, image, cover);
+    }
+
+    private static Task<BitmapSource?> LoadDockArtworkAsync(string? url, int decodeWidth, CancellationToken token) =>
+        Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps
+            ? DynamicRenderSystem.LoadWebImageAsync(uri.AbsoluteUri, decodeWidth).WaitAsync(token)
+            : Task.FromResult<BitmapSource?>(null);
 
     private static void UpdateExperienceCardImage(ExperienceCard card, ImageSource image, bool cover)
     {

@@ -501,17 +501,11 @@ namespace Voidstrap.Integrations.Overlays
                     )
                 )
                 {
-                    nint activeWindow = Voidstrap.Platform.Linux.LinuxWindowInterop.GetActiveTopLevelWindow();
-                    nint inputWindow = Voidstrap.Platform.Linux.LinuxWindowInterop.GetFocusedTopLevelWindow();
-                    nint anchor = Voidstrap.Platform.Linux.LinuxWindowInterop.FocusAnchor;
-                    bool nativeWindowActive =
-                        OverlayDiagnostics.IsOverlayHandle(activeWindow)
-                        || (anchor != 0 && (OverlayDiagnostics.IsOverlayHandle(inputWindow) || inputWindow == anchor))
-                        || (
-                            Voidstrap.Platform.Linux.LinuxWindowInterop.HasFocusAnchor
-                                ? Voidstrap.Platform.Linux.LinuxWindowInterop.IsFocusAnchorHolding()
-                                : Voidstrap.Platform.Linux.LinuxWindowInterop.IsNativeWindowActive()
-                        );
+                    nint focus = Voidstrap.Platform.Linux.LinuxWindowInterop.GetSessionFocusWindow();
+                    bool nativeWindowActive = Voidstrap.Platform.Linux.LinuxWindowInterop.IsNativeSessionForeground(
+                        focus,
+                        OverlayDiagnostics.IsOverlayHandle(focus)
+                    );
                     return new RobloxWindowRect(
                         IntPtr.Zero,
                         monitorLeft,

@@ -121,6 +121,8 @@ public partial class MenuContainer : WpfUiWindow
 
     private DateTime _flagsWriteTimeUtc = DateTime.MinValue;
 
+    private long _currentGameIconPlaceId;
+
     private System.Windows.Media.ImageSource? CurrentGameIconSource() => CurrentGameIcon.Source;
 
     private void LoadFlags()
@@ -821,7 +823,9 @@ public partial class MenuContainer : WpfUiWindow
         )
             return;
         SessionDock dock = EnsureSessionDock(activityWatcher);
-        dock.SetGame(activityWatcher.Data, activityWatcher.Data.GameName, CurrentGameIcon.Source as BitmapSource);
+        ActivityData data = activityWatcher.Data;
+        BitmapSource? icon = _currentGameIconPlaceId == data.PlaceId ? CurrentGameIcon.Source as BitmapSource : null;
+        dock.SetGame(data, data.GameName, icon);
         dock.ToggleFromHotkey();
     }
 
@@ -1136,6 +1140,7 @@ public partial class MenuContainer : WpfUiWindow
                 {
                     if (!IsCurrentSession(data, token))
                         return;
+                    _currentGameIconPlaceId = data.PlaceId;
                     UpdateCurrentGameInfo(name, icon);
                     _sessionDock?.SetGame(data, name, icon);
                     PreloadSessionDock(data, name, icon);

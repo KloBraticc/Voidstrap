@@ -224,16 +224,39 @@ public class UniverseDetails
         Dictionary<long, string> artwork = new();
         foreach (long[] batch in universeIds.Where(id => id > 0).Distinct().Chunk(MaxIdsPerRequest))
         {
-            ApiArrayResponse<ExperienceArtwork> response = await Http.GetJson<ApiArrayResponse<ExperienceArtwork>>(
-                "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=" + string.Join(',', batch)
-                    + "&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false",
-                token
-            ).ConfigureAwait(false);
-            foreach (ExperienceArtwork item in response.Data ?? Enumerable.Empty<ExperienceArtwork>())
+            HashSet<long> pending = new(batch);
+            for (int attempt = 1; attempt <= 3 && pending.Count > 0; attempt++)
             {
-                string? url = item?.Thumbnails?.FirstOrDefault(HasImage)?.ImageUrl;
-                if (url != null && Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps)
-                    artwork[item!.UniverseId] = url;
+                if (attempt > 1)
+                    await Task.Delay(500 * (attempt - 1), token).ConfigureAwait(false);
+                ApiArrayResponse<ExperienceArtwork> response = await Http.GetJson<ApiArrayResponse<ExperienceArtwork>>(
+                    "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=" + string.Join(',', pending)
+                        + "&countPerUniverse=3&defaults=false&size=768x432&format=Png&isCircular=false",
+                    token
+                ).ConfigureAwait(false);
+                HashSet<long> generating = new();
+                foreach (ExperienceArtwork item in response.Data ?? Enumerable.Empty<ExperienceArtwork>())
+                {
+                    if (item?.Thumbnails == null || !pending.Contains(item.UniverseId) || artwork.ContainsKey(item.UniverseId))
+                        continue;
+                    foreach (ThumbnailResponse? thumbnail in item.Thumbnails)
+                    {
+                        if (
+                            thumbnail?.ImageUrl is string url
+                            && HasImage(thumbnail)
+                            && Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
+                            && uri.Scheme == Uri.UriSchemeHttps
+                        )
+                        {
+                            artwork[item.UniverseId] = uri.AbsoluteUri;
+                            generating.Remove(item.UniverseId);
+                            break;
+                        }
+                        if (thumbnail != null && IsStillGenerating(thumbnail))
+                            generating.Add(item.UniverseId);
+                    }
+                }
+                pending = generating;
             }
         }
         return artwork;

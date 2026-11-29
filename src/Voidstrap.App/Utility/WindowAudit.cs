@@ -144,6 +144,7 @@ internal static class WindowAudit
         AuditDropdownPlacementAndMotion();
         AuditLanguageSelectorDropdowns();
         AuditLinuxOverlays();
+        AuditLinuxSessionDock();
         AuditExpanderChevron();
 #if CROSSPLAT
 		AuditExpanderReveal();
@@ -4414,6 +4415,105 @@ internal static class WindowAudit
         {
             probe?.Close();
             Pump(120);
+        }
+    }
+
+    private static void AuditLinuxSessionDock()
+    {
+        if (!Platform.UsesLinuxHost || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"))
+            || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+            return;
+
+        const string proxyTitle = "Session dock focus proxy audit";
+        const string foreignTitle = "Session dock foreign focus audit";
+        bool dockEnabled = App.Settings.Prop.SessionDockEnabled;
+        bool dockSounds = App.Settings.Prop.SessionDockSounds;
+        FieldInfo overlayInGame = typeof(Integrations.Overlays.OverlayHub).GetField("_inGame", BindingFlags.Static | BindingFlags.NonPublic)!;
+        bool inGame = (bool)overlayInGame.GetValue(null)!;
+        Window proxy = new() { Title = proxyTitle, Width = 40, Height = 40, ShowActivated = false };
+        Window foreign = new() { Title = foreignTitle, Width = 150, Height = 100, ShowActivated = false };
+        UI.Elements.Overlay.SessionDock? dock = null;
+        try
+        {
+            proxy.Show();
+            nint proxyHandle = 0;
+            bool proxyReady = PumpUntil(() =>
+            {
+                proxyHandle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(proxyTitle);
+                return proxyHandle != 0;
+            }, 3000);
+            if (!proxyReady)
+            {
+                Emit("session dock focus audit: FAIL, no X11 handle for focus proxy");
+                return;
+            }
+
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryPrepareOverlayWindow(proxyHandle);
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryMoveResize(proxyHandle, 0, 0, 1, 1);
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(proxyHandle);
+            Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", "session-dock-audit");
+            overlayInGame.SetValue(null, true);
+            App.Settings.Prop.SessionDockEnabled = true;
+            App.Settings.Prop.SessionDockSounds = false;
+            using Integrations.ActivityWatcher activity = new() { InGame = true };
+            dock = new UI.Elements.Overlay.SessionDock(activity, _ => { }, null);
+            var icon = BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgra32, null, new byte[] { 0, 0, 255, 255 }, 4);
+            dock.SetGame(activity.Data, "Roblox", icon);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            bool nativeFocus = Integrations.Overlays.RobloxWindowTracker.Current is { Valid: true, Hwnd: 0, Foreground: true };
+            dock.ToggleFromHotkey();
+            nint anchor = Voidstrap.Platform.Linux.LinuxWindowInterop.FocusAnchor;
+            bool opening = anchor != 0 && dock.IsOpen;
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(anchor);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(proxyHandle);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            Pump(320);
+            bool retained = dock.IsOpen && dock.IsVisible;
+            typeof(UI.Elements.Overlay.SessionDock).GetMethod("ToggleServerPanel", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(dock, null);
+            var game = Integrations.Overlays.RobloxWindowTracker.Current;
+            nint popoutHandle = 0;
+            bool popoutPlaced = PumpUntil(() =>
+            {
+                popoutHandle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle("Session server");
+                return popoutHandle != 0;
+            }, 2000) && Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(
+                popoutHandle, out int left, out int top, out int width, out int height)
+                && left >= game.Left && top >= game.Top && width > 1 && height > 1
+                && left + width <= game.Left + game.Width && top + height <= game.Top + game.Height;
+            bool fallback = dock.FindName("BannerBrush") is ImageBrush banner && ReferenceEquals(banner.ImageSource, icon);
+            foreign.Show();
+            nint foreignHandle = 0;
+            bool foreignReady = PumpUntil(() =>
+            {
+                foreignHandle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(foreignTitle);
+                return foreignHandle != 0;
+            }, 3000);
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(foreignHandle);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            bool dismissed = foreignReady && PumpUntil(() => !dock.IsOpen && !dock.IsVisible, 2400);
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(proxyHandle);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            dock.ToggleFromHotkey();
+            bool reopened = dock.IsOpen;
+            dock.ToggleFromHotkey();
+            bool toggledClosed = PumpUntil(() => !dock.IsOpen && !dock.IsVisible, 2400);
+            Emit(nativeFocus && opening && retained && dismissed && reopened && toggledClosed
+                ? "session dock focus audit: PASS, temporary proxy focus, app switch, reopen, hotkey dismissal"
+                : $"session dock focus audit: FAIL, native focus {nativeFocus}, opening {opening}, retained {retained}, dismissed {dismissed}, reopened {reopened}, toggle {toggledClosed}");
+            Emit(popoutPlaced && fallback
+                ? "session dock popout audit: PASS, on screen native window and game icon fallback"
+                : $"session dock popout audit: FAIL, placed {popoutPlaced}, icon fallback {fallback}");
+        }
+        finally
+        {
+            dock?.Close();
+            proxy.Close();
+            foreign.Close();
+            App.Settings.Prop.SessionDockEnabled = dockEnabled;
+            App.Settings.Prop.SessionDockSounds = dockSounds;
+            overlayInGame.SetValue(null, inGame);
+            Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", null);
         }
     }
 

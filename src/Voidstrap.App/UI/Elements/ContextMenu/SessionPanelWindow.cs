@@ -47,8 +47,6 @@ public sealed partial class SessionPanelWindow : Window
     private bool _viewLoaded;
     private bool _userClosed;
     private bool _cloaked;
-    private int _roundedWidth;
-    private int _roundedHeight;
     private const string PinGlyph = "\uE718";
 
     // The solid pin, clearly different from the outline one even when the accent colour is close to white
@@ -547,6 +545,7 @@ public sealed partial class SessionPanelWindow : Window
             return;
         }
         Opacity = hidden ? 0 : 1;
+        PortableOverlay.SetLinuxClickThrough(this, hidden);
     }
 
     private void SetCloak(bool cloak)
@@ -580,17 +579,7 @@ public sealed partial class SessionPanelWindow : Window
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost || !IsVisible)
             return;
-        _handle = PortableOverlay.Handle(this);
-        if (
-            _handle == IntPtr.Zero
-            || !Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(_handle, out _, out _, out int width, out int height)
-        )
-            return;
-        if (width == _roundedWidth && height == _roundedHeight)
-            return;
-        _roundedWidth = width;
-        _roundedHeight = height;
-        Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetRoundedCorners(_handle, width, height, 12);
+        PortableOverlay.SetLinuxRoundedCorners(this, (int)Math.Ceiling(Width), (int)Math.Ceiling(Height), 12);
     }
 
     private void OnBounds(object? sender, RobloxWindowRect bounds)
@@ -644,16 +633,17 @@ public sealed partial class SessionPanelWindow : Window
             if (PortableOverlay.Active)
             {
                 PortableOverlay.Place(this, left, top, pixelWidth, pixelHeight);
-                _handle = PortableOverlay.Handle(this);
             }
             else
-                SetWindowPos(_handle, HwndTopmost, left, top, pixelWidth, pixelHeight, 0x0010);
-            if (!shown)
             {
-                // The very first show is cloaked until WPF has drawn it, otherwise it appears blank for a frame
-                if (!_viewLoaded && !_cloaked && Voidstrap.Utility.Platform.IsWindows)
-                    SetCloak(true);
-                Show();
+                SetWindowPos(_handle, HwndTopmost, left, top, pixelWidth, pixelHeight, 0x0010);
+                if (!shown)
+                {
+                    // The very first show is cloaked until WPF has drawn it, otherwise it appears blank for a frame
+                    if (!_viewLoaded && !_cloaked && Voidstrap.Utility.Platform.IsWindows)
+                        SetCloak(true);
+                    Show();
+                }
             }
             SetHostedViewVisible(true);
             ApplyLinuxRoundedCorners();

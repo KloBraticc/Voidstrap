@@ -156,6 +156,7 @@ public partial class SessionDock : Window
     private bool _resumeOnFocus;
     private bool _resumePopout;
     private bool _resumeQueued;
+    private bool _showingDockWindow;
     private Window? _popout;
     private IntPtr _popoutHandle;
     private long _bannerUniverse;
@@ -254,11 +255,18 @@ public partial class SessionDock : Window
             return;
         ActivityData? previous = _data;
         bool changed = !ReferenceEquals(previous, data);
+        if (previous?.PlaceId != data.PlaceId)
+        {
+            _bannerUniverse = 0;
+            SetServerBanner(null);
+        }
         _data = data;
         GameTitle.Text = string.IsNullOrWhiteSpace(name) ? "Roblox" : name;
         if (!ReferenceEquals(GamePicture.Source, image))
             GamePicture.Source = image;
         GamePicture.Visibility = image == null ? Visibility.Collapsed : Visibility.Visible;
+        if (_bannerUniverse == 0 && image != null && PopoutOpen && _popoutView == PopoutView.Server)
+            SetServerBanner(image);
         SetDeckGame(data, GameTitle.Text, image);
         QueueFitWidth();
         if (!changed)
@@ -1008,6 +1016,9 @@ public partial class SessionDock : Window
 
     private void OnFocusLossTick(object? sender, EventArgs e)
     {
+        const string LOG_IDENT = "SessionDock::OnFocusLossTick";
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            RobloxWindowTracker.Refresh();
         _focusLoss?.Stop();
         if (_closed || !_opened)
             return;
@@ -1015,7 +1026,7 @@ public partial class SessionDock : Window
             return;
         if (Voidstrap.Utility.Platform.UsesLinuxHost && RobloxWindowTracker.Current.Hwnd == IntPtr.Zero)
             App.Logger.WriteLine(
-                "SessionDock",
+                LOG_IDENT,
                 string.Format(
                     "Closing because the game lost focus, active window 0x{0:x}, keyboard window 0x{1:x}, focus window 0x{2:x}, tracker valid {3}",
                     (long)Voidstrap.Platform.Linux.LinuxWindowInterop.GetActiveTopLevelWindow(),
@@ -1073,6 +1084,9 @@ public partial class SessionDock : Window
 
     private void Open(bool activatePanels = true, bool restorePopout = false)
     {
+        const string LOG_IDENT = "SessionDock::Open";
+        if (_closed || _opened || _showingDockWindow)
+            return;
         _resumeOnFocus = false;
         _resumePopout = false;
         _focusLoss?.Stop();
@@ -1090,21 +1104,33 @@ public partial class SessionDock : Window
         UpdateClipperVisibility();
         RefreshNowPlaying();
         UpdateReadout();
-        ShowDimmer();
-        _anchor ??= new RobloxOverlayAnchor(
-            this,
-            hideWhenUnfocused: false,
-            placement: RobloxOverlayPlacement.BottomCenter,
-            keepZOrder: true,
-            customPosition: ComputeDockPosition
-        );
+        _showingDockWindow = true;
         try
         {
+            if (activatePanels && Voidstrap.Utility.Platform.UsesLinuxHost
+                && RobloxWindowTracker.Current is { Valid: true, Hwnd: 0 } bounds)
+            {
+                bool taken = Voidstrap.Platform.Linux.LinuxWindowInterop.TryTakeFocusFromNativeWindow(
+                    bounds.Left + bounds.Width / 2,
+                    bounds.Top + bounds.Height / 2
+                );
+                App.Logger.WriteLine(LOG_IDENT, taken
+                    ? $"Asked the desktop to focus the dock over the game, focus window 0x{(long)Voidstrap.Platform.Linux.LinuxWindowInterop.FocusAnchor:x}"
+                    : "The dock could not take focus from the game");
+            }
+            ShowDimmer();
+            _anchor ??= new RobloxOverlayAnchor(
+                this,
+                hideWhenUnfocused: false,
+                placement: RobloxOverlayPlacement.BottomCenter,
+                keepZOrder: true,
+                customPosition: ComputeDockPosition
+            );
             Show();
         }
         catch (InvalidOperationException ex)
         {
-            App.Logger.WriteLine("SessionDock", "The dock could not be shown: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "The dock could not be shown: " + ex.Message);
             _opened = false;
             _deckOpening = false;
             SetDeckVisibility(false, false);
@@ -1113,27 +1139,21 @@ public partial class SessionDock : Window
             FadeDimmer(0);
             return;
         }
-        FitWidth();
-        _anchor.Refresh();
-        if (
-            activatePanels
-            && Voidstrap.Utility.Platform.UsesLinuxHost
-            && RobloxWindowTracker.Current is { Valid: true, Hwnd: var game }
-            && game == IntPtr.Zero
-        )
+        finally
         {
-            bool taken = Voidstrap.Platform.Linux.LinuxWindowInterop.TryTakeFocusFromNativeWindow(
-                (int)Math.Round(Left + Width / 2),
-                (int)Math.Round(Top + Height / 2)
-            );
-            App.Logger.WriteLine(
-                "SessionDock",
-                taken
-                    ? "Asked the desktop to focus the dock over the game, focus window 0x"
-                        + ((long)Voidstrap.Platform.Linux.LinuxWindowInterop.FocusAnchor).ToString("x")
-                    : "The dock could not take focus from the game"
-            );
+            _showingDockWindow = false;
         }
+        if (_closed || !_opened)
+            return;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            RobloxWindowTracker.Refresh();
+            OnTrackerChanged(null, RobloxWindowTracker.Current);
+        }
+        if (_closed || !_opened)
+            return;
+        FitWidth();
+        _anchor?.Refresh();
         ApplyLinuxDockShape();
         RaiseAboveDimmer();
         _clock.Start();
@@ -1666,6 +1686,8 @@ public partial class SessionDock : Window
             Dispatcher.BeginInvoke(new Action(() => OnTrackerChanged(sender, bounds)));
             return;
         }
+        if (_showingDockWindow)
+            return;
         if (_opened && !bounds.Valid)
         {
             SuspendDock();
@@ -2279,17 +2301,30 @@ public partial class SessionDock : Window
         bool wasVisible = _popout.IsVisible;
         try
         {
-            _popout.Show();
+            if (PortableOverlay.Active)
+            {
+                if (!PlacePortablePopout(_popout))
+                {
+                    HidePopout();
+                    return;
+                }
+            }
+            else
+            {
+                _popout.Show();
+            }
         }
         catch (InvalidOperationException ex)
         {
             App.Logger.WriteLine("SessionDock", "The server popout could not be shown: " + ex.Message);
             return;
         }
-        bool sliding = !wasVisible;
-        if (sliding)
-            StartPopoutSlide();
-        PlacePopout();
+        if (!PortableOverlay.Active)
+        {
+            if (!wasVisible)
+                StartPopoutSlide();
+            PlacePopout();
+        }
         UpdateNowPlayingVisibility();
         RaiseAboveDimmer(_popout);
         if (_popoutView == PopoutView.Profile)
@@ -2801,53 +2836,16 @@ public partial class SessionDock : Window
 
     private void PlacePopout()
     {
-        if (!PopoutOpen)
+        if (_popout is not { IsVisible: true } popout)
             return;
-        bool topEdge = App.Settings.Prop.OverlayLayout?.DockTopEdge == true;
-        OverlayDockSide side = VisualSide;
-        if (PortableOverlay.Active && _popout != null)
+        if (PortableOverlay.Active)
         {
-            Rect position = Pill.TransformToAncestor(this).TransformBounds(new Rect(0, 0, Pill.ActualWidth, Pill.ActualHeight));
-            position.Offset(-DockCommandMotion.X, -DockCommandMotion.Y);
-            RobloxWindowRect game = RobloxWindowTracker.Current;
-            double portableWidth = Math.Min(position.Width, game.Width);
-            double portableLeft = Math.Clamp(Left + position.Left, game.Left, game.Left + Math.Max(0, game.Width - portableWidth));
-            double portableHeight;
-            double portableTop;
-            if (side != OverlayDockSide.None)
-            {
-                bool portableOnLeft = side == OverlayDockSide.Left;
-                double room = portableOnLeft ? game.Left + game.Width - (Left + position.Right + PopoutGap) : Left + position.Left - PopoutGap - game.Left;
-                portableWidth = Math.Max(1, Math.Min(SidePopoutWidth, room));
-                portableLeft = portableOnLeft ? Left + position.Right + PopoutGap : Left + position.Left - PopoutGap - portableWidth;
-                portableLeft = Math.Clamp(portableLeft, game.Left, game.Left + Math.Max(0, game.Width - portableWidth));
-                portableHeight = Math.Max(1, Math.Min(PopoutHeight, game.Height));
-                portableTop = Math.Clamp(
-                    Top + OpenCardTop() - 8,
-                    game.Top,
-                    game.Top + Math.Max(0, game.Height - portableHeight)
-                );
-            }
-            else if (topEdge)
-            {
-                portableTop = Top + position.Bottom + PopoutGap;
-                portableHeight = Math.Max(1, Math.Min(PopoutHeight, game.Top + game.Height - portableTop));
-            }
-            else
-            {
-                portableHeight = Math.Max(1, Math.Min(PopoutHeight, Top + position.Top - PopoutGap - game.Top));
-                portableTop = Math.Max(game.Top, Top + position.Top - PopoutGap - portableHeight);
-            }
-            PortableOverlay.Place(_popout, portableLeft, portableTop, portableWidth, portableHeight);
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetRoundedCorners(
-                    PortableOverlay.Handle(_popout),
-                    (int)Math.Ceiling(portableWidth),
-                    (int)Math.Ceiling(portableHeight),
-                    12
-                );
+            if (!PlacePortablePopout(popout))
+                HidePopout();
             return;
         }
+        bool topEdge = App.Settings.Prop.OverlayLayout?.DockTopEdge == true;
+        OverlayDockSide side = VisualSide;
         if (_popoutHandle == IntPtr.Zero)
             return;
         IntPtr dock = new WindowInteropHelper(this).Handle;
@@ -2900,6 +2898,51 @@ public partial class SessionDock : Window
         _popoutSlideFrom = topEdge ? -(int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY) : (int)Math.Round(PopoutSlideDistance * dpi.DpiScaleY);
         int y = _popoutSlide is { IsEnabled: true } ? targetY + SlideOffset() : targetY;
         SetWindowPos(_popoutHandle, HwndTopmost, left, y, width, height, 0x0010 | 0x0040);
+    }
+
+    private bool PlacePortablePopout(Window popout)
+    {
+        RobloxWindowRect game = RobloxWindowTracker.Current;
+        if (!game.Valid || Pill.ActualWidth <= 0 || Pill.ActualHeight <= 0 || !Pill.IsDescendantOf(this))
+            return false;
+
+        Rect pill = Pill.TransformToAncestor(this).TransformBounds(new Rect(0, 0, Pill.ActualWidth, Pill.ActualHeight));
+        pill.Offset(Left - DockCommandMotion.X, Top - DockCommandMotion.Y);
+        int gameRight = game.Left + game.Width;
+        int gameBottom = game.Top + game.Height;
+        int left;
+        int top;
+        int width;
+        int height;
+        OverlayDockSide side = VisualSide;
+        if (side != OverlayDockSide.None)
+        {
+            bool opensRight = side == OverlayDockSide.Left;
+            int edge = opensRight
+                ? Math.Clamp((int)Math.Ceiling(pill.Right + PopoutGap), game.Left, gameRight)
+                : Math.Clamp((int)Math.Floor(pill.Left - PopoutGap), game.Left, gameRight);
+            width = Math.Min((int)SidePopoutWidth, opensRight ? gameRight - edge : edge - game.Left);
+            height = Math.Min((int)PopoutHeight, game.Height);
+            left = opensRight ? edge : edge - width;
+            top = Math.Clamp((int)Math.Round(Top + OpenCardTop() - 8), game.Top, gameBottom - height);
+        }
+        else
+        {
+            bool opensDown = App.Settings.Prop.OverlayLayout?.DockTopEdge == true;
+            int edge = opensDown
+                ? Math.Clamp((int)Math.Ceiling(pill.Bottom + PopoutGap), game.Top, gameBottom)
+                : Math.Clamp((int)Math.Floor(pill.Top - PopoutGap), game.Top, gameBottom);
+            width = Math.Min((int)Math.Round(pill.Width), game.Width);
+            height = Math.Min((int)PopoutHeight, opensDown ? gameBottom - edge : edge - game.Top);
+            left = Math.Clamp((int)Math.Round(pill.Left), game.Left, gameRight - width);
+            top = opensDown ? edge : edge - height;
+        }
+        if (width <= 1 || height <= 1)
+            return false;
+
+        PortableOverlay.Place(popout, left, top, width, height);
+        PortableOverlay.SetLinuxRoundedCorners(popout, width, height, 12);
+        return true;
     }
 
     private const double PopoutSlideDistance = 22;
@@ -2975,20 +3018,24 @@ public partial class SessionDock : Window
 
     private async Task LoadBannerAsync(ActivityData data)
     {
+        if (_closed || !ReferenceEquals(_data, data))
+            return;
+        if (BannerBrush.ImageSource == null && GamePicture.Source is BitmapSource icon)
+            SetServerBanner(icon);
         long universeId = data.UniverseId;
         if (universeId <= 0)
         {
             await UniverseDetails.FetchForEntriesAsync(new[] { data }, _lifetimeToken);
             universeId = data.UniverseId > 0 ? data.UniverseId : data.UniverseDetails?.Data?.Id ?? 0;
         }
-        if (universeId <= 0 || universeId == _bannerUniverse || _closed)
+        if (universeId <= 0 || universeId == _bannerUniverse || _closed || !ReferenceEquals(_data, data))
             return;
         BitmapSource? banner = _experienceCards.FirstOrDefault() is { HasCover: true, Artwork.Background: ImageBrush { ImageSource: BitmapSource currentCover } }
             && _deckPlaceId == data.PlaceId ? currentCover : null;
         if (banner == null)
         {
             Dictionary<long, string> artwork = await UniverseDetails.FetchArtworkUrlsAsync([universeId], _lifetimeToken);
-            banner = await Voidstrap.Utility.SafeImaging.FromHttpAsync(artwork.GetValueOrDefault(universeId), 820, _lifetimeToken);
+            banner = await LoadDockArtworkAsync(artwork.GetValueOrDefault(universeId), 820, _lifetimeToken);
         }
         if (banner == null || _closed || !ReferenceEquals(_data, data))
             return;
@@ -2996,10 +3043,15 @@ public partial class SessionDock : Window
         {
             if (_closed || !ReferenceEquals(_data, data))
                 return;
-            BannerBrush.ImageSource = banner;
-            Voidstrap.Utility.DynamicRenderSystem.SetPortableBrushImage(BannerImageHost, banner);
+            SetServerBanner(banner);
             _bannerUniverse = universeId;
         });
+    }
+
+    private void SetServerBanner(BitmapSource? image)
+    {
+        BannerBrush.ImageSource = image;
+        Voidstrap.Utility.DynamicRenderSystem.SetPortableBrushImage(BannerImageHost, image);
     }
 
     private async Task LoadFriendsAsync(ActivityData data)
