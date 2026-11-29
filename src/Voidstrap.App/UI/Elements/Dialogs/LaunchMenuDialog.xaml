@@ -52,24 +52,19 @@
       </Setter>
     </Style>
   </base:WpfUiWindow.Resources>
-  <Grid x:Name="LaunchMenuLayout" SizeChanged="PortableAccountLayout_SizeChanged">
+  <Grid>
+    <Panel.Background>
+      <LinearGradientBrush StartPoint="0,1" EndPoint="1,0" SpreadMethod="Pad">
+        <GradientStop Offset="0.00" Color="{DynamicResource WindowBackgroundColorPrimary}" />
+        <GradientStop Offset="0.35" Color="{DynamicResource WindowBackgroundColorSecondary}" />
+        <GradientStop Offset="0.65" Color="{DynamicResource WindowBackgroundColorSecondary}" />
+        <GradientStop Offset="1.00" Color="{DynamicResource WindowBackgroundColorThird}" />
+      </LinearGradientBrush>
+    </Panel.Background>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
     </Grid.RowDefinitions>
-    <Border x:Name="PortableLauncherBackground" Grid.RowSpan="2" IsHitTestVisible="False" Visibility="Collapsed"
-            CornerRadius="8" Background="{ui:ThemeResource ApplicationBackgroundBrush}" />
-    <Border x:Name="LauncherBackdrop" Grid.RowSpan="2" IsHitTestVisible="False">
-      <Border.Background>
-        <LinearGradientBrush StartPoint="0,1" EndPoint="1,0" SpreadMethod="Pad">
-          <GradientStop Offset="0.00" Color="{DynamicResource WindowBackgroundColorPrimary}" />
-          <GradientStop Offset="0.35" Color="{DynamicResource WindowBackgroundColorSecondary}" />
-          <GradientStop Offset="0.65" Color="{DynamicResource WindowBackgroundColorSecondary}" />
-          <GradientStop Offset="1.00" Color="{DynamicResource WindowBackgroundColorThird}" />
-        </LinearGradientBrush>
-      </Border.Background>
-    </Border>
     <ui:TitleBar Title="{resources:Loc Enums_Theme_Voidstrap}" Grid.Row="0" Padding="8" CanMaximize="False" Icon="pack://application:,,,/Voidstrap.png" KeyboardNavigation.TabNavigation="None" ShowMaximize="False" ShowMinimize="True" />
     <Grid Name="grid" Grid.Row="1" Margin="0,0,0,16">
       <Grid.ColumnDefinitions>
@@ -182,13 +177,11 @@
         </ui:CardAction>
       </StackPanel>
     </Grid>
-    <Border x:Name="PortableAccountSpace" Grid.Row="2" Height="0" IsHitTestVisible="False" />
-    <Canvas x:Name="PortableAccountLayer" Grid.RowSpan="3" Panel.ZIndex="1" Visibility="Collapsed" ClipToBounds="True">
+    <Decorator x:Name="PortableAccountContent" Visibility="Collapsed">
       <Border x:Name="PortableAccountCard" Padding="7" CornerRadius="8" BorderThickness="1" Focusable="True"
               Background="{DynamicResource SystemFillColorSolidNeutralBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderColorDefaultBrush}"
               TextElement.FontSize="13" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle"
-              SizeChanged="PortableAccountLayout_SizeChanged">
+              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
         <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -220,6 +213,6 @@
           </StackPanel>
         </Grid>
       </Border>
-    </Canvas>
+    </Decorator>
   </Grid>
 </base:WpfUiWindow>

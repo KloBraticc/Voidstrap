@@ -141,6 +141,7 @@ internal static class WindowAudit
         AuditPopupSurfaces();
         AuditDropdownFallback();
         AuditDropdownAcrossWindows();
+        AuditLanguageSelectorDropdowns();
         AuditLinuxOverlays();
         AuditExpanderChevron();
 #if CROSSPLAT
@@ -6170,6 +6171,105 @@ internal static class WindowAudit
         }
     }
 
+    private static void AuditLanguageSelectorDropdowns()
+    {
+        if (!Platform.UsesPortableUi)
+            return;
+
+        LanguageSelectorDialog? dialog = null;
+        try
+        {
+            dialog = new LanguageSelectorDialog { ShowInTaskbar = false };
+            dialog.Show();
+            Pump(650);
+
+            List<ComboBox> pickers = FindVisualDescendants<ComboBox>(dialog);
+            ComboBox language = pickers.Single(Wpf.Ui.Controls.ComboBoxSearch.GetIsEnabled);
+            ComboBox autoTranslate = pickers.Single(picker => !ReferenceEquals(picker, language));
+
+            TextBox search = AuditLanguageDropdownSizeAndScroll(dialog, language, "language")
+                ?? throw new InvalidOperationException("the language dropdown search was unavailable");
+            language.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
+            Pump(650);
+            UI.ViewModels.LanguageOption[] options = language.Items.OfType<UI.ViewModels.LanguageOption>().ToArray();
+            UI.ViewModels.LanguageOption target = options.First(option =>
+                option.Id != UI.ViewModels.LanguageOption.AutoTranslateId
+                && !ReferenceEquals(language.SelectedItem, option)
+                && options.Count(other => other.Name.Contains(option.Name, StringComparison.CurrentCultureIgnoreCase)) == 1
+            );
+            search.Text = target.Name;
+            Pump(180);
+            SendKey(search, System.Windows.Input.Key.Enter);
+            Pump(650);
+            Popup popup = (Popup)language.Template.FindName("Popup", language);
+            if (!ReferenceEquals(language.SelectedItem, target) || !IsDropdownSettled(language, popup))
+                throw new InvalidOperationException("the language dropdown search could not select and close");
+
+            if (autoTranslate.Parent is not FrameworkElement autoTranslateRow)
+                throw new InvalidOperationException("the auto-translation dropdown row was unavailable");
+            autoTranslateRow.SetCurrentValue(UIElement.VisibilityProperty, Visibility.Visible);
+            Pump(220);
+            AuditLanguageDropdownSizeAndScroll(dialog, autoTranslate, "auto-translation");
+
+            Emit("language selector dropdown audit: PASS, both dropdowns scroll and keep the dialog size stable, search selects a language");
+        }
+        catch (Exception ex)
+        {
+            Emit("language selector dropdown audit: FAIL, " + ex.GetBaseException().Message.Split('\n')[0]);
+        }
+        finally
+        {
+            dialog?.Close();
+            Pump(100);
+        }
+    }
+
+    private static TextBox? AuditLanguageDropdownSizeAndScroll(Window dialog, ComboBox picker, string label)
+    {
+        picker.ApplyTemplate();
+        Popup popup = picker.Template?.FindName("Popup", picker) as Popup
+            ?? throw new InvalidOperationException(label + " dropdown template was unavailable");
+        Size baseline = new(dialog.ActualWidth, dialog.ActualHeight);
+        bool resized = false;
+        bool IsBaseline(Size size) => Math.Abs(size.Width - baseline.Width) <= 0.5 && Math.Abs(size.Height - baseline.Height) <= 0.5;
+        void TrackSize(object sender, SizeChangedEventArgs args) => resized |= !IsBaseline(args.NewSize);
+
+        dialog.SizeChanged += TrackSize;
+        try
+        {
+            picker.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
+            Pump(650);
+            if (!IsDropdownPresented(picker, popup) || popup.Child is not FrameworkElement surface)
+                throw new InvalidOperationException(label + " dropdown did not present, " + GetDropdownState(picker, popup));
+
+            ScrollViewer viewer = FindVisualDescendants<ScrollViewer>(surface).FirstOrDefault(item =>
+                item.ViewportHeight > 0 && item.ScrollableHeight > 0
+            ) ?? throw new InvalidOperationException(label + " dropdown had no scrollable viewport");
+            double offset = viewer.VerticalOffset;
+            viewer.ScrollToVerticalOffset(offset < viewer.ScrollableHeight / 2 ? viewer.ScrollableHeight : 0);
+            Pump(220);
+            if (Math.Abs(viewer.VerticalOffset - offset) < 0.5)
+                throw new InvalidOperationException(label + " dropdown did not scroll");
+
+            TextBox? search = picker.Template?.FindName("PART_Search", picker) as TextBox;
+            if (Wpf.Ui.Controls.ComboBoxSearch.GetIsEnabled(picker) && (search is null || !IsPopupHitTarget(popup, search)))
+                throw new InvalidOperationException(label + " dropdown search could not receive input");
+
+            picker.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
+            Pump(650);
+            if (!IsDropdownSettled(picker, popup))
+                throw new InvalidOperationException(label + " dropdown did not close, " + GetDropdownState(picker, popup));
+            if (resized || !IsBaseline(new Size(dialog.ActualWidth, dialog.ActualHeight)))
+                throw new InvalidOperationException(label + " dropdown resized its dialog while opening or closing");
+
+            return search;
+        }
+        finally
+        {
+            dialog.SizeChanged -= TrackSize;
+        }
+    }
+
     private static System.Windows.Controls.ComboBox CreateAuditCombo(string prefix, double left, double top)
     {
         System.Windows.Controls.ComboBox combo = new()
@@ -6982,7 +7082,7 @@ internal static class WindowAudit
             if (Voidstrap.Utility.Platform.UsesPortableUi)
             {
                 AuditPortableLaunchAccountMenu(dialog);
-                Emit("launch account selector audit: PASS, portable menu fits, scrolls accounts and closes");
+                Emit("launch account selector audit: PASS, portable menu opens below the selector without resizing, scrolls accounts and closes");
                 return;
             }
 
@@ -7027,7 +7127,7 @@ internal static class WindowAudit
         setAccounts.Invoke(viewModel, [new List<SavedAccount>(), null]);
 
         Wpf.Ui.Controls.Button selector = dialog.AccountSelectorButton;
-        double closedHeight = dialog.LaunchMenuLayout.ActualHeight;
+        Size closedSize = dialog.RenderSize;
         selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
         Border card = dialog.PortableAccountCard;
         if (!PumpUntil(() => card.IsVisible && card.ActualHeight > 0 && IsLaunchAccountMenuBelow(dialog), 4000))
@@ -7035,7 +7135,8 @@ internal static class WindowAudit
         if (!dialog.PortableAccountEmpty.IsVisible || dialog.PortableAccountEmpty.ActualHeight <= 0
             || dialog.PortableAccountScroll.Visibility != Visibility.Collapsed)
             throw new InvalidOperationException("The empty account hint requires scrolling");
-        AssertLaunchAccountBounds(card, dialog.LaunchMenuLayout);
+        if (Window.GetWindow(card)?.Owner != dialog || dialog.RenderSize != closedSize)
+            throw new InvalidOperationException("The portable account menu changed the launcher bounds");
         AssertLaunchAccountBounds(dialog.PortableAccountEmpty, card);
         AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
 
@@ -7046,13 +7147,14 @@ internal static class WindowAudit
         scroll.ScrollToBottom();
         if (!PumpUntil(() => scroll.VerticalOffset > 0, 4000))
             throw new InvalidOperationException("The portable account list did not scroll to its last row");
-        AssertLaunchAccountBounds(card, dialog.LaunchMenuLayout);
+        if (Window.GetWindow(card)?.Owner != dialog || dialog.RenderSize != closedSize)
+            throw new InvalidOperationException("The portable account menu changed the launcher bounds");
         AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
         if (!IsLaunchAccountMenuBelow(dialog))
             throw new InvalidOperationException("The long account list moved away from its selector");
 
         selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
-        if (!PumpUntil(() => dialog.PortableAccountLayer.Visibility == Visibility.Collapsed, 4000))
+        if (!PumpUntil(() => !card.IsVisible, 4000))
             throw new InvalidOperationException("The account selector did not close the portable menu");
         selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
         if (!PumpUntil(() => card.IsVisible, 4000))
@@ -7066,17 +7168,18 @@ internal static class WindowAudit
             RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent,
         };
         card.RaiseEvent(escape);
-        if (!escape.Handled || !PumpUntil(() => dialog.PortableAccountLayer.Visibility == Visibility.Collapsed
-                && Math.Abs(dialog.LaunchMenuLayout.ActualHeight - closedHeight) < 0.5, 4000))
+        if (!escape.Handled || !PumpUntil(() => !card.IsVisible
+                && dialog.RenderSize == closedSize, 4000))
             throw new InvalidOperationException("Escape did not dismiss the portable account menu");
     }
 
     private static bool IsLaunchAccountMenuBelow(LaunchMenuDialog dialog)
     {
-        Point anchor = dialog.AccountSelectorButton.TranslatePoint(
-            new Point(dialog.AccountSelectorButton.ActualWidth, dialog.AccountSelectorButton.ActualHeight), dialog.LaunchMenuLayout);
-        Point menu = dialog.PortableAccountCard.TranslatePoint(new Point(dialog.PortableAccountCard.ActualWidth, 0), dialog.LaunchMenuLayout);
-        return menu.Y >= anchor.Y && Math.Abs(menu.X - anchor.X) < 0.5;
+        FrameworkElement selector = dialog.AccountSelectorButton;
+        Point anchor = selector.PointToScreen(new Point(selector.ActualWidth, selector.ActualHeight));
+        FrameworkElement card = dialog.PortableAccountCard;
+        Point menu = card.PointToScreen(new Point(card.ActualWidth, 0));
+        return menu.Y >= anchor.Y && Math.Abs(menu.X - anchor.X) <= 1;
     }
 
     private static void AssertLaunchAccountBounds(FrameworkElement element, FrameworkElement container)

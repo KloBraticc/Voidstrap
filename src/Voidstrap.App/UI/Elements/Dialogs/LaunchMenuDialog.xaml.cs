@@ -36,12 +36,6 @@ public partial class LaunchMenuDialog : WpfUiWindow
         _viewModel.CloseWindowRequest += OnCloseWindowRequest;
         base.DataContext = _viewModel;
         InitializeComponent();
-        if (Voidstrap.Utility.Platform.UsesPortableUi)
-        {
-            Background = Brushes.Transparent;
-            LauncherBackdrop.CornerRadius = PortableLauncherBackground.CornerRadius;
-            PortableLauncherBackground.Visibility = Visibility.Visible;
-        }
         base.Loaded += OnLoaded;
         base.Closing += OnClosing;
         base.Closed += OnClosed;
@@ -387,8 +381,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
     private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
         if (IsPortableAccountMenuOpen
-            && !new Rect(AccountSelectorButton.RenderSize).Contains(e.GetPosition(AccountSelectorButton))
-            && !new Rect(PortableAccountCard.RenderSize).Contains(e.GetPosition(PortableAccountCard)))
+            && !new Rect(AccountSelectorButton.RenderSize).Contains(e.GetPosition(AccountSelectorButton)))
             ClosePortableAccountMenu();
         if (
             _launchTargetMenu?.IsOpen == true
@@ -406,7 +399,6 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void OnDeactivated(object? sender, EventArgs e)
     {
-        ClosePortableAccountMenu();
         if (
             _launchTargetMenu != null
             && !new Rect(LaunchTargetButton.RenderSize).Contains(Mouse.GetPosition(LaunchTargetButton))

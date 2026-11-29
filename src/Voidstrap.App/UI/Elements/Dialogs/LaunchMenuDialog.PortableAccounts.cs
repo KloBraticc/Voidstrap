@@ -11,10 +11,9 @@ public partial class LaunchMenuDialog
 {
     private const double AccountMenuWidth = 248;
     private const double AccountMenuMaxHeight = 248;
-    private const double AccountMenuInset = 8;
-    private const double AccountMenuGap = 4;
+    private PortableMenuWindow? _portableAccountMenu;
 
-    private bool IsPortableAccountMenuOpen => PortableAccountLayer?.Visibility == Visibility.Visible;
+    private bool IsPortableAccountMenuOpen => _portableAccountMenu != null;
 
     private void TogglePortableAccountMenu()
     {
@@ -28,9 +27,13 @@ public partial class LaunchMenuDialog
 
         if (_launchTargetMenu is { } launchMenu)
             launchMenu.IsOpen = false;
-        PortableAccountLayer.Visibility = Visibility.Visible;
         SetPortableAccountStatus(_viewModel.AccountStatus);
         PopulatePortableAccountRows();
+        PortableAccountContent.Child = null;
+        PortableMenuWindow menu = new(this, AccountSelectorButton, PortableAccountCard, AccountMenuWidth, AccountMenuMaxHeight);
+        _portableAccountMenu = menu;
+        menu.Closed += OnPortableAccountMenuClosed;
+        menu.Show();
         PortableAccountCard.Focus();
     }
 
@@ -60,7 +63,6 @@ public partial class LaunchMenuDialog
         PortableAccountScroll.Visibility = hasRows ? Visibility.Visible : Visibility.Collapsed;
         if (restoreRowFocus)
             PortableAccountCard.Focus();
-        PositionPortableAccountMenu();
     }
 
     private void SetPortableAccountStatus(string status)
@@ -90,46 +92,25 @@ public partial class LaunchMenuDialog
         await _viewModel.SwitchAccountAsync(choice.Account);
     }
 
-    private void PortableAccountLayout_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (IsPortableAccountMenuOpen)
-            PositionPortableAccountMenu();
-    }
-
-    private void PositionPortableAccountMenu()
-    {
-        double width = Math.Min(AccountMenuWidth, LaunchMenuLayout.ActualWidth - 2 * AccountMenuInset);
-        if (width <= 0 || LauncherBackdrop.ActualHeight <= 0)
-            return;
-
-        Rect anchor = AccountSelectorButton.TransformToAncestor(LaunchMenuLayout)
-            .TransformBounds(new Rect(AccountSelectorButton.RenderSize));
-        double top = anchor.Bottom + AccountMenuGap;
-        Rect workArea = Voidstrap.Utility.ScreenMetrics.WorkArea;
-        double heightLimit = workArea.Height > top + AccountMenuInset
-            ? Math.Min(AccountMenuMaxHeight, workArea.Height - top - AccountMenuInset)
-            : AccountMenuMaxHeight;
-        PortableAccountCard.Width = width;
-        PortableAccountCard.MaxHeight = heightLimit;
-        PortableAccountCard.Measure(new Size(width, heightLimit));
-        double requiredHeight = top + PortableAccountCard.DesiredSize.Height + AccountMenuInset;
-        Canvas.SetLeft(PortableAccountCard, Math.Clamp(anchor.Right - width, AccountMenuInset, LaunchMenuLayout.ActualWidth - AccountMenuInset - width));
-        Canvas.SetTop(PortableAccountCard, top);
-        PortableAccountSpace.Height = Math.Max(0, requiredHeight - LauncherBackdrop.ActualHeight);
-        if (workArea.Contains(new Point(Left, Top)) && Top + requiredHeight > workArea.Bottom)
-            Top = Math.Max(workArea.Top, workArea.Bottom - requiredHeight);
-    }
-
     private void ClosePortableAccountMenu(bool restoreFocus = false)
     {
-        if (!IsPortableAccountMenuOpen)
+        if (_portableAccountMenu is not { } menu)
             return;
-        PortableAccountLayer.Visibility = Visibility.Collapsed;
-        PortableAccountSpace.Height = 0;
-        PortableAccountRows.Children.Clear();
-        PortableAccountScroll.ScrollToTop();
+        menu.Close();
         if (restoreFocus)
             AccountSelectorButton.Focus();
+    }
+
+    private void OnPortableAccountMenuClosed(object? sender, EventArgs e)
+    {
+        if (sender is not PortableMenuWindow menu)
+            return;
+        menu.Closed -= OnPortableAccountMenuClosed;
+        _portableAccountMenu = null;
+        menu.Content = null;
+        PortableAccountContent.Child = PortableAccountCard;
+        PortableAccountRows.Children.Clear();
+        PortableAccountScroll.ScrollToTop();
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)

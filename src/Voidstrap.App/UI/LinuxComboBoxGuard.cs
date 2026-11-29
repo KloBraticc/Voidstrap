@@ -113,7 +113,6 @@ public static class LinuxComboBoxGuard
             _attached = false;
             _generation++;
             StopWatchdog();
-            RestoreGrownOwner();
             _box.DropDownOpened -= OnDropDownOpened;
             _box.DropDownClosed -= OnDropDownClosed;
             _box.PreviewKeyDown -= OnPreviewKeyDown;
@@ -182,8 +181,6 @@ public static class LinuxComboBoxGuard
             _logicalRecoveryQueued = false;
             _presented = false;
             BindPopup();
-            if (GrowOwnerBeforeOpen())
-                return;
             FitToWindow();
             RestoreInput();
             EnsureCapture();
@@ -300,115 +297,8 @@ public static class LinuxComboBoxGuard
             return [new CustomPopupPlacement(new Point(-margin.Left, -popupSize.Height - PlacementGap() + margin.Bottom), PopupPrimaryAxis.Vertical)];
         }
 
-        private Window? _grownOwner;
-        private double _grownOwnerMinHeight;
-        private bool _reopenAfterGrow;
-        private DispatcherTimer? _growTimer;
-
-        private bool GrowOwnerBeforeOpen()
-        {
-            if (_grownOwner is not null || _popup is null || Window.GetWindow(_box) is not Window owner
-                || owner.ActualHeight <= 0 || owner.SizeToContent == SizeToContent.Manual)
-                return false;
-
-            Point top;
-            try
-            {
-                top = _box.TranslatePoint(new Point(0, 0), owner);
-            }
-            catch (InvalidOperationException)
-            {
-                return false;
-            }
-
-            if (double.IsNaN(_naturalDropDownHeight))
-                _naturalDropDownHeight = _box.MaxDropDownHeight;
-
-            Thickness margin = SurfaceMargin();
-            double gap = PlacementGap();
-            double below = owner.ActualHeight - top.Y - _box.ActualHeight - gap - margin.Bottom - WindowEdge;
-            double above = top.Y - gap - margin.Top - WindowEdge;
-            double needed = NeededSurfaceHeight();
-            if (below >= needed || above >= needed)
-                return false;
-
-            _grownOwner = owner;
-            _grownOwnerMinHeight = owner.MinHeight;
-            _reopenAfterGrow = true;
-            owner.SizeChanged += OnGrownOwnerSizeChanged;
-            _growTimer = new DispatcherTimer(DispatcherPriority.Background, _box.Dispatcher)
-            {
-                Interval = PresentationTimeout
-            };
-            _growTimer.Tick += OnGrowTimer;
-            _growTimer.Start();
-            owner.MinHeight = owner.ActualHeight + (needed - below);
-            _ = _box.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(CloseForGrow));
-            return true;
-        }
-
-        private void CloseForGrow()
-        {
-            if (_attached && _reopenAfterGrow && _box.IsDropDownOpen)
-                _box.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
-        }
-
-        private void OnGrownOwnerSizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            if (_reopenAfterGrow)
-                _ = _box.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(ReopenAfterGrow));
-        }
-
-        private void OnGrowTimer(object? sender, EventArgs e)
-        {
-            ReopenAfterGrow();
-        }
-
-        private void ReopenAfterGrow()
-        {
-            StopGrowTimer();
-            if (!_reopenAfterGrow)
-                return;
-
-            _reopenAfterGrow = false;
-            if (_attached && CanPresent())
-                _box.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
-            else
-                RestoreGrownOwner();
-        }
-
-        private void StopGrowTimer()
-        {
-            if (_growTimer is null)
-                return;
-            _growTimer.Stop();
-            _growTimer.Tick -= OnGrowTimer;
-            _growTimer = null;
-        }
-
-        private void RestoreGrownOwner()
-        {
-            _reopenAfterGrow = false;
-            StopGrowTimer();
-            if (_grownOwner is null)
-                return;
-            _grownOwner.SizeChanged -= OnGrownOwnerSizeChanged;
-            _grownOwner.MinHeight = _grownOwnerMinHeight;
-            _grownOwner = null;
-        }
-
         private void OnDropDownClosed(object? sender, EventArgs e)
         {
-            if (_reopenAfterGrow)
-            {
-                _requestedOpen = false;
-                _presented = false;
-                _generation++;
-                StopWatchdog();
-                return;
-            }
-
-            RestoreGrownOwner();
             if (_requestedOpen
                 && !_closeRequested
                 && _popup is { IsOpen: false }
