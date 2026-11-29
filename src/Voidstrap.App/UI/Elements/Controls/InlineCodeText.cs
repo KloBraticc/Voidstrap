@@ -26,8 +26,14 @@ public static partial class InlineCodeText
     {
         if (d is not TextBlock block)
             return;
-        block.Inlines.Clear();
         string text = e.NewValue as string ?? string.Empty;
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+        {
+            block.SetCurrentValue(TextBlock.TextProperty, text);
+            return;
+        }
+
+        block.Inlines.Clear();
         int index = 0;
         foreach (Match match in CodeTerms().Matches(text))
         {
