@@ -286,9 +286,11 @@ public partial class SessionDock
         CornerRadius radius = new(ExperienceCardRadius);
         Image artworkImage = CreateArtworkImage();
         Border artwork = new() { CornerRadius = radius, ClipToBounds = true, Child = artworkImage };
+        artwork.SizeChanged += (_, e) => FitArtworkImage(artwork, e.NewSize);
         Grid content = new();
         content.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(26, 31, 44)), CornerRadius = radius });
         content.Children.Add(artwork);
+        AddArtworkCornerMasks(content);
         content.Children.Add(new Border { Background = (Brush)FindResource("GameCardShade"), CornerRadius = radius });
         Image icon = new()
         {
@@ -403,18 +405,53 @@ public partial class SessionDock
             card.Icon.Source = image;
         if (cover || !card.HasCover)
         {
-            card.ArtworkImage = CreateArtworkImage(image);
+            card.ArtworkImage = CreateArtworkImage(image, card.Artwork.ActualWidth, card.Artwork.ActualHeight);
             card.Artwork.Child = card.ArtworkImage;
             card.HasCover = cover;
         }
     }
 
-    private static Image CreateArtworkImage(ImageSource? source = null)
+    private static Image CreateArtworkImage(ImageSource? source = null, double width = double.NaN, double height = double.NaN)
     {
-        Image image = new() { Source = source, Stretch = Stretch.UniformToFill, IsHitTestVisible = false };
-        image.SizeChanged += (_, e) =>
-            image.Clip = new RectangleGeometry(new Rect(new Point(), e.NewSize), ExperienceCardRadius, ExperienceCardRadius);
-        return image;
+        return new Image
+        {
+            Source = source,
+            Width = width,
+            Height = height,
+            Stretch = Stretch.UniformToFill,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+            IsHitTestVisible = false,
+        };
+    }
+
+    private static void FitArtworkImage(Border artwork, Size size)
+    {
+        if (artwork.Child is Image image)
+        {
+            image.Width = size.Width;
+            image.Height = size.Height;
+        }
+    }
+
+    private static void AddArtworkCornerMasks(Grid content)
+    {
+        SolidColorBrush fill = new(Color.FromRgb(26, 31, 44));
+        content.Children.Add(CornerMask(new CornerRadius(0, 0, ExperienceCardRadius, 0), HorizontalAlignment.Left, VerticalAlignment.Top));
+        content.Children.Add(CornerMask(new CornerRadius(0, 0, 0, ExperienceCardRadius), HorizontalAlignment.Right, VerticalAlignment.Top));
+        content.Children.Add(CornerMask(new CornerRadius(0, ExperienceCardRadius, 0, 0), HorizontalAlignment.Left, VerticalAlignment.Bottom));
+        content.Children.Add(CornerMask(new CornerRadius(ExperienceCardRadius, 0, 0, 0), HorizontalAlignment.Right, VerticalAlignment.Bottom));
+
+        Border CornerMask(CornerRadius corner, HorizontalAlignment horizontal, VerticalAlignment vertical) => new()
+        {
+            Width = ExperienceCardRadius,
+            Height = ExperienceCardRadius,
+            Background = fill,
+            CornerRadius = corner,
+            HorizontalAlignment = horizontal,
+            VerticalAlignment = vertical,
+            IsHitTestVisible = false,
+        };
     }
 
     private void SizeExperienceCard(ExperienceCard card, bool sideways)

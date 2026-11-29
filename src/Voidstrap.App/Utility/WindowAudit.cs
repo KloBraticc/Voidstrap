@@ -4442,9 +4442,13 @@ internal static class WindowAudit
             update.Invoke(null, [card, MakeDockArtwork(1), true]);
             string coverState = string.Empty;
             bool cover = PumpUntil(() => DockArtworkPresented(dock, pixels, 1, out coverState), 3000);
-            Emit(fallback && cover
-                ? "session dock artwork audit: PASS, fallback and cover pixels presented"
-                : $"session dock artwork audit: FAIL, fallback {fallback} ({fallbackState}), cover {cover} ({coverState}), UI {DescribeDockArtworkFixture(dock, card)}");
+            string cornerState = string.Empty;
+            bool rounded = PumpUntil(() => DockArtworkCornersClipped(dock, card, pixels, out cornerState), 3000);
+            string sizeState = string.Empty;
+            bool sized = PumpUntil(() => DockArtworkSizeMatches(dock, card, out sizeState), 3000);
+            Emit(fallback && cover && rounded && sized
+                ? "session dock artwork audit: PASS, fallback, cover, rounded corners, and image sizing"
+                : $"session dock artwork audit: FAIL, fallback {fallback} ({fallbackState}), cover {cover} ({coverState}), rounded {rounded} ({cornerState}), sizing {sized} ({sizeState}), UI {DescribeDockArtworkFixture(dock, card)}");
         }
         finally
         {
@@ -4492,6 +4496,38 @@ internal static class WindowAudit
         }
         state = $"{width}x{height}, {matching} saturated pixels, max {maxExpected}";
         return matching >= 5000;
+    }
+
+    private static bool DockArtworkCornersClipped(Window dock, object card, byte[] pixels, out string state)
+    {
+        nint handle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(dock.Title);
+        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureWindowBgra32(handle, pixels, out int width, out int height))
+        {
+            state = $"capture failed, handle 0x{handle:X}";
+            return false;
+        }
+
+        Border artwork = (Border)card.GetType().GetProperty("Artwork")!.GetValue(card)!;
+        Point origin = dock.PointFromScreen(artwork.PointToScreen(new Point()));
+        int left = Math.Clamp((int)Math.Round(origin.X), 0, width - 1);
+        int top = Math.Clamp((int)Math.Round(origin.Y), 0, height - 1);
+        int right = Math.Clamp(left + (int)Math.Ceiling(artwork.ActualWidth) - 3, 0, width - 1);
+        const int cornerRadius = 14;
+        int inset = Math.Max(2, (int)Math.Ceiling(cornerRadius * 0.35));
+        int topLeft = pixels[((top + inset) * width + left + inset) * 4 + 1];
+        int topRight = pixels[((top + inset) * width + right - inset) * 4 + 1];
+        state = $"top corner green {topLeft}/{topRight}";
+        return topLeft < 100 && topRight < 100;
+    }
+
+    private static bool DockArtworkSizeMatches(Window dock, object card, out string state)
+    {
+        Border artwork = (Border)card.GetType().GetProperty("Artwork")!.GetValue(card)!;
+        Image image = (Image)card.GetType().GetProperty("ArtworkImage")!.GetValue(card)!;
+        double widthDifference = Math.Abs(artwork.ActualWidth - image.Width);
+        double heightDifference = Math.Abs(artwork.ActualHeight - image.Height);
+        state = $"art {artwork.ActualWidth:0.0}x{artwork.ActualHeight:0.0}, image {image.Width:0.0}x{image.Height:0.0}";
+        return dock.IsLoaded && widthDifference <= 1 && heightDifference <= 1;
     }
 
     private static void AuditLinuxSessionDock()
