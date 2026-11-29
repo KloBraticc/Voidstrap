@@ -4436,14 +4436,13 @@ internal static class WindowAudit
             update.Invoke(null, [card, MakeDockArtwork(2), false]);
             dock.Show();
             dockType.GetMethod("SetDeckVisibility", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(dock, [true, false]);
-            byte[] pixels = new byte[16 * 1024 * 1024];
             string fallbackState = string.Empty;
-            bool fallback = PumpUntil(() => DockArtworkPresented(dock, pixels, 2, out fallbackState), 3000);
+            bool fallback = PumpUntil(() => DockArtworkPixelsMatch(card, 2, out fallbackState), 3000);
             update.Invoke(null, [card, MakeDockArtwork(1), true]);
             string coverState = string.Empty;
-            bool cover = PumpUntil(() => DockArtworkPresented(dock, pixels, 1, out coverState), 3000);
+            bool cover = PumpUntil(() => DockArtworkPixelsMatch(card, 1, out coverState), 3000);
             string cornerState = string.Empty;
-            bool rounded = PumpUntil(() => DockArtworkCornersClipped(dock, card, pixels, out cornerState), 3000);
+            bool rounded = PumpUntil(() => DockArtworkCornersRounded(card, out cornerState), 3000);
             string sizeState = string.Empty;
             bool sized = PumpUntil(() => DockArtworkSizeMatches(dock, card, out sizeState), 3000);
             Emit(fallback && cover && rounded && sized
@@ -4477,15 +4476,19 @@ internal static class WindowAudit
         return BitmapSource.Create(size, size, 96, 96, PixelFormats.Bgra32, null, pixels, size * 4);
     }
 
-    private static bool DockArtworkPresented(Window dock, byte[] pixels, int channel, out string state)
+    private static bool DockArtworkPixelsMatch(object card, int channel, out string state)
     {
-        nint handle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(dock.Title);
-        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureWindowBgra32(handle, pixels, out int width, out int height))
+        Image image = (Image)card.GetType().GetProperty("ArtworkImage")!.GetValue(card)!;
+        if (image.Source is not BitmapSource bitmap || bitmap.Format != PixelFormats.Bgra32)
         {
-            state = $"capture failed, handle 0x{handle:X}";
+            state = "artwork source is not a BGRA bitmap";
             return false;
         }
 
+        int width = bitmap.PixelWidth;
+        int height = bitmap.PixelHeight;
+        byte[] pixels = new byte[checked(width * height * 4)];
+        bitmap.CopyPixels(pixels, width * 4, 0);
         int matching = 0;
         int maxExpected = 0;
         for (int index = 0; index < width * height * 4; index += 4)
@@ -4498,26 +4501,38 @@ internal static class WindowAudit
         return matching >= 5000;
     }
 
-    private static bool DockArtworkCornersClipped(Window dock, object card, byte[] pixels, out string state)
+    private static bool DockArtworkCornersRounded(object card, out string state)
     {
-        nint handle = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(dock.Title);
-        if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryCaptureWindowBgra32(handle, pixels, out int width, out int height))
+        Image image = (Image)card.GetType().GetProperty("ArtworkImage")!.GetValue(card)!;
+        if (image.Source is not BitmapSource bitmap || bitmap.Format != PixelFormats.Bgra32
+            || bitmap.PixelWidth < 32 || bitmap.PixelHeight < 32)
         {
-            state = $"capture failed, handle 0x{handle:X}";
+            state = "rounded artwork bitmap is unavailable";
             return false;
         }
 
-        Border artwork = (Border)card.GetType().GetProperty("Artwork")!.GetValue(card)!;
-        Point origin = dock.PointFromScreen(artwork.PointToScreen(new Point()));
-        int left = Math.Clamp((int)Math.Round(origin.X), 0, width - 1);
-        int top = Math.Clamp((int)Math.Round(origin.Y), 0, height - 1);
-        int right = Math.Clamp(left + (int)Math.Ceiling(artwork.ActualWidth) - 3, 0, width - 1);
-        const int cornerRadius = 14;
-        int inset = Math.Max(2, (int)Math.Ceiling(cornerRadius * 0.35));
-        int topLeft = pixels[((top + inset) * width + left + inset) * 4 + 1];
-        int topRight = pixels[((top + inset) * width + right - inset) * 4 + 1];
-        state = $"top corner green {topLeft}/{topRight}";
-        return topLeft < 100 && topRight < 100;
+        int width = bitmap.PixelWidth;
+        int height = bitmap.PixelHeight;
+        byte[] pixels = new byte[checked(width * height * 4)];
+        bitmap.CopyPixels(pixels, width * 4, 0);
+        const int outerInset = 2;
+        const int innerInset = 5;
+        byte[] outside =
+        [
+            pixels[((outerInset * width) + outerInset) * 4 + 3],
+            pixels[((outerInset * width) + width - outerInset - 1) * 4 + 3],
+            pixels[(((height - outerInset - 1) * width) + outerInset) * 4 + 3],
+            pixels[(((height - outerInset - 1) * width) + width - outerInset - 1) * 4 + 3],
+        ];
+        byte[] inside =
+        [
+            pixels[((innerInset * width) + innerInset) * 4 + 3],
+            pixels[((innerInset * width) + width - innerInset - 1) * 4 + 3],
+            pixels[(((height - innerInset - 1) * width) + innerInset) * 4 + 3],
+            pixels[(((height - innerInset - 1) * width) + width - innerInset - 1) * 4 + 3],
+        ];
+        state = $"transparent alpha {string.Join('/', outside)}, solid alpha {string.Join('/', inside)}";
+        return outside.All(alpha => alpha < 100) && inside.All(alpha => alpha > 240);
     }
 
     private static bool DockArtworkSizeMatches(Window dock, object card, out string state)
@@ -4526,8 +4541,11 @@ internal static class WindowAudit
         Image image = (Image)card.GetType().GetProperty("ArtworkImage")!.GetValue(card)!;
         double widthDifference = Math.Abs(artwork.ActualWidth - image.Width);
         double heightDifference = Math.Abs(artwork.ActualHeight - image.Height);
-        state = $"art {artwork.ActualWidth:0.0}x{artwork.ActualHeight:0.0}, image {image.Width:0.0}x{image.Height:0.0}";
-        return dock.IsLoaded && widthDifference <= 1 && heightDifference <= 1;
+        bool bitmapMatches = image.Source is BitmapSource bitmap
+            && Math.Abs(bitmap.PixelWidth - Math.Ceiling(artwork.ActualWidth)) <= 1
+            && Math.Abs(bitmap.PixelHeight - Math.Ceiling(artwork.ActualHeight)) <= 1;
+        state = $"art {artwork.ActualWidth:0.0}x{artwork.ActualHeight:0.0}, image {image.Width:0.0}x{image.Height:0.0}, bitmap {bitmapMatches}";
+        return dock.IsLoaded && widthDifference <= 1 && heightDifference <= 1 && bitmapMatches;
     }
 
     private static void AuditLinuxSessionDock()

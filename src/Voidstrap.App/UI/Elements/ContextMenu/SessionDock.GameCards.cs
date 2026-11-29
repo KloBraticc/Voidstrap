@@ -286,11 +286,10 @@ public partial class SessionDock
         CornerRadius radius = new(ExperienceCardRadius);
         Image artworkImage = CreateArtworkImage();
         Border artwork = new() { CornerRadius = radius, ClipToBounds = true, Child = artworkImage };
-        artwork.SizeChanged += (_, e) => FitArtworkImage(artwork, e.NewSize);
+        artwork.SizeChanged += (_, e) => UpdateArtworkImage(artwork, e.NewSize);
         Grid content = new();
         content.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(26, 31, 44)), CornerRadius = radius });
         content.Children.Add(artwork);
-        AddArtworkCornerMasks(content);
         content.Children.Add(new Border { Background = (Brush)FindResource("GameCardShade"), CornerRadius = radius });
         Image icon = new()
         {
@@ -405,7 +404,16 @@ public partial class SessionDock
             card.Icon.Source = image;
         if (cover || !card.HasCover)
         {
-            card.ArtworkImage = CreateArtworkImage(image, card.Artwork.ActualWidth, card.Artwork.ActualHeight);
+            card.Artwork.Tag = image;
+            card.ArtworkImage = CreateArtworkImage(
+                PrepareArtworkImage(image, card.Artwork.ActualWidth, card.Artwork.ActualHeight),
+                card.Artwork.ActualWidth,
+                card.Artwork.ActualHeight);
+            if (Voidstrap.Utility.Platform.IsWindows && card.Artwork.ActualWidth > 0 && card.Artwork.ActualHeight > 0)
+                card.ArtworkImage.Clip = new RectangleGeometry(
+                    new Rect(new Point(), new Size(card.Artwork.ActualWidth, card.Artwork.ActualHeight)),
+                    ExperienceCardRadius,
+                    ExperienceCardRadius);
             card.Artwork.Child = card.ArtworkImage;
             card.HasCover = cover;
         }
@@ -425,33 +433,71 @@ public partial class SessionDock
         };
     }
 
-    private static void FitArtworkImage(Border artwork, Size size)
+    private static void UpdateArtworkImage(Border artwork, Size size)
     {
         if (artwork.Child is Image image)
         {
             image.Width = size.Width;
             image.Height = size.Height;
+            if (Voidstrap.Utility.Platform.UsesPortableUi && artwork.Tag is ImageSource source)
+                image.Source = PrepareArtworkImage(source, size.Width, size.Height);
+            else if (Voidstrap.Utility.Platform.IsWindows)
+                image.Clip = new RectangleGeometry(new Rect(new Point(), size), ExperienceCardRadius, ExperienceCardRadius);
         }
     }
 
-    private static void AddArtworkCornerMasks(Grid content)
+    private static ImageSource PrepareArtworkImage(ImageSource source, double width, double height)
     {
-        SolidColorBrush fill = new(Color.FromRgb(26, 31, 44));
-        content.Children.Add(CornerMask(new CornerRadius(0, 0, ExperienceCardRadius, 0), HorizontalAlignment.Left, VerticalAlignment.Top));
-        content.Children.Add(CornerMask(new CornerRadius(0, 0, 0, ExperienceCardRadius), HorizontalAlignment.Right, VerticalAlignment.Top));
-        content.Children.Add(CornerMask(new CornerRadius(0, ExperienceCardRadius, 0, 0), HorizontalAlignment.Left, VerticalAlignment.Bottom));
-        content.Children.Add(CornerMask(new CornerRadius(ExperienceCardRadius, 0, 0, 0), HorizontalAlignment.Right, VerticalAlignment.Bottom));
+        if (Voidstrap.Utility.Platform.IsWindows || source is not BitmapSource bitmap || bitmap.Format != PixelFormats.Bgra32
+            || bitmap.PixelWidth <= 0 || bitmap.PixelHeight <= 0 || width <= 0 || height <= 0)
+            return source;
 
-        Border CornerMask(CornerRadius corner, HorizontalAlignment horizontal, VerticalAlignment vertical) => new()
+        int targetWidth = Math.Clamp((int)Math.Ceiling(width), 1, 2048);
+        int targetHeight = Math.Clamp((int)Math.Ceiling(height), 1, 2048);
+        int sourceWidth = bitmap.PixelWidth;
+        int sourceHeight = bitmap.PixelHeight;
+        byte[] sourcePixels = new byte[checked(sourceWidth * sourceHeight * 4)];
+        bitmap.CopyPixels(sourcePixels, sourceWidth * 4, 0);
+        byte[] targetPixels = new byte[checked(targetWidth * targetHeight * 4)];
+        double scale = Math.Max((double)targetWidth / sourceWidth, (double)targetHeight / sourceHeight);
+        double cropX = (sourceWidth - targetWidth / scale) / 2;
+        double cropY = (sourceHeight - targetHeight / scale) / 2;
+        double radius = Math.Min(ExperienceCardRadius, Math.Min(targetWidth, targetHeight) / 2d);
+        for (int y = 0; y < targetHeight; y++)
         {
-            Width = ExperienceCardRadius,
-            Height = ExperienceCardRadius,
-            Background = fill,
-            CornerRadius = corner,
-            HorizontalAlignment = horizontal,
-            VerticalAlignment = vertical,
-            IsHitTestVisible = false,
-        };
+            double sourceY = Math.Clamp(cropY + (y + 0.5) / scale - 0.5, 0, sourceHeight - 1);
+            int top = (int)sourceY;
+            int bottom = Math.Min(top + 1, sourceHeight - 1);
+            double vertical = sourceY - top;
+            double dy = y + 0.5 < radius ? radius - (y + 0.5)
+                : y + 0.5 > targetHeight - radius ? y + 0.5 - (targetHeight - radius) : 0;
+            for (int x = 0; x < targetWidth; x++)
+            {
+                double sourceX = Math.Clamp(cropX + (x + 0.5) / scale - 0.5, 0, sourceWidth - 1);
+                int left = (int)sourceX;
+                int right = Math.Min(left + 1, sourceWidth - 1);
+                double horizontal = sourceX - left;
+                double dx = x + 0.5 < radius ? radius - (x + 0.5)
+                    : x + 0.5 > targetWidth - radius ? x + 0.5 - (targetWidth - radius) : 0;
+                double coverage = Math.Clamp(radius + 0.5 - Math.Sqrt(dx * dx + dy * dy), 0, 1);
+                int output = (y * targetWidth + x) * 4;
+                int topLeft = (top * sourceWidth + left) * 4;
+                int topRight = (top * sourceWidth + right) * 4;
+                int bottomLeft = (bottom * sourceWidth + left) * 4;
+                int bottomRight = (bottom * sourceWidth + right) * 4;
+                for (int channel = 0; channel < 4; channel++)
+                {
+                    double upper = sourcePixels[topLeft + channel] * (1 - horizontal) + sourcePixels[topRight + channel] * horizontal;
+                    double lower = sourcePixels[bottomLeft + channel] * (1 - horizontal) + sourcePixels[bottomRight + channel] * horizontal;
+                    double value = upper * (1 - vertical) + lower * vertical;
+                    targetPixels[output + channel] = (byte)Math.Clamp((int)Math.Round(value * (channel == 3 ? coverage : 1)), 0, 255);
+                }
+            }
+        }
+
+        BitmapSource rounded = BitmapSource.Create(targetWidth, targetHeight, 96, 96, PixelFormats.Bgra32, null, targetPixels, targetWidth * 4);
+        rounded.Freeze();
+        return rounded;
     }
 
     private void SizeExperienceCard(ExperienceCard card, bool sideways)
