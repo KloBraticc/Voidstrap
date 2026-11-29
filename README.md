@@ -584,8 +584,9 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 This section is mostly for Roblox support in case they need to reach out to me.
 
 * **Discord:** `livlyyyy`
+* **GitHub:** [KloBraticc/Voidstrap](https://github.com/KloBraticc/Voidstrap) (issues or direct GitHub contact)
 
-I do not like being contacted through Gmail. If you have my email, please do not contact me there as I will not respond about 80% of the time. I only handle contact through Discord. If you are a Roblox developer, please verify with proof that you are one or else I will not accept the message.
+I do not like being contacted through Gmail. If you have my email, please do not contact me there as I will not respond about 80% of the time. I only handle contact through Discord or GitHub. If you are a Roblox developer, please verify with proof that you are one or else I will not accept the message.
 
 ## License
 
