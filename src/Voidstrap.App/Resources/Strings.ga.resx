@@ -646,7 +646,7 @@ Cliceáil le haghaidh tuilleadh eolais</value>
     <value>Cóipeáil inneachar an loga</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Tharla eisceacht agus Bloxstrap/Voidstrapá rith</value>
+    <value>Tharla eisceacht agus Corestrap/Voidstrapá rith</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Seiceáil an [Voidstrap Vicí]({0}) ar dtús le fáil amach an bhfuil aghaidh tugtha ar an bhfadhb seo cheana féin le réiteach.
@@ -808,7 +808,7 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
     <value>Cód</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Seo iad na daoine a chuir go mór le Bloxstrap/Voidstrap, rud a chuidigh leis an méid atá ann.</value>
+    <value>Seo iad na daoine a chuir go mór le Corestrap/Voidstrap, rud a chuidigh leis an méid atá ann.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Smaointe Gné</value>
@@ -817,7 +817,7 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
     <value>Buíochas Speisialta</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Forc Bloxstrap.</value>
+    <value>Forc Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord freastalaí</value>
@@ -5889,7 +5889,7 @@ Cad ba mhaith leat a dhéanamh?</value>
     <value>Múch gach rud</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Forc Bloxstrap simplí fós chun cinn.</value>
+    <value>Forc Corestrap simplí fós chun cinn.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Go raibh maith agat, Erik</value>

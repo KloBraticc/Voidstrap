@@ -5976,7 +5976,7 @@ Que souhaitez-vous faire ?</value>
     <value>Tout désactiver</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Un fork de Bloxstrap simple mais avancé.</value>
+    <value>Un fork de Corestrap simple mais avancé.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Merci, Erik</value>

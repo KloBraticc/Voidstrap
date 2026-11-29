@@ -6046,7 +6046,7 @@ Mitä haluat tehdä?</value>
     <value>Poista kaikki käytöstä</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Yksinkertainen mutta edistynyt Bloxstrap-haara.</value>
+    <value>Yksinkertainen mutta edistynyt Corestrap-haara.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Kiitos, Erik</value>

@@ -646,7 +646,7 @@ Lisateabe saamiseks klõpsake</value>
     <value>Kopeeri logi sisu</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapkäitamisel ilmnes erand</value>
+    <value>Corestrap/Voidstrapkäitamisel ilmnes erand</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Kontrollige esmalt [Voidstrap Wiki]({0}), et näha, kas see probleem on juba lahendusega lahendatud.
@@ -808,7 +808,7 @@ Kas soovite oma praegu installitud versiooni uuendada?</value>
     <value>Kood</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Need on inimesed, kes on andnud märkimisväärse panuse Bloxstrapi/Voidstrap-sse, aidates seda teha selliseks, nagu see on.</value>
+    <value>Need on inimesed, kes on andnud märkimisväärse panuse Corestrapi/Voidstrap-sse, aidates seda teha selliseks, nagu see on.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Funktsiooniideed</value>
@@ -817,7 +817,7 @@ Kas soovite oma praegu installitud versiooni uuendada?</value>
     <value>Eriline tänu</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap kahvel.</value>
+    <value>Corestrap kahvel.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -5889,7 +5889,7 @@ Mida sa teha tahaksid?</value>
     <value>Lülitage kõik välja</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Lihtne, kuid täiustatud Bloxstrap kahvel.</value>
+    <value>Lihtne, kuid täiustatud Corestrap kahvel.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Aitäh, Erik</value>

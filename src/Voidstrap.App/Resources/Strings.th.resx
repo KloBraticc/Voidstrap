@@ -6052,7 +6052,7 @@ Roblox จะถูกดาวน์โหลดเมื่อคุณเป�
     <value>ปิดทั้งหมด</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ฟอร์กของ Bloxstrap ที่เรียบง่ายแต่ล้ำหน้า</value>
+    <value>ฟอร์กของ Corestrap ที่เรียบง่ายแต่ล้ำหน้า</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ขอบคุณ Erik</value>

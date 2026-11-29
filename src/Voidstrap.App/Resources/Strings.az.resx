@@ -646,7 +646,7 @@ Windows sizdən növbəti sertifikatın silinməsini təsdiqləməyinizi xahiş 
     <value>Jurnal məzmununu kopyalayın</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapişlədərkən istisna baş verdi</value>
+    <value>Corestrap/Voidstrapişlədərkən istisna baş verdi</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Bu problemin artıq həll yolu ilə həll edilib-edilmədiyini görmək üçün əvvəlcə [Voidstrap Wiki]({0})-ni yoxlayın.
@@ -808,7 +808,7 @@ Hazırda quraşdırılmış versiyanızı təkmilləşdirmək istərdinizmi?</va
     <value>Kod</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Bunlar Bloxstrap/Voidstrap-ə nəzərəçarpacaq töhfələr vermiş, onu olduğu kimi etməyə kömək edən insanlardır.</value>
+    <value>Bunlar Corestrap/Voidstrap-ə nəzərəçarpacaq töhfələr vermiş, onu olduğu kimi etməyə kömək edən insanlardır.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Xüsusiyyət ideyaları</value>
@@ -817,7 +817,7 @@ Hazırda quraşdırılmış versiyanızı təkmilləşdirmək istərdinizmi?</va
     <value>Xüsusi Təşəkkürlər</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap çəngəl.</value>
+    <value>Corestrap çəngəl.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -5889,7 +5889,7 @@ Nə etmək istərdiniz?</value>
     <value>Hər şeyi söndürün</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Sadə, lakin inkişaf etmiş Bloxstrap çəngəl.</value>
+    <value>Sadə, lakin inkişaf etmiş Corestrap çəngəl.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Təşəkkür edirəm, Erik</value>

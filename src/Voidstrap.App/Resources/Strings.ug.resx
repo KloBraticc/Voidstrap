@@ -646,7 +646,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>خاتىرە مەزمۇنىنى كۆچۈرۈڭ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap /Voidstrapنى ئىجرا قىلىۋاتقاندا بۇنىڭ سىرتىدا</value>
+    <value>Corestrap /Voidstrapنى ئىجرا قىلىۋاتقاندا بۇنىڭ سىرتىدا</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ئالدى بىلەن [Voidstrap Wiki] ({0}) نى تەكشۈرۈپ ، بۇ مەسىلىنىڭ ئاللىقاچان ھەل قىلىنغان-قىلىنمىغانلىقىنى تەكشۈرۈڭ.
@@ -808,7 +808,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>كود</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>بۇلار Bloxstrap /Voidstrapغا كۆرۈنەرلىك تۆھپە قوشقان ، ئۇنىڭ قانداق بولۇشىغا ياردەم قىلغان كىشىلەر.</value>
+    <value>بۇلار Corestrap /Voidstrapغا كۆرۈنەرلىك تۆھپە قوشقان ، ئۇنىڭ قانداق بولۇشىغا ياردەم قىلغان كىشىلەر.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ئىقتىدار پىكىرلىرى</value>
@@ -817,7 +817,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>ئالاھىدە رەھمەت</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap Fork.</value>
+    <value>Corestrap Fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord مۇلازىمېتىرى</value>
@@ -5889,7 +5889,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>ھەممىنى ئېتىۋېتىڭ</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ئاددىي ئەمما ئىلغار Bloxstrap چاتقۇچ.</value>
+    <value>ئاددىي ئەمما ئىلغار Corestrap چاتقۇچ.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>رەھمەت ، ئېرىك</value>

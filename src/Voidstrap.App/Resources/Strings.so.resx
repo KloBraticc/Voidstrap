@@ -646,7 +646,7 @@ Guji macluumaad dheeraad ah</value>
     <value>Koobi waxa ku jira log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Ka reeban ayaa dhacay markii uu socday Bloxstrap/Voidstrap</value>
+    <value>Ka reeban ayaa dhacay markii uu socday Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Hubi [Voidstrap Wiki]({0}) marka hore si aad u aragto in dhibkan mar hore wax lagaga qabtay hagaajin.
@@ -808,7 +808,7 @@ Ma jeclaan lahayd inaad cusboonaysiiso noocaaga hadda lagu rakibay?</value>
     <value>Koodhka</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Kuwani waa dadka wax ku darsaday Bloxstrap/Voidstrap, iyaga oo ka caawinaya in ay ka dhigaan waxa ay tahay.</value>
+    <value>Kuwani waa dadka wax ku darsaday Corestrap/Voidstrap, iyaga oo ka caawinaya in ay ka dhigaan waxa ay tahay.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Fikradaha muuqaalka</value>
@@ -5889,7 +5889,7 @@ Maxaad jeclaan lahayd inaad samayso?</value>
     <value>Wax walba demi</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Fargeeto Bloxstrap fudud oo horumarsan.</value>
+    <value>Fargeeto Corestrap fudud oo horumarsan.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Waad ku mahadsan tahay, Erik</value>

@@ -646,7 +646,7 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
     <value>ಲಾಗ್ ವಿಷಯಗಳನ್ನು ನಕಲಿಸಿ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಒಂದು ವಿನಾಯಿತಿ ಸಂಭವಿಸಿದೆ</value>
+    <value>Corestrap/Voidstrapಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಒಂದು ವಿನಾಯಿತಿ ಸಂಭವಿಸಿದೆ</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ಈ ಸಮಸ್ಯೆಯನ್ನು ಈಗಾಗಲೇ ಪರಿಹಾರದೊಂದಿಗೆ ಪರಿಹರಿಸಲಾಗಿದೆಯೇ ಎಂದು ನೋಡಲು ಮೊದಲು [Voidstrap Wiki]({0}) ಅನ್ನು ಪರಿಶೀಲಿಸಿ.
@@ -808,7 +808,7 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
     <value>ಕೋಡ್</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ಈ ಜನರು Bloxstrap/Voidstrapಗೆ ಗಮನಾರ್ಹ ಕೊಡುಗೆಗಳನ್ನು ನೀಡಿದ್ದಾರೆ, ಅದು ಏನೆಂದು ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.</value>
+    <value>ಈ ಜನರು Corestrap/Voidstrapಗೆ ಗಮನಾರ್ಹ ಕೊಡುಗೆಗಳನ್ನು ನೀಡಿದ್ದಾರೆ, ಅದು ಏನೆಂದು ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ವೈಶಿಷ್ಟ್ಯ ಕಲ್ಪನೆಗಳು</value>
@@ -5889,7 +5889,7 @@ Roblox ಅನ್ನು ನೀವು ಮೊದಲ ಬಾರಿಗೆVoidstrap ಮ
     <value>ಎಲ್ಲವನ್ನೂ ಆಫ್ ಮಾಡಿ</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ಸರಳವಾದ ಇನ್ನೂ ಮುಂದುವರಿದ Bloxstrap ಫೋರ್ಕ್.</value>
+    <value>ಸರಳವಾದ ಇನ್ನೂ ಮುಂದುವರಿದ Corestrap ಫೋರ್ಕ್.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ಧನ್ಯವಾದಗಳು, ಎರಿಕ್</value>

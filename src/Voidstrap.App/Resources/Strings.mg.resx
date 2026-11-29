@@ -646,7 +646,7 @@ Tsindrio raha mila fanazavana fanampiny</value>
     <value>Adikao ny votoatin'ny log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Nisy maningana nitranga nandritra ny fampandehanana ny Bloxstrap/Voidstrap</value>
+    <value>Nisy maningana nitranga nandritra ny fampandehanana ny Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Jereo aloha ny [Voidstrap Wiki]({0}) raha toa ka efa voavaha tamin'ny famahana ity olana ity.
@@ -808,7 +808,7 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
     <value>fehezan-dalàna</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ireo no olona nandray anjara lehibe tamin'ny Bloxstrap/Voidstrap, nanampy tamin'ny fanatanterahana izany.</value>
+    <value>Ireo no olona nandray anjara lehibe tamin'ny Corestrap/Voidstrap, nanampy tamin'ny fanatanterahana izany.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Hevitra mampiavaka</value>
@@ -817,7 +817,7 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
     <value>Misaotra manokana</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Bloxstrap Fork.</value>
+    <value>A Corestrap Fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord mpizara</value>
@@ -5889,7 +5889,7 @@ Inona no tianao hatao?</value>
     <value>Vonoy ny zava-drehetra</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Fork Bloxstrap tsotra nefa mandroso.</value>
+    <value>Fork Corestrap tsotra nefa mandroso.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Misaotra anao, Erik</value>

@@ -646,7 +646,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>נאָכמאַכן קלאָץ אינהאַלט</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>אַ ויסנעם איז פארגעקומען בשעת פליסנדיק Bloxstrap/Voidstrap</value>
+    <value>אַ ויסנעם איז פארגעקומען בשעת פליסנדיק Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>טשעק די [Voidstrap Wiki]({0}) ערשטער צו זען אויב דעם פּראָבלעם איז שוין אַדזשאַסטיד מיט אַ פאַרריכטן.
@@ -808,7 +808,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>קאָד</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>דאָס זענען די מענטשן וואָס האָבן געמאכט נאָוטאַבאַל קאַנטראַביושאַנז צו Bloxstrap /Voidstrap, העלפּינג צו מאַכן עס וואָס עס איז.</value>
+    <value>דאָס זענען די מענטשן וואָס האָבן געמאכט נאָוטאַבאַל קאַנטראַביושאַנז צו Corestrap /Voidstrap, העלפּינג צו מאַכן עס וואָס עס איז.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>שטריך ידעאַס</value>

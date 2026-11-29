@@ -646,7 +646,7 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
     <value>लॉग सामग्री कॉपी करा</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapचालवताना एक अपवाद आला</value>
+    <value>Corestrap/Voidstrapचालवताना एक अपवाद आला</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>या समस्येचे निराकरण आधीच केले गेले आहे का हे पाहण्यासाठी प्रथम [Voidstrap Wiki]({0}) तपासा.
@@ -808,7 +808,7 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
     <value>कोड</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>हे असे लोक आहेत ज्यांनी Bloxstrap/Voidstrapमध्ये उल्लेखनीय योगदान दिले आहे, ते काय आहे ते बनविण्यात मदत केली आहे.</value>
+    <value>हे असे लोक आहेत ज्यांनी Corestrap/Voidstrapमध्ये उल्लेखनीय योगदान दिले आहे, ते काय आहे ते बनविण्यात मदत केली आहे.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>वैशिष्ट्य कल्पना</value>
@@ -817,7 +817,7 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
     <value>विशेष धन्यवाद</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>एक Bloxstrap काटा.</value>
+    <value>एक Corestrap काटा.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord सर्व्हर</value>
@@ -5889,7 +5889,7 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
     <value>सर्वकाही बंद करा</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>एक साधा पण प्रगत Bloxstrap काटा.</value>
+    <value>एक साधा पण प्रगत Corestrap काटा.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>धन्यवाद, एरिक</value>

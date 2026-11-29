@@ -646,7 +646,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>লগ বিষয়বস্তু অনুলিপি</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapচালানোর সময় একটি ব্যতিক্রম ঘটেছে</value>
+    <value>Corestrap/Voidstrapচালানোর সময় একটি ব্যতিক্রম ঘটেছে</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>এই সমস্যাটি ইতিমধ্যেই সমাধানের মাধ্যমে সমাধান করা হয়েছে কিনা তা দেখতে প্রথমে [Voidstrap Wiki]({0}) চেক করুন৷
@@ -808,7 +808,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>কোড</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>এই সেই ব্যক্তিরা যারা Bloxstrap/Voidstrap-এ উল্লেখযোগ্য অবদান রেখেছেন, এটি যা তা তৈরি করতে সাহায্য করেছেন।</value>
+    <value>এই সেই ব্যক্তিরা যারা Corestrap/Voidstrap-এ উল্লেখযোগ্য অবদান রেখেছেন, এটি যা তা তৈরি করতে সাহায্য করেছেন।</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>বৈশিষ্ট্য ধারনা</value>
@@ -817,7 +817,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>বিশেষ ধন্যবাদ</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>একটি Bloxstrap কাঁটা.</value>
+    <value>একটি Corestrap কাঁটা.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord সার্ভার</value>
@@ -5889,7 +5889,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>সবকিছু বন্ধ করুন</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>একটি সহজ অথচ উন্নত Bloxstrap কাঁটা।</value>
+    <value>একটি সহজ অথচ উন্নত Corestrap কাঁটা।</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>আপনাকে ধন্যবাদ, এরিক</value>

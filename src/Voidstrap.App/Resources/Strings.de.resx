@@ -5982,7 +5982,7 @@ Was möchtest du tun?</value>
     <value>Alles ausschalten</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Ein einfacher und doch fortgeschrittener Bloxstrap-Fork.</value>
+    <value>Ein einfacher und doch fortgeschrittener Corestrap-Fork.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Danke, Erik</value>

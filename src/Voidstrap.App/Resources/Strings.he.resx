@@ -646,7 +646,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>העתק את תוכן היומן</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>חריג אירע בעת הפעלת Bloxstrap/Voidstrap</value>
+    <value>חריג אירע בעת הפעלת Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>בדוק תחילה את [Voidstrap Wiki]({0}) כדי לראות אם בעיה זו כבר טופלה עם תיקון.
@@ -808,7 +808,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>קוד</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>אלה האנשים שתרמו בולטות ל-Bloxstrap/Voidstrap, ועזרו להפוך אותו למה שהוא.</value>
+    <value>אלה האנשים שתרמו בולטות ל-Corestrap/Voidstrap, ועזרו להפוך אותו למה שהוא.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>רעיונות לתכונה</value>
@@ -817,7 +817,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>תודה מיוחדת</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>מזלג Bloxstrap.</value>
+    <value>מזלג Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>שרתDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>כבה הכל</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>מזלג Bloxstrap פשוט אך מתקדם.</value>
+    <value>מזלג Corestrap פשוט אך מתקדם.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>תודה, אריק</value>

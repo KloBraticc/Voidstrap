@@ -6012,7 +6012,7 @@ Vad vill du göra?</value>
     <value>Stäng av allt</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>En enkel men avancerad fork av Bloxstrap.</value>
+    <value>En enkel men avancerad fork av Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Tack, Erik</value>

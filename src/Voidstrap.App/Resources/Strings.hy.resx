@@ -646,7 +646,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Պատճենել գրանցամատյանի բովանդակությունը</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Բացառություն է տեղի ունեցել Bloxstrap/Voidstrap-ն աշխատելիս</value>
+    <value>Բացառություն է տեղի ունեցել Corestrap/Voidstrap-ն աշխատելիս</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Նախ ստուգեք [Voidstrap Wiki] ({0})՝ տեսնելու համար, թե արդյոք այս խնդիրն արդեն լուծվել է շտկմամբ:
@@ -808,7 +808,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Կոդ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Սրանք այն մարդիկ են, ովքեր նշանակալի ներդրում են ունեցել Bloxstrap/Voidstrap-ում՝ օգնելով այն դարձնել այնպիսին, ինչպիսին կա:</value>
+    <value>Սրանք այն մարդիկ են, ովքեր նշանակալի ներդրում են ունեցել Corestrap/Voidstrap-ում՝ օգնելով այն դարձնել այնպիսին, ինչպիսին կա:</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Առանձնահատկությունների գաղափարներ</value>
@@ -817,7 +817,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Հատուկ շնորհակալություն</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Bloxstrap պատառաքաղ.</value>
+    <value>A Corestrap պատառաքաղ.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord սերվեր</value>
@@ -5889,7 +5889,7 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
     <value>Անջատեք ամեն ինչ</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Պարզ, բայց առաջադեմ Bloxstrap պատառաքաղ:</value>
+    <value>Պարզ, բայց առաջադեմ Corestrap պատառաքաղ:</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Շնորհակալություն, Էրիկ</value>

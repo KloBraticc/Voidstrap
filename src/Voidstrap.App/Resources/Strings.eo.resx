@@ -646,7 +646,7 @@ Klaku por pliaj informoj</value>
     <value>Kopiu protokolo enhavon</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Escepto okazis dum rulado de Bloxstrap/Voidstrap</value>
+    <value>Escepto okazis dum rulado de Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Kontrolu la [Voidstrap Vikio]({0}) unue por vidi ĉu ĉi tiu problemo jam estis traktita per solvo.
@@ -808,7 +808,7 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
     <value>Kodo</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ĉi tiuj estas la homoj, kiuj faris rimarkindajn kontribuojn al Bloxstrap/Voidstrap, helpante fari ĝin tia.</value>
+    <value>Ĉi tiuj estas la homoj, kiuj faris rimarkindajn kontribuojn al Corestrap/Voidstrap, helpante fari ĝin tia.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ĉefaj Ideoj</value>
@@ -817,7 +817,7 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
     <value>Specialaj Dankon</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap Forko.</value>
+    <value>Corestrap Forko.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord-servilo</value>
@@ -5889,7 +5889,7 @@ Kion vi ŝatus fari?</value>
     <value>Malŝaltu ĉion</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Simpla sed altnivela Bloxstrap-forko.</value>
+    <value>Simpla sed altnivela Corestrap-forko.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Dankon, Erik</value>

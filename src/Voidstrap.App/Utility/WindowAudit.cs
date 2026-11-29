@@ -7989,7 +7989,7 @@ internal static class WindowAudit
 
     private static void AuditAboutHeaderText(Voidstrap.UI.Elements.About.MainWindow window)
     {
-        const string subtitleSource = "A simple yet advanced Bloxstrap fork.";
+        const string subtitleSource = "A simple yet advanced Corestrap fork.";
         window.Navigate(typeof(Voidstrap.UI.Elements.About.Pages.AboutPage));
         Pump();
         Pump();

@@ -646,7 +646,7 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
     <value>Kopējiet žurnāla saturu</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Palaižot Bloxstrap/Voidstrap, radās izņēmums</value>
+    <value>Palaižot Corestrap/Voidstrap, radās izņēmums</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Vispirms pārbaudiet [Voidstrap Wiki]({0}), lai redzētu, vai šī problēma jau ir novērsta ar labojumu.
@@ -808,7 +808,7 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
     <value>Kods</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Tie ir cilvēki, kuri ir devuši ievērojamu ieguldījumu Bloxstrap/Voidstrap, palīdzot izveidot to tādu, kāds tas ir.</value>
+    <value>Tie ir cilvēki, kuri ir devuši ievērojamu ieguldījumu Corestrap/Voidstrap, palīdzot izveidot to tādu, kāds tas ir.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Funkciju idejas</value>
@@ -817,7 +817,7 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
     <value>Īpašs paldies</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap dakša.</value>
+    <value>Corestrap dakša.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serveris</value>
@@ -5889,7 +5889,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Izslēdziet visu</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Vienkārša, bet moderna Bloxstrap dakša.</value>
+    <value>Vienkārša, bet moderna Corestrap dakša.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Paldies, Ērik</value>

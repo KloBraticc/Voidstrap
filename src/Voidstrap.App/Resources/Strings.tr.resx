@@ -6049,7 +6049,7 @@ Ne yapmak istersiniz?</value>
     <value>Her şeyi kapat</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Basit ama gelişmiş bir Bloxstrap çatalı.</value>
+    <value>Basit ama gelişmiş bir Corestrap çatalı.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Teşekkürler, Erik</value>

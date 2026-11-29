@@ -646,7 +646,7 @@ Has giňişleýin maglumat üçin basyň</value>
     <value>Gündelik mazmuny göçüriň</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap /Voidstrapişledilende kadadan çykma boldy</value>
+    <value>Corestrap /Voidstrapişledilende kadadan çykma boldy</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Bu meseläniň eýýäm düzediş bilen çözülendigini ýa-da ýokdugyny bilmek üçin ilki bilen [Voidstrap Wiki] ({0}) barlaň.
@@ -808,7 +808,7 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
     <value>Kod</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Bular Bloxstrap /Voidstrap-a ep-esli goşant goşan adamlar, onuň nämedigini görkezmäge kömek edýärler.</value>
+    <value>Bular Corestrap /Voidstrap-a ep-esli goşant goşan adamlar, onuň nämedigini görkezmäge kömek edýärler.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Aýratynlyklar</value>
@@ -817,7 +817,7 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
     <value>Specialörite sag boluň</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap çeňňegi.</value>
+    <value>Corestrap çeňňegi.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serweri</value>
@@ -5889,7 +5889,7 @@ Näme etmek isleýärsiňiz?</value>
     <value>Hemme zady öçür</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Simpleönekeý, ýöne ösen Bloxstrap çeňňegi.</value>
+    <value>Simpleönekeý, ýöne ösen Corestrap çeňňegi.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Erik, sag bol</value>

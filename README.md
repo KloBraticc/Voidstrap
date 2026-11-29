@@ -558,7 +558,7 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 
 ### Built on
 
-- **[Bloxstrap](https://github.com/bloxstraplabs/bloxstrap)** by pizzaboxer, the base Voidstrap is built on.
+- Voidstrap is a fork of **[Corestrap](https://github.com/selvoxel/corestrap)**, originally released as Bloxstrap by pizzaboxer.
 - **[Fishstrap](https://github.com/fishstrap/fishstrap)** by returnrqt, whose license is preserved below.
 - **[WPF UI](https://github.com/lepoco/wpfui)** by lepoco, the UI library behind every Voidstrap window (used through our own fork).
 

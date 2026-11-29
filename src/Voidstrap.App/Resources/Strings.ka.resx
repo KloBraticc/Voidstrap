@@ -646,7 +646,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>დააკოპირეთ ჟურნალის შინაარსი</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>გამონაკლისი მოხდა Bloxstrap/Voidstrap-ის გაშვებისას</value>
+    <value>გამონაკლისი მოხდა Corestrap/Voidstrap-ის გაშვებისას</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ჯერ შეამოწმეთ [Voidstrap Wiki]({0}), რათა ნახოთ ეს პრობლემა უკვე მოგვარებულია თუ არა გამოსწორების გზით.
@@ -808,7 +808,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>კოდი</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ეს ის ადამიანები არიან, რომლებმაც მნიშვნელოვანი წვლილი შეიტანეს Bloxstrap/Voidstrap-ში, რაც დაეხმარა მას, რაც არის.</value>
+    <value>ეს ის ადამიანები არიან, რომლებმაც მნიშვნელოვანი წვლილი შეიტანეს Corestrap/Voidstrap-ში, რაც დაეხმარა მას, რაც არის.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>მხატვრული იდეები</value>
@@ -817,7 +817,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>განსაკუთრებული მადლობა</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap ჩანგალი.</value>
+    <value>Corestrap ჩანგალი.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord სერვერი</value>
@@ -5889,7 +5889,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>გამორთე ყველაფერი</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>მარტივი, მაგრამ მოწინავე Bloxstrap ჩანგალი.</value>
+    <value>მარტივი, მაგრამ მოწინავე Corestrap ჩანგალი.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>გმადლობთ, ერიკ</value>

@@ -646,7 +646,7 @@ Kanda kubindi bisobanuro</value>
     <value>Gukoporora ibiri mu gitabo</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Ibidasanzwe byabaye mugihe ukoresha Bloxstrap /Voidstrap</value>
+    <value>Ibidasanzwe byabaye mugihe ukoresha Corestrap /Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Reba [Voidstrap Wiki] ({0}) banza urebe niba iki kibazo kimaze gukemurwa.
@@ -808,7 +808,7 @@ Urashaka kuzamura verisiyo yawe yashyizweho ubu?</value>
     <value>Kode</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Aba ni abantu batanze umusanzu ugaragara muri Bloxstrap /Voidstrap, bafasha kuyikora uko imeze.</value>
+    <value>Aba ni abantu batanze umusanzu ugaragara muri Corestrap /Voidstrap, bafasha kuyikora uko imeze.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ibitekerezo biranga</value>
@@ -5889,7 +5889,7 @@ Urashaka gukora iki?</value>
     <value>Zimya ibintu byose</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Byoroheje ariko byateye imbere Bloxstrap.</value>
+    <value>Byoroheje ariko byateye imbere Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Urakoze, Erik</value>

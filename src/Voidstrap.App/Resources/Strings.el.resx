@@ -646,7 +646,7 @@
     <value>Αντιγράψτε τα περιεχόμενα του ημερολογίου</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Παρουσιάστηκε μια εξαίρεση κατά την εκτέλεση του Bloxstrap/Voidstrap</value>
+    <value>Παρουσιάστηκε μια εξαίρεση κατά την εκτέλεση του Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Ελέγξτε πρώτα το [Voidstrap Wiki]({0}) για να δείτε εάν αυτό το πρόβλημα έχει ήδη αντιμετωπιστεί με μια επιδιόρθωση.
@@ -808,7 +808,7 @@
     <value>Κώδικας</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Αυτοί είναι οι άνθρωποι που έχουν κάνει αξιοσημείωτη συνεισφορά στο Bloxstrap/Voidstrap, βοηθώντας να γίνει αυτό που είναι.</value>
+    <value>Αυτοί είναι οι άνθρωποι που έχουν κάνει αξιοσημείωτη συνεισφορά στο Corestrap/Voidstrap, βοηθώντας να γίνει αυτό που είναι.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Χαρακτηριστικές Ιδέες</value>
@@ -817,7 +817,7 @@
     <value>Ιδιαίτερες ευχαριστίες</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Ένα πιρούνι Bloxstrap.</value>
+    <value>Ένα πιρούνι Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ΔιακομιστήςDiscord</value>
@@ -5889,7 +5889,7 @@
     <value>Απενεργοποιήστε τα πάντα</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Ένα απλό αλλά προηγμένο πιρούνι Bloxstrap.</value>
+    <value>Ένα απλό αλλά προηγμένο πιρούνι Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Ευχαριστώ, Erik</value>

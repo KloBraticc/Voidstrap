@@ -646,7 +646,7 @@ Tobetsa ho fumana lintlha tse ling</value>
     <value>Kopitsa litaba tsa log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Ho na le mokhelo ha u ntse u sebelisa Bloxstrap/Voidstrap</value>
+    <value>Ho na le mokhelo ha u ntse u sebelisa Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Sheba [Voidstrap Wiki]({0}) pele ho bona hore na bothata bona bo se bo rarollotsoe ka tokiso.
@@ -808,7 +808,7 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
     <value>Khoutu</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Bana ke batho ba entseng tlatsetso e hlokomelehang ho Bloxstrap/Voidstrap, ba thusa ho etsa hore e be seo e leng sona.</value>
+    <value>Bana ke batho ba entseng tlatsetso e hlokomelehang ho Corestrap/Voidstrap, ba thusa ho etsa hore e be seo e leng sona.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Mehopolo ea Sebopeho</value>
@@ -817,7 +817,7 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
     <value>Liteboho tse khethehileng</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Fork ea Bloxstrap.</value>
+    <value>Fork ea Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Seva eaDiscord</value>
@@ -5889,7 +5889,7 @@ U ka rata ho etsa eng?</value>
     <value>Tima tsohle</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Fork e bonolo empa e tsoetseng pele ea Bloxstrap.</value>
+    <value>Fork e bonolo empa e tsoetseng pele ea Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Kea leboha, Erik</value>

@@ -646,7 +646,7 @@ Ikklikkja għal aktar informazzjoni</value>
     <value>Ikkopja l-kontenut tar-reġistru</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Eċċezzjoni seħħet waqt li kien qed jaħdem Bloxstrap/Voidstrap</value>
+    <value>Eċċezzjoni seħħet waqt li kien qed jaħdem Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Iċċekkja l-[Voidstrap Wiki]({0}) l-ewwel biex tara jekk din il-problema diġà ġietx indirizzata b'soluzzjoni.
@@ -808,7 +808,7 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
     <value>Kodiċi</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Dawn huma n-nies li għamlu kontribuzzjonijiet notevoli lil Bloxstrap/Voidstrap, u għenu biex isir dak li hu.</value>
+    <value>Dawn huma n-nies li għamlu kontribuzzjonijiet notevoli lil Corestrap/Voidstrap, u għenu biex isir dak li hu.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ideat Karatteristiċi</value>
@@ -817,7 +817,7 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
     <value>Grazzi Speċjali</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Furketta Bloxstrap.</value>
+    <value>Furketta Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServerDiscord</value>
@@ -5889,7 +5889,7 @@ X'tixtieq tagħmel?</value>
     <value>Itfi kollox</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Furketta Bloxstrap sempliċi iżda avvanzata.</value>
+    <value>Furketta Corestrap sempliċi iżda avvanzata.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Grazzi, Erik</value>

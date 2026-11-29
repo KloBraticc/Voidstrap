@@ -646,7 +646,7 @@ Danna don ƙarin bayani</value>
     <value>Kwafi abun ciki na log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Banda ya faru yayin gudanar da Bloxstrap/Voidstrap</value>
+    <value>Banda ya faru yayin gudanar da Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Duba [Voidstrap Wiki]({0}) da farko don ganin ko an riga an magance wannan matsalar tare da gyarawa.
@@ -808,7 +808,7 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
     <value>Lambar</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Waɗannan su ne mutanen da suka ba da gudummawa mai mahimmanci ga Bloxstrap /Voidstrap, suna taimaka wa abin da yake.</value>
+    <value>Waɗannan su ne mutanen da suka ba da gudummawa mai mahimmanci ga Corestrap /Voidstrap, suna taimaka wa abin da yake.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Fahimtar Ra'ayoyin</value>
@@ -817,7 +817,7 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
     <value>Godiya ta Musamman</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Bloxstrap cokali mai yatsa.</value>
+    <value>A Corestrap cokali mai yatsa.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>uwar garkenDiscord</value>
@@ -5889,7 +5889,7 @@ Me kuke so ku yi?</value>
     <value>Kashe komai</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Bloxstrap mai sauƙi amma ci gaba.</value>
+    <value>Corestrap mai sauƙi amma ci gaba.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Na gode Erik</value>

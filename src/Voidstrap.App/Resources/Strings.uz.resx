@@ -646,7 +646,7 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
     <value>Jurnal tarkibini nusxalash</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapishga tushirilganda istisno yuz berdi</value>
+    <value>Corestrap/Voidstrapishga tushirilganda istisno yuz berdi</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Avval [Voidstrap Wiki]({0}) ni tekshiring va bu muammo allaqachon tuzatilgan yoki yoʻqligini tekshiring.
@@ -808,7 +808,7 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
     <value>Kod</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Bu Bloxstrap/Voidstrapga katta hissa qo'shgan va uni qanday bo'lishiga yordam bergan odamlardir.</value>
+    <value>Bu Corestrap/Voidstrapga katta hissa qo'shgan va uni qanday bo'lishiga yordam bergan odamlardir.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Xususiyat g'oyalari</value>
@@ -817,7 +817,7 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
     <value>Maxsus rahmat</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap vilka.</value>
+    <value>Corestrap vilka.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serveri</value>
@@ -5889,7 +5889,7 @@ Nima qilishni xohlaysiz?</value>
     <value>Hamma narsani o'chiring</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Oddiy, ammo ilg'or Bloxstrap vilka.</value>
+    <value>Oddiy, ammo ilg'or Corestrap vilka.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Rahmat, Erik</value>

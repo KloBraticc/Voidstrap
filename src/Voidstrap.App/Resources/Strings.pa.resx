@@ -646,7 +646,7 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
     <value>ਲੌਗ ਸਮੱਗਰੀ ਨੂੰ ਕਾਪੀ ਕਰੋ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapਚਲਾਉਣ ਦੌਰਾਨ ਇੱਕ ਅਪਵਾਦ ਆਇਆ</value>
+    <value>Corestrap/Voidstrapਚਲਾਉਣ ਦੌਰਾਨ ਇੱਕ ਅਪਵਾਦ ਆਇਆ</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ਇਹ ਦੇਖਣ ਲਈ ਪਹਿਲਾਂ [Voidstrap Wiki]({0}) ਦੀ ਜਾਂਚ ਕਰੋ ਕਿ ਕੀ ਇਸ ਸਮੱਸਿਆ ਦਾ ਹੱਲ ਪਹਿਲਾਂ ਹੀ ਹੱਲ ਕੀਤਾ ਗਿਆ ਹੈ।
@@ -808,7 +808,7 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
     <value>ਕੋਡ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ਇਹ ਉਹ ਲੋਕ ਹਨ ਜਿਨ੍ਹਾਂ ਨੇ Bloxstrap/Voidstrapਵਿੱਚ ਮਹੱਤਵਪੂਰਨ ਯੋਗਦਾਨ ਪਾਇਆ ਹੈ, ਇਸ ਨੂੰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕੀਤੀ ਹੈ ਕਿ ਇਹ ਕੀ ਹੈ।</value>
+    <value>ਇਹ ਉਹ ਲੋਕ ਹਨ ਜਿਨ੍ਹਾਂ ਨੇ Corestrap/Voidstrapਵਿੱਚ ਮਹੱਤਵਪੂਰਨ ਯੋਗਦਾਨ ਪਾਇਆ ਹੈ, ਇਸ ਨੂੰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕੀਤੀ ਹੈ ਕਿ ਇਹ ਕੀ ਹੈ।</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ਵਿਸ਼ੇਸ਼ਤਾ ਵਿਚਾਰ</value>

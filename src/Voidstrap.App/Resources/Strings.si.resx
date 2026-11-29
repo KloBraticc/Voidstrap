@@ -646,7 +646,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>ලොග් අන්තර්ගතය පිටපත් කරන්න</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapධාවනය කිරීමේදී ව්‍යතිරේකයක් සිදු විය</value>
+    <value>Corestrap/Voidstrapධාවනය කිරීමේදී ව්‍යතිරේකයක් සිදු විය</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ප්‍රථමයෙන් [Voidstrap Wiki]({0}) පරීක්ෂා කර මෙම ගැටලුව දැනටමත් විසඳුමක් සමඟින් විසඳා තිබේදැයි බලන්න.
@@ -808,7 +808,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>කේතය</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>මේ අය Bloxstrap/Voidstrapවෙත කැපී පෙනෙන දායකත්වයක් ලබා දී ඇති අතර, එය කුමක්ද යන්න සෑදීමට උපකාරී වේ.</value>
+    <value>මේ අය Corestrap/Voidstrapවෙත කැපී පෙනෙන දායකත්වයක් ලබා දී ඇති අතර, එය කුමක්ද යන්න සෑදීමට උපකාරී වේ.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>විශේෂාංග අදහස්</value>
@@ -817,7 +817,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>විශේෂ ස්තුතිය</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap Fork එකක්.</value>
+    <value>Corestrap Fork එකක්.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord සේවාදායකය</value>
@@ -5889,7 +5889,7 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
     <value>සියල්ල නිවා දමන්න</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>සරල නමුත් දියුණු Bloxstrap දෙබලක.</value>
+    <value>සරල නමුත් දියුණු Corestrap දෙබලක.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ස්තූතියි, එරික්</value>

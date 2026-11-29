@@ -646,7 +646,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଲଗ ବିଷୟବସ୍ତୁ କପି କରନ୍ତୁ |</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap /Voidstrapଚଳାଇବା ସମୟରେ ଏକ ବ୍ୟତିକ୍ରମ ଘଟିଥିଲା |</value>
+    <value>Corestrap /Voidstrapଚଳାଇବା ସମୟରେ ଏକ ବ୍ୟତିକ୍ରମ ଘଟିଥିଲା |</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ଏହି ସମସ୍ୟାର ସମାଧାନ ପୂର୍ବରୁ ସମାଧାନ ହୋଇସାରିଛି କି ନାହିଁ ଦେଖିବା ପାଇଁ ପ୍ରଥମେ [Voidstrap ୱିକି] ({0}) ଯାଞ୍ଚ କରନ୍ତୁ |

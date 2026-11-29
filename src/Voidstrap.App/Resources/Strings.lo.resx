@@ -646,7 +646,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ສຳເນົາເນື້ອໃນບັນທຶກ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>ມີຂໍ້ຍົກເວັ້ນເກີດຂຶ້ນໃນຂະນະທີ່ແລ່ນ Bloxstrap/Voidstrap</value>
+    <value>ມີຂໍ້ຍົກເວັ້ນເກີດຂຶ້ນໃນຂະນະທີ່ແລ່ນ Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ກວດເບິ່ງ [Voidstrap Wiki ]({0}) ທໍາອິດເພື່ອເບິ່ງວ່າບັນຫານີ້ໄດ້ຖືກແກ້ໄຂແລ້ວດ້ວຍການແກ້ໄຂ.
@@ -808,7 +808,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ລະຫັດ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ເຫຼົ່ານີ້ແມ່ນຜູ້ທີ່ໄດ້ປະກອບສ່ວນທີ່ໂດດເດັ່ນໃນ Bloxstrap /Voidstrap, ຊ່ວຍໃຫ້ມັນເປັນສິ່ງທີ່ມັນເປັນ.</value>
+    <value>ເຫຼົ່ານີ້ແມ່ນຜູ້ທີ່ໄດ້ປະກອບສ່ວນທີ່ໂດດເດັ່ນໃນ Corestrap /Voidstrap, ຊ່ວຍໃຫ້ມັນເປັນສິ່ງທີ່ມັນເປັນ.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ແນວຄວາມຄິດຄຸນສົມບັດ</value>
@@ -817,7 +817,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ຂອບໃຈພິເສດ</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>ສ້ອມ Bloxstrap.</value>
+    <value>ສ້ອມ Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ເຊີບເວີDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox ຈະຖືກດາວໂຫຼດເມື່ອທ່ານເປີ�
     <value>ປິດທຸກຢ່າງ</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ສ້ອມ Bloxstrap ແບບງ່າຍດາຍແຕ່ຂັ້ນສູງ.</value>
+    <value>ສ້ອມ Corestrap ແບບງ່າຍດາຍແຕ່ຂັ້ນສູງ.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ຂອບໃຈ, Erik</value>

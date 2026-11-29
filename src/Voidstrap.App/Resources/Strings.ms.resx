@@ -6025,7 +6025,7 @@ Apakah yang anda mahu lakukan?</value>
     <value>Matikan semuanya</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Fork Bloxstrap yang ringkas tetapi canggih.</value>
+    <value>Fork Corestrap yang ringkas tetapi canggih.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Terima kasih, Erik</value>

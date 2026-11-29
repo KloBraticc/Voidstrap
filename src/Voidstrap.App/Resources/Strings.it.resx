@@ -6022,7 +6022,7 @@ Cosa vuoi fare?</value>
     <value>Disattiva tutto</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Un fork di Bloxstrap semplice ma avanzato.</value>
+    <value>Un fork di Corestrap semplice ma avanzato.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Grazie, Erik</value>

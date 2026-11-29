@@ -646,7 +646,7 @@ Fai clic para obter máis información</value>
     <value>Copiar o contido do rexistro</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Produciuse unha excepción ao executar Bloxstrap/Voidstrap</value>
+    <value>Produciuse unha excepción ao executar Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Consulte o [Voidstrap Wiki]({0}) primeiro para ver se xa se solucionou este problema cunha solución.
@@ -808,7 +808,7 @@ Quere actualizar a súa versión instalada actualmente?</value>
     <value>Código</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Estas son as persoas que fixeron contribucións notables a Bloxstrap/Voidstrap, contribuíndo a que sexa o que é.</value>
+    <value>Estas son as persoas que fixeron contribucións notables a Corestrap/Voidstrap, contribuíndo a que sexa o que é.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ideas de características</value>
@@ -817,7 +817,7 @@ Quere actualizar a súa versión instalada actualmente?</value>
     <value>Grazas especiais</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Un garfo Bloxstrap.</value>
+    <value>Un garfo Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServidorDiscord</value>
@@ -5889,7 +5889,7 @@ Que che gustaría facer?</value>
     <value>Apague todo</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Un simple pero avanzado garfo Bloxstrap.</value>
+    <value>Un simple pero avanzado garfo Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Grazas, Erik</value>

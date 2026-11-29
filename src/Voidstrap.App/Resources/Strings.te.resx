@@ -646,7 +646,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>లాగ్ కంటెంట్లను కాపీ చేయండి</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapని అమలు చేస్తున్నప్పుడు మినహాయింపు ఏర్పడింది</value>
+    <value>Corestrap/Voidstrapని అమలు చేస్తున్నప్పుడు మినహాయింపు ఏర్పడింది</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ఈ సమస్య ఇప్పటికే పరిష్కారంతో పరిష్కరించబడిందో లేదో చూడటానికి ముందుగా [Voidstrap Wiki]({0})ని తనిఖీ చేయండి.
@@ -808,7 +808,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>కోడ్</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapకి చెప్పుకోదగ్గ సహకారాలు అందించిన వ్యక్తులు, ఇది ఏమిటో చేయడంలో సహాయపడింది.</value>
+    <value>Corestrap/Voidstrapకి చెప్పుకోదగ్గ సహకారాలు అందించిన వ్యక్తులు, ఇది ఏమిటో చేయడంలో సహాయపడింది.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ఫీచర్ ఆలోచనలు</value>
@@ -5889,7 +5889,7 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
     <value>ప్రతిదీ ఆఫ్ చేయండి</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ఒక సాధారణ ఇంకా అధునాతన Bloxstrap ఫోర్క్.</value>
+    <value>ఒక సాధారణ ఇంకా అధునాతన Corestrap ఫోర్క్.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ధన్యవాదాలు, ఎరిక్</value>

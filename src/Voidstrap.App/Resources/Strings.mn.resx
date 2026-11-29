@@ -646,7 +646,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Бүртгэлийн агуулгыг хуулах</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrap-г ажиллуулах явцад онцгой тохиолдол гарлаа</value>
+    <value>Corestrap/Voidstrap-г ажиллуулах явцад онцгой тохиолдол гарлаа</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Эхлээд [Voidstrap Wiki]({0})-г шалгаад энэ асуудлыг аль хэдийн засч залруулсан эсэхийг харна уу.
@@ -808,7 +808,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Код</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Эдгээр нь Bloxstrap/Voidstrap-д томоохон хувь нэмэр оруулж, түүнийг ийм болгоход тусалсан хүмүүс юм.</value>
+    <value>Эдгээр нь Corestrap/Voidstrap-д томоохон хувь нэмэр оруулж, түүнийг ийм болгоход тусалсан хүмүүс юм.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Онцлог санаанууд</value>
@@ -817,7 +817,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Тусгай баярлалаа</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap сэрээ.</value>
+    <value>Corestrap сэрээ.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord сервер</value>
@@ -5889,7 +5889,7 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
     <value>Бүгдийг унтраа</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Энгийн хэрнээ дэвшилтэт Bloxstrap сэрээ.</value>
+    <value>Энгийн хэрнээ дэвшилтэт Corestrap сэрээ.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Баярлалаа, Эрик</value>

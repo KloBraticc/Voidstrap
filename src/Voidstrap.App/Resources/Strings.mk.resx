@@ -646,7 +646,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Копирајте ја содржината на дневникот</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Се случи исклучок додека работи Bloxstrap/Voidstrap</value>
+    <value>Се случи исклучок додека работи Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Прво проверете го [Voidstrap Wiki]({0}) за да видите дали овој проблем веќе е решен со поправка.
@@ -808,7 +808,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Код</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ова се луѓето кои дадоа забележителен придонес за Bloxstrap/Voidstrap, помагајќи да стане она што е.</value>
+    <value>Ова се луѓето кои дадоа забележителен придонес за Corestrap/Voidstrap, помагајќи да стане она што е.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Идеи за карактеристики</value>
@@ -817,7 +817,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Посебна благодарност</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Вилушка Bloxstrap.</value>
+    <value>Вилушка Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>СерверDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Исклучете сè</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Едноставна, но напредна вилушка Bloxstrap.</value>
+    <value>Едноставна, но напредна вилушка Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Ти благодарам, Ерик</value>

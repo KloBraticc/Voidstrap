@@ -646,7 +646,7 @@ Kliknite pre viac informácií</value>
     <value>Skopírujte obsah denníka</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Pri spustení Bloxstrap/Voidstrapsa vyskytla výnimka</value>
+    <value>Pri spustení Corestrap/Voidstrapsa vyskytla výnimka</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Najprv skontrolujte [Voidstrap Wiki]({0}), aby ste zistili, či tento problém už nebol vyriešený opravou.
@@ -808,7 +808,7 @@ Chceli by ste aktualizovať svoju aktuálne nainštalovanú verziu?</value>
     <value>kód</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Toto sú ľudia, ktorí významne prispeli k Bloxstrap/Voidstrapa pomohli mu urobiť to, čím je.</value>
+    <value>Toto sú ľudia, ktorí významne prispeli k Corestrap/Voidstrapa pomohli mu urobiť to, čím je.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Nápady na funkcie</value>
@@ -817,7 +817,7 @@ Chceli by ste aktualizovať svoju aktuálne nainštalovanú verziu?</value>
     <value>Špeciálne poďakovanie</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Vidlica Bloxstrap.</value>
+    <value>Vidlica Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>serverDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cezVoidstrap . Pred spustením m
     <value>Všetko vypnite</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Jednoduchá, ale pokročilá vidlica Bloxstrap.</value>
+    <value>Jednoduchá, ale pokročilá vidlica Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Ďakujem, Erik</value>

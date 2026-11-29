@@ -646,7 +646,7 @@ Tẹ fun alaye diẹ sii</value>
     <value>Da awọn akoonu log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Iyatọ kan waye lakoko nṣiṣẹ Bloxstrap/Voidstrap</value>
+    <value>Iyatọ kan waye lakoko nṣiṣẹ Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Ṣayẹwo [Voidstrap Wiki]({0}) ni akọkọ lati rii boya iṣoro yii ti ti koju tẹlẹ pẹlu atunṣe kan.
@@ -808,7 +808,7 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
     <value>Koodu</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Iwọnyi ni awọn eniyan ti o ti ṣe awọn ifunni akiyesi si Bloxstrap/Voidstrap, ṣe iranlọwọ lati jẹ ki o jẹ.</value>
+    <value>Iwọnyi ni awọn eniyan ti o ti ṣe awọn ifunni akiyesi si Corestrap/Voidstrap, ṣe iranlọwọ lati jẹ ki o jẹ.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Awọn ero ẹya ara ẹrọ</value>
@@ -817,7 +817,7 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
     <value>O ṣeun pataki</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Bloxstrap orita.</value>
+    <value>A Corestrap orita.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>olupinDiscord</value>
@@ -5889,7 +5889,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Pa ohun gbogbo</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Orita Bloxstrap ti o rọrun sibẹsibẹ ilọsiwaju.</value>
+    <value>Orita Corestrap ti o rọrun sibẹsibẹ ilọsiwaju.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>O ṣeun, Erik</value>

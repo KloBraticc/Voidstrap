@@ -646,7 +646,7 @@ Cofa ngolwazi oluthe kratya</value>
     <value>Khuphela imixholo yelog</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Kubekho umkhethe owenzekileyo ngelixa usebenzisa iBloxstrap/Voidstrap</value>
+    <value>Kubekho umkhethe owenzekileyo ngelixa usebenzisa iCorestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Khangela i [Voidstrap Wiki]({0}) kuqala ukuze ubone ukuba le ngxaki sele isonjululwe ngokulungiswa na.
@@ -808,7 +808,7 @@ Ingaba unqwenela ukuphucula inguqulelo efakelwe ngoku?</value>
     <value>Ikhowudi</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Aba ngabantu abenze igalelo eliphawulekayo kwi-Bloxstrap/Voidstrap, ekuncedeni ukuba ibe yintoni na.</value>
+    <value>Aba ngabantu abenze igalelo eliphawulekayo kwi-Corestrap/Voidstrap, ekuncedeni ukuba ibe yintoni na.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Iimbono eziluphawu</value>
@@ -817,7 +817,7 @@ Ingaba unqwenela ukuphucula inguqulelo efakelwe ngoku?</value>
     <value>Enkosi ngokukhethekileyo</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Ifolokhwe yeBloxstrap.</value>
+    <value>Ifolokhwe yeCorestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord iseva</value>
@@ -5889,7 +5889,7 @@ Yintoni ongathanda ukuyenza?</value>
     <value>Cima yonke into</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Ifolokhwe yeBloxstrap elula kodwa ehambele phambili.</value>
+    <value>Ifolokhwe yeCorestrap elula kodwa ehambele phambili.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Enkosi, Erik</value>

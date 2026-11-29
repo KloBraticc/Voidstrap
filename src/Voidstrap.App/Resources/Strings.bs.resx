@@ -646,7 +646,7 @@ Kliknite za više informacija</value>
     <value>Kopiraj sadržaj dnevnika</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Došlo je do izuzetka prilikom pokretanja Bloxstrap/Voidstrap</value>
+    <value>Došlo je do izuzetka prilikom pokretanja Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Prvo provjerite [Voidstrap Wiki]({0}) da vidite da li je ovaj problem već riješen ispravkom.
@@ -808,7 +808,7 @@ Ako nije, prijavite ovaj izuzetak putem [GitHub problem] ({1}) zajedno sa kopijo
     <value>Kod</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ovo su ljudi koji su dali značajan doprinos Bloxstrap/Voidstrap, pomažući da bude ono što jeste.</value>
+    <value>Ovo su ljudi koji su dali značajan doprinos Corestrap/Voidstrap, pomažući da bude ono što jeste.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ideje za funkcije</value>
@@ -817,7 +817,7 @@ Ako nije, prijavite ovaj izuzetak putem [GitHub problem] ({1}) zajedno sa kopijo
     <value>Posebno hvala</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap viljuška.</value>
+    <value>Corestrap viljuška.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -5889,7 +5889,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Isključi sve</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Jednostavna, ali napredna Bloxstrap viljuška.</value>
+    <value>Jednostavna, ali napredna Corestrap viljuška.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Hvala ti, Erik</value>

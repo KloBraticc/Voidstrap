@@ -646,7 +646,7 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
     <value>ലോഗ് ഉള്ളടക്കങ്ങൾ പകർത്തുക</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapപ്രവർത്തിപ്പിക്കുമ്പോൾ ഒരു അപവാദം സംഭവിച്ചു</value>
+    <value>Corestrap/Voidstrapപ്രവർത്തിപ്പിക്കുമ്പോൾ ഒരു അപവാദം സംഭവിച്ചു</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ഈ പ്രശ്നം ഇതിനകം തന്നെ പരിഹരിക്കപ്പെട്ടിട്ടുണ്ടോ എന്നറിയാൻ ആദ്യം [Voidstrap Wiki]({0}) പരിശോധിക്കുക.
@@ -808,7 +808,7 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
     <value>കോഡ്</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ഇവരാണ് Bloxstrap/Voidstrap-ലേക്ക് ശ്രദ്ധേയമായ സംഭാവനകൾ നൽകിയത്, അത് എന്താണെന്ന് വരുത്താൻ സഹായിക്കുന്നു.</value>
+    <value>ഇവരാണ് Corestrap/Voidstrap-ലേക്ക് ശ്രദ്ധേയമായ സംഭാവനകൾ നൽകിയത്, അത് എന്താണെന്ന് വരുത്താൻ സഹായിക്കുന്നു.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ഫീച്ചർ ആശയങ്ങൾ</value>

@@ -646,7 +646,7 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>لاگ کے مواد کو کاپی کریں۔</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapچلاتے وقت ایک استثناء پیش آیا</value>
+    <value>Corestrap/Voidstrapچلاتے وقت ایک استثناء پیش آیا</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>چیک کریں [Voidstrap وکی]({0}) پہلے یہ دیکھنے کے لیے کہ آیا اس مسئلے کو پہلے ہی حل کر دیا گیا ہے۔
@@ -808,7 +808,7 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>کوڈ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>یہ وہ لوگ ہیں جنہوں نے Bloxstrap/Voidstrapمیں قابل ذکر تعاون کیا ہے، جو اسے بنانے میں مدد کی ہے۔</value>
+    <value>یہ وہ لوگ ہیں جنہوں نے Corestrap/Voidstrapمیں قابل ذکر تعاون کیا ہے، جو اسے بنانے میں مدد کی ہے۔</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>فیچر آئیڈیاز</value>
@@ -817,7 +817,7 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>خصوصی شکریہ</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>ایک Bloxstrap فورک۔</value>
+    <value>ایک Corestrap فورک۔</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord سرور</value>
@@ -5889,7 +5889,7 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
     <value>سب کچھ بند کر دیں۔</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ایک سادہ لیکن جدید ترین Bloxstrap فورک۔</value>
+    <value>ایک سادہ لیکن جدید ترین Corestrap فورک۔</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>آپ کا شکریہ، ایرک</value>

@@ -248,10 +248,10 @@
       <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="Heart16" HeaderText="{resources:Loc Menu_About_Contributors_SpecialThanks}" IsExpanded="False" ui:ExpanderMotion.UseLinuxAnimationClock="False">
         <StackPanel>
           <controls:MarkdownTextBlock MarkdownText="[Fishstrap](https://github.com/returnrqt/)" />
-          <controls:MarkdownTextBlock MarkdownText="[Bloxstrap](https://github.com/MaximumADHD)" />
+          <controls:MarkdownTextBlock MarkdownText="[Corestrap](https://github.com/selvoxel/corestrap)" />
           <controls:MarkdownTextBlock MarkdownText="[Froststrap](https://github.com/RealMeddsam/Froststrap)" />
           <controls:MarkdownTextBlock MarkdownText="[Fleasion](https://github.com/fleasion/Fleasion)" />
-          <controls:MarkdownTextBlock MarkdownText="[MaximumADHD](https://github.com/BloxstrapLabs)" />
+          <controls:MarkdownTextBlock MarkdownText="[MaximumADHD](https://github.com/MaximumADHD)" />
           <controls:MarkdownTextBlock MarkdownText="[Multako](https://www.roblox.com/users/2485612194/profile)" />
           <controls:MarkdownTextBlock MarkdownText="[axstin](https://github.com/axstin)" />
           <controls:MarkdownTextBlock MarkdownText="[Mantaraix](https://github.com/Mantaraix)" />

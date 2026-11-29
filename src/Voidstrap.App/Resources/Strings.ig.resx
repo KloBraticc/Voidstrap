@@ -646,7 +646,7 @@ Pịa maka ozi ndị ọzọ</value>
     <value>Detuo ọdịnaya ndekọ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Mwepu mere mgbe ọ na-agba Bloxstrap/Voidstrap</value>
+    <value>Mwepu mere mgbe ọ na-agba Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Lelee [Voidstrap Wiki]({0}) buru ụzọ hụ ma e jirila ndozi dozie nsogbu a.
@@ -808,7 +808,7 @@ Pịa maka ozi ndị ọzọ</value>
     <value>Koodu</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ndị a bụ ndị nyere onyinye dị ịrịba ama na Bloxstrap /Voidstrap, na-enyere aka mee ka ọ bụrụ ihe ọ bụ.</value>
+    <value>Ndị a bụ ndị nyere onyinye dị ịrịba ama na Corestrap /Voidstrap, na-enyere aka mee ka ọ bụrụ ihe ọ bụ.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Atụmatụ atụmatụ</value>
@@ -817,7 +817,7 @@ Pịa maka ozi ndị ọzọ</value>
     <value>Ekele pụrụ iche</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap ndụdụ.</value>
+    <value>Corestrap ndụdụ.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Ihe nkesaDiscord</value>
@@ -5889,7 +5889,7 @@ Kedu ihe ị ga-achọ ime?</value>
     <value>Gbanyụọ ihe niile</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Bloxstrap dị mfe ma dị elu.</value>
+    <value>Corestrap dị mfe ma dị elu.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Daalụ Erik</value>

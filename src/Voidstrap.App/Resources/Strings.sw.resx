@@ -646,7 +646,7 @@ Bofya kwa habari zaidi</value>
     <value>Nakili yaliyomo kwenye kumbukumbu</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Hali ya kipekee ilitokea wakati wa kuendesha Bloxstrap/Voidstrap</value>
+    <value>Hali ya kipekee ilitokea wakati wa kuendesha Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Angalia [Voidstrap Wiki]({0}) kwanza ili kuona kama tatizo hili tayari limeshughulikiwa na kurekebishwa.
@@ -808,7 +808,7 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
     <value>Kanuni</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Hawa ndio watu ambao wametoa michango mashuhuri kwa Bloxstrap/Voidstrap, kusaidia kuifanya iwe kama ilivyo.</value>
+    <value>Hawa ndio watu ambao wametoa michango mashuhuri kwa Corestrap/Voidstrap, kusaidia kuifanya iwe kama ilivyo.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Mawazo ya Kipengele</value>
@@ -817,7 +817,7 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
     <value>Shukrani za pekee</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Uma wa Bloxstrap.</value>
+    <value>Uma wa Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Seva yaDiscord</value>
@@ -5889,7 +5889,7 @@ Je, ungependa kufanya nini?</value>
     <value>Zima kila kitu</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Uma rahisi lakini wa hali ya juu wa Bloxstrap.</value>
+    <value>Uma rahisi lakini wa hali ya juu wa Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Asante, Erik</value>

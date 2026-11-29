@@ -646,7 +646,7 @@ Kliknite za več informacij</value>
     <value>Kopiraj vsebino dnevnika</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Med izvajanjem Bloxstrap/Voidstrapje prišlo do izjeme</value>
+    <value>Med izvajanjem Corestrap/Voidstrapje prišlo do izjeme</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Najprej preverite [Voidstrap Wiki]({0}), da vidite, ali je bila ta težava že odpravljena s popravkom.
@@ -808,7 +808,7 @@ Ali želite nadgraditi trenutno nameščeno različico?</value>
     <value>Koda</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>To so ljudje, ki so pomembno prispevali k Bloxstrap/Voidstrapin pomagali narediti to, kar je.</value>
+    <value>To so ljudje, ki so pomembno prispevali k Corestrap/Voidstrapin pomagali narediti to, kar je.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ideje za funkcije</value>
@@ -817,7 +817,7 @@ Ali želite nadgraditi trenutno nameščeno različico?</value>
     <value>Posebna hvala</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Vilice Bloxstrap.</value>
+    <value>Vilice Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>strežnikDiscord</value>
@@ -5889,7 +5889,7 @@ Kaj bi rad počel?</value>
     <value>Izklopi vse</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Preproste, a napredne vilice Bloxstrap.</value>
+    <value>Preproste, a napredne vilice Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Hvala, Erik</value>

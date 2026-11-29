@@ -646,7 +646,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>የምዝግብ ማስታወሻ ይዘቶችን ይቅዱ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapን በማስኬድ ላይ ልዩ ሁኔታ ተከስቷል።</value>
+    <value>Corestrap/Voidstrapን በማስኬድ ላይ ልዩ ሁኔታ ተከስቷል።</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ይህ ችግር አስቀድሞ በመስተካከል የተፈታ መሆኑን ለማየት በመጀመሪያ [Voidstrap Wiki]({0})ን ያረጋግጡ።
@@ -808,7 +808,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ኮድ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>እነዚህ ለBloxstrap/Voidstrapጉልህ አስተዋፅዖ ያደረጉ ሰዎች ናቸው፣ ይህም እንዲሆን በማገዝ።</value>
+    <value>እነዚህ ለCorestrap/Voidstrapጉልህ አስተዋፅዖ ያደረጉ ሰዎች ናቸው፣ ይህም እንዲሆን በማገዝ።</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>የባህሪ ሀሳቦች</value>
@@ -817,7 +817,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ልዩ ምስጋና</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>አንድ Bloxstrap ሹካ.</value>
+    <value>አንድ Corestrap ሹካ.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord አገልጋይ</value>
@@ -5889,7 +5889,7 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
     <value>ሁሉንም ነገር አጥፋ</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ቀላል ሆኖም የላቀ Bloxstrap ሹካ።</value>
+    <value>ቀላል ሆኖም የላቀ Corestrap ሹካ።</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>አመሰግናለሁ ኤሪክ</value>

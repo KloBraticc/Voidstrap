@@ -646,7 +646,7 @@ Cliciwch am fwy o wybodaeth</value>
     <value>Copïo cynnwys y log</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Digwyddodd eithriad wrth redeg Bloxstrap/Voidstrap</value>
+    <value>Digwyddodd eithriad wrth redeg Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Gwiriwch y [Voidstrap Wiki ]({0}) yn gyntaf i weld a yw'r broblem hon eisoes wedi cael sylw gyda thrwsiad.
@@ -808,7 +808,7 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
     <value>Cod</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Dyma'r bobl sydd wedi gwneud cyfraniadau nodedig i Bloxstrap/Voidstrap, gan helpu i'w wneud fel y mae.</value>
+    <value>Dyma'r bobl sydd wedi gwneud cyfraniadau nodedig i Corestrap/Voidstrap, gan helpu i'w wneud fel y mae.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Syniadau Nodwedd</value>
@@ -817,7 +817,7 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
     <value>Diolch arbennig</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Fforch Bloxstrap.</value>
+    <value>Fforch Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord gweinydd</value>
@@ -5889,7 +5889,7 @@ Beth hoffech chi ei wneud?</value>
     <value>Trowch bopeth i ffwrdd</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Fforch Bloxstrap syml ond datblygedig.</value>
+    <value>Fforch Corestrap syml ond datblygedig.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Diolch, Erik</value>

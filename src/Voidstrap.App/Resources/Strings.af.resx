@@ -646,7 +646,7 @@ Klik vir meer inligting</value>
     <value>Kopieer loginhoud</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>'n Uitsondering het voorgekom terwyl Bloxstrap/Voidstrapuitgevoer is</value>
+    <value>'n Uitsondering het voorgekom terwyl Corestrap/Voidstrapuitgevoer is</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Gaan eers die [Voidstrap Wiki]({0}) na om te sien of hierdie probleem reeds met 'n oplossing aangespreek is.
@@ -808,7 +808,7 @@ Wil jy jou huidige geïnstalleerde weergawe opgradeer?</value>
     <value>Kode</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Dit is die mense wat noemenswaardige bydraes tot Bloxstrap/Voidstrapgemaak het, wat gehelp het om dit te maak wat dit is.</value>
+    <value>Dit is die mense wat noemenswaardige bydraes tot Corestrap/Voidstrapgemaak het, wat gehelp het om dit te maak wat dit is.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Funksie-idees</value>
@@ -817,7 +817,7 @@ Wil jy jou huidige geïnstalleerde weergawe opgradeer?</value>
     <value>Spesiale Dankie</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>'n Bloxstrap-vurk.</value>
+    <value>'n Corestrap-vurk.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord bediener</value>
@@ -5889,7 +5889,7 @@ Wat wil jy graag doen?</value>
     <value>Skakel alles af</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>'n Eenvoudige dog gevorderde Bloxstrap-vurk.</value>
+    <value>'n Eenvoudige dog gevorderde Corestrap-vurk.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Dankie, Erik</value>

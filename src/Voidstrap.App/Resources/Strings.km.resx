@@ -646,7 +646,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>ចម្លងមាតិកាកំណត់ហេតុ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>ករណីលើកលែងមួយបានកើតឡើងនៅពេលដំណើរការ Bloxstrap/Voidstrap</value>
+    <value>ករណីលើកលែងមួយបានកើតឡើងនៅពេលដំណើរការ Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>សូមពិនិត្យមើល [Voidstrap Wiki]({0}) ជាដំបូងដើម្បីមើលថាតើបញ្ហានេះត្រូវបានដោះស្រាយជាមួយនឹងការជួសជុលរួចហើយឬនៅ។
@@ -808,7 +808,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>កូដ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ទាំងនេះគឺជាមនុស្សដែលបានរួមចំណែកគួរឱ្យកត់សម្គាល់ចំពោះ Bloxstrap/Voidstrapដោយជួយធ្វើឱ្យវាក្លាយជាអ្វី។</value>
+    <value>ទាំងនេះគឺជាមនុស្សដែលបានរួមចំណែកគួរឱ្យកត់សម្គាល់ចំពោះ Corestrap/Voidstrapដោយជួយធ្វើឱ្យវាក្លាយជាអ្វី។</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>គំនិតលក្ខណៈពិសេស</value>
@@ -817,7 +817,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>សូមអរគុណជាពិសេស</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap Fork ។</value>
+    <value>Corestrap Fork ។</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ម៉ាស៊ីនមេDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox នឹងត្រូវបានទាញយក នៅពេលអ្ន
     <value>បិទអ្វីៗទាំងអស់។</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>សម Bloxstrap ដ៏សាមញ្ញ ប៉ុន្តែទំនើប។</value>
+    <value>សម Corestrap ដ៏សាមញ្ញ ប៉ុន្តែទំនើប។</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>សូមអរគុណ Erik</value>

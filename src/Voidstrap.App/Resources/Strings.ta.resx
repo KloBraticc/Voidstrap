@@ -646,7 +646,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>பதிவு உள்ளடக்கங்களை நகலெடுக்கவும்</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapஐ இயக்கும்போது விதிவிலக்கு ஏற்பட்டது</value>
+    <value>Corestrap/Voidstrapஐ இயக்கும்போது விதிவிலக்கு ஏற்பட்டது</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>இந்தச் சிக்கல் ஏற்கனவே சரி செய்யப்பட்டுவிட்டதா என்பதைப் பார்க்க முதலில் [Voidstrap Wiki]({0}) ஐச் சரிபார்க்கவும்.
@@ -808,7 +808,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>குறியீடு</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>இவர்கள்தான் Bloxstrap/Voidstrapக்கு குறிப்பிடத்தக்க பங்களிப்புகளைச் செய்து, அதை உருவாக்க உதவுகிறார்கள்.</value>
+    <value>இவர்கள்தான் Corestrap/Voidstrapக்கு குறிப்பிடத்தக்க பங்களிப்புகளைச் செய்து, அதை உருவாக்க உதவுகிறார்கள்.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>அம்ச யோசனைகள்</value>
@@ -5889,7 +5889,7 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
     <value>எல்லாவற்றையும் அணைக்கவும்</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ஒரு எளிய ஆனால் மேம்பட்ட Bloxstrap ஃபோர்க்.</value>
+    <value>ஒரு எளிய ஆனால் மேம்பட்ட Corestrap ஃபோர்க்.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>நன்றி, எரிக்</value>

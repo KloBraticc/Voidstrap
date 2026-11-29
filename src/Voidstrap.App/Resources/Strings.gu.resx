@@ -646,7 +646,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>લોગની સામગ્રીની નકલ કરો</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapચલાવતી વખતે એક અપવાદ થયો</value>
+    <value>Corestrap/Voidstrapચલાવતી વખતે એક અપવાદ થયો</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>આ સમસ્યાનું સમાધાન પહેલાથી જ કરવામાં આવ્યું છે કે કેમ તે જોવા માટે પહેલા [Voidstrap Wiki]({0}) તપાસો.
@@ -808,7 +808,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>કોડ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>આ તે લોકો છે જેમણે Bloxstrap/Voidstrapમાં નોંધપાત્ર યોગદાન આપ્યું છે, જે તે શું છે તે બનાવવામાં મદદ કરી છે.</value>
+    <value>આ તે લોકો છે જેમણે Corestrap/Voidstrapમાં નોંધપાત્ર યોગદાન આપ્યું છે, જે તે શું છે તે બનાવવામાં મદદ કરી છે.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>લક્ષણો વિચારો</value>
@@ -817,7 +817,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>ખાસ આભાર</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>એક Bloxstrap ફોર્ક.</value>
+    <value>એક Corestrap ફોર્ક.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord સર્વર</value>
@@ -5889,7 +5889,7 @@ Roblox ડાઉનલોડ થશે જ્યારે તમે તેને
     <value>બધું બંધ કરો</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>એક સરળ છતાં અદ્યતન Bloxstrap ફોર્ક.</value>
+    <value>એક સરળ છતાં અદ્યતન Corestrap ફોર્ક.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>આભાર, એરિક</value>

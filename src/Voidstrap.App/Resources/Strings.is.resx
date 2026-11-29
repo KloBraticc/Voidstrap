@@ -646,7 +646,7 @@ Smelltu til að fá frekari upplýsingar</value>
     <value>Afritaðu innihald annála</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Undantekning kom upp þegar Bloxstrap/Voidstrapvar keyrt</value>
+    <value>Undantekning kom upp þegar Corestrap/Voidstrapvar keyrt</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Athugaðu [Voidstrap Wiki]({0}) fyrst til að sjá hvort þetta vandamál hafi þegar verið leyst með lagfæringu.
@@ -808,7 +808,7 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
     <value>Kóði</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Þetta er fólkið sem hefur lagt mikið af mörkum til Bloxstrap/Voidstrapog hjálpað til við að gera það að því sem það er.</value>
+    <value>Þetta er fólkið sem hefur lagt mikið af mörkum til Corestrap/Voidstrapog hjálpað til við að gera það að því sem það er.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Eiginleikahugmyndir</value>
@@ -817,7 +817,7 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
     <value>Sérstakar þakkir</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap gaffal.</value>
+    <value>Corestrap gaffal.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord þjónn</value>
@@ -5889,7 +5889,7 @@ Hvað myndir þú vilja gera?</value>
     <value>Slökktu á öllu</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Einfaldur en háþróaður Bloxstrap gaffal.</value>
+    <value>Einfaldur en háþróaður Corestrap gaffal.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Þakka þér, Erik</value>

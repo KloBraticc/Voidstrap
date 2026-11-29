@@ -646,7 +646,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Журналдын мазмунун көчүрүү</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapиштеп жатканда өзгөчө кырдаал болду</value>
+    <value>Corestrap/Voidstrapиштеп жатканда өзгөчө кырдаал болду</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Адегенде [Voidstrap Wiki]({0}) текшерип, бул көйгөй мурунтан эле оңдолгонбу же чечилгенби.
@@ -808,7 +808,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Code</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Булар Bloxstrap/Voidstrapге көрүнүктүү салым кошуп, анын кандай болушуна жардам берген адамдар.</value>
+    <value>Булар Corestrap/Voidstrapге көрүнүктүү салым кошуп, анын кандай болушуна жардам берген адамдар.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Функция идеялары</value>
@@ -817,7 +817,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Атайын рахмат</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap айры.</value>
+    <value>Corestrap айры.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord сервери</value>
@@ -5889,7 +5889,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Баарын өчүрүңүз</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Жөнөкөй, бирок өнүккөн Bloxstrap айры.</value>
+    <value>Жөнөкөй, бирок өнүккөн Corestrap айры.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Рахмат, Эрик</value>

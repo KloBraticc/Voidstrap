@@ -646,7 +646,7 @@ Klik for mere information</value>
     <value>Kopier logindhold</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Der opstod en undtagelse under kørsel af Bloxstrap/Voidstrap</value>
+    <value>Der opstod en undtagelse under kørsel af Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Tjek først [Voidstrap Wiki]({0}) for at se, om dette problem allerede er blevet løst med en rettelse.
@@ -808,7 +808,7 @@ Vil du opgradere din aktuelt installerede version?</value>
     <value>Kode</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Det er de mennesker, der har ydet bemærkelsesværdige bidrag til Bloxstrap/Voidstrap, som har hjulpet med at gøre det til, hvad det er.</value>
+    <value>Det er de mennesker, der har ydet bemærkelsesværdige bidrag til Corestrap/Voidstrap, som har hjulpet med at gøre det til, hvad det er.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Funktionsideer</value>
@@ -817,7 +817,7 @@ Vil du opgradere din aktuelt installerede version?</value>
     <value>Særlig tak</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>En Bloxstrap-gaffel.</value>
+    <value>En Corestrap-gaffel.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -5889,7 +5889,7 @@ Hvad vil du gerne lave?</value>
     <value>Sluk alt</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>En enkel, men avanceret Bloxstrap-gaffel.</value>
+    <value>En enkel, men avanceret Corestrap-gaffel.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Tak, Erik</value>

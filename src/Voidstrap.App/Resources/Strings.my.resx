@@ -646,7 +646,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>မှတ်တမ်းအကြောင်းအရာများကို ကူးယူပါ။</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapကို အသုံးပြုနေစဉ် ခြွင်းချက်တစ်ခု ဖြစ်ပေါ်ခဲ့သည်။</value>
+    <value>Corestrap/Voidstrapကို အသုံးပြုနေစဉ် ခြွင်းချက်တစ်ခု ဖြစ်ပေါ်ခဲ့သည်။</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>ဤပြဿနာကို ဖြေရှင်းပြီးဖြစ်သည်ဆိုသည်ကို သိရန် [Voidstrap Wiki ]({0}) ကို အရင်စစ်ဆေးပါ။
@@ -808,7 +808,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>ကုတ်</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>ဤအရာများသည် Bloxstrap/Voidstrapတွင် ထင်ရှားသော ပံ့ပိုးကူညီမှုများ ပြုလုပ်ပေးခဲ့ကြသူများဖြစ်ပြီး ၎င်းသည် ၎င်းကို မည်သို့ဖြစ်စေသနည်း။</value>
+    <value>ဤအရာများသည် Corestrap/Voidstrapတွင် ထင်ရှားသော ပံ့ပိုးကူညီမှုများ ပြုလုပ်ပေးခဲ့ကြသူများဖြစ်ပြီး ၎င်းသည် ၎င်းကို မည်သို့ဖြစ်စေသနည်း။</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>ထူးခြားချက် အိုင်ဒီယာများ</value>
@@ -817,7 +817,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>အထူးကျေးဇူးတင်ပါသည်။</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap ခက်ရင်း။</value>
+    <value>Corestrap ခက်ရင်း။</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord ဆာဗာ</value>
@@ -5889,7 +5889,7 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
     <value>အရာအားလုံးကိုပိတ်ထားပါ။</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ရိုးရှင်းသောအဆင့်မြင့် Bloxstrap လမ်းဆုံလမ်းခွ။</value>
+    <value>ရိုးရှင်းသောအဆင့်မြင့် Corestrap လမ်းဆုံလမ်းခွ။</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>ကျေးဇူးတင်ပါတယ် Erik</value>

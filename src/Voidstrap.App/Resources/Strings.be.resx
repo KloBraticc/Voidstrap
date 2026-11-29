@@ -646,7 +646,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Скапіраваць змесціва часопіса</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Падчас запуску Bloxstrap/Voidstrapадбылося выключэнне</value>
+    <value>Падчас запуску Corestrap/Voidstrapадбылося выключэнне</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Спачатку праверце [Voidstrap Wiki]({0}), каб убачыць, ці была гэтая праблема ўжо вырашана шляхам выпраўлення.
@@ -808,7 +808,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Код</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Гэта людзі, якія ўнеслі значны ўклад у Bloxstrap/Voidstrap, дапамагаючы зрабіць яго такім, які ён ёсць.</value>
+    <value>Гэта людзі, якія ўнеслі значны ўклад у Corestrap/Voidstrap, дапамагаючы зрабіць яго такім, які ён ёсць.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ідэі функцый</value>
@@ -817,7 +817,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Асаблівая падзяка</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Відэлец Bloxstrap.</value>
+    <value>Відэлец Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>СерверDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox будзе спампаваны пры першым запуску пра
     <value>Выключыце ўсё</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Простая, але ўдасканаленая відэлец Bloxstrap.</value>
+    <value>Простая, але ўдасканаленая відэлец Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Дзякуй, Эрык</value>

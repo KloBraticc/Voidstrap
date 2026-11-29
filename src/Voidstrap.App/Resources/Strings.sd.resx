@@ -646,7 +646,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>لاگ مواد کي نقل ڪريو</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Bloxstrap/Voidstrapهلائڻ دوران هڪ استثنا پيدا ٿيو</value>
+    <value>Corestrap/Voidstrapهلائڻ دوران هڪ استثنا پيدا ٿيو</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>چيڪ ڪريو [Voidstrap Wiki]({0}) پهرين اهو ڏسڻ لاءِ ته ڇا اهو مسئلو اڳ ۾ ئي حل ڪيو ويو آهي.
@@ -808,7 +808,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>ڪوڊ</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>هي اهي ماڻهو آهن جن کي قابل ذڪر حصو ڏنو آهي Bloxstrap/Voidstrap، انهي کي ٺاهڻ ۾ مدد ڪندي اهو ڇا آهي.</value>
+    <value>هي اهي ماڻهو آهن جن کي قابل ذڪر حصو ڏنو آهي Corestrap/Voidstrap، انهي کي ٺاهڻ ۾ مدد ڪندي اهو ڇا آهي.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>فيچر خيالات</value>
@@ -817,7 +817,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>خاص مهرباني</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>هڪ Bloxstrap ڪانٽو.</value>
+    <value>هڪ Corestrap ڪانٽو.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord سرور</value>
@@ -5889,7 +5889,7 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
     <value>سڀڪنھن شيء کي بند ڪريو</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>ھڪڙو سادو اڃان ترقي يافته Bloxstrap ڪانٽو.</value>
+    <value>ھڪڙو سادو اڃان ترقي يافته Corestrap ڪانٽو.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>توهان جي مهرباني، ايرڪ</value>

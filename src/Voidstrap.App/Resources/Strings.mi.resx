@@ -646,7 +646,7 @@ Paatohia mo etahi atu korero</value>
     <value>Tāruatia ngā ihirangi rangitaki</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>I puta he rereke i te wa e whakahaere ana a Bloxstrap/Voidstrap</value>
+    <value>I puta he rereke i te wa e whakahaere ana a Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Tirohia te [Voidstrap Wiki]({0}) i te tuatahi kia kite mena kua whakatikahia tenei raru me te whakatika.
@@ -808,7 +808,7 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
     <value>Waehere</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Ko enei nga tangata i whai waahi nui ki a Bloxstrap/Voidstrap, e awhina ana ki te whakarite kia rite tonu.</value>
+    <value>Ko enei nga tangata i whai waahi nui ki a Corestrap/Voidstrap, e awhina ana ki te whakarite kia rite tonu.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Nga Whakaaro Whakaaturanga</value>
@@ -817,7 +817,7 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
     <value>Nga mihi nui</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>He marau Bloxstrap.</value>
+    <value>He marau Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord tūmau</value>
@@ -5889,7 +5889,7 @@ Me aha koe?</value>
     <value>Whakawetohia nga mea katoa</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>He marau Bloxstrap ngawari engari matatau.</value>
+    <value>He marau Corestrap ngawari engari matatau.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Tēnā koe, Erik</value>

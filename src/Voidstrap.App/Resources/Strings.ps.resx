@@ -646,7 +646,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>د لاګ منځپانګې کاپي کړئ</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>د Bloxstrap/Voidstrapچلولو پرمهال یو استثنا رامنځته شوه</value>
+    <value>د Corestrap/Voidstrapچلولو پرمهال یو استثنا رامنځته شوه</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>لومړی [Voidstrap Wiki]({0}) وګورئ ترڅو وګورئ چې ایا دا ستونزه دمخه د حل سره حل شوې ده.
@@ -817,7 +817,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>ځانګړې مننه</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Bloxstrap فورک.</value>
+    <value>A Corestrap فورک.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord سرور</value>

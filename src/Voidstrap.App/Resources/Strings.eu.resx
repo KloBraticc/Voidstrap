@@ -646,7 +646,7 @@ Egin klik informazio gehiago lortzeko</value>
     <value>Kopiatu erregistroaren edukia</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Salbuespen bat gertatu da Bloxstrap/Voidstrapexekutatzen ari zela</value>
+    <value>Salbuespen bat gertatu da Corestrap/Voidstrapexekutatzen ari zela</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Begiratu lehenik [Voidstrap Wiki]({0}) arazo hau konponbide batekin konpondu den ikusteko.
@@ -808,7 +808,7 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
     <value>Kodea</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Hauek dira Bloxstrap/Voidstrap-i ekarpen nabarmenak egin dituztenak, dena egiten lagunduz.</value>
+    <value>Hauek dira Corestrap/Voidstrap-i ekarpen nabarmenak egin dituztenak, dena egiten lagunduz.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ezaugarri Ideiak</value>
@@ -817,7 +817,7 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
     <value>Esker bereziak</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap Sardexka bat.</value>
+    <value>Corestrap Sardexka bat.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord zerbitzaria</value>
@@ -5889,7 +5889,7 @@ Zer egin nahiko zenuke?</value>
     <value>Itzali dena</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Bloxstrap sardexka sinple baina aurreratua.</value>
+    <value>Corestrap sardexka sinple baina aurreratua.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Eskerrik asko, Erik</value>

@@ -6088,7 +6088,7 @@ Ką norėtumėte daryti?</value>
     <value>Išjungti viską</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Paprastas, bet pažangus Bloxstrap atšakos projektas.</value>
+    <value>Paprastas, bet pažangus Corestrap atšakos projektas.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Ačiū, Erik</value>

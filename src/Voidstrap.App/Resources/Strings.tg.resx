@@ -646,7 +646,7 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Мазмуни гузоришро нусхабардорӣ кунед</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Ҳангоми кор кардани Bloxstrap/Voidstrapистисно рӯй дод</value>
+    <value>Ҳангоми кор кардани Corestrap/Voidstrapистисно рӯй дод</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Аввалан [Voidstrap Wiki]({0}) -ро санҷед, то бубинед, ки оё ин мушкилот аллакай бо ислоҳ ҳал шудааст.
@@ -808,7 +808,7 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Кодекс</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Инҳо одамоне ҳастанд, ки дар Bloxstrap/Voidstrapсаҳми назаррас гузошта, ба он мусоидат мекунанд, ки он чӣ гуна аст.</value>
+    <value>Инҳо одамоне ҳастанд, ки дар Corestrap/Voidstrapсаҳми назаррас гузошта, ба он мусоидат мекунанд, ки он чӣ гуна аст.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Идеяҳои хусусият</value>
@@ -817,7 +817,7 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Ташаккури махсус</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Як чангак Bloxstrap.</value>
+    <value>Як чангак Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>СервериDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
     <value>Ҳама чизро хомӯш кунед</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Як чангак оддӣ, вале пешрафтаи Bloxstrap.</value>
+    <value>Як чангак оддӣ, вале пешрафтаи Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Ташаккур, Эрик</value>

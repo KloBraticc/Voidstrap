@@ -646,7 +646,7 @@ Feu clic per obtenir més informació</value>
     <value>Copia el contingut del registre</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>S'ha produït una excepció durant l'execució de Bloxstrap/Voidstrap</value>
+    <value>S'ha produït una excepció durant l'execució de Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Comproveu primer el [Voidstrap Wiki]({0}) per veure si aquest problema ja s'ha solucionat amb una solució.
@@ -808,7 +808,7 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
     <value>Codi</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Aquestes són les persones que han fet contribucions notables a Bloxstrap/Voidstrap, ajudant a fer-lo com és.</value>
+    <value>Aquestes són les persones que han fet contribucions notables a Corestrap/Voidstrap, ajudant a fer-lo com és.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Idees de característiques</value>
@@ -817,7 +817,7 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
     <value>Agraïments especials</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Una forquilla Bloxstrap.</value>
+    <value>Una forquilla Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServidorDiscord</value>
@@ -5889,7 +5889,7 @@ Què t'agradaria fer?</value>
     <value>Apagueu-ho tot</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Una forquilla Bloxstrap senzilla però avançada.</value>
+    <value>Una forquilla Corestrap senzilla però avançada.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Gràcies, Erik</value>

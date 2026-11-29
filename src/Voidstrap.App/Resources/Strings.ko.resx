@@ -760,7 +760,7 @@
     <value>특별히 고마운 사람들</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bloxstrap의 포크입니다.</value>
+    <value>Corestrap의 포크입니다.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord 서버</value>
@@ -6067,7 +6067,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>모두 끄기</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>단순하면서도 고급스러운 Bloxstrap 포크입니다.</value>
+    <value>단순하면서도 고급스러운 Corestrap 포크입니다.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>고마워요, Erik</value>

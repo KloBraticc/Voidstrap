@@ -646,7 +646,7 @@ Kliko për më shumë informacion</value>
     <value>Kopjoni përmbajtjen e regjistrit</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Një përjashtim ndodhi gjatë ekzekutimit të Bloxstrap/Voidstrap</value>
+    <value>Një përjashtim ndodhi gjatë ekzekutimit të Corestrap/Voidstrap</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Kontrolloni fillimisht [Voidstrap Wiki] ({0}) për të parë nëse ky problem është adresuar tashmë me një rregullim.
@@ -808,7 +808,7 @@ Dëshironi të përmirësoni versionin tuaj të instaluar aktualisht?</value>
     <value>Kodi</value>
   </data>
   <data name="Menu.About.Contributors.Description" xml:space="preserve">
-    <value>Këta janë njerëzit që kanë dhënë kontribute të dukshme në Bloxstrap/Voidstrap, duke ndihmuar që të bëhet ajo që është.</value>
+    <value>Këta janë njerëzit që kanë dhënë kontribute të dukshme në Corestrap/Voidstrap, duke ndihmuar që të bëhet ajo që është.</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
     <value>Ide tipare</value>
@@ -817,7 +817,7 @@ Dëshironi të përmirësoni versionin tuaj të instaluar aktualisht?</value>
     <value>Faleminderit special</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Një pirun Bloxstrap.</value>
+    <value>Një pirun Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServeriDiscord</value>
@@ -5889,7 +5889,7 @@ Roblox do të shkarkohet kur ta lëshoni për herë të parë përmesVoidstrap .
     <value>Fikni gjithçka</value>
   </data>
   <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
-    <value>Një pirun i thjeshtë por i avancuar Bloxstrap.</value>
+    <value>Një pirun i thjeshtë por i avancuar Corestrap.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
     <value>Faleminderit, Erik</value>
