@@ -6753,21 +6753,20 @@ internal static class WindowAudit
         }
 
         Window? probe = null;
-        bool originalEnabled = App.Settings.Prop.SmooothBARRyesirikikthxlucipook;
         try
         {
+            ListBox pixelList = CreateScrollAuditList(ScrollUnit.Pixel);
+            ListBox itemList = CreateScrollAuditList(ScrollUnit.Item);
+            StackPanel scrollContent = new() { Width = 340, Height = 2400, Background = Brushes.Black };
+            scrollContent.Children.Add(pixelList);
+            scrollContent.Children.Add(itemList);
             System.Windows.Controls.ScrollViewer viewer = new System.Windows.Controls.ScrollViewer
             {
                 Width = 360,
                 Height = 240,
                 VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Disabled,
-                Content = new System.Windows.Controls.Border
-                {
-                    Width = 340,
-                    Height = 2400,
-                    Background = System.Windows.Media.Brushes.Black,
-                },
+                Content = scrollContent,
             };
             probe = new Window
             {
@@ -6777,19 +6776,14 @@ internal static class WindowAudit
                 ShowInTaskbar = false,
                 WindowStyle = WindowStyle.None,
             };
-            Wpf.Ui.Controls.SmoothScroll.Register();
-            Wpf.Ui.Controls.SmoothScroll.SetGlobalEnabled(false);
+            Voidstrap.UI.LinuxScrollWheel.Install();
             probe.Show();
             Pump(40);
             viewer.Measure(new Size(360, 240));
             viewer.Arrange(new Rect(0, 0, 360, 240));
             viewer.UpdateLayout();
 
-            MethodInfo? wheelHandler = typeof(Wpf.Ui.Controls.SmoothScroll).GetMethod(
-                "TryHandleLinuxWheel",
-                BindingFlags.Static | BindingFlags.NonPublic
-            );
-            bool handled = wheelHandler != null && wheelHandler.Invoke(null, new object?[] { viewer.Content, -120 }) is true;
+            bool handled = RaiseScrollAuditWheel(scrollContent, -120);
             Pump(40);
             double firstOffset = ReadScrollOffset(viewer);
             double settled = WaitForScrollRest(viewer, 2000);
@@ -6799,7 +6793,7 @@ internal static class WindowAudit
             bool burstHandled = true;
             for (int i = 0; i < 100; i++)
             {
-                burstHandled &= wheelHandler != null && wheelHandler.Invoke(null, new object?[] { viewer.Content, -120 }) is true;
+                burstHandled &= RaiseScrollAuditWheel(scrollContent, -120);
             }
             burst.Stop();
             double burstSettled = WaitForScrollRest(viewer, 3000);
@@ -6807,7 +6801,7 @@ internal static class WindowAudit
             double burstStable = ReadScrollOffset(viewer);
             bool passed =
                 handled
-                && firstOffset > 0
+                && Math.Abs(firstOffset - 96) < 0.5
                 && Math.Abs(settled - firstOffset) < 0.5
                 && Math.Abs(stable - settled) < 0.5
                 && settled <= viewer.ScrollableHeight
@@ -6822,6 +6816,38 @@ internal static class WindowAudit
                     ? $"scroll wheel audit: PASS, moved to {firstOffset:F1} and remained at {settled:F1} of {viewer.ScrollableHeight:F1}, 100 event burst {burst.ElapsedMilliseconds}ms rested at {burstSettled:F1}"
                     : $"scroll wheel audit: FAIL, handled {handled}, range {viewer.ScrollableHeight:F1}, first offset {firstOffset:F1}, settled {settled:F1}/{stable:F1}, burst {burst.ElapsedMilliseconds}ms/{burstSettled:F1}/{burstStable:F1}"
             );
+
+            viewer.ScrollToTop();
+            Pump(40);
+            ScrollViewer? pixelViewer = FindDescendants<ScrollViewer>(pixelList).FirstOrDefault();
+            ScrollViewer? itemViewer = FindDescendants<ScrollViewer>(itemList).FirstOrDefault();
+            if (pixelViewer == null || itemViewer == null
+                || pixelList.ItemContainerGenerator.ContainerFromIndex(0) is not UIElement pixelItem
+                || itemList.ItemContainerGenerator.ContainerFromIndex(0) is not UIElement logicalItem)
+            {
+                Emit("virtualized wheel audit: FAIL, the inner scroll viewers or lists were not ready");
+                return;
+            }
+
+            bool pixelHandled = RaiseScrollAuditWheel(pixelItem, -30);
+            bool itemHandled = RaiseScrollAuditWheel(logicalItem, -10) && RaiseScrollAuditWheel(logicalItem, -110);
+            Pump(80);
+            double pixelOffset = pixelViewer.VerticalOffset;
+            double itemOffset = itemViewer.VerticalOffset;
+            int lines = SystemParameters.WheelScrollLines;
+            double itemsPerNotch = lines < 0 ? Math.Max(1, itemViewer.ViewportHeight) : Math.Max(1, lines);
+            double outerBefore = viewer.VerticalOffset;
+            pixelViewer.ScrollToBottom();
+            Pump(40);
+            bool chained = RaiseScrollAuditWheel(pixelViewer, -120);
+            Pump(80);
+            double outerAfter = viewer.VerticalOffset;
+            bool virtualizedPassed = pixelHandled && itemHandled && chained
+                && Math.Abs(pixelOffset - 24) < 0.5
+                && Math.Abs(itemOffset - itemsPerNotch) < 0.5
+                && Math.Abs(outerBefore) < 0.5
+                && Math.Abs(outerAfter - 96) < 0.5;
+            Emit($"virtualized wheel audit: {(virtualizedPassed ? "PASS" : "FAIL")}, pixel list {pixelOffset:F1}, item list {itemOffset:F1}, outer scroll {outerBefore:F1} to {outerAfter:F1}");
         }
         catch (Exception ex)
         {
@@ -6829,12 +6855,32 @@ internal static class WindowAudit
         }
         finally
         {
-            Wpf.Ui.Controls.SmoothScroll.SetGlobalEnabled(originalEnabled);
             if (probe != null)
             {
                 probe.Close();
             }
         }
+    }
+
+    private static ListBox CreateScrollAuditList(ScrollUnit unit)
+    {
+        ListBox list = new() { Height = 116, ItemsSource = Enumerable.Range(0, 160).Select(index => "Item " + index).ToArray() };
+        VirtualizingPanel.SetIsVirtualizing(list, true);
+        VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
+        VirtualizingPanel.SetScrollUnit(list, unit);
+        ScrollViewer.SetCanContentScroll(list, true);
+        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+        return list;
+    }
+
+    private static bool RaiseScrollAuditWheel(UIElement source, int delta)
+    {
+        System.Windows.Input.MouseWheelEventArgs wheel = new(System.Windows.Input.Mouse.PrimaryDevice, Environment.TickCount, delta)
+        {
+            RoutedEvent = UIElement.MouseWheelEvent,
+        };
+        source.RaiseEvent(wheel);
+        return wheel.Handled;
     }
 
     private static int CountRenderFrames(int milliseconds)

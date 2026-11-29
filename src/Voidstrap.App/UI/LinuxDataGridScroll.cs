@@ -15,7 +15,7 @@ public static class LinuxDataGridScroll
 
     public static void Install()
     {
-        if (_installed || !Voidstrap.Utility.Platform.UsesPortableUi)
+        if (_installed || !Voidstrap.Utility.Platform.IsMacOS)
         {
             return;
         }

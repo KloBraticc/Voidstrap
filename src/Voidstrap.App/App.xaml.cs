@@ -18,7 +18,6 @@ using System.Windows.Threading;
 using DiscordRPC;
 using Voidstrap.Enums;
 using Voidstrap.Extensions;
-using Voidstrap.Helpers;
 using Voidstrap.Integrations;
 using Voidstrap.Integrations.AssetProxy;
 using Voidstrap.Models.APIs.GitHub;
@@ -2006,10 +2005,15 @@ public partial class App : Application
             "Smooth scrolling",
             () =>
             {
-                Wpf.Ui.Controls.SmoothScroll.SetGlobalEnabled(
-                    !Voidstrap.Utility.Platform.UsesLinuxHost && Settings.Prop.SmooothBARRyesirikikthxlucipook
-                );
-                Wpf.Ui.Controls.SmoothScroll.Register();
+                if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                {
+                    Voidstrap.UI.LinuxScrollWheel.Install();
+                }
+                else
+                {
+                    Wpf.Ui.Controls.SmoothScroll.SetGlobalEnabled(Settings.Prop.SmooothBARRyesirikikthxlucipook);
+                    Wpf.Ui.Controls.SmoothScroll.Register();
+                }
                 if (Voidstrap.Utility.Platform.IsWindows)
                     TextOptions.TextHintingModeProperty.OverrideMetadata(
                         typeof(Window),
