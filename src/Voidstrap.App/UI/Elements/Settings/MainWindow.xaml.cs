@@ -2807,11 +2807,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
         PagesMenuPopup.IsOpen = false;
-        if (Voidstrap.Utility.Platform.UsesPortableUi)
-        {
-            Utilities.OpenWebLink(SpotifyWebUrl);
-            return;
-        }
         if (SpotifyOverlay.Visibility != Visibility.Visible)
         {
             SpotifyPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
