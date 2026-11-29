@@ -455,7 +455,7 @@ public final class SettingsFragment extends Page {
             sb.append('\n');
         }
         sb.append("Helper uid ").append(Helper.uidNow()).append(", USB debugging ").append(android.provider.Settings.Global.getInt(c.getContentResolver(), android.provider.Settings.Global.ADB_ENABLED, 0) == 1).append('\n');
-        sb.append("Root ").append(FlagWriter.rootAvailable()).append(", use root ").append(FlagWriter.rootEnabled(c)).append(", flag mode ").append(FlagWriter.mode(c)).append('\n');
+        sb.append("Root ").append(FlagWriter.rootAvailable(c)).append(", use root ").append(FlagWriter.rootEnabled(c)).append(", flag mode ").append(FlagWriter.mode(c)).append('\n');
         java.io.File flagFile = new java.io.File(FlagWriter.PATH);
         sb.append("Flags file ").append(flagFile.exists() ? flagFile.length() + " bytes, readable " + flagFile.canRead() + ", matches profile " + FlagWriter.readable(store.flags.active().valuesJson().toString()) : "absent").append('\n');
         android.hardware.display.DisplayManager dm = c.getSystemService(android.hardware.display.DisplayManager.class);
@@ -466,7 +466,7 @@ public final class SettingsFragment extends Page {
         sb.append("Workspace items ").append(Mods.count(Mods.root(c))).append(", My Mods ").append(ManagedMods.load(c).size()).append('\n');
         String target = Targets.selected(c);
         java.io.File base = ModEngine.baseApk(c, target);
-        sb.append("Mods ").append(ModEngine.enabled(c) ? "on" : "off").append(", loaded ").append(base != null && ModEngine.mountedFor(target, base.getAbsolutePath())).append(", files ").append(ModEngine.collect(c).size()).append(", root mode ").append(FlagWriter.rootMode(c)).append('\n');
+        sb.append("Mods ").append(ModEngine.enabled(c) ? "on" : "off").append(", loaded ").append(base != null && ModEngine.mountedFor(c, target, base.getAbsolutePath())).append(", files ").append(ModEngine.collect(c).size()).append(", root mode ").append(FlagWriter.rootMode(c)).append('\n');
         if (!store.history.isEmpty()) {
             Store.Launch l = store.history.get(0);
             sb.append("Last launch ").append(l.result).append(" via ").append(l.target).append(' ').append(Ui.ago(c, l.time)).append('\n');

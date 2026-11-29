@@ -131,6 +131,8 @@ pub fn call(op: &str, a: &Value, data: Option<&[u8]>, file: Option<std::fs::File
         }
         "script" => v(engine::script(&s(a, "pkg"), &s(a, "target"), opt(a, "build").as_deref(), b(a, "restart"))),
         "removeScript" => v(engine::remove_script(&s(a, "pkg"), &s(a, "target"), b(a, "restart"))),
+        "checkMountScript" => v(engine::check_mount_script(&s(a, "pkg"), &s(a, "target"))),
+        "syncRunningScript" => v(engine::sync_running_script(&s(a, "pkg"), &s(a, "target"), b(a, "wantMounted"))),
         "safePkg" => v(engine::safe_pkg(&s(a, "pkg"))),
         "skyKind" => v(engine::sky_kind(Path::new(&s(a, "path")))),
 

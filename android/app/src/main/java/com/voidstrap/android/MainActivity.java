@@ -259,26 +259,76 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             if (launch) Actions.launch(this, null, getString(Targets.nameRes(Targets.selected(this))));
-            else applySavedMods();
+            else applySavedChanges();
         });
     }
 
-    private void applySavedMods() {
+    private void applySavedChanges() {
         Context app = getApplicationContext();
-        if (!ModEngine.enabled(app) || !ModEngine.hasMods(app)) {
-            Notify.say(this, Notify.GENERAL, R.string.bar_saved);
-            return;
-        }
-        if (FlagWriter.rootMode(app) == FlagWriter.Mode.NONE) {
-            Ui.say(this, R.string.bar_saved_no_root);
-            return;
-        }
         String pkg = Targets.selected(app);
+        org.json.JSONObject values = store.flags.active().valuesJson();
+        int flagCount = values.length();
+        String json = values.toString();
+        boolean flagsRemoved = FlagWriter.removedFromRoblox(app);
+        boolean wantMods = ModEngine.enabled(app) && ModEngine.hasMods(app);
         store.work.execute(() -> {
-            ModEngine.Result r = ModEngine.apply(app, pkg, false, null, null);
+            Helper.ensureRunning(app);
+            boolean syncedFlags = false;
+            boolean flagsFailed = false;
+            int appliedFlagCount = 0;
+            if (!flagsRemoved && !FlagWriter.tooLarge(json) && !FlagWriter.readable(json)) {
+                FlagWriter.Mode flagMode = FlagWriter.mode(app);
+                if (flagMode == FlagWriter.Mode.HELPER || flagMode == FlagWriter.Mode.ROOT) {
+                    int fw = flagCount == 0 ? FlagWriter.remove(app, flagMode, false) : FlagWriter.write(flagMode, json);
+                    if (fw == FlagWriter.OK && FlagWriter.readable(json)) {
+                        syncedFlags = true;
+                        appliedFlagCount = flagCount;
+                    } else {
+                        flagsFailed = true;
+                        ModLog.add("save flags failed for " + pkg + ", mode " + flagMode + ", exit " + fw);
+                    }
+                } else {
+                    flagsFailed = true;
+                }
+            }
+            ModEngine.Result modResult = null;
+            boolean noRootForMods = false;
+            if (FlagWriter.rootMode(app) == FlagWriter.Mode.NONE) {
+                if (wantMods) noRootForMods = true;
+            } else if (wantMods || ModEngine.state(app, pkg) == ModEngine.State.PENDING) {
+                modResult = ModEngine.apply(app, pkg, false, null, null);
+            }
+            boolean appliedFlagsFinal = syncedFlags;
+            boolean flagsFailedFinal = flagsFailed;
+            int flagCountFinal = appliedFlagCount;
+            ModEngine.Result modResultFinal = modResult;
+            boolean noRootModsFinal = noRootForMods;
             store.main.post(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                Notify.say(this, r == ModEngine.Result.UNCHANGED ? Notify.GENERAL : ModEngine.ok(r) ? Notify.MODS : null, modsResult(r));
+                store.changed();
+                if (modResultFinal == ModEngine.Result.APPLIED || modResultFinal == ModEngine.Result.REMOVED) {
+                    if (appliedFlagsFinal) Notify.say(this, Notify.MODS, R.string.bar_saved_all_applied);
+                    else Notify.say(this, Notify.MODS, modsResult(modResultFinal));
+                    return;
+                }
+                if (modResultFinal != null && !ModEngine.ok(modResultFinal)) {
+                    Notify.say(this, null, modsResult(modResultFinal));
+                    return;
+                }
+                if (noRootModsFinal) {
+                    Ui.say(this, R.string.bar_saved_no_root);
+                    return;
+                }
+                if (flagsFailedFinal) {
+                    Ui.say(this, R.string.bar_saved_sync_partial);
+                    return;
+                }
+                if (appliedFlagsFinal) {
+                    if (flagCountFinal == 0) Notify.say(this, Notify.FLAGS, R.string.flags_sync_removed);
+                    else Notify.say(this, Notify.FLAGS, getResources().getQuantityString(R.plurals.bar_saved_flags_applied, flagCountFinal, flagCountFinal));
+                    return;
+                }
+                Notify.say(this, Notify.GENERAL, R.string.bar_saved);
             });
         });
     }

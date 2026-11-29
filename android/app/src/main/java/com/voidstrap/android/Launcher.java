@@ -40,8 +40,11 @@ public final class Launcher {
         boolean unlocked = !removed && FlagPresets.targetFps(store.flags.active().values) > 60;
         store.work.execute(() -> {
             try {
+                Helper.ensureRunning(app);
                 int flagIssue = FlagWriter.syncForLaunch(app, pkg, flags, unlocked);
                 boolean mods = ModEngine.syncForLaunch(app, pkg);
+                if (flagIssue != 0) ModLog.add("launch flags sync reported issue for " + pkg);
+                if (!mods) ModLog.add("launch mods sync failed for " + pkg);
                 boolean track = Integrations.on(store, Integrations.TRACKING) && ActivityService.available(app);
                 Deeplink target = SmartJoin.rewrite(app, destination);
                 store.main.post(() -> {

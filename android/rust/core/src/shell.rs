@@ -17,6 +17,7 @@ const SHELL_UID: u32 = 2000;
 const UPGRADE_WAIT: Duration = Duration::from_millis(8000);
 pub const FAILED: i32 = 2;
 const FLAGS_DELIMITER: &str = "VOIDSTRAP_FLAGS_END";
+const SU_DIRS: [&str; 8] = ["/system/bin", "/system/xbin", "/sbin", "/debug_ramdisk", "/vendor/bin", "/su/bin", "/data/adb/ksu/bin", "/data/adb/ap/bin"];
 
 pub fn proof(token: &str, nonce: &[u8], side: u8) -> [u8; 32] {
     let mut d = Sha256::new();
@@ -243,9 +244,20 @@ fn code(status: std::process::ExitStatus) -> i32 {
     status.code().unwrap_or(FAILED)
 }
 
+fn su_bin() -> String {
+    let path = std::env::var("PATH").unwrap_or_default();
+    for d in path.split(':').filter(|d| !d.is_empty()).chain(SU_DIRS) {
+        let p = std::path::Path::new(d).join("su");
+        if p.exists() {
+            return p.to_string_lossy().into_owned();
+        }
+    }
+    "su".to_string()
+}
+
 fn spawn_su() -> io::Result<(Child, io::PipeReader)> {
     let (reader, writer) = io::pipe()?;
-    let child = Command::new("su").stdin(Stdio::piped()).stdout(Stdio::from(writer.try_clone()?)).stderr(Stdio::from(writer)).spawn()?;
+    let child = Command::new(su_bin()).stdin(Stdio::piped()).stdout(Stdio::from(writer.try_clone()?)).stderr(Stdio::from(writer)).spawn()?;
     Ok((child, reader))
 }
 
@@ -298,7 +310,7 @@ pub fn capture_su(script: &str, timeout: i32) -> Option<String> {
 
 pub fn has_su() -> bool {
     let path = std::env::var("PATH").unwrap_or_default();
-    format!("{path}:/system/bin:/system/xbin").split(':').any(|d| !d.is_empty() && std::path::Path::new(d).join("su").exists())
+    path.split(':').filter(|d| !d.is_empty()).chain(SU_DIRS).any(|d| std::path::Path::new(d).join("su").exists())
 }
 
 pub fn root_probe() -> bool {
@@ -325,7 +337,7 @@ pub fn safe_for_heredoc(json: &str) -> bool {
 pub fn write_script(json: &str) -> String {
     let tmp = format!("{FLAGS_PATH}.new");
     format!(
-        "rm -f {tmp}\ncat > {tmp} <<'{FLAGS_DELIMITER}' || exit 2\n{json}\n{FLAGS_DELIMITER}\nif cmp -s {tmp} {FLAGS_PATH}; then rm -f {tmp}; else mv -f {tmp} {FLAGS_PATH} || exit 2; fi\nchmod 0644 {FLAGS_PATH} || exit 2\n"
+        "rm -f {tmp}\ncat > {tmp} <<'{FLAGS_DELIMITER}' || exit 2\n{json}\n{FLAGS_DELIMITER}\nchmod 0644 {tmp} || exit 2\nchcon u:object_r:shell_data_file:s0 {tmp} 2>/dev/null || true\nif cmp -s {tmp} {FLAGS_PATH} 2>/dev/null && [ -r {FLAGS_PATH} ] && chmod 0644 {FLAGS_PATH} 2>/dev/null; then rm -f {tmp}; else rm -f {FLAGS_PATH} 2>/dev/null; mv -f {tmp} {FLAGS_PATH} || exit 2; c=1; fi\nchmod 0644 {FLAGS_PATH} 2>/dev/null || true\nchcon u:object_r:shell_data_file:s0 {FLAGS_PATH} 2>/dev/null || true\n[ -r {FLAGS_PATH} ] || exit 2\n"
     )
 }
 
@@ -334,13 +346,13 @@ pub fn remove_script(pkgs: &str, restore_refresh: &str) -> String {
     for pkg in pkgs.split_whitespace().filter(|p| p.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.')) {
         stop.push_str(&format!("p=$(pidof {pkg})\nif [ -n \"$p\" ]; then am force-stop {pkg}; fi\n"));
     }
-    format!("rm -f {FLAGS_PATH} {FLAGS_PATH}.new\n[ -e {FLAGS_PATH} ] && exit 2\n{restore_refresh}setprop {GAME_FPS_CAP} false\n{stop}exit 0\n")
+    format!("rm -f {FLAGS_PATH} {FLAGS_PATH}.new\n[ -e {FLAGS_PATH} ] && exit 2\n{restore_refresh}setprop {GAME_FPS_CAP} false 2>/dev/null || true\n{stop}exit 0\n")
 }
 
 pub fn launch_sync_script(json: &str, unlocked: bool, pkg: &str, restore_refresh: &str) -> String {
-    let body = if json == "{}" { format!("if [ -e {FLAGS_PATH} ]; then rm -f {FLAGS_PATH}; c=1; fi\n") } else { write_script(json) };
+    let body = if json == "{}" { format!("if [ -e {FLAGS_PATH} ]; then rm -f {FLAGS_PATH} 2>/dev/null; c=1; fi\n") } else { write_script(json) };
     format!(
-        "c=0\no=$(getprop {GAME_FPS_CAP})\n{body}{restore_refresh}setprop {GAME_FPS_CAP} {unlocked}\n[ \"${{o:-false}}\" = {unlocked} ] || c=1\np=$(pidof {pkg})\np=${{p%% *}}\nif [ -n \"$p\" ] && {{ [ $c = 1 ] || [ {FLAGS_PATH} -nt /proc/$p ]; }}; then am force-stop {pkg}; fi\nexit 0\n"
+        "c=0\no=$(getprop {GAME_FPS_CAP})\n{body}{restore_refresh}setprop {GAME_FPS_CAP} {unlocked} 2>/dev/null || true\n[ \"${{o:-false}}\" = {unlocked} ] || c=1\np=$(pidof {pkg})\np=${{p%% *}}\nif [ -n \"$p\" ] && {{ [ $c = 1 ] || [ {FLAGS_PATH} -nt /proc/$p ]; }}; then am force-stop {pkg}; fi\nexit 0\n"
     )
 }
 

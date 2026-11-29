@@ -73,6 +73,12 @@
     <string name="bar_saved_no_root">Changes saved. Mods and fonts need root to reach Roblox.</string>
     <string name="bar_saved_mods_applied">Changes saved. Close and reopen Roblox to see your mods.</string>
     <string name="bar_saved_mods_removed">Changes saved. Roblox is back to its original files.</string>
+    <string name="bar_saved_all_applied">Changes saved. FastFlags and mods applied to Roblox.</string>
+    <string name="bar_saved_sync_partial">Changes saved, but Voidstrap could not apply updates to Roblox.</string>
+    <plurals name="bar_saved_flags_applied">
+        <item quantity="one">Changes saved, %1$d flag applied to Roblox</item>
+        <item quantity="other">Changes saved, %1$d flags applied to Roblox</item>
+    </plurals>
     <string name="bar_target_description">Launch target: %1$s, %2$s. Double tap to change.</string>
     <string name="save_failed_title">Settings not saved</string>
     <string name="save_failed_body">Voidstrap could not write your settings to storage. Free up some space and try again.</string>

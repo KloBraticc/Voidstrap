@@ -46,10 +46,27 @@ public final class Helper {
     }
 
     public static void keepRootHelper(Context c) {
-        if (FlagWriter.rootMode(c) != FlagWriter.Mode.ROOT) return;
+        if (!FlagWriter.rootEnabled(c) || uidNow() == 0) return;
         FlagWriter.raw(FlagWriter.Mode.ROOT, HelperServer.launchLine(c.getPackageName(), android.os.Process.myUid(), token(c)) + "exit 0\n", 30);
-        SystemClock.sleep(1500);
-        uidNow();
+        long deadline = SystemClock.elapsedRealtime() + 4000;
+        while (SystemClock.elapsedRealtime() < deadline) {
+            if (uidNow() == 0) return;
+            SystemClock.sleep(250);
+        }
+    }
+
+    public static synchronized void ensureRunning(Context c) {
+        if (c == null) return;
+        Context app = c.getApplicationContext();
+        int current = uidNow();
+        if (FlagWriter.rootEnabled(app) && current != 0) {
+            keepRootHelper(app);
+            current = uidNow();
+        }
+        if (current != 0) {
+            ShizukuHelper.keepHelper(app);
+            uidNow();
+        }
     }
 
     public static Runnable onChanged;

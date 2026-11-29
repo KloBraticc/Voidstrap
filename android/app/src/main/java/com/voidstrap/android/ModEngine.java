@@ -151,7 +151,7 @@ public final class ModEngine {
     public static State state(Context c, String pkg) {
         File base = baseApk(c, pkg);
         if (base == null) return State.NOT_INSTALLED;
-        boolean mounted = mountedFor(pkg, base.getAbsolutePath());
+        boolean mounted = mountedFor(c, pkg, base.getAbsolutePath());
         boolean cache = ModAssetCache.pending(c, pkg);
         if (!enabled(c)) return mounted || cache ? State.PENDING : State.OFF;
         if (FlagWriter.rootMode(c) == FlagWriter.Mode.NONE) return State.NO_ROOT;
@@ -173,6 +173,32 @@ public final class ModEngine {
 
     public static boolean mountedFor(String pkg, String target) {
         return Core.flag("mods.mountedFor", Core.args("pkg", pkg, "target", target));
+    }
+
+    public static boolean mountedFor(Context c, String pkg, String target) {
+        if (mountedFor(pkg, target)) return true;
+        if (c == null || target == null || target.isEmpty() || !safePkg(pkg)) return false;
+        FlagWriter.Mode mode = FlagWriter.rootMode(c);
+        if (mode == FlagWriter.Mode.NONE) return false;
+        if (!stamped(c, pkg) && !new File(REMOTE_DIR + "/" + pkg + ".apk").isFile()) return false;
+        try {
+            return FlagWriter.raw(mode, checkMountScript(pkg, target), 10) == 0;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static String checkMountScript(String pkg, String target) throws IOException {
+        return Core.text("mods.checkMountScript", Core.args("pkg", pkg, "target", target));
+    }
+
+    private static void syncRunning(Context c, String pkg, String target, boolean wantMounted, FlagWriter.Mode mode) {
+        try {
+            String s = Core.text("mods.syncRunningScript", Core.args("pkg", pkg, "target", target, "wantMounted", wantMounted));
+            FlagWriter.raw(mode, s, 15);
+        } catch (IOException e) {
+            ModLog.add("sync running check failed for " + pkg + ", " + e);
+        }
     }
 
     public interface Progress {
@@ -215,28 +241,40 @@ public final class ModEngine {
                 ModPresets.prepareForApply(c, pkg);
                 plan = plan(c, pkg);
             } catch (IOException | RuntimeException e) {
+                ModLog.add("mod plan failed for " + pkg + ", " + e);
                 return Result.FAILED;
             }
             if (plan == null) return Result.NOT_INSTALLED;
             String stamp = fingerprint(c, pkg);
             boolean same = stamp != null && plan.fingerprint.equals(stamp);
             if (same) {
-                if (mountedFor(pkg, plan.target)) return Result.UNCHANGED;
+                if (mountedFor(c, pkg, plan.target)) {
+                    if (restart) syncRunning(c, pkg, plan.target, true, mode);
+                    return Result.UNCHANGED;
+                }
                 if (progress != null) progress.on(2);
                 int code = FlagWriter.raw(mode, script(pkg, plan.target, null, restart), 60);
                 if (code == 0) return Result.APPLIED;
+                ModLog.add("remount failed for " + pkg + ", code " + code);
                 if (code != 3) return code < 0 ? Result.NO_ROOT : Result.FAILED;
             }
             if (!plan.pristine) {
                 int code = FlagWriter.raw(mode, removeScript(pkg, plan.target, false), 60);
-                if (code != 0) return code < 0 ? Result.NO_ROOT : Result.FAILED;
+                if (code != 0) {
+                    ModLog.add("unmount before patch failed for " + pkg + ", code " + code);
+                    return code < 0 ? Result.NO_ROOT : Result.FAILED;
+                }
                 try {
                     plan = plan(c, pkg);
                 } catch (IOException | RuntimeException e) {
+                    ModLog.add("pristine plan failed for " + pkg + ", " + e);
                     return Result.FAILED;
                 }
                 if (plan == null) return Result.NOT_INSTALLED;
-                if (!plan.pristine) return Result.FAILED;
+                if (!plan.pristine) {
+                    ModLog.add("base apk still mounted for " + pkg + ", cannot patch");
+                    return Result.FAILED;
+                }
             }
             long originalSize;
             File build = new File(stateDir(c), "build_" + pkg + ".apk");
@@ -249,6 +287,7 @@ public final class ModEngine {
                 ApkPatcher.patch(plan.base, build, plan.changes, cancel);
             } catch (IOException | RuntimeException e) {
                 build.delete();
+                if (cancel == null || !cancel.get()) ModLog.add("apk patch failed for " + pkg + ", " + e);
                 return cancel != null && cancel.get() ? Result.CANCELLED : Result.FAILED;
             }
             if (cancel != null && cancel.get()) {
@@ -258,11 +297,15 @@ public final class ModEngine {
             if (progress != null) progress.on(2);
             int code = FlagWriter.raw(mode, script(pkg, plan.target, build.getAbsolutePath(), restart), 120);
             build.delete();
-            if (code != 0) return code < 0 ? Result.NO_ROOT : Result.FAILED;
+            if (code != 0) {
+                ModLog.add("mount script failed for " + pkg + ", code " + code);
+                return code < 0 ? Result.NO_ROOT : Result.FAILED;
+            }
             Core.run("mods.saveStamp", Core.roots(c, "pkg", pkg, "fingerprint", plan.fingerprint, "target", plan.target,
                     "original", originalSize, "files", plan.changes.size()));
             return Result.APPLIED;
         } catch (IOException e) {
+            ModLog.add("apply files failed for " + pkg + ", " + e);
             return Result.FAILED;
         }
     }
@@ -287,12 +330,19 @@ public final class ModEngine {
         if (!safePkg(pkg)) return Result.FAILED;
         File base = baseApk(c, pkg);
         String target = base == null ? "" : base.getAbsolutePath();
-        if (!stamped(c, pkg) && (base == null || !mountedFor(pkg, target))) return Result.UNCHANGED;
+        if (!stamped(c, pkg) && (base == null || !mountedFor(c, pkg, target))) {
+            if (restart && base != null) syncRunning(c, pkg, target, false, mode);
+            return Result.UNCHANGED;
+        }
         try {
             int code = FlagWriter.raw(mode, removeScript(pkg, target, restart), 60);
-            if (code != 0) return code < 0 ? Result.NO_ROOT : Result.FAILED;
+            if (code != 0) {
+                ModLog.add("remove script failed for " + pkg + ", code " + code);
+                return code < 0 ? Result.NO_ROOT : Result.FAILED;
+            }
             Core.run("mods.deleteStamp", Core.roots(c, "pkg", pkg));
         } catch (IOException e) {
+            ModLog.add("remove failed for " + pkg + ", " + e);
             return Result.FAILED;
         }
         return Result.REMOVED;

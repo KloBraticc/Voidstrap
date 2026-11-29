@@ -134,7 +134,14 @@ public final class FlagPresets {
 
     static long targetFps(Map<String, Object> v) {
         Object t = v.get(TARGET_FPS);
-        return t instanceof Number ? ((Number) t).longValue() : 0;
+        if (t instanceof Number) return ((Number) t).longValue();
+        if (t instanceof String) {
+            try {
+                return Long.parseLong(((String) t).trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return 0;
     }
 
     static void fixFps(Map<String, Object> v) {

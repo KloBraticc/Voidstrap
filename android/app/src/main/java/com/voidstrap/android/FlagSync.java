@@ -357,7 +357,7 @@ public final class FlagSync {
     public static void rootRow(LinearLayout parent, AppCompatActivity a) {
         Context c = a;
         Store store = Store.get(a);
-        boolean rooted = FlagWriter.rootAvailable();
+        boolean rooted = FlagWriter.rootAvailable(c);
         boolean directRoot = FlagWriter.rootEnabled(c);
         boolean helperRoot = !directRoot && Helper.uid() == 0;
         boolean enabled = directRoot || helperRoot;
@@ -405,7 +405,7 @@ public final class FlagSync {
     }
 
     private static void rootFailed(AppCompatActivity a) {
-        boolean rooted = FlagWriter.rootAvailable();
+        boolean rooted = FlagWriter.rootAvailable(a);
         boolean helper = FlagWriter.mode(a) != FlagWriter.Mode.NONE;
         int message = rooted ? R.string.settings_root_denied : helper ? R.string.settings_root_missing_helper : R.string.settings_root_missing;
         com.google.android.material.dialog.MaterialAlertDialogBuilder b = Ui.alert(a)

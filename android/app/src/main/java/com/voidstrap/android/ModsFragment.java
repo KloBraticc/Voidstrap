@@ -326,12 +326,12 @@ public final class ModsFragment extends Page {
         String pkg = Targets.selected(app);
         store.work.execute(() -> {
             ModEngine.State s = ModEngine.state(app, pkg);
-            int count = ModEngine.collect(app).size();
+            int count = ModEngine.collect(app).size() + ModAssetCache.wanted(app).size();
             long at = ModEngine.appliedAt(app, pkg);
-            boolean rootAvailable = FlagWriter.rootAvailable();
+            boolean rootAvailable = FlagWriter.rootAvailable(app);
             boolean mounted = false;
             File base = ModEngine.baseApk(app, pkg);
-            if (base != null) mounted = ModEngine.mountedFor(pkg, base.getAbsolutePath());
+            if (base != null) mounted = ModEngine.mountedFor(app, pkg, base.getAbsolutePath());
             boolean isMounted = mounted;
             store.main.post(() -> {
                 if (gen != statusGeneration || !isAdded()) return;
@@ -406,6 +406,7 @@ public final class ModsFragment extends Page {
         applying = true;
         apply.setEnabled(false);
         store.work.execute(() -> {
+            Helper.ensureRunning(app);
             ModEngine.Result r = ModEngine.apply(app, pkg, false, cancel, stage -> store.main.post(() -> {
                 if (progress.isShowing()) label.setText(stage == 0 ? R.string.mods_apply_preparing : stage == 1 ? R.string.mods_apply_building : R.string.mods_apply_mounting);
             }));
@@ -446,6 +447,7 @@ public final class ModsFragment extends Page {
         applying = true;
         remove.setEnabled(false);
         store.work.execute(() -> {
+            Helper.ensureRunning(app);
             ModEngine.Result r = ModEngine.remove(app, pkg, false);
             store.main.post(() -> {
                 applying = false;

@@ -42,6 +42,7 @@ pub fn cursor_folder(style: i64) -> Option<&'static str> {
 
 pub struct Presets {
     pub mods: PathBuf,
+    pub managed: managed::Managed,
     pub state: PathBuf,
     pub apk: PathBuf,
 }
@@ -49,7 +50,7 @@ pub struct Presets {
 impl Presets {
     pub fn from(args: &Value) -> Presets {
         let s = |k: &str| PathBuf::from(java::opt_str(args, k, ""));
-        Presets { mods: s("mods"), state: s("state"), apk: s("apk") }
+        Presets { mods: s("mods"), managed: managed::Managed::new(&java::opt_str(args, "managed", "")), state: s("state"), apk: s("apk") }
     }
 
     pub fn ws(&self, rel: &str) -> PathBuf {
@@ -464,7 +465,8 @@ impl Presets {
 
     pub fn prepare_for_apply(&self, base: Option<&Path>, log: &mut Vec<String>, pkg: &str) {
         let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        if !self.ws(FONT).is_file() {
+        let has_font = self.ws(FONT).is_file() || self.managed.enabled_files().iter().any(|(_, _, rel)| java::eq_ignore_case(rel, FONT));
+        if !has_font {
             self.remove_generated_families();
             log.push("no custom font set, generated font families removed".into());
             return;

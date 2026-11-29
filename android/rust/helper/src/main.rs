@@ -13,7 +13,6 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 const PORT_FILE: &str = "/data/local/tmp/voidstrap_helper_port";
-const HELPER_CLASS: &str = "com.voidstrap.android.HelperServer";
 const NONCE_BYTES: usize = 16;
 const PROOF_BYTES: usize = 32;
 const VERSION: i32 = parse(env!("VOIDSTRAP_VERSION_CODE"));
@@ -22,6 +21,7 @@ const STOP: i32 = -2;
 const STALE: i32 = -3;
 const STREAM: i32 = -4;
 const MAX_SCRIPT: i32 = 8 * 1024 * 1024;
+const SHELL_UID: u32 = 2000;
 const TARGETS: [&str; 2] = ["com.roblox.client", "com.roblox.client.vnggames"];
 const STREAM_START: &str = "\u{1}START";
 const STREAM_EXIT: &str = "\u{1}EXIT";
@@ -220,7 +220,7 @@ fn peer_allowed(s: &TcpStream) -> bool {
     let Some(owner) = socket_owner(peer.port(), local.port()) else {
         return true;
     };
-    owner == 0 || owner == unsafe { getuid() } || config().uid.parse::<u32>().ok() == Some(owner)
+    owner == 0 || owner == SHELL_UID || owner == unsafe { getuid() } || config().uid.parse::<u32>().ok() == Some(owner)
 }
 
 fn socket_owner(peer_port: u16, local_port: u16) -> Option<u32> {
@@ -487,24 +487,33 @@ fn run(script: &[u8], timeout: u64) -> i32 {
 fn relaunch() {
     let _guard = RELAUNCH.lock();
     let c = config();
+    let user_id = c.uid.parse::<u32>().unwrap_or(0) / 100_000;
     let script = format!(
         "sleep 1\n\
-         p=$(pm path {pkg} | sed -n 's/^package://p' | grep base.apk | head -n 1)\n\
+         p=$(pm path --user {user_id} {pkg} | sed -n 's/^package://p' | grep base.apk | head -n 1)\n\
+         [ -z \"$p\" ] && p=$(pm path {pkg} | sed -n 's/^package://p' | grep base.apk | head -n 1)\n\
          [ -z \"$p\" ] && p=$(pm path {pkg} | sed -n '1s/^package://p')\n\
          [ -z \"$p\" ] && exit 1\n\
-         CLASSPATH=\"$p\" exec app_process /system/bin {HELPER_CLASS} {pkg} {uid} {token}\n",
+         b=$(ls \"${{p%/*}}\"/lib/*/libvoidstrap_helper.so 2>/dev/null | head -n 1)\n\
+         [ -z \"$b\" ] && exit 1\n\
+         cp \"$b\" /data/local/tmp/voidstrap_helper.new && chmod 0700 /data/local/tmp/voidstrap_helper.new && mv -f /data/local/tmp/voidstrap_helper.new /data/local/tmp/voidstrap_helper || exit 1\n\
+         exec /data/local/tmp/voidstrap_helper {pkg} {uid} {token} \"$p\"\n",
+        user_id = user_id,
         pkg = c.pkg,
         uid = c.uid,
         token = c.token
     );
-    let spawned = Command::new("sh")
+    if let Ok(mut child) = Command::new("sh")
         .arg("-c")
         .arg(script)
-        .stdin(Stdio::null())
+        .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .spawn();
-    if spawned.is_ok() {
+        .spawn()
+    {
+        if let Some(mut stdin) = child.stdin.take() {
+            let _ = stdin.write_all(&c.cleanup);
+        }
         process::exit(0);
     }
 }

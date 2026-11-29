@@ -512,6 +512,7 @@ public final class FlagsFragment extends Page {
             row.view.setSelected(on);
             row.view.setOnClickListener(x -> {
                 store.flags.current = p.id;
+                FlagWriter.setRemovedFromRoblox(requireContext(), false);
                 store.saveFlags();
                 store.changed();
                 holder[0].dismiss();
@@ -584,6 +585,7 @@ public final class FlagsFragment extends Page {
                 store.flags.current = p.id;
             }
             store.saveFlags();
+            FlagWriter.setRemovedFromRoblox(requireContext(), false);
             store.changed();
             d.dismiss();
         });
@@ -598,6 +600,7 @@ public final class FlagsFragment extends Page {
                     store.flags.profiles.remove(p);
                     if (store.flags.profiles.isEmpty()) store.flags.profiles.add(new Flags.Profile(java.util.UUID.randomUUID().toString(), "Default"));
                     store.flags.current = store.flags.profiles.get(0).id;
+                    FlagWriter.setRemovedFromRoblox(requireContext(), false);
                     store.saveFlags();
                     store.changed();
                 })

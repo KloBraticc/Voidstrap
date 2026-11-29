@@ -20,6 +20,7 @@ public final class VoidstrapApp extends Application {
         Crash.run("shortcuts", () -> Shortcuts.watch(this));
         Crash.run("translations", () -> Translator.load(this));
         Crash.run("helper token", () -> Helper.token(this));
+        Crash.run("shizuku listener", () -> ShizukuHelper.register(this));
         Helper.onChanged = () -> Store.get(this).changed();
         Crash.run("lifecycle callbacks", () -> registerActivityLifecycleCallbacks(new WindowCallbacks()));
         Crash.guardMainLoop();

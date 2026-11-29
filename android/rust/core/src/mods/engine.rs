@@ -276,10 +276,26 @@ pub fn script(pkg: &str, target: &str, build: Option<&str>, restart: bool) -> St
     sb.push_str("  $NS mount -o private none \"$O\" 2>/dev/null\n");
     sb.push_str("fi\n");
     sb.push_str("chown 1000:1000 \"$D\"; chmod 644 \"$D\" || exit 2\n");
-    sb.push_str("chcon u:object_r:apk_data_file:s0 \"$D\" || exit 2\n");
+    sb.push_str("if ! chcon u:object_r:apk_data_file:s0 \"$D\" 2>/dev/null; then [ \"$(getenforce 2>/dev/null)\" != \"Enforcing\" ] || exit 2; fi\n");
     sb.push_str("$NS mount -o bind \"$D\" \"$T\" || exit 2\n");
     sb.push_str("ours || exit 5\n");
     sb.push_str("stop\n");
+    sb.push_str("exit 0\n");
+    sb
+}
+
+pub fn check_mount_script(pkg: &str, target: &str) -> String {
+    format!("{}ours && exit 0\nexit 1\n", common(pkg, target))
+}
+
+pub fn sync_running_script(pkg: &str, target: &str, want_mounted: bool) -> String {
+    let mut sb = common(pkg, target);
+    sb.push_str("p=$(pidof $P)\np=${p%% *}\n[ -n \"$p\" ] || exit 0\nI=$(stat -L -c %i \"$T\" 2>/dev/null)\n");
+    if want_mounted {
+        sb.push_str("if [ -n \"$I\" ] && [ -f \"$D\" ] && { ! grep -q \" $I .*$T\" /proc/$p/maps 2>/dev/null || [ \"$D\" -nt /proc/$p ]; }; then am force-stop $P; fi\n");
+    } else {
+        sb.push_str("if grep -q \"voidstrap_mods/$P.apk\" /proc/$p/maps 2>/dev/null || { [ -n \"$I\" ] && ! grep -q \" $I .*$T\" /proc/$p/maps 2>/dev/null; }; then am force-stop $P; fi\n");
+    }
     sb.push_str("exit 0\n");
     sb
 }

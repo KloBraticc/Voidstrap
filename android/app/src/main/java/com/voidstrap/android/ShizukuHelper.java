@@ -22,6 +22,7 @@ public final class ShizukuHelper {
     private static final String USED = "shizukuUsed";
     private static final int REQUEST = 4201;
     private static final long START_TIMEOUT_MS = 20_000;
+    private static final AtomicBoolean REGISTERED = new AtomicBoolean();
 
     public enum State { NOT_INSTALLED, NOT_RUNNING, TOO_OLD, NEEDS_PERMISSION, READY }
 
@@ -107,13 +108,23 @@ public final class ShizukuHelper {
         });
     }
 
+    public static void register(Context c) {
+        if (c == null || !REGISTERED.compareAndSet(false, true)) return;
+        Context app = c.getApplicationContext();
+        Shizuku.addBinderReceivedListenerSticky(() -> Store.get(app).work.execute(() -> {
+            keepHelper(app);
+            Store.get(app).changed();
+        }));
+    }
+
     public static void keepHelper(Context c) {
         Context app = c.getApplicationContext();
-        if (!"1".equals(Store.get(app).setting(USED, "0")) || FlagWriter.rootEnabled(app)) return;
+        if (FlagWriter.rootEnabled(app)) return;
         if (state(app) != State.READY) return;
         int expectedUid = serverUid();
-        if (!validUid(expectedUid) || Helper.uidNow() == expectedUid) return;
-        startBlocking(app, expectedUid);
+        int currentUid = Helper.uidNow();
+        if (!validUid(expectedUid) || currentUid == expectedUid || currentUid == 0) return;
+        if (startBlocking(app, expectedUid)) Store.get(app).putSetting(USED, "1");
     }
 
     private static int serverUid() {

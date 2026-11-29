@@ -43,6 +43,7 @@ public final class FlagWriter {
     }
 
     private static final long SU_CACHE_MS = 10000;
+    private static final String[] ROOT_MANAGERS = {"me.weishu.kernelsu", "com.rifsxd.ksunext", "me.bmax.apatch", "com.topjohnwu.magisk"};
 
     private static Boolean su;
     private static long suCheckedAt;
@@ -64,8 +65,24 @@ public final class FlagWriter {
         suCheckedAt = 0;
     }
 
+    private static boolean hasRootManager(Context c) {
+        android.content.pm.PackageManager pm = c.getPackageManager();
+        for (String pkg : ROOT_MANAGERS) {
+            try {
+                pm.getPackageInfo(pkg, 0);
+                return true;
+            } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
+            }
+        }
+        return false;
+    }
+
     public static boolean rootAvailable() {
         return Helper.uid() == 0 || rootConfirmed || hasSu();
+    }
+
+    public static boolean rootAvailable(Context c) {
+        return rootAvailable() || (c != null && hasRootManager(c));
     }
 
     public static boolean rootEnabled(Context c) {
@@ -150,7 +167,7 @@ public final class FlagWriter {
             + "if [ \"$v\" = null ]; then settings delete system min_refresh_rate >/dev/null 2>&1; else settings put system min_refresh_rate \"$v\"; fi;;\n"
             + "esac\n"
             + "done < " + REFRESH_BACKUP + "\n"
-            + "setprop " + GAME_FPS_CAP + " false\n"
+            + "setprop " + GAME_FPS_CAP + " false 2>/dev/null || true\n"
             + "rm -f " + REFRESH_BACKUP + "\n"
             + "fi\n";
 
@@ -164,12 +181,24 @@ public final class FlagWriter {
 
     public static int syncForLaunch(Context c, String pkg, String json, boolean unlocked) {
         if (tooLarge(json)) return R.string.flags_too_large;
-        if (!safeForHeredoc(json)) return R.string.flags_launch_not_applied;
+        if (!safeForHeredoc(json)) {
+            ModLog.add("flags launch sync aborted for " + pkg + ", invalid heredoc payload");
+            return R.string.flags_launch_not_applied;
+        }
         Mode mode = mode(c);
-        if (mode != Mode.HELPER && mode != Mode.ROOT) return readable(json) ? 0 : R.string.flags_launch_not_applied;
+        if (mode != Mode.HELPER && mode != Mode.ROOT) {
+            boolean ok = readable(json);
+            if (!ok) ModLog.add("flags launch sync skipped for " + pkg + ", mode " + mode + ", file unreadable");
+            return ok ? 0 : R.string.flags_launch_not_applied;
+        }
         if (!pkg.matches("[A-Za-z0-9_.]+")) return 0;
         String s = script("launchScript", "json", json, "unlocked", unlocked, "pkg", pkg, "restore", RESTORE_REFRESH);
-        return run(mode, s, 15) == OK ? 0 : R.string.flags_launch_not_applied;
+        int code = run(mode, s, 15);
+        if (code != OK) {
+            ModLog.add("flags launch sync failed for " + pkg + ", mode " + mode + ", helper uid " + Helper.uidNow() + ", exit " + code);
+            return R.string.flags_launch_not_applied;
+        }
+        return 0;
     }
 
     private static int run(Mode mode, String script, int timeoutSeconds) {

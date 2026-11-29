@@ -45,15 +45,21 @@ public final class HelperServer {
 
     static String launchLine(String pkg, int uid, String token) {
         String packagePath = "pm path --user " + androidUserId(uid) + " " + pkg;
+        String fallbackPath = "pm path " + pkg;
+        String tmp = BINARY + ".new";
         return "TMPDIR=/data/local/tmp\nexport TMPDIR\n"
-                + "p=$(" + packagePath + " | sed -n 's/^package://p' | grep base.apk | head -n 1)\n"
-                + "[ -z \"$p\" ] && p=$(" + packagePath + " | sed -n '1s/^package://p')\n"
+                + "p=$(" + packagePath + " 2>/dev/null | sed -n 's/^package://p' | grep base.apk | head -n 1)\n"
+                + "[ -z \"$p\" ] && p=$(" + fallbackPath + " 2>/dev/null | sed -n 's/^package://p' | grep base.apk | head -n 1)\n"
+                + "[ -z \"$p\" ] && p=$(" + packagePath + " 2>/dev/null | sed -n '1s/^package://p')\n"
+                + "[ -z \"$p\" ] && p=$(" + fallbackPath + " 2>/dev/null | sed -n '1s/^package://p')\n"
                 + "[ -z \"$p\" ] && { echo 'Voidstrap is not installed'; exit 1; }\n"
                 + "b=$(ls \"${p%/*}\"/lib/*/" + LIBRARY + " 2>/dev/null | head -n 1)\n"
                 + "[ -z \"$b\" ] && { echo 'The Voidstrap helper is missing from this install'; exit 1; }\n"
-                + "rm -f " + BINARY + "\n"
-                + "cp \"$b\" " + BINARY + " && chmod 0700 " + BINARY + " || { echo 'The Voidstrap helper could not be copied'; exit 1; }\n"
-                + "nohup " + BINARY + " " + pkg + " " + uid + " " + token + " \"$p\" >/dev/null 2>&1 <<'" + CLEANUP_END + "' &\n"
+                + "rm -f " + tmp + "\n"
+                + "cp \"$b\" " + tmp + " && chmod 0700 " + tmp + " && mv -f " + tmp + " " + BINARY + " || { echo 'The Voidstrap helper could not be copied'; exit 1; }\n"
+                + "RUN=nohup\n"
+                + "if command -v setsid >/dev/null 2>&1; then RUN=setsid; fi\n"
+                + "$RUN " + BINARY + " " + pkg + " " + uid + " " + token + " \"$p\" >/dev/null 2>&1 <<'" + CLEANUP_END + "' &\n"
                 + CLEANUP
                 + CLEANUP_END + "\n";
     }
@@ -65,6 +71,7 @@ public final class HelperServer {
 
     static int start(String pkg, String uid, String token) {
         if (pkg == null || uid == null || token == null || !pkg.matches("[A-Za-z0-9_.]+") || !uid.matches("[0-9]{1,9}") || !token.matches("[0-9a-f]{32}")) return -1;
+        long before = new java.io.File(PORT_FILE).lastModified();
         try {
             Process p = new ProcessBuilder("sh", "-c", launchLine(pkg, Integer.parseInt(uid), token))
                     .redirectErrorStream(true)
@@ -74,7 +81,16 @@ public final class HelperServer {
                 while (out.read(buf) > 0) {
                 }
             }
-            return p.waitFor();
+            int code = p.waitFor();
+            if (code == 0) {
+                long deadline = System.currentTimeMillis() + 1500;
+                while (System.currentTimeMillis() < deadline) {
+                    java.io.File pf = new java.io.File(PORT_FILE);
+                    if (pf.exists() && pf.lastModified() != before) break;
+                    Thread.sleep(100);
+                }
+            }
+            return code;
         } catch (IOException e) {
             return -1;
         } catch (InterruptedException e) {
