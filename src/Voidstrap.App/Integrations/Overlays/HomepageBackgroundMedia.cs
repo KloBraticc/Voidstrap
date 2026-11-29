@@ -552,7 +552,7 @@ namespace Voidstrap.Integrations.Overlays
                     try
                     {
                         if (!process.HasExited)
-                            process.Kill(true);
+                            process.Kill();
                         if (process.WaitForExit(2000))
                             process.WaitForExit();
                     }
@@ -586,7 +586,7 @@ namespace Voidstrap.Integrations.Overlays
                 Task<string> errorTask = process.StandardError.ReadToEndAsync(_mediaCancellation.SafeToken());
                 if (!process.WaitForExit(5000))
                 {
-                    process.Kill(true);
+                    process.Kill();
                     return false;
                 }
                 string output = outputTask.GetAwaiter().GetResult();
@@ -612,7 +612,7 @@ namespace Voidstrap.Integrations.Overlays
                 try
                 {
                     if (!process.HasExited)
-                        process.Kill(true);
+                        process.Kill();
                 }
                 catch { }
                 ClearLinuxVideoProcess(process);
@@ -1158,7 +1158,7 @@ namespace Voidstrap.Integrations.Overlays
                 try
                 {
                     if (_linuxVideoProcess is { HasExited: false } process)
-                        process.Kill(true);
+                        process.Kill();
                 }
                 catch { }
             }
