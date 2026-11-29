@@ -558,7 +558,7 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 
 ### Built on
 
-- Voidstrap is a fork of **[Corestrap](https://github.com/selvoxel/corestrap)**, originally released as Bloxstrap by pizzaboxer.
+- Voidstrap is a fork of **[Corestrap](https://github.com/selvoxel/corestrap)** (formerly Bloxstrap), originally released by pizzaboxer.
 - **[Fishstrap](https://github.com/fishstrap/fishstrap)** by returnrqt, whose license is preserved below.
 - **[WPF UI](https://github.com/lepoco/wpfui)** by lepoco, the UI library behind every Voidstrap window (used through our own fork).
 
@@ -586,7 +586,7 @@ Voidstrap's own code is released under the [GNU General Public License 3.0](LICE
 | Project | License | Copyright | File |
 | --- | --- | --- | --- |
 | Voidstrap | GPL 3.0 | © 2026 Bratic | [LICENSE](LICENSE) |
-| Bloxstrap | MIT | © 2022 pizzaboxer | [LICENSE.BLOXSTRAP](LICENSE.BLOXSTRAP) |
+| Corestrap (formerly Bloxstrap) | MIT | © 2022 pizzaboxer | [LICENSE.BLOXSTRAP](LICENSE.BLOXSTRAP) |
 | Fishstrap | MIT | © 2025 returnrqt | [LICENSE.FISHSTRAP](LICENSE.FISHSTRAP) |
 
 </details>
