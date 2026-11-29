@@ -203,8 +203,8 @@ public static class SpotifyDesktopSession
             Connection? bus = player == null ? null : await GetBusAsync().ConfigureAwait(false);
             if (track == null || player == null || bus == null)
                 return;
-            await WithTimeout(bus.CreateProxy<IMprisProperties>(player, MprisPath)
-                .SetAsync("org.mpris.MediaPlayer2.Player", property, value)).ConfigureAwait(false);
+            await WithTimeout(bus.CreateProxy<IMprisPlayer>(player, MprisPath)
+                .SetAsync(property, value)).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -423,8 +423,8 @@ public static class SpotifyDesktopSession
         {
             if (!IsSpotifyClient(name) && !IsPotentialWebClient(name))
                 return null;
-            properties = await WithTimeout(bus.CreateProxy<IMprisProperties>(name, MprisPath)
-                .GetAllAsync("org.mpris.MediaPlayer2.Player")).ConfigureAwait(false);
+            properties = await WithTimeout(bus.CreateProxy<IMprisPlayer>(name, MprisPath)
+                .GetAllAsync()).ConfigureAwait(false);
         }
         catch (DBusException ex) when (ex.ErrorName == "org.freedesktop.DBus.Error.AccessDenied")
         {
@@ -657,6 +657,10 @@ public static class SpotifyDesktopSession
 [DBusInterface("org.mpris.MediaPlayer2.Player")]
 public interface IMprisPlayer : IDBusObject
 {
+    Task<IDictionary<string, object>> GetAllAsync();
+
+    Task SetAsync(string propertyName, object value);
+
     Task PlayPauseAsync();
 
     Task NextAsync();
@@ -664,13 +668,5 @@ public interface IMprisPlayer : IDBusObject
     Task PreviousAsync();
 
     Task SetPositionAsync(ObjectPath trackId, long position);
-}
-
-[DBusInterface("org.freedesktop.DBus.Properties")]
-public interface IMprisProperties : IDBusObject
-{
-    Task<IDictionary<string, object>> GetAllAsync(string interfaceName);
-
-    Task SetAsync(string interfaceName, string propertyName, object value);
 }
 #endif
