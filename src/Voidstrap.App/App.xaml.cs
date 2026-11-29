@@ -27,7 +27,6 @@ using Voidstrap.Models.SettingTasks.Base;
 using Voidstrap.UI;
 using Voidstrap.UI.ViewModels.ContextMenu;
 using Voidstrap.Utility;
-using LinqExpression = System.Linq.Expressions.Expression;
 using ParameterExpression = System.Linq.Expressions.ParameterExpression;
 
 namespace Voidstrap;
@@ -942,7 +941,7 @@ public partial class App : Application
 		TryStartup("Sober setup assist", Voidstrap.Integrations.SoberOnboarding.Install);
 #endif
         TryStartup("Focus style", DisableFocusVisuals);
-        TryStartup("Portable popups", EmbedPortablePopups);
+        TryStartup("Portable popups", PortableDropdowns.Install);
         TryStartup("Tooltip placement", InstallPortableToolTipPlacement);
         TryStartup("Locale", Locale.Initialize);
         TryStartup("App control", Voidstrap.Utility.AppControl.Initialize);
@@ -1337,37 +1336,6 @@ public partial class App : Application
         {
             Logger.WriteLine("App::DisableFocusVisuals", "Focus visual metadata was already overridden, leaving it alone.");
         }
-    }
-
-    private static void EmbedPortablePopups()
-    {
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            return;
-        }
-        Type? bridgeType = Type.GetType("System.Windows.Media.ProGPU.WpfPortablePopupBridge, ProGPU.Wpf", false);
-        PropertyInfo? factory = bridgeType?.GetProperty(
-            "NativePopupHostFactory",
-            BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic
-        );
-        MethodInfo? invoke = factory?.PropertyType.GetMethod("Invoke");
-        if (factory == null || invoke == null)
-        {
-            throw new InvalidOperationException("Portable popup integration is unavailable");
-        }
-        ParameterExpression[] parameters =
-        [
-            .. invoke.GetParameters().Select(parameter => LinqExpression.Parameter(parameter.ParameterType, parameter.Name)),
-        ];
-        MethodInfo release = typeof(Voidstrap.UI.LinuxPointerHitTest).GetMethod(
-            nameof(Voidstrap.UI.LinuxPointerHitTest.ReleasePopupSource)
-        )!;
-        LinqExpression body = LinqExpression.Default(invoke.ReturnType);
-        ParameterExpression? popupSource = parameters.FirstOrDefault(parameter => parameter.Type.Name == "IPortablePresentationSourceHost");
-        if (popupSource != null)
-            body = LinqExpression.Block(LinqExpression.Call(release, LinqExpression.Convert(popupSource, typeof(object))), body);
-        Delegate embeddedFactory = LinqExpression.Lambda(factory.PropertyType, body, parameters).Compile();
-        factory.SetValue(null, embeddedFactory);
     }
 
     private static BuildMetadataAttribute ResolveBuildMetadata()

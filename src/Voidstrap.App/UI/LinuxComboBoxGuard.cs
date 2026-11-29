@@ -160,7 +160,7 @@ public static class LinuxComboBoxGuard
             if (_popup is null)
                 return;
 
-            RestorePlacement(_popup);
+            RestoreDropDownHeight();
             _popup.Opened -= OnPopupOpened;
             _popup.Closed -= OnPopupClosed;
             _popup = null;
@@ -188,7 +188,7 @@ public static class LinuxComboBoxGuard
             QueueVerification(_generation, DispatcherPriority.Render);
         }
 
-        private double _naturalDropDownHeight = double.NaN;
+        private double? _naturalDropDownHeight;
 
         private void FitToWindow()
         {
@@ -205,96 +205,30 @@ public static class LinuxComboBoxGuard
                 return;
             }
 
-            if (double.IsNaN(_naturalDropDownHeight))
-                _naturalDropDownHeight = _box.MaxDropDownHeight;
-
-            Thickness margin = SurfaceMargin();
-            double gap = PlacementGap();
-            double below = owner.ActualHeight - top.Y - _box.ActualHeight - gap - margin.Bottom - WindowEdge;
-            double above = top.Y - gap - margin.Top - WindowEdge;
-            double needed = NeededSurfaceHeight();
-            bool openUp = below < needed && above > below;
-            double room = Math.Max(MinimumSurfaceHeight, openUp ? above : below) - SurfaceChrome;
-            PlaceAtEdge(openUp);
-            _box.SetCurrentValue(ComboBox.MaxDropDownHeightProperty, Math.Min(_naturalDropDownHeight, room));
-        }
-
-        private const double WindowEdge = 4;
-
-        private const double SurfaceChrome = 6;
-
-        private const double MinimumSurfaceHeight = 54;
-
-        private CustomPopupPlacementCallback? _templatePlacementCallback;
-
-        private PlacementMode _templatePlacement;
-
-        private bool _placementCaptured;
-
-        private double NeededSurfaceHeight()
-        {
-            return Math.Min(_naturalDropDownHeight + SurfaceChrome, _box.Items.Count * 36d + 24d);
-        }
-
-        private FrameworkElement? Surface()
-        {
-            FrameworkElement? surface = _popup?.Child as FrameworkElement;
-            if (surface is Panel panel && panel.Children.Count == 1)
-                surface = panel.Children[0] as FrameworkElement;
-            return surface;
-        }
-
-        private Thickness SurfaceMargin()
-        {
-            return Surface()?.Margin ?? default;
-        }
-
-        private double PlacementGap()
-        {
-            if (_popup is null)
-                return 0;
-            double gap = Wpf.Ui.Controls.PopupReveal.GetPlacementGap(_popup);
-            return double.IsFinite(gap) && gap > 0 ? gap : 0;
-        }
-
-        private void CapturePlacement()
-        {
-            if (_placementCaptured || _popup is null)
+            if (PortableDropdowns.HasNativePopup(_box))
+            {
+                RestoreDropDownHeight();
                 return;
-            _placementCaptured = true;
-            _templatePlacement = _popup.Placement;
-            _templatePlacementCallback = _popup.CustomPopupPlacementCallback;
+            }
+
+            _naturalDropDownHeight ??= _box.MaxDropDownHeight;
+            FrameworkElement? surface = _box.Template?.FindName("DropDownBorder", _box) as FrameworkElement;
+            Thickness margin = surface?.Margin ?? default;
+            double room = _box.SelectedIndex >= 0
+                ? owner.ActualHeight - margin.Top - margin.Bottom
+                : Math.Max(owner.ActualHeight - top.Y - _box.ActualHeight - margin.Bottom, top.Y - margin.Top);
+            FrameworkElement? search = _box.Template?.FindName("PART_Search", _box) as FrameworkElement;
+            if (search is { IsVisible: true })
+                room -= Math.Max(search.ActualHeight, search.DesiredSize.Height) + 16;
+            _box.SetCurrentValue(ComboBox.MaxDropDownHeightProperty, Math.Min(_naturalDropDownHeight.Value, Math.Max(48, room - 10)));
         }
 
-        private void RestorePlacement(Popup popup)
+        private void RestoreDropDownHeight()
         {
-            if (!_placementCaptured)
+            if (_naturalDropDownHeight is not double height)
                 return;
-            _placementCaptured = false;
-            popup.Placement = _templatePlacement;
-            popup.CustomPopupPlacementCallback = _templatePlacementCallback;
-            _templatePlacementCallback = null;
-        }
-
-        private void PlaceAtEdge(bool openUp)
-        {
-            if (_popup is null)
-                return;
-            CapturePlacement();
-            _popup.CustomPopupPlacementCallback = openUp ? PlaceAbove : PlaceBelow;
-            _popup.Placement = PlacementMode.Custom;
-        }
-
-        private CustomPopupPlacement[] PlaceBelow(Size popupSize, Size targetSize, Point offset)
-        {
-            Thickness margin = SurfaceMargin();
-            return [new CustomPopupPlacement(new Point(-margin.Left, targetSize.Height + PlacementGap() - margin.Top), PopupPrimaryAxis.Vertical)];
-        }
-
-        private CustomPopupPlacement[] PlaceAbove(Size popupSize, Size targetSize, Point offset)
-        {
-            Thickness margin = SurfaceMargin();
-            return [new CustomPopupPlacement(new Point(-margin.Left, -popupSize.Height - PlacementGap() + margin.Bottom), PopupPrimaryAxis.Vertical)];
+            _naturalDropDownHeight = null;
+            _box.SetCurrentValue(ComboBox.MaxDropDownHeightProperty, height);
         }
 
         private void OnDropDownClosed(object? sender, EventArgs e)
@@ -324,6 +258,7 @@ public static class LinuxComboBoxGuard
                 return;
 
             MatchOwnerDeviceScale();
+            FitToWindow();
             QueueVerification(_generation, DispatcherPriority.Input);
         }
 
@@ -378,6 +313,7 @@ public static class LinuxComboBoxGuard
         {
             if (!_box.IsDropDownOpen)
             {
+                RestoreDropDownHeight();
                 if (_requestedOpen && !_closeRequested && CanPresent() && _recoveryCount < MaxLogicalRecoveries)
                     QueueLogicalRecovery();
                 return;
@@ -557,7 +493,7 @@ public static class LinuxComboBoxGuard
 
             _repairCount++;
             Report(CreateState("forcing a real reopen transition"));
-            RestoreInput();
+            RestoreInput(repairOpacity: true);
             Wpf.Ui.Controls.PopupReveal.SetEffectiveIsOpen(_popup, false);
             Wpf.Ui.Controls.PopupReveal.SetEffectiveIsOpen(_popup, true);
             if (!_popup.IsOpen)
@@ -566,13 +502,16 @@ public static class LinuxComboBoxGuard
             ArmWatchdog(generation);
         }
 
-        private void RestoreInput()
+        private void RestoreInput(bool repairOpacity = false)
         {
             if (_popup?.Child is not FrameworkElement child)
                 return;
 
-            child.BeginAnimation(UIElement.OpacityProperty, null);
-            child.Opacity = 1d;
+            if (repairOpacity)
+            {
+                child.BeginAnimation(UIElement.OpacityProperty, null);
+                child.Opacity = 1d;
+            }
             child.IsHitTestVisible = true;
         }
 

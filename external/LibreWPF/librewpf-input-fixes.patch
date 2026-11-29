@@ -55,7 +55,7 @@ index 1104bcff..31182050 100644
          {
              RequestRender(invalidatedSource, TimeSpan.Zero);
 diff --git a/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Popup.cs b/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Popup.cs
-index ad60bb62..ef41e214 100644
+index ad60bb62..747b355a 100644
 --- a/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Popup.cs
 +++ b/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Popup.cs
 @@ -339,6 +339,10 @@ private static void OnIsOpenChanged(DependencyObject d, DependencyPropertyChange
@@ -199,7 +199,28 @@ index ad60bb62..ef41e214 100644
          private void OnDpiChanged(object sender, HwndDpiChangedEventArgs e)
          {
              // Popups do not handle layout updates due to DPI changes very well  when they are visible.
-@@ -3104,8 +3157,12 @@ private bool IsDragDropActive
+@@ -2838,10 +2891,20 @@
+         //          and the tooltip is in the area removed from the work area.  In this case the tooltip can
+         //          be placed without regard for the work area bounds.
+         // Else this is the BoundingRect of either the placement target's window or the parent of the popup's window.
++        internal static Func<Popup, Rect> PortableScreenBounds;
++
+         private Rect GetScreenBounds(Rect boundingBox, Point p)
+         {
+             if (!OperatingSystem.IsWindows())
+             {
++                Func<Popup, Rect> provider = PortableScreenBounds;
++                if (provider != null)
++                {
++                    Rect screen = provider(this);
++                    if (!screen.IsEmpty)
++                        return screen;
++                }
++
+                 // Portable popups share the owner's compositor surface rather than independent
+                 // native screen windows.  Keep placement and edge nudging inside that client area.
+                 Rect sourceBounds = _secHelper.GetParentWindowRect();
+@@ -3104,8 +3167,12 @@ private bool IsDragDropActive
          private PopupRoot _popupRoot;
          private DispatcherOperation _asyncCreate;
          private DispatcherTimer _asyncDestroy;

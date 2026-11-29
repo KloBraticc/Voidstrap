@@ -141,6 +141,7 @@ internal static class WindowAudit
         AuditPopupSurfaces();
         AuditDropdownFallback();
         AuditDropdownAcrossWindows();
+        AuditDropdownPlacementAndMotion();
         AuditLanguageSelectorDropdowns();
         AuditLinuxOverlays();
         AuditExpanderChevron();
@@ -6173,6 +6174,78 @@ internal static class WindowAudit
         }
     }
 
+    private static void AuditDropdownPlacementAndMotion()
+    {
+        if (!Platform.UsesPortableUi)
+            return;
+
+        ComboBox box = CreateAuditCombo("placement item ", 32, 126);
+        while (box.Items.Count > 6)
+            box.Items.RemoveAt(box.Items.Count - 1);
+        box.SelectedIndex = 2;
+        Window window = new()
+        {
+            Width = 410,
+            Height = 190,
+            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+            ShowInTaskbar = false,
+            WindowStyle = WindowStyle.None,
+            Content = new Grid { Children = { box } }
+        };
+        try
+        {
+            window.Show();
+            Pump(250);
+            Rect original = new(window.PointToScreen(new Point()), window.RenderSize);
+            box.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
+            Popup popup = (Popup)box.Template.FindName("Popup", box);
+            FrameworkElement panel = (FrameworkElement)box.Template.FindName("DropDownBorder", box);
+            if (!PumpUntil(() => panel.Clip is RectangleGeometry { HasAnimatedProperties: true }, 700))
+                throw new InvalidOperationException("The dropdown did not run the shared opening animation");
+            if (!PumpUntil(() => panel.Clip == null && IsDropdownPresented(box, popup), 1600))
+                throw new InvalidOperationException("The dropdown did not finish its opening animation");
+            if (box.ItemContainerGenerator.ContainerFromIndex(box.SelectedIndex) is not ComboBoxItem selected)
+                throw new InvalidOperationException("The dropdown did not realize its selected item");
+
+            bool native = PortableDropdowns.HasNativePopup(box);
+#if CROSSPLAT
+            if (System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowingCapabilities(window, out var capabilities)
+                && capabilities.SupportsNativePopupWindows && !native)
+                throw new InvalidOperationException("The desktop did not use a native dropdown");
+            if (native && !PumpUntil(() => System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetPortablePopupSnapshot(window, out var snapshot)
+                && snapshot.PresentedNativeWindowCount > 0, 1200))
+                throw new InvalidOperationException("The native dropdown did not display a frame");
+#endif
+            if (native)
+            {
+                Point toggle = box.PointToScreen(new Point(0, box.ActualHeight / 2));
+                Point row = selected.PointToScreen(new Point(0, selected.ActualHeight / 2));
+                Point edge = panel.PointToScreen(new Point());
+                if (Math.Abs(toggle.X - edge.X) > 2 || Math.Abs(toggle.Y - row.Y) > 2)
+                    throw new InvalidOperationException($"The selected row did not align with the toggle ({toggle}, {edge}, {row})");
+                if (panel.PointToScreen(new Point(0, panel.ActualHeight)).Y <= original.Bottom)
+                    throw new InvalidOperationException("The native dropdown did not extend past its window edge");
+            }
+
+            box.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
+            if (!Wpf.Ui.Controls.PopupReveal.GetEffectiveIsOpen(popup)
+                || !PumpUntil(() => IsDropdownSettled(box, popup), 1600))
+                throw new InvalidOperationException("The dropdown did not animate closed");
+            if (original != new Rect(window.PointToScreen(new Point()), window.RenderSize))
+                throw new InvalidOperationException("Opening or closing the dropdown moved or resized the window");
+            Emit("dropdown placement and motion audit: PASS, selected-row placement and shared motion verified");
+        }
+        catch (Exception ex)
+        {
+            Emit("dropdown placement and motion audit: FAIL, " + ex.GetBaseException().Message.Split('\n')[0]);
+        }
+        finally
+        {
+            window.Close();
+            Pump(100);
+        }
+    }
+
     private static void AuditLanguageSelectorDropdowns()
     {
         if (!Platform.UsesPortableUi)
@@ -6294,6 +6367,24 @@ internal static class WindowAudit
         if (!IsToggleReachable(combo, toggle))
             return false;
 
+#if CROSSPLAT
+        if (Window.GetWindow(combo) is { } owner)
+        {
+            Point center = toggle.TranslatePoint(new Point(toggle.ActualWidth / 2, toggle.ActualHeight / 2), owner);
+            if (System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryRaiseInput(owner,
+                new(System.Windows.Media.ProGPU.Platform.WpfInputEventKind.MouseMove, x: center.X, y: center.Y)))
+            {
+                foreach (var kind in new[] { System.Windows.Media.ProGPU.Platform.WpfInputEventKind.MouseDown,
+                    System.Windows.Media.ProGPU.Platform.WpfInputEventKind.MouseUp })
+                {
+                    System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryRaiseInput(owner,
+                        new(kind, x: center.X, y: center.Y, button: System.Windows.Media.ProGPU.Platform.WpfMouseButton.Left));
+                    Pump(30);
+                }
+                return combo.IsDropDownOpen;
+            }
+        }
+#endif
         System.Windows.Input.MouseDevice mouse =
             System.Windows.Input.Mouse.PrimaryDevice ?? throw new InvalidOperationException("the audit could not resolve a mouse device");
 

@@ -1,5 +1,41 @@
 <Project>
 
+	<UsingTask TaskName="EnablePortableComboBoxMotion" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+		<ParameterGroup>
+			<Source ParameterType="System.String" Required="true" />
+			<Destination ParameterType="System.String" Required="true" />
+		</ParameterGroup>
+		<Task>
+			<Using Namespace="System.IO" />
+			<Code Type="Fragment" Language="cs"><![CDATA[
+				string original = File.ReadAllText(Source);
+				string patched = original.Replace(
+					"private static readonly bool Motion = !Wpf.Ui.Animations.PortableRenderer.IsActive;",
+					"private static readonly bool Motion = true;");
+				if (original == patched)
+				{
+					Log.LogError("The portable ComboBox motion override no longer matches the Wpf.Ui source.");
+					return false;
+				}
+				Directory.CreateDirectory(Path.GetDirectoryName(Destination));
+				if (!File.Exists(Destination) || File.ReadAllText(Destination) != patched)
+					File.WriteAllText(Destination, patched);
+			]]></Code>
+		</Task>
+	</UsingTask>
+
+	<Target Name="PreparePortableComboBoxMotion" BeforeTargets="MarkupCompilePass1;CoreCompile" Condition="'$(MSBuildProjectName)' == 'Wpf.Ui.Cross'">
+		<PropertyGroup>
+			<_PortableComboBoxSource>$(MSBuildProjectDirectory)/Controls/ComboBoxDropDown.cs</_PortableComboBoxSource>
+			<_PortableComboBoxMotion>$(IntermediateOutputPath)portable-combobox/ComboBoxDropDown.cs</_PortableComboBoxMotion>
+		</PropertyGroup>
+		<EnablePortableComboBoxMotion Source="$(_PortableComboBoxSource)" Destination="$(_PortableComboBoxMotion)" />
+		<ItemGroup>
+			<Compile Remove="Controls/ComboBoxDropDown.cs" />
+			<Compile Include="$(_PortableComboBoxMotion)" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="InvalidateStaleVersionMetadata" BeforeTargets="CoreGenerateAssemblyInfo" Condition="'$(GenerateAssemblyInfo)' == 'true' And Exists('$(GeneratedAssemblyInfoFile)')">
 		<PropertyGroup>
 			<_VoidstrapVersionMetadataStale>!$([System.IO.File]::ReadAllText('$(GeneratedAssemblyInfoFile)').Contains('AssemblyFileVersionAttribute(&quot;$(FileVersion)&quot;)'))</_VoidstrapVersionMetadataStale>
