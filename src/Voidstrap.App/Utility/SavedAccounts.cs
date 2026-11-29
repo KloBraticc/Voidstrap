@@ -53,6 +53,12 @@ public static class SavedAccounts
 
     private static readonly string[] LinuxRobloxProcessNames = { "sober", "Sober", "org.vinegarhq.Sober" };
 
+    private const int LinuxProcessCommMaxLength = 15;
+
+    private static readonly HashSet<string> LinuxRobloxCommNames = RobloxProcessNames.Concat(LinuxRobloxProcessNames)
+        .Select(static name => name[..Math.Min(name.Length, LinuxProcessCommMaxLength)])
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
     private static readonly Dictionary<long, string> AvatarCache = new Dictionary<long, string>();
     private const int AvatarAttempts = 4;
     private const int MaxLaunchAvatarBytes = 256 * 1024;
@@ -963,24 +969,15 @@ public static class SavedAccounts
             return true;
         if (Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow())
             return true;
-        IEnumerable<string> names = Platform.UsesLinuxHost ? RobloxProcessNames.Concat(LinuxRobloxProcessNames) : RobloxProcessNames;
-        foreach (string name in names)
+        if (OperatingSystem.IsLinux())
         {
-            Process[] processes = Array.Empty<Process>();
-            try
-            {
-                processes = Process.GetProcessesByName(name);
-                if (processes.Any(IsAlive))
-                    return true;
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception) { }
-            finally
-            {
-                foreach (Process process in processes)
-                    process.Dispose();
-            }
+            return Voidstrap.Core.UnixSystem.ProcessIds().Any(static processId =>
+                Voidstrap.Core.UnixSystem.ProcessName(processId) is { } name
+                && LinuxRobloxCommNames.Contains(name)
+                && Voidstrap.Core.UnixSystem.StartTag(processId) is not null);
         }
-        return false;
+        IEnumerable<string> names = Platform.UsesLinuxHost ? RobloxProcessNames.Concat(LinuxRobloxProcessNames) : RobloxProcessNames;
+        return names.Any(ProcessesRunning);
     }
 
     public static async Task<bool> CloseRobloxAsync()
