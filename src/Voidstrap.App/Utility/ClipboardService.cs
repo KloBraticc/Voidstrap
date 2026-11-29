@@ -9,10 +9,16 @@ public static class ClipboardService
     {
         string value = text ?? string.Empty;
 
-        if (Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxClipboard.SetText(value))
+        if (Platform.UsesLinuxHost)
         {
-            Voidstrap.UI.LinuxClipboardBridge.Invalidate();
-            return true;
+            if (Voidstrap.Platform.Linux.LinuxClipboard.SetText(value))
+            {
+                Voidstrap.UI.LinuxClipboardBridge.Invalidate();
+                return true;
+            }
+
+            App.Logger?.WriteLine("ClipboardService::SetText", "The system clipboard could not be updated by the Linux clipboard service");
+            return false;
         }
 
         if (Platform.IsMacOS)
@@ -63,8 +69,7 @@ public static class ClipboardService
         if (Platform.UsesLinuxHost)
         {
             string? native = Voidstrap.Platform.Linux.LinuxClipboard.GetText();
-            if (native is not null)
-                return native;
+            return native ?? string.Empty;
         }
 
         if (Platform.IsMacOS)

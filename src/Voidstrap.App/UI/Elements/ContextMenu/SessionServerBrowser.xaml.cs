@@ -164,7 +164,8 @@ public partial class SessionServerBrowser : Window
     {
         try
         {
-            Clipboard.SetText(_gameData.JobId);
+            if (!Voidstrap.Utility.ClipboardService.SetText(_gameData.JobId))
+                return;
             CopyGlyph.Text = "";
             await Task.Delay(1200);
             if (!_closed)

@@ -970,7 +970,7 @@ public static class PluginModPages
             if (entry.Icon.Contains('.'))
                 return CreateImageIcon(entry);
         }
-        catch (Exception ex) when (ex is FormatException or IOException or NotSupportedException or ArgumentException or UnauthorizedAccessException or InvalidOperationException)
+        catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, entry.Plugin + ": the menu icon could not be loaded: " + ex.Message);
             return new Wpf.Ui.Controls.SymbolIcon { Symbol = Wpf.Ui.Common.SymbolRegular.PuzzlePiece24, FontSize = 16 };
@@ -996,13 +996,23 @@ public static class PluginModPages
             ?? throw new InvalidOperationException("the icon must be a file inside the mod");
         if (new FileInfo(file).Length > MaxIconBytes)
             throw new InvalidOperationException("the icon is larger than 2 MB");
-        System.Windows.Media.Imaging.BitmapImage bitmap = new();
-        bitmap.BeginInit();
-        bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-        bitmap.DecodePixelWidth = 48;
-        bitmap.UriSource = new Uri(file);
-        bitmap.EndInit();
-        bitmap.Freeze();
+        System.Windows.Media.Imaging.BitmapSource bitmap;
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+        {
+            bitmap = Voidstrap.Utility.AppImage.LoadSync(file, 48)
+                ?? throw new InvalidOperationException("the icon image could not be decoded");
+        }
+        else
+        {
+            System.Windows.Media.Imaging.BitmapImage image = new();
+            image.BeginInit();
+            image.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = 48;
+            image.UriSource = new Uri(file);
+            image.EndInit();
+            image.Freeze();
+            bitmap = image;
+        }
         return new System.Windows.Controls.Image { Source = bitmap, Width = 16, Height = 16, Stretch = System.Windows.Media.Stretch.Uniform };
     }
 
@@ -1690,7 +1700,7 @@ internal static class PluginClipboard
             {
                 try
                 {
-                    return Clipboard.ContainsText() ? Clipboard.GetText() : "";
+                    return Voidstrap.Utility.ClipboardService.GetText();
                 }
                 catch
                 {
@@ -1708,7 +1718,7 @@ internal static class PluginClipboard
             {
                 try
                 {
-                    Clipboard.SetText(text ?? "");
+                    Voidstrap.Utility.ClipboardService.SetText(text ?? "");
                 }
                 catch { }
             })

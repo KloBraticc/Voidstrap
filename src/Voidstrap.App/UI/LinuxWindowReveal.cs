@@ -81,6 +81,9 @@ internal static class LinuxWindowReveal
 
 	internal static void Prepare(object window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
+		if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+			return;
+
 		if (window is Window overlay && PrepareOverlay(overlay, host))
 			return;
 

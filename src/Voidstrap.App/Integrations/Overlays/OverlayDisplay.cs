@@ -14,6 +14,9 @@ namespace Voidstrap.Integrations.Overlays
 
         public static int RefreshHz()
         {
+            if (!OperatingSystem.IsWindows())
+                return 60;
+
             try
             {
                 IntPtr hwnd = RobloxWindowTracker.Current.Hwnd;

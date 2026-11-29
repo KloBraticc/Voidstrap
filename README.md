@@ -146,9 +146,11 @@ Output: `PublishedBuilds\Windows\Voidstrap.exe`. Requires the [.NET 10 Desktop R
 
 ```bash
 sudo apt-get update
-sudo apt-get install build-essential python3-venv
+sudo apt-get install build-essential python3-venv wl-clipboard
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
+
+On Wayland, install `wl-clipboard` to enable copy and paste. X11 sessions can use `xclip` or `xsel`.
 
 Rust builds `libvoidimage.so`, the image library Voidstrap needs to show any picture on Linux. A Linux build stops with an error if it cannot build it.
 

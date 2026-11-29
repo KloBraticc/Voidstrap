@@ -331,9 +331,16 @@ public sealed class McpConnectDialog : WpfUiWindow
         {
             try
             {
-                Clipboard.SetText(json);
-                ShowStatus(Strings.Ui_Mcp_ConfigCopied);
-                return;
+                if (Voidstrap.Utility.ClipboardService.SetText(json))
+                {
+                    ShowStatus(Strings.Ui_Mcp_ConfigCopied);
+                    return;
+                }
+                if (Voidstrap.Utility.Platform.UsesPortableUi)
+                {
+                    ShowStatus(Strings.Ui_Mcp_CopyFailed);
+                    return;
+                }
             }
             catch (System.Runtime.InteropServices.COMException)
             {

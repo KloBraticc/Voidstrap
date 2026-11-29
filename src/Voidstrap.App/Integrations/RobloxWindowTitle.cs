@@ -20,6 +20,7 @@ internal sealed class RobloxWindowTitle : IDisposable
     private readonly Action<string> _apply;
     private readonly CancellationTokenSource _cts = new();
     private readonly SemaphoreSlim _kick = new(0, 1);
+    private readonly object _kickGate = new();
     private string? _applied;
     private string? _locationJobId;
     private string? _location;
@@ -49,13 +50,12 @@ internal sealed class RobloxWindowTitle : IDisposable
     {
         if (_disposed)
             return;
-        try
+        lock (_kickGate)
         {
-            if (_kick.CurrentCount == 0)
-                _kick.Release();
+            if (_disposed || _kick.CurrentCount != 0)
+                return;
+            _kick.Release();
         }
-        catch (SemaphoreFullException) { }
-        catch (ObjectDisposedException) { }
     }
 
     private async Task LoopAsync(CancellationToken token)
@@ -197,9 +197,12 @@ internal sealed class RobloxWindowTitle : IDisposable
 
     public void Dispose()
     {
-        if (_disposed)
-            return;
-        _disposed = true;
+        lock (_kickGate)
+        {
+            if (_disposed)
+                return;
+            _disposed = true;
+        }
         try
         {
             _cts.Cancel();

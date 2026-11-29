@@ -1072,8 +1072,8 @@ namespace Voidstrap.UI.ViewModels.Settings
         {
             if (string.IsNullOrEmpty(text))
                 return;
-            ClipboardService.SetText(text);
-            Status = Strings.Accounts_Copied;
+            if (ClipboardService.SetText(text))
+                Status = Strings.Accounts_Copied;
         }
 
         private CancellationToken ResetToken()

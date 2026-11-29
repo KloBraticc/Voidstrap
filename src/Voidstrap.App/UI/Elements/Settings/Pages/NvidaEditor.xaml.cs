@@ -480,8 +480,8 @@ public partial class NvidiaFFlagEditorPage : UiPage
                     break;
             }
 
-            Voidstrap.Utility.ClipboardService.SetText(payload);
-            ShowInfoMessage("Copied " + Entries.Count.ToString(CultureInfo.InvariantCulture) + " flags to the clipboard as " + format + ".");
+            if (Voidstrap.Utility.ClipboardService.SetText(payload))
+                ShowInfoMessage("Copied " + Entries.Count.ToString(CultureInfo.InvariantCulture) + " flags to the clipboard as " + format + ".");
         }
         catch (Exception ex)
         {

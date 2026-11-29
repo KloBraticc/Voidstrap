@@ -2499,7 +2499,7 @@ public class LibraryViewModel : INotifyPropertyChanged
             return;
         try
         {
-            Clipboard.SetText(App.GameInviteLink(game.PlaceId));
+            Voidstrap.Utility.ClipboardService.SetText(App.GameInviteLink(game.PlaceId));
         }
         catch (Exception ex)
         {

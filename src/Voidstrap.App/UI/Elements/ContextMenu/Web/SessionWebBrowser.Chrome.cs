@@ -573,7 +573,8 @@ public partial class SessionWebBrowser
             return;
         try
         {
-            Clipboard.SetText(tab.Core?.Source is { Length: > 0 } source ? source : tab.Url);
+            if (!Voidstrap.Utility.ClipboardService.SetText(tab.Core?.Source is { Length: > 0 } source ? source : tab.Url))
+                return;
             ShowToast("\uE8C8", "Link copied");
         }
         catch (Exception ex)

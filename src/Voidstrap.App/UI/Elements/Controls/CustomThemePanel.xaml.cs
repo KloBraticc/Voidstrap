@@ -1115,8 +1115,8 @@ public partial class CustomThemePanel : UserControl
     {
         try
         {
-            ClipboardService.SetText(_codeEditor?.Text ?? CurrentXaml());
-            ShowStatus("Copied to the clipboard", isError: false);
+            if (ClipboardService.SetText(_codeEditor?.Text ?? CurrentXaml()))
+                ShowStatus("Copied to the clipboard", isError: false);
         }
         catch (Exception ex)
         {

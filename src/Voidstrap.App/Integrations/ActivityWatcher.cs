@@ -158,6 +158,7 @@ public partial class ActivityWatcher : IDisposable
     private readonly CancellationTokenSource _playerLifetimeCts = new CancellationTokenSource();
     private int _pendingPlayerLookups;
     private readonly SemaphoreSlim _logSignal = new SemaphoreSlim(0, 1);
+    private readonly object _logSignalGate = new object();
     private FileSystemWatcher? _logWatcher;
 
     public static bool PlayerLoggingEnabled =>
@@ -1262,14 +1263,12 @@ public partial class ActivityWatcher : IDisposable
 
     private void SignalLogChange()
     {
-        if (IsDisposed || _logSignal.CurrentCount != 0)
-            return;
-        try
+        lock (_logSignalGate)
         {
+            if (IsDisposed || _logSignal.CurrentCount != 0)
+                return;
             _logSignal.Release();
         }
-        catch (SemaphoreFullException) { }
-        catch (ObjectDisposedException) { }
     }
 
     private static async Task<bool> WaitAsync(int milliseconds, CancellationToken token)
@@ -1763,11 +1762,12 @@ public partial class ActivityWatcher : IDisposable
 
     public void Dispose()
     {
-        if (IsDisposed)
+        lock (_logSignalGate)
         {
-            return;
+            if (IsDisposed)
+                return;
+            IsDisposed = true;
         }
-        IsDisposed = true;
         _playerLifetimeCts.Cancel();
         StopLogWatcher();
         RestoreOriginalResolution();

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using Voidstrap.Core;
 
@@ -49,14 +50,9 @@ public static class LinuxClipboard
 
 		string value = text ?? string.Empty;
 
-		lock (Gate)
-		{
-			_cachedText = value;
-			_hasCachedText = true;
-		}
-
 		if (_activeBackend is not null && TrySetText(_activeBackend, value))
 		{
+			CacheText(value);
 			RaiseChanged();
 			return true;
 		}
@@ -67,13 +63,13 @@ public static class LinuxClipboard
 			if (TrySetText(backend, value))
 			{
 				_activeBackend = backend;
+				CacheText(value);
 				RaiseChanged();
 				return true;
 			}
 		}
 
-		RaiseChanged();
-		return true;
+		return false;
 	}
 
 	public static string? GetText()
@@ -136,6 +132,15 @@ public static class LinuxClipboard
 		}
 	}
 
+	private static void CacheText(string value)
+	{
+		lock (Gate)
+		{
+			_cachedText = value;
+			_hasCachedText = true;
+		}
+	}
+
 	private static IReadOnlyList<ClipboardBackend> GetCandidates()
 	{
 		return IsWaylandSession()
@@ -151,7 +156,7 @@ public static class LinuxClipboard
 
 	private static bool TrySetText(ClipboardBackend backend, string text)
 	{
-		if (!LinuxFlatpakHost.TryCreateHostCommand(Processes, backend.CopyCommand, backend.CopyArguments, out ProcessCommand command, captureOutput: false))
+		if (!TryCreateCommand(backend.CopyCommand, backend.CopyArguments, out ProcessCommand command, captureOutput: false))
 			return false;
 
 		try
@@ -204,7 +209,7 @@ public static class LinuxClipboard
 	private static bool TryGetText(ClipboardBackend backend, out string? text)
 	{
 		text = null;
-		if (!LinuxFlatpakHost.TryCreateHostCommand(Processes, backend.PasteCommand, backend.PasteArguments, out ProcessCommand command))
+		if (!TryCreateCommand(backend.PasteCommand, backend.PasteArguments, out ProcessCommand command))
 			return false;
 
 		try
@@ -261,5 +266,17 @@ public static class LinuxClipboard
 		{
 			return false;
 		}
+	}
+
+	private static bool TryCreateCommand(string name, IReadOnlyList<string> arguments, out ProcessCommand command, bool captureOutput = true)
+	{
+		if (!LinuxFlatpakHost.IsSandboxed && Processes.FindExecutable(name) is null)
+		{
+			string profileBin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "bin", name);
+			if (Processes.FindExecutable(profileBin) is not null)
+				name = profileBin;
+		}
+
+		return LinuxFlatpakHost.TryCreateHostCommand(Processes, name, arguments, out command, captureOutput);
 	}
 }

@@ -358,6 +358,9 @@ public static class DatacenterLatency
 
     private static async Task<int> IcmpRttAsync(IPAddress address)
     {
+        if (OperatingSystem.IsLinux() || Voidstrap.Utility.Platform.IsMacOS)
+            return -1;
+
         try
         {
             using Ping ping = new Ping();

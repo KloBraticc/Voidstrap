@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
@@ -578,6 +579,24 @@ internal static partial class HiddenErrorLog
         if (Integrations.Plugins.ModTranspiler.IsProbingJavaScript && ex is Acornima.ParseErrorException)
             return true;
         if (ex is RobloxBadges.RateLimitedException)
+            return true;
+        if (
+            ex.GetType().Name == "PathAtlasCapacityExceededException"
+            && ex.Message.Contains("requires a bounded retry", StringComparison.Ordinal)
+        )
+            return true;
+        if (
+            OperatingSystem.IsLinux()
+            && ex is DirectoryNotFoundException
+            && ex.StackTrace?.Contains("LinuxSoberProcessProbe", StringComparison.Ordinal) == true
+        )
+            return true;
+        if (
+            ex is Win32Exception
+            && ex.TargetSite?.DeclaringType == typeof(Process)
+            && ex.TargetSite.Name == "GetStat"
+            && ex.StackTrace?.Contains("HomepageBackgroundMedia", StringComparison.Ordinal) == true
+        )
             return true;
         return ex.GetType().Name == "TypeNameParserException" && ex.TargetSite?.DeclaringType?.Namespace == "MS.Internal.Xaml.Parser";
     }

@@ -78,7 +78,8 @@ public partial class GitHubSignInDialog : WpfUiWindow
             return;
         try
         {
-            Clipboard.SetText(_code.UserCode);
+            if (!Voidstrap.Utility.ClipboardService.SetText(_code.UserCode))
+                return;
         }
         catch (Exception ex)
         {

@@ -2232,7 +2232,8 @@ public partial class BootstrapperEditorWindow : WpfUiWindow
 
         try
         {
-            Voidstrap.Utility.ClipboardService.SetText("theme://" + file.RelativePath);
+            if (!Voidstrap.Utility.ClipboardService.SetText("theme://" + file.RelativePath))
+                return;
         }
         catch { }
 

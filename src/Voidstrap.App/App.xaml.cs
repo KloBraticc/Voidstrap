@@ -2000,6 +2000,7 @@ public partial class App : Application
             }
         );
         TryStartup("Linux file dialogs", Voidstrap.UI.LinuxFileDialog.Install);
+        TryStartup("macOS file dialogs", Voidstrap.UI.MacOSFileDialog.Install);
         TryStartup("Editor compatibility", Voidstrap.UI.LinuxEditorCompat.Install);
         TryStartup(
             "Smooth scrolling",

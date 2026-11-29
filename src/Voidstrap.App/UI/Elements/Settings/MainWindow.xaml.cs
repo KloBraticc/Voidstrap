@@ -6010,8 +6010,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SetupNavShortcuts();
             _ = VoidstrapNewsFeed.WatchAsync(_lifetimeCts.SafeToken());
             _ = Dispatcher.BeginInvoke(new Action(ResetNavigationHistory), DispatcherPriority.ApplicationIdle);
-            Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
-            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            if (Voidstrap.Utility.Platform.IsWindows)
+            {
+                Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+                Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            }
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
             Voidstrap.Utility.AppNotifications.Changed += OnAppNotificationsChanged;
             Voidstrap.Utility.AppNotifications.Reload();
@@ -7802,7 +7805,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         base.SizeChanged -= MainWindow_SizeChanged;
         base.LocationChanged -= MainWindow_LocationChanged;
         base.StateChanged -= MainWindow_StateChanged;
-        Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+        if (Voidstrap.Utility.Platform.IsWindows)
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
         Activated -= MainWindow_ActivatedRpc;
         Closed -= MainWindow_ClosedRpc;
         Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.AnyProgressChanged -= OnExtensionProgressChanged;
