@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Voidstrap.Enums;
+using Voidstrap.Platform.Linux;
 
 namespace Voidstrap.Utility;
 
@@ -49,6 +50,7 @@ public static class LinuxRuntimeChoice
 
     public static void PrefetchRosemary()
     {
+        const string LOG_IDENT = "LinuxRuntimeChoice::PrefetchRosemary";
         if (!Platform.UsesLinuxHost || !Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost || App.Settings?.Prop == null)
             return;
         bool player = UsesRosemary(LaunchMode.Player);
@@ -67,7 +69,7 @@ public static class LinuxRuntimeChoice
             System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
             try
             {
-                List<System.Threading.Tasks.Task> work = [Voidstrap.Platform.Linux.LinuxRosemary.EnsureRuntimeAsync(null)];
+                List<Task<Voidstrap.Platform.OperationResult<string>>> work = [LinuxRosemary.EnsureRuntimeAsync(null)];
                 if (
                     player
                     && Voidstrap.Platform.Linux.LinuxRosemary.RunningProcessIds(Voidstrap.Platform.Linux.RosemaryApplication.Player).Count
@@ -92,16 +94,17 @@ public static class LinuxRuntimeChoice
                             null
                         )
                     );
-                await System.Threading.Tasks.Task.WhenAll(work);
-                App.Logger?.WriteLine(
-                    "LinuxRuntimeChoice::PrefetchRosemary",
-                    "Rosemary is ready in the background after " + clock.ElapsedMilliseconds + " ms"
-                );
+                Voidstrap.Platform.OperationResult<string>[] results = await Task.WhenAll(work);
+                var failures = results.Where(result => !result.Succeeded).ToArray();
+                foreach (var failure in failures)
+                    App.Logger?.WriteLine(LOG_IDENT, failure.Failure?.Message ?? "Rosemary preparation failed");
+                if (failures.Length == 0)
+                    App.Logger?.WriteLine(LOG_IDENT, "Rosemary is ready in the background after " + clock.ElapsedMilliseconds + " ms");
             }
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(
-                    "LinuxRuntimeChoice::PrefetchRosemary",
+                    LOG_IDENT,
                     "The background Rosemary update did not finish: " + ex.Message
                 );
             }
@@ -118,20 +121,60 @@ public static class LinuxRuntimeChoice
         Voidstrap.Models.Persistable.AppSettings? settings = App.Settings?.Prop;
         if (settings == null)
             return environment;
-        if (settings.RosemarySwapInterval is "0" or "1" or "-1")
+        string? presentationMode = settings.RosemarySwapInterval switch
+        {
+            "0" => "immediate",
+            "1" => "fifo",
+            "-1" => "fifo_relaxed",
+            _ => null
+        };
+        if (presentationMode != null)
+        {
             environment["ROSEMARY_SWAP_INTERVAL"] = settings.RosemarySwapInterval;
-        environment["ROSEMARY_DECORATIONS"] = string.Equals(settings.RosemaryDecorations, "server", StringComparison.Ordinal)
-            ? "server"
-            : "client";
+            environment["ROSEMARY_METAL_PRESENTATION_MODE"] = presentationMode;
+        }
+        ApplyRosemaryDisplaySettings(
+            environment,
+            settings.RosemaryDecorations,
+            Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER"),
+            Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"),
+            Environment.GetEnvironmentVariable("DISPLAY")
+        );
         environment["ROSEMARY_COMMAND_KEY"] = settings.RosemaryCommandKey is "ctrl" or "alt" ? settings.RosemaryCommandKey : "super";
         if (settings.RosemaryConfinePointer)
             environment["ROSEMARY_CONFINE_POINTER"] = "1";
         environment["ROSEMARY_PLAIN_CTRL_CLICK"] = settings.RosemaryPlainControlClick ? "1" : "0";
         if (settings.RosemaryForceOpenGl)
             environment["VK_DRIVER_FILES"] = "/dev/null";
-        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
-            environment["SDL_VIDEO_DRIVER"] = "wayland,x11";
         return environment;
+    }
+
+    internal static void ApplyRosemaryDisplaySettings(
+        Dictionary<string, string> environment,
+        string decorations,
+        string? driver,
+        string? waylandDisplay,
+        string? x11Display
+    )
+    {
+        bool server = string.Equals(decorations, "server", StringComparison.Ordinal);
+        if (server)
+        {
+            if (string.IsNullOrWhiteSpace(driver))
+            {
+                if (!string.IsNullOrWhiteSpace(waylandDisplay))
+                {
+                    server = !string.IsNullOrWhiteSpace(x11Display);
+                    if (server)
+                        environment["SDL_VIDEO_DRIVER"] = "x11";
+                }
+            }
+            else if (driver.Split(',', StringSplitOptions.TrimEntries).Contains("wayland", StringComparer.OrdinalIgnoreCase))
+            {
+                server = false;
+            }
+        }
+        environment["ROSEMARY_DECORATIONS"] = server ? "server" : "client";
     }
 
     public static void SelectDefaults(bool rosemary)

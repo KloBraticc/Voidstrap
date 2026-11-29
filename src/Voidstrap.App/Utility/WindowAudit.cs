@@ -185,6 +185,8 @@ internal static class WindowAudit
         AuditImageTools();
         AuditLicensesPage();
         AuditLinuxAccountStorage();
+        AuditRosemaryLaunchCompatibility();
+        AuditRosemaryAccountStorage();
         AuditLaunchAccountSelector();
         AuditLibraryLoading();
         AuditTextFlowScenarios();
@@ -7195,6 +7197,71 @@ internal static class WindowAudit
             throw new InvalidOperationException(element.Name + " exceeded its container bounds");
     }
 
+    private static void AuditRosemaryLaunchCompatibility()
+    {
+        if (!Platform.UsesLinuxHost)
+            return;
+
+        string? oldData = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+        string data = Path.Combine(Path.GetTempPath(), "voidstrap-rosemary-launch-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Environment.SetEnvironmentVariable("XDG_DATA_HOME", data);
+            var application = Voidstrap.Platform.Linux.RosemaryApplication.Player;
+            Type runtime = typeof(Voidstrap.Platform.Linux.LinuxRosemary);
+            string target = Voidstrap.Platform.Linux.LinuxRosemary.ApplicationPath(application);
+            string appRun = Path.Combine(Voidstrap.Platform.Linux.LinuxRosemary.RuntimeRoot, "0.5.0", "AppRun");
+            string executable = Path.Combine(target, "Contents", "MacOS", "RobloxPlayer");
+            MethodInfo matches = runtime.GetMethod("IsApplicationCommandLine", BindingFlags.Static | BindingFlags.NonPublic)!;
+            bool IsRoblox(params string[] arguments) => (bool)matches.Invoke(null, [string.Join('\0', arguments), target])!;
+            if (!IsRoblox(appRun, "run", target, "-protocolString", "roblox://experiences/start?placeId=1818")
+                || !IsRoblox("/test/ld-linux-x86-64.so.2", "--argv0", appRun, "/test/libexec/rosemary", "run", target)
+                || !IsRoblox("rosemary", executable)
+                || IsRoblox("rosemary", "aot", "--detach", executable)
+                || IsRoblox("rosemary", "run", Path.Combine(target, "Contents", "MacOS", "RobloxCrashHandler"))
+                || IsRoblox("bash", "run", target)
+                || IsRoblox("rosemary", "run", target + ".backup"))
+            {
+                throw new InvalidOperationException("Rosemary process matching did not distinguish the game from other commands");
+            }
+
+            Dictionary<string, string> display = new(StringComparer.Ordinal);
+            LinuxRuntimeChoice.ApplyRosemaryDisplaySettings(display, "server", null, "wayland-0", ":0");
+            if (display["ROSEMARY_DECORATIONS"] != "server" || display["SDL_VIDEO_DRIVER"] != "x11")
+                throw new InvalidOperationException("Wayland server decorations did not route through X11");
+            display.Clear();
+            LinuxRuntimeChoice.ApplyRosemaryDisplaySettings(display, "server", "wayland,x11", "wayland-0", ":0");
+            if (display["ROSEMARY_DECORATIONS"] != "client" || display.ContainsKey("SDL_VIDEO_DRIVER"))
+                throw new InvalidOperationException("Rosemary did not preserve the explicit SDL driver");
+            display.Clear();
+            LinuxRuntimeChoice.ApplyRosemaryDisplaySettings(display, "client", null, "wayland-0", null);
+            if (display["ROSEMARY_DECORATIONS"] != "client" || display.ContainsKey("SDL_VIDEO_DRIVER"))
+                throw new InvalidOperationException("Rosemary replaced its default Wayland driver selection");
+
+            Directory.CreateDirectory(Path.Combine(target + ".previous", "Contents", "MacOS"));
+            File.WriteAllText(Path.Combine(target + ".previous", "Contents", "Info.plist"), "audit");
+            File.WriteAllText(Path.Combine(target + ".previous", "Contents", "MacOS", "RobloxPlayer"), "audit");
+            File.WriteAllText(target + ".version", "1.2.3|legacy-version");
+            var recovered = Voidstrap.Platform.Linux.LinuxRosemary.EnsureRobloxAsync(application, new(UpdateRoblox: false), null)
+                .GetAwaiter().GetResult();
+            if (!recovered.Succeeded || !Directory.Exists(target) || Directory.Exists(target + ".previous")
+                || Voidstrap.Platform.Linux.LinuxRosemary.InstalledRobloxVersion(application) != "1.2.3")
+                throw new InvalidOperationException("Rosemary did not recover the previous Roblox bundle and its version");
+
+            Emit("Rosemary launch compatibility audit: PASS, process roles, display fallback and bundle recovery checked");
+        }
+        catch (Exception ex)
+        {
+            Emit("Rosemary launch compatibility audit: FAIL, " + ex.GetBaseException().Message.Split('\n')[0]);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("XDG_DATA_HOME", oldData);
+            if (Directory.Exists(data))
+                Directory.Delete(data, true);
+        }
+    }
+
     private static void AuditLinuxAccountStorage()
     {
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -7247,6 +7314,79 @@ internal static class WindowAudit
                     System.IO.Directory.Delete(directory);
             }
             catch { }
+        }
+    }
+
+    private static void AuditRosemaryAccountStorage()
+    {
+        if (!Platform.UsesLinuxHost || !Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost)
+            return;
+
+        const string prefixHomeVariable = "ROSEMARY_PREFIX_HOME";
+        const string dataHomeVariable = "XDG_DATA_HOME";
+        const string cookieName = ".ROBLOSECURITY";
+        const string cookieDomain = "roblox.com";
+        const string sampleCookie = "sample-rosemary-account";
+        string directory = Path.Combine(Path.GetTempPath(), "voidstrap-rosemary-account-" + Guid.NewGuid().ToString("N"));
+        string? previousPrefixHome = Environment.GetEnvironmentVariable(prefixHomeVariable);
+        string? previousDataHome = Environment.GetEnvironmentVariable(dataHomeVariable);
+        string previousRuntime = App.Settings.Prop.LinuxPlayerRuntime;
+        try
+        {
+            Environment.SetEnvironmentVariable(prefixHomeVariable, null);
+            Environment.SetEnvironmentVariable(dataHomeVariable, directory);
+            App.Settings.Prop.LinuxPlayerRuntime = LinuxRuntimeChoice.Rosemary;
+
+            string prefix = Voidstrap.Platform.Linux.LinuxRosemary.PrefixCookieStore;
+            if (SavedAccounts.LiveCookiePath != prefix || !prefix.StartsWith(directory + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                throw new InvalidOperationException("The default account store did not use the test prefix");
+
+            if (!Voidstrap.Platform.Linux.LinuxRosemary.WritePrefixCookie(cookieName, cookieDomain, sampleCookie))
+                throw new InvalidOperationException("The test cookie could not be written");
+            string future = DateTimeOffset.UtcNow.AddHours(1).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture);
+            string unrelatedCookie = "locale\ten\t.roblox.com\t/\t1\t" + future;
+            File.AppendAllLines(prefix,
+            [
+                cookieName + "\texpired\t.roblox.com\t/\t1\t1",
+                cookieName + "\tmalformed\t.roblox.com",
+                cookieName + "\tscoped\twww.roblox.com\t/\t1\t" + future,
+                unrelatedCookie,
+            ]);
+            if (SavedAccounts.ReadLiveCookie() != sampleCookie
+                || Voidstrap.Integrations.RobloxCookie.Get() != sampleCookie
+                || Voidstrap.Integrations.RobloxOutfits.CurrentCookie() != sampleCookie)
+                throw new InvalidOperationException("A Rosemary account reader used the wrong store or format");
+
+            using Voidstrap.UI.ViewModels.Settings.AccountsViewModel accounts = new();
+            if (accounts.InteractiveSignInVisibility != Visibility.Visible)
+                throw new InvalidOperationException("Rosemary sign-in controls were unavailable");
+
+            if (!Voidstrap.Platform.Linux.LinuxRosemary.WritePrefixCookie(cookieName, cookieDomain, null)
+                || !File.ReadAllLines(prefix).SequenceEqual([unrelatedCookie]) || SavedAccounts.ReadLiveCookie() != null)
+                throw new InvalidOperationException("Clearing the login changed an unrelated cookie or left a stale session");
+            if (!OperatingSystem.IsWindows() && File.GetUnixFileMode(prefix) != (UnixFileMode.UserRead | UnixFileMode.UserWrite))
+                throw new InvalidOperationException("The Rosemary cookie jar is not private");
+
+            Environment.SetEnvironmentVariable(prefixHomeVariable, "host");
+            string expectedStore = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("HOME"))
+                ? prefix
+                : Voidstrap.Platform.Linux.LinuxRosemary.HostCookieStore;
+            if (SavedAccounts.LiveCookiePath != expectedStore)
+                throw new InvalidOperationException("The account store ignored Rosemary's home mode");
+
+            Emit("Rosemary account storage audit: PASS, shared account readers, private storage, and sign-out state");
+        }
+        catch (Exception ex)
+        {
+            Emit("Rosemary account storage audit: FAIL, " + ex.Message.Split('\n')[0]);
+        }
+        finally
+        {
+            App.Settings.Prop.LinuxPlayerRuntime = previousRuntime;
+            Environment.SetEnvironmentVariable(prefixHomeVariable, previousPrefixHome);
+            Environment.SetEnvironmentVariable(dataHomeVariable, previousDataHome);
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, true);
         }
     }
 

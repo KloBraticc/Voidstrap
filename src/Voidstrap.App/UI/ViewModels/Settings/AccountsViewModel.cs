@@ -215,8 +215,12 @@ namespace Voidstrap.UI.ViewModels.Settings
         public ICommand UpdateOutfitCommand { get; }
         public ICommand DeleteOutfitCommand { get; }
 
-        public Visibility BrowserSignInVisibility =>
-            Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsMacOS ? Visibility.Visible : Visibility.Collapsed;
+        private static bool SignsInThroughRoblox =>
+            Voidstrap.Utility.Platform.IsMacOS
+            || (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary);
+
+        public Visibility InteractiveSignInVisibility =>
+            Voidstrap.Utility.Platform.IsWindows || SignsInThroughRoblox ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility UnsupportedVisibility => SavedAccounts.SwitchingSupported ? Visibility.Collapsed : Visibility.Visible;
 
@@ -353,6 +357,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public async Task LoadAsync()
         {
+            OnPropertyChanged(nameof(InteractiveSignInVisibility));
             CancellationToken token = ResetToken();
             try
             {
@@ -420,7 +425,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private async Task SignInAsync(bool signUp)
         {
-            if (Voidstrap.Utility.Platform.IsMacOS)
+            if (SignsInThroughRoblox)
             {
                 await SignInThroughRobloxAsync();
                 return;
@@ -442,7 +447,14 @@ namespace Voidstrap.UI.ViewModels.Settings
             CancellationToken token = _cts.Token;
             try
             {
-                await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
+                bool hadRosemaryLogin = LinuxRuntimeChoice.PlayerUsesRosemary && !string.IsNullOrEmpty(SavedAccounts.ReadLiveCookie());
+                bool saved = await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
+                token.ThrowIfCancellationRequested();
+                if (hadRosemaryLogin && !saved)
+                {
+                    Status = Strings.Accounts_Status_Failed;
+                    return;
+                }
                 await SavedAccounts.SignOutAsync();
                 MarkCurrent(0);
                 LaunchHandler.LaunchRoblox(LaunchMode.Player);

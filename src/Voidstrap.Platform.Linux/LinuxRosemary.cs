@@ -85,28 +85,31 @@ public static partial class LinuxRosemary
 
 	public static string ApplicationsRoot => Path.Combine(Root, "apps");
 
-	public static string GuestHome => Path.Combine(PrefixPath, "root", "Users", string.IsNullOrWhiteSpace(Environment.UserName) ? "user" : Environment.UserName);
+	private static string PrefixHome => Path.Combine(PrefixPath, "root", "Users", string.IsNullOrWhiteSpace(Environment.UserName) ? "user" : Environment.UserName);
+
+	private static string HostHome => Environment.GetEnvironmentVariable("HOME") is { Length: > 0 } home
+		? home
+		: Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+	public static bool UsesHostHome => Environment.GetEnvironmentVariable("ROSEMARY_PREFIX_HOME") == "host"
+		&& !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("HOME"));
+
+	public static string GuestHome => UsesHostHome ? HostHome : PrefixHome;
 
 	public static string GuestRobloxRoot => Path.Combine(GuestHome, "Library", "Roblox");
 
 	public static string GuestLogs => Path.Combine(GuestHome, "Library", "Logs", "Roblox");
 
-	public static string GuestCookieStore => Path.Combine(
-		GuestHome,
-		"Library",
-		"Cookies",
-		"com.roblox.RobloxPlayer.cookies.tsv");
+	public static string GuestCookieStore => UsesHostHome ? HostCookieStore : PrefixCookieStore;
 
-	public static string HostCookieStore => Path.Combine(
-		Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-		"Library",
-		"Cookies",
-		"com.roblox.RobloxPlayer.cookies.tsv");
+	public static string HostCookieStore => CookieStorePath(HostHome);
 
-	public static string PrefixCookieStore => GuestCookieStore;
+	public static string PrefixCookieStore => CookieStorePath(PrefixHome);
+
+	private static string CookieStorePath(string home) => Path.Combine(home, "Library", "Cookies", "com.roblox.RobloxPlayer.cookies.tsv");
 
 	public static string? ReadCookie(string name, string domain)
-		=> ReadCookie(PrefixCookieStore, name, domain);
+		=> ReadCookie(GuestCookieStore, name, domain);
 
 	public static string? ReadHostCookie(string name, string domain)
 		=> ReadCookie(HostCookieStore, name, domain);
@@ -118,21 +121,27 @@ public static partial class LinuxRosemary
 	{
 		try
 		{
-			if (!File.Exists(path))
+			string? requestedDomain = domain?.TrimStart('.');
+			if (string.IsNullOrWhiteSpace(requestedDomain) || !File.Exists(path))
 				return null;
-			string? found = null;
+			long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+			string? rootCookie = null;
+			string? scopedCookie = null;
 			foreach (string line in File.ReadLines(path))
 			{
 				string[] fields = line.Split('\t');
-				if (fields.Length < 3 || !string.Equals(fields[0], name, StringComparison.Ordinal))
+				if (!MatchesCookie(fields, name, requestedDomain)
+					|| fields.Length < 6
+					|| fields[1].Length == 0
+					|| !TryReadCookieExpiry(fields[5], out long expiration)
+					|| expiration <= now)
 					continue;
-				string host = fields[2].TrimStart('.');
-				if (!string.Equals(host, domain, StringComparison.OrdinalIgnoreCase) && !host.EndsWith("." + domain, StringComparison.OrdinalIgnoreCase))
-					continue;
-				if (fields[1].Length > 0)
-					found = fields[1];
+				if (IsRootCookie(fields, requestedDomain))
+					rootCookie = fields[1];
+				else
+					scopedCookie = fields[1];
 			}
-			return found;
+			return rootCookie ?? scopedCookie;
 		}
 		catch (IOException)
 		{
@@ -144,8 +153,23 @@ public static partial class LinuxRosemary
 		}
 	}
 
+	private static bool MatchesCookie(string[] fields, string name, string domain)
+	{
+		if (fields.Length < 3 || !string.Equals(fields[0], name, StringComparison.Ordinal))
+			return false;
+		string host = fields[2].TrimStart('.');
+		return string.Equals(host, domain, StringComparison.OrdinalIgnoreCase)
+			|| host.EndsWith("." + domain, StringComparison.OrdinalIgnoreCase);
+	}
+
+	private static bool IsRootCookie(string[] fields, string domain) =>
+		string.Equals(fields[2].TrimStart('.'), domain, StringComparison.OrdinalIgnoreCase) && fields[3] is "" or "/";
+
+	private static bool TryReadCookieExpiry(string value, out long expiry) =>
+		long.TryParse(value, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out expiry);
+
 	public static bool WriteCookie(string name, string domain, string? value)
-		=> WriteCookie(PrefixCookieStore, name, domain, value);
+		=> WriteCookie(GuestCookieStore, name, domain, value);
 
 	public static bool WriteHostCookie(string name, string domain, string? value)
 		=> WriteCookie(HostCookieStore, name, domain, value);
@@ -155,7 +179,11 @@ public static partial class LinuxRosemary
 
 	private static bool WriteCookie(string path, string name, string domain, string? value)
 	{
-		if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(domain) || value?.IndexOfAny(['\t', '\r', '\n']) >= 0)
+		string? requestedDomain = domain?.TrimStart('.');
+		if (OperatingSystem.IsWindows()
+			|| string.IsNullOrWhiteSpace(name) || name.IndexOfAny(['\t', '\r', '\n']) >= 0
+			|| string.IsNullOrWhiteSpace(requestedDomain) || requestedDomain.IndexOfAny(['\t', '\r', '\n']) >= 0
+			|| value is not null && (value.Length == 0 || value.IndexOfAny(['\t', '\r', '\n']) >= 0))
 			return false;
 
 		lock (CookieStoreGate)
@@ -163,49 +191,48 @@ public static partial class LinuxRosemary
 			string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
 			try
 			{
-				List<string> lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : [];
-				List<string> updated = new(lines.Count + 1);
-				bool written = false;
-				string requestedDomain = domain.TrimStart('.');
-				foreach (string line in lines)
+				string[] lines = File.Exists(path) ? File.ReadAllLines(path) : [];
+				Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+				DateTimeOffset now = DateTimeOffset.UtcNow;
+				long nowSeconds = now.ToUnixTimeSeconds();
+				string expiration = now.AddYears(1).ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture);
+				using (FileStream stream = new(temporary, new FileStreamOptions
 				{
-					string[] fields = line.Split('\t');
-					string host = fields.Length > 2 ? fields[2].TrimStart('.') : "";
-					bool matches = fields.Length >= 6
-						&& string.Equals(fields[0], name, StringComparison.Ordinal)
-						&& (string.Equals(host, requestedDomain, StringComparison.OrdinalIgnoreCase)
-							|| host.EndsWith("." + requestedDomain, StringComparison.OrdinalIgnoreCase));
-					if (!matches)
+					Mode = FileMode.CreateNew,
+					Access = FileAccess.Write,
+					Share = FileShare.None,
+					UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
+				}))
+				using (StreamWriter writer = new(stream))
+				{
+					bool written = false;
+					foreach (string line in lines)
 					{
-						updated.Add(line);
-						continue;
-					}
+						string[] fields = line.Split('\t');
+						if (!MatchesCookie(fields, name, requestedDomain))
+						{
+							writer.WriteLine(line);
+							continue;
+						}
 
-					if (value == null)
-						continue;
-
-					if (!written)
-					{
+						if (value == null || written || fields.Length < 6 || !IsRootCookie(fields, requestedDomain))
+							continue;
 						fields[1] = value;
 						fields[4] = "1";
-						if (!long.TryParse(fields[5], out long expires) || expires <= DateTimeOffset.UtcNow.ToUnixTimeSeconds())
-							fields[5] = DateTimeOffset.UtcNow.AddYears(1).ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture);
-						updated.Add(string.Join('\t', fields));
+						if (!TryReadCookieExpiry(fields[5], out long existingExpiry) || existingExpiry <= nowSeconds)
+							fields[5] = expiration;
+						writer.WriteLine(string.Join('\t', fields));
 						written = true;
 					}
+
+					if (value != null && !written)
+						writer.WriteLine(string.Join('\t', name, value, "." + requestedDomain, "/", "1", expiration));
+					writer.Flush();
+					stream.Flush(true);
 				}
 
-				if (value != null && !written)
-				{
-					long expires = DateTimeOffset.UtcNow.AddYears(1).ToUnixTimeSeconds();
-					updated.Add(string.Join('\t', name, value, "." + requestedDomain, "/", "1", expires.ToString(System.Globalization.CultureInfo.InvariantCulture)));
-				}
-
-				Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-				File.WriteAllLines(temporary, updated);
-				File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
 				File.Move(temporary, path, true);
-			return string.Equals(ReadCookie(path, name, domain), value, StringComparison.Ordinal);
+				return string.Equals(ReadCookie(path, name, requestedDomain), value, StringComparison.Ordinal);
 			}
 			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
 			{
@@ -228,7 +255,7 @@ public static partial class LinuxRosemary
 
 	public static string? InstalledRuntimeVersion => HostSystem.IsFreeBSD
 		? NativeVersion.Value
-		: ReadText(Path.Combine(RuntimeRoot, VersionFileName));
+		: FindInstalledRuntime().Version;
 
 	private static readonly Lazy<string?> NativeVersion = new(ReadNativeVersion);
 
@@ -258,31 +285,93 @@ public static partial class LinuxRosemary
 		}
 	}
 
-	public static string? RuntimeExecutable
+	private static (string? Version, string? Executable) FindInstalledRuntime()
 	{
-		get
+		string root = RuntimeRoot;
+		string? version = ReadText(Path.Combine(root, VersionFileName));
+		if (version != null && FindRuntimeExecutable(root, version) is { } current)
+			return (version, current);
+		if (!Directory.Exists(root))
+			return (null, null);
+
+		try
 		{
-			if (HostSystem.IsFreeBSD)
-				return FindNativeExecutable();
-			string? version = InstalledRuntimeVersion;
-			if (string.IsNullOrEmpty(version))
-				return null;
-			string path = Path.Combine(RuntimeRoot, version, "AppRun");
-			return File.Exists(path) ? path : null;
+			string? newest = null;
+			Version? newestVersion = null;
+			string? executable = null;
+			foreach (string directory in Directory.EnumerateDirectories(root))
+			{
+				string candidate = Path.GetFileName(directory);
+				if (Version.TryParse(candidate, out Version? parsed)
+					&& (newestVersion == null || parsed > newestVersion)
+					&& FindRuntimeExecutable(root, candidate) is { } path)
+				{
+					newest = candidate;
+					newestVersion = parsed;
+					executable = path;
+				}
+			}
+			return (newest, executable);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return (null, null);
 		}
 	}
+
+	private static string? FindRuntimeExecutable(string root, string version)
+	{
+		if (!VersionPattern().IsMatch(version))
+			return null;
+		string path = Path.Combine(root, version, "AppRun");
+		return IsExecutable(path) ? path : null;
+	}
+
+	private static bool IsExecutable(string path)
+	{
+		try
+		{
+			return File.Exists(path)
+				&& (OperatingSystem.IsWindows() || (File.GetUnixFileMode(path) & UnixFileMode.UserExecute) != 0);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return false;
+		}
+	}
+
+	public static string? RuntimeExecutable => HostSystem.IsFreeBSD
+		? FindNativeExecutable()
+		: FindInstalledRuntime().Executable;
 
 	public static bool IsRuntimeInstalled => RuntimeExecutable != null;
 
 	public static bool IsApplicationInstalled(RosemaryApplication application) =>
-		File.Exists(Path.Combine(ApplicationPath(application), "Contents", "Info.plist"));
+		IsApplicationBundle(ApplicationPath(application), application);
 
 	public static string? InstalledRobloxVersion(RosemaryApplication application) =>
-		ReadText(ApplicationPath(application) + ".version")?.Split('|')[0];
+		ReadRobloxStamp(ApplicationPath(application))?.Split('|')[0];
+
+	private const string RobloxVersionFileName = ".voidstrap-version";
+
+	private static string? ReadRobloxStamp(string bundle) =>
+		ReadText(Path.Combine(bundle, RobloxVersionFileName)) ?? ReadText(bundle + ".version");
+
+	private static bool IsApplicationBundle(string path, RosemaryApplication application)
+	{
+		if (!File.Exists(Path.Combine(path, "Contents", "Info.plist")))
+			return false;
+		string executables = Path.Combine(path, "Contents", "MacOS");
+		return application == RosemaryApplication.Player
+			? File.Exists(Path.Combine(executables, "RobloxPlayer"))
+			: File.Exists(Path.Combine(executables, "RobloxStudio")) || File.Exists(Path.Combine(executables, "RobloxStudioBeta"));
+	}
 
 	public static IReadOnlyList<string> LogDirectories()
 	{
 		List<string> found = [];
+		if (UsesHostHome && Directory.Exists(GuestLogs))
+			found.Add(GuestLogs);
 		string users = Path.Combine(PrefixPath, "root", "Users");
 		try
 		{
@@ -325,29 +414,29 @@ public static partial class LinuxRosemary
 		};
 		try
 		{
-			string? installed = RuntimeExecutable;
+			(string? installedVersion, string? installed) = FindInstalledRuntime();
 			report("Checking for Rosemary updates");
-			(string Version, string AppImageUrl, string ChecksumsUrl, string AppImageName) latest;
+			RuntimeRelease latest;
 			try
 			{
 				latest = await GetLatestReleaseAsync(cancellationToken).ConfigureAwait(false);
 			}
-			catch (Exception ex) when (ex is not OperationCanceledException)
+			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 			{
 				return installed != null
 					? OperationResult<string>.Success(installed)
 					: OperationResult<string>.Fail("RosemaryReleaseUnavailable", "The latest Rosemary release could not be checked: " + ex.Message);
 			}
 
-			if (installed != null && string.Equals(InstalledRuntimeVersion, latest.Version, StringComparison.Ordinal))
+			if (installed != null && string.Equals(installedVersion, latest.Version, StringComparison.Ordinal))
 				return OperationResult<string>.Success(installed);
 
 			try
 			{
-				string path = await InstallRuntimeAsync(latest.Version, latest.AppImageUrl, latest.ChecksumsUrl, latest.AppImageName, report, cancellationToken).ConfigureAwait(false);
+				string path = await InstallRuntimeAsync(latest, report, cancellationToken).ConfigureAwait(false);
 				return OperationResult<string>.Success(path);
 			}
-			catch (Exception ex) when (ex is not OperationCanceledException)
+			catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 			{
 				return installed != null
 					? OperationResult<string>.Success(installed)
@@ -366,10 +455,6 @@ public static partial class LinuxRosemary
 		bool player = application == RosemaryApplication.Player;
 		string displayName = player ? "Roblox" : "Roblox Studio";
 		string target = ApplicationPath(application);
-		bool installed = IsApplicationInstalled(application);
-		if (installed && !options.ForceReinstall && !options.UpdateRoblox)
-			return OperationResult<string>.Success(target);
-
 		await EnterAsync(RobloxGate, () => _robloxActivity, "Waiting for the Roblox download running in the background", status, cancellationToken).ConfigureAwait(false);
 		Action<string> report = message =>
 		{
@@ -378,6 +463,18 @@ public static partial class LinuxRosemary
 		};
 		try
 		{
+			Directory.CreateDirectory(ApplicationsRoot);
+			using FileStream installLock = new(target + ".install.lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+			string backup = target + ".previous";
+			if (!Directory.Exists(target) && Directory.Exists(backup))
+				Directory.Move(backup, target);
+
+			bool installed = IsApplicationInstalled(application);
+			if (installed && !options.ForceReinstall && !options.UpdateRoblox)
+				return OperationResult<string>.Success(target);
+			if (installed && RunningProcessIds(application).Count > 0)
+				return RunningAppUpdateResult(target, options);
+
 			report("Checking for " + displayName + " updates");
 			(string Version, string Upload, string Channel) latest;
 			try
@@ -386,36 +483,36 @@ public static partial class LinuxRosemary
 			}
 			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
-				return installed
+				return installed && !options.ForceReinstall
 					? OperationResult<string>.Success(target)
 					: OperationResult<string>.Fail("RobloxVersionUnavailable", "The latest macOS " + displayName + " version could not be checked: " + ex.Message);
 			}
 
 			string stamp = latest.Version + "|" + latest.Upload;
-			if (installed && !options.ForceReinstall && string.Equals(ReadText(target + ".version"), stamp, StringComparison.Ordinal))
+			if (installed && !options.ForceReinstall && string.Equals(ReadRobloxStamp(target), stamp, StringComparison.Ordinal))
 				return OperationResult<string>.Success(target);
 
 			string package = player ? "RobloxPlayer.zip" : "RobloxStudioApp.zip";
 			string channelPath = IsProduction(latest.Channel) ? "" : "channel/" + latest.Channel.ToLowerInvariant() + "/";
 			string relative = channelPath + "mac/" + latest.Upload + "-" + package;
-			Directory.CreateDirectory(ApplicationsRoot);
-			string archive = Path.Combine(ApplicationsRoot, "." + latest.Upload + "-" + package + ".part");
-			string staging = Path.Combine(ApplicationsRoot, ".staging-" + Guid.NewGuid().ToString("N"));
+			string transaction = Guid.NewGuid().ToString("N");
+			string archive = Path.Combine(ApplicationsRoot, "." + transaction + "-" + package + ".part");
+			string staging = Path.Combine(ApplicationsRoot, ".staging-" + transaction);
 			try
 			{
 				await DownloadFromHostsAsync(relative, archive, displayName, report, cancellationToken).ConfigureAwait(false);
 				report("Installing " + displayName);
 				ExtractBundle(archive, staging, cancellationToken);
-				string? bundle = Directory.EnumerateDirectories(staging, "*.app").FirstOrDefault();
-				if (bundle == null || !File.Exists(Path.Combine(bundle, "Contents", "Info.plist")))
+				string? bundle = Directory.EnumerateDirectories(staging, "*.app").FirstOrDefault(path => IsApplicationBundle(path, application));
+				if (bundle == null)
 					throw new InvalidDataException("the package holds no application bundle");
 
-				string? preserved = PreserveClientSettings(target, staging);
-				if (Directory.Exists(target))
-					Directory.Delete(target, true);
-				Directory.Move(bundle, target);
-				RestoreClientSettings(preserved, target);
-				File.WriteAllText(target + ".version", stamp);
+				if (installed && RunningProcessIds(application).Count > 0)
+					return RunningAppUpdateResult(target, options);
+				CopyClientSettings(target, bundle);
+				File.WriteAllText(Path.Combine(bundle, RobloxVersionFileName), stamp);
+				cancellationToken.ThrowIfCancellationRequested();
+				ReplaceApplicationBundle(bundle, target, backup);
 				return OperationResult<string>.Success(target);
 			}
 			catch (OperationCanceledException)
@@ -424,7 +521,7 @@ public static partial class LinuxRosemary
 			}
 			catch (Exception ex)
 			{
-				return installed && IsApplicationInstalled(application)
+				return installed && !options.ForceReinstall && IsApplicationInstalled(application)
 					? OperationResult<string>.Success(target)
 					: OperationResult<string>.Fail("RobloxInstallFailed", "macOS " + displayName + " could not be installed: " + ex.Message);
 			}
@@ -434,10 +531,43 @@ public static partial class LinuxRosemary
 				TryDelete(staging);
 			}
 		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return !options.ForceReinstall && IsApplicationInstalled(application)
+				? OperationResult<string>.Success(target)
+				: OperationResult<string>.Fail("RobloxInstallFailed", "macOS " + displayName + " could not be installed: " + ex.Message);
+		}
 		finally
 		{
+			_robloxActivity = null;
 			RobloxGate.Release();
 		}
+	}
+
+	private static OperationResult<string> RunningAppUpdateResult(string target, RosemaryRobloxOptions options) =>
+		options.ForceReinstall
+			? OperationResult<string>.Fail("RobloxRunning", "Roblox is still running")
+			: OperationResult<string>.Success(target);
+
+	private static void ReplaceApplicationBundle(string staged, string target, string backup)
+	{
+		bool hasOriginal = Directory.Exists(target);
+		if (hasOriginal)
+		{
+			TryDelete(backup);
+			Directory.Move(target, backup);
+		}
+		try
+		{
+			Directory.Move(staged, target);
+		}
+		catch
+		{
+			if (hasOriginal)
+				Directory.Move(backup, target);
+			throw;
+		}
+		TryDelete(backup);
 	}
 
 	public static ProcessStartInfo CreateLaunch(string runtime, RosemaryApplication application, string? launchUrl, IReadOnlyDictionary<string, string>? environment = null)
@@ -547,26 +677,79 @@ public static partial class LinuxRosemary
 		string bundle = ApplicationPath(application);
 		foreach (int processId in UnixSystem.ProcessIds())
 		{
-			if (processId != Environment.ProcessId && UnixSystem.CommandLine(processId)?.Contains(bundle, StringComparison.Ordinal) == true)
+			if (processId != Environment.ProcessId && IsApplicationCommandLine(UnixSystem.CommandLine(processId), bundle))
 				found.Add(processId);
 		}
 		return found;
 	}
 
-	private static async Task<string> InstallRuntimeAsync(string version, string appImageUrl, string checksumsUrl, string appImageName, Action<string>? status, CancellationToken cancellationToken)
+	internal static bool IsApplicationCommandLine(string? commandLine, string bundle)
 	{
-		Directory.CreateDirectory(RuntimeRoot);
-		string download = Path.Combine(RuntimeRoot, ".download-" + Guid.NewGuid().ToString("N"));
-		string extract = Path.Combine(RuntimeRoot, ".extract-" + Guid.NewGuid().ToString("N"));
-		string final = Path.Combine(RuntimeRoot, version);
+		if (commandLine?.Contains(bundle, StringComparison.Ordinal) != true)
+			return false;
+
+		string[] arguments = commandLine.TrimEnd('\0').Split('\0');
+		int launcher = 0;
+		if (arguments.Length >= 5 && Path.GetFileName(arguments[0]).StartsWith("ld-linux", StringComparison.Ordinal)
+			&& arguments[1] == "--argv0" && IsRuntimeLauncher(arguments[2]))
+			launcher = 3;
+
+		int target = launcher + 1;
+		if (target >= arguments.Length || !IsRuntimeLauncher(arguments[launcher]))
+			return false;
+		if (arguments[target] == "run")
+			target++;
+		if (target >= arguments.Length)
+			return false;
+
+		string path = arguments[target];
+		if (path == bundle)
+			return true;
+		string executableDirectory = Path.Combine(bundle, "Contents", "MacOS");
+		if (!string.Equals(Path.GetDirectoryName(path), executableDirectory, StringComparison.Ordinal))
+			return false;
+
+		string name = Path.GetFileName(path);
+		return Path.GetFileName(bundle) == "Roblox.app"
+			? name == "RobloxPlayer"
+			: name is "RobloxStudio" or "RobloxStudioBeta";
+	}
+
+	private static bool IsRuntimeLauncher(string path) =>
+		Path.GetFileName(path) == NativeExecutableName
+		|| (Path.GetFileName(path) == "AppRun" && path.StartsWith(RuntimeRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal));
+
+	private sealed record RuntimeRelease(string Version, string AppImageUrl, string AppImageName, string? Digest, string? ChecksumsUrl);
+
+	private static async Task<string> InstallRuntimeAsync(RuntimeRelease release, Action<string>? status, CancellationToken cancellationToken)
+	{
+		string root = RuntimeRoot;
+		string version = release.Version;
+		Directory.CreateDirectory(root);
+		if (FindRuntimeExecutable(root, version) is { } cached)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			PublishRuntimeVersion(root, version);
+			return cached;
+		}
+
+		string download = Path.Combine(root, ".download-" + Guid.NewGuid().ToString("N"));
+		string extract = Path.Combine(root, ".extract-" + Guid.NewGuid().ToString("N"));
+		string final = Path.Combine(root, version);
 		try
 		{
-			string checksums = await Http.GetStringAsync(checksumsUrl, cancellationToken).ConfigureAwait(false);
-			string? expected = ParseChecksum(checksums, appImageName);
+			string? expected = release.Digest;
+			if (expected == null && release.ChecksumsUrl is { } checksumsUrl)
+			{
+				using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+				deadline.CancelAfter(TimeSpan.FromSeconds(15));
+				string checksums = await Http.GetStringAsync(checksumsUrl, deadline.Token).ConfigureAwait(false);
+				expected = ParseChecksum(checksums, release.AppImageName);
+			}
 			if (expected == null)
-				throw new InvalidDataException("the release has no checksum for " + appImageName);
+				throw new InvalidDataException("the release has no checksum for " + release.AppImageName);
 
-			await DownloadFileAsync(appImageUrl, download, "Rosemary " + version, status, cancellationToken).ConfigureAwait(false);
+			await DownloadFileAsync(release.AppImageUrl, download, "Rosemary " + version, status, cancellationToken).ConfigureAwait(false);
 			string actual;
 			using (FileStream stream = File.OpenRead(download))
 				actual = Convert.ToHexStringLower(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
@@ -585,25 +768,48 @@ public static partial class LinuxRosemary
 				RedirectStandardError = true
 			};
 			info.ArgumentList.Add("--appimage-extract");
+			info.Environment.Remove("LD_LIBRARY_PATH");
+			info.Environment.Remove("LD_PRELOAD");
+			cancellationToken.ThrowIfCancellationRequested();
 			using (Process process = Process.Start(info) ?? throw new InvalidOperationException("the AppImage could not be unpacked"))
 			{
-				Task drainOut = process.StandardOutput.ReadToEndAsync(cancellationToken);
-				Task drainError = process.StandardError.ReadToEndAsync(cancellationToken);
-				await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
-				await Task.WhenAll(drainOut, drainError).ConfigureAwait(false);
+				Task drain = Task.WhenAll(
+					process.StandardOutput.BaseStream.CopyToAsync(Stream.Null),
+					process.StandardError.BaseStream.CopyToAsync(Stream.Null));
+				try
+				{
+					await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+				}
+				catch (OperationCanceledException)
+				{
+					try { process.Kill(entireProcessTree: true); }
+					catch (InvalidOperationException) { }
+					await process.WaitForExitAsync().ConfigureAwait(false);
+					await drain.ConfigureAwait(false);
+					throw;
+				}
+				await drain.ConfigureAwait(false);
 				if (process.ExitCode != 0)
 					throw new InvalidOperationException("the AppImage could not be unpacked, exit code " + process.ExitCode);
 			}
 
 			string unpacked = Path.Combine(extract, "squashfs-root");
-			if (!File.Exists(Path.Combine(unpacked, "AppRun")))
+			if (!IsExecutable(Path.Combine(unpacked, "AppRun")))
 				throw new InvalidDataException("the AppImage holds no AppRun");
-			if (Directory.Exists(final))
-				Directory.Delete(final, true);
-			Directory.Move(unpacked, final);
-			File.WriteAllText(Path.Combine(RuntimeRoot, VersionFileName), version);
-			RemoveOldRuntimes(version);
-			return Path.Combine(final, "AppRun");
+			cancellationToken.ThrowIfCancellationRequested();
+			if (FindRuntimeExecutable(root, version) == null)
+			{
+				try
+				{
+					if (Directory.Exists(final))
+						Directory.Move(final, Path.Combine(extract, "incomplete"));
+					Directory.Move(unpacked, final);
+				}
+				catch (IOException) when (FindRuntimeExecutable(root, version) != null) { }
+			}
+			string executable = FindRuntimeExecutable(root, version) ?? throw new InvalidDataException("the AppImage holds no AppRun");
+			PublishRuntimeVersion(root, version);
+			return executable;
 		}
 		finally
 		{
@@ -612,29 +818,30 @@ public static partial class LinuxRosemary
 		}
 	}
 
-	private static void RemoveOldRuntimes(string keep)
+	private static void PublishRuntimeVersion(string root, string version)
 	{
+		string marker = Path.Combine(root, VersionFileName);
+		string temporary = marker + "." + Guid.NewGuid().ToString("N") + ".tmp";
 		try
 		{
-			foreach (string directory in Directory.EnumerateDirectories(RuntimeRoot))
-			{
-				string name = Path.GetFileName(directory);
-				if (!string.Equals(name, keep, StringComparison.Ordinal))
-					TryDelete(directory);
-			}
+			File.WriteAllText(temporary, version);
+			File.Move(temporary, marker, overwrite: true);
 		}
-		catch (IOException)
+		finally
 		{
+			TryDelete(temporary);
 		}
 	}
 
-	private static async Task<(string Version, string AppImageUrl, string ChecksumsUrl, string AppImageName)> GetLatestReleaseAsync(CancellationToken cancellationToken)
+	private static async Task<RuntimeRelease> GetLatestReleaseAsync(CancellationToken cancellationToken)
 	{
+		using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		deadline.CancelAfter(TimeSpan.FromSeconds(15));
 		using HttpRequestMessage request = new(HttpMethod.Get, LatestReleaseUrl);
 		request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
-		using HttpResponseMessage response = await Http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+		using HttpResponseMessage response = await Http.SendAsync(request, deadline.Token).ConfigureAwait(false);
 		response.EnsureSuccessStatusCode();
-		using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false));
+		using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(deadline.Token).ConfigureAwait(false));
 		string tag = document.RootElement.GetProperty("tag_name").GetString() ?? "";
 		string version = tag.TrimStart('v', 'V');
 		if (!VersionPattern().IsMatch(version))
@@ -642,21 +849,29 @@ public static partial class LinuxRosemary
 
 		string appImageName = "Rosemary-" + version + "-x86_64.AppImage";
 		string? appImageUrl = null;
+		string? digest = null;
 		string? checksumsUrl = null;
 		foreach (JsonElement asset in document.RootElement.GetProperty("assets").EnumerateArray())
 		{
 			string name = asset.GetProperty("name").GetString() ?? "";
 			string url = asset.GetProperty("browser_download_url").GetString() ?? "";
-			if (!url.StartsWith(DownloadPrefix, StringComparison.Ordinal))
+			if (!string.Equals(url, DownloadPrefix + tag + "/" + name, StringComparison.Ordinal))
 				continue;
 			if (name == appImageName)
+			{
 				appImageUrl = url;
+				if (asset.TryGetProperty("digest", out JsonElement property)
+					&& property.ValueKind == JsonValueKind.String
+					&& property.GetString() is { } value && value.StartsWith("sha256:", StringComparison.Ordinal)
+					&& value.Length == 71 && value[7..].All(Uri.IsHexDigit))
+					digest = value[7..];
+			}
 			else if (name == "SHA256SUMS")
 				checksumsUrl = url;
 		}
-		if (appImageUrl == null || checksumsUrl == null)
+		if (appImageUrl == null || (digest == null && checksumsUrl == null))
 			throw new InvalidDataException("release " + tag + " has no x86_64 AppImage with checksums");
-		return (version, appImageUrl, checksumsUrl, appImageName);
+		return new(version, appImageUrl, appImageName, digest, checksumsUrl);
 	}
 
 	private static string? ParseChecksum(string checksums, string fileName)
@@ -955,25 +1170,14 @@ public static partial class LinuxRosemary
 		});
 	}
 
-	private static string? PreserveClientSettings(string bundle, string staging)
+	private static void CopyClientSettings(string fromBundle, string toBundle)
 	{
-		string source = Path.Combine(bundle, "Contents", "MacOS", "ClientSettings");
+		string source = Path.Combine(fromBundle, "Contents", "MacOS", "ClientSettings");
 		if (!Directory.Exists(source))
-			return null;
-		string kept = Path.Combine(staging, ".ClientSettings");
-		Directory.CreateDirectory(kept);
-		foreach (string file in Directory.EnumerateFiles(source))
-			File.Copy(file, Path.Combine(kept, Path.GetFileName(file)), true);
-		return kept;
-	}
-
-	private static void RestoreClientSettings(string? kept, string bundle)
-	{
-		if (kept == null || !Directory.Exists(kept))
 			return;
-		string destination = Path.Combine(bundle, "Contents", "MacOS", "ClientSettings");
+		string destination = Path.Combine(toBundle, "Contents", "MacOS", "ClientSettings");
 		Directory.CreateDirectory(destination);
-		foreach (string file in Directory.EnumerateFiles(kept))
+		foreach (string file in Directory.EnumerateFiles(source))
 			File.Copy(file, Path.Combine(destination, Path.GetFileName(file)), true);
 	}
 

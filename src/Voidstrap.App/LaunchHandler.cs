@@ -1358,6 +1358,7 @@ public static class LaunchHandler
         CancellationToken cancellation
     )
     {
+        const string LOG_IDENT = "LaunchHandler::LaunchRosemary";
         bool player = runtimeKind == Voidstrap.Platform.RuntimeKind.Player;
         Voidstrap.Platform.Linux.RosemaryApplication application = player
             ? Voidstrap.Platform.Linux.RosemaryApplication.Player
@@ -1393,16 +1394,33 @@ public static class LaunchHandler
             return false;
         }
         App.Logger.WriteLine(
-            "LaunchHandler::LaunchRosemary",
+            LOG_IDENT,
             "Using Rosemary " + Voidstrap.Platform.Linux.LinuxRosemary.InstalledRuntimeVersion + " from " + runtime.Value
         );
+        if (player && roblox.Failure?.Code == "RobloxRunning")
+        {
+            if (!await CloseRosemaryPlayerAsync(cancellation))
+                return false;
+            roblox = await Voidstrap.Platform.Linux.LinuxRosemary.EnsureRobloxAsync(
+                application,
+                options,
+                SetPortableLaunchStatus,
+                cancellation
+            );
+        }
         if (!roblox.Succeeded || roblox.Value is null)
         {
-            ShowPortableLaunchFailure(roblox.Failure?.Message ?? "Roblox could not be installed.");
+            ShowPortableLaunchFailure(
+                roblox.Failure?.Code == "RobloxRunning"
+                    ? Strings.Accounts_CloseRobloxFailed
+                    : roblox.Failure?.Message ?? "Roblox could not be installed."
+            );
             return false;
         }
+        if (player && !await CloseRosemaryPlayerAsync(cancellation))
+            return false;
         App.Logger.WriteLine(
-            "LaunchHandler::LaunchRosemary",
+            LOG_IDENT,
             "Rosemary and Roblox were ready in " + prepareClock.ElapsedMilliseconds + " ms"
         );
         if (App.Settings.Prop.ForceRobloxReinstall)
@@ -1412,7 +1430,7 @@ public static class LaunchHandler
         }
         string robloxVersion = Voidstrap.Platform.Linux.LinuxRosemary.InstalledRobloxVersion(application) ?? "";
         App.Logger.WriteLine(
-            "LaunchHandler::LaunchRosemary",
+            LOG_IDENT,
             "Using macOS " + (player ? "Roblox " : "Roblox Studio ") + robloxVersion + " from " + roblox.Value
         );
 
@@ -1427,11 +1445,11 @@ public static class LaunchHandler
                     Directory.CreateDirectory(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot);
                     App.GlobalSettings.Load();
                     if (!File.Exists(App.GlobalSettings.FileLocation) && !App.GlobalSettings.Save())
-                        App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "Roblox's global settings file could not be created");
+                        App.Logger.WriteLine(LOG_IDENT, "Roblox's global settings file could not be created");
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "Roblox's global settings could not be prepared: " + ex.Message);
+                    App.Logger.WriteLine(LOG_IDENT, "Roblox's global settings could not be prepared: " + ex.Message);
                 }
             }
             App.FastFlags.Save();
@@ -1442,7 +1460,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "FastFlags could not be applied: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "FastFlags could not be applied: " + ex.Message);
         }
         try
         {
@@ -1454,29 +1472,7 @@ public static class LaunchHandler
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "Mods could not be applied: " + ex.Message);
-        }
-
-        if (player)
-        {
-            SetPortableLaunchStatus("Closing the current Roblox session");
-            foreach (int existing in Voidstrap.Platform.Linux.LinuxRosemary.RunningProcessIds(application))
-            {
-                try
-                {
-                    using Process running = Process.GetProcessById(existing);
-                    running.Kill(true);
-                    await running.WaitForExitAsync(cancellation).WaitAsync(TimeSpan.FromSeconds(10), cancellation);
-                }
-                catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-                {
-                    throw;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "The previous Roblox session could not be closed: " + ex.Message);
-                }
-            }
+            App.Logger.WriteLine(LOG_IDENT, "Mods could not be applied: " + ex.Message);
         }
 
         cancellation.ThrowIfCancellationRequested();
@@ -1488,41 +1484,103 @@ public static class LaunchHandler
             foreach ((string name, string value) in overlay)
                 environment[name] = value;
         }
-        ProcessStartInfo startInfo = Voidstrap.Platform.Linux.LinuxRosemary.CreateLaunch(
-            runtime.Value,
-            application,
-            launchTarget,
-            environment
-        );
-        Process? process;
+        bool residentStarted = false;
         try
         {
-            process = Process.Start(startInfo);
-        }
-        catch (Exception ex)
-        {
-            ShowPortableLaunchFailure("Rosemary could not start: " + ex.Message);
-            return false;
-        }
-        if (process is null)
-        {
-            ShowPortableLaunchFailure("Rosemary could not start.");
-            return false;
-        }
+            ProcessStartInfo startInfo = Voidstrap.Platform.Linux.LinuxRosemary.CreateLaunch(
+                runtime.Value,
+                application,
+                launchTarget,
+                environment
+            );
+            Process? started;
+            try
+            {
+                started = Process.Start(startInfo);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
+                return false;
+            }
+            using Process? process = started;
+            if (process == null)
+            {
+                ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
+                return false;
+            }
 
-        int processId = process.Id;
-        process.Dispose();
-        App.Logger.WriteLine("LaunchHandler::LaunchRosemary", "Rosemary accepted the Roblox launch request as process " + processId);
-        ClosePortableLaunchDialog();
-        _rosemarySession = true;
-        if (overlay != null)
-            Voidstrap.Integrations.Overlays.LinuxGameOverlay.Start();
-        if (!StartResidentWatcher(processId, player))
-        {
-            Voidstrap.Integrations.Overlays.LinuxGameOverlay.Stop();
-            return false;
+            int processId = await ObserveRosemaryStartupAsync(process, application, cancellation);
+            if (processId == 0)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Rosemary exited during startup with code " + process.ExitCode);
+                ShowPortableLaunchFailure(Strings.Dialog_PlayerError_FailedLaunch);
+                return false;
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, "Rosemary accepted the Roblox launch request as process " + processId);
+            ClosePortableLaunchDialog();
+            _rosemarySession = true;
+            if (overlay != null)
+                Voidstrap.Integrations.Overlays.LinuxGameOverlay.Start();
+            residentStarted = StartResidentWatcher(processId, player);
+            return residentStarted;
         }
-        return true;
+        finally
+        {
+            if (!residentStarted && overlay != null)
+                Voidstrap.Integrations.Overlays.LinuxGameOverlay.Stop();
+        }
+    }
+
+    private static async Task<bool> CloseRosemaryPlayerAsync(CancellationToken cancellation)
+    {
+        const string LOG_IDENT = "LaunchHandler::CloseRosemaryPlayer";
+        var application = Voidstrap.Platform.Linux.RosemaryApplication.Player;
+        if (Voidstrap.Platform.Linux.LinuxRosemary.RunningProcessIds(application).Count == 0)
+            return true;
+
+        SetPortableLaunchStatus("Closing the current Roblox session");
+        if (await Voidstrap.Platform.Linux.LinuxRosemary.CloseAsync(application, cancellation))
+            return true;
+
+        App.Logger.WriteLine(LOG_IDENT, "The previous Rosemary session did not exit");
+        ShowPortableLaunchFailure(Strings.Accounts_CloseRobloxFailed);
+        return false;
+    }
+
+    private static async Task<int> ObserveRosemaryStartupAsync(
+        Process process,
+        Voidstrap.Platform.Linux.RosemaryApplication application,
+        CancellationToken cancellation
+    )
+    {
+        using CancellationTokenSource observation = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        observation.CancelAfter(TimeSpan.FromMilliseconds(750));
+        try
+        {
+            await process.WaitForExitAsync(observation.Token);
+        }
+        catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
+        {
+            if (!process.HasExited)
+                return process.Id;
+        }
+        catch (OperationCanceledException)
+        {
+            try
+            {
+                if (!process.HasExited)
+                    process.Kill();
+            }
+            catch (InvalidOperationException) { }
+            catch (System.ComponentModel.Win32Exception) { }
+            throw;
+        }
+        return process.ExitCode == 0
+            ? Voidstrap.Platform.Linux.LinuxRosemary.RunningProcessIds(application).FirstOrDefault()
+            : 0;
     }
 
     private static async Task LaunchPortableRuntimeAsync(LaunchMode launchMode)

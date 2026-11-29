@@ -12,7 +12,7 @@ internal static class RobloxOutfits
     private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(8);
 
     public static string? CurrentCookie() =>
-        SavedAccounts.SwitchingSupported ? RobloxCookie.ExtractCookieFromDat(SavedAccounts.LiveCookiePath) : RobloxCookie.Get();
+        SavedAccounts.SwitchingSupported ? SavedAccounts.ReadLiveCookie() : RobloxCookie.Get();
 
     public static long GetSaved(long userId, long placeId) =>
         App.Settings.Prop.GameOutfits.TryGetValue(Key(userId, placeId), out long outfitId) ? outfitId : 0;

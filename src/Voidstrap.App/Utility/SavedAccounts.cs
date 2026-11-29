@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Voidstrap.Integrations;
+using Voidstrap.Platform.Linux;
 
 namespace Voidstrap.Utility;
 
@@ -39,6 +40,8 @@ public sealed record CurrentAccountInfo(long UserId, string Username, string Dis
 public static class SavedAccounts
 {
     private const string LogIdent = "SavedAccounts";
+    private const string RosemaryCookieName = ".ROBLOSECURITY";
+    private const string RosemaryCookieDomain = "roblox.com";
 
     private static readonly SemaphoreSlim AccountStoreGate = new SemaphoreSlim(1, 1);
 
@@ -80,39 +83,35 @@ public static class SavedAccounts
 
     private static bool UsesRosemaryAccountStore => Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary;
 
-    private static bool UsesRosemaryPrefixCookieStore => UsesRosemaryAccountStore;
-
     private static string AccountMetaPath => Path.Combine(Paths.AccountBackups, "accounts.json");
 
     private static string PreviousSessionPath => Path.Combine(Paths.AccountBackups, "_previous_session.dat");
 
     internal static string LiveCookiePath =>
-        UsesRosemaryAccountStore ? Voidstrap.Platform.Linux.LinuxRosemary.HostCookieStore
+        UsesRosemaryAccountStore ? LinuxRosemary.GuestCookieStore
         : Platform.UsesLinuxHost ? RobloxCookie.SoberCookiePath
         : Platform.IsMacOS ? Voidstrap.Platform.MacOS.MacOSBinaryCookies.RobloxPlayerStore
         : App.RobloxCookiesFilePath;
 
     internal static string? ReadLiveCookie() => ReadLoginCookie(LiveCookiePath);
 
-    private static string? ReadPrefixCookie() => UsesRosemaryAccountStore
-        ? Voidstrap.Platform.Linux.LinuxRosemary.ReadPrefixCookie(".ROBLOSECURITY", "roblox.com")
-        : null;
-
-    private static string? ReadRosemaryCookie() => ReadLiveCookie() ?? ReadPrefixCookie();
-
     private static string? ReadLoginCookie(string path) =>
         UsesRosemaryAccountStore && string.Equals(path, LiveCookiePath, StringComparison.Ordinal)
-            ? Voidstrap.Platform.Linux.LinuxRosemary.ReadHostCookie(".ROBLOSECURITY", "roblox.com")
+            ? LinuxRosemary.ReadCookie(RosemaryCookieName, RosemaryCookieDomain)
             : RobloxCookie.ExtractCookieFromDat(path);
 
-    private static bool WriteLiveCookie(string? cookie) =>
-        UsesRosemaryAccountStore
-            ? Voidstrap.Platform.Linux.LinuxRosemary.WriteHostCookie(".ROBLOSECURITY", "roblox.com", cookie)
-            : false;
+    private static bool WriteRosemaryCookie(string? cookie) =>
+        LinuxRosemary.WriteCookie(RosemaryCookieName, RosemaryCookieDomain, cookie);
 
-    private static bool WritePrefixCookie(string? cookie) => UsesRosemaryPrefixCookieStore
-        ? Voidstrap.Platform.Linux.LinuxRosemary.WritePrefixCookie(".ROBLOSECURITY", "roblox.com", cookie)
-        : false;
+    private static string? ReadLegacyRosemaryCookie()
+    {
+        if (!UsesRosemaryAccountStore || LinuxRosemary.UsesHostHome || File.Exists(LiveCookiePath) || LinuxRosemary.IsPlayerRunning)
+            return null;
+        string? cookie = LinuxRosemary.ReadHostCookie(RosemaryCookieName, RosemaryCookieDomain);
+        return !string.IsNullOrEmpty(cookie) && ReadStoredAccounts().Any(account => !account.Expired && ReadCookie(account) == cookie)
+            ? cookie
+            : null;
+    }
 
     private static string? FindLoginTemplate(IEnumerable<SavedAccount> accounts)
     {
@@ -155,7 +154,7 @@ public static class SavedAccounts
     {
         if (_current != null && _current.UserId == account.UserId && SwitchingSupported)
         {
-            string? live = ReadRosemaryCookie();
+            string? live = ReadLiveCookie();
             if (!string.IsNullOrEmpty(live))
                 return live;
         }
@@ -183,9 +182,7 @@ public static class SavedAccounts
             bool updatedLive;
             if (UsesRosemaryAccountStore)
             {
-                bool updatedPrefix = string.Equals(ReadPrefixCookie(), previous, StringComparison.Ordinal) && WritePrefixCookie(rotated);
-                bool updatedHost = string.Equals(ReadLiveCookie(), previous, StringComparison.Ordinal) && WriteLiveCookie(rotated);
-                updatedLive = updatedPrefix || updatedHost;
+                updatedLive = string.Equals(ReadLiveCookie(), previous, StringComparison.Ordinal) && WriteRosemaryCookie(rotated);
             }
             else
             {
@@ -440,9 +437,11 @@ public static class SavedAccounts
             return false;
         }
         bool added = false;
+        bool migrated = false;
         try
         {
-            string? cookie = ReadRosemaryCookie();
+            string? current = ReadLiveCookie();
+            string? cookie = current ?? ReadLegacyRosemaryCookie();
             if (string.IsNullOrEmpty(cookie))
                 return false;
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -450,8 +449,15 @@ public static class SavedAccounts
             RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, timeout.Token).ConfigureAwait(false);
             if (account == null || account.UserId == 0)
                 return false;
-            if (UsesRosemaryAccountStore && (!WritePrefixCookie(cookie) || !WriteLiveCookie(cookie)))
-                return false;
+            if (current is null)
+            {
+                if (!UsesRosemaryAccountStore || LinuxRosemary.UsesHostHome || File.Exists(live)
+                    || LinuxRosemary.IsPlayerRunning || !WriteRosemaryCookie(cookie))
+                    return false;
+                migrated = true;
+                RobloxCookie.InvalidateCache();
+                RoReviewService.InvalidateSession();
+            }
             EnsureFolder();
             List<SavedAccount> stored = ReadStoredAccounts();
             SavedAccount? existing = stored.FirstOrDefault(item => item.UserId == account.UserId);
@@ -502,7 +508,7 @@ public static class SavedAccounts
         finally
         {
             AccountStoreGate.Release();
-            if (added)
+            if (added || migrated)
                 RaiseChanged();
         }
     }
@@ -517,7 +523,7 @@ public static class SavedAccounts
             if (saved == null || saved.Expired || ReadCookie(saved) is not { Length: > 0 } targetCookie)
                 throw new FileNotFoundException(Strings.Accounts_MissingLogin);
             string live = LiveCookiePath;
-            string? liveCookie = ReadRosemaryCookie();
+            string? liveCookie = ReadLiveCookie();
             bool alreadyActive = targetCookie == liveCookie;
             bool backedUp = false;
             if (UsesRosemaryAccountStore)
@@ -544,17 +550,14 @@ public static class SavedAccounts
                         throw new IOException(Strings.Accounts_Status_Failed);
                 }
 
-                if (!string.Equals(ReadRosemaryCookie(), liveCookie, StringComparison.Ordinal) || (!alreadyActive && ReadCookie(saved) != targetCookie))
+                if (!UsesRosemaryAccountStore || !string.Equals(ReadLiveCookie(), liveCookie, StringComparison.Ordinal)
+                    || (!alreadyActive && ReadCookie(saved) != targetCookie))
                     throw new InvalidOperationException(Strings.Accounts_Status_Failed);
                 if (!alreadyActive)
                 {
                     RoReviewService.InvalidateSession();
-                    if (!WritePrefixCookie(targetCookie) || !WriteLiveCookie(targetCookie))
-                    {
-                        WritePrefixCookie(liveCookie);
-                        WriteLiveCookie(liveCookie);
+                    if (!WriteRosemaryCookie(targetCookie))
                         throw new IOException(Strings.Accounts_Status_Failed);
-                    }
                     RobloxCookie.InvalidateCache();
                     RoReviewService.InvalidateSession();
                 }
@@ -674,20 +677,14 @@ public static class SavedAccounts
             string live = LiveCookiePath;
             if (UsesRosemaryAccountStore)
             {
-                string? cookie = ReadRosemaryCookie();
-                if (!string.IsNullOrEmpty(cookie))
-                {
-                    if (!RobloxCookie.WriteLoginFile(cookie, FindLoginTemplate(ReadStoredAccounts()), PreviousSessionPath))
-                        throw new IOException(Strings.Accounts_Status_Failed);
-                    if (!WriteLiveCookie(null) || !WritePrefixCookie(null))
-                    {
-                        WriteLiveCookie(cookie);
-                        WritePrefixCookie(cookie);
-                        throw new IOException(Strings.Accounts_Status_Failed);
-                    }
-                    RoReviewService.InvalidateSession();
-                    RobloxCookie.InvalidateCache();
-                }
+                string? cookie = ReadLiveCookie();
+                if (!string.IsNullOrEmpty(cookie)
+                    && !RobloxCookie.WriteLoginFile(cookie, FindLoginTemplate(ReadStoredAccounts()), PreviousSessionPath))
+                    throw new IOException(Strings.Accounts_Status_Failed);
+                if (!WriteRosemaryCookie(null))
+                    throw new IOException(Strings.Accounts_Status_Failed);
+                RoReviewService.InvalidateSession();
+                RobloxCookie.InvalidateCache();
             }
             else if (File.Exists(live))
             {
@@ -709,7 +706,7 @@ public static class SavedAccounts
 
     internal static (CurrentAccountInfo? Account, byte[]? Avatar) ReadCachedLaunchAccount()
     {
-        return ReadCachedLaunchAccountForCookie(ReadRosemaryCookie(), LaunchAccountPreviewPath);
+        return ReadCachedLaunchAccountForCookie(ReadLiveCookie(), LaunchAccountPreviewPath);
     }
 
     private static (CurrentAccountInfo? Account, byte[]? Avatar) ReadCachedLaunchAccountForCookie(string? cookie, string previewPath)
@@ -764,7 +761,7 @@ public static class SavedAccounts
         lock (LaunchPreviewGate)
         {
             string fingerprint = GetLoginFingerprint(cookie);
-            string? live = ReadRosemaryCookie();
+            string? live = ReadLiveCookie();
             if (string.IsNullOrEmpty(live))
                 return;
             string liveFingerprint = GetLoginFingerprint(live);
@@ -857,7 +854,7 @@ public static class SavedAccounts
 
     private static async Task<CurrentAccountInfo?> RefreshCurrentAsync(bool forLaunchMenu, CancellationToken token)
     {
-        string? cookie = ReadRosemaryCookie();
+        string? cookie = ReadLiveCookie();
         RobloxAccount? account = string.IsNullOrEmpty(cookie)
             ? null
             : forLaunchMenu

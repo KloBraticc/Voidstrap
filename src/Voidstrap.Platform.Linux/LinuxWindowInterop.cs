@@ -3888,7 +3888,7 @@ public static partial class LinuxWindowInterop
 			string executable = separator >= 0 ? commandLine[..separator] : commandLine;
 			if (IsSoberExecutableName(Path.GetFileName(executable)))
 				return true;
-			if (commandLine.Contains(LinuxRosemary.ApplicationPath(RosemaryApplication.Player), StringComparison.Ordinal))
+			if (LinuxRosemary.IsApplicationCommandLine(commandLine, LinuxRosemary.ApplicationPath(RosemaryApplication.Player)))
 				return true;
 		}
 		if (!OperatingSystem.IsLinux())
