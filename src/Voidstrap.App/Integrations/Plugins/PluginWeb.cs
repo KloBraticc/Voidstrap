@@ -18,6 +18,18 @@ internal static partial class PluginWeb
 
     private static readonly List<Delegate> LinuxHandlers = [];
 
+    private sealed record LinuxWebRequest(string Mod, HashSet<string> Hosts, string Url, string Title, double Width, double Height, bool Fullscreen, string[] Scripts);
+
+    private static readonly object LinuxWebKitGate = new();
+
+    private static readonly List<LinuxWebRequest> PendingLinuxWebRequests = [];
+
+    private static IntPtr _linuxGtkLibrary;
+
+    private static IntPtr _linuxWebKitLibrary;
+
+    private static Task? _linuxWebKitInstallTask;
+
     private sealed class MacWebWindow : Window
     {
         private readonly string _start;
@@ -123,13 +135,109 @@ internal static partial class PluginWeb
             );
             return new JsonObject { ["ok"] = true, ["reason"] = "" };
         }
-        if (!NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.WebKit, out _) || !NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _) || !Voidstrap.UI.LinuxWebPanel.EnsureGtk())
-            return new JsonObject { ["ok"] = false, ["reason"] = "install WebKitGTK 4.1 (libwebkit2gtk-4.1) to use web windows" };
-        string data = PluginFiles.WebDataOf(manifest.Name);
-        Directory.CreateDirectory(data);
-        Voidstrap.UI.LinuxWebPanel.Post(() => OpenLinux(manifest.Name, hosts, url, title, width, height, fullscreen, scripts, data));
-        App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": opened a web window");
+        LinuxWebRequest linuxRequest = new(manifest.Name, hosts, url, title, width, height, fullscreen, scripts);
+        if (!EnsureLinuxWebKit())
+        {
+            QueueLinuxWebRequest(linuxRequest);
+            return new JsonObject { ["ok"] = true, ["reason"] = "" };
+        }
+        QueueLinuxWebWindow(linuxRequest);
         return new JsonObject { ["ok"] = true, ["reason"] = "" };
+    }
+
+    private static bool EnsureLinuxWebKit()
+    {
+        lock (LinuxWebKitGate)
+        {
+            if (_linuxGtkLibrary == IntPtr.Zero)
+                NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _linuxGtkLibrary);
+            if (_linuxWebKitLibrary == IntPtr.Zero)
+                NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.WebKit, out _linuxWebKitLibrary);
+            return _linuxGtkLibrary != IntPtr.Zero && _linuxWebKitLibrary != IntPtr.Zero;
+        }
+    }
+
+    private static void QueueLinuxWebWindow(LinuxWebRequest request)
+    {
+        if (!Voidstrap.UI.LinuxWebPanel.EnsureGtk())
+        {
+            App.Logger.WriteLine(LOG_IDENT, request.Mod + ": the GTK web window could not start in this desktop session");
+            return;
+        }
+
+        string data = PluginFiles.WebDataOf(request.Mod);
+        Directory.CreateDirectory(data);
+        Voidstrap.UI.LinuxWebPanel.Post(() => OpenLinux(request.Mod, request.Hosts, request.Url, request.Title, request.Width, request.Height, request.Fullscreen, request.Scripts, data));
+        App.Logger.WriteLine("VoidstrapMods", request.Mod + ": opened a web window");
+    }
+
+    private static void QueueLinuxWebRequest(LinuxWebRequest request)
+    {
+        TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        lock (LinuxWebKitGate)
+        {
+            PendingLinuxWebRequests.Add(request);
+            if (_linuxWebKitInstallTask != null)
+                return;
+            _linuxWebKitInstallTask = completion.Task;
+        }
+
+        _ = InstallLinuxWebKitAndOpenAsync(completion);
+    }
+
+    private static async Task InstallLinuxWebKitAndOpenAsync(TaskCompletionSource completion)
+    {
+        List<LinuxWebRequest> requests = [];
+        try
+        {
+            App.Logger.WriteLine(LOG_IDENT, "WebKitGTK is missing, installing the Linux web runtime");
+            Voidstrap.Platform.OperationResult installed = await Voidstrap.Platform.Linux.LinuxInstallationUpdates
+                .InstallWebKitPrerequisiteAsync(new Voidstrap.Core.SystemProcessService())
+                .ConfigureAwait(false);
+            if (!installed.Succeeded)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The Linux web runtime could not be prepared: " + installed.Failure?.Message);
+                return;
+            }
+            if (!EnsureLinuxWebKit())
+            {
+                App.Logger.WriteLine(LOG_IDENT, "WebKitGTK remained unavailable after installation");
+                return;
+            }
+            if (!Voidstrap.UI.LinuxWebPanel.EnsureGtk())
+            {
+                App.Logger.WriteLine(LOG_IDENT, "GTK could not start in this desktop session");
+                return;
+            }
+
+            lock (LinuxWebKitGate)
+            {
+                requests = PendingLinuxWebRequests.ToList();
+                PendingLinuxWebRequests.Clear();
+                _linuxWebKitInstallTask = null;
+            }
+            await Application.Current.Dispatcher.InvokeAsync(() =>
+            {
+                foreach (LinuxWebRequest request in requests)
+                    QueueLinuxWebWindow(request);
+            });
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The Linux web runtime setup failed: " + ex.Message);
+        }
+        finally
+        {
+            lock (LinuxWebKitGate)
+            {
+                if (ReferenceEquals(_linuxWebKitInstallTask, completion.Task))
+                {
+                    PendingLinuxWebRequests.Clear();
+                    _linuxWebKitInstallTask = null;
+                }
+            }
+            completion.TrySetResult();
+        }
     }
 
     private static void OpenLinux(string mod, HashSet<string> hosts, string url, string title, double width, double height, bool fullscreen, string[] scripts, string data)
@@ -210,6 +318,8 @@ internal static partial class PluginWeb
             );
             return;
         }
+        lock (LinuxWebKitGate)
+            PendingLinuxWebRequests.RemoveAll(request => request.Mod == mod);
         if (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxWindows.Count > 0)
             Voidstrap.UI.LinuxWebPanel.Post(() =>
             {

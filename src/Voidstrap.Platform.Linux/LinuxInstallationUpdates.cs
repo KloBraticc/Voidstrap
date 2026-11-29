@@ -127,6 +127,99 @@ public static partial class LinuxInstallationUpdates
 			: OperationResult.Fail("FlatpakUnavailable", "Flatpak was installed but its command could not be found");
 	}
 
+	public static async Task<OperationResult> InstallWebKitPrerequisiteAsync(IProcessService processes, CancellationToken cancellationToken = default)
+	{
+		ArgumentNullException.ThrowIfNull(processes);
+		cancellationToken.ThrowIfCancellationRequested();
+		if (LinuxFlatpakHost.IsSandboxed)
+			return OperationResult.Fail("WebKitRuntimeUnavailable", "The Flatpak runtime does not provide WebKitGTK");
+
+		string[] distributionIds = [];
+		try
+		{
+			string path = File.Exists("/etc/os-release") ? "/etc/os-release" : "/usr/lib/os-release";
+			Dictionary<string, string> release = LinuxSteamOS.ParseOsRelease(File.ReadAllText(path));
+			distributionIds = (release.GetValueOrDefault("ID", string.Empty) + " " + release.GetValueOrDefault("ID_LIKE", string.Empty))
+				.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+		}
+		catch (IOException)
+		{
+		}
+		catch (UnauthorizedAccessException)
+		{
+		}
+
+		string? manager = distributionIds.Contains("debian") || distributionIds.Contains("ubuntu")
+			? "apt-get"
+			: distributionIds.Contains("suse") || distributionIds.Contains("opensuse")
+				? "zypper"
+				: distributionIds.Contains("arch")
+					? "pacman"
+					: distributionIds.Contains("alpine")
+						? "apk"
+						: distributionIds.Contains("fedora") || distributionIds.Contains("rhel")
+							? "dnf"
+							: null;
+		if (IsOstreeSystem)
+			manager = "rpm-ostree";
+		if (manager == "dnf" && processes.FindExecutable("dnf5") is not null)
+			manager = "dnf5";
+		if (manager is null || processes.FindExecutable(manager) is null)
+			manager = new[] { "apt-get", "dnf5", "dnf", "yum", "zypper", "pacman", "apk" }
+				.FirstOrDefault(name => processes.FindExecutable(name) is not null);
+		if (manager is null)
+			return OperationResult.Fail("PackageToolUnavailable", "No supported Linux package manager is available to install WebKitGTK");
+
+		string package = manager switch
+		{
+			"apt-get" => "libwebkit2gtk-4.1-0",
+			"dnf5" or "dnf" or "yum" => "webkit2gtk4.1",
+			"zypper" => "libwebkit2gtk-4_1-0",
+			"pacman" => "webkit2gtk-4.1",
+			"apk" => "webkit2gtk-4.1",
+			_ => string.Empty
+		};
+		if (manager == "rpm-ostree")
+			package = "webkit2gtk4.1";
+		if (package.Length == 0)
+			return OperationResult.Fail("PackageToolUnavailable", "The Linux package manager cannot install WebKitGTK");
+
+		List<ProcessCommand> commands = [];
+		switch (manager)
+		{
+			case "apt-get":
+				AddElevatedCommand(processes, commands, manager, ["install", "--yes", "--no-remove", package]);
+				break;
+			case "dnf5":
+			case "dnf":
+			case "yum":
+				AddElevatedCommand(processes, commands, manager, ["install", "--assumeyes", package]);
+				break;
+			case "zypper":
+				AddElevatedCommand(processes, commands, manager, ["--non-interactive", "install", package]);
+				break;
+			case "pacman":
+				AddElevatedCommand(processes, commands, manager, ["--sync", "--needed", "--noconfirm", package]);
+				break;
+			case "apk":
+				AddElevatedCommand(processes, commands, manager, ["add", package]);
+				break;
+			case "rpm-ostree":
+				AddElevatedCommand(processes, commands, manager, ["install", package]);
+				break;
+		}
+		if (commands.Count == 0)
+			return OperationResult.Fail("AuthorizationUnavailable", "Installing WebKitGTK requires administrator access");
+
+		OperationResult installed = await ExecuteCommandsAsync(processes, commands, cancellationToken).ConfigureAwait(false);
+		cancellationToken.ThrowIfCancellationRequested();
+		if (!installed.Succeeded)
+			return OperationResult.Fail("WebKitInstallFailed", "WebKitGTK could not be installed: " + installed.Failure?.Message);
+		return manager == "rpm-ostree"
+			? OperationResult.Fail(RestartRequiredCode, "WebKitGTK is staged, restart the computer to finish installing it")
+			: OperationResult.Success();
+	}
+
 	private static readonly HashSet<string> PackageNames = new(StringComparer.Ordinal)
 	{
 		"voidstrap",
