@@ -451,7 +451,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 while (DateTime.UtcNow < deadline)
                 {
                     await Task.Delay(2000, token);
-                    string? cookie = RobloxCookie.ExtractCookieFromDat(SavedAccounts.LiveCookiePath);
+                    string? cookie = SavedAccounts.ReadLiveCookie();
                     if (string.IsNullOrEmpty(cookie) || await RobloxCookie.GetAccountAsync(cookie, token) == null)
                         continue;
                     await SavedAccounts.EnsureCurrentAccountSavedAsync(token);

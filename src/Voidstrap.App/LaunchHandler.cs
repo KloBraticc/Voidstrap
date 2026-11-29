@@ -1522,7 +1522,6 @@ public static class LaunchHandler
             Voidstrap.Integrations.Overlays.LinuxGameOverlay.Stop();
             return false;
         }
-        Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
         return true;
     }
 
@@ -1943,7 +1942,6 @@ public static class LaunchHandler
             )
             {
                 stayResident = true;
-                Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
             }
             else if (
                 OperatingSystem.IsMacOS()

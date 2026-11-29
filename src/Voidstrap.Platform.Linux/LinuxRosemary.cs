@@ -31,6 +31,7 @@ public static partial class LinuxRosemary
 	private static readonly HttpClient Http = CreateClient();
 	private static readonly SemaphoreSlim RuntimeGate = new(1, 1);
 	private static readonly SemaphoreSlim RobloxGate = new(1, 1);
+	private static readonly object CookieStoreGate = new();
 	private static volatile string? _runtimeActivity;
 	private static volatile string? _robloxActivity;
 
@@ -90,16 +91,37 @@ public static partial class LinuxRosemary
 
 	public static string GuestLogs => Path.Combine(GuestHome, "Library", "Logs", "Roblox");
 
-	public static string GuestCookieStore => Path.Combine(GuestHome, "Library", "Cookies", "com.roblox.RobloxPlayer.cookies.tsv");
+	public static string GuestCookieStore => Path.Combine(
+		GuestHome,
+		"Library",
+		"Cookies",
+		"com.roblox.RobloxPlayer.cookies.tsv");
+
+	public static string HostCookieStore => Path.Combine(
+		Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+		"Library",
+		"Cookies",
+		"com.roblox.RobloxPlayer.cookies.tsv");
+
+	public static string PrefixCookieStore => GuestCookieStore;
 
 	public static string? ReadCookie(string name, string domain)
+		=> ReadCookie(PrefixCookieStore, name, domain);
+
+	public static string? ReadHostCookie(string name, string domain)
+		=> ReadCookie(HostCookieStore, name, domain);
+
+	public static string? ReadPrefixCookie(string name, string domain)
+		=> ReadCookie(PrefixCookieStore, name, domain);
+
+	private static string? ReadCookie(string path, string name, string domain)
 	{
 		try
 		{
-			if (!File.Exists(GuestCookieStore))
+			if (!File.Exists(path))
 				return null;
 			string? found = null;
-			foreach (string line in File.ReadLines(GuestCookieStore))
+			foreach (string line in File.ReadLines(path))
 			{
 				string[] fields = line.Split('\t');
 				if (fields.Length < 3 || !string.Equals(fields[0], name, StringComparison.Ordinal))
@@ -119,6 +141,85 @@ public static partial class LinuxRosemary
 		catch (UnauthorizedAccessException)
 		{
 			return null;
+		}
+	}
+
+	public static bool WriteCookie(string name, string domain, string? value)
+		=> WriteCookie(PrefixCookieStore, name, domain, value);
+
+	public static bool WriteHostCookie(string name, string domain, string? value)
+		=> WriteCookie(HostCookieStore, name, domain, value);
+
+	public static bool WritePrefixCookie(string name, string domain, string? value)
+		=> WriteCookie(PrefixCookieStore, name, domain, value);
+
+	private static bool WriteCookie(string path, string name, string domain, string? value)
+	{
+		if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(domain) || value?.IndexOfAny(['\t', '\r', '\n']) >= 0)
+			return false;
+
+		lock (CookieStoreGate)
+		{
+			string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+			try
+			{
+				List<string> lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : [];
+				List<string> updated = new(lines.Count + 1);
+				bool written = false;
+				string requestedDomain = domain.TrimStart('.');
+				foreach (string line in lines)
+				{
+					string[] fields = line.Split('\t');
+					string host = fields.Length > 2 ? fields[2].TrimStart('.') : "";
+					bool matches = fields.Length >= 6
+						&& string.Equals(fields[0], name, StringComparison.Ordinal)
+						&& (string.Equals(host, requestedDomain, StringComparison.OrdinalIgnoreCase)
+							|| host.EndsWith("." + requestedDomain, StringComparison.OrdinalIgnoreCase));
+					if (!matches)
+					{
+						updated.Add(line);
+						continue;
+					}
+
+					if (value == null)
+						continue;
+
+					if (!written)
+					{
+						fields[1] = value;
+						fields[4] = "1";
+						if (!long.TryParse(fields[5], out long expires) || expires <= DateTimeOffset.UtcNow.ToUnixTimeSeconds())
+							fields[5] = DateTimeOffset.UtcNow.AddYears(1).ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture);
+						updated.Add(string.Join('\t', fields));
+						written = true;
+					}
+				}
+
+				if (value != null && !written)
+				{
+					long expires = DateTimeOffset.UtcNow.AddYears(1).ToUnixTimeSeconds();
+					updated.Add(string.Join('\t', name, value, "." + requestedDomain, "/", "1", expires.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+				}
+
+				Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+				File.WriteAllLines(temporary, updated);
+				File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+				File.Move(temporary, path, true);
+			return string.Equals(ReadCookie(path, name, domain), value, StringComparison.Ordinal);
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+			{
+				return false;
+			}
+			finally
+			{
+				try
+				{
+					if (File.Exists(temporary))
+						File.Delete(temporary);
+				}
+				catch (IOException) { }
+			}
 		}
 	}
 
