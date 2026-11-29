@@ -18,8 +18,41 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="PortableLaunchAccountRow" TargetType="{x:Type Button}">
+      <Setter Property="Padding" Value="6,5" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Row" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="5">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Cursor" Value="Arrow" />
+                <Setter TargetName="Row" Property="Background" Value="Transparent" />
+                <Setter TargetName="Row" Property="Opacity" Value="0.55" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </base:WpfUiWindow.Resources>
-  <Grid>
+  <Grid x:Name="LaunchMenuLayout" SizeChanged="PortableAccountLayout_SizeChanged">
     <Panel.Background>
       <LinearGradientBrush StartPoint="0,1" EndPoint="1,0" SpreadMethod="Pad">
         <GradientStop Offset="0.00" Color="{DynamicResource WindowBackgroundColorPrimary}" />
@@ -145,5 +178,43 @@
         </ui:CardAction>
       </StackPanel>
     </Grid>
+    <Canvas x:Name="PortableAccountLayer" Grid.RowSpan="3" Panel.ZIndex="1" Visibility="Collapsed" ClipToBounds="True">
+      <Border x:Name="PortableAccountCard" Padding="7" CornerRadius="8" BorderThickness="1" Focusable="True"
+              Background="{DynamicResource SystemFillColorSolidNeutralBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderColorDefaultBrush}"
+              TextElement.FontSize="13" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle"
+              SizeChanged="PortableAccountLayout_SizeChanged">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock x:Name="PortableAccountTitle" Margin="5,3,5,6" Text="{Binding CurrentAccountTitle}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Border Height="1" Margin="2,0,2,4" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+          </StackPanel>
+          <TextBlock x:Name="PortableAccountEmpty" Grid.Row="1" Margin="5,5,5,7" Text="{resources:Loc Accounts_Empty}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          <ScrollViewer x:Name="PortableAccountScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed">
+            <StackPanel x:Name="PortableAccountRows" />
+          </ScrollViewer>
+          <StackPanel Grid.Row="2">
+            <Border Height="1" Margin="2,4,2,4" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+            <Button x:Name="PortableVerifyAccounts" Style="{StaticResource PortableLaunchAccountRow}" Click="PortableVerifyAccounts_Click"
+                    IsEnabled="{Binding CanVerifyAccounts}" AutomationProperties.Name="{resources:Loc Accounts_CheckAll}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Symbol="ShieldCheckmark24" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{resources:Loc Accounts_CheckAll}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+            <TextBlock x:Name="PortableAccountStatus" Margin="5,4,5,3" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Canvas>
   </Grid>
 </base:WpfUiWindow>

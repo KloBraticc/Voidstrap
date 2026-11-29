@@ -50,6 +50,11 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void AccountSelectorButton_Click(object sender, RoutedEventArgs e)
     {
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+        {
+            TogglePortableAccountMenu();
+            return;
+        }
         if (_accountMenu is { } existingMenu)
         {
             existingMenu.IsOpen = false;
@@ -76,10 +81,16 @@ public partial class LaunchMenuDialog : WpfUiWindow
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(LaunchMenuViewModel.AccountSelectorVisibility)
-            && _viewModel.AccountSelectorVisibility != Visibility.Visible && _accountMenu is { } openMenu)
-            openMenu.IsOpen = false;
+            && _viewModel.AccountSelectorVisibility != Visibility.Visible)
+        {
+            if (_accountMenu is { } openMenu)
+                openMenu.IsOpen = false;
+            ClosePortableAccountMenu();
+        }
         if (e.PropertyName == nameof(LaunchMenuViewModel.OtherAccounts) && !_viewModel.IsAccountsBusy && _accountMenu is { } menu)
             PopulateAccountMenu(menu);
+        if (e.PropertyName == nameof(LaunchMenuViewModel.OtherAccounts) && IsPortableAccountMenuOpen)
+            PopulatePortableAccountRows();
     }
 
     private void PopulateAccountMenu(WpfContextMenu menu)
@@ -129,7 +140,20 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private MenuItem CreateAccountMenuItem(AccountChoice choice)
     {
-        Grid header = new() { Margin = new Thickness(0, 1, 16, 1) };
+        System.Windows.Controls.MenuItem item = new()
+        {
+            Header = CreateAccountRow(choice, new Thickness(0, 1, 16, 1)),
+            Tag = choice,
+            IsEnabled = _viewModel.CanSwitchAccounts && !choice.Account.Expired,
+            StaysOpenOnClick = true,
+        };
+        item.Click += AccountMenuItem_Click;
+        return item;
+    }
+
+    private Grid CreateAccountRow(AccountChoice choice, Thickness margin)
+    {
+        Grid header = new() { Margin = margin };
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
@@ -191,15 +215,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
         Grid.SetColumn(accountDetails, 1);
         header.Children.Add(accountDetails);
 
-        System.Windows.Controls.MenuItem item = new()
-        {
-            Header = header,
-            Tag = choice,
-            IsEnabled = _viewModel.CanSwitchAccounts && !choice.Account.Expired,
-            StaysOpenOnClick = true,
-        };
-        item.Click += AccountMenuItem_Click;
-        return item;
+        return header;
     }
 
     private void AccountMenu_Opened(object sender, RoutedEventArgs e)
@@ -270,6 +286,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void LaunchTargetButton_Click(object sender, RoutedEventArgs e)
     {
+        ClosePortableAccountMenu();
         if (_launchTargetMenu is { } existingMenu)
         {
             existingMenu.IsOpen = false;
@@ -363,6 +380,10 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
+        if (IsPortableAccountMenuOpen
+            && !new Rect(AccountSelectorButton.RenderSize).Contains(e.GetPosition(AccountSelectorButton))
+            && !new Rect(PortableAccountCard.RenderSize).Contains(e.GetPosition(PortableAccountCard)))
+            ClosePortableAccountMenu();
         if (
             _launchTargetMenu?.IsOpen == true
             && !new Rect(LaunchTargetButton.RenderSize).Contains(e.GetPosition(LaunchTargetButton))
@@ -379,6 +400,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void OnDeactivated(object? sender, EventArgs e)
     {
+        ClosePortableAccountMenu();
         if (
             _launchTargetMenu != null
             && !new Rect(LaunchTargetButton.RenderSize).Contains(Mouse.GetPosition(LaunchTargetButton))
@@ -422,6 +444,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void OnClosed(object? sender, EventArgs e)
     {
+        ClosePortableAccountMenu();
         StopMenuCloseTimer();
         if (_accountMenu is { } accountMenu)
             accountMenu.IsOpen = false;

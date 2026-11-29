@@ -6979,6 +6979,13 @@ internal static class WindowAudit
                 || Math.Abs(settings.ActualHeight - selector.ActualHeight) > 0.5)
                 throw new InvalidOperationException("The launch buttons did not appear at the same height");
 
+            if (Voidstrap.Utility.Platform.UsesPortableUi)
+            {
+                AuditPortableLaunchAccountMenu(dialog);
+                Emit("launch account selector audit: PASS, portable menu fits, scrolls accounts and closes");
+                return;
+            }
+
             selector.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, selector));
             FieldInfo menuField = typeof(LaunchMenuDialog).GetField("_accountMenu", BindingFlags.Instance | BindingFlags.NonPublic)!;
             if (!PumpUntil(() => menuField.GetValue(dialog) is System.Windows.Controls.ContextMenu { IsOpen: true }, 4000))
@@ -7009,6 +7016,64 @@ internal static class WindowAudit
             if (Directory.Exists(directory))
                 Directory.Delete(directory);
         }
+    }
+
+    private static void AuditPortableLaunchAccountMenu(LaunchMenuDialog dialog)
+    {
+        object viewModel = dialog.DataContext;
+        const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+        viewModel.GetType().GetMethod("StopAccountRefresh", privateInstance)!.Invoke(viewModel, null);
+        MethodInfo setAccounts = viewModel.GetType().GetMethod("SetAccounts", privateInstance)!;
+        setAccounts.Invoke(viewModel, [new List<SavedAccount>(), null]);
+
+        Wpf.Ui.Controls.Button selector = dialog.AccountSelectorButton;
+        selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
+        Border card = dialog.PortableAccountCard;
+        if (!PumpUntil(() => card.IsVisible && card.ActualHeight > 0, 4000))
+            throw new InvalidOperationException("The portable account menu did not open");
+        if (!dialog.PortableAccountEmpty.IsVisible || dialog.PortableAccountEmpty.ActualHeight <= 0
+            || dialog.PortableAccountScroll.Visibility != Visibility.Collapsed)
+            throw new InvalidOperationException("The empty account hint requires scrolling");
+        AssertLaunchAccountBounds(card, dialog.LaunchMenuLayout);
+        AssertLaunchAccountBounds(dialog.PortableAccountEmpty, card);
+        AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
+
+        setAccounts.Invoke(viewModel, [Enumerable.Range(1, 24).Select(id => new SavedAccount { UserId = id, Username = "account" + id }).ToList(), null]);
+        ScrollViewer scroll = dialog.PortableAccountScroll;
+        if (!PumpUntil(() => scroll.ScrollableHeight > 0, 4000) || dialog.PortableAccountEmpty.IsVisible)
+            throw new InvalidOperationException("The portable account list did not scroll its overflow");
+        scroll.ScrollToBottom();
+        if (!PumpUntil(() => scroll.VerticalOffset > 0, 4000))
+            throw new InvalidOperationException("The portable account list did not scroll to its last row");
+        AssertLaunchAccountBounds(card, dialog.LaunchMenuLayout);
+        AssertLaunchAccountBounds(dialog.PortableVerifyAccounts, card);
+
+        selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
+        if (!PumpUntil(() => dialog.PortableAccountLayer.Visibility == Visibility.Collapsed, 4000))
+            throw new InvalidOperationException("The account selector did not close the portable menu");
+        selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
+        if (!PumpUntil(() => card.IsVisible, 4000))
+            throw new InvalidOperationException("The portable account menu did not reopen");
+        System.Windows.Input.KeyEventArgs escape = new(
+            System.Windows.Input.Keyboard.PrimaryDevice,
+            PresentationSource.FromVisual(card)!,
+            Environment.TickCount,
+            System.Windows.Input.Key.Escape)
+        {
+            RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent,
+        };
+        card.RaiseEvent(escape);
+        if (!escape.Handled || dialog.PortableAccountLayer.Visibility != Visibility.Collapsed)
+            throw new InvalidOperationException("Escape did not dismiss the portable account menu");
+    }
+
+    private static void AssertLaunchAccountBounds(FrameworkElement element, FrameworkElement container)
+    {
+        Rect bounds = new(element.TranslatePoint(new Point(), container), element.RenderSize);
+        Rect available = new(container.RenderSize);
+        available.Inflate(0.5, 0.5);
+        if (!available.Contains(bounds))
+            throw new InvalidOperationException(element.Name + " exceeded its container bounds");
     }
 
     private static void AuditLinuxAccountStorage()
