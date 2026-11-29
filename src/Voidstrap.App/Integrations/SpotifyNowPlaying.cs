@@ -21,6 +21,8 @@ public static class SpotifyNowPlaying
 
     public static async Task<SpotifyDesktopTrack?> ReadAsync(string? knownTitle)
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return null;
         SpotifyDesktopTrack? track = await ReadSharedAsync();
         return track != null && track.Title == knownTitle ? track with { Cover = null } : track;
     }
@@ -65,12 +67,16 @@ public static class SpotifyNowPlaying
 
     public static Task ToggleAsync()
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return Task.CompletedTask;
         _lastReadAt = DateTime.MinValue;
         return _fromApp ? PressAsync("control-button-playpause") : SpotifyDesktopSession.ToggleAsync();
     }
 
     public static Task SkipAsync(bool next)
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return Task.CompletedTask;
         _lastReadAt = DateTime.MinValue;
         return _fromApp ? PressAsync(next ? "control-button-skip-forward" : "control-button-skip-back") : SpotifyDesktopSession.SkipAsync(next);
     }

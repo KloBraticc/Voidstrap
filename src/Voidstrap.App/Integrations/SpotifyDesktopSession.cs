@@ -1,4 +1,5 @@
 #if CROSSPLAT
+using System.Collections.Concurrent;
 using Tmds.DBus;
 #else
 using Windows.Media.Control;
@@ -7,7 +8,25 @@ using Windows.Storage.Streams;
 
 namespace Voidstrap.Integrations;
 
-public sealed record SpotifyDesktopTrack(string Title, string Artist, bool Playing, byte[]? Cover, TimeSpan Position = default, TimeSpan Duration = default)
+public sealed record SpotifyDesktopTrack(
+    string Title,
+    string Artist,
+    bool Playing,
+    byte[]? Cover,
+    TimeSpan Position = default,
+    TimeSpan Duration = default,
+    double Volume = 1,
+    bool Shuffle = false,
+    string LoopStatus = "None",
+    bool CanSeek = false,
+    string? TrackId = null,
+    bool CanControl = false,
+    bool CanGoNext = false,
+    bool CanGoPrevious = false,
+    bool CanSetVolume = false,
+    bool CanSetShuffle = false,
+    bool CanSetLoopStatus = false
+)
 {
     public DateTime SampledAt { get; init; } = DateTime.UtcNow;
 
@@ -34,6 +53,8 @@ public static class SpotifyDesktopSession
 
     private static readonly string[] SpotifyClients = ["ncspot", "psst", "spot", "spotube", "spotifast", "librespot"];
 
+    private static readonly ConcurrentDictionary<string, byte> InaccessiblePlayers = new(StringComparer.Ordinal);
+
     private static readonly TimeSpan BusTimeout = TimeSpan.FromSeconds(2);
 
     private static readonly TimeSpan MacDeniedPause = TimeSpan.FromSeconds(30);
@@ -55,6 +76,8 @@ public static class SpotifyDesktopSession
 
     private static string? _player;
 
+    private static string? _currentTrackId;
+
     private static bool _busFailureLogged;
 
     private static DateTime _macPausedUntil;
@@ -65,12 +88,12 @@ public static class SpotifyDesktopSession
 
     public static async Task<SpotifyDesktopTrack?> ReadAsync(string? knownTitle)
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return null;
         SpotifyDesktopTrack? track = null;
         try
         {
-            if (Voidstrap.Utility.Platform.IsMacOS)
-                track = await ReadMacAsync().ConfigureAwait(false);
-            else if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 track = await ReadLinuxAsync().ConfigureAwait(false);
         }
         catch (DBusException ex)
@@ -87,23 +110,19 @@ public static class SpotifyDesktopSession
         return track != null && track.Title == knownTitle ? track with { Cover = null } : track;
     }
 
-    public static Task ToggleAsync() => ControlAsync(static player => player.PlayPauseAsync(), "playpause");
+    public static Task ToggleAsync() => ControlAsync(static player => player.PlayPauseAsync());
 
     public static Task SkipAsync(bool next) =>
-        next ? ControlAsync(static player => player.NextAsync(), "next track") : ControlAsync(static player => player.PreviousAsync(), "previous track");
+        next ? ControlAsync(static player => player.NextAsync()) : ControlAsync(static player => player.PreviousAsync());
 
-    private static async Task ControlAsync(Func<IMprisPlayer, Task> linux, string macCommand)
+    private static async Task ControlAsync(Func<IMprisPlayer, Task> linux)
     {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return;
         try
         {
-            if (Voidstrap.Utility.Platform.IsMacOS)
-            {
-                if (IsMacSpotifyRunning())
-                    await RunAsync("osascript", "-e", "tell application \"Spotify\" to " + macCommand).ConfigureAwait(false);
-                return;
-            }
             string? player = _player;
-            Connection? bus = Voidstrap.Utility.Platform.UsesLinuxHost && player != null ? await GetBusAsync().ConfigureAwait(false) : null;
+            Connection? bus = player != null ? await GetBusAsync().ConfigureAwait(false) : null;
             if (bus != null && player != null)
                 await WithTimeout(linux(bus.CreateProxy<IMprisPlayer>(player, MprisPath))).ConfigureAwait(false);
         }
@@ -113,8 +132,86 @@ public static class SpotifyDesktopSession
         }
         catch (Exception ex)
         {
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                ResetBus(ex);
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be controlled: " + ex.GetType().Name);
         }
+    }
+
+    public static async Task SeekAsync(double progress, TimeSpan duration)
+    {
+#if CROSSPLAT
+        if (duration <= TimeSpan.Zero || _player == null)
+            return;
+        try
+        {
+            SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
+            string? player = _player;
+            string? trackId = _currentTrackId;
+            Connection? bus = player == null ? null : await GetBusAsync().ConfigureAwait(false);
+            if (track == null || !track.CanSeek || string.IsNullOrEmpty(trackId) || bus == null || player == null)
+                return;
+            long position = (long)(duration.Ticks * Math.Clamp(progress, 0, 1) / 10d);
+            await WithTimeout(bus.CreateProxy<IMprisPlayer>(player, MprisPath).SetPositionAsync(new ObjectPath(trackId), position)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not seek: " + ex.GetType().Name);
+        }
+#endif
+    }
+
+    public static async Task SetVolumeAsync(double value)
+    {
+#if CROSSPLAT
+        await SetPlayerPropertyAsync("Volume", Math.Clamp(value, 0, 1)).ConfigureAwait(false);
+#endif
+    }
+
+    public static async Task ToggleShuffleAsync()
+    {
+#if CROSSPLAT
+        SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
+        if (track != null)
+            await SetPlayerPropertyAsync("Shuffle", !track.Shuffle).ConfigureAwait(false);
+#endif
+    }
+
+    public static async Task ToggleRepeatAsync()
+    {
+#if CROSSPLAT
+        SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
+        if (track == null)
+            return;
+        string next = track.LoopStatus switch
+        {
+            "None" => "Playlist",
+            "Playlist" => "Track",
+            _ => "None",
+        };
+        await SetPlayerPropertyAsync("LoopStatus", next).ConfigureAwait(false);
+#endif
+    }
+
+    private static async Task SetPlayerPropertyAsync(string property, object value)
+    {
+#if CROSSPLAT
+        try
+        {
+            SpotifyDesktopTrack? track = await ReadLinuxAsync().ConfigureAwait(false);
+            string? player = _player;
+            Connection? bus = player == null ? null : await GetBusAsync().ConfigureAwait(false);
+            if (track == null || player == null || bus == null)
+                return;
+            await WithTimeout(bus.CreateProxy<IMprisProperties>(player, MprisPath)
+                .SetAsync("org.mpris.MediaPlayer2.Player", property, value)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            ResetBus(ex);
+            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not change " + property + ": " + ex.GetType().Name);
+        }
+#endif
     }
 
     private static bool IsMacSpotifyRunning()
@@ -226,6 +323,11 @@ public static class SpotifyDesktopSession
         if (bus == null)
             return null;
         string[] services = await WithTimeout(bus.ListServicesAsync()).ConfigureAwait(false);
+        foreach (string unavailable in InaccessiblePlayers.Keys)
+        {
+            if (!services.Contains(unavailable, StringComparer.Ordinal))
+                InaccessiblePlayers.TryRemove(unavailable, out _);
+        }
         (string Name, MprisTrack Track)? playing = null;
         (string Name, MprisTrack Track)? followed = null;
         (string Name, MprisTrack Track)? first = null;
@@ -247,15 +349,38 @@ public static class SpotifyDesktopSession
         }
         (string Name, MprisTrack Track)? chosen = playing ?? followed ?? first;
         if (chosen == null)
+        {
+            _player = null;
+            _currentTrackId = null;
             return null;
+        }
         if (chosen.Value.Name != _player)
         {
             _player = chosen.Value.Name;
             App.Logger.WriteLine(LOG_IDENT, "Following the desktop player " + chosen.Value.Name[MprisPrefix.Length..]);
         }
         MprisTrack picked = chosen.Value.Track;
+        _currentTrackId = picked.TrackId;
         byte[]? cover = await SpotifyCovers.ReadAsync(picked.ArtUrl).ConfigureAwait(false);
-        return new SpotifyDesktopTrack(picked.Title, picked.Artist, picked.Playing, cover, picked.Position, picked.Duration);
+        return new SpotifyDesktopTrack(
+            picked.Title,
+            picked.Artist,
+            picked.Playing,
+            cover,
+            picked.Position,
+            picked.Duration,
+            picked.Volume,
+            picked.Shuffle,
+            picked.LoopStatus,
+            picked.CanSeek,
+            picked.TrackId,
+            picked.CanControl,
+            picked.CanGoNext,
+            picked.CanGoPrevious,
+            picked.CanSetVolume,
+            picked.CanSetShuffle,
+            picked.CanSetLoopStatus
+        );
     }
 
     private static bool IsSpotifyClient(string name)
@@ -268,14 +393,44 @@ public static class SpotifyDesktopSession
             || SpotifyClients.Contains(client, StringComparer.OrdinalIgnoreCase);
     }
 
-    private sealed record MprisTrack(string Title, string Artist, bool Playing, string? ArtUrl, bool FromSpotifyWeb, TimeSpan Position, TimeSpan Duration);
+    private sealed record MprisTrack(
+        string Title,
+        string Artist,
+        bool Playing,
+        string? ArtUrl,
+        bool FromSpotifyWeb,
+        TimeSpan Position,
+        TimeSpan Duration,
+        double Volume,
+        bool Shuffle,
+        string LoopStatus,
+        bool CanSeek,
+        string? TrackId,
+        bool CanControl,
+        bool CanGoNext,
+        bool CanGoPrevious,
+        bool CanSetVolume,
+        bool CanSetShuffle,
+        bool CanSetLoopStatus
+    );
 
     private static async Task<MprisTrack?> ReadPlayerAsync(Connection bus, string name)
     {
+        if (InaccessiblePlayers.ContainsKey(name))
+            return null;
         IDictionary<string, object> properties;
         try
         {
-            properties = await WithTimeout(bus.CreateProxy<IMprisPlayer>(name, MprisPath).GetAllAsync()).ConfigureAwait(false);
+            if (!IsSpotifyClient(name) && !IsPotentialWebClient(name))
+                return null;
+            properties = await WithTimeout(bus.CreateProxy<IMprisProperties>(name, MprisPath)
+                .GetAllAsync("org.mpris.MediaPlayer2.Player")).ConfigureAwait(false);
+        }
+        catch (DBusException ex) when (ex.ErrorName == "org.freedesktop.DBus.Error.AccessDenied")
+        {
+            if (InaccessiblePlayers.TryAdd(name, 0))
+                App.Logger.WriteLine(LOG_IDENT, "Skipping the desktop media service blocked by the session security policy: " + name[MprisPrefix.Length..]);
+            return null;
         }
         catch (Exception ex) when (ex is DBusException or TimeoutException)
         {
@@ -304,8 +459,45 @@ public static class SpotifyDesktopSession
         bool playing = properties.TryGetValue("PlaybackStatus", out object? status) && status as string == "Playing";
         TimeSpan duration = metadata.TryGetValue("mpris:length", out object? length) ? Microseconds(length) : TimeSpan.Zero;
         TimeSpan position = properties.TryGetValue("Position", out object? at) ? Microseconds(at) : TimeSpan.Zero;
-        return new MprisTrack(title, artist, playing, artUrl, fromWeb, position, duration);
+        string? trackId = metadata.TryGetValue("mpris:trackid", out object? rawTrackId)
+            ? rawTrackId switch { ObjectPath path => path.ToString(), string trackPath => trackPath, _ => null }
+            : null;
+        double volume = properties.TryGetValue("Volume", out object? rawVolume) ? Number(rawVolume, 1) : 1;
+        bool shuffle = properties.TryGetValue("Shuffle", out object? rawShuffle) && rawShuffle is true;
+        string loopStatus = properties.TryGetValue("LoopStatus", out object? rawLoop) ? rawLoop as string ?? "None" : "None";
+        bool canControl = Bool(properties, "CanControl");
+        bool canGoNext = Bool(properties, "CanGoNext");
+        bool canGoPrevious = Bool(properties, "CanGoPrevious");
+        bool canSetVolume = properties.ContainsKey("Volume");
+        bool canSetShuffle = properties.ContainsKey("Shuffle");
+        bool canSetLoopStatus = properties.ContainsKey("LoopStatus");
+        bool canSeek = Bool(properties, "CanSeek") && trackId != null;
+        return new MprisTrack(title, artist, playing, artUrl, fromWeb, position, duration, volume, shuffle, loopStatus, canSeek, trackId, canControl, canGoNext, canGoPrevious, canSetVolume, canSetShuffle, canSetLoopStatus);
     }
+
+    private static bool IsPotentialWebClient(string name)
+    {
+        string client = name[MprisPrefix.Length..].Split('.')[0];
+        return client.Contains("chrom", StringComparison.OrdinalIgnoreCase)
+            || client.Contains("firefox", StringComparison.OrdinalIgnoreCase)
+            || client.Contains("brave", StringComparison.OrdinalIgnoreCase)
+            || client.Contains("vivaldi", StringComparison.OrdinalIgnoreCase)
+            || client.Contains("opera", StringComparison.OrdinalIgnoreCase)
+            || client.Contains("edge", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool Bool(IDictionary<string, object> properties, string name) =>
+        properties.TryGetValue(name, out object? value) && value is true;
+
+    private static double Number(object value, double fallback) => value switch
+    {
+        double number => number,
+        float number => number,
+        int number => number,
+        uint number => number,
+        long number => number,
+        _ => fallback,
+    };
 
     private static TimeSpan Microseconds(object? value)
     {
@@ -471,6 +663,14 @@ public interface IMprisPlayer : IDBusObject
 
     Task PreviousAsync();
 
-    Task<IDictionary<string, object>> GetAllAsync();
+    Task SetPositionAsync(ObjectPath trackId, long position);
+}
+
+[DBusInterface("org.freedesktop.DBus.Properties")]
+public interface IMprisProperties : IDBusObject
+{
+    Task<IDictionary<string, object>> GetAllAsync(string interfaceName);
+
+    Task SetAsync(string interfaceName, string propertyName, object value);
 }
 #endif

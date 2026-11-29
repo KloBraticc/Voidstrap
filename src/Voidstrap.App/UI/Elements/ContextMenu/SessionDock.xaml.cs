@@ -385,7 +385,7 @@ public partial class SessionDock : Window
     {
         if (_closed)
             return;
-        bool wanted = _opened && App.Settings.Prop.SessionDockSpotify;
+        bool wanted = !Voidstrap.Utility.Platform.IsMacOS && _opened && App.Settings.Prop.SessionDockSpotify;
         if (wanted && !_nowPlayingTimer.IsEnabled)
         {
             _nowPlayingTimer.Tick -= OnNowPlayingTick;
@@ -641,7 +641,7 @@ public partial class SessionDock : Window
     private void UpdateNowPlayingVisibility(bool reposition = false)
     {
         bool busy = _deckJoinDialog != null || PopoutOpen || _panels.Values.Any(static panel => panel.IsRequested);
-        bool show = _opened && !_closed && !_deckOpening && _nowPlaying != null && !busy && App.Settings.Prop.SessionDockSpotify;
+        bool show = !Voidstrap.Utility.Platform.IsMacOS && _opened && !_closed && !_deckOpening && _nowPlaying != null && !busy && App.Settings.Prop.SessionDockSpotify;
         if (show)
         {
             NowPlayingPopup.CustomPopupPlacementCallback ??= PlaceNowPlaying;

@@ -91,9 +91,9 @@
           <Slider x:Name="VolumeSlider" Grid.Column="3" VerticalAlignment="Center" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" PreviewMouseLeftButtonUp="VolumeSlider_MouseUp" />
         </Grid>
         <StackPanel Grid.Column="2" Orientation="Horizontal">
-          <ui:Button Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Previous24" Tag="control-button-skip-back" Click="Control_Click" />
+          <ui:Button x:Name="PreviousButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Previous24" Tag="control-button-skip-back" Click="Control_Click" />
           <ui:Button x:Name="PlayPause" Width="38" Height="38" Padding="0" Margin="4,0" Appearance="Primary" Icon="Play24" Tag="control-button-playpause" Click="Control_Click" />
-          <ui:Button Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Next24" Tag="control-button-skip-forward" Click="Control_Click" />
+          <ui:Button x:Name="NextButton" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Next24" Tag="control-button-skip-forward" Click="Control_Click" />
         </StackPanel>
       </Grid>
     </Border>

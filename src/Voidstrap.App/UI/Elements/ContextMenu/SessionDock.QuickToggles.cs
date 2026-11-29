@@ -21,7 +21,7 @@ public partial class SessionDock
             "clock" => prop.DockToggleClock,
             "crosshair" => prop.DockToggleCrosshair,
             "keystrokes" => prop.DockToggleKeystrokes,
-            "music" => prop.DockToggleMusicIsland,
+            "music" => !Voidstrap.Utility.Platform.IsMacOS && prop.DockToggleMusicIsland,
             _ => false,
         };
     }
@@ -63,6 +63,8 @@ public partial class SessionDock
                 KeystrokeOverlayWindow.Reconcile();
                 break;
             case "music":
+                if (Voidstrap.Utility.Platform.IsMacOS)
+                    return;
                 prop.MusicIslandOverlay = !prop.MusicIslandOverlay;
                 MusicIslandOverlayWindow.Reconcile();
                 break;

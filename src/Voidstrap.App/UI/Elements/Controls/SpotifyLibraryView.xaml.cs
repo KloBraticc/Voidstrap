@@ -28,6 +28,10 @@ public partial class SpotifyLibraryView : UserControl
 
     private bool _shown;
 
+    private bool _desktopMode = Voidstrap.Utility.Platform.UsesLinuxHost;
+
+    private bool _showTopBarOption = true;
+
     private string? _nowImage;
 
     private string? _lastPosition;
@@ -74,11 +78,17 @@ public partial class SpotifyLibraryView : UserControl
 
     public bool ShowTopBarOption
     {
-        set => MiniToggle.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
+        set
+        {
+            _showTopBarOption = value;
+            MiniToggle.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
+        }
     }
 
     public async Task PreloadAsync()
     {
+        if (_desktopMode || Voidstrap.Utility.Platform.IsMacOS)
+            return;
         if (_library.Count > 0 || !App.Settings.Prop.SpotifySignedIn)
             return;
         List<SpotifyItem> cached = await Task.Run(SpotifyEngine.ReadCachedLibrary);
@@ -98,6 +108,33 @@ public partial class SpotifyLibraryView : UserControl
 
     public async Task ShowAsync()
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return;
+        if (_desktopMode)
+        {
+            _shown = true;
+            _timer.Interval = TimeSpan.FromSeconds(1);
+            MiniToggle.IsChecked = App.Settings.Prop.SpotifyMiniPlayer;
+            MiniToggle.Visibility = _showTopBarOption ? Visibility.Visible : Visibility.Collapsed;
+            Grid.SetRow(MiniToggle, 0);
+            MiniToggle.HorizontalAlignment = HorizontalAlignment.Right;
+            MiniToggle.VerticalAlignment = VerticalAlignment.Center;
+            MiniToggle.Margin = new Thickness(0);
+            SignInButton.Content = Voidstrap.Resources.Strings.Ui_Mods_View;
+            SignInButton.Visibility = Visibility.Visible;
+            SignInButton.HorizontalAlignment = HorizontalAlignment.Left;
+            SignInButton.Width = 110;
+            SignInButton.Margin = new Thickness(0, 0, 0, 10);
+            SearchBox.Visibility = Visibility.Visible;
+            ItemsList.Visibility = Visibility.Collapsed;
+            OpenHeader.Visibility = Visibility.Collapsed;
+            Loading.Visibility = Visibility.Collapsed;
+            _timer.Tick -= Timer_Tick;
+            _timer.Tick += Timer_Tick;
+            _timer.Start();
+            await RefreshDesktopStateAsync();
+            return;
+        }
         if (!_shown)
             _engine.AddView();
         _shown = true;
@@ -138,7 +175,8 @@ public partial class SpotifyLibraryView : UserControl
         if (!_shown)
             return;
         _shown = false;
-        _engine.RemoveView();
+        if (!_desktopMode)
+            _engine.RemoveView();
         _timer.Interval = TimeSpan.FromSeconds(5);
         _ = Task.Run(CollectQuietly);
     }
@@ -153,7 +191,7 @@ public partial class SpotifyLibraryView : UserControl
         _timer.Stop();
         _timer.Tick -= Timer_Tick;
         Hide();
-        if (!_engine.HasViews)
+        if (!_desktopMode && !_engine.HasViews)
             _engine.Shutdown();
     }
 
@@ -222,6 +260,11 @@ public partial class SpotifyLibraryView : UserControl
 
     private async Task RefreshStateAsync()
     {
+        if (_desktopMode)
+        {
+            await RefreshDesktopStateAsync();
+            return;
+        }
         SpotifyState? state = await _engine.GetStateAsync();
         if (state == null)
             return;
@@ -269,8 +312,84 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
+    private async Task RefreshDesktopStateAsync()
+    {
+        SpotifyDesktopTrack? track = await SpotifyDesktopSession.ReadAsync(_lastTitle);
+        if (track == null)
+        {
+            _lastTitle = null;
+            _isPlaying = false;
+            NowTitle.Text = string.Empty;
+            NowArtist.Text = string.Empty;
+            PositionText.Text = string.Empty;
+            DurationText.Text = string.Empty;
+            NowImage.Source = null;
+            PlayPause.Icon = SymbolRegular.Play24;
+            PlayPause.IsEnabled = false;
+            PreviousButton.IsEnabled = false;
+            NextButton.IsEnabled = false;
+            ShuffleButton.IsEnabled = false;
+            RepeatButton.IsEnabled = false;
+            SeekSlider.IsEnabled = false;
+            VolumeSlider.IsEnabled = false;
+            return;
+        }
+
+        _lastTitle = track.Title;
+        _isPlaying = track.Playing;
+        NowTitle.Text = track.Title;
+        NowArtist.Text = track.Artist;
+        PositionText.Text = FormatTime(track.Position);
+        DurationText.Text = FormatTime(track.Duration);
+        PlayPause.Icon = track.Playing ? SymbolRegular.Pause24 : SymbolRegular.Play24;
+        PlayPause.IsEnabled = track.CanControl;
+        PreviousButton.IsEnabled = track.CanControl && track.CanGoPrevious;
+        NextButton.IsEnabled = track.CanControl && track.CanGoNext;
+        ShuffleButton.IsEnabled = track.CanSetShuffle;
+        RepeatButton.IsEnabled = track.CanSetLoopStatus;
+        SeekSlider.IsEnabled = track.CanSeek && track.Duration > TimeSpan.Zero;
+        VolumeSlider.IsEnabled = track.CanSetVolume;
+        if (!SeekSlider.IsMouseCaptureWithin)
+            SeekSlider.Value = track.Duration > TimeSpan.Zero ? Math.Clamp(track.Position.TotalSeconds / track.Duration.TotalSeconds, 0, 1) : 0;
+        if (!VolumeSlider.IsMouseCaptureWithin)
+            VolumeSlider.Value = Math.Clamp(track.Volume, 0, 1);
+        ShuffleButton.Appearance = track.Shuffle ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Transparent;
+        RepeatButton.Appearance = track.LoopStatus == "None" ? Wpf.Ui.Common.ControlAppearance.Transparent : Wpf.Ui.Common.ControlAppearance.Primary;
+        RepeatButton.Icon = track.LoopStatus == "Track" ? SymbolRegular.ArrowRepeat124 : SymbolRegular.ArrowRepeatAll24;
+        if (track.Cover != null)
+            NowImage.Source = LoadSpotifyCover(track.Cover);
+    }
+
+    private static string FormatTime(TimeSpan value) =>
+        value < TimeSpan.Zero ? "" : value.ToString(value.TotalHours >= 1 ? @"h\:mm\:ss" : @"m\:ss");
+
+    private static BitmapImage? LoadSpotifyCover(byte[] bytes)
+    {
+        try
+        {
+            BitmapImage image = new();
+            using MemoryStream stream = new(bytes);
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = 160;
+            image.StreamSource = stream;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch (Exception ex) when (ex is NotSupportedException or IOException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
+
     private async void SignIn_Click(object sender, RoutedEventArgs e)
     {
+        if (_desktopMode)
+        {
+            Utilities.OpenWebLink("https://open.spotify.com/");
+            return;
+        }
         SpotifySignInDialog dialog = new();
         if (dialog.ShowOwnedDialog() != true)
             return;
@@ -283,6 +402,11 @@ public partial class SpotifyLibraryView : UserControl
     {
         if (e.Key != Key.Enter || string.IsNullOrWhiteSpace(SearchBox.Text))
             return;
+        if (_desktopMode)
+        {
+            Utilities.OpenWebLink("https://open.spotify.com/search/" + Uri.EscapeDataString(SearchBox.Text.Trim()));
+            return;
+        }
         Loading.Visibility = Visibility.Visible;
         _inTrackList = false;
         OpenHeader.Visibility = Visibility.Collapsed;
@@ -343,6 +467,11 @@ public partial class SpotifyLibraryView : UserControl
 
     private async void Queue_Click(object sender, RoutedEventArgs e)
     {
+        if (_desktopMode)
+        {
+            Utilities.OpenWebLink("https://open.spotify.com/queue");
+            return;
+        }
         _opened = null;
         await ShowTracksAsync(Voidstrap.Resources.Strings.Ui_Spotify_Queue, _engine.GetQueueAsync(), false);
     }
@@ -357,17 +486,35 @@ public partial class SpotifyLibraryView : UserControl
     private async void SeekSlider_MouseUp(object sender, MouseButtonEventArgs e)
     {
         await Dispatcher.Yield(DispatcherPriority.Input);
+        if (_desktopMode)
+        {
+            SpotifyDesktopTrack? track = await SpotifyDesktopSession.ReadAsync(_lastTitle);
+            if (track != null)
+                await SpotifyDesktopSession.SeekAsync(SeekSlider.Value, track.Duration);
+            return;
+        }
         await _engine.SeekAsync(SeekSlider.Value);
     }
 
     private async void VolumeSlider_MouseUp(object sender, MouseButtonEventArgs e)
     {
         await Dispatcher.Yield(DispatcherPriority.Input);
+        if (_desktopMode)
+        {
+            await SpotifyDesktopSession.SetVolumeAsync(VolumeSlider.Value);
+            return;
+        }
         await _engine.SetVolumeAsync(VolumeSlider.Value);
     }
 
     private async void Shuffle_Click(object sender, RoutedEventArgs e)
     {
+        if (_desktopMode)
+        {
+            await SpotifyDesktopSession.ToggleShuffleAsync();
+            await RefreshDesktopStateAsync();
+            return;
+        }
         await _engine.ToggleShuffleAsync();
         await Task.Delay(300);
         await RefreshStateAsync();
@@ -375,6 +522,11 @@ public partial class SpotifyLibraryView : UserControl
 
     private async void Like_Click(object sender, RoutedEventArgs e)
     {
+        if (_desktopMode)
+        {
+            Utilities.OpenWebLink("https://open.spotify.com/collection/tracks");
+            return;
+        }
         await _engine.ToggleLikeAsync();
         await Task.Delay(300);
         await RefreshStateAsync();
@@ -384,6 +536,27 @@ public partial class SpotifyLibraryView : UserControl
     {
         if (sender is FrameworkElement { Tag: string control })
         {
+            if (_desktopMode)
+            {
+                switch (control)
+                {
+                    case "control-button-playpause":
+                        await SpotifyDesktopSession.ToggleAsync();
+                        break;
+                    case "control-button-skip-back":
+                        await SpotifyDesktopSession.SkipAsync(false);
+                        break;
+                    case "control-button-skip-forward":
+                        await SpotifyDesktopSession.SkipAsync(true);
+                        break;
+                    case "control-button-repeat":
+                        await SpotifyDesktopSession.ToggleRepeatAsync();
+                        break;
+                }
+                await Task.Delay(250);
+                await RefreshDesktopStateAsync();
+                return;
+            }
             if (control == "control-button-playpause")
                 ExpectPlaybackToggle();
             await _engine.PressAsync(control);

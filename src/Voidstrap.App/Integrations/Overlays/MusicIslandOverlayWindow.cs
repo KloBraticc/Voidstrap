@@ -89,6 +89,11 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     public static void Reconcile()
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+        {
+            CloseAll();
+            return;
+        }
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
             return;

@@ -23,6 +23,8 @@ public static class PlatformFeatureVisibility
 
     public static Visibility WindowsIntegration { get; } = Voidstrap.Utility.Platform.IsWindows ? Visibility.Visible : Visibility.Collapsed;
 
+    public static Visibility WindowsAndLinuxIntegration { get; } = Voidstrap.Utility.Platform.IsMacOS ? Visibility.Collapsed : Visibility.Visible;
+
     public static Visibility NetworkMtu { get; } = Voidstrap.Utility.Platform.IsWindows ? Visibility.Visible : Visibility.Collapsed;
 
     public static Visibility DesktopBackdrop { get; } =

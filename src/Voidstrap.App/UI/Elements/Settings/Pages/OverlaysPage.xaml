@@ -27,7 +27,7 @@
           </Grid>
         </HeaderedContentControl.Header>
         <StackPanel>
-          <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}">
+          <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding SessionDockSpotify, Mode=TwoWay}" />
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSounds}" IsEnabled="{Binding SessionDockEnabled}">
@@ -64,7 +64,7 @@
         </StackPanel>
       </ui:CardExpander>
 
-      <ui:CardExpander Margin="0,8,0,0" IsExpanded="{Binding MusicIslandOverlay, Mode=OneWay}">
+      <ui:CardExpander Margin="0,8,0,0" IsExpanded="{Binding MusicIslandOverlay, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
         <HeaderedContentControl.Header>
           <Grid>
             <Grid.ColumnDefinitions>

@@ -2804,6 +2804,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private async void TopNavSpotify_Click(object sender, RoutedEventArgs e)
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return;
         PagesMenuPopup.IsOpen = false;
         if (Voidstrap.Utility.Platform.UsesPortableUi)
         {
@@ -2840,7 +2842,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void StartSpotifyDesktopWatch()
     {
         _spotifyDesktopTimer.Tick -= SpotifyDesktopTimer_Tick;
-        if (Voidstrap.Utility.Platform.UsesPortableUi || !App.Settings.Prop.SpotifyMiniPlayer)
+        if (Voidstrap.Utility.Platform.IsMacOS || (!Voidstrap.Utility.Platform.UsesLinuxHost && (Voidstrap.Utility.Platform.UsesPortableUi || !App.Settings.Prop.SpotifyMiniPlayer)))
         {
             _spotifyDesktopTimer.Stop();
             return;
@@ -2851,6 +2853,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private async void SpotifyDesktopTimer_Tick(object? sender, EventArgs e)
     {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+        {
+            _spotifyDesktopTimer.Stop();
+            UpdateSpotifyMini();
+            return;
+        }
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && !App.Settings.Prop.SpotifyMiniPlayer)
+        {
+            _spotifyShowingDesktop = false;
+            _spotifyDesktopTitle = null;
+            _spotifyHasTrack = false;
+            UpdateSpotifyMini();
+            return;
+        }
         if (_spotifyDesktopPolling || (_spotifyHasTrack && !_spotifyShowingDesktop))
             return;
         _spotifyDesktopPolling = true;
@@ -2924,7 +2940,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void UpdateSpotifyMini()
     {
-        SpotifyMini.Visibility = App.Settings.Prop.SpotifyMiniPlayer && _spotifyHasTrack ? Visibility.Visible : Visibility.Collapsed;
+        SpotifyMini.Visibility = !Voidstrap.Utility.Platform.IsMacOS && App.Settings.Prop.SpotifyMiniPlayer && _spotifyHasTrack ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void SpotifyMini_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -3058,7 +3074,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void SetFriendsBadge(int count)
     {
-        FriendsBadgeText.Text = count > 99 ? "99+" : count.ToString(CultureInfo.CurrentCulture);
+        FriendsBadgeText.Text = count > 99 ? "99+" : count.ToString(CultureInfo.InvariantCulture);
         FriendsBadge.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -7129,7 +7145,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         unread = Math.Clamp(unread, 0, 100);
         bool changed = _notificationUnread != unread;
         _notificationUnread = unread;
-        NotificationsBadgeText.Text = unread > 99 ? "99+" : unread.ToString();
+        NotificationsBadgeText.Text = unread > 99 ? "99+" : unread.ToString(CultureInfo.InvariantCulture);
         NotificationsBadge.Visibility = unread > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (unread > 0 && changed)
         {

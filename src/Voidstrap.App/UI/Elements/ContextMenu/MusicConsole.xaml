@@ -181,7 +181,7 @@
             <TextBlock Margin="0,10,0,0" FontSize="12" Opacity="0.55" Text="{resources:Loc Ui_Misc2_BandsAreInHz0DB}" />
           </StackPanel>
         </TabItem>
-        <TabItem Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+        <TabItem Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
           <TabItem.Header>
             <StackPanel Orientation="Horizontal">
               <Viewbox Margin="0,0,6,0" VerticalAlignment="Center" Width="16" Height="16">
