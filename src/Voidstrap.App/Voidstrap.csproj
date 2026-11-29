@@ -239,7 +239,7 @@
 		<PackageReference Include="Vortice.MediaFoundation" Version="3.8.3" />
 		<PackageReference Include="WpfAnimatedGif" Version="2.0.2" />
 		<PackageReference Include="Openize.Drako" Version="26.2.0" />
-		<PackageReference Include="ZstdSharp.Port" Version="0.8.8" />
+		<PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
 		<!-- <PackageReference Include="YoutubeExplode" Version="6.5.5" />
 		<PackageReference Include="YoutubeExplode.Converter" Version="6.5.5" /> -->
 	</ItemGroup>
