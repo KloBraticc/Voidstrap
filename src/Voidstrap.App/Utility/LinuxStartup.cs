@@ -51,6 +51,10 @@ internal static partial class LinuxStartup
 
     private const int MaximumArenaParameter = -8;
 
+    private const int TrimThresholdParameter = -1;
+
+    private const int MmapThresholdParameter = -3;
+
     [LibraryImport("libc", EntryPoint = "mallopt")]
     private static partial int MallOpt(int parameter, int value);
 
@@ -105,11 +109,16 @@ internal static partial class LinuxStartup
     [ModuleInitializer]
     internal static void Initialize()
     {
-        if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("MALLOC_ARENA_MAX") is null)
+        if (OperatingSystem.IsLinux())
         {
             try
             {
-                _ = MallOpt(MaximumArenaParameter, 1);
+                if (Environment.GetEnvironmentVariable("MALLOC_ARENA_MAX") is null)
+                    _ = MallOpt(MaximumArenaParameter, 1);
+                if (Environment.GetEnvironmentVariable("MALLOC_TRIM_THRESHOLD_") is null)
+                    _ = MallOpt(TrimThresholdParameter, 0);
+                if (Environment.GetEnvironmentVariable("MALLOC_MMAP_THRESHOLD_") is null)
+                    _ = MallOpt(MmapThresholdParameter, 65536);
             }
             catch (Exception ex) when (ex is EntryPointNotFoundException or DllNotFoundException) { }
         }

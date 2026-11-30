@@ -327,7 +327,11 @@ case "$FORMAT" in
 APPDIR="$(dirname "$(readlink -f "$0")")"
 BUNDLED="$APPDIR/usr/lib/bundled"
 MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-1}"
+MALLOC_TRIM_THRESHOLD_="${MALLOC_TRIM_THRESHOLD_:-0}"
+MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-65536}"
 export MALLOC_ARENA_MAX
+export MALLOC_TRIM_THRESHOLD_
+export MALLOC_MMAP_THRESHOLD_
 
 # The bundled libraries only fill in what a machine never installed. A library the
 # host already provides has to keep winning, because host components such as cairo
