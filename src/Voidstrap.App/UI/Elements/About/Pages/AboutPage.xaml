@@ -190,7 +190,7 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <controls:Expander Grid.Column="0" Margin="0,0,4,0" HeaderIcon="Code24" HeaderText="{resources:Loc Menu_About_Contributors_Code}" IsExpanded="False" ui:ExpanderMotion.UseLinuxAnimationClock="False">
+      <controls:Expander Grid.Column="0" Margin="0,0,4,0" HeaderIcon="Code24" HeaderText="{resources:Loc Menu_About_Contributors_Code}" IsExpanded="False">
         <StackPanel>
           <controls:MarkdownTextBlock MarkdownText="[Bratic](https://github.com/KloBraticc)" />
           <controls:MarkdownTextBlock MarkdownText="[Luci](https://github.com/Luc6i)" />
@@ -214,7 +214,7 @@
           <controls:MarkdownTextBlock MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
         </StackPanel>
       </controls:Expander>
-      <controls:Expander Grid.Column="1" Margin="4,0,4,0" HeaderIcon="AppsAddIn28" HeaderText="{resources:Loc Menu_About_Contributors_FeatureIdeas}" IsExpanded="False" ui:ExpanderMotion.UseLinuxAnimationClock="False">
+      <controls:Expander Grid.Column="1" Margin="4,0,4,0" HeaderIcon="AppsAddIn28" HeaderText="{resources:Loc Menu_About_Contributors_FeatureIdeas}" IsExpanded="False">
         <StackPanel>
           <controls:MarkdownTextBlock MarkdownText="NoRam" />
           <controls:MarkdownTextBlock MarkdownText="Levent" />
@@ -245,7 +245,7 @@
           <controls:MarkdownTextBlock MarkdownText="[Luximoz](https://github.com/Luximoz)" />
         </StackPanel>
       </controls:Expander>
-      <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="Heart16" HeaderText="{resources:Loc Menu_About_Contributors_SpecialThanks}" IsExpanded="False" ui:ExpanderMotion.UseLinuxAnimationClock="False">
+      <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="Heart16" HeaderText="{resources:Loc Menu_About_Contributors_SpecialThanks}" IsExpanded="False">
         <StackPanel>
           <controls:MarkdownTextBlock MarkdownText="[Fishstrap](https://github.com/returnrqt/)" />
           <controls:MarkdownTextBlock MarkdownText="[Corestrap](https://github.com/selvoxel/corestrap)" />

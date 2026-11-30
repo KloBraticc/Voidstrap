@@ -52,6 +52,7 @@ internal static class PortableDropdowns
             Expression.Assign(host, native),
             Expression.Call(typeof(PortableDropdowns), nameof(TrackPopup), null, target, Expression.Convert(host, typeof(object))),
             Expression.Call(typeof(LinuxPointerHitTest), nameof(LinuxPointerHitTest.ReleasePopupSource), null, Expression.Convert(source, typeof(object))),
+            Expression.Call(typeof(PortablePopupAnimations), nameof(PortablePopupAnimations.TrackPopupSource), null, Expression.Convert(source, typeof(object))),
             host);
         factory.SetValue(null, Expression.Lambda(factory.PropertyType, body, arguments).Compile());
     }

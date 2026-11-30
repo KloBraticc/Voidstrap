@@ -22,7 +22,6 @@ public class LoadingShimmer : Border
     );
 
     private static readonly Duration SweepDuration = new Duration(TimeSpan.FromMilliseconds(1300));
-    private static readonly Duration PulseDuration = new Duration(TimeSpan.FromMilliseconds(900));
 
     private readonly Border _sweep = new Border { IsHitTestVisible = false };
     private TranslateTransform? _sweepTransform;
@@ -77,10 +76,7 @@ public class LoadingShimmer : Border
         _running = true;
         try
         {
-            if (OperatingSystem.IsWindows())
-                StartSweep();
-            else
-                StartPulse();
+            StartSweep();
         }
         catch
         {
@@ -107,18 +103,6 @@ public class LoadingShimmer : Border
         DoubleAnimation sweep = new DoubleAnimation(-1, 1, SweepDuration) { RepeatBehavior = RepeatBehavior.Forever };
         Timeline.SetDesiredFrameRate(sweep, 30);
         _sweepTransform.BeginAnimation(TranslateTransform.XProperty, sweep);
-    }
-
-    private void StartPulse()
-    {
-        DoubleAnimation pulse = new DoubleAnimation(1, 0.45, PulseDuration)
-        {
-            AutoReverse = true,
-            RepeatBehavior = RepeatBehavior.Forever,
-            EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
-        };
-        Timeline.SetDesiredFrameRate(pulse, 30);
-        BeginAnimation(OpacityProperty, pulse);
     }
 
     private void Stop()

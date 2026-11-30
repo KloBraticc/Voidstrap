@@ -1154,6 +1154,12 @@ public partial class App : Application
             TryStartup("Install location repair", () => InstallLocationResolver.Repair(Paths.Base));
         }
         TryStartup("Render acceleration", Voidstrap.Utility.RenderAcceleration.ApplyProcess);
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+        {
+            TryStartup("Portable animation parity", LinuxAnimationParity.Apply);
+            TryStartup("Portable animation frames", MacAnimationPump.Install);
+            TryStartup("Portable popup animations", PortablePopupAnimations.Install);
+        }
         TryStartup("Roblox app storage", () => Voidstrap.Integrations.RobloxAppStorage.Apply());
         TryStartup("Roblox global settings repair", () => GlobalSettings.RepairFile());
         if (!LaunchSettings.WatcherFlag.Active)
@@ -1169,12 +1175,16 @@ public partial class App : Application
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
                 TryStartup("Linux animation parity", LinuxAnimationParity.Apply);
+                TryStartup("Portable animation frames", MacAnimationPump.Install);
+                TryStartup("Portable popup animations", PortablePopupAnimations.Install);
                 TryStartup("Linux screen metrics", LinuxScreenMetrics.Apply);
                 TryStartup("Linux window state", LinuxWindowState.Install);
             }
             else if (Voidstrap.Utility.Platform.IsMacOS)
             {
                 TryStartup("macOS animation parity", LinuxAnimationParity.Apply);
+                TryStartup("Portable animation frames", MacAnimationPump.Install);
+                TryStartup("Portable popup animations", PortablePopupAnimations.Install);
             }
             InitializeWatcherServices();
             InitializeLanguage();
@@ -1887,6 +1897,8 @@ public partial class App : Application
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             TryStartup("Linux animation parity", LinuxAnimationParity.Apply);
+            TryStartup("Linux animation frames", MacAnimationPump.Install);
+            TryStartup("Portable popup animations", PortablePopupAnimations.Install);
             TryStartup("Linux screen metrics", LinuxScreenMetrics.Apply);
             TryStartup("Linux window state", LinuxWindowState.Install);
             TryStartup(
@@ -1913,6 +1925,7 @@ public partial class App : Application
         {
             TryStartup("macOS animation parity", LinuxAnimationParity.Apply);
             TryStartup("macOS animation frames", MacAnimationPump.Install);
+            TryStartup("Portable popup animations", PortablePopupAnimations.Install);
             TryStartup("macOS Dock presence", MacDockPresence.Install);
             TryStartup(
                 "Render loop warm up",

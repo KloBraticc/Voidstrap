@@ -130,6 +130,7 @@ internal static class WindowAudit
 
         AuditTransitions();
 #if CROSSPLAT
+        AuditAnimationParity();
 		AuditTabPillPresentation();
 #endif
         AuditScrolling();
@@ -2074,6 +2075,389 @@ internal static class WindowAudit
             Pump(40);
         }
     }
+
+#if CROSSPLAT
+    private static void AuditAnimationParity()
+    {
+        if (!Voidstrap.Utility.Platform.UsesPortableUi)
+            return;
+
+        Emit("animation parity audit:");
+        Window? probe = null;
+        try
+        {
+            bool tierOk = Voidstrap.Utility.RenderAcceleration.RendersInSoftware || (RenderCapability.Tier >> 16) >= 2;
+            bool flagsOk =
+                SystemParameters.ClientAreaAnimation
+                && SystemParameters.UIEffects
+                && SystemParameters.MenuAnimation
+                && SystemParameters.MenuFade
+                && SystemParameters.ComboBoxAnimation
+                && SystemParameters.ToolTipAnimation
+                && SystemParameters.ToolTipFade
+                && SystemParameters.SelectionFade
+                && SystemParameters.HotTracking
+                && SystemParameters.DropShadow
+                && SystemParameters.ListBoxSmoothScrolling
+                && SystemParameters.MinimizeAnimation
+                && SystemParameters.CursorShadow
+                && SystemParameters.StylusHotTracking;
+
+            Type? mediaContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
+            object? mediaContext = mediaContextType?
+                .GetMethod("From", BindingFlags.NonPublic | BindingFlags.Static, null, [typeof(Dispatcher)], null)?
+                .Invoke(null, [Dispatcher.CurrentDispatcher]);
+            object? timeDelayObj = mediaContextType?
+                .GetField("_timeDelay", BindingFlags.NonPublic | BindingFlags.Instance)?
+                .GetValue(mediaContext);
+            bool delayOk = timeDelayObj is TimeSpan td && td <= TimeSpan.FromMilliseconds(16);
+
+            bool envPassed = tierOk && flagsOk && delayOk;
+            Emit(
+                envPassed
+                    ? $"  parity environment: PASS, tier {RenderCapability.Tier >> 16}, all 14 animation flags true, tick delay {timeDelayObj}"
+                    : $"  parity environment: FAIL, tier {RenderCapability.Tier >> 16} (ok {tierOk}), flags {flagsOk}, delay {timeDelayObj}"
+            );
+
+            System.Windows.Controls.Border fadeTarget = new()
+            {
+                Width = 140,
+                Height = 40,
+                Background = new SolidColorBrush(Color.FromRgb(0x30, 0x80, 0xE0)),
+                Opacity = 0,
+            };
+            System.Windows.Controls.CheckBox checkBox = new()
+            {
+                Content = "Check motion",
+                IsChecked = false,
+            };
+            Voidstrap.UI.Elements.Controls.LoadingShimmer shimmer = new()
+            {
+                Width = 140,
+                Height = 24,
+                IsActive = false,
+            };
+            System.Windows.Controls.StackPanel root = new();
+            root.Children.Add(fadeTarget);
+            root.Children.Add(checkBox);
+            root.Children.Add(shimmer);
+
+            probe = new Window
+            {
+                Width = 360,
+                Height = 320,
+                Content = root,
+                ShowInTaskbar = false,
+                WindowStyle = WindowStyle.None,
+            };
+            probe.Show();
+            Pump(250);
+
+            System.Windows.Media.ProGPU.ProGpuWpfWindowHost? host = null;
+            System.Diagnostics.Stopwatch warmup = System.Diagnostics.Stopwatch.StartNew();
+            while (
+                warmup.ElapsedMilliseconds < 4000
+                && (host?.HasPresentedFrame != true || !fadeTarget.IsLoaded || UI.LinuxWindowReveal.IsPending(probe))
+            )
+            {
+                if (host is null)
+                    System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(probe, out host);
+                if (host?.HasPresentedFrame != true)
+                    fadeTarget.InvalidateVisual();
+                PumpPortableHost(host, 16);
+            }
+            bool loopWarm = false;
+            Wpf.Ui.Animations.RenderReady.Run(fadeTarget, () => loopWarm = true);
+            System.Diagnostics.Stopwatch warmLoopWatch = System.Diagnostics.Stopwatch.StartNew();
+            while (!loopWarm && warmLoopWatch.ElapsedMilliseconds < 3000)
+                PumpPortableHost(host, 16);
+            PumpPortableHost(host, 80);
+
+            long presentedBefore = host?.PresentedFrameCount ?? 0;
+            fadeTarget.BeginAnimation(
+                UIElement.OpacityProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(240))
+            );
+            HashSet<int> fadeValues = new();
+            for (int i = 0; i < 24; i++)
+            {
+                PumpPortableHost(host, 10);
+                fadeValues.Add((int)Math.Round(fadeTarget.Opacity * 100d));
+            }
+            long fadePresented = (host?.PresentedFrameCount ?? presentedBefore) - presentedBefore;
+            PumpPortableHost(host, 120);
+            fadeTarget.BeginAnimation(UIElement.OpacityProperty, null);
+            fadeTarget.Opacity = 1;
+            PumpPortableHost(host, 80);
+            long idleBefore = host?.PresentedFrameCount ?? 0;
+            PumpPortableHost(host, 140);
+            long idlePresented = (host?.PresentedFrameCount ?? idleBefore) - idleBefore;
+            bool fadePassed = fadeValues.Count >= 5 && fadePresented >= 5 && idlePresented == 0;
+            Emit(
+                fadePassed
+                    ? $"  self driven opacity fade: PASS, {fadeValues.Count} distinct values across {fadePresented} frames, idle {idlePresented}"
+                    : $"  self driven opacity fade: FAIL, values {fadeValues.Count}, frames {fadePresented}, idle {idlePresented}"
+            );
+
+            SolidColorBrush colorBrush = new(Colors.Red);
+            fadeTarget.Background = colorBrush;
+            long colorBefore = host?.PresentedFrameCount ?? 0;
+            colorBrush.BeginAnimation(
+                SolidColorBrush.ColorProperty,
+                new System.Windows.Media.Animation.ColorAnimation(Colors.Red, Colors.Blue, TimeSpan.FromMilliseconds(220))
+            );
+            HashSet<int> colorValues = new();
+            for (int i = 0; i < 22; i++)
+            {
+                PumpPortableHost(host, 10);
+                colorValues.Add((colorBrush.Color.R << 8) | colorBrush.Color.B);
+            }
+            long colorPresented = (host?.PresentedFrameCount ?? colorBefore) - colorBefore;
+            colorBrush.BeginAnimation(SolidColorBrush.ColorProperty, null);
+            bool colorPassed = colorValues.Count >= 4 && colorPresented >= 4;
+            Emit(
+                colorPassed
+                    ? $"  color animation: PASS, {colorValues.Count} distinct colors across {colorPresented} frames"
+                    : $"  color animation: FAIL, colors {colorValues.Count}, frames {colorPresented}"
+            );
+
+            checkBox.ApplyTemplate();
+            System.Windows.Shapes.Path? checkGlyph = checkBox.Template?.FindName("CheckGlyph", checkBox) as System.Windows.Shapes.Path;
+            bool checkAnimated = false;
+            HashSet<int> dashOffsets = new();
+            checkBox.IsChecked = true;
+            for (int i = 0; i < 24; i++)
+            {
+                PumpPortableHost(host, 10);
+                if (checkGlyph is not null)
+                {
+                    checkAnimated |= checkGlyph.HasAnimatedProperties;
+                    dashOffsets.Add((int)Math.Round(checkGlyph.StrokeDashOffset * 10d));
+                }
+            }
+            PumpPortableHost(host, 120);
+            checkBox.IsChecked = false;
+            for (int i = 0; i < 8; i++)
+            {
+                PumpPortableHost(host, 10);
+                if (checkGlyph is not null)
+                {
+                    checkAnimated |= checkGlyph.HasAnimatedProperties;
+                    dashOffsets.Add((int)Math.Round(checkGlyph.StrokeDashOffset * 10d));
+                }
+            }
+            bool checkPassed = checkGlyph is not null && checkAnimated && dashOffsets.Count >= 3;
+            Emit(
+                checkPassed
+                    ? $"  checkbox stroke motion: PASS, {dashOffsets.Count} dash offset samples"
+                    : $"  checkbox stroke motion: FAIL, glyph {checkGlyph != null}, animated {checkAnimated}, samples {dashOffsets.Count}"
+            );
+
+            shimmer.IsActive = true;
+            PumpPortableHost(host, 30);
+            System.Windows.Controls.Border? sweepBorder = VisualTreeHelper.GetChildrenCount(shimmer) > 0
+                ? VisualTreeHelper.GetChild(shimmer, 0) as System.Windows.Controls.Border
+                : null;
+            TranslateTransform? sweepTransform = (sweepBorder?.Background as LinearGradientBrush)?.RelativeTransform as TranslateTransform;
+            HashSet<int> shimmerX = new();
+            for (int i = 0; i < 25; i++)
+            {
+                PumpPortableHost(host, 12);
+                if (sweepTransform is not null)
+                    shimmerX.Add((int)Math.Round(sweepTransform.X * 100d));
+            }
+            shimmer.IsActive = false;
+            bool shimmerPassed = sweepTransform is not null && shimmerX.Count >= 4;
+            Emit(
+                shimmerPassed
+                    ? $"  loading shimmer sweep: PASS, {shimmerX.Count} sweep positions"
+                    : $"  loading shimmer sweep: FAIL, transform {sweepTransform != null}, samples {shimmerX.Count}"
+            );
+
+            System.Windows.Controls.Border fadePopupChild = new()
+            {
+                Width = 120,
+                Height = 60,
+                Background = System.Windows.Media.Brushes.SlateGray,
+            };
+            System.Windows.Controls.Primitives.Popup fadePopup = new()
+            {
+                PlacementTarget = root,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                AllowsTransparency = true,
+                StaysOpen = true,
+                PopupAnimation = System.Windows.Controls.Primitives.PopupAnimation.Fade,
+                Child = fadePopupChild,
+            };
+            root.Children.Add(fadePopup);
+            fadePopup.IsOpen = true;
+            FieldInfo? popupRootField = typeof(System.Windows.Controls.Primitives.Popup).GetField(
+                "_popupRoot",
+                BindingFlags.Instance | BindingFlags.NonPublic
+            );
+            FrameworkElement? fadePopupRoot = popupRootField?.GetValue(fadePopup) as FrameworkElement;
+            bool popupFadeAnimated = false;
+            HashSet<int> popupFadeOpacities = new();
+            double minPopupFadeOpacity = 1d;
+            double maxPopupFadeOpacity = 0d;
+            for (int i = 0; i < 45; i++)
+            {
+                PumpPortableHost(host, 12);
+                fadePopupRoot ??= popupRootField?.GetValue(fadePopup) as FrameworkElement;
+                if (fadePopupRoot is not null)
+                {
+                    popupFadeAnimated |= fadePopupRoot.HasAnimatedProperties;
+                    double op = fadePopupRoot.Opacity;
+                    if (op < minPopupFadeOpacity)
+                        minPopupFadeOpacity = op;
+                    if (op > maxPopupFadeOpacity)
+                        maxPopupFadeOpacity = op;
+                    popupFadeOpacities.Add((int)Math.Round(op * 100d));
+                    if (popupFadeOpacities.Count >= 4 && minPopupFadeOpacity < 0.9 && maxPopupFadeOpacity >= 0.99)
+                        break;
+                }
+            }
+            fadePopup.IsOpen = false;
+            PumpPortableHost(host, 40);
+
+            System.Windows.Controls.ContextMenu menu = new();
+            menu.Items.Add(new System.Windows.Controls.MenuItem { Header = "Item one" });
+            menu.Items.Add(new System.Windows.Controls.MenuItem { Header = "Item two" });
+            menu.PlacementTarget = root;
+            menu.IsOpen = true;
+            PumpPortableHost(host, 20);
+            System.Windows.Controls.Primitives.Popup? menuPopup = menu.Parent as System.Windows.Controls.Primitives.Popup;
+            FrameworkElement? menuRoot = menuPopup is not null ? popupRootField?.GetValue(menuPopup) as FrameworkElement : null;
+            FrameworkElement? menuDecorator = menuRoot?.GetType()
+                .GetField("_adornerDecorator", BindingFlags.Instance | BindingFlags.NonPublic)?
+                .GetValue(menuRoot) as FrameworkElement;
+            bool menuAnimated =
+                (menuRoot?.HasAnimatedProperties ?? false)
+                || (menuDecorator?.RenderTransform is TranslateTransform tt && (tt.HasAnimatedProperties || Math.Abs(tt.Y) > 0.1));
+            for (int i = 0; i < 12; i++)
+            {
+                PumpPortableHost(host, 10);
+                menuRoot ??= menuPopup is not null ? popupRootField?.GetValue(menuPopup) as FrameworkElement : null;
+                menuDecorator ??= menuRoot?.GetType()
+                    .GetField("_adornerDecorator", BindingFlags.Instance | BindingFlags.NonPublic)?
+                    .GetValue(menuRoot) as FrameworkElement;
+                if (menuRoot is not null)
+                    menuAnimated |= menuRoot.HasAnimatedProperties;
+                if (menuDecorator?.RenderTransform is TranslateTransform mtt)
+                    menuAnimated |= mtt.HasAnimatedProperties;
+            }
+            menu.IsOpen = false;
+            PumpPortableHost(host, 40);
+            bool popupAnimPassed = popupFadeAnimated && popupFadeOpacities.Count >= 3 && menuAnimated;
+            Emit(
+                popupAnimPassed
+                    ? $"  popup open animations: PASS, fade samples {popupFadeOpacities.Count}, menu animated {menuAnimated}"
+                    : $"  popup open animations: FAIL, fadeAnimated {popupFadeAnimated}, fadeSamples {popupFadeOpacities.Count}, menuAnimated {menuAnimated}"
+            );
+
+            System.Windows.Controls.Border revealChild = new()
+            {
+                Width = 140,
+                Height = 90,
+                Background = System.Windows.Media.Brushes.SteelBlue,
+            };
+            System.Windows.Controls.Primitives.Popup revealPopup = new()
+            {
+                PlacementTarget = root,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                AllowsTransparency = true,
+                StaysOpen = true,
+                Child = revealChild,
+            };
+            root.Children.Add(revealPopup);
+            revealPopup.SetBinding(
+                System.Windows.Controls.Primitives.Popup.IsOpenProperty,
+                new System.Windows.Data.Binding
+                {
+                    Source = revealPopup,
+                    Path = new PropertyPath(Wpf.Ui.Controls.PopupReveal.EffectiveIsOpenProperty),
+                    Mode = System.Windows.Data.BindingMode.OneWay,
+                }
+            );
+            Wpf.Ui.Controls.PopupReveal.SetFromHeight(revealChild, 0d);
+            Wpf.Ui.Controls.PopupReveal.SetFadeDuration(revealChild, new Duration(TimeSpan.FromMilliseconds(220)));
+            Wpf.Ui.Controls.PopupReveal.SetDuration(revealChild, new Duration(TimeSpan.FromMilliseconds(220)));
+            System.Diagnostics.Stopwatch revealWatch = System.Diagnostics.Stopwatch.StartNew();
+            int revealRenderFrames = 0;
+            long lastFrameMs = -1;
+            long maxGapMs = 0;
+            HashSet<int> revealOpacities = new();
+            List<int> revealTransitions = new();
+            double minRevealOpacity = 1d;
+            double maxRevealOpacity = 0d;
+            bool revealAnimated = false;
+            bool revealClipSeen = false;
+            bool revealOpenSeen = false;
+            void SampleReveal()
+            {
+                revealOpenSeen |= revealPopup.IsOpen;
+                revealClipSeen |= revealChild.Clip is not null;
+                revealAnimated |= revealChild.HasAnimatedProperties;
+                double op = revealChild.Opacity;
+                if (op < minRevealOpacity)
+                    minRevealOpacity = op;
+                if (op > maxRevealOpacity)
+                    maxRevealOpacity = op;
+                int pct = (int)Math.Round(op * 100d);
+                revealOpacities.Add(pct);
+                if (revealTransitions.Count == 0 || revealTransitions[^1] != pct)
+                    revealTransitions.Add(pct);
+            }
+            EventHandler onRevealRender = (_, _) =>
+            {
+                revealRenderFrames++;
+                long nowMs = revealWatch.ElapsedMilliseconds;
+                if (lastFrameMs >= 0)
+                    maxGapMs = Math.Max(maxGapMs, nowMs - lastFrameMs);
+                lastFrameMs = nowMs;
+                SampleReveal();
+            };
+            CompositionTarget.Rendering += onRevealRender;
+            try
+            {
+                Wpf.Ui.Controls.PopupReveal.SetCloseTarget(revealPopup, true);
+                for (int i = 0; i < 45; i++)
+                {
+                    PumpPortableHost(host, 12);
+                    SampleReveal();
+                    if (revealOpacities.Count >= 4 && revealRenderFrames >= 4 && minRevealOpacity < 0.9 && maxRevealOpacity >= 0.99)
+                        break;
+                }
+            }
+            finally
+            {
+                CompositionTarget.Rendering -= onRevealRender;
+            }
+            Wpf.Ui.Controls.PopupReveal.SetCloseTarget(revealPopup, false);
+            PumpPortableHost(host, 200);
+            bool revealPassed =
+                minRevealOpacity < 0.9
+                && maxRevealOpacity >= 0.99
+                && revealOpacities.Count >= 4
+                && revealRenderFrames >= 4
+                && revealChild.Opacity >= 0.99;
+            Emit(
+                revealPassed
+                    ? $"  popup reveal fade: PASS, min {minRevealOpacity:F2} to {revealChild.Opacity:F2} across {revealOpacities.Count} samples and {revealRenderFrames} frames"
+                    : $"  popup reveal fade: FAIL, min {minRevealOpacity:F2}, max {maxRevealOpacity:F2}, final {revealChild.Opacity:F2}, samples {revealOpacities.Count}, frames {revealRenderFrames}, maxGap {maxGapMs}ms, anim {revealAnimated}, clip {revealClipSeen}, open {revealOpenSeen}, seq {string.Join(" ", revealTransitions)}"
+            );
+        }
+        catch (Exception ex)
+        {
+            Emit($"animation parity audit: FAIL, {ex.GetType().Name}: {ex.Message.Split('\n')[0]}");
+        }
+        finally
+        {
+            probe?.Close();
+            Pump(40);
+        }
+    }
+#endif
 
 #if CROSSPLAT
 	private static void AuditTabPillPresentation()

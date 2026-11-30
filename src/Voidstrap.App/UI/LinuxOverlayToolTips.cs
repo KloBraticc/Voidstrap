@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using Voidstrap.Integrations.Overlays;
 using Voidstrap.Platform.Linux;
@@ -52,8 +53,14 @@ internal static class LinuxOverlayToolTips
 
     private sealed class TipWindow : Window
     {
+        private static readonly Duration FadeDuration = new(TimeSpan.FromMilliseconds(120));
+        private static readonly Duration MotionDuration = new(TimeSpan.FromMilliseconds(180));
+        private static readonly CubicEase EntranceEase = CreateEase();
+
         internal readonly TextBlock Label = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap };
         internal readonly Border Face;
+        private readonly ScaleTransform _scale = new(0.97, 0.97);
+        private readonly TranslateTransform _slide = new(0, -4);
 
         internal TipWindow()
         {
@@ -65,13 +72,57 @@ internal static class LinuxOverlayToolTips
             SizeToContent = SizeToContent.Manual;
             SetResourceReference(BackgroundProperty, "SolidBackgroundFillColorSecondaryBrush");
             Label.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
-            Face = new Border { Padding = new Thickness(10, 6, 10, 6), BorderThickness = new Thickness(1), Child = Label };
+            TransformGroup transform = new();
+            transform.Children.Add(_scale);
+            transform.Children.Add(_slide);
+            Face = new Border
+            {
+                Padding = new Thickness(10, 6, 10, 6),
+                BorderThickness = new Thickness(1),
+                RenderTransformOrigin = new Point(0.5, 0),
+                RenderTransform = transform,
+                Child = Label
+            };
             Face.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorSecondaryBrush");
             Face.SetResourceReference(Border.BorderBrushProperty, "SurfaceStrokeColorDefaultBrush");
             Content = Face;
             PortableOverlay.Prepare(this);
             SourceInitialized += (_, _) => LinuxWindowInterop.TrySetClickThrough(PortableOverlay.Handle(this));
             Closed += (_, _) => PortableOverlay.Release(this);
+        }
+
+        internal void PlayEntrance()
+        {
+            StopEntrance();
+            if (!SystemParameters.ClientAreaAnimation)
+            {
+                Face.Opacity = 1;
+                _scale.ScaleX = 1;
+                _scale.ScaleY = 1;
+                _slide.Y = 0;
+                return;
+            }
+
+            Wpf.Ui.Animations.RenderReady.Hold(this, MotionDuration.TimeSpan);
+            Face.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, FadeDuration) { EasingFunction = EntranceEase });
+            _slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-4, 0, MotionDuration) { EasingFunction = EntranceEase });
+            _scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.97, 1, MotionDuration) { EasingFunction = EntranceEase });
+            _scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.97, 1, MotionDuration) { EasingFunction = EntranceEase });
+        }
+
+        internal void StopEntrance()
+        {
+            Face.BeginAnimation(OpacityProperty, null);
+            _slide.BeginAnimation(TranslateTransform.YProperty, null);
+            _scale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+            _scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+        }
+
+        private static CubicEase CreateEase()
+        {
+            CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
+            ease.Freeze();
+            return ease;
         }
     }
 
@@ -133,6 +184,7 @@ internal static class LinuxOverlayToolTips
                         top = Math.Min(game.Top + game.Height - size.Height - 6, point.Y + target.ActualHeight + 6);
                 }
                 PortableOverlay.Place(_tip, left, top, Math.Ceiling(size.Width), Math.Ceiling(size.Height));
+                _tip.PlayEntrance();
                 nint handle = PortableOverlay.Handle(_tip);
                 LinuxWindowInterop.TrySetClickThrough(handle);
                 LinuxWindowInterop.TrySetRoundedCorners(handle, (int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 6);
@@ -154,6 +206,7 @@ internal static class LinuxOverlayToolTips
             if (_target is not null)
                 _target.MouseLeave -= OnTargetLeave;
             _target = null;
+            _tip?.StopEntrance();
             if (_tip?.IsVisible is true)
                 _tip.Hide();
         }

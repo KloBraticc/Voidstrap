@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 #if CROSSPLAT
 using System.Windows.Media.ProGPU;
 #endif
@@ -13,6 +14,10 @@ namespace Voidstrap.UI;
 
 internal sealed class PortableMenuWindow : Window
 {
+    private static readonly Duration OpenFadeDuration = new(TimeSpan.FromMilliseconds(120));
+    private static readonly Duration OpenSlideDuration = new(TimeSpan.FromMilliseconds(160));
+    private static readonly CubicEase OpenEase = CreateEase();
+
     private readonly FrameworkElement _anchor;
     private nint _x11Popup = 0;
 
@@ -118,6 +123,24 @@ internal sealed class PortableMenuWindow : Window
         Show();
         if (_x11Popup != 0)
             LinuxWindowInterop.TryFocusWindow(_x11Popup);
+
+        if (!SystemParameters.ClientAreaAnimation || Content is not FrameworkElement content)
+            return;
+
+        TranslateTransform slide = content.RenderTransform as TranslateTransform ?? new TranslateTransform();
+        if (!ReferenceEquals(content.RenderTransform, slide))
+            content.RenderTransform = slide;
+
+        Wpf.Ui.Animations.RenderReady.Hold(this, OpenSlideDuration.TimeSpan);
+        content.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, OpenFadeDuration) { EasingFunction = OpenEase });
+        slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-6, 0, OpenSlideDuration) { EasingFunction = OpenEase });
+    }
+
+    private static CubicEase CreateEase()
+    {
+        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        return ease;
     }
 
     internal void Dismiss(bool restoreFocus)
