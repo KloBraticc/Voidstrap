@@ -40,6 +40,10 @@
 		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
+		<PublishReadyToRun Condition="'$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="'$(VoidstrapElfRid)' == 'true'">
 		<PublishSingleFile>true</PublishSingleFile>
 		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -381,6 +385,7 @@
 
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="72.1.0.3" Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == 'linux-arm64'" />
+		<RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" Condition="$(RuntimeIdentifier.StartsWith('linux'))" />
 		<RuntimeHostConfigurationOption Include="Switch.System.Windows.Controls.Text.UseAdornerForTextboxSelectionRendering" Value="true" />
 	</ItemGroup>
 

@@ -111,6 +111,26 @@ namespace Voidstrap.Utility
 
         public static void TrimAfterNavigation()
         {
+            if (Platform.IsLinux)
+            {
+                if (Interlocked.Exchange(ref _navigationTrimPending, 1) != 0)
+                    return;
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await Task.Delay(TrimAfterNavigationMs).ConfigureAwait(false);
+                        if (Volatile.Read(ref _windowActive) != 0)
+                            Voidstrap.UI.LinuxWindowMemory.TrimAfterNavigation();
+                    }
+                    finally
+                    {
+                        Volatile.Write(ref _navigationTrimPending, 0);
+                    }
+                });
+                return;
+            }
+
             if (!Platform.IsWindows || _trimCts == null || Interlocked.Exchange(ref _navigationTrimPending, 1) != 0)
                 return;
             CancellationToken token = _trimCts.Token;

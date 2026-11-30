@@ -255,6 +255,14 @@ namespace Voidstrap.Utility
                 case MemoryTier.Deep:
                     TryTrimImageCache(0L);
                     GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
+                    if (Platform.IsLinux)
+                    {
+                        _ = Task.Run(() =>
+                        {
+                            if (Volatile.Read(ref _windowActive) == 0)
+                                Voidstrap.UI.LinuxWindowMemory.CompactAfterBackground();
+                        });
+                    }
                     BeginBackgroundMode();
                     break;
             }

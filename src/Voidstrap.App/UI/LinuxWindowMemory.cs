@@ -274,6 +274,41 @@ internal static partial class LinuxWindowMemory
         }
     }
 
+    public static void CompactAfterBackground()
+    {
+        if (!Voidstrap.Utility.Platform.IsLinux)
+            return;
+
+        try
+        {
+            CollectEverything();
+            App.Logger.WriteLine(
+                LogIdent,
+                $"Backgrounded app, managed memory {GC.GetTotalMemory(false) / 1048576} MB, resident memory {Environment.WorkingSet / 1048576} MB"
+            );
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LogIdent, "Memory could not be released while the app was backgrounded: " + ex.Message);
+        }
+    }
+
+    public static void TrimAfterNavigation()
+    {
+        if (!Voidstrap.Utility.Platform.IsLinux)
+            return;
+
+        try
+        {
+            GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
+            TrimNativeHeap();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LogIdent, "Memory could not be trimmed after navigation: " + ex.Message);
+        }
+    }
+
     private static bool TryParseFileMapping(string line, out nint start, out nint end)
     {
         start = 0;
