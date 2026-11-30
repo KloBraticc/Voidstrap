@@ -14,14 +14,22 @@ namespace Voidstrap.Utility;
 
 internal static class SafeImaging
 {
-    private const long MaxCompressedImageBytes = 64L * 1024 * 1024;
-    private const long MaxDecodedImageBytes = 64L * 1024 * 1024;
-    private const long MaxDecodedAnimationBytes = 256L * 1024 * 1024;
+    private static readonly long MaxCompressedImageBytes = Platform.IsLinux ? 32L * 1024 * 1024 : 64L * 1024 * 1024;
+    private static readonly long MaxDecodedImageBytes = Platform.IsLinux ? 32L * 1024 * 1024 : 64L * 1024 * 1024;
+    private static readonly long MaxDecodedAnimationBytes = Platform.IsLinux ? 32L * 1024 * 1024 : 256L * 1024 * 1024;
     private const int MaxAnimationFrames = 180;
+    private static readonly int MaxCachedUriImages = Platform.IsLinux ? 24 : 64;
+    private static readonly long MaxCachedUriBytes = Platform.IsLinux ? 8L * 1024 * 1024 : long.MaxValue;
 
     private static readonly Lazy<System.Net.Http.HttpClient> _http = new Lazy<System.Net.Http.HttpClient>(() =>
         VpnHttpClient.Create(TimeSpan.FromSeconds(15))
     );
+
+    private static readonly object _uriCacheLock = new();
+
+    private static readonly Queue<string> _uriCacheOrder = new();
+
+    private static long _uriCacheBytes;
 
     public static BitmapSource? FromBytes(byte[]? bytes, int decodeWidth = 0)
     {
@@ -281,13 +289,16 @@ internal static class SafeImaging
         }
     }
 
-    private const int MaxCachedUriImages = 64;
-
     private static readonly ConcurrentDictionary<string, BitmapSource> _uriCache = new(StringComparer.Ordinal);
 
     public static void ClearUriCache()
     {
-        _uriCache.Clear();
+        lock (_uriCacheLock)
+        {
+            _uriCache.Clear();
+            _uriCacheOrder.Clear();
+            _uriCacheBytes = 0;
+        }
     }
 
     public static BitmapSource? FromUri(Uri? uri, int decodeWidth = 0)
@@ -313,11 +324,43 @@ internal static class SafeImaging
         }
         if (loaded.IsFrozen)
         {
-            if (_uriCache.Count >= MaxCachedUriImages)
+            if (Platform.IsLinux)
             {
-                _uriCache.Clear();
+                long bitmapBytes = (long)loaded.PixelWidth * loaded.PixelHeight * 4;
+                if (bitmapBytes <= MaxCachedUriBytes)
+                {
+                    lock (_uriCacheLock)
+                    {
+                        if (_uriCache.TryGetValue(key, out BitmapSource? existing))
+                            return existing;
+                        while (
+                            _uriCache.Count >= MaxCachedUriImages
+                            || _uriCacheBytes > MaxCachedUriBytes - bitmapBytes
+                        )
+                        {
+                            if (!_uriCacheOrder.TryDequeue(out string? oldest))
+                            {
+                                _uriCache.Clear();
+                                _uriCacheBytes = 0;
+                                break;
+                            }
+                            if (_uriCache.TryRemove(oldest, out BitmapSource? removed))
+                                _uriCacheBytes -= (long)removed.PixelWidth * removed.PixelHeight * 4;
+                        }
+                        if (_uriCache.TryAdd(key, loaded))
+                        {
+                            _uriCacheOrder.Enqueue(key);
+                            _uriCacheBytes += bitmapBytes;
+                        }
+                    }
+                }
             }
-            _uriCache[key] = loaded;
+            else
+            {
+                if (_uriCache.Count >= MaxCachedUriImages)
+                    _uriCache.Clear();
+                _uriCache[key] = loaded;
+            }
         }
         return loaded;
     }
@@ -623,7 +666,8 @@ internal static class SafeImaging
             return [];
         try
         {
-            return DecodeAnimationFrames(bytes, decodeWidth, MaxDecodedAnimationBytes, token);
+            long budget = Platform.IsLinux ? MaxDecodedAnimationBytes / 4 : MaxDecodedAnimationBytes;
+            return DecodeAnimationFrames(bytes, decodeWidth, budget, token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {

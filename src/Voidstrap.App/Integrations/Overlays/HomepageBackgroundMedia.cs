@@ -22,7 +22,9 @@ namespace Voidstrap.Integrations.Overlays
         private const int MaxAnimatedHeight = 1080;
         private const int MaxGifFrames = 180;
         private const int MaxCanvasEdge = 8192;
-        private const long MaxCanvasBytes = 256L * 1024L * 1024L;
+        private static readonly long MaxCanvasBytes = Voidstrap.Utility.Platform.IsLinux
+            ? 32L * 1024L * 1024L
+            : 256L * 1024L * 1024L;
         private const long MaxGifDecodedBytes = 160L * 1024L * 1024L;
         private const int MaxGifFrameWidth = 1280;
         private const int MaxGifFrameHeight = 720;
@@ -31,7 +33,9 @@ namespace Voidstrap.Integrations.Overlays
         private readonly int _staticMaxHeight;
         private readonly int _animatedMaxWidth;
         private readonly int _animatedMaxHeight;
-        private const long MaxPortableGifDecodedBytes = 192L * 1024L * 1024L;
+        private static readonly long MaxPortableGifDecodedBytes = Voidstrap.Utility.Platform.IsLinux
+            ? 32L * 1024L * 1024L
+            : 192L * 1024L * 1024L;
         private const long MaxImageEncodedBytes = 64L * 1024L * 1024L;
         private readonly string _path;
         private readonly Thread _thread;
@@ -373,7 +377,7 @@ namespace Voidstrap.Integrations.Overlays
             if (_disposed || !Voidstrap.Utility.Raster.TryIdentify(bytes, out int sourceWidth, out int sourceHeight))
                 return;
             long sourceFrameBytes = checked((long)sourceWidth * sourceHeight * 4);
-            long sourceDecodeBudget = MaxPortableGifDecodedBytes / 2;
+            long sourceDecodeBudget = Voidstrap.Utility.Platform.IsLinux ? MaxPortableGifDecodedBytes : MaxPortableGifDecodedBytes / 2;
             if (sourceFrameBytes > sourceDecodeBudget)
             {
                 Volatile.Write(ref _failure, "The animation exceeds the decoding memory limit");
@@ -386,7 +390,8 @@ namespace Voidstrap.Integrations.Overlays
                 Math.Min(_animatedMaxWidth, MaxGifFrameWidth),
                 Math.Min(_animatedMaxHeight, MaxGifFrameHeight)
             );
-            int frameLimit = Math.Max(1, (int)Math.Min(MaxGifFrames, sourceDecodeBudget / sourceFrameBytes));
+            long targetFrameBytes = checked((long)targetWidth * targetHeight * 4);
+            int frameLimit = Math.Max(1, (int)Math.Min(MaxGifFrames, MaxPortableGifDecodedBytes / targetFrameBytes));
             long requestedBytes = checked((long)targetWidth * targetHeight * 4 * frameLimit);
             if (requestedBytes > MaxPortableGifDecodedBytes)
             {
