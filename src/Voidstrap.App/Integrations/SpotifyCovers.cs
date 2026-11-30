@@ -1,5 +1,7 @@
 namespace Voidstrap.Integrations;
 
+using System.Windows.Media.Imaging;
+
 internal static class SpotifyCovers
 {
     private const string LOG_IDENT = "SpotifyCovers";
@@ -9,6 +11,8 @@ internal static class SpotifyCovers
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(30);
 
     private static readonly HttpClient Client = VpnHttpClient.Create(TimeSpan.FromSeconds(8));
+
+    public static BitmapSource? Decode(byte[] bytes, int width) => Voidstrap.Utility.SafeImaging.FromBytes(bytes, width);
 
     private sealed record Entry(string Url, byte[]? Bytes, DateTime At);
 

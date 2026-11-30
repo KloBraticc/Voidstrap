@@ -308,7 +308,19 @@ public partial class SpotifyLibraryView : UserControl
         if (state.Image != _nowImage)
         {
             _nowImage = state.Image;
-            NowImage.Source = Uri.TryCreate(state.Image, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new BitmapImage(uri) : null;
+            string? imageUrl = state.Image;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                BitmapSource? image = string.IsNullOrWhiteSpace(imageUrl)
+                    ? null
+                    : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 160);
+                if (_nowImage == imageUrl)
+                    NowImage.Source = image;
+            }
+            else
+            {
+                NowImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new BitmapImage(uri) : null;
+            }
         }
     }
 
@@ -363,25 +375,7 @@ public partial class SpotifyLibraryView : UserControl
     private static string FormatTime(TimeSpan value) =>
         value < TimeSpan.Zero ? "" : value.ToString(value.TotalHours >= 1 ? @"h\:mm\:ss" : @"m\:ss");
 
-    private static BitmapImage? LoadSpotifyCover(byte[] bytes)
-    {
-        try
-        {
-            BitmapImage image = new();
-            using MemoryStream stream = new(bytes);
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.DecodePixelWidth = 160;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            return image;
-        }
-        catch (Exception ex) when (ex is NotSupportedException or IOException or InvalidOperationException)
-        {
-            return null;
-        }
-    }
+    private static BitmapSource? LoadSpotifyCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 160);
 
     private async void SignIn_Click(object sender, RoutedEventArgs e)
     {

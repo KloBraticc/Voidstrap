@@ -429,7 +429,7 @@ public partial class SessionDock : Window
             SetText(IslandArtist, _nowPlaying.Artist);
             if (_nowPlaying.Cover != null)
             {
-                System.Windows.Media.Imaging.BitmapImage? cover = LoadNowPlayingCover(_nowPlaying.Cover);
+                System.Windows.Media.Imaging.BitmapSource? cover = LoadNowPlayingCover(_nowPlaying.Cover);
                 NowPlayingCover.Source = cover;
                 NowPlayingCoverLarge.Source = cover;
             }
@@ -811,25 +811,7 @@ public partial class SessionDock : Window
             MorphIsland(false);
     }
 
-    internal static System.Windows.Media.Imaging.BitmapImage? LoadNowPlayingCover(byte[] bytes)
-    {
-        try
-        {
-            System.Windows.Media.Imaging.BitmapImage image = new();
-            using System.IO.MemoryStream stream = new(bytes);
-            image.BeginInit();
-            image.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-            image.DecodePixelWidth = 120;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            return image;
-        }
-        catch (Exception ex) when (ex is NotSupportedException or System.IO.IOException or ArgumentException)
-        {
-            return null;
-        }
-    }
+    internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
 
     private void UpdateActiveButtons()
     {

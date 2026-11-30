@@ -2886,31 +2886,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateSpotifyMini();
     }
 
-    private static System.Windows.Media.Imaging.BitmapImage? LoadSpotifyCover(byte[] bytes)
-    {
-        try
-        {
-            System.Windows.Media.Imaging.BitmapImage image = new();
-            using System.IO.MemoryStream stream = new(bytes);
-            image.BeginInit();
-            image.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-            image.DecodePixelWidth = 40;
-            image.StreamSource = stream;
-            image.EndInit();
-            image.Freeze();
-            return image;
-        }
-        catch (Exception ex) when (ex is NotSupportedException or System.IO.IOException or InvalidOperationException)
-        {
-            return null;
-        }
-    }
+    private static System.Windows.Media.Imaging.BitmapSource? LoadSpotifyCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 40);
 
     private string? _spotifyMiniImageUrl;
 
     private bool _spotifyHasTrack;
 
-    private void SpotifyPlayer_StateChanged(object? sender, Voidstrap.Models.Entities.SpotifyState state)
+    private async void SpotifyPlayer_StateChanged(object? sender, Voidstrap.Models.Entities.SpotifyState state)
     {
         if (state.Title.Length == 0 && _spotifyShowingDesktop)
             return;
@@ -2922,7 +2904,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (state.Image != _spotifyMiniImageUrl)
         {
             _spotifyMiniImageUrl = state.Image;
-            SpotifyMiniImage.Source = Uri.TryCreate(state.Image, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new System.Windows.Media.Imaging.BitmapImage(uri) : null;
+            string? imageUrl = state.Image;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                System.Windows.Media.Imaging.BitmapSource? image = string.IsNullOrWhiteSpace(imageUrl)
+                    ? null
+                    : await Voidstrap.Utility.AppImage.LoadAsync(imageUrl, 40);
+                if (_spotifyMiniImageUrl == imageUrl)
+                    SpotifyMiniImage.Source = image;
+            }
+            else
+            {
+                SpotifyMiniImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new System.Windows.Media.Imaging.BitmapImage(uri) : null;
+            }
         }
         UpdateSpotifyMini();
     }
