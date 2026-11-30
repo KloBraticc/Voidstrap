@@ -103,7 +103,7 @@ namespace Voidstrap.Utility
         private static long _cacheBytes;
 
         private static readonly int MaxMemoryCacheEntries = Platform.IsLinux ? 32 : 64;
-        private static readonly long MaxMemoryCacheBytes = Platform.IsLinux ? 12L * 1024 * 1024 : 32L * 1024 * 1024;
+        private static readonly long MaxMemoryCacheBytes = Platform.IsLinux ? 8L * 1024 * 1024 : 32L * 1024 * 1024;
         private const int MaxRemoteImageBytes = 8 * 1024 * 1024;
 
         private static string CacheDir => Paths.ClientImageCache;

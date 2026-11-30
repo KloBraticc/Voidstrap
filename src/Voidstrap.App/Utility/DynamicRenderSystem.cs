@@ -22,9 +22,9 @@ namespace Voidstrap.Utility
         private const double FarReleaseMarginPx = 3000.0;
         private const int MaxDecodeWidth = 1024;
         private static readonly int MaxCacheEntries = Platform.IsLinux ? 96 : 192;
-        private static readonly long MaxCacheBytes = Platform.IsLinux ? 16L * 1024 * 1024 : 40L * 1024 * 1024;
+        private static readonly long MaxCacheBytes = Platform.IsLinux ? 8L * 1024 * 1024 : 40L * 1024 * 1024;
         private const long MaxDownloadBytes = 8L * 1024 * 1024;
-        private static readonly long MaxByteCacheBytes = Platform.IsLinux ? 2L * 1024 * 1024 : 4L * 1024 * 1024;
+        private static readonly long MaxByteCacheBytes = Platform.IsLinux ? 1L * 1024 * 1024 : 4L * 1024 * 1024;
         private static readonly int DecodeConcurrency = Platform.UsesPortableUi
             ? Math.Clamp(Environment.ProcessorCount / 2, 2, 4)
             : Math.Max(4, Environment.ProcessorCount);
