@@ -26,6 +26,15 @@ internal static class LinuxWebImageSource
 
     private static readonly ConditionalWeakTable<Border, BrushHostState> BrushHosts = new();
 
+    private static readonly DependencyPropertyDescriptor? BorderBackgroundDescriptor = DependencyPropertyDescriptor.FromProperty(
+        Border.BackgroundProperty,
+        typeof(Border)
+    );
+
+    private static readonly ConditionalWeakTable<Border, object> WatchedBorders = new();
+
+    private static readonly object WatchedMarker = new();
+
     public static void AttachWindow(Window window)
     {
         if (!Voidstrap.Utility.Platform.UsesPortableUi)
@@ -63,8 +72,13 @@ internal static class LinuxWebImageSource
             pending.Push(window);
             while (pending.TryPop(out DependencyObject? element))
             {
-                if (element is Border border && BrushHosts.TryGetValue(border, out BrushHostState? state))
-                    state.Detach();
+                if (element is Border border)
+                {
+                    if (BorderBackgroundDescriptor != null && WatchedBorders.Remove(border))
+                        BorderBackgroundDescriptor.RemoveValueChanged(border, OnBorderBackgroundChanged);
+                    if (BrushHosts.TryGetValue(border, out BrushHostState? state))
+                        state.Detach();
+                }
                 for (int index = VisualTreeHelper.GetChildrenCount(element) - 1; index >= 0; index--)
                     pending.Push(VisualTreeHelper.GetChild(element, index));
             }
@@ -83,17 +97,6 @@ internal static class LinuxWebImageSource
         _installed = true;
         EventManager.RegisterClassHandler(typeof(Border), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnBorderLoaded));
         EventManager.RegisterClassHandler(typeof(Border), FrameworkElement.UnloadedEvent, new RoutedEventHandler(OnBorderUnloaded));
-        try
-        {
-            Border.BackgroundProperty.OverrideMetadata(
-                typeof(Border),
-                new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnBorderBackgroundChanged)
-            );
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException(LogIdent, ex);
-        }
         try
         {
             object? context = typeof(XamlReader)
@@ -277,17 +280,24 @@ internal static class LinuxWebImageSource
 
     private static void OnBorderLoaded(object sender, RoutedEventArgs e)
     {
-        if (sender is Border { Background: ImageBrush } border)
+        if (sender is not Border border)
+            return;
+        if (BorderBackgroundDescriptor != null && !WatchedBorders.TryGetValue(border, out _))
+        {
+            WatchedBorders.Add(border, WatchedMarker);
+            BorderBackgroundDescriptor.AddValueChanged(border, OnBorderBackgroundChanged);
+        }
+        if (border.Background is ImageBrush)
             BrushHosts.GetValue(border, CreateBrushHost).Attach();
     }
 
-    private static void OnBorderBackgroundChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    private static void OnBorderBackgroundChanged(object? sender, EventArgs e)
     {
         if (sender is not Border border)
             return;
-        if (e.NewValue is ImageBrush)
+        if (border.Background is ImageBrush)
             BrushHosts.GetValue(border, CreateBrushHost).Attach();
-        else if (e.OldValue is ImageBrush && BrushHosts.TryGetValue(border, out BrushHostState? state))
+        else if (BrushHosts.TryGetValue(border, out BrushHostState? state))
             state.Attach();
     }
 
@@ -295,7 +305,11 @@ internal static class LinuxWebImageSource
 
     private static void OnBorderUnloaded(object sender, RoutedEventArgs e)
     {
-        if (sender is Border border && BrushHosts.TryGetValue(border, out BrushHostState? state))
+        if (sender is not Border border)
+            return;
+        if (BorderBackgroundDescriptor != null && WatchedBorders.Remove(border))
+            BorderBackgroundDescriptor.RemoveValueChanged(border, OnBorderBackgroundChanged);
+        if (BrushHosts.TryGetValue(border, out BrushHostState? state))
             state.Detach();
     }
 
