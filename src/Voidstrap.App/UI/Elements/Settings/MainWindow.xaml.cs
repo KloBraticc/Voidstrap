@@ -615,6 +615,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         base.OnSourceInitialized(e);
         Voidstrap.UI.WindowBackdrop.ApplyMainWindow(this);
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            ApplyLinuxWindowSize();
         if (OperatingSystem.IsWindows() && Voidstrap.UI.TaskbarJumpList.OpenViewMessage != 0)
         {
             nint handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
@@ -6007,7 +6009,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
             ApplyUiZoom();
             LoadSidebarWidth();
-            ApplyLinuxWindowSize();
             if (Voidstrap.Utility.Platform.IsMacOS)
                 FitToScreen();
             else if (Voidstrap.Utility.Platform.IsWindows)
@@ -7377,11 +7378,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void InitializeWindowState()
     {
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        bool linux = Voidstrap.Utility.Platform.UsesLinuxHost;
+        if (linux)
         {
             DiscardOversizedLinuxState();
+            ClampSavedLinuxPosition();
         }
-        if (_state.LeftUpdateV2 > SystemParameters.VirtualScreenWidth || _state.TopUpdateV2 > SystemParameters.VirtualScreenHeight)
+        if (!linux && (_state.LeftUpdateV2 > SystemParameters.VirtualScreenWidth || _state.TopUpdateV2 > SystemParameters.VirtualScreenHeight))
         {
             _state.LeftUpdateV2 = 0.0;
             _state.TopUpdateV2 = 0.0;
@@ -7404,6 +7407,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             base.WindowState = System.Windows.WindowState.Maximized;
         }
+    }
+
+    private static void ClampSavedLinuxPosition()
+    {
+        Rect work = Voidstrap.UI.LinuxScreenMetrics.WorkArea;
+        if (work.Width <= 0.0 || work.Height <= 0.0 || _state.LeftUpdateV2 <= 0.0 || _state.TopUpdateV2 <= 0.0)
+            return;
+
+        double width = _state.WidthUpdateV2 > 0.0 ? _state.WidthUpdateV2 : 1071.0;
+        double height = _state.HeightUpdateV2 > 0.0 ? _state.HeightUpdateV2 : 690.0;
+        width = Math.Min(width, work.Width);
+        height = Math.Min(height, work.Height);
+        _state.LeftUpdateV2 = Math.Clamp(_state.LeftUpdateV2, work.Left, Math.Max(work.Left, work.Right - width));
+        _state.TopUpdateV2 = Math.Clamp(_state.TopUpdateV2, work.Top, Math.Max(work.Top, work.Bottom - height));
     }
 
     private static void DiscardOversizedLinuxState()

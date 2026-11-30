@@ -40,12 +40,17 @@ internal static class LinuxWindowState
         if (sender is not Window window)
             return;
 
+        Track(window);
+        CenterOnWorkArea(window);
+        Apply(window);
+    }
+
+    private static void Track(Window window)
+    {
         window.StateChanged -= OnWindowStateChanged;
         window.StateChanged += OnWindowStateChanged;
         window.Closed -= OnWindowClosed;
         window.Closed += OnWindowClosed;
-        CenterOnWorkArea(window);
-        Apply(window);
     }
 
     private static void OnWindowStateChanged(object? sender, EventArgs e)
@@ -69,6 +74,7 @@ internal static class LinuxWindowState
     {
         if (window.WindowStartupLocation != WindowStartupLocation.CenterScreen
             || window.WindowState != System.Windows.WindowState.Normal
+            || window.SizeToContent != SizeToContent.Manual
             || Centered.TryGetValue(window, out _))
             return;
 

@@ -139,13 +139,6 @@ internal static class LinuxWindowSize
                 return true;
             }
 
-            if (Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWorkArea(out int areaLeft, out int areaTop, out int areaWidth, out int areaHeight)
-                && areaWidth > 0 && areaHeight > 0)
-            {
-                x = areaLeft + Math.Max(0, (areaWidth - width) / 2);
-                y = areaTop + Math.Max(0, (areaHeight - height) / 2);
-            }
-
             if (!Voidstrap.Platform.Linux.LinuxWindowInterop.TryMoveResize(handle, x, y, width, height))
             {
                 return false;
