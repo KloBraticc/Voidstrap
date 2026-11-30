@@ -665,13 +665,51 @@ public sealed class SpotifyEngine
             .ToList();
     }
 
+    internal async Task<string> DiagnosePageAsync()
+    {
+        if (_controller == null)
+            return "controller null";
+        try
+        {
+            string json = await _controller.CoreWebView2.ExecuteScriptAsync(
+                "(function(){var nav=!!document.querySelector('[data-testid=\"global-nav-bar\"]');var login=!!document.querySelector('[data-testid=\"login-button\"]');var txt=document.body?document.body.innerText:'';var drm=/protected content is not enabled/i.test(txt);return JSON.stringify({nav:nav,login:login,drm:drm});})()"
+            );
+            if (string.IsNullOrEmpty(json) || json == "null")
+                return "script empty";
+            string? inner = JsonSerializer.Deserialize<string>(json);
+            if (string.IsNullOrEmpty(inner))
+                return "script invalid";
+            using JsonDocument doc = JsonDocument.Parse(inner);
+            JsonElement root = doc.RootElement;
+            bool nav = root.TryGetProperty("nav", out JsonElement navEl) && navEl.ValueKind == JsonValueKind.True;
+            bool login = root.TryGetProperty("login", out JsonElement loginEl) && loginEl.ValueKind == JsonValueKind.True;
+            bool drm = root.TryGetProperty("drm", out JsonElement drmEl) && drmEl.ValueKind == JsonValueKind.True;
+            return $"nav {nav}, login {login}, drm {drm}";
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or ObjectDisposedException or System.Runtime.InteropServices.COMException)
+        {
+            return "diag " + ex.GetType().Name;
+        }
+    }
+
     private async Task<List<SpotifyItem>> WaitForItemsAsync(string expression)
     {
+        bool reloadedForDrm = false;
         for (int attempt = 0; attempt < 16; attempt++)
         {
             List<SpotifyItem> items = await ReadItemsAsync(expression);
             if (items.Count > 0)
                 return items;
+            if (!reloadedForDrm && attempt == 4 && expression == "library()")
+            {
+                string diag = await DiagnosePageAsync();
+                if (diag.Contains("drm True", StringComparison.Ordinal))
+                {
+                    reloadedForDrm = true;
+                    App.Logger.WriteLine(LOG_IDENT, "Reloading the Spotify player after a protected content screen");
+                    Reload();
+                }
+            }
             await Task.Delay(500);
         }
         return new List<SpotifyItem>();

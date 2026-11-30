@@ -211,30 +211,46 @@ public partial class SpotifyLibraryView : UserControl
     private async Task LoadLibraryAsync()
     {
         const string LOG_IDENT = "SpotifyLibraryView::LoadLibraryAsync";
-        Loading.Visibility = Visibility.Visible;
-        List<SpotifyItem> loaded = await _engine.GetLibraryAsync();
-        if (loaded.Count == 0)
-            App.Logger.WriteLine(LOG_IDENT, "Loaded 0 library items at " + _engine.CurrentSource);
-        else
-            App.Logger.WriteLine(LOG_IDENT, "Loaded " + loaded.Count + " library items");
-        bool showingLibrary = ItemsList.ItemsSource == null || ReferenceEquals(ItemsList.ItemsSource, _library);
-        if (loaded.Count > 0 || _library.Count == 0)
-            _library = loaded;
-        if (showingLibrary)
-            ItemsList.ItemsSource = _library;
-        Loading.Visibility = Visibility.Collapsed;
-        await RefreshStateAsync();
-        List<SpotifyItem> shown = _library;
-        List<SpotifyItem> filled = await SpotifyEngine.FillImagesAsync(shown);
-        if (ReferenceEquals(shown, _library))
+        if (_loadingLibrary)
+            return;
+        _loadingLibrary = true;
+        try
         {
-            bool showing = ReferenceEquals(ItemsList.ItemsSource, _library);
-            _library = filled;
-            if (showing)
+            Loading.Visibility = Visibility.Visible;
+            List<SpotifyItem> loaded = await _engine.GetLibraryAsync();
+            if (loaded.Count == 0)
+            {
+                string diag = await _engine.DiagnosePageAsync();
+                App.Logger.WriteLine(LOG_IDENT, "Loaded 0 library items at " + _engine.CurrentSource + " (" + diag + ")");
+            }
+            else
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Loaded " + loaded.Count + " library items");
+            }
+            bool showingLibrary = ItemsList.ItemsSource == null || ReferenceEquals(ItemsList.ItemsSource, _library);
+            if (loaded.Count > 0 || _library.Count == 0)
+                _library = loaded;
+            if (showingLibrary)
                 ItemsList.ItemsSource = _library;
-            List<SpotifyItem> toSave = _library;
-            if (toSave.Count > 0)
-                _ = Task.Run(() => SpotifyEngine.SaveCachedLibrary(toSave));
+            Loading.Visibility = Visibility.Collapsed;
+            await RefreshStateAsync();
+            List<SpotifyItem> shown = _library;
+            List<SpotifyItem> filled = await SpotifyEngine.FillImagesAsync(shown);
+            if (ReferenceEquals(shown, _library))
+            {
+                bool showing = ReferenceEquals(ItemsList.ItemsSource, _library);
+                _library = filled;
+                if (showing)
+                    ItemsList.ItemsSource = _library;
+                List<SpotifyItem> toSave = _library;
+                if (toSave.Count > 0)
+                    _ = Task.Run(() => SpotifyEngine.SaveCachedLibrary(toSave));
+            }
+        }
+        finally
+        {
+            Loading.Visibility = Visibility.Collapsed;
+            _loadingLibrary = false;
         }
     }
 
@@ -246,9 +262,7 @@ public partial class SpotifyLibraryView : UserControl
             if (_library.Count == 0 && !_loadingLibrary && !_starting && _engine.IsRunning && ++_retryTicks >= 10)
             {
                 _retryTicks = 0;
-                _loadingLibrary = true;
                 await LoadLibraryAsync();
-                _loadingLibrary = false;
             }
             return;
         }

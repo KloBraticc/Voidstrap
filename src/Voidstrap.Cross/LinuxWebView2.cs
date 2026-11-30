@@ -715,6 +715,7 @@ namespace Microsoft.Web.WebView2.Core
                 IntPtr value = webkit_web_view_evaluate_javascript_finish(sourceObject, result, out IntPtr error);
                 if (error != IntPtr.Zero)
                 {
+                    Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "Script evaluation returned an error");
                     g_error_free(error);
                     tcs.TrySetResult("null");
                     return;
@@ -755,8 +756,9 @@ namespace Microsoft.Web.WebView2.Core
                     g_object_unref(value);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Voidstrap.App.Logger?.WriteLine(LOG_IDENT, "Script evaluation threw " + ex.GetType().Name);
                 tcs.TrySetResult("null");
             }
         }
@@ -937,6 +939,8 @@ namespace Microsoft.Web.WebView2.Wpf
 
         private Rect _lastRect;
 
+        private System.Drawing.Color _defaultBackgroundColor;
+
         private bool _disposed;
 
         public WebView2()
@@ -949,7 +953,31 @@ namespace Microsoft.Web.WebView2.Wpf
 
         public Core.CoreWebView2? CoreWebView2 { get; private set; }
 
-        public System.Drawing.Color DefaultBackgroundColor { get; set; }
+        public System.Drawing.Color DefaultBackgroundColor
+        {
+            get => _defaultBackgroundColor;
+            set
+            {
+                _defaultBackgroundColor = value;
+                if (_gtkView != IntPtr.Zero && Voidstrap.Utility.Platform.UsesLinuxHost && LinuxWebPanel.IsSupported)
+                    LinuxWebPanel.Post(ApplyBackgroundColor);
+            }
+        }
+
+        private void ApplyBackgroundColor()
+        {
+            if (_disposed || _gtkView == IntPtr.Zero || _defaultBackgroundColor == System.Drawing.Color.Empty)
+                return;
+
+            GdkRGBA rgba = new()
+            {
+                Red = _defaultBackgroundColor.R / 255d,
+                Green = _defaultBackgroundColor.G / 255d,
+                Blue = _defaultBackgroundColor.B / 255d,
+                Alpha = _defaultBackgroundColor.A / 255d,
+            };
+            webkit_web_view_set_background_color(_gtkView, ref rgba);
+        }
 
         public async Task EnsureCoreWebView2Async(Core.CoreWebView2Environment? environment = null)
         {
@@ -980,6 +1008,7 @@ namespace Microsoft.Web.WebView2.Wpf
 
                     IntPtr context = Core.CoreWebView2Environment.GetOrCreateWebKitContext(resolved.UserDataFolder);
                     _gtkView = webkit_web_view_new_with_context(context);
+                    ApplyBackgroundColor();
 
                     ButtonEventHandler pressHandler = OnGtkButtonPress;
                     _handlers.Add(pressHandler);
