@@ -6496,6 +6496,10 @@ internal static class WindowAudit
                 ?? throw new InvalidOperationException("the language dropdown search was unavailable");
             language.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
             Pump(650);
+#if CROSSPLAT
+            if (PortableDropdowns.HasNativePopup(language) && !WaitForNativePopupTextureDraw(dialog, 1200))
+                throw new InvalidOperationException("the language dropdown flags did not emit GPU texture draws");
+#endif
             UI.ViewModels.LanguageOption[] options = language.Items.OfType<UI.ViewModels.LanguageOption>().ToArray();
             UI.ViewModels.LanguageOption target = options.First(option =>
                 option.Id != UI.ViewModels.LanguageOption.AutoTranslateId
@@ -6528,6 +6532,67 @@ internal static class WindowAudit
             Pump(100);
         }
     }
+
+#if CROSSPLAT
+    private static bool WaitForNativePopupTextureDraw(Window owner, int timeoutMilliseconds)
+    {
+        if (!System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(owner, out var ownerHost) || ownerHost is null)
+            return false;
+
+        const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        long deadline = Environment.TickCount64 + timeoutMilliseconds;
+        while (Environment.TickCount64 < deadline)
+        {
+            PumpPortableHost(ownerHost, 24);
+            if (ownerHost.GetType().GetField("_portablePopupBridges", Flags)?.GetValue(ownerHost) is System.Collections.IEnumerable bridges)
+            {
+                foreach (object? bridge in bridges)
+                {
+                    if (bridge is null)
+                        continue;
+                    Type bridgeType = bridge.GetType();
+                    if (bridgeType.GetProperty("IsVisible", Flags)?.GetValue(bridge) is not true)
+                        continue;
+                    object? nativeHost = bridgeType.GetField("_nativeHost", Flags)?.GetValue(bridge);
+                    if (nativeHost?.GetType().GetField("_popupHost", Flags)?.GetValue(nativeHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost)
+                        PumpPortableHost(popupHost, 16);
+                }
+            }
+            if (HasNativePopupTextureDraw(owner))
+                return true;
+        }
+
+        return HasNativePopupTextureDraw(owner);
+    }
+
+    private static bool HasNativePopupTextureDraw(Window owner)
+    {
+        if (!System.Windows.Media.ProGPU.ProGpuWpfDiagnostics.TryGetWindowHost(owner, out var ownerHost) || ownerHost is null)
+            return false;
+
+        const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        if (ownerHost.GetType().GetField("_portablePopupBridges", Flags)?.GetValue(ownerHost) is not System.Collections.IEnumerable bridges)
+            return false;
+
+        foreach (object? bridge in bridges)
+        {
+            if (bridge is null)
+                continue;
+            Type bridgeType = bridge.GetType();
+            if (bridgeType.GetProperty("IsVisible", Flags)?.GetValue(bridge) is not true)
+                continue;
+            object? nativeHost = bridgeType.GetField("_nativeHost", Flags)?.GetValue(bridge);
+            object? popupHost = nativeHost?.GetType().GetField("_popupHost", Flags)?.GetValue(nativeHost);
+            object? target = popupHost?.GetType().GetProperty("CompositionTarget", Flags)?.GetValue(popupHost);
+            object? compositor = target?.GetType().GetProperty("Compositor", Flags)?.GetValue(target)
+                ?? target?.GetType().GetField("_compositor", Flags)?.GetValue(target);
+            if (compositor?.GetType().GetProperty("TextureDrawCallCount", Flags)?.GetValue(compositor) is int count && count > 0)
+                return true;
+        }
+
+        return false;
+    }
+#endif
 
     private static TextBox? AuditLanguageDropdownSizeAndScroll(Window dialog, ComboBox picker, string label)
     {

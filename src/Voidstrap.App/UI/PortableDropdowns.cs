@@ -71,6 +71,7 @@ internal static class PortableDropdowns
 
     private static void TrackPopup(ComboBox? box, object? host)
     {
+        LinuxSharedGpuDevice.AttachPopupImageContext(host);
         if (box is null)
             return;
         NativePopups.Remove(box);

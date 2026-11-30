@@ -68,12 +68,29 @@ public static class LinuxSharedGpuDevice
 		InstanceMembers
 	);
 
+	private static readonly FieldInfo? PopupHostField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).Assembly
+		.GetType("System.Windows.Media.ProGPU.WpfPortableNativePopupHost", false)
+		?.GetField("_popupHost", InstanceMembers);
+
 	private static bool _imageAdapterFailed;
 
 	private static bool _opaqueReported;
 #endif
 
     internal const uint MaxSurfaceSize = 8192;
+
+    internal static void AttachPopupImageContext(object? nativePopupHost)
+    {
+#if CROSSPLAT
+		if (nativePopupHost is System.Windows.Media.ProGPU.ProGpuWpfWindowHost directHost)
+		{
+			WithOwnImageContext(directHost);
+			return;
+		}
+		if (nativePopupHost is not null && PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost)
+			WithOwnImageContext(popupHost);
+#endif
+    }
 
     public static void Install()
     {
