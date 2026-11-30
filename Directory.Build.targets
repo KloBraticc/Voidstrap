@@ -34,7 +34,8 @@
 		</PropertyGroup>
 		<EnablePortableComboBoxMotion Source="$(_PortableComboBoxSource)" Destination="$(_PortableComboBoxMotion)" />
 		<ItemGroup>
-			<Compile Remove="Controls/ComboBoxDropDown.cs" />
+			<_PortableComboBoxOriginalSource Include="@(Compile)" Condition="'%(Compile.Filename)' == 'ComboBoxDropDown' And '%(Compile.Extension)' == '.cs'" />
+			<Compile Remove="@(_PortableComboBoxOriginalSource)" />
 			<Compile Include="$(_PortableComboBoxMotion)" />
 		</ItemGroup>
 	</Target>
