@@ -49,6 +49,11 @@ internal static partial class LinuxStartup
 
     private const string MissingVulkanDriver = "/nonexistent/voidstrap-no-vulkan.json";
 
+    private const int MaximumArenaParameter = -8;
+
+    [LibraryImport("libc", EntryPoint = "mallopt")]
+    private static partial int MallOpt(int parameter, int value);
+
     private const string VulkanVendorFileName = "vulkan-vendor";
 
     private static readonly string[] UserVulkanDriverKeys =
@@ -100,6 +105,15 @@ internal static partial class LinuxStartup
     [ModuleInitializer]
     internal static void Initialize()
     {
+        if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("MALLOC_ARENA_MAX") is null)
+        {
+            try
+            {
+                _ = MallOpt(MaximumArenaParameter, 2);
+            }
+            catch (Exception ex) when (ex is EntryPointNotFoundException or DllNotFoundException) { }
+        }
+
         Voidstrap.UI.LinuxUiPerformance.Mark("Module initializer entered");
         AppDomain.CurrentDomain.UnhandledException += OnFatalException;
         _subscribed = true;

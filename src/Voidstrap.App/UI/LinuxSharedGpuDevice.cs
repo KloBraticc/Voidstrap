@@ -319,7 +319,9 @@ public static class LinuxSharedGpuDevice
 		{
 			ProGPU.Scene.CompositorOptions current =
 				CompositorOptionsProperty.GetValue(options) as ProGPU.Scene.CompositorOptions ?? ProGPU.Scene.CompositorOptions.Default;
-			ProGPU.Scene.CompositorOptions tuned = current with { PathAtlasSize = Math.Max(current.PathAtlasSize, MaxSurfaceSize) };
+			ProGPU.Scene.CompositorOptions tuned = current;
+			if (!Voidstrap.Utility.Platform.IsLinux)
+				tuned = current with { PathAtlasSize = Math.Max(current.PathAtlasSize, MaxSurfaceSize) };
 			if (IsSoftwareRenderer())
 				tuned = tuned with { PrimarySampleCount = 1 };
 			CompositorOptionsProperty.SetValue(options, tuned);
