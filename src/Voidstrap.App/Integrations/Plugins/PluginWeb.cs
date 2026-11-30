@@ -151,7 +151,7 @@ internal static partial class PluginWeb
         {
             if (_linuxGtkLibrary == IntPtr.Zero)
                 NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _linuxGtkLibrary);
-            if (_linuxWebKitLibrary == IntPtr.Zero)
+            if (_linuxWebKitLibrary == IntPtr.Zero && Voidstrap.UI.LinuxWebPanel.EnsureWebKit())
                 NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.WebKit, out _linuxWebKitLibrary);
             return _linuxGtkLibrary != IntPtr.Zero && _linuxWebKitLibrary != IntPtr.Zero;
         }
