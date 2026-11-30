@@ -326,7 +326,7 @@ case "$FORMAT" in
 #!/bin/sh
 APPDIR="$(dirname "$(readlink -f "$0")")"
 BUNDLED="$APPDIR/usr/lib/bundled"
-MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-1}"
 export MALLOC_ARENA_MAX
 
 # The bundled libraries only fill in what a machine never installed. A library the

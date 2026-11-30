@@ -109,7 +109,7 @@ internal static partial class LinuxStartup
         {
             try
             {
-                _ = MallOpt(MaximumArenaParameter, 2);
+                _ = MallOpt(MaximumArenaParameter, 1);
             }
             catch (Exception ex) when (ex is EntryPointNotFoundException or DllNotFoundException) { }
         }
