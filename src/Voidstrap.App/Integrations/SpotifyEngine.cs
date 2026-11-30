@@ -493,6 +493,8 @@ public sealed class SpotifyEngine
 
     public bool IsRunning => _controller != null;
 
+    internal string CurrentSource => _controller?.CoreWebView2.Source ?? string.Empty;
+
     public bool IsPlayingAudio => _controller?.CoreWebView2.IsDocumentPlayingAudio == true;
 
     public static void Prewarm()

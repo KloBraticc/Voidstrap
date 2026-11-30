@@ -347,9 +347,11 @@ namespace Microsoft.Web.WebView2.Core
 
         private const int HardwareAccelerationNever = 2;
 
+        private const int WebKitLoadCommitted = 2;
+
         private const int WebKitLoadFinished = 3;
 
-        private const string DesktopUserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15";
+        private const string DesktopUserAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
         private static readonly ConcurrentDictionary<nint, TaskCompletionSource<string>> PendingEvaluations = new();
 
@@ -372,6 +374,8 @@ namespace Microsoft.Web.WebView2.Core
         private string _source = string.Empty;
 
         private bool _isPlayingAudio;
+
+        private bool _loadCommitted;
 
         private CoreWebView2MemoryUsageTargetLevel _memoryUsageTargetLevel;
 
@@ -762,6 +766,13 @@ namespace Microsoft.Web.WebView2.Core
             if (_closed)
                 return;
 
+            if (loadEvent < WebKitLoadCommitted)
+            {
+                _loadCommitted = false;
+                return;
+            }
+
+            _loadCommitted = true;
             SyncSource();
             if (loadEvent == WebKitLoadFinished)
             {
@@ -771,7 +782,7 @@ namespace Microsoft.Web.WebView2.Core
 
         private void OnUriChanged(IntPtr instance, IntPtr pspec, IntPtr data)
         {
-            if (!_closed)
+            if (!_closed && _loadCommitted)
                 SyncSource();
         }
 

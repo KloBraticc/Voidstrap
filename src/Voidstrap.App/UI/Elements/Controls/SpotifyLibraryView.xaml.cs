@@ -210,9 +210,13 @@ public partial class SpotifyLibraryView : UserControl
 
     private async Task LoadLibraryAsync()
     {
+        const string LOG_IDENT = "SpotifyLibraryView::LoadLibraryAsync";
         Loading.Visibility = Visibility.Visible;
         List<SpotifyItem> loaded = await _engine.GetLibraryAsync();
-        App.Logger.WriteLine("SpotifyLibraryView::LoadLibraryAsync", "Loaded " + loaded.Count + " library items");
+        if (loaded.Count == 0)
+            App.Logger.WriteLine(LOG_IDENT, "Loaded 0 library items at " + _engine.CurrentSource);
+        else
+            App.Logger.WriteLine(LOG_IDENT, "Loaded " + loaded.Count + " library items");
         bool showingLibrary = ItemsList.ItemsSource == null || ReferenceEquals(ItemsList.ItemsSource, _library);
         if (loaded.Count > 0 || _library.Count == 0)
             _library = loaded;
@@ -399,7 +403,10 @@ public partial class SpotifyLibraryView : UserControl
         SpotifySignInDialog dialog = new();
         if (dialog.ShowOwnedDialog() != true)
             return;
-        _engine.Reload();
+        if (_engine.IsRunning)
+            _engine.Reload();
+        else
+            await _engine.EnsureStartedAsync();
         await Task.Delay(1500);
         await LoadLibraryAsync();
     }
