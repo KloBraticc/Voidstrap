@@ -28,7 +28,7 @@ public partial class SpotifyLibraryView : UserControl
 
     private bool _shown;
 
-    private bool _desktopMode = Voidstrap.Utility.Platform.UsesLinuxHost;
+    private bool _desktopMode = Voidstrap.Utility.Platform.UsesLinuxHost && !SpotifyEngine.IsSupported;
 
     private bool _showTopBarOption = true;
 
@@ -292,7 +292,7 @@ public partial class SpotifyLibraryView : UserControl
             }
             App.Settings.Save();
         }
-        NowTitle.Text = state.Title;
+        NowTitle.Text = IsPlaceholderTitle(state.Title) ? string.Empty : state.Title;
         NowArtist.Text = state.Artist;
         PositionText.Text = state.Position;
         DurationText.Text = state.Duration;
@@ -347,9 +347,9 @@ public partial class SpotifyLibraryView : UserControl
             return;
         }
 
-        _lastTitle = track.Title;
+        _lastTitle = IsPlaceholderTitle(track.Title) ? null : track.Title;
         _isPlaying = track.Playing;
-        NowTitle.Text = track.Title;
+        NowTitle.Text = _lastTitle ?? string.Empty;
         NowArtist.Text = track.Artist;
         PositionText.Text = FormatTime(track.Position);
         DurationText.Text = FormatTime(track.Duration);
@@ -370,6 +370,18 @@ public partial class SpotifyLibraryView : UserControl
         RepeatButton.Icon = track.LoopStatus == "Track" ? SymbolRegular.ArrowRepeat124 : SymbolRegular.ArrowRepeatAll24;
         if (track.Cover != null)
             NowImage.Source = LoadSpotifyCover(track.Cover);
+    }
+
+    private static bool IsPlaceholderTitle(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            return true;
+        foreach (char c in title.Trim())
+        {
+            if (c is not ('-' or '–' or '—' or '―' or '.'))
+                return false;
+        }
+        return true;
     }
 
     private static string FormatTime(TimeSpan value) =>

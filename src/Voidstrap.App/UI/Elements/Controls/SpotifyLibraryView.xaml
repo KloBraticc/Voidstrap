@@ -61,8 +61,8 @@
           <Image x:Name="NowImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
         </Border>
         <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
-          <TextBlock x:Name="NowTitle" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-          <TextBlock x:Name="NowArtist" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          <TextBlock x:Name="NowTitle" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+          <TextBlock x:Name="NowArtist" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0">
           <Grid.ColumnDefinitions>

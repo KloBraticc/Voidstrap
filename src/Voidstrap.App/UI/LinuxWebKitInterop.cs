@@ -39,6 +39,15 @@ internal static partial class LinuxWebKitInterop
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void DestroyHandler(IntPtr widget, IntPtr data);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void GAsyncReadyCallback(IntPtr sourceObject, IntPtr result, IntPtr userData);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void GNotifyHandler(IntPtr instance, IntPtr pspec, IntPtr userData);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate bool ButtonEventHandler(IntPtr widget, IntPtr evt, IntPtr data);
+
     [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial IntPtr webkit_website_data_manager_new(string firstKey, string dataPath, string secondKey, string cachePath, IntPtr end);
 
@@ -53,6 +62,83 @@ internal static partial class LinuxWebKitInterop
 
     [LibraryImport(WebKit)]
     internal static partial void webkit_permission_request_deny(IntPtr request);
+
+    [LibraryImport(WebKit)]
+    internal static partial IntPtr webkit_web_context_get_cookie_manager(IntPtr context);
+
+    [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void webkit_cookie_manager_set_persistent_storage(IntPtr cookieManager, string filename, int storage);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_user_script_unref(IntPtr script);
+
+    [LibraryImport(WebKit)]
+    internal static partial IntPtr webkit_web_view_evaluate_javascript_finish(IntPtr view, IntPtr result, out IntPtr error);
+
+    [LibraryImport(WebKit)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool webkit_web_view_is_playing_audio(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    internal static partial IntPtr webkit_web_view_get_uri(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_web_view_reload(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_web_view_stop_loading(IntPtr view);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_settings_set_enable_javascript(IntPtr settings, [MarshalAs(UnmanagedType.Bool)] bool enabled);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_settings_set_enable_mediasource(IntPtr settings, [MarshalAs(UnmanagedType.Bool)] bool enabled);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_settings_set_enable_encrypted_media(IntPtr settings, [MarshalAs(UnmanagedType.Bool)] bool enabled);
+
+    [LibraryImport(WebKit)]
+    internal static partial void webkit_settings_set_media_playback_requires_user_gesture(IntPtr settings, [MarshalAs(UnmanagedType.Bool)] bool enabled);
+
+    [LibraryImport(WebKit, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial void webkit_settings_set_user_agent(IntPtr settings, string userAgent);
+
+    [LibraryImport(JavaScriptCore)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool jsc_value_is_undefined(IntPtr value);
+
+    [LibraryImport(JavaScriptCore)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool jsc_value_is_null(IntPtr value);
+
+    [LibraryImport(JavaScriptCore)]
+    internal static partial IntPtr jsc_value_to_json(IntPtr value, uint indent);
+
+    [LibraryImport(Glib)]
+    internal static partial void g_free(IntPtr mem);
+
+    [LibraryImport(Glib)]
+    internal static partial void g_error_free(IntPtr error);
+
+    [LibraryImport(Gtk)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial IntPtr gtk_offscreen_window_new();
+
+    [LibraryImport(Gtk)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial void gtk_widget_set_size_request(IntPtr widget, int width, int height);
+
+    [LibraryImport(Gtk)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial void gtk_widget_grab_focus(IntPtr widget);
+
+    [LibraryImport(X11)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial int XMoveResizeWindow(IntPtr display, uint window, int x, int y, uint width, uint height);
+
+    [LibraryImport(X11)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial int XSetInputFocus(IntPtr display, uint focus, int revertTo, nint time);
 
     [LibraryImport(Gtk, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial void gtk_window_set_title(IntPtr window, string title);
@@ -250,6 +336,9 @@ internal static partial class LinuxWebKitInterop
     [LibraryImport(WebKit)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial void webkit_policy_decision_use(IntPtr decision);
+
+    [LibraryImport("libdl.so.2", StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial IntPtr dlopen(string filename, int flags);
 
     [LibraryImport("libc", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial int setenv(string name, string value, int overwrite);

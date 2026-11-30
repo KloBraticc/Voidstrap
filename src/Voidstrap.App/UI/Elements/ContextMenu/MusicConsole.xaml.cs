@@ -45,7 +45,7 @@ public partial class MusicPlayer : WpfUiWindow
         SpotifyTab.ShowTopBarOption = false;
         SpotifyTab.IsVisibleChanged += SpotifyTab_IsVisibleChanged;
         SpotifyTab.Failed += SpotifyTab_Failed;
-        if (!Voidstrap.Utility.Platform.IsMacOS && !Voidstrap.Utility.Platform.UsesLinuxHost)
+        if (SpotifyEngine.IsSupported)
             SpotifyEngine.Prewarm();
     }
 

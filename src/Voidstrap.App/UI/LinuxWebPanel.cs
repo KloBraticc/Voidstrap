@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -18,6 +20,12 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
     private static Thread? _gtkThread;
 
     private static bool _gtkReady;
+
+    private static bool _webKitReady;
+
+    private static Task<bool>? _webKitInstallTask;
+
+    private const int RtldLazyGlobal = 0x101;
 
     private const int HardwareAccelerationNever = 2;
 
@@ -68,7 +76,143 @@ internal sealed class LinuxWebPanel : FrameworkElement, IDisposable
         LayoutUpdated += OnLayoutUpdated;
     }
 
+    internal static IntPtr Display => _display;
+
     public static bool IsSupported => Voidstrap.Utility.Platform.UsesLinuxHost && EnsureGtk();
+
+    internal static bool EnsureWebKit()
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return false;
+        if (_webKitReady)
+            return true;
+
+        lock (StartLock)
+        {
+            if (_webKitReady)
+                return true;
+
+            ClearEglBlockSymlinks();
+            PreloadSystemEgl();
+            if (NativeLibrary.TryLoad(WebKit, out _))
+            {
+                _webKitReady = true;
+                return true;
+            }
+
+            return false;
+        }
+    }
+
+    internal static Task<bool> EnsureWebKitInstalledAsync()
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return Task.FromResult(false);
+        if (EnsureWebKit())
+            return Task.FromResult(true);
+
+        lock (StartLock)
+        {
+            if (_webKitReady)
+                return Task.FromResult(true);
+            _webKitInstallTask ??= InstallWebKitAsync();
+            return _webKitInstallTask;
+        }
+    }
+
+    private static async Task<bool> InstallWebKitAsync()
+    {
+        const string LOG_IDENT = "LinuxWebPanel::InstallWebKitAsync";
+        try
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 is missing, installing it automatically");
+            Voidstrap.Platform.OperationResult result = await Voidstrap.Platform.Linux.LinuxInstallationUpdates
+                .InstallWebKitPrerequisiteAsync(new Voidstrap.Core.SystemProcessService())
+                .ConfigureAwait(false);
+            if (!result.Succeeded)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 could not be installed: " + (result.Failure?.Message ?? "unknown error"));
+                return false;
+            }
+
+            bool loaded = EnsureWebKit();
+            if (!loaded)
+                App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 remained unavailable after installation");
+            return loaded;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "WebKitGTK 4.1 installation failed: " + ex.Message);
+            return false;
+        }
+        finally
+        {
+            lock (StartLock)
+            {
+                if (!_webKitReady)
+                    _webKitInstallTask = null;
+            }
+        }
+    }
+
+    private static void ClearEglBlockSymlinks()
+    {
+        try
+        {
+            string? cache = Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+            if (string.IsNullOrWhiteSpace(cache))
+                cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache");
+            string blockDir = Path.Combine(cache, "voidstrap", "egl-off");
+            if (!Directory.Exists(blockDir))
+                return;
+
+            foreach (string name in new[] { "libEGL.so.1", "libEGL.so" })
+            {
+                string link = Path.Combine(blockDir, name);
+                if (!File.Exists(link))
+                    continue;
+                string? target = new FileInfo(link).LinkTarget;
+                if (target != null && (target.Contains("libm.so", StringComparison.Ordinal) || target.Contains("libc.so", StringComparison.Ordinal)))
+                    File.Delete(link);
+            }
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    private static void PreloadSystemEgl()
+    {
+        ClearEglBlockSymlinks();
+        string[] candidates =
+        [
+            "/usr/lib/x86_64-linux-gnu/libEGL.so.1",
+            "/usr/lib/aarch64-linux-gnu/libEGL.so.1",
+            "/usr/lib64/libEGL.so.1",
+            "/usr/lib/libEGL.so.1",
+            "/lib/x86_64-linux-gnu/libEGL.so.1",
+            "/lib64/libEGL.so.1",
+            "/lib/libEGL.so.1",
+            "/run/current-system/sw/lib/libEGL.so.1",
+        ];
+
+        foreach (string candidate in candidates)
+        {
+            try
+            {
+                if (!File.Exists(candidate))
+                    continue;
+                string? target = new FileInfo(candidate).LinkTarget;
+                if (target != null && (target.Contains("libm.so", StringComparison.Ordinal) || target.Contains("libc.so", StringComparison.Ordinal)))
+                    continue;
+                if (dlopen(candidate, RtldLazyGlobal) != IntPtr.Zero)
+                    return;
+            }
+            catch (Exception)
+            {
+            }
+        }
+    }
 
     internal static bool EnsureGtk()
     {

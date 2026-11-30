@@ -489,13 +489,15 @@ public sealed class SpotifyEngine
 
     public static string UserDataFolder => Path.Combine(Paths.UserData, "SpotifyWebView");
 
+    public static bool IsSupported => Voidstrap.Utility.Platform.IsWindows || (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.UI.LinuxWebPanel.IsSupported);
+
     public bool IsRunning => _controller != null;
 
     public bool IsPlayingAudio => _controller?.CoreWebView2.IsDocumentPlayingAudio == true;
 
     public static void Prewarm()
     {
-        if (!Voidstrap.Utility.Platform.IsWindows)
+        if (!IsSupported)
             return;
         SpotifyEngine engine = Shared;
         if (engine._controller != null || engine._starting != null || !App.Settings.Prop.SpotifySignedIn)
@@ -506,7 +508,7 @@ public sealed class SpotifyEngine
 
     public Task<bool> EnsureStartedAsync()
     {
-        if (!Voidstrap.Utility.Platform.IsWindows)
+        if (!IsSupported)
             return Task.FromResult(false);
         if (_controller != null)
             return Task.FromResult(true);
@@ -517,21 +519,24 @@ public sealed class SpotifyEngine
     {
         try
         {
-            _host = new HwndSource(new HwndSourceParameters("VoidstrapSpotifyHost")
+            if (Voidstrap.Utility.Platform.IsWindows)
             {
-                WindowStyle = unchecked((int)0x90000000),
-                ExtendedWindowStyle = 0x08000080,
-                PositionX = -32000,
-                PositionY = -32000,
-                Width = 1,
-                Height = 1
-            });
+                _host = new HwndSource(new HwndSourceParameters("VoidstrapSpotifyHost")
+                {
+                    WindowStyle = unchecked((int)0x90000000),
+                    ExtendedWindowStyle = 0x08000080,
+                    PositionX = -32000,
+                    PositionY = -32000,
+                    Width = 1,
+                    Height = 1
+                });
+            }
             _environment = await CoreWebView2Environment.CreateAsync(null, UserDataFolder, new CoreWebView2EnvironmentOptions(Arguments));
 #if !CROSSPLAT
             _environment.ProcessInfosChanged += Environment_ProcessInfosChanged;
 #endif
             KeepPlayerResponsive();
-            CoreWebView2Controller controller = await _environment.CreateCoreWebView2ControllerAsync(_host.Handle);
+            CoreWebView2Controller controller = await _environment.CreateCoreWebView2ControllerAsync(_host?.Handle ?? IntPtr.Zero);
             controller.Bounds = new Rectangle(-6000, -6000, 1280, 900);
             controller.IsVisible = true;
             CoreWebView2 core = controller.CoreWebView2;

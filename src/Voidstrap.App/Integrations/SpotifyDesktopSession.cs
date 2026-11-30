@@ -439,7 +439,7 @@ public static class SpotifyDesktopSession
         if (!properties.TryGetValue("Metadata", out object? value) || value is not IDictionary<string, object> metadata)
             return null;
         string title = metadata.TryGetValue("xesam:title", out object? rawTitle) ? rawTitle as string ?? string.Empty : string.Empty;
-        if (title.Length == 0)
+        if (IsPlaceholderTitle(title))
             return null;
         string artist = string.Empty;
         if (metadata.TryGetValue("xesam:artist", out object? rawArtist))
@@ -473,6 +473,18 @@ public static class SpotifyDesktopSession
         bool canSetLoopStatus = properties.ContainsKey("LoopStatus");
         bool canSeek = Bool(properties, "CanSeek") && trackId != null;
         return new MprisTrack(title, artist, playing, artUrl, fromWeb, position, duration, volume, shuffle, loopStatus, canSeek, trackId, canControl, canGoNext, canGoPrevious, canSetVolume, canSetShuffle, canSetLoopStatus);
+    }
+
+    private static bool IsPlaceholderTitle(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            return true;
+        foreach (char c in title.Trim())
+        {
+            if (c is not ('-' or '–' or '—' or '―' or '.'))
+                return false;
+        }
+        return true;
     }
 
     private static bool IsPotentialWebClient(string name)
