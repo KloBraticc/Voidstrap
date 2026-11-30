@@ -36,6 +36,8 @@ public sealed class SpotifyEngine
 
     private const string PlayerUrl = "https://open.spotify.com/";
 
+    private const string LinuxNoEmeGuard = "(function(){if(typeof navigator.requestMediaKeySystemAccess==='undefined'){try{Object.defineProperty(navigator,'webdriver',{get:function(){return true;},configurable:true});}catch(e){}}})();";
+
     internal const string Arguments =
         "--autoplay-policy=no-user-gesture-required --lang=en-US --accept-lang=en-US --process-per-site --disk-cache-size=52428800 --media-cache-size=10485760 "
         + "--disable-background-networking --disable-extensions --disable-sync --disable-translate --disable-features=msWebOOUI,msPdfOOUI,TranslateUI,AutofillServerCommunication,OptimizationHints,MediaRouter,CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows";
@@ -543,6 +545,8 @@ public sealed class SpotifyEngine
             controller.IsVisible = true;
             CoreWebView2 core = controller.CoreWebView2;
             core.Settings.AreDevToolsEnabled = false;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(LinuxNoEmeGuard);
             await core.AddScriptToExecuteOnDocumentCreatedAsync(Bridge);
             _ready = new TaskCompletionSource();
             core.NavigationCompleted += Core_NavigationCompleted;

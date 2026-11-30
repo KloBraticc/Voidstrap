@@ -11,6 +11,8 @@ public partial class SpotifySignInDialog : WpfUiWindow
 {
     private const string LoginUrl = "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F";
 
+    private const string LinuxLoginUrl = "https://accounts.spotify.com/en/login?continue=https%3A%2F%2Faccounts.spotify.com%2Fen%2Fstatus";
+
     private readonly DispatcherTimer _verifyTimer;
 
     private WebView2? _view;
@@ -49,7 +51,7 @@ public partial class SpotifySignInDialog : WpfUiWindow
             _view.CoreWebView2.NewWindowRequested += Core_NewWindowRequested;
             _view.CoreWebView2.SourceChanged += Core_SourceChanged;
             _view.CoreWebView2.NavigationCompleted += Core_NavigationCompleted;
-            _view.CoreWebView2.Navigate(LoginUrl);
+            _view.CoreWebView2.Navigate(Voidstrap.Utility.Platform.UsesLinuxHost ? LinuxLoginUrl : LoginUrl);
         }
         catch (Exception ex)
         {
@@ -75,12 +77,25 @@ public partial class SpotifySignInDialog : WpfUiWindow
         HandleSourceState(sender as CoreWebView2);
     }
 
+    private static bool IsSignedInLandingUri(string uri)
+    {
+        if (!Uri.TryCreate(uri, UriKind.Absolute, out Uri? parsed))
+            return false;
+        if (string.Equals(parsed.Host, "open.spotify.com", StringComparison.OrdinalIgnoreCase))
+            return true;
+        if (!string.Equals(parsed.Host, "accounts.spotify.com", StringComparison.OrdinalIgnoreCase))
+            return false;
+        string path = parsed.AbsolutePath.TrimEnd('/');
+        return string.Equals(path, "/status", StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith("/status", StringComparison.OrdinalIgnoreCase);
+    }
+
     private void HandleSourceState(CoreWebView2? core)
     {
         if (_closed || _completed || core == null)
             return;
 
-        if (core.Source.StartsWith("https://open.spotify.com", StringComparison.OrdinalIgnoreCase))
+        if (IsSignedInLandingUri(core.Source))
         {
             if (!_verifyTimer.IsEnabled)
                 _verifyTimer.Start();
@@ -102,14 +117,14 @@ public partial class SpotifySignInDialog : WpfUiWindow
         const string LOG_IDENT = "SpotifySignInDialog::CheckSignedInAsync";
         if (_checking || _completed || _closed || _view?.CoreWebView2 is not { } core)
             return;
-        if (!core.Source.StartsWith("https://open.spotify.com", StringComparison.OrdinalIgnoreCase))
+        if (!IsSignedInLandingUri(core.Source))
             return;
 
         _checking = true;
         try
         {
             string result = await core.ExecuteScriptAsync(
-                "(function(){var nav=!!document.querySelector('[data-testid=\"global-nav-bar\"]');var login=!!document.querySelector('[data-testid=\"login-button\"]');return nav&&!login;})()"
+                "(function(){if(location.hostname==='accounts.spotify.com'){return !!(document.querySelector('[data-testid=\"status-logged-in\"]')||document.querySelector('[data-testid=\"logout-btn-link\"]'));}var nav=!!document.querySelector('[data-testid=\"global-nav-bar\"]');var login=!!document.querySelector('[data-testid=\"login-button\"]');return nav&&!login;})()"
             );
             if (_closed || _completed || !string.Equals(result, "true", StringComparison.OrdinalIgnoreCase))
                 return;

@@ -61,7 +61,14 @@ internal static partial class LinuxWebKitInterop
     internal static partial IntPtr webkit_web_view_get_user_content_manager(IntPtr view);
 
     [LibraryImport(WebKit)]
+    internal static partial void webkit_permission_request_allow(IntPtr request);
+
+    [LibraryImport(WebKit)]
     internal static partial void webkit_permission_request_deny(IntPtr request);
+
+    [LibraryImport(WebKit)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    internal static partial nuint webkit_media_key_system_permission_request_get_type();
 
     [LibraryImport(WebKit)]
     internal static partial IntPtr webkit_web_context_get_cookie_manager(IntPtr context);
@@ -230,6 +237,10 @@ internal static partial class LinuxWebKitInterop
     [LibraryImport(GObject)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     internal static partial void g_object_unref(IntPtr obj);
+
+    [LibraryImport(GObject)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static partial bool g_type_check_instance_is_a(IntPtr instance, nuint ifaceType);
 
     [LibraryImport(WebKit)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]

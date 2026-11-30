@@ -46,6 +46,23 @@ public static class SpotifyDesktopSession
 {
     private const string LOG_IDENT = "SpotifyDesktopSession";
 
+    public static string? ToSpotifyUri(string? href)
+    {
+        if (string.IsNullOrWhiteSpace(href))
+            return null;
+        string clean = href.Trim();
+        int queryIndex = clean.IndexOfAny(['?', '#']);
+        if (queryIndex >= 0)
+            clean = clean[..queryIndex];
+        string[] parts = clean.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length != 2 || string.IsNullOrWhiteSpace(parts[1]))
+            return null;
+        string kind = parts[0].ToLowerInvariant();
+        return kind is "track" or "playlist" or "album" or "artist" or "episode" or "show"
+            ? "spotify:" + kind + ":" + parts[1]
+            : null;
+    }
+
 #if CROSSPLAT
     private const string MprisPrefix = "org.mpris.MediaPlayer2.";
 
@@ -114,6 +131,34 @@ public static class SpotifyDesktopSession
 
     public static Task SkipAsync(bool next) =>
         next ? ControlAsync(static player => player.NextAsync()) : ControlAsync(static player => player.PreviousAsync());
+
+    public static async Task<bool> OpenUriAsync(string uri)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || string.IsNullOrWhiteSpace(uri))
+            return false;
+        try
+        {
+            if (_player == null)
+                await ReadLinuxAsync().ConfigureAwait(false);
+            string? player = _player;
+            Connection? bus = player != null ? await GetBusAsync().ConfigureAwait(false) : null;
+            if (bus == null || player == null)
+                return false;
+            await WithTimeout(bus.CreateProxy<IMprisPlayer>(player, MprisPath).OpenUriAsync(uri)).ConfigureAwait(false);
+            return true;
+        }
+        catch (DBusException ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The desktop player did not open the item: " + ex.ErrorName);
+            return false;
+        }
+        catch (Exception ex)
+        {
+            ResetBus(ex);
+            App.Logger.WriteLine(LOG_IDENT, "The desktop player could not open the item: " + ex.GetType().Name);
+            return false;
+        }
+    }
 
     private static async Task ControlAsync(Func<IMprisPlayer, Task> linux)
     {
@@ -670,6 +715,8 @@ public static class SpotifyDesktopSession
     public static Task ToggleShuffleAsync() => Task.CompletedTask;
 
     public static Task ToggleRepeatAsync() => Task.CompletedTask;
+
+    public static Task<bool> OpenUriAsync(string uri) => Task.FromResult(false);
 #endif
 }
 #if CROSSPLAT
@@ -688,5 +735,7 @@ public interface IMprisPlayer : IDBusObject
     Task PreviousAsync();
 
     Task SetPositionAsync(ObjectPath trackId, long position);
+
+    Task OpenUriAsync(string uri);
 }
 #endif

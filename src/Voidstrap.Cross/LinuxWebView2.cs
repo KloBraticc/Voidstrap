@@ -494,6 +494,10 @@ namespace Microsoft.Web.WebView2.Core
             ContextMenuHandler contextHandler = OnContextMenu;
             _handlers.Add(contextHandler);
             g_signal_connect_data(view, "context-menu", Marshal.GetFunctionPointerForDelegate(contextHandler), IntPtr.Zero, IntPtr.Zero, 0);
+
+            PermissionHandler permissionHandler = OnPermissionRequest;
+            _handlers.Add(permissionHandler);
+            g_signal_connect_data(view, "permission-request", Marshal.GetFunctionPointerForDelegate(permissionHandler), IntPtr.Zero, IntPtr.Zero, 0);
         }
 
         internal void ApplyDevToolsSetting(bool enabled)
@@ -879,6 +883,27 @@ namespace Microsoft.Web.WebView2.Core
         private bool OnContextMenu(IntPtr view, IntPtr menu, IntPtr evt, IntPtr hitTest, IntPtr data)
         {
             return !Settings.AreDefaultContextMenusEnabled;
+        }
+
+        private bool OnPermissionRequest(IntPtr view, IntPtr request, IntPtr data)
+        {
+            if (_closed || request == IntPtr.Zero)
+                return false;
+
+            try
+            {
+                nuint mediaKeyType = webkit_media_key_system_permission_request_get_type();
+                if (mediaKeyType != 0 && g_type_check_instance_is_a(request, mediaKeyType))
+                {
+                    webkit_permission_request_allow(request);
+                    return true;
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return false;
         }
 
         private void SyncSource()
