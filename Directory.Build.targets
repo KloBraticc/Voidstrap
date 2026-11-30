@@ -27,7 +27,10 @@
 	<Target Name="PreparePortableComboBoxMotion" BeforeTargets="MarkupCompilePass1;CoreCompile" Condition="'$(MSBuildProjectName)' == 'Wpf.Ui.Cross'">
 		<PropertyGroup>
 			<_PortableComboBoxSource>$(MSBuildProjectDirectory)/Controls/ComboBoxDropDown.cs</_PortableComboBoxSource>
-			<_PortableComboBoxMotion>$(IntermediateOutputPath)portable-combobox/ComboBoxDropDown.cs</_PortableComboBoxMotion>
+			<_PortableComboBoxMotionRoot Condition="'$(VoidstrapLinuxPackagingRoot)' == ''">$(MSBuildThisFileDirectory)obj/</_PortableComboBoxMotionRoot>
+			<_PortableComboBoxMotionRoot Condition="'$(VoidstrapLinuxPackagingRoot)' != ''">$(VoidstrapLinuxPackagingRoot)obj/</_PortableComboBoxMotionRoot>
+			<_PortableComboBoxMotionRuntimeIdentifier Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)/</_PortableComboBoxMotionRuntimeIdentifier>
+			<_PortableComboBoxMotion>$(_PortableComboBoxMotionRoot)Wpf.Ui.Cross/$(Configuration)/$(TargetFramework)/$(_PortableComboBoxMotionRuntimeIdentifier)portable-combobox/ComboBoxDropDown.cs</_PortableComboBoxMotion>
 		</PropertyGroup>
 		<EnablePortableComboBoxMotion Source="$(_PortableComboBoxSource)" Destination="$(_PortableComboBoxMotion)" />
 		<ItemGroup>
