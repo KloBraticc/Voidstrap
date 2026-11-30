@@ -989,7 +989,16 @@ namespace Microsoft.Web.WebView2.Wpf
                 return;
 
             CoreWebView2 = core;
+            core.NavigationCompleted += OnCoreNavigationCompleted;
             TryEmbedInHostWindow();
+        }
+
+        private void OnCoreNavigationCompleted(object? sender, Core.CoreWebView2NavigationCompletedEventArgs e)
+        {
+            if (_disposed || _gtkWindow == IntPtr.Zero || _childXid == 0)
+                return;
+
+            LinuxWebPanel.Post(RefreshGtkWindow);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -1020,7 +1029,10 @@ namespace Microsoft.Web.WebView2.Wpf
 
             Window? host = Window.GetWindow(this);
             if (host == null)
+            {
+                StartReparentRetryTimer();
                 return;
+            }
 
             uint hostXid = ResolveHostWindow(host);
             if (hostXid == 0)
@@ -1060,15 +1072,32 @@ namespace Microsoft.Web.WebView2.Wpf
                 if (_childXid == 0 || display == IntPtr.Zero)
                     return;
 
-                _ = XReparentWindow(display, _childXid, _hostXid, (int)rect.X, (int)rect.Y);
+                int reparent = XReparentWindow(display, _childXid, _hostXid, (int)rect.X, (int)rect.Y);
                 _ = XMoveResizeWindow(display, _childXid, (int)rect.X, (int)rect.Y, (uint)width, (uint)height);
                 _ = XMapWindow(display, _childXid);
                 _ = XFlush(display);
-
-                if (_gtkView != IntPtr.Zero)
-                    gtk_widget_queue_draw(_gtkView);
+                Voidstrap.App.Logger?.WriteLine(LOG_IDENT, $"child {_childXid:X} reparent {reparent} into {_hostXid:X} at {rect.X:F0},{rect.Y:F0} {width}x{height}");
+                RefreshGtkWindow();
                 StartPaintPump();
             });
+        }
+
+        private void RefreshGtkWindow()
+        {
+            if (_disposed || _gtkWindow == IntPtr.Zero || _childXid == 0)
+                return;
+
+            gtk_widget_hide(_gtkWindow);
+            gtk_widget_show_all(_gtkWindow);
+            if (_gtkView != IntPtr.Zero)
+                gtk_widget_queue_draw(_gtkView);
+
+            IntPtr display = LinuxWebPanel.Display;
+            if (display != IntPtr.Zero)
+            {
+                _ = XMapWindow(display, _childXid);
+                _ = XFlush(display);
+            }
         }
 
         private void StartReparentRetryTimer()
@@ -1141,7 +1170,10 @@ namespace Microsoft.Web.WebView2.Wpf
 
             Window? host = Window.GetWindow(this);
             if (host == null)
+            {
+                StartReparentRetryTimer();
                 return;
+            }
 
             Rect rect = ResolveRect(host);
             if (rect.Width < 1d || rect.Height < 1d)
@@ -1169,6 +1201,7 @@ namespace Microsoft.Web.WebView2.Wpf
                 {
                     _ = XMoveResizeWindow(display, _childXid, (int)rect.X, (int)rect.Y, (uint)width, (uint)height);
                     _ = XFlush(display);
+                    RefreshGtkWindow();
                 }
             });
         }
@@ -1254,8 +1287,12 @@ namespace Microsoft.Web.WebView2.Wpf
             _childXid = 0;
             _gtkView = IntPtr.Zero;
             _gtkWindow = IntPtr.Zero;
-            CoreWebView2?.Shutdown();
-            CoreWebView2 = null;
+            if (CoreWebView2 != null)
+            {
+                CoreWebView2.NavigationCompleted -= OnCoreNavigationCompleted;
+                CoreWebView2.Shutdown();
+                CoreWebView2 = null;
+            }
             GC.SuppressFinalize(this);
         }
     }
