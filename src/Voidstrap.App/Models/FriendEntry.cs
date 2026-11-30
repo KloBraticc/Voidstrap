@@ -29,7 +29,7 @@ public sealed class FriendEntry
     {
         get
         {
-            if (string.IsNullOrEmpty(GameImage))
+            if (string.IsNullOrEmpty(GameImage) || Voidstrap.Utility.Platform.UsesPortableUi)
                 return null;
             if (ArtCache.TryGetValue(GameImage, out ImageSource? cached))
                 return cached;

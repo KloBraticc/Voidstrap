@@ -1597,6 +1597,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 try
                 {
+                    if (Voidstrap.Utility.Platform.UsesPortableUi)
+                        return SafeImaging.FromPack("pack://application:,,,/Resources/SteamVRIcon.png");
                     BitmapImage image = new BitmapImage();
                     image.BeginInit();
                     image.UriSource = new Uri("pack://application:,,,/Resources/SteamVRIcon.png");

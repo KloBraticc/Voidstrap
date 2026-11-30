@@ -85,6 +85,17 @@ internal static class LinuxWebImageSource
         EventManager.RegisterClassHandler(typeof(Border), FrameworkElement.UnloadedEvent, new RoutedEventHandler(OnBorderUnloaded));
         try
         {
+            Border.BackgroundProperty.OverrideMetadata(
+                typeof(Border),
+                new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnBorderBackgroundChanged)
+            );
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LogIdent, ex);
+        }
+        try
+        {
             object? context = typeof(XamlReader)
                 .GetProperty("BamlSharedSchemaContext", BindingFlags.NonPublic | BindingFlags.Static)
                 ?.GetValue(null);
@@ -221,7 +232,10 @@ internal static class LinuxWebImageSource
     private static void InvalidatePresented(DependencyObject element)
     {
         if (element is Image target && target.Source is DrawingImage source && _presented.Contains(source))
+        {
             target.InvalidateMeasure();
+            target.InvalidateVisual();
+        }
         if (element is Border { Background: ImageBrush } border)
             BrushHosts.GetValue(border, CreateBrushHost).Attach();
         else if (element is Panel)
@@ -265,6 +279,16 @@ internal static class LinuxWebImageSource
     {
         if (sender is Border { Background: ImageBrush } border)
             BrushHosts.GetValue(border, CreateBrushHost).Attach();
+    }
+
+    private static void OnBorderBackgroundChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (sender is not Border border)
+            return;
+        if (e.NewValue is ImageBrush)
+            BrushHosts.GetValue(border, CreateBrushHost).Attach();
+        else if (e.OldValue is ImageBrush && BrushHosts.TryGetValue(border, out BrushHostState? state))
+            state.Attach();
     }
 
     private static BrushHostState CreateBrushHost(Border border) => new(border);

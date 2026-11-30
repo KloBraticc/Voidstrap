@@ -382,7 +382,9 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         {
             try
             {
-                fallbackIcon = new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png", UriKind.Absolute));
+                fallbackIcon = Voidstrap.Utility.Platform.UsesPortableUi
+                    ? Voidstrap.Utility.SafeImaging.FromPack("pack://application:,,,/Voidstrap.png")
+                    : new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png", UriKind.Absolute));
             }
             catch { }
         }
@@ -413,7 +415,9 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         {
             Image brandIcon = new()
             {
-                Source = new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png", UriKind.Absolute)),
+                Source = Voidstrap.Utility.Platform.UsesPortableUi
+                    ? Voidstrap.Utility.SafeImaging.FromPack("pack://application:,,,/Voidstrap.png")
+                    : new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png", UriKind.Absolute)),
                 Width = 14,
                 Height = 14,
                 Margin = new Thickness(0, 0, 6, 0),

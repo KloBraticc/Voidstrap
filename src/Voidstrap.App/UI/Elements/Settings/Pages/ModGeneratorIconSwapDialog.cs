@@ -57,6 +57,8 @@ public sealed class IconSwapItem : INotifyPropertyChanged
     {
         try
         {
+            if (Voidstrap.Utility.Platform.UsesPortableUi)
+                return Voidstrap.Utility.SafeImaging.FromFile(Path.GetFullPath(path), 64);
             BitmapImage image = new BitmapImage();
             image.BeginInit();
             image.CacheOption = BitmapCacheOption.OnLoad;

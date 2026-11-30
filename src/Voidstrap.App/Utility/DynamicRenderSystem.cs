@@ -235,6 +235,10 @@ namespace Voidstrap.Utility
                 ApplyBrushHostClip(host);
                 host.SizeChanged += OnBrushHostSizeChanged;
             }
+            else
+            {
+                host.Clip = null;
+            }
             view.Stretch = brush.Stretch;
             view.RenderTransform = brush.RelativeTransform;
             view.HorizontalAlignment = brush.AlignmentX switch
@@ -266,7 +270,12 @@ namespace Voidstrap.Utility
             double height = host.ActualHeight;
             if (width <= 0.0 || height <= 0.0)
                 return;
-            if (radius.TopLeft <= 0.0 && radius.TopRight <= 0.0 && radius.BottomRight <= 0.0 && radius.BottomLeft <= 0.0)
+            double maxRadius = Math.Min(width / 2.0, height / 2.0);
+            double topLeft = Math.Max(0.0, Math.Min(radius.TopLeft, maxRadius));
+            double topRight = Math.Max(0.0, Math.Min(radius.TopRight, maxRadius));
+            double bottomRight = Math.Max(0.0, Math.Min(radius.BottomRight, maxRadius));
+            double bottomLeft = Math.Max(0.0, Math.Min(radius.BottomLeft, maxRadius));
+            if (topLeft <= 0.0 && topRight <= 0.0 && bottomRight <= 0.0 && bottomLeft <= 0.0)
             {
                 host.Clip = null;
                 return;
@@ -274,56 +283,84 @@ namespace Voidstrap.Utility
 
             Rect bounds = new(0.0, 0.0, width, height);
             Geometry clip;
-            if (radius.TopLeft == radius.TopRight && radius.TopLeft == radius.BottomRight && radius.TopLeft == radius.BottomLeft)
+            if (topLeft == topRight && topLeft == bottomRight && topLeft == bottomLeft)
             {
-                clip = new RectangleGeometry(bounds, radius.TopLeft, radius.TopLeft);
+                clip = new RectangleGeometry(bounds, topLeft, topLeft);
             }
             else
             {
                 StreamGeometry path = new();
                 using (StreamGeometryContext context = path.Open())
                 {
-                    context.BeginFigure(new Point(radius.TopLeft, 0.0), true, true);
-                    context.LineTo(new Point(width - radius.TopRight, 0.0), true, false);
-                    context.ArcTo(
-                        new Point(width, radius.TopRight),
-                        new Size(radius.TopRight, radius.TopRight),
-                        0.0,
-                        false,
-                        SweepDirection.Clockwise,
-                        true,
-                        false
-                    );
-                    context.LineTo(new Point(width, height - radius.BottomRight), true, false);
-                    context.ArcTo(
-                        new Point(width - radius.BottomRight, height),
-                        new Size(radius.BottomRight, radius.BottomRight),
-                        0.0,
-                        false,
-                        SweepDirection.Clockwise,
-                        true,
-                        false
-                    );
-                    context.LineTo(new Point(radius.BottomLeft, height), true, false);
-                    context.ArcTo(
-                        new Point(0.0, height - radius.BottomLeft),
-                        new Size(radius.BottomLeft, radius.BottomLeft),
-                        0.0,
-                        false,
-                        SweepDirection.Clockwise,
-                        true,
-                        false
-                    );
-                    context.LineTo(new Point(0.0, radius.TopLeft), true, false);
-                    context.ArcTo(
-                        new Point(radius.TopLeft, 0.0),
-                        new Size(radius.TopLeft, radius.TopLeft),
-                        0.0,
-                        false,
-                        SweepDirection.Clockwise,
-                        true,
-                        false
-                    );
+                    context.BeginFigure(new Point(topLeft, 0.0), true, true);
+                    context.LineTo(new Point(width - topRight, 0.0), true, false);
+                    if (topRight > 0.0)
+                    {
+                        context.ArcTo(
+                            new Point(width, topRight),
+                            new Size(topRight, topRight),
+                            0.0,
+                            false,
+                            SweepDirection.Clockwise,
+                            true,
+                            false
+                        );
+                    }
+                    else
+                    {
+                        context.LineTo(new Point(width, 0.0), true, false);
+                    }
+                    context.LineTo(new Point(width, height - bottomRight), true, false);
+                    if (bottomRight > 0.0)
+                    {
+                        context.ArcTo(
+                            new Point(width - bottomRight, height),
+                            new Size(bottomRight, bottomRight),
+                            0.0,
+                            false,
+                            SweepDirection.Clockwise,
+                            true,
+                            false
+                        );
+                    }
+                    else
+                    {
+                        context.LineTo(new Point(width, height), true, false);
+                    }
+                    context.LineTo(new Point(bottomLeft, height), true, false);
+                    if (bottomLeft > 0.0)
+                    {
+                        context.ArcTo(
+                            new Point(0.0, height - bottomLeft),
+                            new Size(bottomLeft, bottomLeft),
+                            0.0,
+                            false,
+                            SweepDirection.Clockwise,
+                            true,
+                            false
+                        );
+                    }
+                    else
+                    {
+                        context.LineTo(new Point(0.0, height), true, false);
+                    }
+                    context.LineTo(new Point(0.0, topLeft), true, false);
+                    if (topLeft > 0.0)
+                    {
+                        context.ArcTo(
+                            new Point(topLeft, 0.0),
+                            new Size(topLeft, topLeft),
+                            0.0,
+                            false,
+                            SweepDirection.Clockwise,
+                            true,
+                            false
+                        );
+                    }
+                    else
+                    {
+                        context.LineTo(new Point(0.0, 0.0), true, false);
+                    }
                 }
                 clip = path;
             }
@@ -740,6 +777,7 @@ namespace Voidstrap.Utility
         {
             public readonly List<Entry> Items = new();
             public bool EvalQueued;
+            public bool TrailingQueued;
             public long LastEvaluationTicks;
         }
 
@@ -804,9 +842,47 @@ namespace Voidstrap.Utility
             {
                 long now = Environment.TickCount64;
                 if (Platform.UsesPortableUi && now - w.LastEvaluationTicks < 80)
+                {
+                    ScheduleTrailingEval(sv, w);
                     return;
+                }
                 w.LastEvaluationTicks = now;
                 QueueEval(sv, w);
+            }
+        }
+
+        private static void ScheduleTrailingEval(ScrollViewer sv, Watcher w)
+        {
+            if (w.TrailingQueued)
+                return;
+            w.TrailingQueued = true;
+            _ = RunTrailingEvalAsync(sv, w);
+        }
+
+        private static async Task RunTrailingEvalAsync(ScrollViewer sv, Watcher w)
+        {
+            try
+            {
+                await Task.Delay(90).ConfigureAwait(false);
+                if (sv.Dispatcher.HasShutdownStarted || sv.Dispatcher.HasShutdownFinished)
+                    return;
+                await sv.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Loaded,
+                    (Action)
+                        delegate
+                        {
+                            w.TrailingQueued = false;
+                            if (_watchers.TryGetValue(sv, out Watcher? current) && ReferenceEquals(current, w))
+                            {
+                                w.LastEvaluationTicks = Environment.TickCount64;
+                                QueueEval(sv, w);
+                            }
+                        }
+                );
+            }
+            catch
+            {
+                w.TrailingQueued = false;
             }
         }
 

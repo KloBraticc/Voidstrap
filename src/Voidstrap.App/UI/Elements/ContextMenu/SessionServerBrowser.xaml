@@ -225,7 +225,11 @@
                           <DataTemplate>
                             <Grid Width="56" Height="56" Margin="6,4">
                               <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                              <Ellipse Fill="{Binding Image, Converter={StaticResource ImageBrush}}" />
+                              <Image Width="56" Height="56" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Image}">
+                                <Image.Clip>
+                                  <EllipseGeometry Center="28,28" RadiusX="28" RadiusY="28" />
+                                </Image.Clip>
+                              </Image>
                               <TextBlock Text="{Binding Text}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </Grid>

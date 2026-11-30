@@ -168,6 +168,8 @@ internal static class ClassicTopBarOverlay
 
     public static BitmapImage? Image(string name)
     {
+        if (Voidstrap.Utility.Platform.UsesPortableUi)
+            return null;
         lock (Images)
         {
             if (Images.TryGetValue(name, out BitmapImage? cached))

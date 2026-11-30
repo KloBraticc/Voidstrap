@@ -207,7 +207,9 @@ internal sealed class InstallerArt
             Margin = new Thickness(0, 6, 0, 0),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top,
-            Source = new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png")),
+            Source = Voidstrap.Utility.Platform.UsesPortableUi
+                ? Voidstrap.Utility.SafeImaging.FromPack("pack://application:,,,/Voidstrap.png")
+                : new BitmapImage(new Uri("pack://application:,,,/Voidstrap.png")),
         };
         RenderOptions.SetBitmapScalingMode(tile, BitmapScalingMode.HighQuality);
         SymbolIcon arrow = new()
