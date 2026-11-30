@@ -20,7 +20,7 @@ internal static class IconFontLoader
             "FluentSystemIconsFilled",
             "FluentSystemIcons-Filled.ttf",
             "FluentSystemIcons-Filled",
-            Platform.IsMacOS
+            Platform.IsMacOS || Platform.IsLinux
                 ? "pack://application:,,,/Resources/Fonts/SymbolIcons/FluentSystemIcons-Filled.ttf"
                 : "pack://application:,,,/Wpf.Ui;component/Fonts/FluentSystemIcons-Filled.ttf"
         ),

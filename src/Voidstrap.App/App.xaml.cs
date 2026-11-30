@@ -933,6 +933,7 @@ public partial class App : Application
         TryStartup("Window GL context", Voidstrap.UI.LinuxWindowGlContext.Install);
         TryStartup("Subpixel text", Voidstrap.UI.LinuxSubpixelText.Install);
         TryStartup("Image filtering", Voidstrap.UI.LinuxImageFiltering.Install);
+        TryStartup("Vector quality", Voidstrap.UI.LinuxVectorQuality.Install);
         TryStartup("System clipboard", Voidstrap.UI.LinuxClipboardBridge.Install);
         TryStartup("Font catalog order", Voidstrap.UI.LinuxFontCatalog.Install);
         TryStartup("Text fallback", Voidstrap.UI.LinuxTextFallback.Install);
