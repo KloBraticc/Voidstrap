@@ -14,7 +14,7 @@ namespace Voidstrap.UI;
 internal sealed class PortableMenuWindow : Window
 {
     private readonly FrameworkElement _anchor;
-    private nint _x11Popup;
+    private nint _x11Popup = 0;
 
     public PortableMenuWindow(Window owner, FrameworkElement anchor, FrameworkElement content, double width, double maxHeight)
     {

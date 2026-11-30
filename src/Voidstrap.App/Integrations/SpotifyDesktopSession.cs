@@ -662,6 +662,14 @@ public static class SpotifyDesktopSession
             App.Logger.WriteLine(LOG_IDENT, "The desktop player could not be toggled: " + ex.GetType().Name);
         }
     }
+
+    public static Task SeekAsync(double progress, TimeSpan duration) => Task.CompletedTask;
+
+    public static Task SetVolumeAsync(double value) => Task.CompletedTask;
+
+    public static Task ToggleShuffleAsync() => Task.CompletedTask;
+
+    public static Task ToggleRepeatAsync() => Task.CompletedTask;
 #endif
 }
 #if CROSSPLAT
