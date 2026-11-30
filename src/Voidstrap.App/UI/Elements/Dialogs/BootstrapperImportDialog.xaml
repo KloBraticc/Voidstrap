@@ -8,11 +8,11 @@
       <TextBlock FontSize="20" FontWeight="SemiBold" Text="{resources:Loc Menu_Import_Title}" />
       <TextBlock Margin="0,4,0,18" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Menu_Import_Description}" />
       <UniformGrid Columns="2">
-        <ui:CardAction x:Name="BloxstrapCard" Margin="0,0,6,0" Padding="16,22" IsChevronVisible="False" HorizontalContentAlignment="Center" Tag="Bloxstrap" Click="Source_Click">
+        <ui:CardAction x:Name="CorestrapCard" Margin="0,0,6,0" Padding="16,22" IsChevronVisible="False" HorizontalContentAlignment="Center" Tag="Corestrap" Click="Source_Click">
           <StackPanel HorizontalAlignment="Center">
-            <Image Width="56" Height="56" Source="pack://application:,,,/Resources/ImportSourceBloxstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
-            <TextBlock x:Name="BloxstrapTitle" Margin="0,14,0,0" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiBold" />
-            <TextBlock x:Name="BloxstrapStatus" Margin="0,6,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Image Width="56" Height="56" Source="pack://application:,,,/Resources/ImportSourceCorestrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock x:Name="CorestrapTitle" Margin="0,14,0,0" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiBold" />
+            <TextBlock x:Name="CorestrapStatus" Margin="0,6,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
           </StackPanel>
         </ui:CardAction>
         <ui:CardAction x:Name="FishstrapCard" Margin="6,0,0,0" Padding="16,22" IsChevronVisible="False" HorizontalContentAlignment="Center" Tag="Fishstrap" Click="Source_Click">

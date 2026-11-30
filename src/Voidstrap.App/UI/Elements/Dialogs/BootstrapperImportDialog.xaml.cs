@@ -16,11 +16,11 @@ public partial class BootstrapperImportDialog : UserControl
     public BootstrapperImportDialog()
     {
         InitializeComponent();
-        BloxstrapTitle.Text = string.Format(Strings.Menu_Import_From, "Bloxstrap");
+        CorestrapTitle.Text = string.Format(Strings.Menu_Import_From, "Corestrap");
         FishstrapTitle.Text = string.Format(Strings.Menu_Import_From, "Fishstrap");
-        BloxstrapStatus.Text = Strings.Menu_Import_Checking;
+        CorestrapStatus.Text = Strings.Menu_Import_Checking;
         FishstrapStatus.Text = Strings.Menu_Import_Checking;
-        _ = DetectAsync("Bloxstrap", BloxstrapStatus);
+        _ = DetectAsync("Corestrap", CorestrapStatus);
         _ = DetectAsync("Fishstrap", FishstrapStatus);
     }
 

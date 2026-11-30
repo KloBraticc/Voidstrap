@@ -38,7 +38,7 @@ internal static class BootstrapperSettingsImport
         "FakeBorderlessFullscreen",
     };
 
-    private static readonly string[] BloxstrapStyles =
+    private static readonly string[] CorestrapStyles =
     [
         "VistaDialog",
         "LegacyDialog2008",
@@ -66,7 +66,7 @@ internal static class BootstrapperSettingsImport
         "CustomDialog",
     ];
 
-    private static readonly string[] BloxstrapIcons =
+    private static readonly string[] CorestrapIcons =
     [
         "IconBloxstrap",
         "Icon2008",
@@ -78,6 +78,8 @@ internal static class BootstrapperSettingsImport
         "Icon2022",
         "IconCustom",
         "IconBloxstrapClassic",
+        "IconCorestrap",
+        "IconCorestrapClassic",
     ];
 
     private static readonly string[] FishstrapIcons =
@@ -134,18 +136,23 @@ internal static class BootstrapperSettingsImport
     public static string? FindSettings(string source)
     {
         ValidateSource(source);
-        if (Platform.IsWindows)
+        foreach (string folder in SourceFolders(source))
         {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + source);
-            if (key?.GetValue("InstallLocation") is string location)
+            if (Platform.IsWindows)
             {
-                string registered = Path.Combine(location, "Settings.json");
-                if (File.Exists(registered))
-                    return registered;
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + folder);
+                if (key?.GetValue("InstallLocation") is string location)
+                {
+                    string registered = Path.Combine(location, "Settings.json");
+                    if (File.Exists(registered))
+                        return registered;
+                }
             }
+            string standard = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), folder, "Settings.json");
+            if (File.Exists(standard))
+                return standard;
         }
-        string standard = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), source, "Settings.json");
-        return File.Exists(standard) ? standard : null;
+        return null;
     }
 
     public static async Task<BootstrapperImportPlan> ReadAsync(string source, string settingsPath, CancellationToken token)
@@ -185,14 +192,14 @@ internal static class BootstrapperSettingsImport
                         throw new InvalidDataException("The source channel is invalid");
                     settings["IsChannelEnabled"] = !content.Equals("LIVE", StringComparison.OrdinalIgnoreCase);
                 }
-                settings[name] = name == "BootstrapperTitle" && content == source ? App.ProjectName : content;
+                settings[name] = name == "BootstrapperTitle" && (content == source || (source == "Corestrap" && content == "Bloxstrap")) ? App.ProjectName : content;
                 continue;
             }
             string? choice = name switch
             {
                 "Theme" => EnumName(value, ["Default", "Light", "Dark"]),
-                "BootstrapperStyle" => EnumName(value, source == "Fishstrap" ? FishstrapStyles : BloxstrapStyles),
-                "BootstrapperIcon" => EnumName(value, source == "Fishstrap" ? FishstrapIcons : BloxstrapIcons),
+                "BootstrapperStyle" => EnumName(value, source == "Fishstrap" ? FishstrapStyles : CorestrapStyles),
+                "BootstrapperIcon" => EnumName(value, source == "Fishstrap" ? FishstrapIcons : CorestrapIcons),
                 "RobloxIcon" when source == "Fishstrap" => EnumName(
                     value,
                     [
@@ -219,7 +226,7 @@ internal static class BootstrapperSettingsImport
                 settings[name] = (int)style;
             else if (name is "BootstrapperIcon" or "RobloxIcon" && choice != null)
             {
-                if (choice is "IconBloxstrap" or "IconFishstrap" or "IconDefault")
+                if (choice is "IconBloxstrap" or "IconBloxstrapClassic" or "IconCorestrap" or "IconCorestrapClassic" or "IconFishstrap" or "IconDefault")
                     choice = "IconVoidstrap";
                 string pathName = name + "CustomLocation";
                 string? customPath = original[pathName]?.GetValue<string>();
@@ -400,9 +407,11 @@ internal static class BootstrapperSettingsImport
         return null;
     }
 
+    private static string[] SourceFolders(string source) => source == "Corestrap" ? ["Corestrap", "Bloxstrap"] : [source];
+
     private static void ValidateSource(string source)
     {
-        if (source is not "Bloxstrap" and not "Fishstrap")
-            throw new ArgumentException("Select Bloxstrap or Fishstrap", nameof(source));
+        if (source is not "Corestrap" and not "Bloxstrap" and not "Fishstrap")
+            throw new ArgumentException("Select Corestrap or Fishstrap", nameof(source));
     }
 }

@@ -43,14 +43,18 @@ internal static class LinuxBootstrapperSources
 
     public static async Task<string?> FindSettingsAsync(string source, CancellationToken token)
     {
+        string[] folders = source == "Corestrap" ? ["Corestrap", "Bloxstrap"] : [source];
         List<string> patterns = [];
-        foreach (string prefix in PrefixRoots)
-            foreach (string profile in PrefixProfiles)
-                patterns.Add(prefix + "/" + profile + "/" + source + "/Settings.json");
-        foreach (string drive in DriveRoots)
-            patterns.Add(drive + "/Users/*/AppData/Local/" + source + "/Settings.json");
-        patterns.Add("$XDG_DATA_HOME/" + source + "/Settings.json");
-        patterns.Add("~/.local/share/" + source + "/Settings.json");
+        foreach (string folder in folders)
+        {
+            foreach (string prefix in PrefixRoots)
+                foreach (string profile in PrefixProfiles)
+                    patterns.Add(prefix + "/" + profile + "/" + folder + "/Settings.json");
+            foreach (string drive in DriveRoots)
+                patterns.Add(drive + "/Users/*/AppData/Local/" + folder + "/Settings.json");
+            patterns.Add("$XDG_DATA_HOME/" + folder + "/Settings.json");
+            patterns.Add("~/.local/share/" + folder + "/Settings.json");
+        }
 
         StringBuilder script = new("for f in");
         foreach (string pattern in patterns)

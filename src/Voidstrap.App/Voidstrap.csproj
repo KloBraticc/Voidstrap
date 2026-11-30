@@ -105,7 +105,7 @@
 		<Resource Include="Resources\Checkmark.ico" />
 		<Resource Include="Resources\CrossMark.ico" />
 		<Resource Include="Resources\Erik.png" />
-		<Resource Include="Resources\ImportSourceBloxstrap.png" />
+		<Resource Include="Resources\ImportSourceCorestrap.png" />
 		<Resource Include="Resources\ImportSourceFishstrap.png" />
 		<Resource Include="Resources\DotNetLogo.png" />
 		<Resource Include="Resources\RobloxFace.png" />
