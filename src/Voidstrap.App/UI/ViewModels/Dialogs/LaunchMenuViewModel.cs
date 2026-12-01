@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.UI.Elements.About;
 using Voidstrap.UI.ViewModels.Settings;
@@ -11,6 +12,7 @@ namespace Voidstrap.UI.ViewModels.Installer
     public class LaunchMenuViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
         private const int AvatarDecodeWidth = 64;
+        private static readonly Lazy<ImageSource?> MocktailIconSource = new(LoadMocktailIcon);
 
         private readonly CancellationTokenSource _accountsCts = new();
         private CancellationTokenSource? _refreshCts;
@@ -335,14 +337,41 @@ namespace Voidstrap.UI.ViewModels.Installer
                 _ => null,
             };
 
-        public static ImageSource? TargetIcon(object? target) =>
-            target switch
+        public static ImageSource? TargetIcon(object? target)
+        {
+            if (target is DownloadsViewModel.DownloadItem download)
+                return download.IconImage ?? (download.IsMocktail ? MocktailIconSource.Value : null);
+
+            return target switch
             {
-                DownloadsViewModel.DownloadItem download => download.IconImage,
                 DownloadsViewModel.VrItem vr => vr.IconImage,
                 DownloadsViewModel.ClientItem client => client.IconImage,
                 _ => null,
             };
+        }
+
+        private static ImageSource? LoadMocktailIcon()
+        {
+            try
+            {
+                Uri uri = new("pack://application:,,,/Resources/MocktailIcon.png", UriKind.Absolute);
+                using Stream? stream = Application.GetResourceStream(uri)?.Stream;
+                if (stream == null)
+                    return null;
+                BitmapImage image = new();
+                image.BeginInit();
+                image.CacheOption = BitmapCacheOption.OnLoad;
+                image.StreamSource = stream;
+                image.EndInit();
+                if (image.CanFreeze)
+                    image.Freeze();
+                return image;
+            }
+            catch
+            {
+                return null;
+            }
+        }
 
         public void SelectTarget(object target)
         {

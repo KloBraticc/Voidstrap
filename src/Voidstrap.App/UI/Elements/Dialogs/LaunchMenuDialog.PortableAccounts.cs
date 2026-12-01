@@ -22,6 +22,7 @@ public partial class LaunchMenuDialog
             ClosePortableAccountMenu(restoreFocus: true);
             return;
         }
+        ClosePortableLaunchTargetMenu();
         if (!_viewModel.CanOpenAccounts)
             return;
 

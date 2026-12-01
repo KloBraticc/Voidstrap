@@ -50,32 +50,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
 
     private void AccountSelectorButton_Click(object sender, RoutedEventArgs e)
     {
-        if (Voidstrap.Utility.Platform.UsesPortableUi)
-        {
-            TogglePortableAccountMenu();
-            return;
-        }
-        if (_accountMenu is { } existingMenu)
-        {
-            existingMenu.IsOpen = false;
-            return;
-        }
-        if (!_viewModel.CanOpenAccounts)
-            return;
-
-        WpfContextMenu menu = new()
-        {
-            PlacementTarget = AccountSelectorButton,
-            Placement = PlacementMode.Bottom,
-            StaysOpen = true,
-            Style = (Style)FindResource("LaunchAccountMenuStyle"),
-        };
-        PopulateAccountMenu(menu);
-        menu.Opened += AccountMenu_Opened;
-        menu.PreviewKeyDown += AccountMenu_PreviewKeyDown;
-        menu.Closed += AccountMenu_Closed;
-        _accountMenu = menu;
-        menu.IsOpen = true;
+        TogglePortableAccountMenu();
     }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -287,44 +262,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
     private void LaunchTargetButton_Click(object sender, RoutedEventArgs e)
     {
         ClosePortableAccountMenu();
-        if (_launchTargetMenu is { } existingMenu)
-        {
-            existingMenu.IsOpen = false;
-            return;
-        }
-        object? current = _viewModel.CurrentTarget();
-        WpfContextMenu menu = new()
-        {
-            PlacementTarget = LaunchTargetButton,
-            Placement = PlacementMode.Bottom,
-            StaysOpen = true,
-            HorizontalOffset = LaunchTargetButton.ActualWidth,
-            VerticalOffset = 4,
-        };
-        foreach (object target in _viewModel.LaunchTargets())
-        {
-            StackPanel header = new() { Orientation = Orientation.Horizontal };
-            ImageSource? icon = LaunchMenuViewModel.TargetIcon(target);
-            if (icon != null)
-                header.Children.Add(new Image { Width = 18, Height = 18, Margin = new Thickness(0, 0, 10, 0), Source = icon });
-            header.Children.Add(new TextBlock { VerticalAlignment = VerticalAlignment.Center, Text = LaunchMenuViewModel.TargetTitle(target) ?? "" });
-            MenuItem item = new()
-            {
-                Header = header,
-                Tag = target,
-                IsCheckable = true,
-                IsChecked = ReferenceEquals(target, current),
-                StaysOpenOnClick = true,
-            };
-            item.Click += LaunchTargetItem_Click;
-            menu.Items.Add(item);
-        }
-        menu.PreviewKeyDown += LaunchTargetMenu_PreviewKeyDown;
-        menu.Closed += LaunchTargetMenu_Closed;
-        menu.Opened += LaunchTargetMenu_Opened;
-        _launchTargetMenu = menu;
-        menu.IsOpen = true;
-        RotateChevron(180);
+        TogglePortableLaunchTargetMenu();
     }
 
     private void RotateChevron(double angle)
@@ -443,6 +381,7 @@ public partial class LaunchMenuDialog : WpfUiWindow
     private void OnClosed(object? sender, EventArgs e)
     {
         ClosePortableAccountMenu();
+        ClosePortableLaunchTargetMenu();
         StopMenuCloseTimer();
         if (_accountMenu is { } accountMenu)
             accountMenu.IsOpen = false;
