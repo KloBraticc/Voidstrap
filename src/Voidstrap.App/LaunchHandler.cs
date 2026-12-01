@@ -1241,7 +1241,12 @@ public static class LaunchHandler
         }
     }
 
-    private static bool StartResidentWatcher(int processId, bool isPlayer, bool waitForSoberExit = false)
+    private static bool StartResidentWatcher(
+        int processId,
+        bool isPlayer,
+        bool waitForSoberExit = false,
+        Task<Voidstrap.Platform.ProcessExecution>? processCompletion = null
+    )
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !isPlayer)
             return StartStudioResident(processId);
@@ -1278,6 +1283,8 @@ public static class LaunchHandler
                             && await WaitForSoberExitAsync(_residentCancellation.Token);
                         if (!soberExitObserved)
                             await residentTask;
+                        if (processCompletion != null)
+                            await LogRuntimeProcessExitAsync(processCompletion);
                         if (Voidstrap.Utility.Platform.IsMacOS)
                             await Task.WhenAny(Voidstrap.Integrations.ServerMatchmaker.MacHandoffTask, Task.Delay(20000));
                     }
@@ -1346,6 +1353,28 @@ public static class LaunchHandler
         {
             App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "The resident watcher could not start: " + ex.Message);
             return false;
+        }
+    }
+
+    private static async Task LogRuntimeProcessExitAsync(Task<Voidstrap.Platform.ProcessExecution> completion)
+    {
+        try
+        {
+            Voidstrap.Platform.ProcessExecution result = await completion.ConfigureAwait(false);
+            if (result.ExitCode == 0)
+                return;
+
+            string error = result.StandardError.Trim();
+            if (error.Length > 4096)
+                error = error[..4096];
+            App.Logger.WriteLine(
+                "LaunchHandler::RuntimeProcessExit",
+                "Mocktail exited with code " + result.ExitCode + (error.Length > 0 ? ": " + error : string.Empty)
+            );
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("LaunchHandler::RuntimeProcessExit", "Mocktail exit diagnostics could not be read: " + ex.Message);
         }
     }
 
@@ -1602,6 +1631,14 @@ public static class LaunchHandler
             {
                 ShowPortableLaunchFailure("Roblox runtime services are not available on this platform.");
                 return;
+            }
+
+            if (host is Voidstrap.Platform.Linux.LinuxPlatformHost linuxHost)
+            {
+                linuxHost.SelectPlayerRuntime(
+                    Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime,
+                    App.Settings.Prop.MocktailExecutablePath
+                );
             }
 
             Voidstrap.Platform.RuntimeKind runtimeKind =
@@ -2027,7 +2064,12 @@ public static class LaunchHandler
             ClosePortableLaunchDialog();
             if (
                 Voidstrap.Utility.Platform.UsesLinuxHost
-                && StartResidentWatcher(result.Value.ProcessId, runtimeKind == Voidstrap.Platform.RuntimeKind.Player, sober)
+                && StartResidentWatcher(
+                    result.Value.ProcessId,
+                    runtimeKind == Voidstrap.Platform.RuntimeKind.Player,
+                    sober,
+                    result.Value.ProcessCompletion
+                )
             )
             {
                 stayResident = true;

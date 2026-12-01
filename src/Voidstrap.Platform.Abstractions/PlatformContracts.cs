@@ -128,7 +128,8 @@ public sealed record LaunchSession(
 	int ProcessId,
 	DateTimeOffset StartedAt,
 	RuntimeInstallation Installation,
-	bool IsDirectProcess = true);
+	bool IsDirectProcess = true,
+	Task<ProcessExecution>? ProcessCompletion = null);
 
 public sealed record ResourceOptimizationRequest(
 	int ProcessId,
@@ -146,14 +147,15 @@ public sealed record ProcessCommand(
 	IReadOnlyList<string> Arguments,
 	string? StandardInput = null,
 	string? WorkingDirectory = null,
-	bool CaptureOutput = true);
+	bool CaptureOutput = true,
+	IReadOnlyDictionary<string, string>? Environment = null);
 
 public sealed record ProcessExecution(
 	int ExitCode,
 	string StandardOutput,
 	string StandardError);
 
-public sealed record ProcessStartResult(int ProcessId);
+public sealed record ProcessStartResult(int ProcessId, Task<ProcessExecution>? Completion = null);
 
 public sealed record ProtocolRegistrationRequest(
 	string Scheme,

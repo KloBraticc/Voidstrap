@@ -157,16 +157,27 @@ public sealed class SystemProcessService : IProcessService
 
 	public Task<OperationResult<ProcessStartResult>> StartAsync(ProcessCommand command, CancellationToken cancellationToken = default)
 	{
+		Process? process = null;
 		try
 		{
 			cancellationToken.ThrowIfCancellationRequested();
-			using Process process = CreateProcess(command);
+			process = CreateProcess(command);
 			if (!process.Start())
 			{
+				process.Dispose();
 				return Task.FromResult(OperationResult<ProcessStartResult>.Fail("ProcessDidNotStart", "The requested process did not start"));
 			}
 
-			return Task.FromResult(OperationResult<ProcessStartResult>.Success(new ProcessStartResult(process.Id)));
+			int processId = process.Id;
+			if (!command.CaptureOutput)
+			{
+				process.Dispose();
+				return Task.FromResult(OperationResult<ProcessStartResult>.Success(new ProcessStartResult(processId)));
+			}
+
+			Task<ProcessExecution> completion = ObserveStartedProcessAsync(process);
+			process = null;
+			return Task.FromResult(OperationResult<ProcessStartResult>.Success(new ProcessStartResult(processId, completion)));
 		}
 		catch (OperationCanceledException)
 		{
@@ -175,6 +186,27 @@ public sealed class SystemProcessService : IProcessService
 		catch (Exception exception)
 		{
 			return Task.FromResult(OperationResult<ProcessStartResult>.Fail("ProcessStartFailed", exception.Message));
+		}
+		finally
+		{
+			process?.Dispose();
+		}
+	}
+
+	private static async Task<ProcessExecution> ObserveStartedProcessAsync(Process process)
+	{
+		try
+		{
+			Task<string> standardOutput = ReadBoundedAsync(process.StandardOutput, CancellationToken.None);
+			Task<string> standardError = ReadBoundedAsync(process.StandardError, CancellationToken.None);
+			await process.WaitForExitAsync().ConfigureAwait(ContinueOnCapturedContext);
+			string output = await standardOutput.ConfigureAwait(ContinueOnCapturedContext);
+			string error = await standardError.ConfigureAwait(ContinueOnCapturedContext);
+			return new ProcessExecution(process.ExitCode, output, error);
+		}
+		finally
+		{
+			process.Dispose();
 		}
 	}
 
@@ -193,6 +225,14 @@ public sealed class SystemProcessService : IProcessService
 		if (!string.IsNullOrWhiteSpace(command.WorkingDirectory))
 		{
 			startInfo.WorkingDirectory = command.WorkingDirectory;
+		}
+
+		if (command.Environment is not null)
+		{
+			foreach (KeyValuePair<string, string> variable in command.Environment)
+			{
+				startInfo.Environment[variable.Key] = variable.Value;
+			}
 		}
 
 		foreach (string argument in command.Arguments)

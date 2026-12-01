@@ -105,15 +105,20 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 
 		ProcessCommand command;
+		Dictionary<string, string> launchEnvironment = GetNvidiaWaylandLaunchEnvironment();
 		if (string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal))
 		{
-			List<string> flatpakArguments = ["run", ApplicationId, .. arguments];
-			if (!LinuxFlatpakHost.TryCreateCommand(_processes, flatpakArguments, out command, false))
+			List<string> flatpakArguments = ["run"];
+			foreach (KeyValuePair<string, string> variable in launchEnvironment)
+				flatpakArguments.Add("--env=" + variable.Key + "=" + variable.Value);
+			flatpakArguments.Add(ApplicationId);
+			flatpakArguments.AddRange(arguments);
+			if (!LinuxFlatpakHost.TryCreateCommand(_processes, flatpakArguments, out command))
 				return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is unavailable to launch Mocktail", CapabilityState.RequiresExternalRuntime);
 		}
 		else
 		{
-			command = new ProcessCommand(installation.Location!, arguments, CaptureOutput: false);
+			command = new ProcessCommand(installation.Location!, arguments, Environment: launchEnvironment);
 		}
 
 		OperationResult<ProcessStartResult> started = await _processes.StartAsync(command, cancellationToken).ConfigureAwait(false);
@@ -127,7 +132,29 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			started.Value.ProcessId,
 			DateTimeOffset.UtcNow,
 			installation,
-			IsDirectProcess: !string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal)));
+			IsDirectProcess: !string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal),
+			ProcessCompletion: started.Value.Completion));
+	}
+
+	private static Dictionary<string, string> GetNvidiaWaylandLaunchEnvironment()
+	{
+		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
+			|| !LinuxGpuCatalog.Cards.Any(static card => string.Equals(card.VendorId, "10de", StringComparison.OrdinalIgnoreCase)))
+		{
+			return [];
+		}
+
+		Dictionary<string, string> variables = new(StringComparer.Ordinal);
+		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEODRIVER"))
+			&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER")))
+		{
+			variables["SDL_VIDEODRIVER"] = "wayland";
+		}
+
+		if (Environment.GetEnvironmentVariable("__NV_DISABLE_EXPLICIT_SYNC") is null)
+			variables["__NV_DISABLE_EXPLICIT_SYNC"] = "1";
+
+		return variables;
 	}
 
 	public static string MocktailConfigRoot(bool flatpak)
