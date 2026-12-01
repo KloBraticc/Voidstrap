@@ -2428,7 +2428,7 @@ public partial class MenuContainer : WpfUiWindow
         App.Settings.SaveDeferred();
     }
 
-    private void InviteDeeplinkMenuItem_Click(object sender, RoutedEventArgs e)
+    private async void InviteDeeplinkMenuItem_Click(object sender, RoutedEventArgs e)
     {
         string? deeplink = _activityWatcher?.Data?.GetInviteDeeplink();
         if (string.IsNullOrEmpty(deeplink))
@@ -2437,7 +2437,8 @@ public partial class MenuContainer : WpfUiWindow
         }
         try
         {
-            Voidstrap.Utility.ClipboardService.SetDataObject(deeplink, true);
+            if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(deeplink))
+                App.Logger.WriteLine("MenuContainer::InviteDeeplink", "The invite link could not be copied to the system clipboard");
         }
         catch (Exception ex)
         {

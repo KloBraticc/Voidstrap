@@ -1,10 +1,21 @@
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace Voidstrap.Utility;
 
 public static class ClipboardService
 {
+    public static Task<bool> SetTextAsync(string? text, CancellationToken cancellationToken = default)
+    {
+        string value = text ?? string.Empty;
+        if (Platform.UsesLinuxHost)
+            return Task.Run(() => SetText(value), cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(SetText(value));
+    }
+
     public static bool SetText(string? text)
     {
         string value = text ?? string.Empty;
