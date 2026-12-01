@@ -7573,6 +7573,9 @@
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Εκτελεί την έκδοση macOS του Roblox Studio σε Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Εκτελεί το Roblox στο Linux μέσω του Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

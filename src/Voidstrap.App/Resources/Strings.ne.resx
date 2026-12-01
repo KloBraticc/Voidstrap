@@ -7573,6 +7573,9 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxमा Roblox Studio को macOS संस्करण चलाउँछ</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail मार्फत Linux मा Roblox चलाउँछ।</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

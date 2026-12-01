@@ -7883,6 +7883,9 @@ Chyba: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Spouští verzi Roblox Studio pro macOS v systému Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Spouští Roblox v Linuxu přes Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

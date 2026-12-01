@@ -7573,6 +7573,9 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>მუშაობს Roblox Studio -ის macOS ვერსიას Linux-ზე</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Roblox-ს Linux-ზე Mocktail-ის მეშვეობით უშვებს.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

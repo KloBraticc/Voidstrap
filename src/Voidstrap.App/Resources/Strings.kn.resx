@@ -7573,6 +7573,9 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxನಲ್ಲಿ Roblox Studio ನ macOS ಆವೃತ್ತಿಯನ್ನು ರನ್ ಮಾಡುತ್ತದೆ</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail ಮೂಲಕ Linux ನಲ್ಲಿ Roblox ಅನ್ನು ಚಲಾಯಿಸುತ್ತದೆ.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

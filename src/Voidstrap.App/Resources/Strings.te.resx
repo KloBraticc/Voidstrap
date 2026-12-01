@@ -7573,6 +7573,9 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxలో Roblox Studio యొక్క macOS వెర్షన్ను అమలు చేస్తుంది</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail ద్వారా Linuxలో Robloxను నడుపుతుంది.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

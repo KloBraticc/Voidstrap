@@ -7883,6 +7883,9 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>在 Linux 上运行 macOS 版 Roblox Studio</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>通过 Mocktail 在 Linux 上运行 Roblox。</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

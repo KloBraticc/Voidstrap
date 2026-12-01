@@ -7883,6 +7883,9 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Запускає версію Roblox Studio для macOS у Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Запускає Roblox у Linux через Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

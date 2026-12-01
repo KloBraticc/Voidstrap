@@ -7573,6 +7573,9 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>E tsamaisa mofuta oa macOS oa Roblox Studio ho Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>E tsamaisa Roblox ho Linux ka Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

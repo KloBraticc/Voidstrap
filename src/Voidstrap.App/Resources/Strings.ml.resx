@@ -7573,6 +7573,9 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linux-ൽ Roblox Studio -ൻ്റെ macOS പതിപ്പ് പ്രവർത്തിപ്പിക്കുന്നു</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail വഴി Linux-ൽ Roblox പ്രവർത്തിപ്പിക്കുന്നു.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Huendesha toleo la macOS la Roblox Studio kwenye Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Huendesha Roblox kwenye Linux kupitia Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

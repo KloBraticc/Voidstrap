@@ -7573,6 +7573,9 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Mandeha ny macOS dikan- Roblox Studio amin'ny Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mampandeha Roblox amin'ny Linux amin'ny alalan'ny Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

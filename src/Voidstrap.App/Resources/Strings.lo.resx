@@ -7573,6 +7573,9 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>ແລ່ນລຸ້ນ macOS ຂອງ Roblox Studio ເທິງ Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>ເປີດ Roblox ໃນ Linux ຜ່ານ Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Ṣiṣe ẹya macOS ti Roblox Studio lori Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Ó ń ṣiṣẹ́ Roblox lórí Linux nípasẹ̀ Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

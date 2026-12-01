@@ -7573,6 +7573,9 @@ Ikosa: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Koresha verisiyo ya macOS ya Roblox Studio kuri Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Ikoresha Roblox kuri Linux ikoresheje Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

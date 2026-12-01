@@ -7573,6 +7573,9 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Покреће macOS верзија Roblox Studio на Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Pokreće Roblox na Linuxu putem Mocktaila.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

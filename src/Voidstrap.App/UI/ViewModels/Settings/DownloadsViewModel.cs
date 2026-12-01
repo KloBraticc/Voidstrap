@@ -1884,7 +1884,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                             this,
                             new RobloxPlayerData(),
                             Strings.Menu_Mocktail_Title,
-                            "",
+                            Strings.Ui_Downloads_Mocktail_Subtitle,
                             "pack://application:,,,/Resources/MocktailIcon.png",
                             "WindowsPlayer",
                             LaunchMode.Player,

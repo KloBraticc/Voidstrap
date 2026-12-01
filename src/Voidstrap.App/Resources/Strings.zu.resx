@@ -7573,6 +7573,9 @@ Iphutha: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Isebenzisa inguqulo ye- macOS ye- Roblox Studio ku- Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Isebenzisa i-Roblox ku-Linux nge-Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

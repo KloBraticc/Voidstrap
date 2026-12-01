@@ -7573,6 +7573,9 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Yana gudanar da sigar macOS na Roblox Studio akan Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Yana gudanar da Roblox a Linux ta hanyar Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

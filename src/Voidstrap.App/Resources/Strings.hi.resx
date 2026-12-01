@@ -7573,6 +7573,9 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxपर Roblox Studio का macOS संस्करण चलाता है</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail के ज़रिए Linux पर Roblox चलाता है।</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

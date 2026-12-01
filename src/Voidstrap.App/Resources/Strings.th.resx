@@ -7883,6 +7883,9 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>เรียกใช้ Roblox Studio เวอร์ชัน macOS บน Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>เรียกใช้ Roblox บน Linux ผ่าน Mocktail</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

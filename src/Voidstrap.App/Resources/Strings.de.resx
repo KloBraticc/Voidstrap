@@ -7882,6 +7882,9 @@ Fehler: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Führt die macOS-Version von Roblox Studio unter Linux aus</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Führt Roblox unter Linux über Mocktail aus.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

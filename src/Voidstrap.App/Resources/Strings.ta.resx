@@ -7573,6 +7573,9 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxஇல் Roblox Studio இன் macOS பதிப்பை இயக்குகிறது</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail மூலம் Linux இல் Roblox ஐ இயக்குகிறது.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

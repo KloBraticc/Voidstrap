@@ -7573,6 +7573,9 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Na-agba ụdị macOS nke Roblox Studio na Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Na-agba Roblox na Linux site na Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Tmexxi l-verżjoni macOS ta ' Roblox Studio fuq Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Iħaddem Roblox fuq Linux permezz ta' Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

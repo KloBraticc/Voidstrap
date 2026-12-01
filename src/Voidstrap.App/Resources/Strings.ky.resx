@@ -7573,6 +7573,9 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxбоюнча Roblox Studio macOS версиясын иштетет</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Roblox'ту Linux'та Mocktail аркылуу иштетет.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxқұрылғысында Roblox Studio macOS нұсқасын іске қосады</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Roblox-ты Linux жүйесінде Mocktail арқылы іске қосады.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

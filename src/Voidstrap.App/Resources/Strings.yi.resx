@@ -7573,6 +7573,9 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>לויפט די macOS ווערסיע פון  Roblox Studio אויף Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>לויפֿט ראָבלאָקס אויף לינוקס דורך Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Версияи macOS-и Roblox Studio -ро дар Linuxиҷро мекунад</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Roblox-ро дар Linux тавассути Mocktail иҷро мекунад.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

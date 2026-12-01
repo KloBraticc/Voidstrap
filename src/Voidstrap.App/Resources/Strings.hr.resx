@@ -7883,6 +7883,9 @@ Pogreška: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Pokreće macOS verziju Roblox Studija na Linuxu</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Pokreće Roblox na Linuxu putem Mocktaila.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

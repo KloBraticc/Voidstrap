@@ -7573,6 +7573,9 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxдээр Roblox Studio -ийн macOS хувилбарыг ажиллуулдаг</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail-ээр дамжуулан Linux дээр Roblox ажиллуулна.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

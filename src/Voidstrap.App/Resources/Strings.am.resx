@@ -7573,6 +7573,9 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>የ Roblox Studio ን የ macOS ስሪት በ Linuxላይ ይሰራል</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktailን በመጠቀም Robloxን በLinux ያስኬዳል።</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Ја извршува верзијата macOS на Roblox Studio на Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Го извршува Roblox на Linux преку Mocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

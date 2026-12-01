@@ -7573,6 +7573,9 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxରେ Roblox Studio ର macOS ସଂସ୍କରଣ ଚଲାଇଥାଏ |</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail ମାଧ୍ୟମରେ Linux ରେ Roblox ଚଲାଏ।</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

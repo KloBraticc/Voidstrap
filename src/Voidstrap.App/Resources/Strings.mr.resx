@@ -7573,6 +7573,9 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxवर Roblox Studio ची macOS आवृत्ती चालवते</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail द्वारे Linux वर Roblox चालवते.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

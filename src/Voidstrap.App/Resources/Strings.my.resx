@@ -7573,6 +7573,9 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>macOS ဗားရှင်း Roblox Studio ကို Linuxတွင် လုပ်ဆောင်သည်။</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail မှတစ်ဆင့် Linux ပေါ်တွင် Roblox ကို အသုံးပြုသည်။</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -7573,6 +7573,9 @@ Errorea: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Roblox Studio -ren macOS bertsioa Linux-en exekutatzen du</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Roblox Linuxen exekutatzen du Mocktail erabiliz.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

@@ -10506,5 +10506,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_Robux_Amount => ResourceManager.GetString("Ui.Session.Robux.Amount", resourceCulture);
 
         public static string Menu_Mocktail_Title => ResourceManager.GetString("Menu.Mocktail.Title", resourceCulture);
+
+        public static string Ui_Downloads_Mocktail_Subtitle => ResourceManager.GetString("Ui.Downloads.Mocktail.Subtitle", resourceCulture);
     }
 }

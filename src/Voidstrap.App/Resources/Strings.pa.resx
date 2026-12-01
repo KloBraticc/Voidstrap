@@ -7573,6 +7573,9 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linux'ਤੇ Roblox Studio ਦਾ macOS ਸੰਸਕਰਣ ਚਲਾਉਂਦਾ ਹੈ</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Mocktail ਰਾਹੀਂ Linux ਉੱਤੇ Roblox ਚਲਾਉਂਦਾ ਹੈ।</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>

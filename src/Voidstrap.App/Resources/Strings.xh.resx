@@ -7573,6 +7573,9 @@ Imposiso: {0}</value>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Iqhuba inguqulo ye- macOS ye- Roblox Studio kwi- Linux</value>
   </data>
+  <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
+    <value>Iqhuba iRoblox kwiLinux ngeMocktail.</value>
+  </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
     <value>Mocktail</value>
   </data>
