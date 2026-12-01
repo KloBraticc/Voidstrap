@@ -218,7 +218,17 @@ namespace Voidstrap.UI.Elements.Dialogs
                     return;
                 var bitmap = await AppImage.LoadAsync(url, width, token);
                 if (bitmap != null && !token.IsCancellationRequested)
-                    target.Background = new ImageBrush(bitmap) { Stretch = Stretch.UniformToFill };
+                {
+                    if (Voidstrap.Utility.Platform.UsesPortableUi && ReferenceEquals(target, IconHost))
+                    {
+                        IconImage.Source = bitmap;
+                        IconImage.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        target.Background = new ImageBrush(bitmap) { Stretch = Stretch.UniformToFill };
+                    }
+                }
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
