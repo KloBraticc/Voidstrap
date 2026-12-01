@@ -394,15 +394,7 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10" DataContext="{Binding Mocktail, Mode=OneWay}">
-          <controls:OptionControl Header="{Binding RuntimeStatus, Mode=OneWay}" Description="{Binding ConfigPath, Mode=OneWay}">
-            <StackPanel Orientation="Horizontal">
-              <ui:TextBox Width="320" Text="{Binding ExecutablePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
-              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Common_Browse}" Command="{Binding BrowseExecutableCommand}" />
-              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Menu_Rosemary_OpenFolder}" Command="{Binding OpenFolderCommand}" />
-              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Common_Refresh}" Command="{Binding ReloadCommand}" />
-            </StackPanel>
-          </controls:OptionControl>
-                    <Expander Margin="0,8,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
+          <Expander Margin="0,0,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Device_Title}" Description="{resources:Loc Menu_Mocktail_Device_Description}">
                 <ComboBox Width="230" ItemsSource="{Binding DeviceChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding Device, Mode=TwoWay}" />
