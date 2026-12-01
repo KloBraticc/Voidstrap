@@ -83,8 +83,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             new("GlobalNavItem", "Global", "Footer", SymbolRegular.GlobeLocation20, NameKey: "Ui_Nav_Global"),
             new("ExtensionsNavItem", "Extensions", "Footer", SymbolRegular.CubeAdd20, NameKey: "Ui_Nav_Extensions"),
             new("ManagerNavItem", "Manager", "Footer", SymbolRegular.ArrowDownload24, NameKey: "Ui_Nav_Manager"),
-            new("SoberNavItem", "Sober", "Footer", SymbolRegular.Empty, NameKey: "Menu_Sober_Title"),
-            new("RosemaryNavItem", "Rosemary", "Footer", SymbolRegular.Empty, NameKey: "Menu_Rosemary_Title"),
             new("ShortcutsNavItem", "Shortcuts", "Footer", SymbolRegular.Apps32, NameKey: "Common_Shortcuts"),
             new("SettingsNavItem", "Settings", "Footer", SymbolRegular.Settings28, NameKey: "Ui_Nav_Settings"),
             new("AboutNavItem", "About", "Footer", SymbolRegular.QuestionCircle32, NameKey: "Menu_About_Title"),
@@ -94,8 +92,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         return key switch
         {
-            "SoberNavItem" => Voidstrap.Utility.Platform.UsesLinuxHost && !Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary,
-            "RosemaryNavItem" => Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary,
             "ExtensionsNavItem" or "ManagerNavItem" => false,
             _ => true,
         };
@@ -422,8 +418,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ["FriendsPage"] = ("Friends", "Chatting with friends"),
         ["AccountsPage"] = ("Account Manager", "Managing Roblox accounts"),
         ["AvatarPage"] = ("Avatar Customization", "Customizing an avatar"),
-        ["SoberPage"] = ("Sober", "Setting up Roblox on Linux"),
-        ["RosemaryPage"] = ("Rosemary", "Setting up Roblox on Linux"),
         ["Releases"] = ("Releases", "Reading the release history"),
         ["ServerBrowserPage"] = ("Server Browser", "Searching for a server"),
         ["NvidiaFastFlagsPage"] = ("NVIDIA FastFlags", "Tweaking NVIDIA GPU settings"),
@@ -821,8 +815,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         CommandPaletteResultsList.ItemsSource = _commandPaletteRows;
         PrepareLinuxRestartNotificationInput();
-        SoberNavItem.Visibility = IsSidebarItemAvailable("SoberNavItem") ? Visibility.Visible : Visibility.Collapsed;
-        RosemaryNavItem.Visibility = IsSidebarItemAvailable("RosemaryNavItem") ? Visibility.Visible : Visibility.Collapsed;
+        UpdateLinuxRuntimeTitleButton();
         Voidstrap.Utility.LinuxRuntimeChoice.Changed += OnLinuxRuntimeChanged;
         ExtensionsNavItem.Visibility = Visibility.Collapsed;
         ShortcutsNavItem.Visibility = Visibility.Visible;
@@ -1376,10 +1369,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         ApplySidebarCustomization();
         UpdateButtonContent();
-        if (RootFrame.Content is SoberPage && !IsSidebarItemAvailable("SoberNavItem"))
-            RootNavigation.Navigate(typeof(RosemaryPage));
-        else if (RootFrame.Content is RosemaryPage && !IsSidebarItemAvailable("RosemaryNavItem"))
-            RootNavigation.Navigate(typeof(SoberPage));
+        UpdateLinuxRuntimeTitleButton();
     }
 
     private readonly Dictionary<string, NavigationItem> _modSidebarItems = new Dictionary<string, NavigationItem>(StringComparer.Ordinal);
@@ -1665,13 +1655,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 break;
             case "sober":
             case "soberpage":
-                if (IsSidebarItemAvailable("SoberNavItem"))
-                    RootNavigation.Navigate(typeof(SoberPage));
+                OpenLinuxRuntimeTab(false);
                 break;
             case "rosemary":
             case "rosemarypage":
-                if (IsSidebarItemAvailable("RosemaryNavItem"))
-                    RootNavigation.Navigate(typeof(RosemaryPage));
+                OpenLinuxRuntimeTab(true);
                 break;
         }
     }
@@ -2983,6 +2971,70 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         NavigateTopNav(typeof(ExtensionPage));
     }
 
+    private bool? _linuxRuntimeTitleIsRosemary;
+    private BitmapSource? _soberTitleIcon;
+    private BitmapSource? _rosemaryTitleIcon;
+
+    private void UpdateLinuxRuntimeTitleButton()
+    {
+        if (LinuxRuntimeTitleButton == null || !Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            return;
+        }
+        bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary;
+        string title = rosemary ? Strings.Menu_Rosemary_Title : Strings.Menu_Sober_Title;
+        LinuxRuntimeTitleButton.ToolTip = title;
+        AutomationProperties.SetName(LinuxRuntimeTitleButton, title);
+        if (_linuxRuntimeTitleIsRosemary == rosemary)
+        {
+            return;
+        }
+        _linuxRuntimeTitleIsRosemary = rosemary;
+        BitmapSource? icon = rosemary
+            ? (_rosemaryTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/RosemaryIcon.png", 48))
+            : (_soberTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/SoberIcon.png", 48));
+        if (icon != null)
+        {
+            LinuxRuntimeTitleIcon.Source = icon;
+        }
+    }
+
+    private void LinuxRuntimeTitleButton_Click(object sender, RoutedEventArgs e) =>
+        OpenLinuxRuntimeTab(Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary);
+
+    private bool OpenLinuxRuntimeTab(bool? rosemary = null)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || _isClosed)
+        {
+            return false;
+        }
+        CloseOverlayPopups();
+        bool useRosemary = rosemary ?? Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary;
+        if (RootFrame.Content is IntegrationsPage currentIntegrationsPage && currentIntegrationsPage.IsLoaded)
+        {
+            currentIntegrationsPage.SelectRuntimeTab(useRosemary);
+            return true;
+        }
+        IntegrationsPage.PendingRuntimeTabRosemary = useRosemary;
+        if (!RootNavigation.Navigate(typeof(IntegrationsPage)))
+        {
+            if (RootFrame.Content is IntegrationsPage existing)
+            {
+                existing.SelectRuntimeTab(useRosemary);
+            }
+            else
+            {
+                RootNavigation.NavigateExternal(new IntegrationsPage());
+            }
+            return true;
+        }
+        if (RootFrame.Content is IntegrationsPage navigatedIntegrationsPage && navigatedIntegrationsPage.IsLoaded)
+        {
+            navigatedIntegrationsPage.SelectRuntimeTab(useRosemary);
+        }
+        return true;
+    }
+
     private void TopNavManager_Click(object sender, RoutedEventArgs e)
     {
         PagesMenuPopup.IsOpen = false;
@@ -4224,6 +4276,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 if (!ReferenceEquals(RootFrame.Content, _accountsPage))
                     RootNavigation.NavigateExternal(_accountsPage);
                 navigated = true;
+                break;
+            case "sober":
+                navigated = OpenLinuxRuntimeTab(false);
+                break;
+            case "rosemary":
+                navigated = OpenLinuxRuntimeTab(true);
                 break;
             default:
                 Type? targetType = key switch
@@ -7273,7 +7331,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Delegate.Combine(mainWindowViewModel.RequestCloseWindowEvent, new EventHandler(OnRequestCloseWindow));
     }
 
-    private void OnLocalizedStringsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => UpdateButtonContent();
+    private void OnLocalizedStringsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        UpdateButtonContent();
+        UpdateLinuxRuntimeTitleButton();
+    }
 
     private void UpdateButtonContent()
     {
@@ -8395,11 +8457,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
                     {
                         Voidstrap.Utility.LinuxRuntimeChoice.Select(download.LaunchMode, download.RuntimeKey);
-                        bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(download.LaunchMode);
-                        if (rosemary && RootFrame.Content is SoberPage)
-                            RootNavigation.Navigate(typeof(RosemaryPage));
-                        else if (!rosemary && RootFrame.Content is RosemaryPage)
-                            RootNavigation.Navigate(typeof(SoberPage));
                     }
                     mainWindowViewModel.SelectedLaunchModeIndex = download.LaunchMode == Voidstrap.Enums.LaunchMode.Studio ? 1 : 0;
                     break;

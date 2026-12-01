@@ -185,13 +185,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
             _icon = icon;
             _hasCustomSymbol = hasCustomSymbol && image == null;
             _customImagePath = image == null ? null : customImagePath;
-            _previewImage =
-                image
-                ?? (
-                    Key == "SoberNavItem" && !_hasCustomSymbol
-                        ? SafeImaging.FromPack("pack://application:,,,/Resources/SoberIcon.png", 48)
-                        : null
-                );
+            _previewImage = image;
             OnPropertyChanged(nameof(Icon));
             OnPropertyChanged(nameof(UsesImagePreview));
             OnPropertyChanged(nameof(PreviewImage));

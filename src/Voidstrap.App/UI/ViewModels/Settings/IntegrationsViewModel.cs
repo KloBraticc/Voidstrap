@@ -85,6 +85,16 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             : Voidstrap.KeyRouting.LinuxSnapTap.DescribeAccess(_snapTapAccess)
                 + ". Grant access once so Snap Tap can take over the keyboard while Sober is focused.";
 
+    private SoberViewModel? _sober;
+    private VinegarViewModel? _vinegar;
+    private RosemaryViewModel? _rosemary;
+
+    public SoberViewModel Sober => _sober ??= new SoberViewModel();
+
+    public VinegarViewModel Vinegar => _vinegar ??= new VinegarViewModel();
+
+    public RosemaryViewModel Rosemary => _rosemary ??= new RosemaryViewModel();
+
     public bool DuckRobloxAudio
     {
         get { return App.Settings.Prop.DuckRobloxAudioOnUnfocus; }
