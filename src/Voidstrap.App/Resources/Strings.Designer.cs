@@ -10504,5 +10504,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_Robux_GamePass => ResourceManager.GetString("Ui.Session.Robux.GamePass", resourceCulture);
         public static string Ui_Session_Robux_PrivateServer => ResourceManager.GetString("Ui.Session.Robux.PrivateServer", resourceCulture);
         public static string Ui_Session_Robux_Amount => ResourceManager.GetString("Ui.Session.Robux.Amount", resourceCulture);
+
+        public static string Menu_Mocktail_Title => ResourceManager.GetString("Menu.Mocktail.Title", resourceCulture);
     }
 }

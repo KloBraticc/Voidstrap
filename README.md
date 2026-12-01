@@ -625,6 +625,7 @@ Components included in this repository keep their own licenses:
 | ppmd-rust | Android app | CC0 1.0 or MIT No Attribution | [CC0](android/rust/vendor/ppmd-rust/LICENSE-CC0.md), [MIT-0](android/rust/vendor/ppmd-rust/LICENSE-MIT-0.md) |
 | GLFW | Linux runtime | zlib/libpng license | [License](external/LibreWPF/GLFW-LICENSE.txt) |
 | [Devicon](https://github.com/devicons/devicon) platform icons, copyright 2015 konpa | README | MIT | [License](assets/readme/LICENSE-Devicon.txt) |
+| [Mocktail](https://github.com/komaruworld/mocktail) icon and configuration example | Linux integration settings | Apache 2.0 | [Mocktail license](https://github.com/komaruworld/mocktail/blob/main/LICENSE) |
 
 The Windows and macOS README icons adapt Devicon artwork with background tiles, spacing and color changes. Brand names and logos remain the property of their owners. See [Devicon's brand guidance](https://github.com/devicons/devicon/wiki/Legal).
 

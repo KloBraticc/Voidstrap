@@ -1517,6 +1517,7 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
     {
         bool linux = Voidstrap.Utility.Platform.UsesLinuxHost;
         bool rosemary = linux && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary;
+        bool mocktail = linux && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail;
         List<Process> list = new List<Process>();
         if (!linux && (Voidstrap.Utility.Platform.IsMacOS || !string.IsNullOrEmpty(App.State.Prop.Player.VersionGuid)))
         {
@@ -1529,7 +1530,7 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
         if (
             list.Count != 0
             || rosemary && Voidstrap.Platform.Linux.LinuxRosemary.IsPlayerRunning
-            || linux && !rosemary && Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+            || linux && !rosemary && Voidstrap.Utility.SavedAccounts.IsRobloxRunning()
         )
         {
             Frontend.ShowMessageBox("Close Roblox before cleaning the cache.", MessageBoxImage.Hand);
@@ -1542,10 +1543,14 @@ public class BehaviourViewModel : NotifyPropertyChangedViewModel
             "org.vinegarhq.Sober"
         );
         string soberAppData = Path.Combine(soberRoot, "data", "sober", "appData");
-        string storageRoot = rosemary
-            ? Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot
-            : linux ? soberAppData : Voidstrap.Utility.RobloxLocalReset.Root;
+        string storageRoot = mocktail && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
+            ? mocktailHost.MocktailRuntime.RobloxAppDataRoot
+            : rosemary
+                ? Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot
+                : linux ? soberAppData : Voidstrap.Utility.RobloxLocalReset.Root;
         string path = rosemary ? ""
+            : mocktail && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost cacheHost
+                ? cacheHost.MocktailRuntime.RobloxCacheRoot
             : linux ? Path.Combine(soberRoot, "cache", "sober")
             : Path.Combine(Path.GetTempPath(), "Roblox");
         string path2 = Path.Combine(storageRoot, "rbx-storage");

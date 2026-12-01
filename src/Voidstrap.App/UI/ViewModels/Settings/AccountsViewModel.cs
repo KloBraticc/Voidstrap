@@ -217,7 +217,8 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private static bool SignsInThroughRoblox =>
             Voidstrap.Utility.Platform.IsMacOS
-            || (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary);
+            || (Voidstrap.Utility.Platform.UsesLinuxHost
+                && (LinuxRuntimeChoice.PlayerUsesRosemary || LinuxRuntimeChoice.PlayerUsesMocktail));
 
         public Visibility InteractiveSignInVisibility =>
             Voidstrap.Utility.Platform.IsWindows || SignsInThroughRoblox ? Visibility.Visible : Visibility.Collapsed;
@@ -447,10 +448,11 @@ namespace Voidstrap.UI.ViewModels.Settings
             CancellationToken token = _cts.Token;
             try
             {
-                bool hadRosemaryLogin = LinuxRuntimeChoice.PlayerUsesRosemary && !string.IsNullOrEmpty(SavedAccounts.ReadLiveCookie());
+                bool hadLinuxRuntimeLogin = (LinuxRuntimeChoice.PlayerUsesRosemary || LinuxRuntimeChoice.PlayerUsesMocktail)
+                    && !string.IsNullOrEmpty(SavedAccounts.ReadLiveCookie());
                 bool saved = await SavedAccounts.EnsureCurrentAccountSavedAsync(token);
                 token.ThrowIfCancellationRequested();
-                if (hadRosemaryLogin && !saved)
+                if (hadLinuxRuntimeLogin && !saved)
                 {
                     Status = Strings.Accounts_Status_Failed;
                     return;

@@ -217,6 +217,8 @@ namespace Voidstrap.Models.Persistable
 
         public string LinuxPlayerRuntime { get; set; } = "sober";
 
+        public string MocktailExecutablePath { get; set; } = "";
+
         public string LinuxStudioRuntime { get; set; } = "vinegar";
 
         public string RosemarySwapInterval { get; set; } = "";

@@ -20,6 +20,8 @@ namespace Voidstrap.UI.ViewModels.Settings;
 
 public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 {
+    public sealed record LinuxPlayerRuntimeOption(string Key, string Display);
+
     public class RpcIdleIconOption
     {
         public string Key { get; set; } = "";
@@ -88,12 +90,42 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     private SoberViewModel? _sober;
     private VinegarViewModel? _vinegar;
     private RosemaryViewModel? _rosemary;
+    private MocktailViewModel? _mocktail;
 
     public SoberViewModel Sober => _sober ??= new SoberViewModel();
 
     public VinegarViewModel Vinegar => _vinegar ??= new VinegarViewModel();
 
     public RosemaryViewModel Rosemary => _rosemary ??= new RosemaryViewModel();
+
+    public MocktailViewModel Mocktail => _mocktail ??= new MocktailViewModel();
+
+    public IReadOnlyList<LinuxPlayerRuntimeOption> LinuxPlayerRuntimeOptions
+    {
+        get
+        {
+            List<LinuxPlayerRuntimeOption> options =
+            [
+                new(LinuxRuntimeChoice.Sober, Strings.Menu_Sober_Title),
+                new(LinuxRuntimeChoice.Rosemary, Strings.Menu_Rosemary_Title),
+            ];
+            if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost)
+                options.Add(new(LinuxRuntimeChoice.Mocktail, Strings.Menu_Mocktail_Title));
+            return options;
+        }
+    }
+
+    public string LinuxPlayerRuntime
+    {
+        get => LinuxRuntimeChoice.PlayerRuntime;
+        set
+        {
+            if (string.Equals(value, LinuxRuntimeChoice.PlayerRuntime, StringComparison.OrdinalIgnoreCase))
+                return;
+            LinuxRuntimeChoice.Select(Voidstrap.Enums.LaunchMode.Player, value);
+            OnPropertyChanged(nameof(LinuxPlayerRuntime));
+        }
+    }
 
     public bool DuckRobloxAudio
     {

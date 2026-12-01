@@ -116,6 +116,8 @@
 		<Resource Include="Resources\SoberIcon.png" />
 		<Resource Include="Resources\RosemaryIcon.png" />
 		<Resource Include="Resources\VinegarIcon.png" />
+		<Resource Include="Resources\MocktailIcon.png" />
+		<Resource Include="Resources\MocktailConfig.example.yaml" />
 		<Resource Include="Resources\ReShadeIcon.png" />
 		<Resource Include="Resources\RiShadeV2Banner.jpg" />
 		<Resource Include="Resources\Fonts\NotoSansThai-VariableFont_wdth,wght.ttf" />

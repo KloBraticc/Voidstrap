@@ -21,6 +21,7 @@ public partial class IntegrationsPage : UiPage
     private bool _runtimeEventsSubscribed;
 
     internal static bool? PendingRuntimeTabRosemary;
+    internal static string? PendingRuntimeTabKey;
 
     public IntegrationsPage()
     {
@@ -36,42 +37,49 @@ public partial class IntegrationsPage : UiPage
     internal void SelectRuntimeTab(bool? useRosemary = null)
     {
         PendingRuntimeTabRosemary = null;
+        PendingRuntimeTabKey = null;
         if (!Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
             return;
-        }
+
+        SelectRuntimeTabByRuntime(useRosemary.HasValue
+            ? useRosemary.Value ? Voidstrap.Utility.LinuxRuntimeChoice.Rosemary : Voidstrap.Utility.LinuxRuntimeChoice.Sober
+            : Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime);
+    }
+
+    internal void SelectRuntimeTabByRuntime(string? runtime = null)
+    {
+        PendingRuntimeTabKey = null;
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            return;
         UpdateRuntimeTabs();
-        bool rosemary = useRosemary ?? Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary;
-        TabItem target = rosemary ? RosemaryTabItem : SoberTabItem;
+        string selectedRuntime = runtime ?? Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime;
+        TabItem target = string.Equals(selectedRuntime, Voidstrap.Utility.LinuxRuntimeChoice.Mocktail, StringComparison.OrdinalIgnoreCase)
+            ? MocktailTabItem
+            : string.Equals(selectedRuntime, Voidstrap.Utility.LinuxRuntimeChoice.Rosemary, StringComparison.OrdinalIgnoreCase)
+                ? RosemaryTabItem
+                : SoberTabItem;
         if (target.Visibility == Visibility.Visible)
-        {
             IntegrationsTabs.SelectedItem = target;
-        }
         else if (SoberTabItem.Visibility == Visibility.Visible)
-        {
             IntegrationsTabs.SelectedItem = SoberTabItem;
-        }
         else if (RosemaryTabItem.Visibility == Visibility.Visible)
-        {
             IntegrationsTabs.SelectedItem = RosemaryTabItem;
-        }
+        else if (MocktailTabItem.Visibility == Visibility.Visible)
+            IntegrationsTabs.SelectedItem = MocktailTabItem;
     }
 
     private void UpdateRuntimeTabs()
     {
         bool linux = Voidstrap.Utility.Platform.UsesLinuxHost;
-        bool rosemary = linux && Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary;
-        SoberTabItem.Visibility = linux && !rosemary ? Visibility.Visible : Visibility.Collapsed;
+        string runtime = Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime;
+        bool rosemary = linux && string.Equals(runtime, Voidstrap.Utility.LinuxRuntimeChoice.Rosemary, StringComparison.OrdinalIgnoreCase);
+        bool mocktail = linux && string.Equals(runtime, Voidstrap.Utility.LinuxRuntimeChoice.Mocktail, StringComparison.OrdinalIgnoreCase);
+        SoberTabItem.Visibility = linux && !rosemary && !mocktail ? Visibility.Visible : Visibility.Collapsed;
         RosemaryTabItem.Visibility = rosemary ? Visibility.Visible : Visibility.Collapsed;
-        if (rosemary && ReferenceEquals(IntegrationsTabs.SelectedItem, SoberTabItem))
-        {
-            IntegrationsTabs.SelectedItem = RosemaryTabItem;
-        }
-        else if (linux && !rosemary && ReferenceEquals(IntegrationsTabs.SelectedItem, RosemaryTabItem))
-        {
-            IntegrationsTabs.SelectedItem = SoberTabItem;
-        }
-        else if (!linux && (ReferenceEquals(IntegrationsTabs.SelectedItem, SoberTabItem) || ReferenceEquals(IntegrationsTabs.SelectedItem, RosemaryTabItem)))
+        MocktailTabItem.Visibility = mocktail ? Visibility.Visible : Visibility.Collapsed;
+        if (!linux && (ReferenceEquals(IntegrationsTabs.SelectedItem, SoberTabItem)
+            || ReferenceEquals(IntegrationsTabs.SelectedItem, RosemaryTabItem)
+            || ReferenceEquals(IntegrationsTabs.SelectedItem, MocktailTabItem)))
         {
             IntegrationsTabs.SelectedIndex = 0;
         }
@@ -85,6 +93,8 @@ public partial class IntegrationsPage : UiPage
             return;
         }
         UpdateRuntimeTabs();
+        _viewModel.OnPropertyChanged(nameof(IntegrationsViewModel.LinuxPlayerRuntime));
+        SelectRuntimeTabByRuntime();
     }
 
     private void OnPageLoaded(object sender, RoutedEventArgs e)
@@ -112,6 +122,15 @@ public partial class IntegrationsPage : UiPage
         {
             SelectRuntimeTab(PendingRuntimeTabRosemary.Value);
         }
+        else if (PendingRuntimeTabKey is not null)
+        {
+            SelectRuntimeTabByRuntime(PendingRuntimeTabKey);
+        }
+        else
+        {
+            SelectRuntimeTabByRuntime();
+        }
+        _viewModel.OnPropertyChanged(nameof(IntegrationsViewModel.LinuxPlayerRuntime));
         _viewModel.OnPropertyChanged("UncapFpsToggleEnabled");
         _viewModel.OnPropertyChanged("UncapFPS");
         StartRpcPreview();

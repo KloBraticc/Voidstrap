@@ -16,6 +16,8 @@ namespace Voidstrap.Platform.Linux;
 
 public sealed partial class LinuxPlatformHost : IPlatformHost
 {
+	private readonly LinuxSoberRuntimeProvider _soberPlayerRuntime;
+	private IRobloxRuntimeProvider _playerRuntime;
 	public LinuxPlatformHost()
 		: this(new SystemProcessService(), null, LinuxRuntimeEnvironmentInfo.Detect())
 	{
@@ -39,7 +41,9 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 		SecureStore = new LinuxSecureStore(Processes);
 		LinuxSoberRuntimeProvider playerRuntime = new(Processes, runtimeEnvironment);
 		LinuxVinegarStudioRuntimeProvider studioRuntime = new(Processes, runtimeEnvironment);
-		PlayerRuntime = playerRuntime;
+		_soberPlayerRuntime = playerRuntime;
+		MocktailRuntime = new LinuxMocktailRuntimeProvider(Processes);
+		_playerRuntime = playerRuntime;
 		StudioRuntime = studioRuntime;
 		LinuxProtocolRegistration protocolRegistration = new(Processes, (LinuxPaths)Paths);
 		ProtocolRegistration = protocolRegistration;
@@ -75,7 +79,18 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 
 	public IProcessService Processes { get; }
 
-	public IRobloxRuntimeProvider PlayerRuntime { get; }
+	public IRobloxRuntimeProvider PlayerRuntime => _playerRuntime;
+
+	public LinuxMocktailRuntimeProvider MocktailRuntime { get; }
+
+	public void SelectPlayerRuntime(string runtime, string? mocktailExecutable = null)
+	{
+		MocktailRuntime.SetExecutablePath(mocktailExecutable);
+		_playerRuntime = string.Equals(runtime, "mocktail", StringComparison.OrdinalIgnoreCase)
+			&& LinuxMocktailRuntimeProvider.IsSupportedHost
+			? MocktailRuntime
+			: _soberPlayerRuntime;
+	}
 
 	public IRobloxRuntimeProvider StudioRuntime { get; }
 

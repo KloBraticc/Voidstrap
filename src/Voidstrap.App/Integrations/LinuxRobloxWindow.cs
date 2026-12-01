@@ -191,7 +191,7 @@ internal sealed class LinuxRobloxWindow : IDisposable
             iconVersion = _iconVersion;
         }
 
-        IReadOnlyList<nint> windows = LinuxWindowInterop.FindSoberWindows();
+        IReadOnlyList<nint> windows = LinuxWindowInterop.FindRuntimeWindows();
         if (windows.Count == 0)
             return;
 

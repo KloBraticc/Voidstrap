@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -7572,6 +7572,9 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linuxवर Roblox Studio ची macOS आवृत्ती चालवते</value>
+  </data>
+  <data name="Menu.Mocktail.Title" xml:space="preserve">
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
     <value>Rosemary</value>

@@ -10,11 +10,18 @@ public static class LinuxRuntimeChoice
     public const string Sober = "sober";
     public const string Vinegar = "vinegar";
     public const string Rosemary = "rosemary";
+    public const string Mocktail = "mocktail";
+
+    public static string PlayerRuntime => NormalizePlayerRuntime(App.Settings?.Prop.LinuxPlayerRuntime);
+
+    public static string PageRuntime => _pageRuntime ?? PlayerRuntime;
 
     public static bool UsesRosemary(LaunchMode mode)
     {
         if (!Platform.UsesLinuxHost || App.Settings?.Prop == null)
             return false;
+        if (mode == LaunchMode.Player)
+            return PlayerRuntime == Rosemary && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost;
         if (Platform.IsFreeBSD)
             return Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost;
         string choice = mode == LaunchMode.Player ? App.Settings.Prop.LinuxPlayerRuntime : App.Settings.Prop.LinuxStudioRuntime;
@@ -22,24 +29,38 @@ public static class LinuxRuntimeChoice
             && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost;
     }
 
+    public static bool UsesMocktail(LaunchMode mode) =>
+        Platform.UsesLinuxHost
+        && mode == LaunchMode.Player
+        && PlayerRuntime == Mocktail
+        && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost;
+
     public static bool PlayerUsesRosemary => UsesRosemary(LaunchMode.Player);
 
+    public static bool PlayerUsesMocktail => UsesMocktail(LaunchMode.Player);
+
     private static bool? _pageUsesRosemary;
+    private static string? _pageRuntime;
 
     public static bool PageUsesRosemary => _pageUsesRosemary ?? PlayerUsesRosemary;
+
+    public static bool PageUsesMocktail => PageRuntime == Mocktail;
 
     public static void Select(LaunchMode mode, string runtime)
     {
         if (App.Settings?.Prop == null)
             return;
         if (mode == LaunchMode.Player)
-            App.Settings.Prop.LinuxPlayerRuntime = string.Equals(runtime, Rosemary, StringComparison.OrdinalIgnoreCase) ? Rosemary : Sober;
+            App.Settings.Prop.LinuxPlayerRuntime = NormalizePlayerRuntime(runtime);
         else
             App.Settings.Prop.LinuxStudioRuntime = string.Equals(runtime, Rosemary, StringComparison.OrdinalIgnoreCase)
                 ? Rosemary
                 : Vinegar;
         App.Settings.Save();
+        _pageRuntime = mode == LaunchMode.Player ? NormalizePlayerRuntime(runtime) : null;
         _pageUsesRosemary = UsesRosemary(mode);
+        if (Platform.RuntimeHost is LinuxPlatformHost host)
+            host.SelectPlayerRuntime(mode == LaunchMode.Player ? NormalizePlayerRuntime(runtime) : PlayerRuntime, App.Settings.Prop.MocktailExecutablePath);
         Changed?.Invoke(null, EventArgs.Empty);
         PrefetchRosemary();
     }
@@ -185,6 +206,20 @@ public static class LinuxRuntimeChoice
         App.Settings.Prop.LinuxStudioRuntime = rosemary ? Rosemary : Vinegar;
         App.Settings.Save();
         _pageUsesRosemary = null;
+        _pageRuntime = null;
+        if (Platform.RuntimeHost is LinuxPlatformHost host)
+            host.SelectPlayerRuntime(PlayerRuntime, App.Settings.Prop.MocktailExecutablePath);
         Changed?.Invoke(null, EventArgs.Empty);
+    }
+
+    private static string NormalizePlayerRuntime(string? runtime)
+    {
+        if (string.Equals(runtime, Mocktail, StringComparison.OrdinalIgnoreCase)
+            && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost)
+            return Mocktail;
+        if (string.Equals(runtime, Rosemary, StringComparison.OrdinalIgnoreCase)
+            && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost)
+            return Rosemary;
+        return Platform.IsFreeBSD && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost ? Rosemary : Sober;
     }
 }

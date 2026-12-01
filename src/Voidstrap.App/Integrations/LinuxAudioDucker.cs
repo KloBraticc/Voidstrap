@@ -116,7 +116,7 @@ internal static class LinuxAudioDucker
                         || (
                             streams.Count > 0
                             && (
-                                LinuxWindowInterop.FindSoberWindows().Count > 0
+                                LinuxWindowInterop.FindRuntimeWindows().Count > 0
                                 || LinuxWindowInterop.FindProcessWindows(LinuxAudioSessions.RosemaryPlayerProcessIds()).Count > 0
                             )
                         );

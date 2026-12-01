@@ -38,7 +38,7 @@ public static partial class LinuxWindowInterop
 	private const int OwnerReadWrite = 384;
 	private const int IpcRemove = 0;
 
-	private static readonly string[] RuntimeClassMarkers = ["sober", "roblox"];
+	private static readonly string[] RuntimeClassMarkers = ["sober", "roblox", "mocktail"];
 	private static readonly object Sync = new();
 	private static readonly object SandboxProcessSync = new();
 	private const long SandboxProcessScanInterval = 3000;
@@ -947,6 +947,28 @@ public static partial class LinuxWindowInterop
 			foreach (nint window in EnumerateClientWindows(display))
 			{
 				if (IsSoberWindow(display, window))
+					found.Add(window);
+			}
+		}
+		catch (Exception)
+		{
+		}
+
+		return found;
+	}
+
+	public static IReadOnlyList<nint> FindRuntimeWindows()
+	{
+		nint display = Display;
+		if (display == 0)
+			return Array.Empty<nint>();
+
+		List<nint> found = new();
+		try
+		{
+			foreach (nint window in EnumerateClientWindows(display))
+			{
+				if (IsRuntimeWindow(display, window))
 					found.Add(window);
 			}
 		}

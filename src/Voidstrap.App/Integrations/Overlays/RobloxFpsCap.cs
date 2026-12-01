@@ -12,6 +12,11 @@ namespace Voidstrap.Integrations.Overlays
 
         private static string ResolveFilePath()
         {
+            if (Voidstrap.Utility.Platform.UsesLinuxHost
+                && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
+                && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost)
+                return mocktailHost.MocktailRuntime.GlobalSettingsFilePath;
+
             if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
                 return Path.Combine(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot, "GlobalBasicSettings_13.xml");
 

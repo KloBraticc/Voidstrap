@@ -228,7 +228,9 @@ internal static partial class Cli
         Console.WriteLine("FastFlags: " + App.FastFlags.Prop.Count);
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            Console.WriteLine("Roblox: managed by " + (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary ? "Rosemary" : "Sober"));
+            Console.WriteLine("Roblox: managed by " + (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
+                ? "Mocktail"
+                : Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary ? "Rosemary" : "Sober"));
         }
         else
         {
@@ -280,6 +282,11 @@ internal static partial class Cli
 
     private static async Task<int> InstallSoberAsync(bool repair)
     {
+        if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+        {
+            Console.Error.WriteLine("Mocktail is installed separately. Select its executable in Integrations or install it from mocktail.bigrat.space.");
+            return 1;
+        }
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
         {
             Console.Error.WriteLine("Rosemary is selected, it installs Roblox itself the next time you launch");

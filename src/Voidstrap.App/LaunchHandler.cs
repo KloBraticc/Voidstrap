@@ -1241,9 +1241,9 @@ public static class LaunchHandler
         }
     }
 
-    private static bool StartResidentWatcher(int processId, bool isSoberPlayer)
+    private static bool StartResidentWatcher(int processId, bool isPlayer, bool waitForSoberExit = false)
     {
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && !isSoberPlayer)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && !isPlayer)
             return StartStudioResident(processId);
 
         try
@@ -1253,7 +1253,7 @@ public static class LaunchHandler
             Watcher resident = new(watcherData);
             Voidstrap.Integrations.LinuxAutoFullscreen? autoFullscreen = null;
 
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && isSoberPlayer && !_rosemarySession)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer)
             {
                 System.Windows.Application? application = System.Windows.Application.Current;
 
@@ -1274,7 +1274,7 @@ public static class LaunchHandler
                         Task residentTask = resident.Run();
                         bool soberExitObserved =
                             Voidstrap.Utility.Platform.UsesLinuxHost
-                            && !_rosemarySession
+                            && waitForSoberExit
                             && await WaitForSoberExitAsync(_residentCancellation.Token);
                         if (!soberExitObserved)
                             await residentTask;
@@ -1333,7 +1333,7 @@ public static class LaunchHandler
                 }
             );
 
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && isSoberPlayer)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer)
                 Voidstrap.Utility.LinuxSessionHandoff.RegisterResident();
             Volatile.Write(ref _residentActive, 1);
             App.Logger.WriteLine(
@@ -1348,8 +1348,6 @@ public static class LaunchHandler
             return false;
         }
     }
-
-    private static bool _rosemarySession;
 
     private static async Task<bool> LaunchRosemaryAsync(
         Bootstrapper bootstrapper,
@@ -1521,7 +1519,6 @@ public static class LaunchHandler
 
             App.Logger.WriteLine(LOG_IDENT, "Rosemary accepted the Roblox launch request as process " + processId);
             ClosePortableLaunchDialog();
-            _rosemarySession = true;
             if (overlay != null)
                 Voidstrap.Integrations.Overlays.LinuxGameOverlay.Start();
             residentStarted = StartResidentWatcher(processId, player);
@@ -1594,6 +1591,7 @@ public static class LaunchHandler
         IDisposable? soberLaunchLease = null;
         bool restarting = false;
         bool stayResident = false;
+        bool soberStartupStatusInstalled = false;
         CancellationToken cancellation = CancellationToken.None;
         CancellationTokenRegistration cancelRequested = default;
 
@@ -1609,7 +1607,9 @@ public static class LaunchHandler
             Voidstrap.Platform.RuntimeKind runtimeKind =
                 launchMode == LaunchMode.Player ? Voidstrap.Platform.RuntimeKind.Player : Voidstrap.Platform.RuntimeKind.Studio;
             bool rosemary = Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(launchMode);
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !rosemary)
+            bool mocktail = Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(launchMode);
+            bool sober = runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !rosemary && !mocktail;
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && sober)
             {
                 soberLaunchLease = Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.TryAcquireLaunchLease();
                 if (soberLaunchLease is null)
@@ -1644,7 +1644,7 @@ public static class LaunchHandler
                 launchTarget = rewrittenTarget;
                 App.LaunchSettings.RobloxLaunchArgs = rewrittenTarget;
             }
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !rosemary)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && sober)
                 App.Logger.WriteLine(
                     "LaunchHandler::LaunchPortableRuntime",
                     Voidstrap.Platform.Linux.SoberLaunchLink.Describe(App.LaunchSettings.RobloxLaunchArgs.Length > 0 ? launchTarget : null)
@@ -1667,7 +1667,12 @@ public static class LaunchHandler
                     return;
                 }
                 cancellation.ThrowIfCancellationRequested();
-                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
+                if (mocktail)
+                {
+                    SetPortableLaunchStatus("Closing the current Roblox session");
+                    await Voidstrap.Utility.LinuxSessionHandoff.RequestHandoffAsync(cancellation);
+                }
+                else if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
                 {
                     SetPortableLaunchStatus("Closing the current Roblox session");
                     await Voidstrap.Utility.LinuxSessionHandoff.RequestHandoffAsync(cancellation);
@@ -1734,8 +1739,8 @@ public static class LaunchHandler
                 Voidstrap.Platform.IRobloxRuntimeProvider provider =
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player ? host.PlayerRuntime : host.StudioRuntime;
                 SetPortableLaunchStatus(Strings.Bootstrapper_Status_Connecting);
-                Voidstrap.Platform.RuntimeInstallation installation = await provider.FindInstallationAsync();
-                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
+                Voidstrap.Platform.RuntimeInstallation installation = await provider.FindInstallationAsync(cancellation);
+                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !mocktail)
                 {
                     installation = await Bootstrapper.EnsureSoberInstalledAsync(
                         provider,
@@ -1745,7 +1750,7 @@ public static class LaunchHandler
                         cancellation
                     );
                 }
-                else
+                else if (runtimeKind == Voidstrap.Platform.RuntimeKind.Studio)
                 {
                     installation = await Bootstrapper.EnsureVinegarInstalledAsync(
                         provider,
@@ -1758,11 +1763,29 @@ public static class LaunchHandler
                 cancellation.ThrowIfCancellationRequested();
                 if (!installation.Capability.IsAvailable)
                 {
-                    ShowPortableLaunchFailure(installation.Capability.Reason);
+                    ShowPortableLaunchFailure(mocktail ? Strings.Dialog_PlayerError_FailedLaunch : installation.Capability.Reason);
                     return;
                 }
 
+                if (mocktail)
+                {
+                    try
+                    {
+                        await Voidstrap.Utility.MocktailConfiguration.SyncFastFlagsAsync(cancellation);
+                    }
+                    catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteLine("LaunchHandler::LaunchPortableRuntime", "Mocktail FastFlags could not be synchronized: " + ex.Message);
+                    }
+                }
+
                 if (
+                    !mocktail
+                    &&
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player
                     && !await Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.IsRobloxPackageInstalledAsync(cancellation)
                 )
@@ -1796,6 +1819,8 @@ public static class LaunchHandler
                 }
 
                 if (
+                    !mocktail
+                    &&
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player
                     && await Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.NeedsSandboxRefreshAsync(cancellation)
                 )
@@ -1822,7 +1847,7 @@ public static class LaunchHandler
                     return;
                 }
 
-                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !File.Exists(App.GlobalSettings.FileLocation))
+                if (!mocktail && runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !File.Exists(App.GlobalSettings.FileLocation))
                 {
                     App.GlobalSettings.Load();
                     if (!App.GlobalSettings.Save())
@@ -1834,48 +1859,51 @@ public static class LaunchHandler
                     }
                 }
 
-                cancellation.ThrowIfCancellationRequested();
-                SetPortableLaunchStatus(Strings.Bootstrapper_Status_Configuring);
-                Voidstrap.Platform.Linux.LinuxRuntimeConfiguration configuration =
-                    Voidstrap.Platform.Linux.LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
-                Voidstrap.Platform.OperationResult prepared = await configuration.PrepareAsync(
-                    installation,
-                    Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures),
-                    Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop)
-                );
-                if (!prepared.Succeeded)
+                if (!mocktail)
                 {
-                    ShowPortableLaunchFailure(prepared.Failure?.Message ?? "Linux runtime preparation failed.");
-                    return;
-                }
+                    cancellation.ThrowIfCancellationRequested();
+                    SetPortableLaunchStatus(Strings.Bootstrapper_Status_Configuring);
+                    Voidstrap.Platform.Linux.LinuxRuntimeConfiguration configuration =
+                        Voidstrap.Platform.Linux.LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
+                    Voidstrap.Platform.OperationResult prepared = await configuration.PrepareAsync(
+                        installation,
+                        Voidstrap.Utility.SoberConfigurationMapper.CreatePlayerOptions(App.Settings.Prop, bootstrapper.PreparedLinuxControllerTextures),
+                        Voidstrap.Utility.VinegarConfigurationMapper.CreateStudioOptions(App.Settings.Prop)
+                    );
+                    if (!prepared.Succeeded)
+                    {
+                        ShowPortableLaunchFailure(prepared.Failure?.Message ?? "Linux runtime preparation failed.");
+                        return;
+                    }
 
-                if (configuration.AddedAssets.Count > 0)
-                {
-                    App.Logger.WriteLine(
-                        "LaunchHandler::LaunchPortableRuntime",
-                        configuration.AddedAssets.Count
-                            + " mod files were added to the Sober Roblox package: "
-                            + string.Join(", ", configuration.AddedAssets.Take(20))
-                    );
-                }
+                    if (configuration.AddedAssets.Count > 0)
+                    {
+                        App.Logger.WriteLine(
+                            "LaunchHandler::LaunchPortableRuntime",
+                            configuration.AddedAssets.Count
+                                + " mod files were added to the Sober Roblox package: "
+                                + string.Join(", ", configuration.AddedAssets.Take(20))
+                        );
+                    }
 
-                if (configuration.SkippedAssets.Count > 0)
-                {
-                    App.Logger.WriteLine(
-                        "LaunchHandler::LaunchPortableRuntime",
-                        configuration.SkippedAssets.Count
-                            + " mod files have no matching asset in the installed Sober Roblox package and were not applied: "
-                            + string.Join(", ", configuration.SkippedAssets.Take(20))
-                    );
-                }
-                if (configuration.ConflictingAssets.Count > 0)
-                {
-                    App.Logger.WriteLine(
-                        "LaunchHandler::LaunchPortableRuntime",
-                        configuration.ConflictingAssets.Count
-                            + " mod files were skipped because an overlay path already exists: "
-                            + string.Join(", ", configuration.ConflictingAssets.Take(20))
-                    );
+                    if (configuration.SkippedAssets.Count > 0)
+                    {
+                        App.Logger.WriteLine(
+                            "LaunchHandler::LaunchPortableRuntime",
+                            configuration.SkippedAssets.Count
+                                + " mod files have no matching asset in the installed Sober Roblox package and were not applied: "
+                                + string.Join(", ", configuration.SkippedAssets.Take(20))
+                        );
+                    }
+                    if (configuration.ConflictingAssets.Count > 0)
+                    {
+                        App.Logger.WriteLine(
+                            "LaunchHandler::LaunchPortableRuntime",
+                            configuration.ConflictingAssets.Count
+                                + " mod files were skipped because an overlay path already exists: "
+                                + string.Join(", ", configuration.ConflictingAssets.Take(20))
+                        );
+                    }
                 }
             }
 
@@ -1968,12 +1996,15 @@ public static class LaunchHandler
 
             cancellation.ThrowIfCancellationRequested();
             SetPortableLaunchStatus(Strings.Bootstrapper_Status_Starting);
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && sober)
+            {
                 Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartupStatus = message =>
                 {
                     App.Logger.WriteLine("LaunchHandler::SoberStartup", message);
                     SetPortableLaunchStatus(message);
                 };
+                soberStartupStatusInstalled = true;
+            }
             if (OperatingSystem.IsMacOS() && runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
             {
                 Voidstrap.Utility.MacRobloxProcesses.CloseIdleMenuBarHelpers();
@@ -1996,7 +2027,7 @@ public static class LaunchHandler
             ClosePortableLaunchDialog();
             if (
                 Voidstrap.Utility.Platform.UsesLinuxHost
-                && StartResidentWatcher(result.Value.ProcessId, runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
+                && StartResidentWatcher(result.Value.ProcessId, runtimeKind == Voidstrap.Platform.RuntimeKind.Player, sober)
             )
             {
                 stayResident = true;
@@ -2031,7 +2062,7 @@ public static class LaunchHandler
         }
         finally
         {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (soberStartupStatusInstalled)
                 Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartupStatus = null;
             Voidstrap.Utility.MacVirtualDisplaySession.TakePrestarted()?.Dispose();
             cancelRequested.Dispose();

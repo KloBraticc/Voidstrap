@@ -59,7 +59,7 @@ namespace Voidstrap.Integrations
         {
             LinuxWindowGeometry geometry = LinuxWindowInterop.FindRuntimeWindow(_window);
 
-            if (geometry.Window == 0 || !LinuxWindowInterop.IsSoberRuntimeWindow(geometry.Window))
+            if (geometry.Window == 0 || !LinuxWindowInterop.IsRuntimeWindowHandle(geometry.Window))
             {
                 _window = 0;
                 _handled = false;

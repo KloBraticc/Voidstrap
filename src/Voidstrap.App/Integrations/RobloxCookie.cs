@@ -135,7 +135,8 @@ public static partial class RobloxCookie
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
         {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost
+                && (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary || Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail))
                 return SavedAccounts.ReadLiveCookie();
             return Voidstrap.Utility.Platform.UsesLinuxHost ? ReadFromSober() : ReadFromMac();
         }
@@ -486,6 +487,8 @@ public static partial class RobloxCookie
             return null;
         }
     }
+
+    internal static string? ExtractCookieFromText(string contents) => Extract(contents);
 
     public static bool WriteLoginFile(string cookie, string? templateDatPath, string outputDatPath)
     {

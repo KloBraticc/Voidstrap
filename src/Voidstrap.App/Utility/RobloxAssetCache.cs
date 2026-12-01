@@ -24,7 +24,10 @@ internal static class RobloxAssetCache
 
     public const string ManifestName = "AssetCache.lock";
 
-    public static string Root => Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary
+    public static string Root => Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesMocktail
+        && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
+        ? Path.Combine(mocktailHost.MocktailRuntime.RobloxCacheRoot, "rbx-storage")
+        : Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary
         ? Path.Combine(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot, "rbx-storage")
         : Voidstrap.Utility.Platform.UsesLinuxHost
         ? Path.Combine(
@@ -350,7 +353,19 @@ internal static class RobloxAssetCache
     {
         string roblox;
         string[] files;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesMocktail
+            && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost)
+        {
+            string appData = mocktailHost.MocktailRuntime.RobloxAppDataRoot;
+            roblox = mocktailHost.MocktailRuntime.RobloxCacheRoot;
+            files =
+            [
+                Path.Combine(appData, "rbx-storage.db"),
+                Path.Combine(appData, "rbx-storage.db-wal"),
+                Path.Combine(appData, "rbx-storage.db-shm")
+            ];
+        }
+        else if (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary)
         {
             roblox = Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot;
             files =

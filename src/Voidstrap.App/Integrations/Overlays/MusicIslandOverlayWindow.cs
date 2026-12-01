@@ -85,6 +85,8 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private bool _dragging;
 
+    private bool _pollFailureLogged;
+
     private static bool WantsInteractive => App.Settings.Prop.MusicIslandInteractive && Voidstrap.Utility.Platform.IsWindows;
 
     public static void Reconcile()
@@ -365,6 +367,15 @@ internal sealed partial class MusicIslandOverlayWindow : Window
         try
         {
             track = await SpotifyNowPlaying.ReadAsync(_trackTitle);
+        }
+        catch (Exception ex)
+        {
+            if (!_pollFailureLogged)
+            {
+                _pollFailureLogged = true;
+                App.Logger.WriteLine("MusicIslandOverlayWindow", "Spotify status could not be refreshed: " + ex.GetType().Name);
+            }
+            return;
         }
         finally
         {

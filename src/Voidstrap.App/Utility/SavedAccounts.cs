@@ -54,7 +54,7 @@ public static class SavedAccounts
         "Roblox",
     };
 
-    private static readonly string[] LinuxRobloxProcessNames = { "sober", "Sober", "org.vinegarhq.Sober" };
+	private static readonly string[] LinuxRobloxProcessNames = { "sober", "Sober", "org.vinegarhq.Sober", "mocktail", "space.bigrat.mocktail" };
 
     private const int LinuxProcessCommMaxLength = 15;
 
@@ -72,6 +72,8 @@ public static class SavedAccounts
 
     private static CurrentAccountInfo? _current;
     private static (string Previous, string Current)? _liveLoginRotation;
+    private static DateTime _mocktailSecretReadAt = DateTime.MinValue;
+    private static string? _mocktailSecretCookie;
 
     private static string LaunchAccountPreviewPath => Path.Combine(Paths.Cache, "LaunchAccount.json");
 
@@ -83,17 +85,44 @@ public static class SavedAccounts
 
     private static bool UsesRosemaryAccountStore => Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary;
 
+    private static bool UsesMocktailAccountStore => Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesMocktail;
+
     private static string AccountMetaPath => Path.Combine(Paths.AccountBackups, "accounts.json");
 
     private static string PreviousSessionPath => Path.Combine(Paths.AccountBackups, "_previous_session.dat");
 
     internal static string LiveCookiePath =>
         UsesRosemaryAccountStore ? LinuxRosemary.GuestCookieStore
+        : UsesMocktailAccountStore && Platform.RuntimeHost is LinuxPlatformHost host ? host.MocktailRuntime.CookieFilePath
         : Platform.UsesLinuxHost ? RobloxCookie.SoberCookiePath
         : Platform.IsMacOS ? Voidstrap.Platform.MacOS.MacOSBinaryCookies.RobloxPlayerStore
         : App.RobloxCookiesFilePath;
 
-    internal static string? ReadLiveCookie() => ReadLoginCookie(LiveCookiePath);
+    internal static string? ReadLiveCookie()
+    {
+        string path = LiveCookiePath;
+        string? fileCookie = ReadLoginCookie(path);
+        if (!string.IsNullOrEmpty(fileCookie) || !UsesMocktailAccountStore || File.Exists(path))
+            return fileCookie;
+        if (DateTime.UtcNow - _mocktailSecretReadAt < TimeSpan.FromSeconds(2))
+            return _mocktailSecretCookie;
+        _mocktailSecretReadAt = DateTime.UtcNow;
+        _mocktailSecretCookie = null;
+        if (Platform.RuntimeHost is not LinuxPlatformHost host)
+            return null;
+        try
+        {
+            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(2));
+            var result = host.SecureStore.GetAsync("space.bigrat.mocktail.Cookie", path, timeout.Token).GetAwaiter().GetResult();
+            if (result.Succeeded && result.Value != null && result.Value.Found && !string.IsNullOrEmpty(result.Value.Value))
+                _mocktailSecretCookie = RobloxCookie.ExtractCookieFromText(result.Value.Value);
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LogIdent, "The Mocktail secure login could not be read: " + ex.GetType().Name);
+        }
+        return _mocktailSecretCookie;
+    }
 
     private static string? ReadLoginCookie(string path) =>
         UsesRosemaryAccountStore && string.Equals(path, LiveCookiePath, StringComparison.Ordinal)
@@ -102,6 +131,39 @@ public static class SavedAccounts
 
     private static bool WriteRosemaryCookie(string? cookie) =>
         LinuxRosemary.WriteCookie(RosemaryCookieName, RosemaryCookieDomain, cookie);
+
+    private static bool WriteMocktailCookie(string cookie)
+    {
+        if (string.IsNullOrWhiteSpace(cookie) || cookie.IndexOfAny(['\r', '\n', '\0']) >= 0)
+            return false;
+        string path = LiveCookiePath;
+        string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            using (FileStream stream = new(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                byte[] bytes = System.Text.Encoding.UTF8.GetBytes(RosemaryCookieName + "=" + cookie + "\n");
+                stream.Write(bytes);
+                stream.Flush(true);
+            }
+            File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            File.Move(temporary, path, true);
+            _mocktailSecretReadAt = DateTime.MinValue;
+            _mocktailSecretCookie = null;
+            return string.Equals(RobloxCookie.ExtractCookieFromDat(path), cookie, StringComparison.Ordinal);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            App.Logger?.WriteLine(LogIdent, "The Mocktail login could not be saved: " + ex.Message);
+            return false;
+        }
+        finally
+        {
+            try { File.Delete(temporary); }
+            catch (IOException) { }
+        }
+    }
 
     private static string? ReadLegacyRosemaryCookie()
     {
@@ -183,6 +245,10 @@ public static class SavedAccounts
             if (UsesRosemaryAccountStore)
             {
                 updatedLive = string.Equals(ReadLiveCookie(), previous, StringComparison.Ordinal) && WriteRosemaryCookie(rotated);
+            }
+            else if (UsesMocktailAccountStore)
+            {
+                updatedLive = string.Equals(ReadLiveCookie(), previous, StringComparison.Ordinal) && WriteMocktailCookie(rotated);
             }
             else
             {
@@ -426,7 +492,7 @@ public static class SavedAccounts
     public static async Task<bool> EnsureCurrentAccountSavedAsync(CancellationToken token = default)
     {
         string live = LiveCookiePath;
-        if (string.IsNullOrEmpty(live) || (!UsesRosemaryAccountStore && !File.Exists(live)))
+        if (string.IsNullOrEmpty(live) || (!UsesRosemaryAccountStore && !UsesMocktailAccountStore && !File.Exists(live)))
             return false;
         try
         {
@@ -562,6 +628,29 @@ public static class SavedAccounts
                     RoReviewService.InvalidateSession();
                 }
             }
+            else if (UsesMocktailAccountStore && !alreadyActive && IsRobloxRunning())
+            {
+                throw new InvalidOperationException(Strings.Accounts_CloseRobloxPrompt);
+            }
+            else if (UsesMocktailAccountStore && !alreadyActive && !string.IsNullOrEmpty(liveCookie))
+            {
+                long outgoingId = FindLaunchAccountPreview(liveCookie)?.Account.UserId ?? 0;
+                if (outgoingId == 0)
+                {
+                    using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(6));
+                    try
+                    {
+                        outgoingId = (await RobloxCookie.VerifyAccountAsync(liveCookie, timeout.Token).ConfigureAwait(false))?.UserId ?? 0;
+                    }
+                    catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException or InvalidDataException)
+                    {
+                        throw new InvalidOperationException(Strings.Accounts_Status_Failed, ex);
+                    }
+                }
+                SavedAccount? outgoing = stored.Find(account => account.UserId == outgoingId);
+                if (outgoing != null && !RobloxCookie.WriteLoginFile(liveCookie, FindLoginTemplate(stored), DatPath(outgoing)))
+                    throw new IOException(Strings.Accounts_Status_Failed);
+            }
             else if (File.Exists(live) && !alreadyActive)
             {
                 try
@@ -603,7 +692,12 @@ public static class SavedAccounts
                 RoReviewService.InvalidateSession();
                 try
                 {
-                    if (!await SwapLoginCookieAsync(targetCookie, live).ConfigureAwait(false))
+                    if (UsesMocktailAccountStore)
+                    {
+                        if (!WriteMocktailCookie(targetCookie))
+                            throw new IOException(Strings.Accounts_Status_Failed);
+                    }
+                    else if (!await SwapLoginCookieAsync(targetCookie, live).ConfigureAwait(false))
                         await CopyWithRetryAsync(DatPath(saved), live).ConfigureAwait(false);
                 }
                 catch when (backedUp && !File.Exists(live))
@@ -683,6 +777,28 @@ public static class SavedAccounts
                     throw new IOException(Strings.Accounts_Status_Failed);
                 if (!WriteRosemaryCookie(null))
                     throw new IOException(Strings.Accounts_Status_Failed);
+                RoReviewService.InvalidateSession();
+                RobloxCookie.InvalidateCache();
+            }
+            else if (UsesMocktailAccountStore)
+            {
+                string? cookie = ReadLiveCookie();
+                if (!string.IsNullOrEmpty(cookie)
+                    && !RobloxCookie.WriteLoginFile(cookie, FindLoginTemplate(ReadStoredAccounts()), PreviousSessionPath))
+                    throw new IOException(Strings.Accounts_Status_Failed);
+                if (File.Exists(live))
+                {
+                    await CopyWithRetryAsync(live, PreviousSessionPath).ConfigureAwait(false);
+                    File.Delete(live);
+                }
+                if (Platform.RuntimeHost is LinuxPlatformHost host)
+                {
+                    var result = await host.SecureStore.DeleteAsync("space.bigrat.mocktail.Cookie", live).ConfigureAwait(false);
+                    if (!result.Succeeded)
+                        App.Logger?.WriteLine(LogIdent, "The old Mocktail secure login could not be removed: " + result.Failure?.Code);
+                }
+                _mocktailSecretReadAt = DateTime.MinValue;
+                _mocktailSecretCookie = null;
                 RoReviewService.InvalidateSession();
                 RobloxCookie.InvalidateCache();
             }

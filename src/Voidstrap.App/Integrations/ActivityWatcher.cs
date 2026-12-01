@@ -789,7 +789,11 @@ public partial class ActivityWatcher : IDisposable
     private static string[] GetClientLogDirectories()
     {
         List<string> candidates = [];
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+        {
+            candidates.AddRange(Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailLogDirectories());
+        }
+        else if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
         {
             candidates.AddRange(Voidstrap.Platform.Linux.LinuxRosemary.LogDirectories());
         }
@@ -945,13 +949,13 @@ public partial class ActivityWatcher : IDisposable
                             LogLocation = replacement.FullName;
                             StopLogWatcher();
                             StartLogWatcher(replacement);
-                            App.Logger.WriteLine("ActivityWatcher::Start", "Sober started a new log, now reading " + LogLocation);
+                            App.Logger.WriteLine("ActivityWatcher::Start", "The selected player runtime started a new log, now reading " + LogLocation);
                             CloseSessionForNewLinuxLog();
                             continue;
                         }
                         catch (Exception ex)
                         {
-                            App.Logger.WriteLine("ActivityWatcher::Start", "Could not open the new Sober log: " + ex.Message);
+                            App.Logger.WriteLine("ActivityWatcher::Start", "Could not open the new player runtime log: " + ex.Message);
                         }
                     }
                     try
@@ -1025,7 +1029,7 @@ public partial class ActivityWatcher : IDisposable
                     LogLocation = replacement.FullName;
                     StopLogWatcher();
                     StartLogWatcher(replacement);
-                    App.Logger.WriteLine("ActivityWatcher::Start", "Sober started a new log, now reading " + LogLocation);
+                    App.Logger.WriteLine("ActivityWatcher::Start", "The selected player runtime started a new log, now reading " + LogLocation);
                     CloseSessionForNewLinuxLog();
                     continue;
                 }
@@ -1062,9 +1066,11 @@ public partial class ActivityWatcher : IDisposable
                 reported = true;
                 App.Logger.WriteLine(
                     "ActivityWatcher::Start",
-                    Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
-                        ? "Waiting for Roblox to write its log in the Rosemary prefix"
-                        : "Waiting for Sober to write its log"
+                    Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
+                        ? "Waiting for Mocktail to write the Roblox session log"
+                        : Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
+                            ? "Waiting for Roblox to write its log in the Rosemary prefix"
+                            : "Waiting for Sober to write its log"
                 );
             }
             if (!await WaitAsync(1500, token))
@@ -1088,13 +1094,13 @@ public partial class ActivityWatcher : IDisposable
         return file;
     }
 
-    private static FileInfo? FindNewestLinuxLog(DateTime threshold, out bool fromSober)
+    private static FileInfo? FindNewestLinuxLog(DateTime threshold, out bool fromSelectedRuntime)
     {
         FileInfo? newest = null;
-        fromSober = false;
+        fromSelectedRuntime = false;
         foreach (string directory in GetClientLogDirectories())
         {
-            bool soberDirectory = IsSoberLogDirectory(directory);
+            bool selectedRuntimeDirectory = IsSelectedRuntimeLogDirectory(directory);
             foreach (FileInfo file in new DirectoryInfo(directory).EnumerateFiles())
             {
                 if (!IsClientLogFile(file))
@@ -1108,20 +1114,25 @@ public partial class ActivityWatcher : IDisposable
                 }
                 bool better =
                     newest == null
-                    || soberDirectory && !fromSober
-                    || soberDirectory == fromSober && target.LastWriteTimeUtc > newest.LastWriteTimeUtc;
+                    || selectedRuntimeDirectory && !fromSelectedRuntime
+                    || selectedRuntimeDirectory == fromSelectedRuntime && target.LastWriteTimeUtc > newest.LastWriteTimeUtc;
                 if (better)
                 {
                     newest = target;
-                    fromSober = soberDirectory;
+                    fromSelectedRuntime = selectedRuntimeDirectory;
                 }
             }
         }
         return newest;
     }
 
-    private static bool IsSoberLogDirectory(string? directory)
+    private static bool IsSelectedRuntimeLogDirectory(string? directory)
     {
+        if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+            return Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
+                && string.Equals(directory, mocktailHost.MocktailRuntime.LogsDirectory, StringComparison.Ordinal);
+        if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
+            return Voidstrap.Platform.Linux.LinuxRosemary.LogDirectories().Contains(directory, StringComparer.Ordinal);
         return string.Equals(Path.GetFileName(directory), "sober_logs", StringComparison.Ordinal);
     }
 
@@ -1134,13 +1145,13 @@ public partial class ActivityWatcher : IDisposable
         _nextLogScan = Environment.TickCount64 + 2000;
         try
         {
-            FileInfo? best = FindNewestLinuxLog(_createdUtc.AddSeconds(-5), out bool fromSober);
+            FileInfo? best = FindNewestLinuxLog(_createdUtc.AddSeconds(-5), out bool fromSelectedRuntime);
             if (best == null)
             {
                 return null;
             }
             bool differs = !string.Equals(best.FullName, LogLocation, StringComparison.Ordinal);
-            if (differs && fromSober && !IsSoberLogDirectory(Path.GetDirectoryName(LogLocation)))
+            if (differs && fromSelectedRuntime && !IsSelectedRuntimeLogDirectory(Path.GetDirectoryName(LogLocation)))
             {
                 return best;
             }

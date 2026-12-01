@@ -226,10 +226,19 @@ internal static class Paths
 
     public static string RobloxLogs
     {
-        get =>
-            Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
-                ? LinuxRosemary.GuestLogs
-                : _robloxLogs;
+        get
+        {
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+                return _robloxLogs;
+            if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+            {
+                if (Voidstrap.Utility.Platform.RuntimeHost is LinuxPlatformHost mocktailHost)
+                    return mocktailHost.MocktailRuntime.LogsDirectory;
+                IReadOnlyList<string> candidates = LinuxMocktailRuntimeProvider.MocktailLogDirectories();
+                return candidates.FirstOrDefault(Directory.Exists) ?? candidates.First();
+            }
+            return Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary ? LinuxRosemary.GuestLogs : _robloxLogs;
+        }
         private set => _robloxLogs = value;
     }
 
@@ -237,10 +246,16 @@ internal static class Paths
 
     public static string RobloxCache
     {
-        get =>
-            Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
-                ? Path.Combine(LinuxRosemary.GuestHome, "Library", "Caches")
-                : _robloxCache;
+        get
+        {
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+                return _robloxCache;
+            if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
+                return Path.Combine(LinuxRosemary.GuestHome, "Library", "Caches");
+            if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail && Voidstrap.Utility.Platform.RuntimeHost is LinuxPlatformHost host)
+                return host.MocktailRuntime.RobloxCacheRoot;
+            return _robloxCache;
+        }
         private set => _robloxCache = value;
     }
 

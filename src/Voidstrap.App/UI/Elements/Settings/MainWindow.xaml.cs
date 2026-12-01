@@ -2971,9 +2971,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         NavigateTopNav(typeof(ExtensionPage));
     }
 
-    private bool? _linuxRuntimeTitleIsRosemary;
+    private string? _linuxRuntimeTitleKey;
     private BitmapSource? _soberTitleIcon;
     private BitmapSource? _rosemaryTitleIcon;
+    private BitmapSource? _mocktailTitleIcon;
 
     private void UpdateLinuxRuntimeTitleButton()
     {
@@ -2981,18 +2982,26 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             return;
         }
-        bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary;
-        string title = rosemary ? Strings.Menu_Rosemary_Title : Strings.Menu_Sober_Title;
+        string runtime = Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime;
+        string title = runtime switch
+        {
+            Voidstrap.Utility.LinuxRuntimeChoice.Rosemary => Strings.Menu_Rosemary_Title,
+            Voidstrap.Utility.LinuxRuntimeChoice.Mocktail => Strings.Menu_Mocktail_Title,
+            _ => Strings.Menu_Sober_Title,
+        };
         LinuxRuntimeTitleButton.ToolTip = title;
         AutomationProperties.SetName(LinuxRuntimeTitleButton, title);
-        if (_linuxRuntimeTitleIsRosemary == rosemary)
+        if (string.Equals(_linuxRuntimeTitleKey, runtime, StringComparison.Ordinal))
         {
             return;
         }
-        _linuxRuntimeTitleIsRosemary = rosemary;
-        BitmapSource? icon = rosemary
-            ? (_rosemaryTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/RosemaryIcon.png", 48))
-            : (_soberTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/SoberIcon.png", 48));
+        _linuxRuntimeTitleKey = runtime;
+        BitmapSource? icon = runtime switch
+        {
+            Voidstrap.Utility.LinuxRuntimeChoice.Rosemary => _rosemaryTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/RosemaryIcon.png", 48),
+            Voidstrap.Utility.LinuxRuntimeChoice.Mocktail => _mocktailTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/MocktailIcon.png", 48),
+            _ => _soberTitleIcon ??= SafeImaging.FromPack("pack://application:,,,/Resources/SoberIcon.png", 48),
+        };
         if (icon != null)
         {
             LinuxRuntimeTitleIcon.Source = icon;
@@ -3000,7 +3009,32 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     }
 
     private void LinuxRuntimeTitleButton_Click(object sender, RoutedEventArgs e) =>
-        OpenLinuxRuntimeTab(Voidstrap.Utility.LinuxRuntimeChoice.PageUsesRosemary);
+        OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.PageRuntime);
+
+    private bool OpenLinuxRuntimeTabForRuntime(string runtime)
+    {
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost || _isClosed)
+            return false;
+        CloseOverlayPopups();
+        if (RootFrame.Content is IntegrationsPage current && current.IsLoaded)
+        {
+            current.SelectRuntimeTabByRuntime(runtime);
+            return true;
+        }
+        IntegrationsPage.PendingRuntimeTabRosemary = null;
+        IntegrationsPage.PendingRuntimeTabKey = runtime;
+        if (!RootNavigation.Navigate(typeof(IntegrationsPage)))
+        {
+            if (RootFrame.Content is IntegrationsPage existing)
+                existing.SelectRuntimeTabByRuntime(runtime);
+            else
+                RootNavigation.NavigateExternal(new IntegrationsPage());
+            return true;
+        }
+        if (RootFrame.Content is IntegrationsPage navigated && navigated.IsLoaded)
+            navigated.SelectRuntimeTabByRuntime(runtime);
+        return true;
+    }
 
     private bool OpenLinuxRuntimeTab(bool? rosemary = null)
     {
@@ -7358,13 +7392,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             bool installed = IsLaunchTargetInstalled(studio);
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                string runtime =
-                    Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(
-                        studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player
-                    )
+                Voidstrap.Enums.LaunchMode mode = studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
+                string runtime = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode)
+                    ? Strings.Menu_Mocktail_Title
+                    : Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode)
                         ? "Rosemary"
-                    : studio ? "Vinegar"
-                    : "Sober";
+                        : studio ? "Vinegar" : "Sober";
                 content = string.Format(installed ? Strings.Menu_SaveAndLaunchRuntime : Strings.Menu_InstallRuntime, runtime);
             }
             else
@@ -7386,6 +7419,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
+                if (Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(
+                    studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player
+                ))
+                    return DownloadsViewModel.Shared.Items.FirstOrDefault(download => download.IsMocktail)?.IsInstalled == true;
                 if (
                     Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(
                         studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player
@@ -8338,8 +8375,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 vm.SelectedLaunchModeIndex == 1 ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
+                bool mocktail = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode);
                 bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode);
-                current ??= downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && download.IsRosemary == rosemary);
+                current ??= downloads.Items.FirstOrDefault(download =>
+                    download.LaunchMode == mode && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
+                );
             }
             current ??= downloads.Items.FirstOrDefault(download => download.LaunchMode == mode);
         }

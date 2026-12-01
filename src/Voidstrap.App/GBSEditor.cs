@@ -83,9 +83,11 @@ public class GBSEditor
 
     public virtual string FileLocation =>
         Voidstrap.Utility.Platform.UsesLinuxHost
-            ? Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
-                ? Path.Combine(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot, "GlobalBasicSettings_13.xml")
-                : SoberFileLocation
+            ? Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
+                ? mocktailHost.MocktailRuntime.GlobalSettingsFilePath
+                : Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary
+                    ? Path.Combine(Voidstrap.Platform.Linux.LinuxRosemary.GuestRobloxRoot, "GlobalBasicSettings_13.xml")
+                    : SoberFileLocation
             : Path.Combine(Voidstrap.Utility.RobloxLocalReset.Root, "GlobalBasicSettings_13.xml");
 
     private static string SoberFileLocation

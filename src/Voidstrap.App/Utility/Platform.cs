@@ -44,7 +44,9 @@ namespace Voidstrap.Utility
         {
             if (UsesLinuxHost)
             {
-                return new LinuxPlatformHost(new SystemProcessService(), LinuxGithubPlatformUpdater.Create());
+                LinuxPlatformHost host = new(new SystemProcessService(), LinuxGithubPlatformUpdater.Create());
+                host.SelectPlayerRuntime(LinuxRuntimeChoice.PlayerRuntime, App.Settings?.Prop.MocktailExecutablePath);
+                return host;
             }
 
             if (IsMacOS)

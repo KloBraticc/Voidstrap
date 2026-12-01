@@ -46,6 +46,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             public LaunchMode LaunchMode => _launchMode;
             public string RuntimeKey => _processName;
             public bool IsRosemary => string.Equals(_processName, Voidstrap.Utility.LinuxRuntimeChoice.Rosemary, StringComparison.Ordinal);
+            public bool IsMocktail => string.Equals(_processName, Voidstrap.Utility.LinuxRuntimeChoice.Mocktail, StringComparison.Ordinal);
             private Voidstrap.Platform.Linux.RosemaryApplication RosemaryApplication =>
                 _launchMode == LaunchMode.Studio
                     ? Voidstrap.Platform.Linux.RosemaryApplication.Studio
@@ -91,8 +92,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string LocationText { get; private set; } = "";
             public string PrimaryButtonText { get; private set; } = "Install";
 
-            public Wpf.Ui.Common.SymbolRegular PrimaryIcon => Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
-            public bool CanUninstall => IsInstalled && !IsBusy;
+            public Wpf.Ui.Common.SymbolRegular PrimaryIcon => IsMocktail ? Wpf.Ui.Common.SymbolRegular.Open24 : Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
+            public bool CanUninstall => IsInstalled && !IsBusy && !IsMocktail;
             public bool CanPrimary => !IsBusy;
 
             public double Progress { get; private set; }
@@ -125,7 +126,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public string VerifyText { get; private set; } = "";
             public bool HasVerifyText => VerifyText.Length > 0;
-            public bool CanVerify => IsInstalled && !IsBusy;
+            public bool CanVerify => IsInstalled && !IsBusy && !IsMocktail;
 
             private CancellationTokenSource? _verifyCts;
 
@@ -392,6 +393,11 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private void RefreshLinuxRuntime()
             {
+                if (IsMocktail)
+                {
+                    RefreshMocktailRuntime();
+                    return;
+                }
                 if (IsRosemary)
                 {
                     RefreshRosemaryRuntime();
@@ -421,6 +427,49 @@ namespace Voidstrap.UI.ViewModels.Settings
                 SizeText = "";
                 OnPropertyChanged(nameof(Subtitle));
                 RaiseAll();
+            }
+
+            private int _mocktailRefreshActive;
+            private bool _mocktailFlatpak;
+
+            private void RefreshMocktailRuntime()
+            {
+                if (Interlocked.Exchange(ref _mocktailRefreshActive, 1) != 0)
+                    return;
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        if (Voidstrap.Utility.Platform.RuntimeHost is not Voidstrap.Platform.Linux.LinuxPlatformHost host)
+                            return;
+                        host.MocktailRuntime.SetExecutablePath(App.Settings.Prop.MocktailExecutablePath);
+                        Voidstrap.Platform.RuntimeInstallation installation = await host.MocktailRuntime.FindInstallationAsync().ConfigureAwait(false);
+                        Application.Current?.Dispatcher.BeginInvoke((Action)(() =>
+                        {
+                            IsInstalled = installation.Capability.IsAvailable;
+                            _mocktailFlatpak = installation.Provider.Contains("Flatpak", StringComparison.OrdinalIgnoreCase);
+                            LocationText = installation.Location
+                                ?? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailConfigRoot(false);
+                            VersionText = installation.Provider;
+							StatusText = IsInstalled ? Strings.Menu_Rosemary_Installed : Strings.Menu_Rosemary_NotInstalled;
+                            PrimaryButtonText = IsInstalled ? Strings.Common_Open : Strings.Common_Navigation_Install;
+                            Subtitle = "";
+                            SizeText = "";
+                            UpdateAvailable = false;
+                            OnPropertyChanged(nameof(Subtitle));
+                            OnPropertyChanged(nameof(PrimaryIcon));
+                            RaiseAll();
+                        }));
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger?.WriteLine("DownloadsViewModel::Mocktail", "Runtime detection failed: " + ex.Message);
+                    }
+                    finally
+                    {
+                        Interlocked.Exchange(ref _mocktailRefreshActive, 0);
+                    }
+                });
             }
 
             private void RaiseAll()
@@ -463,6 +512,11 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 if (IsBusy)
                     return false;
+                if (IsMocktail)
+                {
+					Voidstrap.Utilities.OpenWebLink("https://mocktail.bigrat.space/");
+                    return false;
+                }
                 if (IsRosemary)
                     return await InstallRosemaryAsync();
                 if (IsProcessRunning(_processName))
@@ -643,7 +697,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private async Task UninstallAsync()
             {
-                if (!IsInstalled || IsBusy)
+                if (!IsInstalled || IsBusy || IsMocktail)
                     return;
                 if (IsRosemary)
                 {
@@ -766,6 +820,13 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 try
                 {
+                    if (IsMocktail)
+                    {
+                        string configFolder = Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailConfigRoot(_mocktailFlatpak);
+                        Directory.CreateDirectory(configFolder);
+                        Voidstrap.Utility.PlatformShell.TryOpenUrl(configFolder);
+                        return;
+                    }
                     string dir = IsInstalled ? _appData.Directory : _appData.VersionsRoot;
                     if (!Directory.Exists(dir))
                         dir = _appData.VersionsRoot;
@@ -1812,6 +1873,22 @@ namespace Voidstrap.UI.ViewModels.Settings
                             "MacStudio",
                             LaunchMode.Studio,
                             Voidstrap.Utility.LinuxRuntimeChoice.Rosemary,
+                            false
+                        )
+                    );
+                }
+                if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost)
+                {
+                    Items.Add(
+                        new DownloadItem(
+                            this,
+                            new RobloxPlayerData(),
+                            Strings.Menu_Mocktail_Title,
+                            "",
+                            "pack://application:,,,/Resources/MocktailIcon.png",
+                            "WindowsPlayer",
+                            LaunchMode.Player,
+                            Voidstrap.Utility.LinuxRuntimeChoice.Mocktail,
                             false
                         )
                     );

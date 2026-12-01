@@ -41,8 +41,24 @@ public static class SpotifyNowPlaying
 
     private static async Task<SpotifyDesktopTrack?> ReadFreshAsync()
     {
-        SpotifyDesktopTrack? app = await ReadAppAsync();
-        SpotifyDesktopTrack? desktop = await SpotifyDesktopSession.ReadAsync(null);
+        SpotifyDesktopTrack? app = null;
+        SpotifyDesktopTrack? desktop = null;
+        try
+        {
+            app = await ReadAppAsync();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The Voidstrap Spotify player could not be read: " + ex.GetType().Name);
+        }
+        try
+        {
+            desktop = await SpotifyDesktopSession.ReadAsync(null);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The desktop media session could not be read: " + ex.GetType().Name);
+        }
         SpotifyDesktopTrack? chosen;
         if (desktop is { Playing: true })
             chosen = desktop;

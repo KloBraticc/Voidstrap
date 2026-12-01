@@ -311,9 +311,10 @@ namespace Voidstrap.UI.ViewModels.Installer
             LaunchMode mode = StudioSelected ? LaunchMode.Studio : LaunchMode.Player;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
+                bool mocktail = LinuxRuntimeChoice.UsesMocktail(mode);
                 bool rosemary = LinuxRuntimeChoice.UsesRosemary(mode);
                 DownloadsViewModel.DownloadItem? runtime = downloads.Items.FirstOrDefault(download =>
-                    download.LaunchMode == mode && download.IsRosemary == rosemary
+                    download.LaunchMode == mode && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
                 );
                 if (runtime != null)
                     return runtime;
