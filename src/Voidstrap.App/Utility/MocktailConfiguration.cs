@@ -47,6 +47,22 @@ internal static class MocktailConfiguration
 		await WritePrivateFileAsync(path, Encoding.UTF8.GetBytes(contents), cancellationToken).ConfigureAwait(false);
 	}
 
+	public static async Task DisableDiscordRpcAsync(CancellationToken cancellationToken = default)
+	{
+		ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);
+		if (!File.Exists(location.YamlPath))
+			return;
+
+		string text = await File.ReadAllTextAsync(location.YamlPath, cancellationToken).ConfigureAwait(false);
+		MocktailYaml yaml = new(text);
+		if (string.Equals(yaml.Get("integrations.discord_rpc.enabled"), "false", StringComparison.OrdinalIgnoreCase))
+			return;
+
+		yaml.Set("integrations.discord_rpc.enabled", "false");
+		await SaveConfigurationAsync(location.YamlPath, yaml.ToString(), cancellationToken).ConfigureAwait(false);
+		App.Logger?.WriteLine("MocktailConfiguration", "Disabled Mocktail Discord rich presence");
+	}
+
 	public static async Task SyncFastFlagsAsync(CancellationToken cancellationToken = default)
 	{
 		ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);

@@ -1806,6 +1806,7 @@ public static class LaunchHandler
 
                 if (mocktail)
                 {
+                    await Voidstrap.Utility.MocktailConfiguration.DisableDiscordRpcAsync(cancellation);
                     try
                     {
                         await Voidstrap.Utility.MocktailConfiguration.SyncFastFlagsAsync(cancellation);

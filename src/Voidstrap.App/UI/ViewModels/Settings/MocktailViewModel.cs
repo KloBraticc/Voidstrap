@@ -128,10 +128,6 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 	public bool LaunchAfterUpdate { get => B("updates.launch_after_update", false); set => Put("updates.launch_after_update", value); }
 
 	// ---- Integrations ----
-	public bool DiscordRpc { get => B("integrations.discord_rpc.enabled", false); set => Put("integrations.discord_rpc.enabled", value); }
-	public bool DiscordShowPlace { get => B("integrations.discord_rpc.show_place_name", true); set => Put("integrations.discord_rpc.show_place_name", value); }
-	public bool DiscordShowElapsed { get => B("integrations.discord_rpc.show_elapsed_time", true); set => Put("integrations.discord_rpc.show_elapsed_time", value); }
-	public bool DiscordJoin { get => B("integrations.discord_rpc.join.enabled", true); set => Put("integrations.discord_rpc.join.enabled", value); }
 	public bool Fleasion { get => B("integrations.fleasion.enabled", false); set => Put("integrations.fleasion.enabled", value); }
 
 	// ---- Plumbing ----
@@ -231,6 +227,11 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 				? await File.ReadAllTextAsync(ConfigPath).ConfigureAwait(true)
 				: MocktailConfiguration.ReadExampleConfiguration();
 			_yaml = new MocktailYaml(text);
+			if (!string.Equals(_yaml.Get("integrations.discord_rpc.enabled"), "false", StringComparison.OrdinalIgnoreCase))
+			{
+				_yaml.Set("integrations.discord_rpc.enabled", "false");
+				QueueSave();
+			}
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 		{

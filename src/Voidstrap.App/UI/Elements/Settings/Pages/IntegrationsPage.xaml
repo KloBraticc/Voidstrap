@@ -499,18 +499,6 @@
           </Expander>
           <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Integrations}" IsExpanded="False">
             <StackPanel Margin="0,6,0,8">
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordRpc_Title}" Description="{resources:Loc Menu_Mocktail_DiscordRpc_Description}">
-                <ui:ToggleSwitch IsChecked="{Binding DiscordRpc, Mode=TwoWay}" />
-              </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordShowPlace_Title}" Description="{resources:Loc Menu_Mocktail_DiscordShowPlace_Description}">
-                <ui:ToggleSwitch IsChecked="{Binding DiscordShowPlace, Mode=TwoWay}" />
-              </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordShowElapsed_Title}" Description="{resources:Loc Menu_Mocktail_DiscordShowElapsed_Description}">
-                <ui:ToggleSwitch IsChecked="{Binding DiscordShowElapsed, Mode=TwoWay}" />
-              </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordJoin_Title}" Description="{resources:Loc Menu_Mocktail_DiscordJoin_Description}">
-                <ui:ToggleSwitch IsChecked="{Binding DiscordJoin, Mode=TwoWay}" />
-              </controls:OptionControl>
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Fleasion_Title}" Description="{resources:Loc Menu_Mocktail_Fleasion_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding Fleasion, Mode=TwoWay}" />
               </controls:OptionControl>
