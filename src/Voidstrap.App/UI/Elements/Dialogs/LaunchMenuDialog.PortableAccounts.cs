@@ -97,7 +97,19 @@ public partial class LaunchMenuDialog
     {
         if (_portableAccountMenu is not { } menu)
             return;
+        DetachPortableAccountMenu(menu);
         menu.Dismiss(restoreFocus);
+    }
+
+    private void DetachPortableAccountMenu(PortableMenuWindow menu)
+    {
+        menu.Closed -= OnPortableAccountMenuClosed;
+        if (ReferenceEquals(_portableAccountMenu, menu))
+            _portableAccountMenu = null;
+        menu.Content = null;
+        PortableAccountContent.Child = PortableAccountCard;
+        PortableAccountRows.Children.Clear();
+        PortableAccountScroll.ScrollToTop();
     }
 
     private void OnPortableAccountMenuClosed(object? sender, EventArgs e)
@@ -105,11 +117,8 @@ public partial class LaunchMenuDialog
         if (sender is not PortableMenuWindow menu)
             return;
         menu.Closed -= OnPortableAccountMenuClosed;
-        _portableAccountMenu = null;
-        menu.Content = null;
-        PortableAccountContent.Child = PortableAccountCard;
-        PortableAccountRows.Children.Clear();
-        PortableAccountScroll.ScrollToTop();
+        if (ReferenceEquals(_portableAccountMenu, menu))
+            DetachPortableAccountMenu(menu);
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
