@@ -304,6 +304,18 @@ internal sealed partial class MusicIslandOverlayWindow : Window
             _ => HorizontalAlignment.Right,
         };
         _island.VerticalAlignment = IsTop(position) ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            double left = position is MusicIslandPosition.TopLeft or MusicIslandPosition.BottomLeft ? EdgeMargin
+                : position is MusicIslandPosition.TopRight or MusicIslandPosition.BottomRight ? DragRoom * 2 - EdgeMargin
+                : DragRoom;
+            double right = position is MusicIslandPosition.TopRight or MusicIslandPosition.BottomRight ? EdgeMargin
+                : position is MusicIslandPosition.TopLeft or MusicIslandPosition.BottomLeft ? DragRoom * 2 - EdgeMargin
+                : DragRoom;
+            double top = IsTop(position) ? EdgeMargin : DragRoom * 2 - EdgeMargin;
+            double bottom = IsTop(position) ? DragRoom * 2 - EdgeMargin : EdgeMargin;
+            _island.Margin = new Thickness(left, top, right, bottom);
+        }
     }
 
     private static bool IsTop(MusicIslandPosition position) =>
@@ -311,6 +323,19 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     public static (int Left, int Top) ComputePosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)
     {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            MusicIslandPosition linuxPosition = App.Settings.Prop.MusicIslandPosition;
+            int linuxLeft = linuxPosition switch
+            {
+                MusicIslandPosition.BottomLeft or MusicIslandPosition.TopLeft => rect.Left,
+                MusicIslandPosition.BottomCenter or MusicIslandPosition.TopCenter => rect.Left + (rect.Width - width) / 2,
+                _ => rect.Left + rect.Width - width,
+            };
+            int linuxTop = IsTop(linuxPosition) ? rect.Top : rect.Top + rect.Height - height;
+            return (linuxLeft, linuxTop);
+        }
+
         int insetX = (int)Math.Round((EdgeMargin - DragRoom) * scaleX);
         int insetY = (int)Math.Round((EdgeMargin - DragRoom) * scaleY);
         MusicIslandPosition position = App.Settings.Prop.MusicIslandPosition;
