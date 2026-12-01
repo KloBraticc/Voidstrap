@@ -2498,7 +2498,7 @@ public partial class SessionDock : Window
             return;
         try
         {
-            if (!Voidstrap.Utility.ClipboardService.SetText(link))
+            if (!await Voidstrap.Utility.ClipboardService.SetTextAsync(link))
                 return;
             CopyProfileButton.Content = "Copied";
             await Task.Delay(1200);
