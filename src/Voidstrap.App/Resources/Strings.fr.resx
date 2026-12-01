@@ -10791,4 +10791,244 @@ Installer SteamVR maintenant ?</value>
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Gardez Voidstrap ouvert au lancement de Roblox, rouvrez-le sur la page d'accueil à la fermeture de Roblox, ou faites les deux.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>Général</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>Profil d'appareil</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>L'appareil sur lequel Roblox pense fonctionner.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>Mode sans tête</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>Commencez sans fenêtre visible.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Schéma de couleurs que Roblox utilise dans Mocktail.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>Utiliser le trousseau système</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>Stockez les données de connexion Roblox dans votre trousseau de bureau.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>Graphique</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>Back-end graphique</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>Passez à OpenGL si votre GPU ne dispose pas de pilote Vulkan fonctionnel.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>Limite de fréquence d'images</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Laissez par défaut pour laisser les propres paramètres de Roblox décider.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>Synchronisation virtuelle</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>Synchronisez les cadres avec votre écran.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>Mode présent</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>Comment les images terminées atteignent l’écran. Auto sélectionne le meilleur.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>Rendu multithread</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Utilisez chaque cœur de processeur physique pour les files d'attente de rendu et de planification de Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>Travailleurs en physique</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>Le débit maximum utilise tous les cœurs. La faible latence conserve les propres tailles de pool de Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>Limite de mémoire</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Capuchon de RAM dur pour Roblox. Désactivé signifie aucune limite.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Mode de jeu sauvage</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Demandez à GameMode d'améliorer les performances pendant l'exécution de Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>Périphérique de sortie</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>La valeur par défaut suit votre système. Ou saisissez un nom exact de l'appareil.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>Périphérique d'entrée</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>Nom de périphérique par défaut, désactivé ou exact.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>Fenêtre</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>Largeur de la fenêtre</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>Largeur initiale en pixels.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>Hauteur de la fenêtre</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>Hauteur initiale en pixels.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>Titre de la fenêtre</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Titre affiché sur la fenêtre Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>Rendu DPI élevé</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>Rendu en pleine résolution d'affichage pour une sortie plus nette sur les écrans haute résolution.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>Réseau</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>Utiliser le proxy système</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>Suivez les paramètres du proxy HTTP/SOCKS5 de votre bureau.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>Hôte proxy</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>Adresse proxy fixe sans http://. Laissez vide pour désactiver.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>Port proxy</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>Port de 1 à 65535.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>Offre groupée d'autorité de certification</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>Chemin d’accès à un ensemble de certificats PEM personnalisé. Laissez vide pour la valeur par défaut.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>Mises à jour</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>Mises à jour automatiques</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>Installez les nouvelles versions de Roblox après avoir réussi un test.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>Source de mise à jour</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Où les APK Roblox sont téléchargés.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>Lancement après mise à jour</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>Démarrez Roblox lorsqu'une mise à jour est terminée.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>Intégrations</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>Présence riche en discorde</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Montrez votre activité Roblox dans Discord. Ne vous connectez jamais à Discord.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>Afficher le nom de l'expérience</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>Affichez l'expérience actuelle dans votre statut.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>Afficher le temps écoulé</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>Affiche la durée d'exécution de la session.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>Bouton Rejoindre</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>Laissez vos amis rejoindre votre expérience actuelle.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Soutien aux puces</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Faites confiance à l'autorité de certification de Fleasion afin qu'elle puisse modifier les actifs Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox par défaut</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>Lumière</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>Sur</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>Faible latence</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>Débit maximum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>Défaut</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>Affichage des matchs</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>Illimité</value>
+  </data>
 </root>

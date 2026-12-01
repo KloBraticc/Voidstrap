@@ -399,13 +399,131 @@
               <ui:TextBox Width="320" Text="{Binding ExecutablePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
               <ui:Button Margin="8,0,0,0" Content="{resources:Loc Common_Browse}" Command="{Binding BrowseExecutableCommand}" />
               <ui:Button Margin="8,0,0,0" Content="{resources:Loc Menu_Rosemary_OpenFolder}" Command="{Binding OpenFolderCommand}" />
+              <ui:Button Margin="8,0,0,0" Content="{resources:Loc Common_Refresh}" Command="{Binding ReloadCommand}" />
             </StackPanel>
           </controls:OptionControl>
-          <ui:TextBox Margin="0,8,0,0" Height="420" AcceptsReturn="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" Text="{Binding ConfigText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-          <StackPanel Margin="0,8,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
-            <ui:Button Margin="0,0,8,0" Content="{resources:Loc Common_Refresh}" Command="{Binding ReloadCommand}" />
-            <ui:Button Appearance="Primary" Content="{resources:Loc Common_Save}" Command="{Binding SaveCommand}" />
-          </StackPanel>
+                    <Expander Margin="0,8,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Device_Title}" Description="{resources:Loc Menu_Mocktail_Device_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding DeviceChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding Device, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Headless_Title}" Description="{resources:Loc Menu_Mocktail_Headless_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding Headless, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Theme_Title}" Description="{resources:Loc Menu_Mocktail_Theme_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding ThemeChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding Theme, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_UseLibsecret_Title}" Description="{resources:Loc Menu_Mocktail_UseLibsecret_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding UseLibsecret, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Graphics}" IsExpanded="True">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_GraphicsBackend_Title}" Description="{resources:Loc Menu_Mocktail_GraphicsBackend_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding BackendChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding GraphicsBackend, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_FrameRateLimit_Title}" Description="{resources:Loc Menu_Mocktail_FrameRateLimit_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding FrameRateChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding FrameRateLimit, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_VSync_Title}" Description="{resources:Loc Menu_Mocktail_VSync_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding AutoOnOffChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding VSync, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_PresentMode_Title}" Description="{resources:Loc Menu_Mocktail_PresentMode_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding PresentModeChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding PresentMode, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Performance}" IsExpanded="True">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MultithreadedRendering_Title}" Description="{resources:Loc Menu_Mocktail_MultithreadedRendering_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding MultithreadedRendering, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Title}" Description="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding PhysicsChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding PhysicsWorkerMode, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MemoryLimit_Title}" Description="{resources:Loc Menu_Mocktail_MemoryLimit_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding MemoryChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding MemoryLimit, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_GameMode_Title}" Description="{resources:Loc Menu_Mocktail_GameMode_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding AutoOnOffChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding GameMode, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Audio}" IsExpanded="False">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_AudioOutput_Title}" Description="{resources:Loc Menu_Mocktail_AudioOutput_Description}">
+                <ui:TextBox Width="230" Text="{Binding AudioOutput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_AudioInput_Title}" Description="{resources:Loc Menu_Mocktail_AudioInput_Description}">
+                <ui:TextBox Width="230" Text="{Binding AudioInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Window}" IsExpanded="False">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_WindowWidth_Title}" Description="{resources:Loc Menu_Mocktail_WindowWidth_Description}">
+                <ui:TextBox Width="110" Text="{Binding WindowWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_WindowHeight_Title}" Description="{resources:Loc Menu_Mocktail_WindowHeight_Description}">
+                <ui:TextBox Width="110" Text="{Binding WindowHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_WindowTitle_Title}" Description="{resources:Loc Menu_Mocktail_WindowTitle_Description}">
+                <ui:TextBox Width="230" Text="{Binding WindowTitle, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_HighDpi_Title}" Description="{resources:Loc Menu_Mocktail_HighDpi_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding HighDpi, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Network}" IsExpanded="False">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_UseSystemProxy_Title}" Description="{resources:Loc Menu_Mocktail_UseSystemProxy_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding UseSystemProxy, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_ProxyHost_Title}" Description="{resources:Loc Menu_Mocktail_ProxyHost_Description}">
+                <ui:TextBox Width="230" Text="{Binding ProxyHost, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_ProxyPort_Title}" Description="{resources:Loc Menu_Mocktail_ProxyPort_Description}">
+                <ui:TextBox Width="110" Text="{Binding ProxyPort, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_CaBundle_Title}" Description="{resources:Loc Menu_Mocktail_CaBundle_Description}">
+                <ui:TextBox Width="230" Text="{Binding CaBundle, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Updates}" IsExpanded="False">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_AutomaticUpdates_Title}" Description="{resources:Loc Menu_Mocktail_AutomaticUpdates_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding AutomaticUpdates, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_UpdateSource_Title}" Description="{resources:Loc Menu_Mocktail_UpdateSource_Description}">
+                <ComboBox Width="230" ItemsSource="{Binding SourceChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding UpdateSource, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_LaunchAfterUpdate_Title}" Description="{resources:Loc Menu_Mocktail_LaunchAfterUpdate_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding LaunchAfterUpdate, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+          <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Integrations}" IsExpanded="False">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordRpc_Title}" Description="{resources:Loc Menu_Mocktail_DiscordRpc_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordRpc, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordShowPlace_Title}" Description="{resources:Loc Menu_Mocktail_DiscordShowPlace_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordShowPlace, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordShowElapsed_Title}" Description="{resources:Loc Menu_Mocktail_DiscordShowElapsed_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordShowElapsed, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_DiscordJoin_Title}" Description="{resources:Loc Menu_Mocktail_DiscordJoin_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding DiscordJoin, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Fleasion_Title}" Description="{resources:Loc Menu_Mocktail_Fleasion_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding Fleasion, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
         </StackPanel>
       </TabItem>
 

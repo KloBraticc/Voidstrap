@@ -10482,4 +10482,244 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox চালু হলে Voidstrap খোলা রাখুন, Roblox বন্ধ হয়ে গেলে হোম পেজে আবার খুলুন বা উভয়ই করুন।</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>সাধারণ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>ডিভাইস প্রোফাইল</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>ডিভাইস Roblox বিশ্বাস করে এটি চলছে।</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>মাথাবিহীন মোড</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>একটি দৃশ্যমান উইন্ডো ছাড়া শুরু করুন.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>থিম</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>কালার স্কিম Roblox Mocktail এর ভিতরে ব্যবহার করে।</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>সিস্টেম কীরিং ব্যবহার করুন</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>আপনার ডেস্কটপ কীরিং-এ Roblox লগইন ডেটা সঞ্চয় করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>গ্রাফিক্স</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>গ্রাফিক্স ব্যাকএন্ড</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>আপনার জিপিইউতে কোনো কার্যকরী ভলকান ড্রাইভার না থাকলে OpenGL-এ স্যুইচ করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ফ্রেম হার সীমা</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Roblox এর নিজস্ব সেটিংস সিদ্ধান্ত নিতে ডিফল্টে ছেড়ে দিন।</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>আপনার ডিসপ্লের সাথে ফ্রেম সিঙ্ক্রোনাইজ করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>বর্তমান মোড</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>কিভাবে সমাপ্ত ফ্রেম পর্দা পৌঁছান. অটো বাছাই সেরা এক.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>কর্মক্ষমতা</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>মাল্টিথ্রেডেড রেন্ডারিং</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Roblox এর রেন্ডার এবং শিডিউলার সারিগুলির জন্য প্রতিটি শারীরিক CPU কোর ব্যবহার করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>পদার্থবিজ্ঞান কর্মীরা</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>সর্বাধিক থ্রুপুট সমস্ত কোর ব্যবহার করে। কম লেটেন্সি Roblox এর নিজস্ব পুলের আকার রাখে।</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>স্মৃতি সীমা</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Roblox এর জন্য হার্ড RAM ক্যাপ। বন্ধ মানে কোন সীমা নেই।</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>ফেরাল গেমমোড</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Roblox চালানোর সময় পারফরম্যান্স বাড়ানোর জন্য GameMode কে জিজ্ঞাসা করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>অডিও</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>আউটপুট ডিভাইস</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ডিফল্ট আপনার সিস্টেম অনুসরণ করে. অথবা একটি সঠিক ডিভাইসের নাম টাইপ করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ইনপুট ডিভাইস</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ডিফল্ট, অক্ষম, বা একটি সঠিক ডিভাইসের নাম।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>জানালা</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>জানালার প্রস্থ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>পিক্সেলে প্রাথমিক প্রস্থ।</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>জানালার উচ্চতা</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>পিক্সেলে প্রাথমিক উচ্চতা।</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>উইন্ডো শিরোনাম</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Roblox উইন্ডোতে দেখানো শিরোনাম।</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>উচ্চ ডিপিআই রেন্ডারিং</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>উচ্চ-DPI স্ক্রিনে তীক্ষ্ণ আউটপুটের জন্য সম্পূর্ণ ডিসপ্লে রেজোলিউশনে রেন্ডার করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>নেটওয়ার্ক</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>সিস্টেম প্রক্সি ব্যবহার করুন</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>আপনার ডেস্কটপের HTTP/SOCKS5 প্রক্সি সেটিংস অনুসরণ করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>প্রক্সি হোস্ট</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>http:// ছাড়া স্থির প্রক্সি ঠিকানা। নিষ্ক্রিয় করতে খালি ছেড়ে দিন।</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>প্রক্সি পোর্ট</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>1 থেকে 65535 পর্যন্ত পোর্ট।</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA বান্ডিল</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>একটি কাস্টম PEM শংসাপত্র বান্ডেলের পথ। ডিফল্টের জন্য খালি ছেড়ে দিন।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>আপডেট</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>স্বয়ংক্রিয় আপডেট</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>পরীক্ষায় উত্তীর্ণ হওয়ার পর নতুন Roblox সংস্করণ ইনস্টল করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>আপডেট উত্স</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>যেখান থেকে Roblox APK ডাউনলোড করা হয়।</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>আপডেটের পরে চালু করুন</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>একটি আপডেট শেষ হলে Roblox শুরু করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ইন্টিগ্রেশন</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>ডিসকর্ড রিচ প্রেজেন্স</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Discord-এ আপনার Roblox কার্যকলাপ দেখান। ডিসকর্ডে কখনই সাইন ইন করবেন না।</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>অভিজ্ঞতার নাম দেখান</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>আপনার স্ট্যাটাসে বর্তমান অভিজ্ঞতা প্রদর্শন করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>অতিবাহিত সময় দেখান</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>সেশনটি কতক্ষণ চলছে তা প্রদর্শন করুন।</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>যোগদান বোতাম</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>বন্ধুদের আপনার বর্তমান অভিজ্ঞতা যোগদান করুন.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion সমর্থন</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Fleasion এর সার্টিফিকেট কর্তৃপক্ষকে বিশ্বাস করুন যাতে এটি Roblox সম্পদ পরিবর্তন করতে পারে।</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox ডিফল্ট</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>অন্ধকার</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>আলো</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>সিস্টেম</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>অটো</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>চালু</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>বন্ধ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>কম বিলম্ব</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>সর্বোচ্চ থ্রুপুট</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ডিফল্ট</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ম্যাচ ডিসপ্লে</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>আনলিমিটেড</value>
+  </data>
 </root>

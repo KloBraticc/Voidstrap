@@ -10482,4 +10482,244 @@ Kas installida SteamVR kohe?</value>
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Hoidke Voidstrap avatuna, kui Roblox käivitub, avage see uuesti avalehel, kui Roblox sulgub, või tehke mõlemat.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>Kindral</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>Seadme profiil</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>Seade Roblox usub, et see töötab.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>Peata režiim</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>Alustage ilma nähtava aknata.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Värvilahendus, mida Roblox kasutab Mocktaili sees.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>Kasutage süsteemi võtmehoidjat</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>Salvestage Robloxi sisselogimisandmed oma töölaua võtmehoidjasse.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>Graafika</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>Graafika taustaprogramm</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>Lülituge OpenGL-ile, kui teie GPU-l pole töötavat Vulkani draiverit.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>Kaadrisageduse piirang</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Jätke vaikimisi, et lasta Robloxi enda seadetel otsustada.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>Sünkroonige kaadreid oma ekraaniga.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>Praegune režiim</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>Kuidas valmis kaadrid ekraanile jõuavad. Auto valib parima.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>Esitus</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>Mitme lõimega renderdamine</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Kasutage Robloxi renderdamise ja ajakava järjekordade jaoks iga füüsilist protsessori tuuma.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>Füüsika töötajad</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>Maksimaalne läbilaskevõime kasutab kõiki südamikke. Madal latentsusaeg hoiab Robloxi enda basseini suurused.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>Mälu piirang</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Kõva RAM-i kork Robloxi jaoks. Väljas tähendab piirangut.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Metsik mängurežiim</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Paluge GameMode'il Robloxi töötamise ajal jõudlust suurendada.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>Heli</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>Väljundseade</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>Vaikimisi järgib teie süsteemi. Või sisestage seadme täpne nimi.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>Sisendseade</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>Vaikimisi, keelatud või täpne seadme nimi.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>Aken</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>Akna laius</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>Esialgne laius pikslites.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>Akna kõrgus</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>Algkõrgus pikslites.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>Akna pealkiri</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Robloxi aknas kuvatav pealkiri.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>Kõrge DPI renderdus</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>Renderdage ekraani täiseraldusvõimega teravamaks väljundiks suure DPI-ga ekraanidel.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>Võrk</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>Kasutage süsteemi puhverserverit</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>Järgige oma töölaua HTTP/SOCKS5 puhverserveri sätteid.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>Puhverserver</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>Fikseeritud puhverserveri aadress ilma http://-ta. Keelamiseks jätke tühjaks.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>Puhverserveri port</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>Port 1 kuni 65535.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA pakett</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>Kohandatud PEM-sertifikaatide kogumi tee. Vaikimisi jätke tühjaks.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>Värskendused</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>Automaatsed värskendused</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>Installige uued Robloxi versioonid, kui need on testi läbinud.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>Värskenda allikat</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Kust Robloxi APK-sid alla laaditakse.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>Käivitage pärast värskendamist</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>Kui värskendus on lõppenud, käivitage Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>Integratsioonid</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>Ebakõla rikkalik kohalolek</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Näidake oma Robloxi tegevust Discordis. Ei logi kunagi Discordi sisse.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>Näita kogemuse nime</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>Kuvage praegune kogemus oma olekus.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>Kuva kulunud aeg</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>Kuvab, kui kaua seanss on kestnud.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>Liitu nupp</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>Laske sõpradel teie praeguse kogemusega liituda.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion tugi</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Usaldage Fleasioni sertifitseerimisasutust, et see saaks Robloxi varasid muuta.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox vaikimisi</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>Tume</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>Valgus</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>Süsteem</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>Automaatne</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>Sees</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>Väljas</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>Madal latentsusaeg</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>Maksimaalne läbilaskevõime</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>Vaikimisi</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>Sobitage kuva</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>Piiramatu</value>
+  </data>
 </root>

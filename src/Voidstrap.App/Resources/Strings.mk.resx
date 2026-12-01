@@ -10483,4 +10483,244 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Чувајте го Voidstrap отворен кога ќе се стартува Roblox, повторно отворете го на почетната страница кога Roblox ќе се затвори или направете ги двете.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>Општо</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>Профил на уредот</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>Уредот Roblox верува дека работи.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>Режим без глава</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>Започнете без видлив прозорец.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Шема на бои Roblox користи внатре во Mocktail.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>Користете системски приврзок за клучеви</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>Чувајте ги податоците за најавување на Roblox во приклучокот на вашата работна површина.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>Графички заднина</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>Префрлете се на OpenGL ако вашиот графички процесор нема работен Vulkan драјвер.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>Ограничување на стапката на рамка</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Оставете го на Стандардно за да дозволите сопствените поставки на Roblox да одлучуваат.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>Синхронизирајте рамки со вашиот екран.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>Тековен режим</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>Како готовите рамки стигнуваат до екранот. Автоматски го избира најдоброто.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>Изведба</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>Рендерирање со повеќе нишки</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Користете го секое физичко јадро на процесорот за редици за рендерирање и распоредувач на Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>Физички работници</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>Максималниот проток ги користи сите јадра. Ниската латентност ги задржува сопствените големини на базенот на Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>Ограничување на меморијата</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Тешко капа за RAM меморија за Roblox. Исклучено значи без ограничување.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Feral Game Mode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Побарајте GameMode да ги зголеми перформансите додека работи Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>Излезен уред</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>Стандардно го следи вашиот систем. Или напишете точно име на уредот.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>Влезен уред</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>Стандардно, оневозможено или точно име на уредот.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>Прозорец</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>Ширина на прозорецот</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>Почетна ширина во пиксели.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>Висина на прозорецот</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>Почетна висина во пиксели.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>Наслов на прозорецот</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Насловот прикажан на прозорецот Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>Рендерирање со висок DPI</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>Рендерирајте со целосна резолуција на екранот за поостар излез на екрани со висок DPI.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>Мрежа</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>Користете системски прокси</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>Следете ги поставките за прокси HTTP/SOCKS5 на вашиот десктоп.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>Прокси-домаќин</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>Фиксна адреса на прокси без http://. Оставете празно за да се оневозможи.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>Прокси порта</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>Пристаниште од 1 до 65535.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA пакет</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>Патека до приспособен пакет сертификати PEM. Оставете празно за стандардно.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>Ажурирања</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>Автоматски ажурирања</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>Инсталирајте нови верзии на Roblox откако ќе поминат тест.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>Изворот на ажурирање</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Од каде се преземаат Roblox APK.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>Стартувајте по ажурирањето</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>Стартувајте го Roblox кога ќе заврши ажурирањето.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>Интеграции</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>Раздор Богато присуство</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Покажете ја вашата активност на Roblox во Discord. Никогаш не се најавувајте на Discord.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>Прикажи име на искуство</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>Прикажете го тековното искуство во вашиот статус.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>Прикажи изминато време</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>Прикажи колку долго трае сесијата.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>Копче за приклучување</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>Дозволете им на пријателите да се придружат на вашето тековно искуство.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Flesion поддршка</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Верувајте му на органот за сертификати на Fleasion за да може да ги менува средствата на Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Стандардно на Roblox</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>Темно</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>Светлина</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>Систем</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>Автоматски</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>Вклучено</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>Исклучено</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>Ниска латентност</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>Максимална пропусната моќ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>Стандардно</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>Приказ на натпревар</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>Неограничено</value>
+  </data>
 </root>

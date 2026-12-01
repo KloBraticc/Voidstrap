@@ -10483,4 +10483,244 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>ຮັກສາ Voidstrap ເປີດເມື່ອ Roblox ເປີດຕົວ, ເປີດມັນຢູ່ໃນຫນ້າທໍາອິດເມື່ອ Roblox ປິດ, ຫຼືເຮັດທັງສອງ.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>ທົ່ວໄປ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>ໂປຣໄຟລ໌ອຸປະກອນ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>ອຸປະກອນ Roblox ເຊື່ອວ່າມັນກໍາລັງແລ່ນຢູ່.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>ໂໝດບໍ່ມີຫົວ</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>ເລີ່ມຕົ້ນໂດຍບໍ່ມີປ່ອງຢ້ຽມທີ່ເບິ່ງເຫັນ.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>ຫົວຂໍ້</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>ໂຄງການສີ Roblox ໃຊ້ພາຍໃນ Mocktail.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>ໃຊ້ keyring ລະບົບ</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>ເກັບຮັກສາຂໍ້ມູນການເຂົ້າສູ່ລະບົບ Roblox ໃນກະແຈ desktop ຂອງທ່ານ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>ຮູບພາບ</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>ກຣາບຟິກ backend</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>ປ່ຽນເປັນ OpenGL ຖ້າ GPU ຂອງທ່ານບໍ່ມີໄດເວີ Vulkan ທີ່ເຮັດວຽກ.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ຂີດຈຳກັດອັດຕາເຟມ</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>ອອກຈາກຄ່າເລີ່ມຕົ້ນເພື່ອໃຫ້ການຕັ້ງຄ່າຂອງ Roblox ຕັດສິນໃຈເອງ.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ຊິ້ງຂໍ້ມູນເຟຣມກັບຈໍສະແດງຜົນຂອງທ່ານ.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>ໂໝດປະຈຸບັນ</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>ເຟຣມສໍາເລັດຮູບໄປຮອດໜ້າຈໍໄດ້ແນວໃດ. ອັດຕະໂນມັດເລືອກເອົາອັນທີ່ດີທີ່ສຸດ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>ການປະຕິບັດ</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>ການສະແດງຜົນແບບ Multithreaded</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>ໃຊ້ທຸກຫຼັກ CPU ຕົວຈິງສໍາລັບຄິວການສະແດງ ແລະຕາຕະລາງຕາຕະລາງຂອງ Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>ພະນັກງານຟີຊິກ</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>ການປ້ອນຂໍ້ມູນສູງສຸດແມ່ນໃຊ້ແກນທັງໝົດ. ເວລາ latency ຕ່ຳຈະຮັກສາຂະໜາດສະລອຍນ້ຳຂອງ Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>ຈຳກັດຄວາມຈຳ</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Hard RAM cap ສໍາລັບ Roblox. ປິດຫມາຍຄວາມວ່າບໍ່ມີຂອບເຂດຈໍາກັດ.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>ໂຫມດ GameMode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>ຂໍໃຫ້ GameMode ເພີ່ມປະສິດທິພາບໃນຂະນະທີ່ Roblox ແລ່ນ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>ສຽງ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>ອຸປະກອນອອກ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ຄ່າເລີ່ມຕົ້ນປະຕິບັດຕາມລະບົບຂອງທ່ານ. ຫຼືພິມຊື່ອຸປະກອນທີ່ແນ່ນອນ.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ອຸປະກອນປ້ອນ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ຄ່າເລີ່ມຕົ້ນ, ປິດການໃຊ້ງານ, ຫຼືຊື່ອຸປະກອນທີ່ແນ່ນອນ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>ປ່ອງຢ້ຽມ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>ຄວາມກວ້າງຂອງປ່ອງຢ້ຽມ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ຄວາມກວ້າງເບື້ອງຕົ້ນເປັນ pixels.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>ຄວາມສູງຂອງປ່ອງຢ້ຽມ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>ຄວາມສູງໃນເບື້ອງຕົ້ນເປັນ pixels.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>ຊື່ໜ້າຕ່າງ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>ຫົວຂໍ້ສະແດງຢູ່ໃນປ່ອງຢ້ຽມ Roblox.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>ການສະແດງຜົນ DPI ສູງ</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>ສະແດງໃນຄວາມລະອຽດຈໍສະແດງຜົນເຕັມເພື່ອໃຫ້ຜົນຜະລິດທີ່ຄົມຊັດຂຶ້ນໃນໜ້າຈໍ DPI ສູງ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>ເຄືອຂ່າຍ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>ໃຊ້ພຣັອກຊີລະບົບ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>ປະຕິບັດຕາມການຕັ້ງຄ່າພຣັອກຊີ HTTP/SOCKS5 ຂອງເດັສທັອບຂອງທ່ານ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ເຈົ້າພາບຕົວແທນ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>ແກ້ໄຂທີ່ຢູ່ພຣັອກຊີໂດຍບໍ່ມີ http://. ປ່ອຍໃຫ້ຫວ່າງເພື່ອປິດການໃຊ້ງານ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ພອດພຣັອກຊີ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>ທ່າເຮືອຈາກ 1 ຫາ 65535.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>ຊຸດ CA</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>ເສັ້ນທາງໄປສູ່ຊຸດໃບຢັ້ງຢືນ PEM ແບບກຳນົດເອງ. ປ່ອຍໃຫ້ຫວ່າງສໍາລັບຄ່າເລີ່ມຕົ້ນ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>ອັບເດດ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ອັບເດດອັດຕະໂນມັດ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>ຕິດຕັ້ງລຸ້ນ Roblox ໃໝ່ ຫຼັງຈາກທີ່ພວກເຂົາຜ່ານການທົດສອບ.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>ອັບເດດແຫຼ່ງ</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Roblox APKs ຖືກດາວໂຫຼດມາຈາກໃສ.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>ເປີດຕົວຫຼັງຈາກການອັບເດດ</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>ເລີ່ມ Roblox ເມື່ອອັບເດດສຳເລັດ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ການປະສົມປະສານ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>ຄວາມຂັດແຍ້ງທີ່ອຸດົມສົມບູນ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>ສະແດງການເຄື່ອນໄຫວ Roblox ຂອງທ່ານໃນ Discord. ບໍ່ເຄີຍເຂົ້າສູ່ລະບົບ Discord.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>ສະແດງຊື່ປະສົບການ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>ສະແດງປະສົບການປະຈຸບັນໃນສະຖານະຂອງທ່ານ.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>ສະແດງເວລາທີ່ຜ່ານໄປ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>ສະແດງໄລຍະເວລາທີ່ເຊດຊັນເຮັດວຽກຢູ່.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>ປຸ່ມເຂົ້າຮ່ວມ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>ໃຫ້ຫມູ່ເພື່ອນເຂົ້າຮ່ວມປະສົບການໃນປະຈຸບັນຂອງທ່ານ.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>ສະຫນັບສະຫນູນ fleasion</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>ໄວ້ໃຈອຳນາດການຢັ້ງຢືນຂອງ Fleasion ເພື່ອໃຫ້ມັນສາມາດແກ້ໄຂຊັບສິນ Roblox ໄດ້.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox ເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>ມືດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ແສງສະຫວ່າງ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>ລະບົບ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ອັດຕະໂນມັດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>ສຸດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>ປິດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>ການຕອບສະໜອງຕໍ່າ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>ກະແສໄຟຟ້າສູງສຸດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ຄ່າເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ການສະແດງຜົນກົງກັນ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>ບໍ່ຈຳກັດ</value>
+  </data>
 </root>

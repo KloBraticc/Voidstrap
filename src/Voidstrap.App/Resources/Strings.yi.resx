@@ -10482,4 +10482,244 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>האַלט Voidstrap אָפן ווען Roblox הייבט זיך אָן, עפֿן עס ווידער אויף דער היים זײַט ווען Roblox פֿאַרמאַכט זיך, אָדער טו ביידע.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>אַלגעמיינע</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>מיטל פּראָפיל</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>דער מיטל Roblox גלויבט אַז עס איז פליסנדיק אויף.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>העאַדלעסס מאָדע</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>אָנהייב אָן אַ קענטיק פֿענצטער.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>טעמע</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>קאָליר סכעמע ראָבלאָקס ניצט ין מאָקקטאַיל.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>ניצן סיסטעם קיירינג</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>סטאָר ראָבלאָקס לאָגין דאַטן אין דיין דעסקטאַפּ שליסל רינג.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>גראַפיקס</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>גראַפיקס באַקענד</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>באַשטימען צו OpenGL אויב דיין גפּו האט קיין ארבעטן ווולקאַן שאָפער.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ראַם קורס שיעור</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>לאָזן די פעליקייַט צו לאָזן ראָבלאָקס ס אייגענע סעטטינגס באַשליסן.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>וסינק</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>סינגקראַנייז ראָמען מיט דיין אַרויסווייַזן.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>פאָרשטעלן מאָדע</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>ווי פאַרטיק ראָמען דערגרייכן דעם עקראַן. אַוטאָ פּיקס דער בעסטער.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>פאָרשטעלונג</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>מולטיטהרעאַדעד רענדערינג</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>ניצן יעדער גשמיות קפּו האַרץ פֿאַר ראָבלאָקס ס רענדערינג און סקעדזשולער קיוז.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>פיזיק טוערס</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>מאַקס טרופּוט ניצט אַלע קאָרעס. נידעריק לייטאַנסי האלט Roblox ס אייגענע בעקן סיזעס.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>זיקאָרן שיעור</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>שווער באַראַן היטל פֿאַר ראָבלאָקס. אַוועק מיטל קיין שיעור.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>פעראַל גאַמעמאָדע</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>בעט GameMode צו בוסט פאָרשטעלונג בשעת Roblox לויפט.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>אַודיאָ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>רעזולטאַט מיטל</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>פעליקייַט גייט דיין סיסטעם. אָדער טיפּ אַן פּינטלעך מיטל נאָמען.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>אַרייַנשרייַב מיטל</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>פעליקייַט, פאַרקריפּלט אָדער אַן פּינטלעך מיטל נאָמען.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>פֿענצטער</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>פֿענצטער ברייט</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ערשט ברייט אין בילדצעלן.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>פֿענצטער הייך</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>ערשט הייך אין בילדצעלן.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>פֿענצטער טיטל</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>טיטל געוויזן אויף די ראָבלאָקס פֿענצטער.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>הויך דפּי רענדערינג</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>רענדערד אין פול אַרויסווייַזן האַכלאָטע פֿאַר שאַרפּער רעזולטאַט אויף הויך-דפּי סקרינז.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>נעץ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>ניצן סיסטעם פראקסי</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>גיי די HTTP / SOCKS5 פּראַקסי סעטטינגס פון דיין דעסקטאַפּ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>פּראָקסי באַלעבאָס</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>פאַרפעסטיקט פּראַקסי אַדרעס אָן http://. לאָזן ליידיק צו דיסייבאַל.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>פּראָקסי פּאָרט</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>פּאָרט פון 1 צו 65535.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA פּעקל</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>וועג צו אַ מנהג PEM באַווייַזן פּעקל. לאָזן ליידיק פֿאַר די פעליקייַט.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>דערהייַנטיקונגען</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>אָטאַמאַטיק דערהייַנטיקונגען</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>ינסטאַלירן נייַ ראָבלאָקס ווערסיעס נאָך זיי דורכגיין אַ פּראָבע לויפן.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>דערהייַנטיקן מקור</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>ווו Roblox APKs זענען דאַונלאָודיד פֿון.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>קאַטער נאָך דערהייַנטיקן</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>אָנהייב ראָבלאָקס ווען אַ דערהייַנטיקן ענדיקן.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ינטעגראַטיאָנס</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>דיסקאָרד ריטש פּרעסענסע</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>ווייַזן דיין Roblox טעטיקייט אין דיסקאָרד. קיינמאָל צייכן אין צו דיסקאָרד.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>ווייַזן דערפאַרונג נאָמען</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>ווייַז די קראַנט דערפאַרונג אין דיין סטאַטוס.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>ווייזן פארלויף צייט</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>ווייַזן ווי לאַנג די סעסיע איז פליסנדיק.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>פאַרבינדן קנעפּל</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>לאָזן פרענדז פאַרבינדן דיין קראַנט דערפאַרונג.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>פלעאַסיאָן שטיצן</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>צוטרוי Fleasion ס באַווייַזן אויטאָריטעט אַזוי עס קענען מאָדיפיצירן ראָבלאָקס אַסעץ.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox פעליקייַט</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>טונקל</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ליכט</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>סיסטעם</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>אַוטאָ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>אויף</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>אַוועק</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>נידעריק לייטאַנסי</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>מאַקסימום דורכפירונג</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>פעליקייַט</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>גלייַכן אַרויסווייַזן</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>ונלימיטעד</value>
+  </data>
 </root>

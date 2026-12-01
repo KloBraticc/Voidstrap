@@ -10483,4 +10483,244 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>ទុក Voidstrap បើកនៅពេល Roblox បើកដំណើរការ បើកវាម្តងទៀតនៅលើទំព័រដើមនៅពេលដែល Roblox បិទ ឬធ្វើទាំងពីរ។</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>ទូទៅ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>កម្រងព័ត៌មានឧបករណ៍</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>ឧបករណ៍ Roblox ជឿថាវាកំពុងដំណើរការ។</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>របៀបគ្មានក្បាល</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>ចាប់ផ្តើមដោយគ្មានបង្អួចដែលមើលឃើញ។</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>ប្រធានបទ</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>ពណ៌ចម្រុះ Roblox ប្រើនៅខាងក្នុង Mocktail ។</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>ប្រើសោប្រព័ន្ធ</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>រក្សាទុកទិន្នន័យចូល Roblox នៅក្នុងក្តារចុចផ្ទៃតុរបស់អ្នក។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>ក្រាហ្វិក</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>ផ្នែកខាងក្រោយក្រាហ្វិក</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>ប្តូរទៅ OpenGL ប្រសិនបើ GPU របស់អ្នកមិនមានកម្មវិធីបញ្ជា Vulkan ដែលកំពុងដំណើរការ។</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ដែនកំណត់អត្រាស៊ុម</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>ទុកនៅលើលំនាំដើមដើម្បីឱ្យការកំណត់ផ្ទាល់ខ្លួនរបស់ Roblox សម្រេចចិត្ត។</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ធ្វើសមកាលកម្មស៊ុមជាមួយនឹងការបង្ហាញរបស់អ្នក។</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>របៀបបច្ចុប្បន្ន</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>របៀបដែលស៊ុមបញ្ចប់ឈានដល់អេក្រង់។ ស្វ័យប្រវត្តិជ្រើសរើសល្អបំផុត។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>ការសម្តែង</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>ការបង្ហាញពហុខ្សែ</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>ប្រើស្នូលស៊ីភីយូនីមួយៗសម្រាប់ជួរបង្ហាញ និងកម្មវិធីកំណត់ពេលរបស់ Roblox ។</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>បុគ្គលិករូបវិទ្យា</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>លំហូរអតិបរមាប្រើស្នូលទាំងអស់។ ភាពយឺតយ៉ាវទាបរក្សាទំហំអាងផ្ទាល់ខ្លួនរបស់ Roblox ។</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>ដែនកំណត់នៃការចងចាំ</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>គម្រប RAM រឹងសម្រាប់ Roblox ។ បិទមានន័យថាគ្មានដែនកំណត់។</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>របៀបលេងហ្គេមដ៏សាហាវ</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>សួរ GameMode ដើម្បីបង្កើនប្រសិទ្ធភាពខណៈពេលដែល Roblox ដំណើរការ។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>អូឌីយ៉ូ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>ឧបករណ៍បញ្ចេញ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>លំនាំដើមធ្វើតាមប្រព័ន្ធរបស់អ្នក។ ឬវាយឈ្មោះឧបករណ៍ពិតប្រាកដ។</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ឧបករណ៍បញ្ចូល</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>លំនាំដើម បិទ ឬឈ្មោះឧបករណ៍ពិតប្រាកដ។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>បង្អួច</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>ទទឹងបង្អួច</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ទទឹងដំបូងគិតជាភីកសែល។</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>កម្ពស់បង្អួច</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>កម្ពស់ដំបូងគិតជាភីកសែល។</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>ចំណងជើងបង្អួច</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>ចំណងជើងត្រូវបានបង្ហាញនៅលើបង្អួច Roblox ។</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>ការបង្ហាញ DPI ខ្ពស់។</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>បង្ហាញ​នៅ​កម្រិត​បង្ហាញ​ពេញ​សម្រាប់​លទ្ធផល​ច្បាស់​ជាង​មុន​នៅ​លើ​អេក្រង់ DPI ខ្ពស់។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>បណ្តាញ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>ប្រើប្រូកស៊ីប្រព័ន្ធ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>អនុវត្តតាមការកំណត់ប្រូកស៊ី HTTP/SOCKS5 នៃកុំព្យូទ័ររបស់អ្នក។</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ម៉ាស៊ីនប្រូកស៊ី</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>អាសយដ្ឋានប្រូកស៊ីថេរដោយគ្មាន http:// ។ ទុកឱ្យទទេដើម្បីបិទ។</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ច្រកប្រូកស៊ី</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>ច្រកពី 1 ដល់ 65535 ។</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>កញ្ចប់ CA</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>ផ្លូវទៅកាន់បណ្តុំវិញ្ញាបនបត្រ PEM ផ្ទាល់ខ្លួន។ ទុកទទេសម្រាប់លំនាំដើម។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>បច្ចុប្បន្នភាព</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>ដំឡើងកំណែ Roblox ថ្មីបន្ទាប់ពីពួកគេឆ្លងកាត់ការសាកល្បង។</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>ធ្វើបច្ចុប្បន្នភាពប្រភព</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>កន្លែងដែល Roblox APKs ត្រូវបានទាញយកពី។</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>បើកដំណើរការបន្ទាប់ពីការអាប់ដេត</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>ចាប់ផ្តើម Roblox នៅពេលដែលការអាប់ដេតបានបញ្ចប់។</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>សមាហរណកម្ម</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>Discord វត្តមានសម្បូរបែប</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>បង្ហាញសកម្មភាព Roblox របស់អ្នកនៅក្នុង Discord ។ មិនដែលចូល Discord ទេ។</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>បង្ហាញឈ្មោះបទពិសោធន៍</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>បង្ហាញបទពិសោធន៍បច្ចុប្បន្ននៅក្នុងស្ថានភាពរបស់អ្នក។</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>បង្ហាញពេលវេលាដែលបានកន្លងផុតទៅ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>បង្ហាញរយៈពេលដែលវគ្គបានដំណើរការ។</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>ប៊ូតុងចូលរួម</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>អនុញ្ញាតឱ្យមិត្តភក្តិចូលរួមបទពិសោធន៍បច្ចុប្បន្នរបស់អ្នក។</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>ការគាំទ្រ Fleasion</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>ជឿទុកចិត្តលើអាជ្ញាធរវិញ្ញាបនបត្ររបស់ Fleasion ដូច្នេះវាអាចកែប្រែទ្រព្យសម្បត្តិ Roblox ។</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox លំនាំដើម</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>ងងឹត</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ពន្លឺ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>ប្រព័ន្ធ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>បើក</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>ភាពយឺតយ៉ាវទាប</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>លំហូរអតិបរមា</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>លំនាំដើម</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ការបង្ហាញការប្រកួត</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>គ្មានដែនកំណត់</value>
+  </data>
 </root>

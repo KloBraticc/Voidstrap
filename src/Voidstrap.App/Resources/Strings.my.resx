@@ -10482,4 +10482,244 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox စတင်သောအခါတွင် Voidstrap ကိုဖွင့်ထားပါ၊ Roblox ပိတ်သွားသောအခါ ပင်မစာမျက်နှာတွင် ၎င်းကိုပြန်ဖွင့်ပါ သို့မဟုတ် နှစ်ခုလုံးလုပ်ပါ။</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>အထွေထွေ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>စက်ပရိုဖိုင်</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>စက်ပစ္စည်း Roblox သည် ၎င်းကို လည်ပတ်နေသည်ဟု ယုံကြည်သည်။</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>ခေါင်းမဲ့မုဒ်</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>မြင်နိုင်သောဝင်းဒိုးမပါဘဲစတင်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>အပြင်အဆင်</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Roblox သည် Mocktail အတွင်းတွင် အရောင်အသွေးအစီအစဥ်ကို အသုံးပြုသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>စနစ်သော့ချိတ်ကိုသုံးပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>Roblox အကောင့်ဝင်ဒေတာကို သင်၏ဒက်စ်တော့သော့ချိတ်တွင် သိမ်းဆည်းပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>ဂရပ်ဖစ်</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>ဂရပ်ဖစ်နောက်ခံ</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>သင့် GPU တွင် Vulkan driver မရှိပါက OpenGL သို့ပြောင်းပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ဖရိမ်နှုန်းကန့်သတ်ချက်</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Roblox ၏ ကိုယ်ပိုင်ဆက်တင်များကို ဆုံးဖြတ်ခွင့်ပေးရန် မူရင်းအတိုင်း ထွက်ခွာပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>သင့်ဖန်သားပြင်နှင့် ဖရိမ်များကို ထပ်တူပြုပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>ပစ္စုပ္ပန်မုဒ်</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>အချောထည်ဘောင်များသည် ဖန်သားပြင်ပေါ်သို့ မည်သို့ရောက်ရှိမည်နည်း။ အကောင်းဆုံးကို အလိုအလျောက်ရွေးချယ်သည်။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>စွမ်းဆောင်ရည်</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>Multithreaded rendering</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Roblox ၏ render နှင့် scheduler စီတန်းများအတွက် physical CPU core တိုင်းကို အသုံးပြုပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>ရူပဗေဒသမားများ</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>Max throughput သည် cores အားလုံးကို အသုံးပြုသည်။ latency နည်းပါးခြင်းသည် Roblox ၏ ကိုယ်ပိုင်ရေကူးကန်အရွယ်အစားကို ထိန်းသိမ်းထားသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>မှတ်ဉာဏ်ကန့်သတ်ချက်</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Roblox အတွက် Hard RAM ထုပ် Off ဆိုသည်မှာ ကန့်သတ်ချက်မရှိပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>ရိုင်းစိုင်းသောဂိမ်းမုဒ်</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Roblox အလုပ်လုပ်နေစဉ် စွမ်းဆောင်ရည် မြှင့်တင်ရန် GameMode ကို တောင်းဆိုပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>အသံ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>အထွက် ကိရိယာ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ပုံသေသည် သင့်စနစ်အတိုင်း လုပ်ဆောင်သည်။ သို့မဟုတ် ကိရိယာအမည်အတိအကျကို ရိုက်ထည့်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ထည့်သွင်းကိရိယာ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ပုံသေ၊ ပိတ်ထားသည် သို့မဟုတ် ကိရိယာအမည်အတိအကျ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>ပြတင်းပေါက်</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>ပြတင်းပေါက် အကျယ်</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ပစ်ဇယ်အတွက် ကနဦးအကျယ်။</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>ပြတင်းပေါက်အမြင့်</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>ပစ်ဇယ်အတွက် ကနဦး အမြင့်။</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>Window ခေါင်းစဉ်</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Roblox ဝင်းဒိုးတွင် ပြထားသည့် ခေါင်းစဉ်။</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>မြင့်မားသော DPI တင်ဆက်မှု</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>DPI မြင့်မားသော ဖန်သားပြင်များတွင် ပိုမိုပြတ်သားသော အထွက်အထွက်အတွက် မျက်နှာပြင် ရုပ်ထွက် အပြည့်ဖြင့် တင်ဆက်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>ကွန်ရက်</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>စနစ်ပရောက်စီကိုသုံးပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>သင့်ဒက်စ်တော့၏ HTTP/SOCKS5 ပရောက်စီဆက်တင်များကို လိုက်နာပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>Proxy host</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>http:// မပါဘဲ ပရောက်စီလိပ်စာကို ပုံသေ။ ပိတ်ရန် ဗလာချန်ထားပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ပရောက်စီအပေါက်</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>1 မှ 65535 ဆိပ်ကမ်း။</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA အတွဲ</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>စိတ်ကြိုက် PEM လက်မှတ်အစုအဝေးသို့ လမ်းကြောင်း။ ပုံသေအတွက် ဗလာထားပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>အပ်ဒိတ်များ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>အလိုအလျောက်အပ်ဒိတ်များ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>စမ်းသပ်မှုတစ်ခုအောင်မြင်ပြီးနောက် Roblox ဗားရှင်းအသစ်များကို ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>အရင်းအမြစ်ကို အပ်ဒိတ်လုပ်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Roblox APK များကို မည်သည့်နေရာမှ ဒေါင်းလုဒ်လုပ်သနည်း။</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>အပ်ဒိတ်ပြီးနောက်ဖွင့်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>အပ်ဒိတ်တစ်ခုပြီးသောအခါ Roblox စတင်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ပေါင်းစည်းမှု</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>သဘောထားကွဲလွဲမှု ကြွယ်ဝမှုရှိနေခြင်း။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Discord တွင် သင်၏ Roblox လုပ်ဆောင်ချက်ကို ပြသပါ။ Discord သို့ ဘယ်တော့မှ လက်မှတ်မထိုးပါနဲ့။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>အတွေ့အကြုံအမည်ကိုပြပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>သင့်အခြေအနေရှိ လက်ရှိအတွေ့အကြုံကို ပြသပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>လွန်သွားသောအချိန်ကိုပြပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>စက်ရှင်လည်ပတ်နေသည် မည်မျှကြာကြောင်းပြသပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>Join ခလုတ်</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>သင့်လက်ရှိအတွေ့အကြုံကို သူငယ်ချင်းများထံ ချိတ်ဆက်ခွင့်ပြုပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion အထောက်အပံ့</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Roblox ပိုင်ဆိုင်မှုများကို မွမ်းမံနိုင်စေရန် Fleasion ၏ လက်မှတ်အာဏာပိုင်ကို ယုံကြည်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox မူရင်း</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>အမှောင်</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>အလင်း</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>စနစ်</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>အော်တို</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>ဂရန်</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>ပိတ်သည်။</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>latency နည်းသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>အများဆုံး ဖြတ်သန်းမှု</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ပုံသေ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ကိုက်ညီသောပြသမှု</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>အကန့်အသတ်</value>
+  </data>
 </root>

@@ -10792,4 +10792,244 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>เปิด Voidstrap ไว้ตอน Roblox เปิดตัว เปิดอีกครั้งในหน้าแรกเมื่อ Roblox ปิด หรือทำทั้งสองอย่าง</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>ทั่วไป</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>โปรไฟล์อุปกรณ์</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>อุปกรณ์ Roblox เชื่อว่ากำลังทำงานอยู่</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>โหมดหัวขาด</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>เริ่มต้นโดยไม่มีหน้าต่างที่มองเห็นได้</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>ธีม</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>โทนสีที่ Roblox ใช้ภายใน Mocktail</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>ใช้พวงกุญแจระบบ</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>จัดเก็บข้อมูลการเข้าสู่ระบบ Roblox ไว้ในพวงกุญแจเดสก์ท็อปของคุณ</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>กราฟิก</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>แบ็กเอนด์กราฟิก</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>เปลี่ยนไปใช้ OpenGL หาก GPU ของคุณไม่มีไดรเวอร์ Vulkan ที่ใช้งานได้</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>ขีดจำกัดอัตราเฟรม</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>ปล่อยให้เป็นค่าเริ่มต้นเพื่อให้การตั้งค่าของ Roblox ตัดสินใจเอง</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>วีซิงค์</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ซิงโครไนซ์เฟรมกับจอแสดงผลของคุณ</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>โหมดปัจจุบัน</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>เฟรมที่เสร็จแล้วมาถึงหน้าจอแค่ไหน อัตโนมัติเลือกหนึ่งที่ดีที่สุด</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>ผลงาน</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>การแสดงผลแบบมัลติเธรด</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>ใช้แกนประมวลผลทางกายภาพทุกตัวสำหรับคิวการเรนเดอร์และตัวกำหนดตารางเวลาของ Roblox</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>คนทำงานฟิสิกส์</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>ปริมาณงานสูงสุดใช้คอร์ทั้งหมด เวลาแฝงต่ำทำให้ขนาดพูลของ Roblox เอง</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>ขีดจำกัดหน่วยความจำ</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Hard RAM cap สำหรับ Roblox ปิดหมายถึงไม่มีขีดจำกัด</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>โหมดเกมดุร้าย</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>ขอให้ GameMode เพิ่มประสิทธิภาพในขณะที่ Roblox ทำงาน</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>เสียง</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>อุปกรณ์เอาท์พุต</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ค่าเริ่มต้นเป็นไปตามระบบของคุณ หรือพิมพ์ชื่ออุปกรณ์ให้ตรงกัน</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>อุปกรณ์อินพุต</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ค่าเริ่มต้น ปิดใช้งาน หรือชื่ออุปกรณ์ที่แน่นอน</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>หน้าต่าง</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>ความกว้างของหน้าต่าง</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ความกว้างเริ่มต้นเป็นพิกเซล</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>ความสูงของหน้าต่าง</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>ความสูงเริ่มต้นเป็นพิกเซล</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>ชื่อหน้าต่าง</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>ชื่อที่แสดงบนหน้าต่าง Roblox</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>การเรนเดอร์ DPI สูง</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>เรนเดอร์ที่ความละเอียดการแสดงผลเต็มรูปแบบเพื่อเอาต์พุตที่คมชัดยิ่งขึ้นบนหน้าจอ DPI สูง</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>เครือข่าย</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>ใช้พร็อกซีของระบบ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>ปฏิบัติตามการตั้งค่าพร็อกซี HTTP/SOCKS5 ของเดสก์ท็อปของคุณ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>โฮสต์พร็อกซี</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>แก้ไขที่อยู่พร็อกซีโดยไม่มี http:// เว้นว่างไว้เพื่อปิดใช้งาน</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>พอร์ตพร็อกซี</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>พอร์ตตั้งแต่ 1 ถึง 65535</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>ชุด CA</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>เส้นทางไปยังชุดใบรับรอง PEM ที่กำหนดเอง เว้นว่างไว้สำหรับค่าเริ่มต้น</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>อัพเดท</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>อัพเดตอัตโนมัติ</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>ติดตั้ง Roblox เวอร์ชันใหม่หลังจากผ่านการทดสอบแล้ว</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>อัปเดตแหล่งที่มา</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>ดาวน์โหลด Roblox APK ได้จากที่ไหน</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>เปิดตัวหลังจากการอัพเดต</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>เริ่ม Roblox เมื่อการอัพเดตเสร็จสิ้น</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>บูรณาการ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>ไม่ลงรอยกัน Rich Presence</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>แสดงกิจกรรม Roblox ของคุณใน Discord ไม่เคยลงชื่อเข้าใช้ Discord</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>แสดงชื่อประสบการณ์</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>แสดงประสบการณ์ปัจจุบันในสถานะของคุณ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>แสดงเวลาที่ผ่านไป</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>แสดงระยะเวลาที่เซสชั่นทำงาน</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>ปุ่มเข้าร่วม</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>ให้เพื่อน ๆ เข้าร่วมประสบการณ์ปัจจุบันของคุณ</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>การสนับสนุนหมัด</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>ผู้ออกใบรับรองที่เชื่อถือได้ของ Fleasion เพื่อให้สามารถแก้ไขทรัพย์สิน Roblox ได้</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>ค่าเริ่มต้นของ Roblox</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>แสงสว่าง</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>ระบบ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>อัตโนมัติ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>บน</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>เวลาแฝงต่ำ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>ปริมาณงานสูงสุด</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ค่าเริ่มต้น</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>การแสดงการแข่งขัน</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>ไม่จำกัด</value>
+  </data>
 </root>

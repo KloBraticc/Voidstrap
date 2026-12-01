@@ -10483,4 +10483,244 @@ Uptime: {1}
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>შეინახეთ Voidstrap ღია Roblox-ის გაშვებისას, ხელახლა გახსენით ის მთავარ გვერდზე, როდესაც Roblox დაიხურება, ან გააკეთეთ ორივე.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>გენერალი</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>მოწყობილობის პროფილი</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>მოწყობილობა Roblox მიიჩნევს, რომ ის მუშაობს.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>უთავო რეჟიმი</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>დაიწყეთ ხილული ფანჯრის გარეშე.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>თემა</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>ფერის სქემას Roblox იყენებს Mocktail-ის შიგნით.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>გამოიყენეთ სისტემის გასაღებები</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>შეინახეთ Roblox-ის შესვლის მონაცემები თქვენს დესკტოპის გასაღებში.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>გრაფიკა</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>გრაფიკული ბაქენდი</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>გადაერთეთ OpenGL-ზე, თუ თქვენს GPU-ს არ აქვს მომუშავე Vulkan დრაივერი.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>კადრების სიჩქარის ლიმიტი</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>დატოვეთ ნაგულისხმევად, რათა გადაწყვიტოს Roblox-ის საკუთარი პარამეტრები.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ჩარჩოების სინქრონიზაცია თქვენს ეკრანთან.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>აწმყო რეჟიმი</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>როგორ აღწევს დასრულებული ჩარჩოები ეკრანზე. ავტო ირჩევს საუკეთესოს.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>შესრულება</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>მრავალძაფიანი რენდერი</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>გამოიყენეთ CPU-ის ყველა ფიზიკური ბირთვი Roblox-ის რენდერისა და გრაფიკის რიგებისთვის.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>ფიზიკოსები</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>მაქსიმალური გამტარუნარიანობა იყენებს ყველა ბირთვს. დაბალი შეყოვნება ინარჩუნებს Roblox-ის საკუთარი აუზის ზომებს.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>მეხსიერების ლიმიტი</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>RAM-ის მყარი ქუდი Roblox-ისთვის. გამორთვა ნიშნავს ლიმიტის არარსებობას.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Feral GameMode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>სთხოვეთ GameMode-ს გაზარდოს შესრულება, სანამ Roblox მუშაობს.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>აუდიო</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>გამომავალი მოწყობილობა</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ნაგულისხმევი მიჰყვება თქვენს სისტემას. ან ჩაწერეთ მოწყობილობის ზუსტი სახელი.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>შეყვანის მოწყობილობა</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ნაგულისხმევი, გამორთულია ან მოწყობილობის ზუსტი სახელი.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>ფანჯარა</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>ფანჯრის სიგანე</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>საწყისი სიგანე პიქსელებში.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>ფანჯრის სიმაღლე</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>საწყისი სიმაღლე პიქსელებში.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>ფანჯრის სათაური</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>სათაური ნაჩვენებია Roblox-ის ფანჯარაში.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>მაღალი DPI რენდერი</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>რენდერი ეკრანის სრული გარჩევადობით უფრო მკვეთრი გამოსახულების მისაღებად მაღალი DPI ეკრანებზე.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>ქსელი</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>გამოიყენეთ სისტემის პროქსი</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>დაიცავით თქვენი დესკტოპის HTTP/SOCKS5 პროქსის პარამეტრები.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>პროქსი მასპინძელი</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>დაფიქსირდა პროქსი მისამართი http://-ის გარეშე. დატოვეთ ცარიელი, რომ გამორთოთ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>პროქსი პორტი</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>პორტი 1-დან 65535-მდე.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA პაკეტი</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>გზა მორგებული PEM სერტიფიკატის ნაკრებისკენ. ნაგულისხმევად დატოვეთ ცარიელი.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>განახლებები</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ავტომატური განახლებები</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>დააინსტალირეთ ახალი Roblox-ის ვერსიები ტესტის გავლის შემდეგ.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>განაახლეთ წყარო</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>საიდანაც იტვირთება Roblox APK-ები.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>გაშვება განახლების შემდეგ</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>გაუშვით Roblox, როდესაც განახლება დასრულდება.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ინტეგრაციები</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>უთანხმოება მდიდარი ყოფნა</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>აჩვენეთ თქვენი Roblox აქტივობა Discord-ში. არასოდეს შეხვიდეთ Discord-ში.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>გამოცდილების სახელის ჩვენება</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>აჩვენეთ მიმდინარე გამოცდილება თქვენს სტატუსში.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>გასული დროის ჩვენება</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>აჩვენეთ რამდენი ხანი გაგრძელდა სესია.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>შეერთების ღილაკი</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>მიეცით საშუალება მეგობრებს შეუერთდნენ თქვენს ამჟამინდელ გამოცდილებას.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion მხარდაჭერა</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>ენდეთ Fleasion-ის სერტიფიკატის ორგანოს, რათა მან შეძლოს რობლოქსის აქტივების შეცვლა.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox ნაგულისხმევი</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>ბნელი</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>სინათლე</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>სისტემა</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ავტო</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>ჩართულია</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>გამორთულია</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>დაბალი შეყოვნება</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>მაქსიმალური გამტარუნარიანობა</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ნაგულისხმევი</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>მატჩის ჩვენება</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>შეუზღუდავი</value>
+  </data>
 </root>

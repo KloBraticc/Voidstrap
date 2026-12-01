@@ -10482,4 +10482,244 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox ሲጀምር Voidstrap ክፍት እንደሆነ ያቆዩት፣ Roblox ሲዘጋ በመነሻ ገጹ ላይ ይክፈቱት፣ ወይም ሁለቱንም ያድርጉ።</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>አጠቃላይ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>የመሣሪያ መገለጫ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>መሳሪያው Roblox እየሰራ ነው ብሎ ያምናል።</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>ጭንቅላት የሌለው ሁነታ</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>የሚታይ መስኮት ሳይኖር ይጀምሩ.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>ጭብጥ</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>የቀለም ዘዴ Roblox Mocktail ውስጥ ይጠቀማል.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>የስርዓት ቁልፍን ተጠቀም</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>የ Roblox መግቢያ ውሂብን በዴስክቶፕ ቁልፍ መክፈቻዎ ውስጥ ያከማቹ።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>ግራፊክስ</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>ግራፊክስ ጀርባ</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>የእርስዎ ጂፒዩ ምንም የሚሰራ Vulkan ሾፌር ከሌለው ወደ OpenGL ይቀይሩ።</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>የፍሬም ተመን ገደብ</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>የ Roblox የራሱ መቼቶች እንዲወስኑ በነባሪ ይውጡ።</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ክፈፎችን ከማሳያዎ ጋር ያመሳስሉ።</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>የአሁን ሁነታ</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>የተጠናቀቁ ክፈፎች ወደ ማያ ገጹ እንዴት እንደሚደርሱ። አውቶማቲክ ምርጡን ይመርጣል።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>አፈጻጸም</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>ባለ ብዙ ክር ቀረጻ</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>ለ Roblox ስራ እና የጊዜ ሰሌዳ አዘጋጅ ወረፋዎች እያንዳንዱን አካላዊ ሲፒዩ ኮር ይጠቀሙ።</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>የፊዚክስ ሰራተኞች</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>ከፍተኛው የመተላለፊያ ይዘት ሁሉንም ኮሮች ይጠቀማል። ዝቅተኛ መዘግየት የ Roblox የራሱ ገንዳ መጠኖችን ያቆያል።</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>የማህደረ ትውስታ ገደብ</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>ለ Roblox ሃርድ ራም ካፕ። ጠፍቷል ማለት ገደብ የለሽ ማለት ነው።</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Feral GameMode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Roblox በሚሮጥበት ጊዜ አፈጻጸምን እንዲያሳድግ GameModeን ይጠይቁ።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>ኦዲዮ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>የውጤት መሣሪያ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ነባሪው የእርስዎን ስርዓት ይከተላል። ወይም ትክክለኛውን የመሳሪያ ስም ይተይቡ።</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>የግቤት መሣሪያ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ነባሪ፣ ተሰናክሏል ወይም ትክክለኛ የመሣሪያ ስም።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>መስኮት</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>የመስኮት ስፋት</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>የመጀመሪያ ስፋት በፒክሰሎች።</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>የመስኮት ቁመት</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>የመጀመሪያ ቁመት በፒክሰሎች።</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>የመስኮት ርዕስ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>ርዕስ በ Roblox መስኮት ላይ ይታያል።</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>ከፍተኛ ዲፒአይ መስጠት</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>በከፍተኛ ዲፒአይ ስክሪኖች ላይ ለተሳለ ውፅዓት በሙሉ ማሳያ ጥራት አቅርብ።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>አውታረ መረብ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>የስርዓት ተኪ ተጠቀም</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>የዴስክቶፕዎን HTTP/SOCKS5 ተኪ ቅንብሮችን ይከተሉ።</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ተኪ አስተናጋጅ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>ያለ http:// የቋሚ ተኪ አድራሻ። ለማሰናከል ባዶ ይተዉት።</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>የተኪ ወደብ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>ወደብ ከ 1 እስከ 65535</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>የCA ጥቅል</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>ወደ ብጁ የPEM የምስክር ወረቀት ጥቅል የሚወስድ መንገድ። ለነባሪ ባዶ ይተዉት።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>ዝማኔዎች</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ራስ-ሰር ዝማኔዎች</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>የሙከራ ሩጫ ካለፉ በኋላ አዲስ የ Roblox ስሪቶችን ይጫኑ።</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>ምንጭ አዘምን</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Roblox ኤፒኬዎች የሚወርዱበት ከየት ነው።</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>ከዝማኔ በኋላ አስጀምር</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>ዝማኔ ሲጠናቀቅ Robloxን ጀምር።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ውህደቶች</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>አለመግባባት ሀብታም መገኘት</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>የ Roblox እንቅስቃሴዎን በ Discord ውስጥ ያሳዩ። ወደ Discord በጭራሽ አይግቡ።</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>የልምድ ስም አሳይ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>አሁን ያለውን ልምድ በእርስዎ ሁኔታ ያሳዩ።</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>ያለፈ ጊዜ አሳይ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>ክፍለ-ጊዜው ለምን ያህል ጊዜ እንደሚሰራ አሳይ።</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>የመቀላቀል ቁልፍ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>ጓደኞች የአሁኑን ልምድዎን ይቀላቀሉ።</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion ድጋፍ</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>የ Roblox ንብረቶችን ማሻሻል እንዲችል የFleasion ሰርተፍኬት ባለስልጣን ይመኑ።</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox ነባሪ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>ጨለማ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ብርሃን</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>ስርዓት</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>መኪና</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>በርቷል</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>ጠፍቷል</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>ዝቅተኛ መዘግየት</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>ከፍተኛው ልኬት</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ነባሪ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ተዛማጅ ማሳያ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>ያልተገደበ</value>
+  </data>
 </root>

@@ -10482,4 +10482,244 @@ Uptime: {1}
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox قوزغالغاندا Voidstrap نى ئوچۇق قىلىڭ ، Roblox تاقالغاندا باش بەتتە قايتا ئېچىڭ ياكى ھەر ئىككىسىنى قىلىڭ.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>ئۈسكۈنىنىڭ ئارخىپى</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>Roblox ئۈسكۈنىسى ئىجرا بولۇۋاتىدۇ دەپ قارايدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>باشسىز ھالەت</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>كۆرۈنمەيدىغان كۆزنەكسىز باشلاڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>باشتېما</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>رەڭلىك لايىھە Roblox Mocktail نىڭ ئىچىدە ئىشلىتىدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>سىستېما كۇنۇپكىسىنى ئىشلىتىڭ</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>ئۈستەل يۈزى ئاچقۇچىدا Roblox كىرىش سانلىق مەلۇماتلىرىنى ساقلاڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>گرافىك</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>Graphics backend</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>ئەگەر GPU دا ئىشلەيدىغان Vulkan قوزغاتقۇسى بولمىسا OpenGL غا ئالماشتۇرۇڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>رامكا نىسبىتى چېكى</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>سۈكۈتتىكى ھالەتتە قويۇپ ، Roblox نىڭ ئۆزىنىڭ تەڭشىكىنى قارار قىلىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>رامكىلارنى ئېكرانىڭىز بىلەن ماسقەدەملەڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>ھازىرقى ھالەت</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>تاماملانغان رامكىلار ئېكرانغا قانداق يېتىدۇ. ئاپتوماتىك ئەڭ ياخشىسىنى تاللايدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>ئىقتىدار</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>كۆپ ئوقۇشلۇق</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Roblox نىڭ كۆرسەتكۈچ ۋە ۋاقىت جەدۋىلى ئۈچۈن ھەر بىر فىزىكىلىق CPU يادروسىنى ئىشلىتىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>فىزىكا خىزمەتچىلىرى</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>ئەڭ چوڭ كىرگۈزۈش بارلىق يادرونى ئىشلىتىدۇ. تۆۋەن كېچىكىش Roblox نىڭ ئۆزىنىڭ كۆلچەك كۆلىمىنى ساقلايدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>ئىچكى ساقلىغۇچ</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Roblox ئۈچۈن قاتتىق ئىچكى ساقلىغۇچ. Off دېگەنلىك چەكلىمىگە ئۇچرىمايدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Feral GameMode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>GameMode دىن Roblox ئىجرا بولغاندا ئىقتىدارنى ئاشۇرۇشنى تەلەپ قىلىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>چىقىرىش ئۈسكۈنىسى</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>سۈكۈتتىكى سىستېمىڭىزغا ئەگىشىدۇ. ياكى ئۈسكۈنىنىڭ ئىسمىنى كىرگۈزۈڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>كىرگۈزۈش ئۈسكۈنىسى</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>سۈكۈتتىكى ، چەكلەنگەن ياكى ئۈسكۈنىنىڭ ئىسمى.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>كۆزنەك</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>كۆزنەك كەڭلىكى</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>پىكسېلنىڭ دەسلەپكى كەڭلىكى.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>كۆزنەكنىڭ ئېگىزلىكى</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>پىكسېلنىڭ دەسلەپكى ئېگىزلىكى.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>كۆزنەكنىڭ ئىسمى</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>ماۋزۇ Roblox كۆزنىكىدە كۆرسىتىلدى.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>يۇقىرى DPI كۆرسەتكۈچى</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>يۇقىرى DPI ئېكرانىدا تېخىمۇ سۈزۈك چىقىرىش ئۈچۈن تولۇق كۆرسىتىش ئېنىقلىقىدا كۆرسىتىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>تور</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>سىستېما ۋاكالەتچىسىنى ئىشلىتىڭ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>ئۈستەل يۈزىڭىزنىڭ HTTP / SOCKS5 ۋاكالەتچى تەڭشىكىگە ئەگىشىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ۋاكالەتچى</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>Http: // بولمىسا مۇقىم ۋاكالەتچى ئادرېسى. ئىناۋەتسىز قىلىش ئۈچۈن بوش قويۇڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ۋاكالەتچى ئېغىز</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>پورت 1 دىن 65535 گىچە.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA bundle</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>ئىختىيارى PEM گۇۋاھنامە بوغچىسىغا يول. سۈكۈت ئۈچۈن بوش قويۇڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>يېڭىلانمىلار</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ئاپتوماتىك يېڭىلاش</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>سىناقتىن ئۆتكەندىن كېيىن يېڭى Roblox نەشرىنى قاچىلاڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>مەنبەنى يېڭىلاش</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>قەيەردىن Roblox APKs چۈشۈرۈلگەن.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>يېڭىلانغاندىن كېيىن قوزغىتىش</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>يېڭىلاش ئاخىرلاشقاندا Roblox نى قوزغىتىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>بىرىكتۈرۈش</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>قالايمىقانچىلىقنىڭ مەۋجۇتلۇقى</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>«قالايمىقانچىلىق» تا Roblox پائالىيىتىڭىزنى كۆرسىتىڭ. قالايمىقانچىلىققا ھەرگىز كىرمەڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>تەجرىبە نامىنى كۆرسەت</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>ھازىرقى تەجرىبىڭىزنى ھالىتىڭىزدە كۆرسىتىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>ئۆتۈپ كەتكەن ۋاقىتنى كۆرسەت</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>يىغىننىڭ قانچىلىك داۋاملاشقانلىقىنى كۆرسىتىڭ.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>قوشۇش كۇنۇپكىسى</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>دوستلىرىڭىز ھازىرقى تەجرىبىڭىزگە قوشۇلسۇن.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>قېچىشنى قوللاش</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>ئىشەنچ Fleasion نىڭ گۇۋاھنامە ھوقۇقى ، ئۇ Roblox نىڭ مۈلكىنى ئۆزگەرتەلەيدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox سۈكۈتتىكى</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>قاراڭغۇ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>نۇر</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>سىستېما</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ئاپتوماتىك</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>تۆۋەن كېچىكىش</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>ئەڭ چوڭ كىرگۈزۈش</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>سۈكۈتتىكى</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ماس كۆرسىتىش</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>چەكلىمىسىز</value>
+  </data>
 </root>

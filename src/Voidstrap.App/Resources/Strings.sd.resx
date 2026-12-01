@@ -10483,4 +10483,244 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Voidstrap کليل رکو جڏهن Roblox لانچ ٿئي، ان کي ٻيهر کوليو هوم پيج تي جڏهن Roblox بند ٿئي، يا ٻئي ڪريو.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>جنرل</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>ڊوائيس پروفائل</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>ڊوائيس روبلوڪس مڃي ٿو ته اهو هلندڙ آهي.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>بي سر موڊ</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>بغير ڏسڻ واري ونڊو شروع ڪريو.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>رنگ اسڪيم Roblox Mocktail اندر استعمال ڪري ٿو.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>سسٽم ڪيئرنگ استعمال ڪريو</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>اسٽور ڪريو Roblox لاگ ان ڊيٽا پنھنجي ڊيسڪ ٽاپ ڪيئرنگ ۾.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>گرافڪس</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>گرافڪس پس منظر</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>OpenGL ڏانھن سوئچ ڪريو جيڪڏھن توھان جو GPU ڪم ڪندڙ وولڪن ڊرائيور نه آھي.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>فريم جي شرح جي حد</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>ڊفالٽ تي ڇڏي ڏيو Roblox جي پنهنجي سيٽنگن کي فيصلو ڪرڻ ڏيو.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>پنهنجي ڊسپلي سان فريم کي هم وقت سازي ڪريو.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>موجوده موڊ</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>ڪيئن مڪمل ٿيل فريم اسڪرين تائين پهچن ٿا. خودڪار چونڊيندو بهترين.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>ڪارڪردگي</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>ملٽي ٿريڊ رينڊرنگ</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>روبلوڪس جي رينڊر ۽ شيڊولر قطارن لاءِ هر جسماني سي پي يو ڪور استعمال ڪريو.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>فزڪس ڪم ڪندڙ</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>وڌ ۾ وڌ throughput سڀ cores استعمال ڪري ٿو. گھٽ ويڪرائي رکي ٿو Roblox جي پنهنجي تلاء جي سائيز.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>ياداشت جي حد</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>روبلوڪس لاءِ سخت رام ڪيپ. بند معنيٰ ڪا حد ناهي.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>Feral GameMode</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>پڇو GameMode ڪارڪردگي کي وڌائڻ لاءِ جڏهن Roblox ڊوڙندو.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>آڊيو</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>آئوٽ پٽ ڊوائيس</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>ڊفالٽ توهان جي سسٽم جي پٺيان آهي. يا صحيح ڊوائيس جو نالو لکو.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ان پٽ ڊوائيس</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>ڊفالٽ، غير فعال، يا صحيح ڊوائيس جو نالو.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>ونڊ</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>دري جي ويڪر</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>شروعاتي ويڪر پکسلز ۾.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>دري جي اوچائي</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>شروعاتي اوچائي پکسلز ۾.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>ونڊو عنوان</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>عنوان روبلوڪس ونڊو تي ڏيکاريل آهي.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>هاء ڊي پي آئي رينجرنگ</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>تيز ڊي پي آئي اسڪرينز تي تيز آئوٽ پُٽ لاءِ مڪمل ڊسپلي ريزوليوشن تي پيش ڪريو.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>نيٽ ورڪ</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>سسٽم پراکسي استعمال ڪريو</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>پنھنجي ڊيسڪ ٽاپ جي HTTP/SOCKS5 پراکسي سيٽنگن تي عمل ڪريو.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>پراکسي ميزبان</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>مقرر ٿيل پراکسي پتو بغير http://. غير فعال ڪرڻ لاءِ خالي ڇڏي ڏيو.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>پراکسي پورٽ</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>پورٽ 1 کان 65535 تائين.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA بنڊل</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>ڪسٽم PEM سرٽيفڪيٽ بنڊل ڏانهن رستو. ڊفالٽ لاءِ خالي ڇڏي ڏيو.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>تازه ڪاريون</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>خودڪار تازه ڪاريون</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>انسٽال ڪريو نوان Roblox ورجن ان کان پوءِ اهي هڪ ٽيسٽ رن پاس ڪن.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>تازه ڪاري جو ذريعو</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>جتي Roblox APKs ڊائون لوڊ ڪيا ويا آهن.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>تازه ڪاري کان پوء لانچ ڪريو</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>Roblox شروع ڪريو جڏهن هڪ تازه ڪاري ختم ٿئي ٿي.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>انضمام</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>Discord Rich Presence</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>ڏيکاريو پنهنجي Roblox سرگرمي Discord ۾. Discord ۾ ڪڏهن به سائن ان نه ٿيو.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>تجربو جو نالو ڏيکاريو</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>ڏيکاريو موجوده تجربو پنهنجي حيثيت ۾.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>گذري ويل وقت ڏيکاريو</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>ڏيکاريو سيشن ڪيترو وقت هلي رهيو آهي.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>شامل ٿيڻ جو بٽڻ</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>دوستن کي توهان جي موجوده تجربي ۾ شامل ٿيڻ ڏيو.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion حمايت</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Fleasion جي سرٽيفڪيٽ اٿارٽي تي اعتماد ڪريو ته جيئن اهو Roblox اثاثن کي تبديل ڪري سگهي.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox ڊفالٽ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>ڳاڙهو</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>روشني</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>سسٽم</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>خودڪار</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>تي</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>گھٽ ويڪرائي</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>وڌ کان وڌ ذريعي</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>ڊفالٽ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ميچ ڊسپلي</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>لامحدود</value>
+  </data>
 </root>

@@ -10483,4 +10483,244 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox දියත් කරන විට Voidstrap විවෘතව තබා ගන්න, Roblox වැසෙන විට මුල් පිටුවේ එය නැවත විවෘත කරන්න, නැතහොත් දෙකම කරන්න.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>ජෙනරාල්</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>උපාංග පැතිකඩ</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>Roblox උපාංගය එය ක්‍රියාත්මක වන බව විශ්වාස කරයි.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>හිස නැති මාදිලිය</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>දෘශ්‍ය කවුළුවකින් තොරව ආරම්භ කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>තේමාව</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Roblox වර්ණ පටිපාටිය Mocktail ඇතුළත භාවිතා කරයි.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>පද්ධති යතුරුකරණය භාවිතා කරන්න</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>ඔබගේ ඩෙස්ක්ටොප් යතුරුකරණයේ Roblox පිවිසුම් දත්ත ගබඩා කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>ග්රැෆික්ස්</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>ග්‍රැෆික් පසුබිම</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>ඔබගේ GPU හි වැඩ කරන Vulkan ධාවකයක් නොමැති නම් OpenGL වෙත මාරු වන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>රාමු අනුපාත සීමාව</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>Roblox ගේම සැකසීම් තීරණය කිරීමට පෙරනිමියෙන් තබන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>ඔබගේ සංදර්ශකය සමඟ රාමු සමමුහුර්ත කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>වර්තමාන මාදිලිය</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>නිමි රාමු තිරයට ළඟා වන ආකාරය. ඔටෝ හොඳම එක තෝරනවා.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>කාර්ය සාධනය</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>බහු නූල් විදැහුම්කරණය</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Roblox හි විදැහුම්කරණය සහ උපලේඛන පෝලිම් සඳහා සෑම භෞතික CPU හරයක්ම භාවිතා කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>භෞතික විද්‍යා සේවකයින්</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>උපරිම ප්‍රතිදානය සියලුම හරයන් භාවිතා කරයි. අඩු ප්‍රමාදය රොබ්ලොක්ස්ගේම තටාක ප්‍රමාණයන් තබා ගනී.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>මතක සීමාව</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Roblox සඳහා දෘඪ RAM තොප්පිය. Off යනු සීමාවක් නැත.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>ෆෙරල් ක්‍රීඩා මාදිලිය</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Roblox ධාවනය වන අතරතුර කාර්ය සාධනය වැඩි කිරීමට GameMode ගෙන් අසන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>ශ්රව්ය උපකරණ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>ප්රතිදාන උපාංගය</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>පෙරනිමිය ඔබගේ පද්ධතිය අනුගමනය කරයි. නැතහොත් නිශ්චිත උපාංගයේ නමක් ටයිප් කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>ආදාන උපාංගය</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>පෙරනිමි, අක්‍රිය, හෝ නිශ්චිත උපාංග නාමයක්.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>කවුළුව</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>කවුළුව පළල</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ආරම්භක පළල පික්සල වලින්.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>කවුළුව උස</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>ආරම්භක උස පික්සල වලින්.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>කවුළු මාතෘකාව</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>මාතෘකාව Roblox කවුළුවෙහි පෙන්වා ඇත.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>ඉහළ DPI විදැහුම්කරණය</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>ඉහළ-DPI තිරවල තියුණු ප්‍රතිදානයක් සඳහා පූර්ණ දර්ශන විභේදනයකින් විදැහුම්කරණය කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>ජාලය</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>පද්ධති ප්‍රොක්සි භාවිතා කරන්න</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>ඔබේ ඩෙස්ක්ටොප් එකේ HTTP/SOCKS5 ප්‍රොක්සි සැකසීම් අනුගමනය කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ප්‍රොක්සි සත්කාරක</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>http:// නොමැතිව ස්ථාවර ප්‍රොක්සි ලිපිනය. අබල කිරීමට හිස්ව තබන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ප්‍රොක්සි වරාය</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>1 සිට 65535 දක්වා වරාය.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA බණ්ඩලය</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>අභිරුචි PEM සහතික මිටියක් වෙත මාර්ගය. පෙරනිමිය සඳහා හිස්ව තබන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>යාවත්කාලීන</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>ස්වයංක්‍රීය යාවත්කාලීන කිරීම්</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>නව Roblox අනුවාද ඔවුන් පරීක්ෂණ ධාවනයකින් සමත් වූ පසු ස්ථාපනය කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>මූලාශ්රය යාවත්කාලීන කරන්න</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Roblox APK බාගත කරන්නේ කොහෙන්ද.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>යාවත්කාලීන කිරීමෙන් පසු දියත් කරන්න</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>යාවත්කාලීනයක් අවසන් වූ විට Roblox ආරම්භ කරන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ඒකාබද්ධ කිරීම්</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>අසමගිය පොහොසත් පැමිණීම</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>Discord හි ඔබගේ Roblox ක්‍රියාකාරකම් පෙන්වන්න. කිසිවිටෙක අසමගිය වෙත පුරනය නොවන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>අත්දැකීම් නාමය පෙන්වන්න</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>ඔබගේ තත්ත්‍වයේ වත්මන් අත්දැකීම පෙන්වන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>ගත වූ කාලය පෙන්වන්න</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>සැසිය කොපමණ කාලයක් ක්‍රියාත්මක වේද යන්න පෙන්වන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>Join බොත්තම</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>ඔබේ වත්මන් අත්දැකීමට මිතුරන්ට එක්වීමට ඉඩ දෙන්න.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>Fleasion සහාය</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Fleasion ගේ සහතික අධිකාරිය විශ්වාස කරන්න එවිට එයට Roblox වත්කම් වෙනස් කළ හැක.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox පෙරනිමිය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>අඳුරු</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ආලෝකය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>පද්ධතිය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ඔටෝ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>අක්රියයි</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>අඩු ප්‍රමාදය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>උපරිම ප්‍රතිදානය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>පෙරනිමිය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>ගැලපුම් සංදර්ශකය</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>අසීමිතයි</value>
+  </data>
 </root>

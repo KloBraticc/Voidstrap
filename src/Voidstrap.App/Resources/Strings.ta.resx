@@ -10482,4 +10482,244 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Channel.RobloxWindowBehavior.Description" xml:space="preserve">
     <value>Roblox தொடங்கும் போது Voidstrap ஐத் திறந்து வைக்கவும், Roblox மூடப்படும் போது முகப்புப் பக்கத்தில் மீண்டும் திறக்கவும் அல்லது இரண்டையும் செய்யவும்.</value>
   </data>
+  <data name="Menu.Mocktail.Group.General" xml:space="preserve">
+    <value>பொது</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
+    <value>சாதன சுயவிவரம்</value>
+  </data>
+  <data name="Menu.Mocktail.Device.Description" xml:space="preserve">
+    <value>Roblox சாதனம் இயங்குவதாக நம்புகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Title" xml:space="preserve">
+    <value>தலையில்லாத பயன்முறை</value>
+  </data>
+  <data name="Menu.Mocktail.Headless.Description" xml:space="preserve">
+    <value>காணக்கூடிய சாளரம் இல்லாமல் தொடங்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Title" xml:space="preserve">
+    <value>தீம்</value>
+  </data>
+  <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
+    <value>Roblox வண்ணத் திட்டம் Mocktail உள்ளே பயன்படுத்துகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
+    <value>கணினி கீரிங் பயன்படுத்தவும்</value>
+  </data>
+  <data name="Menu.Mocktail.UseLibsecret.Description" xml:space="preserve">
+    <value>உங்கள் டெஸ்க்டாப் கீரிங்கில் Roblox உள்நுழைவுத் தரவைச் சேமிக்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Graphics" xml:space="preserve">
+    <value>கிராபிக்ஸ்</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Title" xml:space="preserve">
+    <value>கிராபிக்ஸ் பின்தளம்</value>
+  </data>
+  <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
+    <value>உங்கள் GPU இல் வேலை செய்யும் Vulkan இயக்கி இல்லை என்றால் OpenGLக்கு மாறவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
+    <value>பிரேம் வீத வரம்பு</value>
+  </data>
+  <data name="Menu.Mocktail.FrameRateLimit.Description" xml:space="preserve">
+    <value>ரோப்லாக்ஸின் சொந்த அமைப்புகளைத் தீர்மானிக்க இயல்புநிலையில் விடுங்கள்.</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Title" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="Menu.Mocktail.VSync.Description" xml:space="preserve">
+    <value>உங்கள் காட்சியுடன் பிரேம்களை ஒத்திசைக்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Title" xml:space="preserve">
+    <value>தற்போதைய பயன்முறை</value>
+  </data>
+  <data name="Menu.Mocktail.PresentMode.Description" xml:space="preserve">
+    <value>முடிக்கப்பட்ட பிரேம்கள் திரையை எவ்வாறு அடைகின்றன. ஆட்டோ சிறந்ததைத் தேர்ந்தெடுக்கும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Performance" xml:space="preserve">
+    <value>செயல்திறன்</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Title" xml:space="preserve">
+    <value>மல்டித்ரெட் ரெண்டரிங்</value>
+  </data>
+  <data name="Menu.Mocktail.MultithreadedRendering.Description" xml:space="preserve">
+    <value>Roblox இன் ரெண்டர் மற்றும் ஷெட்யூலர் வரிசைகளுக்கு ஒவ்வொரு இயற்பியல் CPU கோர்களையும் பயன்படுத்தவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Title" xml:space="preserve">
+    <value>இயற்பியல் தொழிலாளர்கள்</value>
+  </data>
+  <data name="Menu.Mocktail.PhysicsWorkerMode.Description" xml:space="preserve">
+    <value>அதிகபட்ச செயல்திறன் அனைத்து கோர்களையும் பயன்படுத்துகிறது. குறைந்த தாமதம் Roblox இன் சொந்த குளத்தின் அளவை வைத்திருக்கிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Title" xml:space="preserve">
+    <value>நினைவக வரம்பு</value>
+  </data>
+  <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
+    <value>Roblox க்கான ஹார்ட் ரேம் தொப்பி. ஆஃப் என்றால் வரம்பு இல்லை.</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
+    <value>ஃபெரல் கேம்மோட்</value>
+  </data>
+  <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
+    <value>Roblox இயங்கும் போது செயல்திறனை அதிகரிக்க கேம்மோடைக் கேட்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Audio" xml:space="preserve">
+    <value>ஆடியோ</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
+    <value>வெளியீட்டு சாதனம்</value>
+  </data>
+  <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
+    <value>இயல்புநிலை உங்கள் கணினியைப் பின்பற்றுகிறது. அல்லது சாதனத்தின் சரியான பெயரை உள்ளிடவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Title" xml:space="preserve">
+    <value>உள்ளீட்டு சாதனம்</value>
+  </data>
+  <data name="Menu.Mocktail.AudioInput.Description" xml:space="preserve">
+    <value>இயல்புநிலை, முடக்கப்பட்டது அல்லது சரியான சாதனத்தின் பெயர்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Window" xml:space="preserve">
+    <value>ஜன்னல்</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Title" xml:space="preserve">
+    <value>சாளர அகலம்</value>
+  </data>
+  <data name="Menu.Mocktail.WindowWidth.Description" xml:space="preserve">
+    <value>ஆரம்ப அகலம் பிக்சல்களில்.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Title" xml:space="preserve">
+    <value>ஜன்னல் உயரம்</value>
+  </data>
+  <data name="Menu.Mocktail.WindowHeight.Description" xml:space="preserve">
+    <value>பிக்சல்களில் ஆரம்ப உயரம்.</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Title" xml:space="preserve">
+    <value>சாளர தலைப்பு</value>
+  </data>
+  <data name="Menu.Mocktail.WindowTitle.Description" xml:space="preserve">
+    <value>Roblox சாளரத்தில் தலைப்பு காட்டப்பட்டுள்ளது.</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Title" xml:space="preserve">
+    <value>உயர் DPI ரெண்டரிங்</value>
+  </data>
+  <data name="Menu.Mocktail.HighDpi.Description" xml:space="preserve">
+    <value>உயர்-DPI திரைகளில் கூர்மையான வெளியீட்டிற்கு முழு காட்சித் தெளிவுத்திறனில் வழங்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Network" xml:space="preserve">
+    <value>நெட்வொர்க்</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Title" xml:space="preserve">
+    <value>கணினி ப்ராக்ஸியைப் பயன்படுத்தவும்</value>
+  </data>
+  <data name="Menu.Mocktail.UseSystemProxy.Description" xml:space="preserve">
+    <value>உங்கள் டெஸ்க்டாப்பின் HTTP/SOCKS5 ப்ராக்ஸி அமைப்புகளைப் பின்பற்றவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Title" xml:space="preserve">
+    <value>ப்ராக்ஸி ஹோஸ்ட்</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyHost.Description" xml:space="preserve">
+    <value>http:// இல்லாமல் நிலையான ப்ராக்ஸி முகவரி. முடக்க காலியாக விடவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Title" xml:space="preserve">
+    <value>ப்ராக்ஸி போர்ட்</value>
+  </data>
+  <data name="Menu.Mocktail.ProxyPort.Description" xml:space="preserve">
+    <value>போர்ட் 1 முதல் 65535 வரை.</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Title" xml:space="preserve">
+    <value>CA மூட்டை</value>
+  </data>
+  <data name="Menu.Mocktail.CaBundle.Description" xml:space="preserve">
+    <value>தனிப்பயன் PEM சான்றிதழ் தொகுப்புக்கான பாதை. இயல்புநிலைக்கு காலியாக விடவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Updates" xml:space="preserve">
+    <value>புதுப்பிப்புகள்</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Title" xml:space="preserve">
+    <value>தானியங்கி புதுப்பிப்புகள்</value>
+  </data>
+  <data name="Menu.Mocktail.AutomaticUpdates.Description" xml:space="preserve">
+    <value>புதிய Roblox பதிப்புகள் சோதனை ஓட்டத்தில் தேர்ச்சி பெற்ற பிறகு அவற்றை நிறுவவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Title" xml:space="preserve">
+    <value>புதுப்பிப்பு ஆதாரம்</value>
+  </data>
+  <data name="Menu.Mocktail.UpdateSource.Description" xml:space="preserve">
+    <value>Roblox APKகள் எங்கிருந்து பதிவிறக்கம் செய்யப்படுகின்றன.</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Title" xml:space="preserve">
+    <value>புதுப்பித்த பிறகு தொடங்கவும்</value>
+  </data>
+  <data name="Menu.Mocktail.LaunchAfterUpdate.Description" xml:space="preserve">
+    <value>புதுப்பிப்பு முடிந்ததும் Roblox ஐத் தொடங்கவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
+    <value>ஒருங்கிணைப்புகள்</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
+    <value>டிஸ்கார்ட் ரிச் பிரசன்ஸ்</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
+    <value>டிஸ்கார்டில் உங்கள் Roblox செயல்பாட்டைக் காட்டு. டிஸ்கார்டில் ஒருபோதும் உள்நுழைய வேண்டாம்.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
+    <value>அனுபவத்தின் பெயரைக் காட்டு</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
+    <value>தற்போதைய அனுபவத்தை உங்கள் நிலையில் காட்டவும்.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
+    <value>கழிந்த நேரத்தைக் காட்டு</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
+    <value>அமர்வு எவ்வளவு நேரம் இயங்குகிறது என்பதைக் காட்டு.</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
+    <value>சேர் பொத்தான்</value>
+  </data>
+  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
+    <value>உங்கள் தற்போதைய அனுபவத்தில் நண்பர்களுடன் சேரட்டும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
+    <value>பிளவு ஆதரவு</value>
+  </data>
+  <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
+    <value>Fleasion இன் சான்றிதழ் அதிகாரத்தை நம்புங்கள், அதனால் அது Roblox சொத்துக்களை மாற்றலாம்.</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
+    <value>Roblox இயல்புநிலை</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
+    <value>இருள்</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Light" xml:space="preserve">
+    <value>ஒளி</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.System" xml:space="preserve">
+    <value>அமைப்பு</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Auto" xml:space="preserve">
+    <value>ஆட்டோ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.On" xml:space="preserve">
+    <value>அன்று</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Off" xml:space="preserve">
+    <value>ஆஃப்</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Latency" xml:space="preserve">
+    <value>குறைந்த தாமதம்</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Throughput" xml:space="preserve">
+    <value>அதிகபட்ச செயல்திறன்</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Default" xml:space="preserve">
+    <value>இயல்புநிலை</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Display" xml:space="preserve">
+    <value>போட்டி காட்சி</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
+    <value>வரம்பற்ற</value>
+  </data>
 </root>
