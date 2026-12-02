@@ -701,7 +701,21 @@ public partial class Watcher : IDisposable
         {
             try
             {
-                if (Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.TryCloseSober())
+                bool closed = false;
+                if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+                {
+                    closed = Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.TryCloseMocktail();
+                }
+                else if (Voidstrap.Platform.Linux.LinuxRosemary.IsPlayerRunning)
+                {
+                    closed = Voidstrap.Platform.Linux.LinuxRosemary.CloseAsync(Voidstrap.Platform.Linux.RosemaryApplication.Player).GetAwaiter().GetResult();
+                }
+                else if (Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow())
+                {
+                    closed = Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.TryCloseSober();
+                }
+
+                if (closed)
                 {
                     App.Logger.WriteLine("Watcher::KillRobloxProcess", "Closed the Roblox runtime");
                     return;
@@ -713,13 +727,24 @@ public partial class Watcher : IDisposable
             }
         }
 
-        CloseProcess(_watcherData!.ProcessId, force: true);
+        if (_watcherData != null && _watcherData.ProcessId > 0)
+            CloseProcess(_watcherData.ProcessId, force: true);
     }
 
     public static bool IsAnyRobloxRunning()
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
             return Voidstrap.Utility.MacRobloxProcesses.IsGameRunning();
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            if (
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+            )
+            {
+                return true;
+            }
+        }
         try
         {
             Process[] processesByName = Process.GetProcessesByName(Voidstrap.Utility.Platform.RobloxPlayerProcessName);

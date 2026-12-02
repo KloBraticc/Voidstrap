@@ -1080,7 +1080,13 @@ public static class SavedAccounts
         }
         if (UsesRosemaryAccountStore && Voidstrap.Platform.Linux.LinuxRosemary.IsPlayerRunning)
             return true;
-        if (Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow())
+        if (
+            Platform.UsesLinuxHost
+            && (
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+            )
+        )
             return true;
         if (OperatingSystem.IsLinux())
         {
@@ -1100,6 +1106,11 @@ public static class SavedAccounts
             bool playerClosed = await Voidstrap.Platform.Linux.LinuxRosemary.CloseAsync(Voidstrap.Platform.Linux.RosemaryApplication.Player).ConfigureAwait(false);
             bool studioClosed = await Voidstrap.Platform.Linux.LinuxRosemary.CloseAsync(Voidstrap.Platform.Linux.RosemaryApplication.Studio).ConfigureAwait(false);
             if (!playerClosed || !studioClosed)
+                return false;
+        }
+        if (Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+        {
+            if (!await Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.TryCloseMocktailAsync().ConfigureAwait(false))
                 return false;
         }
         IEnumerable<string> names = Platform.UsesLinuxHost ? RobloxProcessNames.Concat(LinuxRobloxProcessNames) : RobloxProcessNames;

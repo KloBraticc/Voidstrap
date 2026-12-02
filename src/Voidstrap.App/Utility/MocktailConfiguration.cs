@@ -11,11 +11,81 @@ internal static class MocktailConfiguration
 {
 	private const long MaximumConfigurationBytes = 1_048_576;
 	private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+	private static readonly object PendingSaveGate = new();
+	private static CancellationTokenSource? _pendingSaveDelay;
+	private static string? _pendingSavePath;
+	private static string? _pendingSaveContents;
 
 	internal sealed record ConfigLocation(string Root, string Provider)
 	{
 		public string YamlPath => Path.Combine(Root, "config.yaml");
 		public string FlagsPath => Path.Combine(Root, "fflags.json");
+	}
+
+	public static void QueueSave(string path, string contents)
+	{
+		if (string.IsNullOrWhiteSpace(path))
+			return;
+		CancellationTokenSource source;
+		CancellationToken token;
+		lock (PendingSaveGate)
+		{
+			_pendingSaveDelay?.Cancel();
+			_pendingSavePath = path;
+			_pendingSaveContents = contents;
+			source = _pendingSaveDelay = new CancellationTokenSource();
+			token = source.Token;
+		}
+		_ = SaveAfterDelayAsync(path, contents, source, token);
+	}
+
+	public static async Task FlushPendingSaveAsync(CancellationToken cancellationToken = default)
+	{
+		string? path;
+		string? contents;
+		lock (PendingSaveGate)
+		{
+			_pendingSaveDelay?.Cancel();
+			_pendingSaveDelay = null;
+			path = _pendingSavePath;
+			contents = _pendingSaveContents;
+			_pendingSavePath = null;
+			_pendingSaveContents = null;
+		}
+		if (!string.IsNullOrWhiteSpace(path) && contents is not null)
+			await SaveConfigurationAsync(path, contents, cancellationToken).ConfigureAwait(false);
+	}
+
+	private static async Task SaveAfterDelayAsync(string path, string contents, CancellationTokenSource source, CancellationToken token)
+	{
+		try
+		{
+			await Task.Delay(350, token).ConfigureAwait(false);
+			bool shouldWrite;
+			lock (PendingSaveGate)
+			{
+				shouldWrite = ReferenceEquals(_pendingSaveDelay, source);
+				if (shouldWrite)
+				{
+					_pendingSaveDelay = null;
+					_pendingSavePath = null;
+					_pendingSaveContents = null;
+				}
+			}
+			if (shouldWrite)
+				await SaveConfigurationAsync(path, contents, token).ConfigureAwait(false);
+		}
+		catch (OperationCanceledException)
+		{
+		}
+		catch (Exception ex)
+		{
+			App.Logger?.WriteException("MocktailConfiguration::Save", ex);
+		}
+		finally
+		{
+			source.Dispose();
+		}
 	}
 
 	public static async Task<ConfigLocation> ResolveAsync(CancellationToken cancellationToken = default)

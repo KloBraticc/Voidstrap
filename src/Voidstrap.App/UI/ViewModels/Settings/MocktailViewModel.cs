@@ -19,7 +19,6 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 	private MocktailYaml _yaml = new(string.Empty);
 	private string _configPath = string.Empty;
 	private string _runtimeStatus = string.Empty;
-	private CancellationTokenSource? _saveDelay;
 
 	public MocktailViewModel()
 	{
@@ -185,25 +184,9 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 
 	private void QueueSave()
 	{
-		_saveDelay?.Cancel();
-		CancellationTokenSource source = _saveDelay = new CancellationTokenSource();
-		_ = SaveSoonAsync(ConfigPath, _yaml.ToString(), source.Token);
-	}
-
-	private static async Task SaveSoonAsync(string path, string contents, CancellationToken token)
-	{
-		try
-		{
-			await Task.Delay(350, token).ConfigureAwait(false);
-			await MocktailConfiguration.SaveConfigurationAsync(path, contents, token).ConfigureAwait(false);
-		}
-		catch (OperationCanceledException)
-		{
-		}
-		catch (Exception ex)
-		{
-			App.Logger?.WriteException("MocktailViewModel::Save", ex);
-		}
+		if (string.IsNullOrWhiteSpace(ConfigPath))
+			return;
+		MocktailConfiguration.QueueSave(ConfigPath, _yaml.ToString());
 	}
 
 	private async Task LoadAsync()

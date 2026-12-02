@@ -266,14 +266,27 @@ public partial class App : Application
         {
             return;
         }
-        if (!_closeRuntimeForRestart && !Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartedInThisProcess)
+        if (
+            !_closeRuntimeForRestart
+            && !Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.StartedInThisProcess
+            && !Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.StartedInThisProcess
+        )
         {
             return;
         }
 
         try
         {
-            if (Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.TryCloseSober())
+            bool closed = false;
+            if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+            {
+                closed = Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.TryCloseMocktail();
+            }
+            if (Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow())
+            {
+                closed |= Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.TryCloseSober();
+            }
+            if (closed)
             {
                 Logger.WriteLine("App::CloseRuntimeOnExit", "Closed the Roblox runtime alongside Voidstrap");
             }

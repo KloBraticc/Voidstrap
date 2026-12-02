@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using Voidstrap.Core;
 
@@ -6,6 +8,30 @@ namespace Voidstrap.Platform.Linux;
 public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 {
 	public const string ApplicationId = "space.bigrat.mocktail";
+	private const string MocktailProcessName = "mocktail";
+	private const string LiveMocktailProbe = """
+		for file in /proc/[0-9]*/comm; do
+			IFS= read -r name 2>/dev/null < "$file" || continue
+			if [ "$name" != mocktail ]; then
+				matched=
+				while IFS= read -r group; do
+					case "$group" in *space.bigrat.mocktail*) matched=1; break ;; esac
+				done 2>/dev/null < "${file%/comm}/cgroup"
+				[ "$matched" = 1 ] || continue
+				case "$(readlink "${file%/comm}/exe" 2>/dev/null)" in
+					*/mocktail) ;;
+					*) continue ;;
+				esac
+			fi
+			IFS= read -r status 2>/dev/null < "${file%/comm}/stat" || continue
+			case "${status##*) }" in Z*|X*) continue ;; esac
+			printf 'running\n'
+			exit 0
+		done
+		""";
+
+	public static bool StartedInThisProcess { get; set; }
+
 	private readonly IProcessService _processes;
 	private string _configuredExecutable = string.Empty;
 	private bool _usesFlatpak;
@@ -105,8 +131,9 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 
 		ProcessCommand command;
-		(Dictionary<string, string> launchEnvironment, bool forceX11) = GetNvidiaWaylandLaunchOptions();
-		if (string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal))
+		bool flatpak = string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
+		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak);
+		if (flatpak)
 		{
 			List<string> flatpakArguments = ["run"];
 			if (forceX11)
@@ -114,6 +141,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 				flatpakArguments.Add("--nosocket=wayland");
 				flatpakArguments.Add("--socket=x11");
 			}
+			if (unsetEglPlatform)
+				flatpakArguments.Add("--unset-env=EGL_PLATFORM");
 			foreach (KeyValuePair<string, string> variable in launchEnvironment)
 				flatpakArguments.Add("--env=" + variable.Key + "=" + variable.Value);
 			flatpakArguments.Add(ApplicationId);
@@ -123,6 +152,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 		else
 		{
+			if (unsetEglPlatform && !launchEnvironment.ContainsKey("EGL_PLATFORM"))
+				launchEnvironment["EGL_PLATFORM"] = "x11";
 			command = new ProcessCommand(installation.Location!, arguments, Environment: launchEnvironment);
 		}
 
@@ -131,47 +162,364 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			return OperationResult<LaunchSession>.Fail(started.Failure?.Code ?? "MocktailLaunchFailed",
 				started.Failure?.Message ?? "Mocktail did not start", started.Failure?.State ?? CapabilityState.Experimental);
 
+		StartedInThisProcess = true;
 		return OperationResult<LaunchSession>.Success(new LaunchSession(
 			RuntimeKind.Player,
 			installation.Provider,
 			started.Value.ProcessId,
 			DateTimeOffset.UtcNow,
 			installation,
-			IsDirectProcess: !string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal),
+			IsDirectProcess: !flatpak,
 			ProcessCompletion: started.Value.Completion));
 	}
 
-	private static (Dictionary<string, string> Environment, bool ForceX11) GetNvidiaWaylandLaunchOptions()
+	public static bool IsMocktailRunningNow()
 	{
-		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
-			|| !LinuxGpuCatalog.Cards.Any(static card => string.Equals(card.VendorId, "10de", StringComparison.OrdinalIgnoreCase)))
+		if (!HostSystem.UsesLinuxHost)
+			return false;
+		if (GetMocktailProcessIds().Count > 0)
+			return true;
+		return LinuxFlatpakHost.IsSandboxed && IsRunningOnHost();
+	}
+
+	public static IReadOnlyList<int> GetMocktailProcessIds()
+	{
+		List<int> processIds = [];
+		if (!HostSystem.UsesLinuxHost)
+			return processIds;
+		foreach (int processId in UnixSystem.ProcessIds())
 		{
-			return ([], false);
+			if (!IsLiveMocktailProcess(processId))
+				continue;
+			processIds.Add(processId);
+		}
+		return processIds;
+	}
+
+	public static bool TryCloseMocktail()
+	{
+		try
+		{
+			return TryCloseMocktailAsync(CancellationToken.None).GetAwaiter().GetResult();
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	public static async Task<bool> TryCloseMocktailAsync(CancellationToken cancellationToken = default)
+	{
+		if (!IsMocktailRunningNow())
+			return true;
+
+		bool flatpakRunning = LinuxFlatpakHost.IsSandboxed || HasMocktailFlatpakCgroup();
+		if (flatpakRunning)
+		{
+			try
+			{
+				using Process? killProcess = LinuxFlatpakHost.Start(["kill", ApplicationId]);
+				if (killProcess is not null)
+				{
+					using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+					timeout.CancelAfter(TimeSpan.FromSeconds(5));
+					await killProcess.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+				}
+			}
+			catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+			{
+			}
+			catch (Exception)
+			{
+			}
 		}
 
+		foreach (int processId in GetMocktailProcessIds())
+		{
+			try
+			{
+				using Process process = Process.GetProcessById(processId);
+				if (!process.HasExited)
+					process.Kill(true);
+			}
+			catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+			{
+			}
+		}
+
+		using CancellationTokenSource waitTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		waitTimeout.CancelAfter(TimeSpan.FromSeconds(5));
+		try
+		{
+			while (!waitTimeout.IsCancellationRequested)
+			{
+				if (!IsMocktailRunningNow())
+					return true;
+				await Task.Delay(150, waitTimeout.Token).ConfigureAwait(false);
+			}
+		}
+		catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+		{
+		}
+
+		return !IsMocktailRunningNow();
+	}
+
+	private static bool IsRunningOnHost()
+	{
+		try
+		{
+			SystemProcessService processes = new();
+			if (!LinuxFlatpakHost.TryCreateHostCommand(processes, "sh", ["-c", LiveMocktailProbe], out ProcessCommand command))
+				return false;
+			using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(2));
+			OperationResult<ProcessExecution> result = Task.Run(() => processes.ExecuteAsync(command, timeout.Token)).GetAwaiter().GetResult();
+			return result.Succeeded && result.Value is { ExitCode: 0 } && string.Equals(result.Value.StandardOutput.Trim(), "running", StringComparison.Ordinal);
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	private static bool HasMocktailFlatpakCgroup()
+	{
+		foreach (int processId in UnixSystem.ProcessIds())
+		{
+			if (IsMocktailCgroup(processId) && IsProcessAlive(processId))
+				return true;
+		}
+		return false;
+	}
+
+	private static bool IsLiveMocktailProcess(int processId)
+	{
+		if (!IsProcessAlive(processId))
+			return false;
+		string? comm = UnixSystem.ReadProcFile(processId, "comm")?.Trim();
+		if (string.Equals(comm, MocktailProcessName, StringComparison.OrdinalIgnoreCase))
+			return true;
+		if (!IsMocktailCgroup(processId))
+			return false;
+		try
+		{
+			string exe = "/proc/" + processId.ToString(CultureInfo.InvariantCulture) + "/exe";
+			string? target = new FileInfo(exe).LinkTarget;
+			return !string.IsNullOrWhiteSpace(target)
+				&& string.Equals(Path.GetFileName(target), MocktailProcessName, StringComparison.OrdinalIgnoreCase);
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	private static bool IsProcessAlive(int processId)
+	{
+		string? status = UnixSystem.ReadProcFile(processId, "stat");
+		if (status is null)
+			return false;
+		int state = status.LastIndexOf(')') + 2;
+		return state >= 2 && state < status.Length && status[state] is not ('Z' or 'X');
+	}
+
+	private static bool IsMocktailCgroup(int processId) =>
+		UnixSystem.ReadProcFile(processId, "cgroup")?.Contains(ApplicationId, StringComparison.OrdinalIgnoreCase) == true;
+
+	private static (Dictionary<string, string> Environment, bool ForceX11, bool UnsetEglPlatform) GetGraphicsLaunchOptions(bool flatpak)
+	{
 		Dictionary<string, string> variables = new(StringComparer.Ordinal);
-		bool hasExplicitDriver = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEODRIVER"))
-			|| !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER"));
+		bool hasWayland = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"));
+		bool hasDisplay = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"));
+		string? explicitDriver = Environment.GetEnvironmentVariable("SDL_VIDEODRIVER");
+		if (string.IsNullOrWhiteSpace(explicitDriver))
+			explicitDriver = Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER");
+
+		bool nvidiaActive = IsProprietaryNvidiaActive();
 		bool forceX11 = false;
 
-		if (!hasExplicitDriver)
+		if (nvidiaActive && hasWayland)
 		{
-			// libEGL_nvidia segfaults on Wayland when Roblox destroys/recreates RenderView; prefer XWayland when available.
-			if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY")))
+			if (string.IsNullOrWhiteSpace(explicitDriver))
 			{
-				variables["SDL_VIDEODRIVER"] = "x11";
-				forceX11 = true;
+				if (hasDisplay)
+				{
+					variables["SDL_VIDEODRIVER"] = "x11";
+					forceX11 = true;
+				}
+				else
+				{
+					variables["SDL_VIDEODRIVER"] = "wayland";
+				}
 			}
-			else
+
+			if (Environment.GetEnvironmentVariable("__NV_DISABLE_EXPLICIT_SYNC") is null)
+				variables["__NV_DISABLE_EXPLICIT_SYNC"] = "1";
+		}
+
+		bool usingX11 = forceX11
+			|| string.Equals(explicitDriver, "x11", StringComparison.OrdinalIgnoreCase)
+			|| (!hasWayland && hasDisplay);
+		bool unsetEglPlatform = forceX11
+			|| (usingX11 && string.Equals(Environment.GetEnvironmentVariable("EGL_PLATFORM"), "wayland", StringComparison.OrdinalIgnoreCase));
+
+		string backend = ResolveConfiguredGraphicsBackend(flatpak);
+		bool usesEglBackend = !string.Equals(backend, "direct-vulkan", StringComparison.OrdinalIgnoreCase);
+
+		if (nvidiaActive
+			&& usesEglBackend
+			&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("__EGL_VENDOR_LIBRARY_FILENAMES"))
+			&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("MOCKTAIL_EGL_LIBRARY"))
+			&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("MOCKTAIL_ANGLE_LIB_DIR")))
+		{
+			string? mesaVendorFile = ResolveMesaEglVendorFile(flatpak);
+			if (!string.IsNullOrWhiteSpace(mesaVendorFile))
 			{
-				variables["SDL_VIDEODRIVER"] = "wayland";
+				variables["__EGL_VENDOR_LIBRARY_FILENAMES"] = mesaVendorFile;
+				if (usingX11
+					&& HasVulkanIcd(flatpak)
+					&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("MESA_LOADER_DRIVER_OVERRIDE"))
+					&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GALLIUM_DRIVER")))
+				{
+					variables["MESA_LOADER_DRIVER_OVERRIDE"] = "zink";
+					variables["GALLIUM_DRIVER"] = "zink";
+				}
 			}
 		}
 
-		if (Environment.GetEnvironmentVariable("__NV_DISABLE_EXPLICIT_SYNC") is null)
-			variables["__NV_DISABLE_EXPLICIT_SYNC"] = "1";
+		return (variables, forceX11, unsetEglPlatform);
+	}
 
-		return (variables, forceX11);
+	private static bool IsProprietaryNvidiaActive()
+	{
+		if (!HasProprietaryNvidiaDriver())
+			return false;
+		bool hasNonNvidiaGpu = LinuxGpuCatalog.Cards.Any(static card =>
+			!string.Equals(card.VendorId, "10de", StringComparison.OrdinalIgnoreCase));
+		if (!hasNonNvidiaGpu)
+			return true;
+		if (string.Equals(Environment.GetEnvironmentVariable("__NV_PRIME_RENDER_OFFLOAD"), "1", StringComparison.Ordinal)
+			|| string.Equals(Environment.GetEnvironmentVariable("__GLX_VENDOR_LIBRARY_NAME"), "nvidia", StringComparison.OrdinalIgnoreCase))
+			return true;
+		return LinuxGpuCatalog.Cards.Any(static card =>
+			card.IsPrimary && string.Equals(card.VendorId, "10de", StringComparison.OrdinalIgnoreCase));
+	}
+
+	private static bool HasProprietaryNvidiaDriver()
+	{
+		try
+		{
+			if (!Directory.Exists("/sys/class/drm"))
+				return false;
+			foreach (string cardDirectory in Directory.EnumerateDirectories("/sys/class/drm", "card*"))
+			{
+				string name = Path.GetFileName(cardDirectory);
+				if (name.Length <= 4 || name.Contains('-'))
+					continue;
+				string driverLink = Path.Combine(cardDirectory, "device", "driver");
+				string? target = new DirectoryInfo(driverLink).LinkTarget;
+				if (!string.IsNullOrWhiteSpace(target)
+					&& string.Equals(Path.GetFileName(target), "nvidia", StringComparison.OrdinalIgnoreCase))
+					return true;
+			}
+		}
+		catch (Exception)
+		{
+		}
+		return false;
+	}
+
+	private static string ResolveConfiguredGraphicsBackend(bool flatpak)
+	{
+		string? envBackend = Environment.GetEnvironmentVariable("MOCKTAIL_GRAPHICS_BACKEND")?.Trim();
+		if (!string.IsNullOrWhiteSpace(envBackend))
+			return envBackend.ToLowerInvariant();
+		try
+		{
+			string yamlPath = Path.Combine(MocktailConfigRoot(flatpak), "config.yaml");
+			if (!File.Exists(yamlPath))
+				return "direct-vulkan";
+			bool inGraphics = false;
+			foreach (string rawLine in File.ReadLines(yamlPath))
+			{
+				string trimmed = rawLine.Trim();
+				if (trimmed.Length == 0 || trimmed.StartsWith('#'))
+					continue;
+				int indent = 0;
+				while (indent < rawLine.Length && rawLine[indent] == ' ')
+					indent++;
+				if (indent == 0)
+				{
+					inGraphics = string.Equals(trimmed, "graphics:", StringComparison.Ordinal);
+					continue;
+				}
+				if (!inGraphics || indent != 2 || !trimmed.StartsWith("backend:", StringComparison.Ordinal))
+					continue;
+				string value = trimmed["backend:".Length..].Trim();
+				int commentIndex = value.IndexOf('#');
+				if (commentIndex >= 0)
+					value = value[..commentIndex].Trim();
+				value = value.Trim('"', '\'').Trim();
+				if (value.Length > 0)
+					return value.ToLowerInvariant();
+			}
+		}
+		catch (Exception)
+		{
+		}
+		return "direct-vulkan";
+	}
+
+	private static string? ResolveMesaEglVendorFile(bool flatpak)
+	{
+		if (flatpak)
+		{
+			string triplet = RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+				? "aarch64-linux-gnu"
+				: "x86_64-linux-gnu";
+			return "/usr/lib/" + triplet + "/GL/glvnd/egl_vendor.d/50_mesa.json";
+		}
+
+		string[] directories = ["/usr/share/glvnd/egl_vendor.d", "/etc/glvnd/egl_vendor.d"];
+		foreach (string directory in directories)
+		{
+			string preferred = Path.Combine(directory, "50_mesa.json");
+			if (File.Exists(preferred))
+				return preferred;
+		}
+		foreach (string directory in directories)
+		{
+			try
+			{
+				if (!Directory.Exists(directory))
+					continue;
+				foreach (string file in Directory.EnumerateFiles(directory, "*mesa*.json").OrderBy(static p => p, StringComparer.Ordinal))
+					return file;
+			}
+			catch (Exception)
+			{
+			}
+		}
+		return null;
+	}
+
+	private static bool HasVulkanIcd(bool flatpak)
+	{
+		if (flatpak)
+			return true;
+		string[] directories = ["/usr/share/vulkan/icd.d", "/etc/vulkan/icd.d", "/usr/local/share/vulkan/icd.d"];
+		foreach (string directory in directories)
+		{
+			try
+			{
+				if (Directory.Exists(directory) && Directory.EnumerateFiles(directory, "*.json").Any())
+					return true;
+			}
+			catch (Exception)
+			{
+			}
+		}
+		return false;
 	}
 
 	public static string MocktailFlatpakRoot() => Path.Combine(GetHome(), ".var", "app", ApplicationId);

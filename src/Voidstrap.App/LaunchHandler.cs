@@ -1708,6 +1708,16 @@ public static class LaunchHandler
                 {
                     SetPortableLaunchStatus("Closing the current Roblox session");
                     await Voidstrap.Utility.LinuxSessionHandoff.RequestHandoffAsync(cancellation);
+                    cancellation.ThrowIfCancellationRequested();
+                    if (
+                        Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                        && !await Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.TryCloseMocktailAsync(cancellation)
+                    )
+                    {
+                        cancellation.ThrowIfCancellationRequested();
+                        ShowPortableLaunchFailure("The current Mocktail session could not be closed. Close Mocktail and try joining again.");
+                        return;
+                    }
                 }
                 else if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
                 {
@@ -1806,6 +1816,7 @@ public static class LaunchHandler
 
                 if (mocktail)
                 {
+                    await Voidstrap.Utility.MocktailConfiguration.FlushPendingSaveAsync(cancellation);
                     await Voidstrap.Utility.MocktailConfiguration.DisableDiscordRpcAsync(cancellation);
                     try
                     {
