@@ -33,9 +33,11 @@ public static class LinuxClipboard
 
 	private static readonly SystemProcessService Processes = new();
 	private static readonly object Gate = new();
+	private static readonly SemaphoreSlim WriteGate = new(1, 1);
 	private static ClipboardBackend? _activeBackend;
 	private static string _cachedText = string.Empty;
 	private static bool _hasCachedText;
+	private static long _writeSequence;
 
 	public static event Action? Changed;
 
@@ -43,19 +45,54 @@ public static class LinuxClipboard
 
 	public static bool TracksChanges => false;
 
+	public static bool QueueSetText(string? text)
+	{
+		if (!HostSystem.UsesLinuxHost)
+			return false;
+
+		string value = text ?? string.Empty;
+		long sequence = Interlocked.Increment(ref _writeSequence);
+		CacheText(value);
+		RaiseChanged();
+
+		_ = Task.Run(async () =>
+		{
+			await WriteGate.WaitAsync().ConfigureAwait(false);
+			try
+			{
+				if (Volatile.Read(ref _writeSequence) != sequence)
+					return;
+				SetTextCore(value);
+			}
+			finally
+			{
+				WriteGate.Release();
+			}
+		});
+
+		return true;
+	}
+
 	public static bool SetText(string? text)
 	{
 		if (!HostSystem.UsesLinuxHost)
 			return false;
 
 		string value = text ?? string.Empty;
-
-		if (_activeBackend is not null && TrySetText(_activeBackend, value))
+		if (SetTextCore(value))
 		{
 			CacheText(value);
 			RaiseChanged();
 			return true;
 		}
+
+		return false;
+	}
+
+	private static bool SetTextCore(string value)
+	{
+		if (_activeBackend is not null && TrySetText(_activeBackend, value))
+			return true;
 
 		_activeBackend = null;
 		foreach (ClipboardBackend backend in GetCandidates())
@@ -63,8 +100,6 @@ public static class LinuxClipboard
 			if (TrySetText(backend, value))
 			{
 				_activeBackend = backend;
-				CacheText(value);
-				RaiseChanged();
 				return true;
 			}
 		}

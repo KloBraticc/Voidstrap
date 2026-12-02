@@ -22,7 +22,7 @@ public static class ClipboardService
 
         if (Platform.UsesLinuxHost)
         {
-            if (Voidstrap.Platform.Linux.LinuxClipboard.SetText(value))
+            if (Voidstrap.Platform.Linux.LinuxClipboard.QueueSetText(value))
             {
                 Voidstrap.UI.LinuxClipboardBridge.Invalidate();
                 return true;
