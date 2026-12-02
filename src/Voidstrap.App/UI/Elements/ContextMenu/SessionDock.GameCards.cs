@@ -220,6 +220,8 @@ public partial class SessionDock
         foreach (ExperienceCard card in _experienceCards)
         {
             card.Button.Click -= ExperienceCard_Click;
+            card.Button.MouseEnter -= ExperienceCard_MouseEnter;
+            card.Button.MouseLeave -= ExperienceCard_MouseLeave;
             card.Button.IsKeyboardFocusWithinChanged -= ExperienceCardFocusChanged;
         }
         DeckCards.Children.Clear();
@@ -337,6 +339,8 @@ public partial class SessionDock
             BindDeckText(button, ToolTipProperty, nameof(Strings.Ui_Nav_News));
         AutomationProperties.SetName(button, name);
         button.Click += ExperienceCard_Click;
+        button.MouseEnter += ExperienceCard_MouseEnter;
+        button.MouseLeave += ExperienceCard_MouseLeave;
         button.IsKeyboardFocusWithinChanged += ExperienceCardFocusChanged;
         ExperienceCard card = new(button, artwork, artworkImage, icon, labels, caption, title, featured);
         button.RenderTransform = new TransformGroup { Children = { card.Scale, card.Offset, card.Entrance } };
@@ -682,8 +686,38 @@ public partial class SessionDock
         if (_deckPointer == position)
             return;
         _deckPointer = position;
-        Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button;
+        Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button
+            ?? _experienceCards.FirstOrDefault(card => IsPointerOverCard(card.Button, e))?.Button;
         SelectDeckHighlight(hovered ?? FocusedDeckCard());
+    }
+
+    private void ExperienceCard_MouseEnter(object sender, MouseEventArgs e)
+    {
+        if (_deckShown && sender is Button button)
+            SelectDeckHighlight(button);
+    }
+
+    private void ExperienceCard_MouseLeave(object sender, MouseEventArgs e)
+    {
+        if (!_deckShown)
+            return;
+        Button? hovered = _experienceCards.FirstOrDefault(card => card.Button.IsMouseOver)?.Button
+            ?? _experienceCards.FirstOrDefault(card => IsPointerOverCard(card.Button, e))?.Button;
+        if (hovered is not null)
+        {
+            SelectDeckHighlight(hovered);
+            return;
+        }
+        if (!DeckScroll.IsMouseOver)
+            SelectDeckHighlight(FocusedDeckCard());
+    }
+
+    private static bool IsPointerOverCard(Button button, MouseEventArgs e)
+    {
+        if (!button.IsVisible || button.ActualWidth <= 0 || button.ActualHeight <= 0)
+            return false;
+        Point local = e.GetPosition(button);
+        return local.X >= 0 && local.Y >= 0 && local.X <= button.ActualWidth && local.Y <= button.ActualHeight;
     }
 
     private void DeckScroll_MouseLeave(object sender, MouseEventArgs e)

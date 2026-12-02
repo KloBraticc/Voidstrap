@@ -159,6 +159,7 @@ public partial class SessionDock : Window
     private bool _showingDockWindow;
     private Window? _popout;
     private IntPtr _popoutHandle;
+    private Window? _islandWindow;
     private long _bannerUniverse;
     private DateTime _friendsLoadedUtc = DateTime.MinValue;
     private bool _friendsRefreshing;
@@ -234,7 +235,11 @@ public partial class SessionDock : Window
 
     public bool IsOpen => _opened && !_closed;
 
-    public bool ShowsNowPlaying => IsOpen && NowPlayingPopup.IsOpen;
+    private bool IsNowPlayingOpen => Voidstrap.Utility.Platform.UsesLinuxHost ? _islandWindow is { IsVisible: true } : NowPlayingPopup.IsOpen;
+
+    private Window IslandRenderHost => _islandWindow ?? this;
+
+    public bool ShowsNowPlaying => IsOpen && IsNowPlayingOpen;
 
     // Set as soon as closing starts, showing or hiding a closing window throws
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -434,13 +439,18 @@ public partial class SessionDock : Window
                 NowPlayingCoverLarge.Source = cover;
             }
         }
-        bool wasOpen = NowPlayingPopup.IsOpen;
+        bool wasOpen = IsNowPlayingOpen;
         UpdateNowPlayingVisibility();
-        if (_nowPlaying != null && NowPlayingPopup.IsOpen)
+        if (_nowPlaying != null && IsNowPlayingOpen)
         {
             ApplyIslandPlayState();
             if (trackChanged && wasOpen && !_islandExpanded)
-                AnimateIsland(NowPlayingIsland, WidthProperty, CompactIslandWidth());
+            {
+                double compactWidth = CompactIslandWidth();
+                AnimateIsland(NowPlayingIsland, WidthProperty, compactWidth);
+                Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
+                UpdateLinuxIslandInputShape(compactWidth);
+            }
             UpdateIslandClock();
         }
     }
@@ -484,6 +494,8 @@ public partial class SessionDock : Window
         AnimateIsland(NowPlayingIsland, HeightProperty, height);
         AnimateIsland(IslandShape, System.Windows.Shapes.Rectangle.RadiusXProperty, radius);
         AnimateIsland(IslandShape, System.Windows.Shapes.Rectangle.RadiusYProperty, radius);
+        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
+        UpdateLinuxIslandInputShape(expand ? null : width);
         if (expand)
         {
             IslandExpanded.Visibility = Visibility.Visible;
@@ -543,16 +555,20 @@ public partial class SessionDock : Window
         if (_islandMeterStarted && IslandStage.Resources["IslandMeter"] is Storyboard meter)
             meter.Stop(IslandStage);
         _islandMeterStarted = false;
+        UpdateLinuxIslandInputShape();
     }
 
     private void IslandAppear()
     {
         ResetIsland();
-        NowPlayingIsland.Width = CompactIslandWidth();
+        double compactWidth = CompactIslandWidth();
+        NowPlayingIsland.Width = compactWidth;
         IslandScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.6, 1, IslandMorph) { EasingFunction = new Voidstrap.UI.SpringEase() });
         IslandScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.6, 1, IslandMorph) { EasingFunction = new Voidstrap.UI.SpringEase() });
         NowPlayingIsland.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(180))));
+        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
         ApplyIslandPlayState();
+        UpdateLinuxIslandInputShape(compactWidth);
     }
 
     private void ApplyIslandPlayState()
@@ -626,7 +642,7 @@ public partial class SessionDock : Window
 
     private void OnDockMoved(object? sender, EventArgs e)
     {
-        if (NowPlayingPopup.IsOpen)
+        if (IsNowPlayingOpen)
             UpdateNowPlayingVisibility(reposition: true);
     }
 
@@ -634,7 +650,7 @@ public partial class SessionDock : Window
 
     private void DeckHost_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (NowPlayingPopup is { IsOpen: true })
+        if (IsNowPlayingOpen)
             UpdateNowPlayingVisibility(reposition: true);
     }
 
@@ -642,6 +658,11 @@ public partial class SessionDock : Window
     {
         bool busy = _deckJoinDialog != null || PopoutOpen || _panels.Values.Any(static panel => panel.IsRequested);
         bool show = !Voidstrap.Utility.Platform.IsMacOS && _opened && !_closed && !_deckOpening && _nowPlaying != null && !busy && App.Settings.Prop.SessionDockSpotify;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            UpdateLinuxNowPlayingVisibility(show, reposition);
+            return;
+        }
         if (show)
         {
             NowPlayingPopup.CustomPopupPlacementCallback ??= PlaceNowPlaying;
@@ -663,6 +684,183 @@ public partial class SessionDock : Window
                 ResetIsland();
             NowPlayingPopup.IsOpen = false;
         }
+    }
+
+    private Window EnsureLinuxIslandWindow()
+    {
+        if (_islandWindow != null)
+            return _islandWindow;
+
+        NowPlayingPopup.IsOpen = false;
+        if (ReferenceEquals(NowPlayingPopup.Child, IslandStage))
+            NowPlayingPopup.Child = null;
+
+        NameScope islandScope = new();
+        NameScope.SetNameScope(IslandStage, islandScope);
+        islandScope.RegisterName(nameof(MeterBar0), MeterBar0);
+        islandScope.RegisterName(nameof(MeterBar1), MeterBar1);
+        islandScope.RegisterName(nameof(MeterBar2), MeterBar2);
+        islandScope.RegisterName(nameof(MeterBar3), MeterBar3);
+        islandScope.RegisterName(nameof(MeterBar4), MeterBar4);
+        islandScope.RegisterName(nameof(MeterBar5), MeterBar5);
+        islandScope.RegisterName(nameof(LargeMeterBar0), LargeMeterBar0);
+        islandScope.RegisterName(nameof(LargeMeterBar1), LargeMeterBar1);
+        islandScope.RegisterName(nameof(LargeMeterBar2), LargeMeterBar2);
+        islandScope.RegisterName(nameof(LargeMeterBar3), LargeMeterBar3);
+        islandScope.RegisterName(nameof(LargeMeterBar4), LargeMeterBar4);
+        islandScope.RegisterName(nameof(LargeMeterBar5), LargeMeterBar5);
+
+        Window window = new()
+        {
+            Title = "Voidstrap Now Playing",
+            WindowStyle = WindowStyle.None,
+            AllowsTransparency = true,
+            Background = Brushes.Transparent,
+            ResizeMode = ResizeMode.NoResize,
+            ShowInTaskbar = false,
+            ShowActivated = false,
+            Topmost = true,
+            WindowStartupLocation = WindowStartupLocation.Manual,
+            UseLayoutRounding = true,
+            FontFamily = FontFamily,
+            Content = IslandStage,
+        };
+        PortableOverlay.Prepare(window);
+        window.PreviewKeyDown += OnDockKey;
+        window.MouseLeave += LinuxIslandWindow_MouseLeave;
+        window.Loaded += OnLinuxIslandLoaded;
+        _islandWindow = window;
+        return window;
+    }
+
+    private void UpdateLinuxNowPlayingVisibility(bool show, bool reposition)
+    {
+        if (show)
+        {
+            Window window = EnsureLinuxIslandWindow();
+            if (!window.IsVisible)
+            {
+                AlignIslandToDock();
+                PlaceLinuxIslandWindow(window);
+                IslandAppear();
+                UpdateLinuxIslandInputShape();
+                RaiseDockWindow(window);
+            }
+            else if (reposition)
+            {
+                AlignIslandToDock();
+                PlaceLinuxIslandWindow(window);
+                UpdateLinuxIslandInputShape();
+            }
+        }
+        else if (_islandWindow is { IsVisible: true } window)
+        {
+            ResetIsland();
+            window.Hide();
+        }
+    }
+
+    private void PlaceLinuxIslandWindow(Window window)
+    {
+        double stageWidth = IslandStage.Width > 0 ? IslandStage.Width : IslandStageWidth;
+        double stageHeight = IslandStage.Height > 0 ? IslandStage.Height : IslandStageHeight;
+        double targetWidth = DeckHost.ActualWidth > 0 ? DeckHost.ActualWidth : (ActualWidth > 0 ? ActualWidth : Width);
+        double targetHeight = DeckHost.ActualHeight;
+        Point deckOrigin = DeckHost.IsDescendantOf(this)
+            ? DeckHost.TransformToAncestor(this).Transform(new Point(0, 0))
+            : new Point(0, 0);
+
+        double dockLeft = Left;
+        double dockTop = Top;
+        if (Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(
+                PortableOverlay.Handle(this), out int nativeLeft, out int nativeTop, out _, out _))
+        {
+            dockLeft = nativeLeft;
+            dockTop = nativeTop;
+        }
+
+        CustomPopupPlacement[] placements = PlaceNowPlaying(new Size(stageWidth, stageHeight), new Size(targetWidth, targetHeight), default);
+        Point relative = placements.Length > 0 ? placements[0].Point : default;
+        double left = dockLeft + deckOrigin.X + relative.X;
+        double top = dockTop + deckOrigin.Y + relative.Y;
+
+        double screenWidth = SystemParameters.VirtualScreenWidth;
+        double screenHeight = SystemParameters.VirtualScreenHeight;
+        if (screenWidth > 0 && screenHeight > 0)
+        {
+            double minLeft = SystemParameters.VirtualScreenLeft;
+            double minTop = SystemParameters.VirtualScreenTop;
+            left = Math.Clamp(left, minLeft, Math.Max(minLeft, minLeft + screenWidth - stageWidth));
+            top = Math.Clamp(top, minTop, Math.Max(minTop, minTop + screenHeight - stageHeight));
+        }
+
+        PortableOverlay.Place(window, left, top, stageWidth, stageHeight);
+        nint handle = PortableOverlay.Handle(window);
+        if (handle != 0)
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(handle);
+    }
+
+    private void OnLinuxIslandLoaded(object sender, RoutedEventArgs e)
+    {
+        if (_closed || !Voidstrap.Utility.Platform.UsesLinuxHost)
+            return;
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+        {
+            if (_closed || _islandWindow is not { IsVisible: true } window)
+                return;
+            nint handle = PortableOverlay.Handle(window);
+            if (handle != 0)
+                Voidstrap.Platform.Linux.LinuxWindowInterop.TryClearShape(handle);
+            UpdateLinuxIslandInputShape();
+        }));
+    }
+
+    private void LinuxIslandWindow_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (_islandExpanded && !_islandDragging)
+            MorphIsland(false);
+    }
+
+    private void UpdateLinuxIslandInputShape(double? compactWidthOverride = null)
+    {
+        if (_closed || !Voidstrap.Utility.Platform.UsesLinuxHost || _islandWindow is not { IsVisible: true } window)
+            return;
+        nint handle = PortableOverlay.Handle(window);
+        if (handle == 0)
+            return;
+        if (_islandExpanded || _islandDragging)
+        {
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryResetInputShape(handle);
+            return;
+        }
+
+        OverlayDockSide side = VisualSide;
+        bool sideways = side != OverlayDockSide.None;
+        double depth = sideways ? DeckHost.ActualWidth : DeckHost.ActualHeight;
+        double stageWidth = IslandStage.Width > 0 ? IslandStage.Width : IslandStageWidth;
+        double stageHeight = IslandStage.Height > 0 ? IslandStage.Height : IslandStageHeight;
+        double pillWidth = compactWidthOverride
+            ?? (!double.IsNaN(NowPlayingIsland.Width) && NowPlayingIsland.Width > 0 ? NowPlayingIsland.Width : CompactIslandWidth());
+        double pillHeight = IslandCompactHeight;
+        double margin = IslandDragRoom + depth;
+        double x = side switch
+        {
+            OverlayDockSide.Left => margin,
+            OverlayDockSide.Right => stageWidth - margin - pillWidth,
+            _ => (stageWidth - pillWidth) / 2,
+        };
+        double y = sideways
+            ? (stageHeight - pillHeight) / 2
+            : (_appliedTopEdge ? margin : stageHeight - margin - pillHeight);
+
+        const int pad = 2;
+        int maxWidth = Math.Max(1, (int)Math.Ceiling(stageWidth));
+        int maxHeight = Math.Max(1, (int)Math.Ceiling(stageHeight));
+        int ix = Math.Clamp((int)Math.Floor(x) - pad, 0, maxWidth - 1);
+        int iy = Math.Clamp((int)Math.Floor(y) - pad, 0, maxHeight - 1);
+        int iw = Math.Clamp((int)Math.Ceiling(pillWidth) + pad * 2, 1, maxWidth - ix);
+        int ih = Math.Clamp((int)Math.Ceiling(pillHeight) + pad * 2, 1, maxHeight - iy);
+        Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetInputRectangles(handle, [(ix, iy, iw, ih)]);
     }
 
     private void AlignIslandToDock()
@@ -713,7 +911,7 @@ public partial class SessionDock : Window
         {
             IslandDockOffset.BeginAnimation(TranslateTransform.XProperty, DeckAnimation(IslandDockOffset.X, target.X, IslandMorph.TimeSpan, EasingMode.EaseInOut));
             IslandDockOffset.BeginAnimation(TranslateTransform.YProperty, DeckAnimation(IslandDockOffset.Y, target.Y, IslandMorph.TimeSpan, EasingMode.EaseInOut));
-            Wpf.Ui.Animations.RenderReady.Hold(this, IslandMorph.TimeSpan);
+            Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
             return;
         }
         IslandDockOffset.BeginAnimation(TranslateTransform.XProperty, null);
@@ -768,6 +966,7 @@ public partial class SessionDock : Window
             if (Math.Abs(delta.X) < IslandDragThreshold && Math.Abs(delta.Y) < IslandDragThreshold)
                 return;
             _islandDragging = true;
+            UpdateLinuxIslandInputShape();
             NowPlayingIsland.CaptureMouse();
         }
         IslandPull.BeginAnimation(TranslateTransform.XProperty, null);
@@ -807,8 +1006,11 @@ public partial class SessionDock : Window
         AnimateIsland(IslandPull, TranslateTransform.YProperty, 0);
         AnimateIsland(IslandScale, ScaleTransform.ScaleXProperty, 1);
         AnimateIsland(IslandScale, ScaleTransform.ScaleYProperty, 1);
+        Wpf.Ui.Animations.RenderReady.Hold(IslandRenderHost, IslandMorph.TimeSpan);
         if (dragging && !IslandStage.IsMouseOver && _islandExpanded)
             MorphIsland(false);
+        else
+            UpdateLinuxIslandInputShape();
     }
 
     internal static System.Windows.Media.Imaging.BitmapSource? LoadNowPlayingCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 120);
@@ -1697,6 +1899,8 @@ public partial class SessionDock : Window
         _dimmer?.Place(bounds);
         if (PopoutOpen)
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(PlacePopout));
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && IsNowPlayingOpen)
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => UpdateNowPlayingVisibility(reposition: true)));
     }
 
     private bool _dimmerFrameHooked;
@@ -1718,8 +1922,10 @@ public partial class SessionDock : Window
 
     private void RaiseAboveDimmer(Window? active = null)
     {
-        if (!NowPlayingPopup.IsOpen)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost || !NowPlayingPopup.IsOpen)
             RaiseDockWindow(this);
+        if (_islandWindow is { IsVisible: true })
+            RaiseDockWindow(_islandWindow);
         foreach (SessionPanelWindow panel in _panels.Values)
             if (!ReferenceEquals(panel, active))
                 RaiseDockWindow(panel);
@@ -3173,6 +3379,20 @@ public partial class SessionDock : Window
             _popoutSlide.Tick -= OnPopoutSlideTick;
         }
         NowPlayingPopup.IsOpen = false;
+        if (_islandWindow != null)
+        {
+            PortableOverlay.Release(_islandWindow);
+            _islandWindow.PreviewKeyDown -= OnDockKey;
+            _islandWindow.MouseLeave -= LinuxIslandWindow_MouseLeave;
+            _islandWindow.Loaded -= OnLinuxIslandLoaded;
+            _islandWindow.Content = null;
+            try
+            {
+                _islandWindow.Close();
+            }
+            catch (InvalidOperationException) { }
+            _islandWindow = null;
+        }
         Voidstrap.Integrations.Clipper.ClipperService.StateChanged -= OnClipperStateChanged;
         RobloxWindowTracker.Changed -= OnTrackerChanged;
         foreach (SessionPanelWindow panel in _panels.Values.ToArray())
