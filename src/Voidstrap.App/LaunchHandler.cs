@@ -1971,6 +1971,9 @@ public static class LaunchHandler
                     }
                 }
 
+                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
+                    Bootstrapper.ReapplyFpsUnlocker();
+
                 cancellation.ThrowIfCancellationRequested();
                 SetPortableLaunchStatus(Strings.Bootstrapper_Status_Configuring);
                 Voidstrap.Platform.Linux.LinuxRuntimeConfiguration configuration =

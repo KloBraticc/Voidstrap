@@ -172,7 +172,34 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 
 	// ---- Graphics ----
 	public string GraphicsBackend { get => S("graphics.backend", "direct-vulkan"); set => Put("graphics.backend", value); }
-	public string FrameRateLimit { get => S("graphics.frame_rate_limit", "-1"); set => Put("graphics.frame_rate_limit", value); }
+	public string FrameRateLimit
+	{
+		get => S("graphics.frame_rate_limit", "-1");
+		set
+		{
+			if (string.Equals(value, "unlimited", StringComparison.OrdinalIgnoreCase))
+			{
+				App.Settings.Prop.FpsUnlockerEnabled = true;
+				App.Settings.SaveDeferred();
+				if (App.GlobalSettings.SetProperty("FramerateCap", 9999))
+					App.GlobalSettings.Save();
+				Put("graphics.frame_rate_limit", "unlimited", name: nameof(FrameRateLimit));
+				Put("graphics.vsync", "off", name: nameof(VSync));
+				Put("graphics.present_mode", "auto", name: nameof(PresentMode));
+				return;
+			}
+
+			if (!string.Equals(value, "-1", StringComparison.Ordinal) && MocktailConfiguration.IsFpsUncapActive())
+			{
+				App.Settings.Prop.FpsUnlockerEnabled = false;
+				App.Settings.SaveDeferred();
+			}
+
+			Put("graphics.frame_rate_limit", value);
+		}
+	}
+
+	public void RefreshFromDisk() => _ = LoadAsync();
 	public string VSync { get => S("graphics.vsync", "auto"); set => Put("graphics.vsync", value); }
 	public string PresentMode { get => S("graphics.present_mode", "auto"); set => Put("graphics.present_mode", value); }
 

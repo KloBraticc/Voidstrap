@@ -186,6 +186,51 @@ internal static class MocktailConfiguration
 		"FIntMaxAudibleSoundChannels"
 	};
 
+	internal static bool IsFpsUncapActive() =>
+		(App.Settings.Prop.FpsUnlockerEnabled ?? App.GlobalSettings.GetInt("FramerateCap", 0) > 240)
+		&& Voidstrap.Integrations.FrameGeneration.FrameGenSettings.ModeIndex == 0;
+
+	public static async Task ApplyUncapFpsPreferenceAsync(bool enabled, CancellationToken cancellationToken = default)
+	{
+		if (!Platform.UsesLinuxHost || !LinuxRuntimeChoice.PlayerUsesMocktail)
+			return;
+		try
+		{
+			await FlushPendingSaveAsync(cancellationToken).ConfigureAwait(false);
+			ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);
+			string text = File.Exists(location.YamlPath)
+				? await File.ReadAllTextAsync(location.YamlPath, cancellationToken).ConfigureAwait(false)
+				: ReadExampleConfiguration();
+			MocktailYaml yaml = new(text);
+			bool changed = !File.Exists(location.YamlPath);
+
+			if (enabled)
+			{
+				changed |= SetYamlIfDifferent(yaml, "graphics.frame_rate_limit", "-1");
+				changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
+				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+			}
+			else if (string.Equals(yaml.Get("graphics.frame_rate_limit"), "unlimited", StringComparison.OrdinalIgnoreCase))
+			{
+				changed |= SetYamlIfDifferent(yaml, "graphics.frame_rate_limit", "-1");
+			}
+
+			if (changed)
+				await SaveConfigurationAsync(location.YamlPath, yaml.ToString(), cancellationToken).ConfigureAwait(false);
+
+			if (enabled)
+				await SyncFastFlagsAsync(cancellationToken, yaml).ConfigureAwait(false);
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			App.Logger?.WriteLine("MocktailConfiguration", "Could not update Mocktail frame rate settings: " + ex.Message);
+		}
+	}
+
 	public static async Task PrepareLaunchAsync(bool flatpak, CancellationToken cancellationToken = default)
 	{
 		await FlushPendingSaveAsync(cancellationToken).ConfigureAwait(false);
@@ -221,6 +266,10 @@ internal static class MocktailConfiguration
 			}
 		}
 
+		Dictionary<string, string> perfEnv = MocktailPerformanceEngine.IsEnabled(App.Settings.Prop)
+			? MocktailPerformanceEngine.BuildLaunchEnvironment(flatpak)
+			: new Dictionary<string, string>(StringComparer.Ordinal);
+
 		if (MocktailPerformanceEngine.IsEnabled(App.Settings.Prop))
 		{
 			changed |= SetYamlIfDifferent(yaml, "performance.multithreaded_rendering", "false");
@@ -231,19 +280,36 @@ internal static class MocktailConfiguration
 			if (App.Settings.Prop.MocktailHighPerformanceLowLatency)
 			{
 				changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
-				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "mailbox");
+				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+				if (MocktailPerformanceEngine.Hardware.HasNvidia)
+					perfEnv["__GL_SYNC_TO_VBLANK"] = "0";
 			}
-			Dictionary<string, string> perfEnv = MocktailPerformanceEngine.BuildLaunchEnvironment(flatpak);
-			LinuxMocktailRuntimeProvider.PerformanceEnvironment = perfEnv;
 			App.Logger?.WriteLine(
 				"MocktailConfiguration",
 				"Mocktail High Performance Engine enabled with zero quality loss (" + perfEnv.Count + " driver environment variables)"
 			);
 		}
-		else
+
+		bool fpsUncapped = IsFpsUncapActive();
+		if (fpsUncapped)
 		{
-			LinuxMocktailRuntimeProvider.PerformanceEnvironment = new Dictionary<string, string>();
+			Bootstrapper.ReapplyFpsUnlocker();
+			if (!string.Equals(yaml.Get("graphics.frame_rate_limit"), "unlimited", StringComparison.OrdinalIgnoreCase))
+				changed |= SetYamlIfDifferent(yaml, "graphics.frame_rate_limit", "-1");
+			changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
+			changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "auto");
+			perfEnv["MOCKTAIL_FRAME_RATE_LIMIT"] = "-1";
+			perfEnv["MOCKTAIL_VSYNC"] = "off";
+			perfEnv["MOCKTAIL_PRESENT_MODE"] = "auto";
+			if (MocktailPerformanceEngine.Hardware.HasNvidia)
+				perfEnv["__GL_SYNC_TO_VBLANK"] = "0";
+			App.Logger?.WriteLine(
+				"MocktailConfiguration",
+				"Applied Mocktail uncapped frame rate configuration (FramerateCap 9999, vsync off, unthrottled presentation)"
+			);
 		}
+
+		LinuxMocktailRuntimeProvider.PerformanceEnvironment = perfEnv;
 
 		if (changed)
 			await SaveConfigurationAsync(location.YamlPath, yaml.ToString(), cancellationToken).ConfigureAwait(false);
@@ -323,11 +389,12 @@ internal static class MocktailConfiguration
 			}
 		}
 
-		StripConflictingPolicyFlags(activeFlags, yaml);
+		bool fpsUncapped = IsFpsUncapActive();
+		StripConflictingPolicyFlags(activeFlags, yaml, fpsUncapped);
 
 		string managedPath = Path.Combine(location.Root, "voidstrap-fastflags.json");
 		HashSet<string> previouslyManaged = ReadManagedKeys(managedPath);
-		if (activeFlags.Count == 0 && previouslyManaged.Count == 0)
+		if (activeFlags.Count == 0 && previouslyManaged.Count == 0 && !fpsUncapped)
 			return;
 
 		JsonObject merged = new();
@@ -345,6 +412,8 @@ internal static class MocktailConfiguration
 				merged.Remove(key);
 		foreach ((string key, string value) in activeFlags)
 			merged[key] = JsonValue.Create(value);
+		if (fpsUncapped)
+			merged.Remove("DFIntTaskSchedulerTargetFps");
 
 		Directory.CreateDirectory(location.Root);
 		await WritePrivateFileAsync(location.FlagsPath, Encoding.UTF8.GetBytes(merged.ToJsonString(JsonOptions)), cancellationToken).ConfigureAwait(false);
@@ -353,14 +422,15 @@ internal static class MocktailConfiguration
 		App.Logger?.WriteLine("MocktailConfiguration", $"Synchronized {activeFlags.Count} Voidstrap FastFlags to Mocktail");
 	}
 
-	private static void StripConflictingPolicyFlags(Dictionary<string, string> flags, MocktailYaml? yaml)
+	private static void StripConflictingPolicyFlags(Dictionary<string, string> flags, MocktailYaml? yaml, bool fpsUncapped)
 	{
 		if (flags.TryGetValue("FFlagGameBasicSettingsFramerateCap5", out string? capFlag)
 			&& !string.Equals(capFlag, "True", StringComparison.Ordinal))
 			flags.Remove("FFlagGameBasicSettingsFramerateCap5");
 
 		string frameRateLimit = (yaml?.Get("graphics.frame_rate_limit") ?? "-1").Trim();
-		bool managesTargetFps = string.Equals(frameRateLimit, "unlimited", StringComparison.OrdinalIgnoreCase)
+		bool managesTargetFps = fpsUncapped
+			|| string.Equals(frameRateLimit, "unlimited", StringComparison.OrdinalIgnoreCase)
 			|| (int.TryParse(frameRateLimit, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int fps) && fps > 0);
 		if (managesTargetFps)
 			flags.Remove("DFIntTaskSchedulerTargetFps");

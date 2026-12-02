@@ -713,8 +713,16 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             App.Settings.SaveDeferred();
             if (App.GlobalSettings.SetProperty("FramerateCap", value ? 9999 : 240))
                 App.GlobalSettings.Save();
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+                _ = SyncMocktailUncapFpsAsync(value);
             OnPropertyChanged(nameof(UncapFPS));
         }
+    }
+
+    private async Task SyncMocktailUncapFpsAsync(bool enabled)
+    {
+        await Voidstrap.Utility.MocktailConfiguration.ApplyUncapFpsPreferenceAsync(enabled).ConfigureAwait(true);
+        _mocktail?.RefreshFromDisk();
     }
 
     public string UncapFpsDescription =>
