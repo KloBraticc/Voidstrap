@@ -147,7 +147,7 @@ internal static class LinuxOverlayToolTips
 
         internal void Show(FrameworkElement target, ToolTipEventArgs e)
         {
-            if (!_owner.IsVisible)
+            if (!_owner.IsVisible || _owner.Dispatcher.HasShutdownStarted || _owner.Dispatcher.HasShutdownFinished)
                 return;
             object content = ToolTipService.GetToolTip(target);
             if (content is ToolTip tooltip)
@@ -155,7 +155,7 @@ internal static class LinuxOverlayToolTips
             if (content is not string text || string.IsNullOrWhiteSpace(text))
                 return;
             e.Handled = true;
-            Hide();
+            DetachTarget();
             try
             {
                 _tip ??= new TipWindow();
@@ -200,13 +200,18 @@ internal static class LinuxOverlayToolTips
             }
         }
 
-        internal void Hide()
+        private void DetachTarget()
         {
             _duration.Stop();
             if (_target is not null)
                 _target.MouseLeave -= OnTargetLeave;
             _target = null;
             _tip?.StopEntrance();
+        }
+
+        internal void Hide()
+        {
+            DetachTarget();
             if (_tip?.IsVisible is true)
                 _tip.Hide();
         }

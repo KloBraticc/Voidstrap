@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -14,15 +16,59 @@ internal static class LinuxWindowUpdatePump
     internal static void Attach(Window window)
     {
 #if CROSSPLAT
-		if ((!Voidstrap.Utility.Platform.UsesLinuxHost && !OperatingSystem.IsMacOS()) || Pumps.TryGetValue(window, out _))
+		if (Volatile.Read(ref _shuttingDown) != 0 || (!Voidstrap.Utility.Platform.UsesLinuxHost && !OperatingSystem.IsMacOS()) || Pumps.TryGetValue(window, out _))
 			return;
 
-		Pumps.Add(window, new Pump(window));
+		Pump pump = new(window);
+		Pumps.Add(window, pump);
+		lock (ActiveSync)
+			ActivePumps.Add(pump);
+#endif
+    }
+
+    internal static void StopAllForShutdown()
+    {
+#if CROSSPLAT
+		Volatile.Write(ref _shuttingDown, 1);
+		Dispatcher? dispatcher = Application.Current?.Dispatcher;
+		if (dispatcher is null || dispatcher.CheckAccess())
+		{
+			StopAllOnDispatcher();
+			return;
+		}
+		if (!dispatcher.HasShutdownStarted && !dispatcher.HasShutdownFinished)
+		{
+			try
+			{
+				_ = dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(StopAllOnDispatcher));
+			}
+			catch (Exception)
+			{
+			}
+		}
 #endif
     }
 
 #if CROSSPLAT
 	private static readonly ConditionalWeakTable<Window, Pump> Pumps = new();
+
+	private static readonly object ActiveSync = new();
+
+	private static readonly HashSet<Pump> ActivePumps = [];
+
+	private static int _shuttingDown;
+
+	private static void StopAllOnDispatcher()
+	{
+		Pump[] snapshot;
+		lock (ActiveSync)
+		{
+			snapshot = [.. ActivePumps];
+			ActivePumps.Clear();
+		}
+		foreach (Pump pump in snapshot)
+			pump.StopForShutdown();
+	}
 
 	private static readonly EventInfo? UpdateTickEvent = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetEvent(
 		"UpdateTick",
@@ -79,6 +125,7 @@ internal static class LinuxWindowUpdatePump
 		private System.Windows.Media.ProGPU.ProGpuWpfWindowHost? _wakeupHost;
 		private int _wakeups;
 		private bool _wakeupsLogged;
+		private bool _fallbackLogged;
 
 		internal Pump(Window window)
 		{
@@ -88,7 +135,20 @@ internal static class LinuxWindowUpdatePump
 			window.IsVisibleChanged += OnVisibleChanged;
 			window.Activated += OnActivated;
 			window.PreviewMouseDown += OnPreviewMouseDown;
+			window.Closing += OnClosing;
 			window.Closed += OnClosed;
+		}
+
+		private void OnClosing(object? sender, CancelEventArgs e)
+		{
+			if (!e.Cancel)
+				Unsubscribe();
+		}
+
+		internal void StopForShutdown()
+		{
+			_stopped = true;
+			Unsubscribe();
 		}
 
 		private void OnLoaded(object sender, RoutedEventArgs e) => Subscribe();
@@ -111,9 +171,11 @@ internal static class LinuxWindowUpdatePump
 			Subscribe();
 		}
 
+		private static bool IsShuttingDown => Volatile.Read(ref _shuttingDown) != 0;
+
 		private void Subscribe()
 		{
-			if (_stopped || !_window.IsVisible)
+			if (IsShuttingDown || _stopped || !_window.IsVisible || _window.Dispatcher.HasShutdownStarted || _window.Dispatcher.HasShutdownFinished)
 				return;
 
 			try
@@ -247,7 +309,7 @@ internal static class LinuxWindowUpdatePump
 
 		private void OnRenderWakeupOnDispatcher()
 		{
-			if (_stopped || !_window.IsVisible)
+			if (IsShuttingDown || _stopped || !_window.IsVisible)
 				return;
 			_wakeups++;
 			QueueUpdate();
@@ -255,6 +317,8 @@ internal static class LinuxWindowUpdatePump
 
 		private void StartFallback()
 		{
+			if (IsShuttingDown || _stopped)
+				return;
 			if (_fallback is not null)
 			{
 				TimeSpan interval = CurrentInterval;
@@ -268,15 +332,19 @@ internal static class LinuxWindowUpdatePump
 			_fallback = new DispatcherTimer(DispatcherPriority.Input, _window.Dispatcher) { Interval = CurrentInterval };
 			_fallback.Tick += OnFallbackTick;
 			_fallback.Start();
-			App.Logger?.WriteLine(
-				"LinuxWindowUpdatePump",
-				_window.GetType().Name + " uses a fallback pump while no native owner loop is running"
-			);
+			if (!_fallbackLogged)
+			{
+				_fallbackLogged = true;
+				App.Logger?.WriteLine(
+					"LinuxWindowUpdatePump",
+					_window.GetType().Name + " uses a fallback pump while no native owner loop is running"
+				);
+			}
 		}
 
 		private void OnFallbackTick(object? sender, EventArgs e)
 		{
-			if (!_window.IsVisible)
+			if (IsShuttingDown || _stopped || !_window.IsVisible || _window.Dispatcher.HasShutdownStarted || _window.Dispatcher.HasShutdownFinished)
 			{
 				_fallback?.Stop();
 				return;
@@ -312,7 +380,8 @@ internal static class LinuxWindowUpdatePump
 		private void QueueUpdate()
 		{
 			if (
-				_stopped
+				IsShuttingDown
+				|| _stopped
 				|| _host is null
 				|| !_window.IsVisible
 				|| RunsNativeLoop(_host)
@@ -326,10 +395,12 @@ internal static class LinuxWindowUpdatePump
 
 		private static void ScheduleUpdates()
 		{
-			if (_updating || _updateQueued || Pending.Count == 0)
+			if (IsShuttingDown || _updating || _updateQueued || Pending.Count == 0)
 				return;
 			foreach (Pump pump in Pending)
 			{
+				if (pump._window.Dispatcher.HasShutdownStarted || pump._window.Dispatcher.HasShutdownFinished)
+					continue;
 				_updateQueued = true;
 				pump._window.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FlushUpdates));
 				break;
@@ -339,7 +410,7 @@ internal static class LinuxWindowUpdatePump
 		private static void FlushUpdates()
 		{
 			_updateQueued = false;
-			if (_updating)
+			if (IsShuttingDown || _updating)
 				return;
 			Pump[] batch = [.. Pending];
 			Pending.Clear();
@@ -348,6 +419,8 @@ internal static class LinuxWindowUpdatePump
 			{
 				foreach (Pump pump in batch)
 				{
+					if (IsShuttingDown)
+						break;
 					Pending.Remove(pump);
 					pump.Update();
 				}
@@ -355,14 +428,32 @@ internal static class LinuxWindowUpdatePump
 			finally
 			{
 				_updating = false;
-				ScheduleUpdates();
+				if (!IsShuttingDown)
+					ScheduleUpdates();
+				else
+					Pending.Clear();
 			}
 		}
 
 		private void Update()
 		{
-			if (_stopped || _host is null || !_window.IsVisible || RunsNativeLoop(_host))
+			if (
+				IsShuttingDown
+				|| _stopped
+				|| _host is null
+				|| !_window.IsVisible
+				|| RunsNativeLoop(_host)
+				|| _window.Dispatcher.HasShutdownStarted
+				|| _window.Dispatcher.HasShutdownFinished
+				|| Application.Current is null
+			)
 				return;
+			if (!LinuxSharedGpuDevice.CanHostRender(_host))
+			{
+				if (!LinuxSharedGpuDevice.TryRecoverHost(_host))
+					Stop("the graphics target is unavailable");
+				return;
+			}
 			bool ownsFrame = false;
 			try
 			{
@@ -431,10 +522,13 @@ internal static class LinuxWindowUpdatePump
 		{
 			_stopped = true;
 			Unsubscribe();
+			lock (ActiveSync)
+				ActivePumps.Remove(this);
 			_window.Loaded -= OnLoaded;
 			_window.IsVisibleChanged -= OnVisibleChanged;
 			_window.Activated -= OnActivated;
 			_window.PreviewMouseDown -= OnPreviewMouseDown;
+			_window.Closing -= OnClosing;
 			_window.Closed -= OnClosed;
 			Pumps.Remove(_window);
 		}

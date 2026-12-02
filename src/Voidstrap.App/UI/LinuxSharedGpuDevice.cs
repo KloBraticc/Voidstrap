@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace Voidstrap.UI;
 
@@ -10,6 +14,10 @@ public static class LinuxSharedGpuDevice
 {
 #if CROSSPLAT
 	private const BindingFlags InstanceMembers = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+	private const BindingFlags StaticMembers = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+
+	private const int MaxHostRecoveries = 4;
 
 	private static readonly string[] DeviceFields =
 	[
@@ -38,6 +46,70 @@ public static class LinuxSharedGpuDevice
 	private static readonly PropertyInfo? CompositorOptionsProperty =
 		typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowOptions).GetProperty("CompositorOptions", InstanceMembers);
 
+	private static readonly FieldInfo? HostOptionsField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_options",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? HostDisposedField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_isDisposed",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? HostClosingField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_hasNativeWindowCloseStarted",
+		InstanceMembers
+	);
+
+	private static readonly MethodInfo? HostDisposeTargetMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+		"DisposeTarget",
+		InstanceMembers
+	);
+
+	private static readonly MethodInfo? HostEnsureTargetMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+		"EnsureCompositionTargetLoaded",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? HostForceFullReplayField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"_forceFullWpfReplay",
+		InstanceMembers
+	);
+
+	private static readonly MethodInfo? HostRequestRenderMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+		"RequestRenderAndWakeNativeLoop",
+		InstanceMembers
+	);
+
+	private static readonly EventInfo? HostUpdateTickEvent = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetEvent(
+		"UpdateTick",
+		InstanceMembers
+	);
+
+	private static readonly MethodInfo? HostUpdateTickAddMethod = HostUpdateTickEvent?.GetAddMethod(true);
+
+	private static readonly MethodInfo? HostUpdateTickRemoveMethod = HostUpdateTickEvent?.GetRemoveMethod(true);
+
+	private static readonly FieldInfo? TargetDisposedField = typeof(System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget).GetField(
+		"_isDisposed",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? ContextDeviceLossGenerationField = typeof(ProGPU.Backend.WgpuContext).GetField(
+		"_deviceLossGeneration",
+		InstanceMembers
+	);
+
+	private static readonly FieldInfo? StaticDeviceLossGenerationField = typeof(ProGPU.Backend.WgpuContext).GetField(
+		"s_deviceLossGeneration",
+		StaticMembers
+	);
+
+	private static readonly MethodInfo? RaiseDeviceLostMethod = typeof(ProGPU.Backend.WgpuContext).GetMethod(
+		"RaiseWebGpuDeviceLost",
+		StaticMembers
+	);
+
 	private static readonly string[] SoftwareAdapters = ["llvmpipe", "lavapipe", "softpipe", "swiftshader"];
 
 	private static bool? _softwareRenderer;
@@ -52,6 +124,22 @@ public static class LinuxSharedGpuDevice
 	private static bool _keeperUnavailable;
 
 	private static bool _shareDevice;
+
+	private static volatile bool _shuttingDown;
+
+	private static bool _diagnosticsSubscribed;
+
+	private static readonly object GuardSync = new();
+
+	private static readonly object ProbeSync = new();
+
+	private static int _probeErrorType;
+
+	private static string? _probeErrorMessage;
+
+	private static readonly List<WeakReference<System.Windows.Media.ProGPU.ProGpuWpfWindowHost>> TrackedHosts = [];
+
+	private static readonly ConditionalWeakTable<System.Windows.Media.ProGPU.ProGpuWpfWindowHost, HostGuard> HostGuards = new();
 
 	private static readonly PropertyInfo? ImageAdapterProperty = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetProperty(
 		"WpfImageSourceAdapter",
@@ -79,16 +167,32 @@ public static class LinuxSharedGpuDevice
 
     internal const uint MaxSurfaceSize = 8192;
 
+    internal static void StopForShutdown()
+    {
+#if CROSSPLAT
+		_shuttingDown = true;
+		DetachDiagnostics();
+		foreach (System.Windows.Media.ProGPU.ProGpuWpfWindowHost host in SnapshotTrackedHosts())
+		{
+			if (HostGuards.TryGetValue(host, out HostGuard? guard))
+				guard.Detach();
+		}
+		Dispatcher? dispatcher = Application.Current?.Dispatcher;
+		if (dispatcher is null || dispatcher.CheckAccess() || dispatcher.HasShutdownFinished)
+			InvalidateSharedKeeper();
+#endif
+    }
+
     internal static void AttachPopupImageContext(object? nativePopupHost)
     {
 #if CROSSPLAT
 		if (nativePopupHost is System.Windows.Media.ProGPU.ProGpuWpfWindowHost directHost)
 		{
-			WithOwnImageContext(directHost);
+			AttachRenderGuard(WithOwnImageContext(directHost));
 			return;
 		}
 		if (nativePopupHost is not null && PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost)
-			WithOwnImageContext(popupHost);
+			AttachRenderGuard(WithOwnImageContext(popupHost));
 #endif
     }
 
@@ -98,6 +202,8 @@ public static class LinuxSharedGpuDevice
 		if (!Voidstrap.Utility.Platform.UsesLinuxHost && !OperatingSystem.IsMacOS())
 			return;
 
+		_shuttingDown = false;
+		AttachDiagnostics();
 		_shareDevice =
 			Environment.GetEnvironmentVariable("VOIDSTRAP_SHARED_GPU_DEVICE") != "0"
 			&& SharedContextProperty is not null
@@ -134,9 +240,11 @@ public static class LinuxSharedGpuDevice
 		{
 			App.Logger.WriteLine("LinuxSharedGpuDevice", "The tuned window host failed, falling back to the default host: " + ex.Message);
 			_shareDevice = false;
-			return WithOwnImageContext(
-				new System.Windows.Media.ProGPU.ProGpuWpfWindowHost(
-					ApplySurfaceOptions(System.Windows.Media.ProGPU.WpfPortableWindowActivation.CreateHostOptions(window), window)
+			return AttachRenderGuard(
+				WithOwnImageContext(
+					new System.Windows.Media.ProGPU.ProGpuWpfWindowHost(
+						ApplySurfaceOptions(System.Windows.Media.ProGPU.WpfPortableWindowActivation.CreateHostOptions(window), window)
+					)
 				)
 			);
 		}
@@ -201,7 +309,7 @@ public static class LinuxSharedGpuDevice
 			}
 		}
 
-		System.Windows.Media.ProGPU.ProGpuWpfWindowHost host = WithOwnImageContext(new(options));
+		System.Windows.Media.ProGPU.ProGpuWpfWindowHost host = AttachRenderGuard(WithOwnImageContext(new(options)));
 		if (Voidstrap.Utility.Platform.UsesLinuxHost)
 			LinuxWindowReveal.Prepare(window, host);
 		return host;
@@ -209,13 +317,23 @@ public static class LinuxSharedGpuDevice
 
 	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost WithOwnImageContext(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
-		if (ImageAdapterProperty is null || BitmapAdapterType is null || _imageAdapterFailed)
-			return host;
+		if (ImageAdapterProperty is not null && BitmapAdapterType is not null && !_imageAdapterFailed)
+		{
+			try
+			{
+				object adapter = DispatchProxy.Create(ImageAdapterProperty.PropertyType, typeof(HostImageAdapter));
+				((HostImageAdapter)adapter).Attach(host, Activator.CreateInstance(BitmapAdapterType)!);
+				ImageAdapterProperty.SetValue(host, adapter);
+			}
+			catch (Exception ex)
+			{
+				_imageAdapterFailed = true;
+				App.Logger.WriteLine("LinuxSharedGpuDevice", "Images keep the default texture context: " + ex.Message);
+			}
+		}
+
 		try
 		{
-			object adapter = DispatchProxy.Create(ImageAdapterProperty.PropertyType, typeof(HostImageAdapter));
-			((HostImageAdapter)adapter).Attach(host, Activator.CreateInstance(BitmapAdapterType)!);
-			ImageAdapterProperty.SetValue(host, adapter);
 			if (ReplayRegistrationProperty?.GetValue(host) is Delegate registration)
 			{
 				Type[] types = ReplayRegistrationProperty.PropertyType.GetGenericArguments();
@@ -227,8 +345,7 @@ public static class LinuxSharedGpuDevice
 		}
 		catch (Exception ex)
 		{
-			_imageAdapterFailed = true;
-			App.Logger.WriteLine("LinuxSharedGpuDevice", "Images keep the default texture context: " + ex.Message);
+			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not attach the frame safety guard: " + ex.Message);
 		}
 		return host;
 	}
@@ -241,12 +358,12 @@ public static class LinuxSharedGpuDevice
 		return (frame, adapter) =>
 		{
 			ProGPU.Backend.WgpuContext? context = host.CompositionTarget?.Context;
-			if (context is null || context.IsDisposed)
-				return registration(frame, adapter);
+			if (context is null || context.IsDisposed || context.IsDeviceLost)
+				return new ReplayScope(host, registration(frame, adapter), null);
 			ProGPU.Backend.WgpuContext.CurrentContextScope scope = ProGPU.Backend.WgpuContext.PushCurrent(context);
 			try
 			{
-				return new ReplayScope(registration(frame, adapter), scope);
+				return new ReplayScope(host, registration(frame, adapter), scope);
 			}
 			catch
 			{
@@ -256,12 +373,23 @@ public static class LinuxSharedGpuDevice
 		};
 	}
 
-	private sealed class ReplayScope(IDisposable? registration, ProGPU.Backend.WgpuContext.CurrentContextScope scope) : IDisposable
+	private sealed class ReplayScope(
+		System.Windows.Media.ProGPU.ProGpuWpfWindowHost host,
+		IDisposable? registration,
+		ProGPU.Backend.WgpuContext.CurrentContextScope? scope
+	) : IDisposable
 	{
 		public void Dispose()
 		{
-			registration?.Dispose();
-			scope.Dispose();
+			try
+			{
+				registration?.Dispose();
+			}
+			finally
+			{
+				scope?.Dispose();
+				ValidateHostBeforePresent(host);
+			}
 		}
 	}
 
@@ -284,8 +412,8 @@ public static class LinuxSharedGpuDevice
 			if (targetMethod is null || _inner is null)
 				return null;
 			ProGPU.Backend.WgpuContext? context = _host?.CompositionTarget?.Context;
-			if (context is null || context.IsDisposed)
-				return targetMethod.Invoke(_inner, args);
+			if (context is null || context.IsDisposed || context.IsDeviceLost)
+				return targetMethod.Name == "AdaptImageSource" ? null : targetMethod.Invoke(_inner, args);
 			using (ProGPU.Backend.WgpuContext.PushCurrent(context))
 			{
 				ImageSource? frozen =
@@ -382,19 +510,597 @@ public static class LinuxSharedGpuDevice
 		}
 	}
 
+	internal static bool CanHostRender(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (IsShuttingDown() || IsHostClosedOrDisposed(host) || !IsNativeWindowLive(host))
+			return false;
+
+		System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = host.CompositionTarget;
+		if (target is null)
+		{
+			ClearStaleSharedContext(host);
+			return true;
+		}
+		if (IsTargetDisposed(target))
+			return false;
+
+		ProGPU.Backend.WgpuContext? context = target.Context;
+		if (context is null || !IsContextHealthy(context, out _))
+			return false;
+
+		return true;
+	}
+
+	internal static bool TryRecoverHost(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (IsShuttingDown() || IsHostClosedOrDisposed(host) || !IsNativeWindowLive(host))
+		{
+			DetachTargetQuietly(host);
+			return false;
+		}
+
+		System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = host.CompositionTarget;
+		if (target is null)
+		{
+			ClearStaleSharedContext(host);
+			return true;
+		}
+
+		ProGPU.Backend.WgpuContext? context = target.Context;
+		if (context is not null && !IsTargetDisposed(target) && IsContextHealthy(context, out _))
+			return true;
+
+		if (context is not null)
+			MarkLostDeviceForContext(context, "WebGPU device became unavailable");
+		ClearStaleSharedContext(host);
+		DetachTargetQuietly(host);
+		if (!HostGuards.TryGetValue(host, out HostGuard? guard))
+			return false;
+		return guard.ScheduleRecovery();
+	}
+
+	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost AttachRenderGuard(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (HostGuards.TryGetValue(host, out _))
+			return host;
+
+		HostGuard guard = new(host);
+		HostGuards.Add(host, guard);
+		lock (GuardSync)
+		{
+			TrackedHosts.RemoveAll(static entry => !entry.TryGetTarget(out _));
+			TrackedHosts.Add(new WeakReference<System.Windows.Media.ProGPU.ProGpuWpfWindowHost>(host));
+		}
+		return host;
+	}
+
+	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost[] SnapshotTrackedHosts()
+	{
+		lock (GuardSync)
+		{
+			List<System.Windows.Media.ProGPU.ProGpuWpfWindowHost> active = new(TrackedHosts.Count);
+			for (int index = TrackedHosts.Count - 1; index >= 0; index--)
+			{
+				if (TrackedHosts[index].TryGetTarget(out System.Windows.Media.ProGPU.ProGpuWpfWindowHost? host))
+					active.Add(host);
+				else
+					TrackedHosts.RemoveAt(index);
+			}
+			return [.. active];
+		}
+	}
+
+	private static void AttachDiagnostics()
+	{
+		if (_diagnosticsSubscribed)
+			return;
+		_diagnosticsSubscribed = true;
+		ProGPU.Backend.WgpuContext.OnWebGpuDeviceLost += OnWebGpuDeviceLost;
+		ProGPU.Backend.WgpuContext.OnWebGpuError += OnWebGpuError;
+	}
+
+	private static void DetachDiagnostics()
+	{
+		if (!_diagnosticsSubscribed)
+			return;
+		_diagnosticsSubscribed = false;
+		ProGPU.Backend.WgpuContext.OnWebGpuDeviceLost -= OnWebGpuDeviceLost;
+		ProGPU.Backend.WgpuContext.OnWebGpuError -= OnWebGpuError;
+	}
+
+	private static void OnWebGpuDeviceLost(Silk.NET.WebGPU.DeviceLostReason reason, string message)
+	{
+		if (_shuttingDown)
+			return;
+		App.Logger?.WriteLine(
+			"LinuxSharedGpuDevice",
+			"WebGPU device lost (" + reason + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
+		);
+		DispatchRecoveryForLostHosts();
+	}
+
+	private static void OnWebGpuError(Silk.NET.WebGPU.ErrorType type, string message)
+	{
+		if (_shuttingDown)
+			return;
+		bool deviceLost =
+			type == Silk.NET.WebGPU.ErrorType.DeviceLost
+			|| (!string.IsNullOrWhiteSpace(message)
+				&& (message.Contains("device is lost", StringComparison.OrdinalIgnoreCase)
+					|| message.Contains("device lost", StringComparison.OrdinalIgnoreCase)));
+		if (!deviceLost)
+			return;
+
+		App.Logger?.WriteLine(
+			"LinuxSharedGpuDevice",
+			"WebGPU reported device loss (" + type + "): " + (string.IsNullOrWhiteSpace(message) ? "no details" : message)
+		);
+		bool notified = false;
+		try
+		{
+			if (RaiseDeviceLostMethod is not null)
+			{
+				RaiseDeviceLostMethod.Invoke(null, [Silk.NET.WebGPU.DeviceLostReason.Unknown, message ?? string.Empty]);
+				notified = true;
+			}
+		}
+		catch (Exception)
+		{
+		}
+		if (!notified)
+			DispatchRecoveryForLostHosts();
+	}
+
+	private static void InvalidateSharedKeeper()
+	{
+		ProGPU.Backend.WgpuContext? keeper = Interlocked.Exchange(ref _keeper, null);
+		if (keeper is null)
+			return;
+		ReleaseKeeper(keeper);
+	}
+
+	private static void DispatchRecoveryForLostHosts()
+	{
+		Dispatcher? dispatcher = Application.Current?.Dispatcher;
+		if (dispatcher is null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+			return;
+		if (dispatcher.CheckAccess())
+		{
+			RecoverLostHostsOnDispatcher();
+			return;
+		}
+		try
+		{
+			_ = dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(RecoverLostHostsOnDispatcher));
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static void RecoverLostHostsOnDispatcher()
+	{
+		if (IsShuttingDown())
+			return;
+		ProGPU.Backend.WgpuContext? keeper = _keeper;
+		if (keeper is not null && (keeper.IsDisposed || keeper.IsDeviceLost || !IsNativeDeviceAlive(keeper, out _)))
+			InvalidateSharedKeeper();
+		foreach (System.Windows.Media.ProGPU.ProGpuWpfWindowHost host in SnapshotTrackedHosts())
+		{
+			if (IsHostClosedOrDisposed(host))
+				continue;
+			ClearStaleSharedContext(host);
+			ProGPU.Backend.WgpuContext? context = host.CompositionTarget?.Context;
+			if (context is null || IsContextHealthy(context, out _))
+				continue;
+			MarkLostDeviceForContext(context, "WebGPU device lost");
+			DetachTargetQuietly(host);
+			if (HostGuards.TryGetValue(host, out HostGuard? guard))
+				_ = guard.ScheduleRecovery();
+		}
+	}
+
+	private static bool IsShuttingDown()
+	{
+		if (_shuttingDown)
+			return true;
+		Dispatcher? dispatcher = Application.Current?.Dispatcher;
+		return dispatcher is not null && (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished);
+	}
+
+	private static bool IsHostClosedOrDisposed(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host) =>
+		HostDisposedField?.GetValue(host) is true || HostClosingField?.GetValue(host) is true;
+
+	private static bool IsTargetDisposed(System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget target) =>
+		TargetDisposedField?.GetValue(target) is true;
+
+	private static bool IsNativeWindowLive(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+			return true;
+		try
+		{
+			Silk.NET.Windowing.IWindow? nativeWindow = host.SilkWindow;
+			if (nativeWindow is null)
+				return true;
+			if (nativeWindow.IsClosing)
+				return false;
+			if (nativeWindow.Native?.X11 is { } x11 && x11.Window != 0)
+				return Voidstrap.Platform.Linux.LinuxWindowInterop.IsLiveWindow((nint)x11.Window);
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	private static unsafe bool IsContextHealthy(ProGPU.Backend.WgpuContext context, out string? reason)
+	{
+		reason = null;
+		if (context.IsDisposed)
+		{
+			reason = "context disposed";
+			return false;
+		}
+		if (context.IsDeviceLost)
+		{
+			reason = "context marked lost";
+			return false;
+		}
+		if (context.Device == null)
+		{
+			reason = "device handle missing";
+			return false;
+		}
+		if (context.Surface == null)
+		{
+			reason = "surface handle missing";
+			return false;
+		}
+		if (context.BackendKind != ProGPU.Backend.WgpuBackendKind.SilkNative)
+			return true;
+		return IsNativeDeviceAlive(context, out reason);
+	}
+
+	private static unsafe bool IsNativeDeviceAlive(ProGPU.Backend.WgpuContext context, out string? reason)
+	{
+		reason = null;
+		lock (context.RenderLock)
+		{
+			if (context.IsDisposed)
+			{
+				reason = "context disposed";
+				return false;
+			}
+			if (context.IsDeviceLost)
+			{
+				reason = "context marked lost";
+				return false;
+			}
+			if (context.BackendKind != ProGPU.Backend.WgpuBackendKind.SilkNative)
+				return true;
+			Silk.NET.WebGPU.WebGPU? wgpu = context.Wgpu;
+			Silk.NET.WebGPU.Device* device = context.Device;
+			if (wgpu is null || device == null)
+			{
+				reason = "device unavailable";
+				return false;
+			}
+
+			lock (ProbeSync)
+			{
+				_probeErrorType = (int)Silk.NET.WebGPU.ErrorType.NoError;
+				_probeErrorMessage = null;
+				wgpu.DevicePushErrorScope(device, Silk.NET.WebGPU.ErrorFilter.Validation);
+				Silk.NET.WebGPU.CommandEncoder* encoder = wgpu.DeviceCreateCommandEncoder(device, (Silk.NET.WebGPU.CommandEncoderDescriptor*)null);
+				if (encoder != null)
+					wgpu.CommandEncoderRelease(encoder);
+				Silk.NET.WebGPU.PfnErrorCallback callback = new(&OnProbeError);
+				wgpu.DevicePopErrorScope(device, callback, null);
+				if (_probeErrorType == (int)Silk.NET.WebGPU.ErrorType.NoError)
+					return true;
+				reason = string.IsNullOrWhiteSpace(_probeErrorMessage)
+					? "error " + (Silk.NET.WebGPU.ErrorType)_probeErrorType
+					: _probeErrorMessage;
+				return false;
+			}
+		}
+	}
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static unsafe void OnProbeError(Silk.NET.WebGPU.ErrorType type, byte* message, void* userData)
+	{
+		_probeErrorType = (int)type;
+		_probeErrorMessage = message == null ? null : Marshal.PtrToStringUTF8((nint)message);
+	}
+
+	private static unsafe void MarkLostDeviceForContext(ProGPU.Backend.WgpuContext lostContext, string reason)
+	{
+		if (lostContext.IsDeviceLost)
+			return;
+		nint lostDevice = (nint)lostContext.Device;
+		if (ContextDeviceLossGenerationField is not null && StaticDeviceLossGenerationField is not null)
+		{
+			try
+			{
+				long generation = (long)StaticDeviceLossGenerationField.GetValue(null)!;
+				long stale = generation - 1;
+				ContextDeviceLossGenerationField.SetValue(lostContext, stale);
+				if (lostDevice != 0)
+				{
+					ProGPU.Backend.WgpuContext? keeper = _keeper;
+					if (keeper is not null && (nint)keeper.Device == lostDevice)
+						ContextDeviceLossGenerationField.SetValue(keeper, stale);
+					foreach (ProGPU.Backend.WgpuContext active in ProGPU.Backend.WgpuContext.ActiveContexts)
+					{
+						if ((nint)active.Device == lostDevice)
+							ContextDeviceLossGenerationField.SetValue(active, stale);
+					}
+				}
+				return;
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		try
+		{
+			RaiseDeviceLostMethod?.Invoke(null, [Silk.NET.WebGPU.DeviceLostReason.Unknown, reason]);
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static void ClearStaleSharedContext(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (HostOptionsField is null || SharedContextProperty is null)
+			return;
+		try
+		{
+			object? options = HostOptionsField.GetValue(host);
+			if (options is null)
+				return;
+			if (SharedContextProperty.GetValue(options) is ProGPU.Backend.WgpuContext shared && (shared.IsDisposed || shared.IsDeviceLost))
+				SharedContextProperty.SetValue(options, null);
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static void RefreshSharedContext(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (!_shareDevice || HostOptionsField is null || SharedContextProperty is null)
+			return;
+		try
+		{
+			object? options = HostOptionsField.GetValue(host);
+			if (options is null)
+				return;
+			if (SharedContextProperty.GetValue(options) is null)
+			{
+				ProGPU.Backend.WgpuContext? owner = ResolveOwner();
+				if (owner is not null)
+					SharedContextProperty.SetValue(options, owner);
+			}
+		}
+		catch (Exception)
+		{
+		}
+	}
+
+	private static void DetachTargetQuietly(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (host.CompositionTarget is null || HostDisposeTargetMethod is null)
+			return;
+		try
+		{
+			HostDisposeTargetMethod.Invoke(host, null);
+		}
+		catch (Exception ex)
+		{
+			App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not release a lost render target: " + ex.Message);
+		}
+	}
+
+	private static void ValidateHostBeforePresent(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (HostGuards.TryGetValue(host, out HostGuard? guard))
+		{
+			guard.ValidateBeforePresent();
+			return;
+		}
+		if (IsShuttingDown() || IsHostClosedOrDisposed(host) || !IsNativeWindowLive(host))
+		{
+			DetachTargetQuietly(host);
+			return;
+		}
+		System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = host.CompositionTarget;
+		if (target is null)
+			return;
+		if (IsTargetDisposed(target))
+		{
+			DetachTargetQuietly(host);
+			return;
+		}
+		ProGPU.Backend.WgpuContext? context = target.Context;
+		if (context is not null && !IsContextHealthy(context, out string? failure))
+		{
+			MarkLostDeviceForContext(context, failure ?? "Parent device is lost");
+			ProGPU.Backend.WgpuContext? keeper = _keeper;
+			if (keeper is not null && keeper.IsDeviceLost)
+				InvalidateSharedKeeper();
+			ClearStaleSharedContext(host);
+			DetachTargetQuietly(host);
+		}
+	}
+
+	private sealed class HostGuard
+	{
+		private readonly System.Windows.Media.ProGPU.ProGpuWpfWindowHost _host;
+		private readonly EventHandler? _updateTickHandler;
+		private volatile bool _detached;
+		private int _recoveries;
+		private bool _recoveryQueued;
+
+		internal HostGuard(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+		{
+			_host = host;
+			if (HostUpdateTickAddMethod is not null)
+			{
+				try
+				{
+					_updateTickHandler = OnHostUpdateTick;
+					HostUpdateTickAddMethod.Invoke(_host, [_updateTickHandler]);
+				}
+				catch (Exception)
+				{
+					_updateTickHandler = null;
+				}
+			}
+		}
+
+		internal void Detach()
+		{
+			if (_detached)
+				return;
+			_detached = true;
+			if (HostUpdateTickRemoveMethod is not null && _updateTickHandler is not null)
+			{
+				try
+				{
+					HostUpdateTickRemoveMethod.Invoke(_host, [_updateTickHandler]);
+				}
+				catch (Exception)
+				{
+				}
+			}
+		}
+
+		private void OnHostUpdateTick(object? sender, EventArgs e)
+		{
+			if (_detached || IsHostClosedOrDisposed(_host))
+			{
+				Detach();
+				return;
+			}
+			ValidateBeforePresent();
+		}
+
+		internal void ValidateBeforePresent()
+		{
+			if (_detached)
+			{
+				DetachTargetQuietly(_host);
+				return;
+			}
+			if (IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
+			{
+				DetachTargetQuietly(_host);
+				return;
+			}
+
+			System.Windows.Media.ProGPU.ProGpuWpfCompositionTarget? target = _host.CompositionTarget;
+			if (target is null)
+				return;
+			if (IsTargetDisposed(target))
+			{
+				DetachTargetQuietly(_host);
+				return;
+			}
+
+			ProGPU.Backend.WgpuContext? context = target.Context;
+			if (context is null || IsContextHealthy(context, out string? failure))
+				return;
+
+			App.Logger?.WriteLine(
+				"LinuxSharedGpuDevice",
+				"Prevented surface presentation on a lost GPU device (" + (failure ?? "unknown") + "), rebuilding the render target"
+			);
+			MarkLostDeviceForContext(context, failure ?? "Parent device is lost");
+			ProGPU.Backend.WgpuContext? keeper = _keeper;
+			if (keeper is not null && keeper.IsDeviceLost)
+				InvalidateSharedKeeper();
+			ClearStaleSharedContext(_host);
+			DetachTargetQuietly(_host);
+			_ = ScheduleRecovery();
+		}
+
+		internal bool ScheduleRecovery()
+		{
+			if (_detached || IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
+				return false;
+			if (_recoveries >= MaxHostRecoveries)
+			{
+				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Stopped recreating a window render target after repeated GPU device losses");
+				return false;
+			}
+			if (_recoveryQueued)
+				return true;
+			_recoveryQueued = true;
+			_recoveries++;
+
+			Dispatcher? dispatcher = Application.Current?.Dispatcher;
+			if (dispatcher is null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished)
+			{
+				_recoveryQueued = false;
+				return false;
+			}
+			try
+			{
+				_ = dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(WakeAfterRecovery));
+				return true;
+			}
+			catch (Exception)
+			{
+				_recoveryQueued = false;
+				return false;
+			}
+		}
+
+		private void WakeAfterRecovery()
+		{
+			_recoveryQueued = false;
+			if (_detached || IsShuttingDown() || IsHostClosedOrDisposed(_host) || !IsNativeWindowLive(_host))
+				return;
+			ClearStaleSharedContext(_host);
+			if (_host.CompositionTarget is null)
+				RefreshSharedContext(_host);
+			try
+			{
+				if (_host.CompositionTarget is null && HostEnsureTargetMethod is not null)
+					_ = HostEnsureTargetMethod.Invoke(_host, null);
+				HostForceFullReplayField?.SetValue(_host, true);
+				HostRequestRenderMethod?.Invoke(_host, null);
+			}
+			catch (Exception ex)
+			{
+				App.Logger?.WriteLine("LinuxSharedGpuDevice", "Could not rebuild a lost render target: " + ex.Message);
+			}
+		}
+	}
+
 	private static ProGPU.Backend.WgpuContext? ResolveOwner()
 	{
-		if (_keeper is { IsDeviceLost: false })
-			return _keeper;
+		ProGPU.Backend.WgpuContext? keeper = _keeper;
+		if (keeper is { IsDeviceLost: false, IsDisposed: false } && IsNativeDeviceAlive(keeper, out _))
+			return keeper;
 
-		if (_keeper is not null)
+		if (keeper is not null)
 		{
-			ReleaseKeeper(_keeper);
-			_keeper = null;
+			InvalidateSharedKeeper();
 			App.Logger.WriteLine("LinuxSharedGpuDevice", "The shared GPU device was lost, the next window starts a new one");
 		}
 
-		if (!ProGPU.Backend.WgpuContext.TryGetFirstActiveContext(out ProGPU.Backend.WgpuContext? owner) || owner.IsDeviceLost)
+		if (
+			!ProGPU.Backend.WgpuContext.TryGetFirstActiveContext(out ProGPU.Backend.WgpuContext? owner)
+			|| owner.IsDisposed
+			|| owner.IsDeviceLost
+			|| !IsNativeDeviceAlive(owner, out _)
+		)
 			return null;
 
 		if (!_keeperUnavailable)

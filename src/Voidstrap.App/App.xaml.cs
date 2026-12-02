@@ -430,6 +430,8 @@ public partial class App : Application
     private static void ShutdownApplication(int exitCodeNum)
     {
         Application? application = Current;
+        Voidstrap.UI.LinuxWindowUpdatePump.StopAllForShutdown();
+        Voidstrap.UI.LinuxSharedGpuDevice.StopForShutdown();
         Voidstrap.Utility.RequestErrorLog.Uninstall();
         Voidstrap.Utility.HiddenErrorLog.Uninstall();
         Voidstrap.Utility.LogDiagnostics.MarkSessionEnded();
@@ -441,6 +443,8 @@ public partial class App : Application
         }
         void shutdown()
         {
+            Voidstrap.UI.LinuxWindowUpdatePump.StopAllForShutdown();
+            Voidstrap.UI.LinuxSharedGpuDevice.StopForShutdown();
             if (!application.Dispatcher.HasShutdownStarted)
             {
                 Logger.Flush();
@@ -2493,6 +2497,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        Voidstrap.UI.LinuxWindowUpdatePump.StopAllForShutdown();
+        Voidstrap.UI.LinuxSharedGpuDevice.StopForShutdown();
         Voidstrap.Utility.RequestErrorLog.Uninstall();
         Voidstrap.Utility.HiddenErrorLog.Uninstall();
         Voidstrap.Utility.LogDiagnostics.MarkSessionEnded();
