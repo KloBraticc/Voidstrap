@@ -92,7 +92,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string LocationText { get; private set; } = "";
             public string PrimaryButtonText { get; private set; } = "Install";
 
-            public Wpf.Ui.Common.SymbolRegular PrimaryIcon => IsMocktail ? Wpf.Ui.Common.SymbolRegular.Open24 : Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
+            public Wpf.Ui.Common.SymbolRegular PrimaryIcon => Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
             public bool CanUninstall => IsInstalled && !IsBusy && !IsMocktail;
             public bool CanPrimary => !IsBusy;
 
@@ -457,7 +457,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                                 : (installation.Location ?? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailConfigRoot(false));
                             VersionText = robloxVersion ?? installation.Provider;
                             StatusText = IsInstalled ? Strings.Menu_Rosemary_Installed : Strings.Menu_Rosemary_NotInstalled;
-                            PrimaryButtonText = IsInstalled ? Strings.Common_Open : Strings.Common_Navigation_Install;
+                            PrimaryButtonText = IsInstalled ? "Update" : Strings.Common_Navigation_Install;
                             if (!IsInstalled)
                                 Subtitle = string.IsNullOrWhiteSpace(installation.Capability.Reason)
                                     ? Strings.Ui_Downloads_Mocktail_Subtitle
@@ -525,10 +525,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 if (IsBusy)
                     return false;
                 if (IsMocktail)
-                {
-					Voidstrap.Utilities.OpenWebLink("https://mocktail.bigrat.space/");
-                    return false;
-                }
+                    return await InstallMocktailAsync();
                 if (IsRosemary)
                     return await InstallRosemaryAsync();
                 if (IsProcessRunning(_processName))
@@ -627,6 +624,72 @@ namespace Voidstrap.UI.ViewModels.Settings
                     _activeBootstrapper?.Cancel();
                 }
                 catch { }
+            }
+
+            private async Task<bool> InstallMocktailAsync()
+            {
+                if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+                {
+                    Frontend.ShowMessageBox($"Close {Title} before installing or updating it.", MessageBoxImage.Warning);
+                    return false;
+                }
+                if (Voidstrap.Utility.Platform.RuntimeHost is not Voidstrap.Platform.Linux.LinuxPlatformHost host)
+                    return false;
+                if (!_parent.TryBeginOperation())
+                {
+                    Frontend.ShowMessageBox("Wait for the current operation to finish.", MessageBoxImage.Warning);
+                    return false;
+                }
+
+                _parent.SelectedItem = this;
+                IsBusy = true;
+                Progress = 0;
+                StatusText = "Preparing...";
+                ProgressDetail = StatusText;
+                RaiseAll();
+                bool ok = false;
+                try
+                {
+                    Action<string> status = message =>
+                        Application.Current?.Dispatcher.BeginInvoke(
+                            (Action)
+                                delegate
+                                {
+                                    StatusText = message;
+                                    ProgressDetail = message;
+                                    OnPropertyChanged(nameof(StatusText));
+                                    OnPropertyChanged(nameof(ProgressDetail));
+                                }
+                        );
+                    host.MocktailRuntime.SetExecutablePath(App.Settings.Prop.MocktailExecutablePath);
+                    Voidstrap.Platform.RuntimeInstallation current = await host.MocktailRuntime.FindInstallationAsync().ConfigureAwait(true);
+                    Voidstrap.Platform.OperationResult<string> prepared = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
+                        host.Processes
+                    ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: false, report: status).ConfigureAwait(true);
+                    if (!prepared.Succeeded)
+                    {
+                        Frontend.ShowMessageBox(prepared.Failure?.Message ?? "Mocktail could not be updated.", MessageBoxImage.Error);
+                        return false;
+                    }
+                    if (!string.IsNullOrWhiteSpace(prepared.Value))
+                        App.Logger.WriteLine("DownloadsViewModel::InstallMocktail", prepared.Value);
+                    ok = true;
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException("DownloadsViewModel::InstallMocktail", ex);
+                    Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+                    return false;
+                }
+                finally
+                {
+                    IsBusy = false;
+                    _parent.EndOperation();
+                    Refresh();
+                    if (ok)
+                        App.Logger.WriteLine("DownloadsViewModel::InstallMocktail", Title + " is ready");
+                }
             }
 
             private async Task<bool> InstallRosemaryAsync()

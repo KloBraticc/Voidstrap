@@ -1793,7 +1793,17 @@ public static class LaunchHandler
                     runtimeKind == Voidstrap.Platform.RuntimeKind.Player ? host.PlayerRuntime : host.StudioRuntime;
                 SetPortableLaunchStatus(Strings.Bootstrapper_Status_Connecting);
                 Voidstrap.Platform.RuntimeInstallation installation = await provider.FindInstallationAsync(cancellation);
-                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !mocktail)
+                if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player && mocktail)
+                {
+                    installation = await Bootstrapper.EnsureMocktailReadyAsync(
+                        provider,
+                        installation,
+                        host,
+                        SetPortableLaunchStatus,
+                        cancellation
+                    );
+                }
+                else if (runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
                 {
                     installation = await Bootstrapper.EnsureSoberInstalledAsync(
                         provider,
@@ -1816,7 +1826,11 @@ public static class LaunchHandler
                 cancellation.ThrowIfCancellationRequested();
                 if (!installation.Capability.IsAvailable)
                 {
-                    ShowPortableLaunchFailure(mocktail ? Strings.Dialog_PlayerError_FailedLaunch : installation.Capability.Reason);
+                    ShowPortableLaunchFailure(
+                        string.IsNullOrWhiteSpace(installation.Capability.Reason)
+                            ? Strings.Dialog_PlayerError_FailedLaunch
+                            : installation.Capability.Reason
+                    );
                     return;
                 }
 

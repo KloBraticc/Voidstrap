@@ -2566,18 +2566,21 @@ public sealed partial class LinuxProtocolRegistration : IProtocolRegistration
 
 internal static partial class FlatpakApplicationInfo
 {
-	public static string? ParseVersion(string? output)
+	public static string? ParseVersion(string? output) => ParseField(output, "Version");
+
+	public static string? ParseField(string? output, string fieldName)
 	{
-		if (string.IsNullOrWhiteSpace(output))
+		if (string.IsNullOrWhiteSpace(output) || string.IsNullOrWhiteSpace(fieldName))
 			return null;
 
+		string prefix = fieldName + ":";
 		foreach (string line in output.Split('\n'))
 		{
 			string trimmed = line.Trim();
-			if (!trimmed.StartsWith("Version:", StringComparison.Ordinal))
+			if (!trimmed.StartsWith(prefix, StringComparison.Ordinal))
 				continue;
 
-			string value = trimmed.Substring("Version:".Length).Trim();
+			string value = trimmed.Substring(prefix.Length).Trim();
 			return string.IsNullOrWhiteSpace(value) ? null : value;
 		}
 

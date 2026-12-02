@@ -35,6 +35,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 	private readonly IProcessService _processes;
 	private string _configuredExecutable = string.Empty;
 	private bool _usesFlatpak;
+	private bool _usesUserFlatpak;
+	private bool _installationResolved;
 
 	public LinuxMocktailRuntimeProvider(IProcessService processes)
 	{
@@ -43,7 +45,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	public RuntimeKind Kind => RuntimeKind.Player;
 
-	public bool UsesFlatpak => _usesFlatpak || ShouldUseFlatpakData();
+	public bool UsesFlatpak => _installationResolved ? _usesFlatpak : (_usesFlatpak || ShouldUseFlatpakData());
 
 	public string CookieFilePath => MocktailCookiePath(UsesFlatpak);
 
@@ -62,13 +64,20 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	public void SetExecutablePath(string? path)
 	{
+		string normalized;
 		try
 		{
-			_configuredExecutable = string.IsNullOrWhiteSpace(path) ? string.Empty : Path.GetFullPath(path.Trim());
+			normalized = string.IsNullOrWhiteSpace(path) ? string.Empty : Path.GetFullPath(path.Trim());
 		}
 		catch (Exception ex) when (ex is ArgumentException or IOException or NotSupportedException)
 		{
-			_configuredExecutable = string.Empty;
+			normalized = string.Empty;
+		}
+
+		if (!string.Equals(_configuredExecutable, normalized, StringComparison.Ordinal))
+		{
+			_configuredExecutable = normalized;
+			_installationResolved = false;
 		}
 	}
 
@@ -82,6 +91,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		if (!string.IsNullOrWhiteSpace(executable))
 		{
 			_usesFlatpak = false;
+			_usesUserFlatpak = false;
+			_installationResolved = true;
 			return new RuntimeInstallation(
 				RuntimeKind.Player,
 				"Mocktail",
@@ -91,25 +102,78 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 				new CapabilityDescriptor(FeatureId.RobloxPlayer, CapabilityState.Available, "Mocktail is installed"));
 		}
 
-		if (OperatingSystem.IsLinux() && LinuxFlatpakHost.TryCreateCommand(_processes, ["info", ApplicationId], out ProcessCommand command))
+		if (OperatingSystem.IsLinux())
 		{
-			OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
-			if (result.Succeeded && result.Value?.ExitCode == 0)
-			{
-				_usesFlatpak = true;
-				return new RuntimeInstallation(
-					RuntimeKind.Player,
-					"Mocktail (Flatpak)",
-					null,
-					ApplicationId,
-					MocktailDataRoot(true),
-					new CapabilityDescriptor(FeatureId.RobloxPlayer, HostSystem.IsFreeBSD ? CapabilityState.Experimental : CapabilityState.Available,
-						"Mocktail is installed", IsExperimental: HostSystem.IsFreeBSD || RuntimeInformation.ProcessArchitecture == Architecture.Arm64));
-			}
+			RuntimeInstallation? userFlatpak = await TryFindFlatpakInstallationAsync(userOnly: true, cancellationToken).ConfigureAwait(false);
+			if (userFlatpak is not null)
+				return userFlatpak;
+
+			RuntimeInstallation? systemFlatpak = await TryFindFlatpakInstallationAsync(userOnly: false, cancellationToken).ConfigureAwait(false);
+			if (systemFlatpak is not null)
+				return systemFlatpak;
 		}
+
+		string managedExecutable = LinuxMocktailInstaller.ManagedExecutablePath;
+		if (File.Exists(managedExecutable))
+		{
+			_usesFlatpak = false;
+			_usesUserFlatpak = false;
+			_installationResolved = true;
+			return new RuntimeInstallation(
+				RuntimeKind.Player,
+				"Mocktail",
+				null,
+				managedExecutable,
+				MocktailDataRoot(false),
+				new CapabilityDescriptor(FeatureId.RobloxPlayer, CapabilityState.Available, "Mocktail is installed"));
+		}
+
 		_usesFlatpak = false;
+		_usesUserFlatpak = false;
+		_installationResolved = false;
 
 		return Missing("Install Mocktail or select its executable in Integrations.", CapabilityState.RequiresExternalRuntime);
+	}
+
+	private async Task<RuntimeInstallation?> TryFindFlatpakInstallationAsync(bool userOnly, CancellationToken cancellationToken)
+	{
+		IReadOnlyList<string> arguments = userOnly ? ["info", "--user", ApplicationId] : ["info", ApplicationId];
+		if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out ProcessCommand command))
+			return null;
+
+		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
+		if (!result.Succeeded || result.Value?.ExitCode != 0)
+			return null;
+
+		_usesFlatpak = true;
+		_usesUserFlatpak = userOnly;
+		_installationResolved = true;
+		string? version = ParseFlatpakVersion(result.Value.StandardOutput);
+		return new RuntimeInstallation(
+			RuntimeKind.Player,
+			"Mocktail (Flatpak)",
+			version,
+			ApplicationId,
+			MocktailDataRoot(true),
+			new CapabilityDescriptor(FeatureId.RobloxPlayer, HostSystem.IsFreeBSD ? CapabilityState.Experimental : CapabilityState.Available,
+				"Mocktail is installed", IsExperimental: HostSystem.IsFreeBSD || RuntimeInformation.ProcessArchitecture == Architecture.Arm64));
+	}
+
+	private static string? ParseFlatpakVersion(string? output)
+	{
+		string? version = FlatpakApplicationInfo.ParseVersion(output);
+		if (!string.IsNullOrWhiteSpace(version))
+			return version;
+
+		string? date = FlatpakApplicationInfo.ParseField(output, "Date");
+		if (!string.IsNullOrWhiteSpace(date))
+		{
+			int space = date.IndexOf(' ');
+			return space > 0 ? date[..space] : date;
+		}
+
+		string? commit = FlatpakApplicationInfo.ParseField(output, "Commit");
+		return !string.IsNullOrWhiteSpace(commit) && commit.Length >= 8 ? commit[..8] : commit;
 	}
 
 	public async Task<OperationResult<LaunchSession>> LaunchAsync(LaunchRequest request, CancellationToken cancellationToken = default)
@@ -135,7 +199,7 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak);
 		if (flatpak)
 		{
-			List<string> flatpakArguments = ["run"];
+			List<string> flatpakArguments = _usesUserFlatpak ? ["run", "--user"] : ["run"];
 			if (forceX11)
 			{
 				flatpakArguments.Add("--nosocket=wayland");

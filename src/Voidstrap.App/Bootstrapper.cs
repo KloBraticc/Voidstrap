@@ -1402,6 +1402,78 @@ public partial class Bootstrapper
         }
     }
 
+    internal static async Task<RuntimeInstallation> EnsureMocktailReadyAsync(
+        IRobloxRuntimeProvider provider,
+        RuntimeInstallation installation,
+        IPlatformHost host,
+        Action<string>? report,
+        CancellationToken cancellationToken
+    )
+    {
+        const string logIdent = "Bootstrapper::EnsureMocktailReady";
+        bool allowUpdates = App.Settings.Prop.UpdateRoblox;
+        bool forceReinstall = App.Settings.Prop.ForceRobloxReinstall;
+        try
+        {
+            OperationResult<string> result = await new LinuxMocktailInstaller(host.Processes).EnsureReadyAsync(
+                installation,
+                allowUpdates,
+                forceReinstall,
+                report,
+                cancellationToken
+            );
+            if (!result.Succeeded)
+            {
+                string failure = result.Failure?.Message ?? "Mocktail could not be prepared";
+                App.Logger.WriteLine(logIdent, failure);
+                if (installation.Capability.IsAvailable)
+                {
+                    return installation;
+                }
+                return installation with
+                {
+                    Capability = installation.Capability with { Reason = failure },
+                };
+            }
+
+            if (!string.IsNullOrWhiteSpace(result.Value))
+            {
+                App.Logger.WriteLine(logIdent, result.Value);
+            }
+            if (forceReinstall)
+            {
+                App.Settings.Prop.ForceRobloxReinstall = false;
+                App.Settings.Save();
+            }
+
+            RuntimeInstallation refreshed = await provider.FindInstallationAsync(cancellationToken);
+            if (refreshed.Capability.IsAvailable)
+            {
+                App.Logger.WriteLine(
+                    logIdent,
+                    "Mocktail ready: " + refreshed.Provider + (string.IsNullOrWhiteSpace(refreshed.Version) ? string.Empty : " " + refreshed.Version)
+                );
+            }
+            return refreshed;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(logIdent, "Mocktail could not be prepared: " + ex.Message);
+            if (installation.Capability.IsAvailable)
+            {
+                return installation;
+            }
+            return installation with
+            {
+                Capability = installation.Capability with { Reason = "Mocktail could not be prepared: " + ex.Message },
+            };
+        }
+    }
+
     private async Task<bool> TryLaunchNonWindowsClientAsync(
         string launchCommandLine,
         LaunchMode launchMode,
@@ -1431,7 +1503,9 @@ public partial class Bootstrapper
                 RuntimeInstallation installation = await provider.FindInstallationAsync(cancellationToken);
                 if (runtimeKind == RuntimeKind.Player)
                 {
-                    installation = await EnsureSoberInstalledAsync(provider, installation, host, SetStatus, cancellationToken);
+                    installation = provider is LinuxMocktailRuntimeProvider
+                        ? await EnsureMocktailReadyAsync(provider, installation, host, SetStatus, cancellationToken)
+                        : await EnsureSoberInstalledAsync(provider, installation, host, SetStatus, cancellationToken);
                 }
                 else
                 {
