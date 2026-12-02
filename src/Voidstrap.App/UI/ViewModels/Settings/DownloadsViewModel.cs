@@ -93,7 +93,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string PrimaryButtonText { get; private set; } = "Install";
 
             public Wpf.Ui.Common.SymbolRegular PrimaryIcon => Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
-            public bool CanUninstall => IsInstalled && !IsBusy && !IsMocktail;
+            public bool CanUninstall => IsInstalled && !IsBusy;
             public bool CanPrimary => !IsBusy;
 
             public double Progress { get; private set; }
@@ -126,7 +126,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public string VerifyText { get; private set; } = "";
             public bool HasVerifyText => VerifyText.Length > 0;
-            public bool CanVerify => IsInstalled && !IsBusy && !IsMocktail;
+            public bool CanVerify => IsInstalled && !IsBusy;
 
             private CancellationTokenSource? _verifyCts;
 
@@ -165,6 +165,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 if (!IsInstalled || IsBusy)
                     return;
+                if (IsMocktail)
+                {
+                    if (await InstallMocktailAsync(forceReinstall: true).ConfigureAwait(true))
+                        SetVerifyText("Mocktail verified and repaired");
+                    return;
+                }
                 if (!_parent.TryBeginOperation())
                 {
                     Frontend.ShowMessageBox("Wait for the current operation to finish.", MessageBoxImage.Warning);
@@ -626,7 +632,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 catch { }
             }
 
-            private async Task<bool> InstallMocktailAsync()
+            private async Task<bool> InstallMocktailAsync(bool forceReinstall = false)
             {
                 if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
                 {
@@ -644,7 +650,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _parent.SelectedItem = this;
                 IsBusy = true;
                 Progress = 0;
-                StatusText = "Preparing...";
+                StatusText = forceReinstall ? "Repairing..." : "Preparing...";
                 ProgressDetail = StatusText;
                 RaiseAll();
                 bool ok = false;
@@ -665,7 +671,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     Voidstrap.Platform.RuntimeInstallation current = await host.MocktailRuntime.FindInstallationAsync().ConfigureAwait(true);
                     Voidstrap.Platform.OperationResult<string> prepared = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
                         host.Processes
-                    ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: false, report: status).ConfigureAwait(true);
+                    ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: forceReinstall, report: status).ConfigureAwait(true);
                     if (!prepared.Succeeded)
                     {
                         Frontend.ShowMessageBox(prepared.Failure?.Message ?? "Mocktail could not be updated.", MessageBoxImage.Error);
@@ -689,6 +695,83 @@ namespace Voidstrap.UI.ViewModels.Settings
                     Refresh();
                     if (ok)
                         App.Logger.WriteLine("DownloadsViewModel::InstallMocktail", Title + " is ready");
+                }
+            }
+
+            private async Task UninstallMocktailAsync()
+            {
+                if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+                {
+                    Frontend.ShowMessageBox($"Close {Title} before removing it.", MessageBoxImage.Warning);
+                    return;
+                }
+                if (
+                    Frontend.ShowMessageBox(
+                        $"Remove {Title}? You can reinstall it any time.",
+                        MessageBoxImage.Question,
+                        MessageBoxButton.YesNo,
+                        MessageBoxResult.No
+                    ) != MessageBoxResult.Yes
+                )
+                    return;
+                if (!_parent.TryBeginOperation())
+                {
+                    Frontend.ShowMessageBox("Wait for the current operation to finish.", MessageBoxImage.Warning);
+                    return;
+                }
+
+                IsBusy = true;
+                StatusText = "Removing";
+                ProgressDetail = StatusText;
+                RaiseAll();
+                try
+                {
+                    if (_mocktailFlatpak && Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost host)
+                    {
+                        if (
+                            Voidstrap.Platform.Linux.LinuxFlatpakHost.TryCreateCommand(
+                                host.Processes,
+                                ["uninstall", "-y", Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId],
+                                out Voidstrap.Platform.ProcessCommand command
+                            )
+                        )
+                        {
+                            Voidstrap.Platform.OperationResult<Voidstrap.Platform.ProcessExecution> result =
+                                await host.Processes.ExecuteAsync(command).ConfigureAwait(true);
+                            if (!result.Succeeded || result.Value is not { ExitCode: 0 })
+                            {
+                                Frontend.ShowMessageBox(
+                                    result.Failure?.Message
+                                        ?? result.Value?.StandardError?.Trim()
+                                        ?? "Mocktail Flatpak could not be removed.",
+                                    MessageBoxImage.Warning
+                                );
+                            }
+                        }
+                    }
+                    else
+                    {
+                        string managed = Voidstrap.Platform.Linux.LinuxMocktailInstaller.ManagedExecutablePath;
+                        if (File.Exists(managed))
+                            File.Delete(managed);
+                        if (!string.IsNullOrWhiteSpace(App.Settings.Prop.MocktailExecutablePath))
+                        {
+                            App.Settings.Prop.MocktailExecutablePath = string.Empty;
+                            App.Settings.Save();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger?.WriteLine("DownloadsViewModel::UninstallMocktail", "Could not remove Mocktail: " + ex.Message);
+                    Frontend.ShowMessageBox("Mocktail could not be removed: " + ex.Message, MessageBoxImage.Warning);
+                }
+                finally
+                {
+                    IsBusy = false;
+                    ProgressDetail = "";
+                    _parent.EndOperation();
+                    Refresh();
                 }
             }
 
@@ -772,8 +855,13 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private async Task UninstallAsync()
             {
-                if (!IsInstalled || IsBusy || IsMocktail)
+                if (!IsInstalled || IsBusy)
                     return;
+                if (IsMocktail)
+                {
+                    await UninstallMocktailAsync().ConfigureAwait(true);
+                    return;
+                }
                 if (IsRosemary)
                 {
                     if (

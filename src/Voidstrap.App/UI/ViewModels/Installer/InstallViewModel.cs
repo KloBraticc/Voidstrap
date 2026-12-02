@@ -84,33 +84,62 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
 
     public bool RosemaryAvailable => Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost;
 
+    public bool MocktailAvailable => Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost;
+
     public Visibility RosemaryVisibility =>
+        (RosemaryAvailable || MocktailAvailable) && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility RosemaryOptionVisibility =>
         RosemaryAvailable && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
 
-    private bool _useRosemary = Voidstrap.Utility.Platform.IsFreeBSD;
+    public Visibility MocktailOptionVisibility =>
+        MocktailAvailable && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
+
+    private string _selectedLinuxRuntime = Voidstrap.Utility.Platform.IsFreeBSD
+        ? Voidstrap.Utility.LinuxRuntimeChoice.Rosemary
+        : Voidstrap.Utility.LinuxRuntimeChoice.Sober;
 
     public bool UseSober
     {
-        get => !_useRosemary;
+        get => _selectedLinuxRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober;
         set
         {
             if (value)
-                UseRosemary = false;
+                SetSelectedLinuxRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Sober);
+        }
+    }
+
+    public bool UseMocktail
+    {
+        get => _selectedLinuxRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+        set
+        {
+            if (value && MocktailAvailable)
+                SetSelectedLinuxRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Mocktail);
         }
     }
 
     public bool UseRosemary
     {
-        get => _useRosemary;
+        get => _selectedLinuxRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Rosemary;
         set
         {
-            bool chosen = Voidstrap.Utility.Platform.IsFreeBSD || value && RosemaryAvailable;
-            if (_useRosemary == chosen)
-                return;
-            _useRosemary = chosen;
-            OnPropertyChanged(nameof(UseRosemary));
-            OnPropertyChanged(nameof(UseSober));
+            if (value && RosemaryAvailable)
+                SetSelectedLinuxRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Rosemary);
+            else if (!value && _selectedLinuxRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Rosemary && !Voidstrap.Utility.Platform.IsFreeBSD)
+                SetSelectedLinuxRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Sober);
         }
+    }
+
+    private void SetSelectedLinuxRuntime(string runtime)
+    {
+        string chosen = Voidstrap.Utility.Platform.IsFreeBSD ? Voidstrap.Utility.LinuxRuntimeChoice.Rosemary : runtime;
+        if (_selectedLinuxRuntime == chosen)
+            return;
+        _selectedLinuxRuntime = chosen;
+        OnPropertyChanged(nameof(UseSober));
+        OnPropertyChanged(nameof(UseMocktail));
+        OnPropertyChanged(nameof(UseRosemary));
     }
 
     public bool CreateDesktopShortcuts
@@ -206,13 +235,59 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            Voidstrap.Utility.LinuxRuntimeChoice.SelectDefaults(UseRosemary);
+            Voidstrap.Utility.LinuxRuntimeChoice.SelectDefaults(_selectedLinuxRuntime);
             App.Logger.WriteLine(
                 "InstallViewModel::DoInstall",
-                UseRosemary ? "Roblox runs through Rosemary" : "Roblox runs through Sober and Vinegar"
+                UseRosemary ? "Roblox runs through Rosemary"
+                : UseMocktail ? "Roblox runs through Mocktail and Vinegar"
+                : "Roblox runs through Sober and Vinegar"
             );
         }
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && UseRosemary)
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && UseMocktail)
+        {
+            SoberInstallStatus = "Installing Mocktail";
+            using System.Threading.CancellationTokenSource cancellation = new();
+            _soberCancellation = cancellation;
+            Action<string> status = message =>
+            {
+                System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() => SoberInstallStatus = message));
+                report?.Invoke(message);
+            };
+            try
+            {
+                Voidstrap.Core.SystemProcessService processes = new();
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider provider = new(processes);
+                Voidstrap.Platform.RuntimeInstallation current = await provider.FindInstallationAsync(cancellation.Token);
+                Voidstrap.Platform.OperationResult<string> result = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
+                    processes
+                ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: false, report: status, cancellationToken: cancellation.Token);
+                App.Logger.WriteLine(
+                    "InstallViewModel::DoInstall",
+                    result.Succeeded ? (result.Value ?? "Mocktail installed") : (result.Failure?.Message ?? "Mocktail could not be installed")
+                );
+                if (!result.Succeeded)
+                    Frontend.ShowMessageBox(
+                        result.Failure?.Message ?? "Mocktail could not be installed",
+                        MessageBoxImage.Error,
+                        MessageBoxButton.OK
+                    );
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+                App.Logger.WriteLine("InstallViewModel::DoInstall", "The Mocktail install was cancelled");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("InstallViewModel::DoInstall", ex);
+                Frontend.ShowMessageBox("Mocktail could not be installed: " + ex.Message, MessageBoxImage.Error, MessageBoxButton.OK);
+            }
+            finally
+            {
+                _soberCancellation = null;
+            }
+        }
+        else if (Voidstrap.Utility.Platform.UsesLinuxHost && UseRosemary)
         {
             using System.Threading.CancellationTokenSource cancellation = new();
             _soberCancellation = cancellation;

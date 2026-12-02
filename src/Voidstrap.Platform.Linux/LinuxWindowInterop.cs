@@ -383,7 +383,7 @@ public static partial class LinuxWindowInterop
 		int processId = GetWindowProcessId(display, window);
 		if (XGetWindowAttributes(display, window, out XWindowAttributes attributes) == 0
 			|| attributes.MapState != IsViewable
-			|| processId == Environment.ProcessId && !(LinuxFlatpakHost.IsSandboxed && IsSoberWindow(display, window))
+			|| processId == Environment.ProcessId && !(LinuxFlatpakHost.IsSandboxed && (IsSoberWindow(display, window) || IsMocktailWindow(display, window)))
 			|| !IsRuntimeWindow(display, window)
 			|| !TryGetGeometry(display, window, out int left, out int top, out int width, out int height))
 			return false;
@@ -402,7 +402,7 @@ public static partial class LinuxWindowInterop
 	private static long ScoreRuntimeWindow(nint display, LinuxWindowGeometry geometry)
 	{
 		long score = Math.Min((long)geometry.Width * geometry.Height, 999_999_999L);
-		if (IsSoberWindow(display, geometry.Window))
+		if (IsSoberWindow(display, geometry.Window) || IsMocktailWindow(display, geometry.Window))
 			score += 4_000_000_000_000L;
 		else if (TryGetClassHint(display, geometry.Window, out string name, out string className))
 		{
@@ -524,6 +524,22 @@ public static partial class LinuxWindowInterop
 			&& !title.Contains("Roblox", StringComparison.OrdinalIgnoreCase))
 			return false;
 		return IsSoberWindowProcess(display, window);
+	}
+
+	private static bool IsMocktailWindow(nint display, nint window)
+	{
+		bool hasClass = TryGetClassHint(display, window, out string name, out string className);
+		string title = GetWindowTitle(display, window);
+		if (hasClass && IsStudioOrVinegarWindow(name, className, title))
+			return false;
+		if (hasClass
+			&& (name.Contains("mocktail", StringComparison.OrdinalIgnoreCase)
+				|| className.Contains("mocktail", StringComparison.OrdinalIgnoreCase)))
+			return true;
+		if (!title.Contains("Mocktail", StringComparison.OrdinalIgnoreCase)
+			&& !title.Contains("Roblox", StringComparison.OrdinalIgnoreCase))
+			return false;
+		return IsMocktailWindowProcess(display, window);
 	}
 
 	public static nint GetFocusedTopLevelWindow()
@@ -3877,9 +3893,10 @@ public static partial class LinuxWindowInterop
 		if (windowTitle.EndsWith("Roblox Studio", StringComparison.OrdinalIgnoreCase))
 			return false;
 		if (!windowTitle.Contains("Roblox", StringComparison.OrdinalIgnoreCase)
-			&& !windowTitle.Contains("Sober", StringComparison.OrdinalIgnoreCase))
+			&& !windowTitle.Contains("Sober", StringComparison.OrdinalIgnoreCase)
+			&& !windowTitle.Contains("Mocktail", StringComparison.OrdinalIgnoreCase))
 			return false;
-		return IsSoberWindowProcess(display, window);
+		return IsSoberWindowProcess(display, window) || IsMocktailWindowProcess(display, window);
 	}
 
 	private static bool IsSoberWindowProcess(nint display, nint window)
@@ -3888,6 +3905,14 @@ public static partial class LinuxWindowInterop
 		if (IsSoberProcessIdentity(processId))
 			return true;
 		return IsNestedCompositorWindow(display, window) && IsSoberSandboxProcessId(processId);
+	}
+
+	private static bool IsMocktailWindowProcess(nint display, nint window)
+	{
+		int processId = GetWindowProcessId(display, window);
+		if (IsMocktailProcessIdentity(processId))
+			return true;
+		return IsSoberSandboxProcessId(processId);
 	}
 
 	private static bool IsNestedCompositorWindow(nint display, nint window)
@@ -3934,7 +3959,8 @@ public static partial class LinuxWindowInterop
 			try
 			{
 				string cgroup = File.ReadAllText(Path.Combine(directory, "cgroup"));
-				if (!cgroup.Contains("org.vinegarhq.Sober", StringComparison.OrdinalIgnoreCase))
+				if (!cgroup.Contains("org.vinegarhq.Sober", StringComparison.OrdinalIgnoreCase)
+					&& !cgroup.Contains("space.bigrat.mocktail", StringComparison.OrdinalIgnoreCase))
 					continue;
 				int nested = ReadInnermostProcessId(Path.Combine(directory, "status"));
 				if (nested > 0)
@@ -4015,6 +4041,58 @@ public static partial class LinuxWindowInterop
 		return string.Equals(name, "sober", StringComparison.OrdinalIgnoreCase)
 			|| string.Equals(name, "org.vinegarhq.Sober", StringComparison.OrdinalIgnoreCase)
 			|| string.Equals(Path.GetFileNameWithoutExtension(name), "sober", StringComparison.OrdinalIgnoreCase);
+	}
+
+	private static bool IsMocktailProcessIdentity(int processId)
+	{
+		if (processId <= 0)
+			return false;
+		if (IsMocktailExecutableName(UnixSystem.ProcessName(processId)?.Trim()))
+			return true;
+		if (IsMocktailExecutableName(Path.GetFileName(UnixSystem.ExecutablePath(processId))))
+			return true;
+		string? commandLine = UnixSystem.CommandLine(processId);
+		if (commandLine != null)
+		{
+			int separator = commandLine.IndexOf(' ');
+			string executable = separator >= 0 ? commandLine[..separator] : commandLine;
+			if (IsMocktailExecutableName(Path.GetFileName(executable)))
+				return true;
+		}
+		if (!OperatingSystem.IsLinux())
+			return false;
+		string processDirectory = "/proc/" + processId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+		try
+		{
+			string environment = File.ReadAllText(Path.Combine(processDirectory, "environ"));
+			if (environment.Split('\0', StringSplitOptions.RemoveEmptyEntries)
+				.Any(value => string.Equals(value, "FLATPAK_ID=space.bigrat.mocktail", StringComparison.OrdinalIgnoreCase)))
+				return true;
+		}
+		catch (Exception)
+		{
+		}
+		try
+		{
+			string cgroup = File.ReadAllText(Path.Combine(processDirectory, "cgroup"));
+			return cgroup.Contains("space.bigrat.mocktail", StringComparison.OrdinalIgnoreCase);
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	private static bool IsMocktailExecutableName(string? value)
+	{
+		if (string.IsNullOrWhiteSpace(value))
+			return false;
+		string name = Path.GetFileName(value.Trim());
+		if (name.EndsWith(" (deleted)", StringComparison.Ordinal))
+			name = name[..^10];
+		return string.Equals(name, "mocktail", StringComparison.OrdinalIgnoreCase)
+			|| string.Equals(name, "space.bigrat.mocktail", StringComparison.OrdinalIgnoreCase)
+			|| string.Equals(Path.GetFileNameWithoutExtension(name), "mocktail", StringComparison.OrdinalIgnoreCase);
 	}
 
 	private static bool TryGetGeometry(nint display, nint window, out int left, out int top, out int width, out int height)

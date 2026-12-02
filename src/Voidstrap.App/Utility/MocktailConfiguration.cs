@@ -117,6 +117,159 @@ internal static class MocktailConfiguration
 		await WritePrivateFileAsync(path, Encoding.UTF8.GetBytes(contents), cancellationToken).ConfigureAwait(false);
 	}
 
+	private static readonly HashSet<string> MocktailPerformancePolicyKeys = new(StringComparer.Ordinal)
+	{
+		"FIntTaskSchedulerThreadMin",
+		"FIntTaskSchedulerAsyncTasksMinimumThreadCount",
+		"FIntTaskSchedulerAutoThreadLimit",
+		"DFIntSimMidPhaseContactPipelineBatchSize",
+		"FIntSmoothClusterTaskQueueMaxParallelTasks",
+		"FIntOcclusionWorkerThreadCount",
+		"FFlagMovePrerenderV2",
+		"FFlagGcInParallelWithRenderPrepare3",
+		"FIntRenderTextureMipBias",
+		"FFlagSimRuntimeContentTranscodeBlockingCall",
+		"FFlagRenderEnableLowEndLOD",
+		"FIntTerrainArraySliceSize",
+		"FFlagRenderFixParticlesCulling",
+		"FFlagLuauIncrementalGC",
+		"FIntLuauGcStepMultiplier",
+		"FIntLuauGcGoalRatio",
+		"FIntAssetProviderThreads",
+		"FFlagUITextureCompressionDesktop",
+		"FFlagTCTextureCompressionDesktop",
+		"FFlagUITextureUncompressed",
+		"FFlagMeshCompression",
+		"FFlagPhysicsMeshCompression",
+		"FFlagSupportMeshLOD",
+		"FFlagMeshLOD",
+		"FFlagMeshLodApplyGeomMeshOptimizer",
+		"FFlagAdaptiveMeshCacheSizeForAndroid",
+		"FIntDefaultMeshCacheSizeMB",
+		"FIntRenderMeshOrphanBudgetMB",
+		"FIntTerrainGpuMeshMemoryTargetMib",
+		"FIntAvatarMeshMemoryMax",
+		"FIntSmoothTerrainPhysicsCacheSize",
+		"FIntRenderTextureTotalBudgetMB",
+		"FIntRenderTextureOrphanBudgetMB",
+		"FFlagDebugTerrainVTCompressedTextures",
+		"FFlagStreamingObserverMemoryOptimization",
+		"FIntNetworkStreamingGCMaxMicroSecondLimit",
+		"FFlagfeatureFastClusterCacheEnabled",
+		"FFlagEnableMultiVETextureManagerSharing",
+		"FFlagVulkanCompressedTextureAliasing",
+		"FFlagCSGPublishDedupSolidMesh",
+		"FFlagDeduplicateLodRemovalRegions",
+		"FFlagCurlUsePools",
+		"FIntRenderTextureCompositorBudget",
+		"FIntTextureCompositorActiveJobs",
+		"FIntTextureCompositorLowResFactor",
+		"FIntTextureCompositorMeshCache",
+		"FFlagContentProviderMmapAssets",
+		"FIntAssetProviderAssetCacheReadThreadCount",
+		"FIntAssetProviderAssetCacheWriteThreadCount",
+		"FIntInitialAudioAssetCacheSize",
+		"FIntAvatarTextureMemoryMax",
+		"FFlagEnableSLIMAvatars",
+		"FFlagEnableSlimAvatarsDefaultEnabled",
+		"FFlagLayeredClothingCacheOptimizations",
+		"FFlagLuauStartupGcSuppression",
+		"FIntLuauGcStepMul",
+		"FIntLuauGcGoalCore",
+		"FIntLuauGcStartupWorkingSetMb",
+		"FIntLuaGcMaxKb",
+		"FIntTaskSchedulerMaxTempArenaSizeBytes",
+		"FFlagLocalStorageArenaOptimization",
+		"FIntProjectedMaxBytesUsedForSoundsMB",
+		"FIntAudioMetadataCacheSizeKB",
+		"FIntDefaultAudioDecodeBufferSizeMs",
+		"FIntMaxAudibleSoundChannels"
+	};
+
+	public static async Task PrepareLaunchAsync(bool flatpak, CancellationToken cancellationToken = default)
+	{
+		await FlushPendingSaveAsync(cancellationToken).ConfigureAwait(false);
+		ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);
+
+		string text = File.Exists(location.YamlPath)
+			? await File.ReadAllTextAsync(location.YamlPath, cancellationToken).ConfigureAwait(false)
+			: ReadExampleConfiguration();
+		MocktailYaml yaml = new(text);
+		bool changed = !File.Exists(location.YamlPath);
+
+		if (!string.Equals(yaml.Get("integrations.discord_rpc.enabled"), "false", StringComparison.OrdinalIgnoreCase))
+		{
+			yaml.Set("integrations.discord_rpc.enabled", "false");
+			changed = true;
+			App.Logger?.WriteLine("MocktailConfiguration", "Disabled Mocktail Discord rich presence");
+		}
+
+		if (VirtualMachineProfile.ShouldForceSafeGraphics)
+		{
+			if (!string.Equals(yaml.Get("graphics.backend"), "opengl", StringComparison.OrdinalIgnoreCase))
+			{
+				yaml.Set("graphics.backend", "opengl");
+				changed = true;
+			}
+		}
+		else if (SoberConfigurationMapper.RequiresNativeHomepageShader(App.Settings.Prop))
+		{
+			if (!string.Equals(yaml.Get("graphics.backend"), "direct-vulkan", StringComparison.OrdinalIgnoreCase))
+			{
+				yaml.Set("graphics.backend", "direct-vulkan");
+				changed = true;
+			}
+		}
+
+		if (MocktailPerformanceEngine.IsEnabled(App.Settings.Prop))
+		{
+			changed |= SetYamlIfDifferent(yaml, "performance.multithreaded_rendering", "false");
+			changed |= SetYamlIfDifferent(yaml, "performance.physics_worker_mode", "auto");
+			changed |= SetYamlIfDifferent(yaml, "performance.memory_limit_mb", "0");
+			if (App.Settings.Prop.MocktailHighPerformancePowerBoost)
+				changed |= SetYamlIfDifferent(yaml, "performance.gamemode", "on");
+			if (App.Settings.Prop.MocktailHighPerformanceLowLatency)
+			{
+				changed |= SetYamlIfDifferent(yaml, "graphics.vsync", "off");
+				changed |= SetYamlIfDifferent(yaml, "graphics.present_mode", "mailbox");
+			}
+			Dictionary<string, string> perfEnv = MocktailPerformanceEngine.BuildLaunchEnvironment(flatpak);
+			LinuxMocktailRuntimeProvider.PerformanceEnvironment = perfEnv;
+			App.Logger?.WriteLine(
+				"MocktailConfiguration",
+				"Mocktail High Performance Engine enabled with zero quality loss (" + perfEnv.Count + " driver environment variables)"
+			);
+		}
+		else
+		{
+			LinuxMocktailRuntimeProvider.PerformanceEnvironment = new Dictionary<string, string>();
+		}
+
+		if (changed)
+			await SaveConfigurationAsync(location.YamlPath, yaml.ToString(), cancellationToken).ConfigureAwait(false);
+
+		try
+		{
+			await SyncFastFlagsAsync(cancellationToken, yaml).ConfigureAwait(false);
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			App.Logger?.WriteLine("MocktailConfiguration", "Mocktail FastFlags could not be synchronized: " + ex.Message);
+		}
+	}
+
+	private static bool SetYamlIfDifferent(MocktailYaml yaml, string path, string value)
+	{
+		if (string.Equals(yaml.Get(path), value, StringComparison.OrdinalIgnoreCase))
+			return false;
+		yaml.Set(path, value);
+		return true;
+	}
+
 	public static async Task DisableDiscordRpcAsync(CancellationToken cancellationToken = default)
 	{
 		ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);
@@ -133,15 +286,45 @@ internal static class MocktailConfiguration
 		App.Logger?.WriteLine("MocktailConfiguration", "Disabled Mocktail Discord rich presence");
 	}
 
-	public static async Task SyncFastFlagsAsync(CancellationToken cancellationToken = default)
+	public static async Task SyncFastFlagsAsync(CancellationToken cancellationToken = default, MocktailYaml? currentYaml = null)
 	{
 		ConfigLocation location = await ResolveAsync(cancellationToken).ConfigureAwait(false);
-		bool apply = App.Settings.Prop.UseFastFlagManager
+		MocktailYaml? yaml = currentYaml;
+		if (yaml is null && File.Exists(location.YamlPath))
+		{
+			try
+			{
+				yaml = new MocktailYaml(await File.ReadAllTextAsync(location.YamlPath, cancellationToken).ConfigureAwait(false));
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		Dictionary<string, string> activeFlags = new(StringComparer.Ordinal);
+		if (MocktailPerformanceEngine.IsEnabled(App.Settings.Prop))
+		{
+			foreach ((string key, string value) in MocktailPerformanceEngine.BuildZeroQualityLossFastFlags())
+				activeFlags[key] = value;
+		}
+
+		bool applyUserFlags = App.Settings.Prop.UseFastFlagManager
 			&& App.Settings.Prop.FastFlagApplyTarget is ModApplyTarget.Both or ModApplyTarget.Player;
-		Dictionary<string, string> activeFlags = apply
-			? App.FastFlags.Prop.Where(pair => !string.IsNullOrWhiteSpace(pair.Key))
-				.ToDictionary(pair => pair.Key, pair => pair.Value?.ToString() ?? string.Empty, StringComparer.Ordinal)
-			: new Dictionary<string, string>(StringComparer.Ordinal);
+		if (applyUserFlags)
+		{
+			foreach (KeyValuePair<string, object> pair in App.FastFlags.Prop)
+			{
+				if (!LinuxRuntimeConfiguration.IsSafeFastFlagName(pair.Key) || LinuxRuntimeConfiguration.IsRendererSelectionFlag(pair.Key))
+					continue;
+				string? normalized = NormalizeFastFlagValue(pair.Value);
+				if (normalized is null)
+					continue;
+				activeFlags[pair.Key] = normalized;
+			}
+		}
+
+		StripConflictingPolicyFlags(activeFlags, yaml);
+
 		string managedPath = Path.Combine(location.Root, "voidstrap-fastflags.json");
 		HashSet<string> previouslyManaged = ReadManagedKeys(managedPath);
 		if (activeFlags.Count == 0 && previouslyManaged.Count == 0)
@@ -168,6 +351,66 @@ internal static class MocktailConfiguration
 		byte[] state = JsonSerializer.SerializeToUtf8Bytes(activeFlags.Keys.Order(StringComparer.Ordinal), JsonOptions);
 		await WritePrivateFileAsync(managedPath, state, cancellationToken).ConfigureAwait(false);
 		App.Logger?.WriteLine("MocktailConfiguration", $"Synchronized {activeFlags.Count} Voidstrap FastFlags to Mocktail");
+	}
+
+	private static void StripConflictingPolicyFlags(Dictionary<string, string> flags, MocktailYaml? yaml)
+	{
+		if (flags.TryGetValue("FFlagGameBasicSettingsFramerateCap5", out string? capFlag)
+			&& !string.Equals(capFlag, "True", StringComparison.Ordinal))
+			flags.Remove("FFlagGameBasicSettingsFramerateCap5");
+
+		string frameRateLimit = (yaml?.Get("graphics.frame_rate_limit") ?? "-1").Trim();
+		bool managesTargetFps = string.Equals(frameRateLimit, "unlimited", StringComparison.OrdinalIgnoreCase)
+			|| (int.TryParse(frameRateLimit, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int fps) && fps > 0);
+		if (managesTargetFps)
+			flags.Remove("DFIntTaskSchedulerTargetFps");
+
+		bool mtRendering = string.Equals(yaml?.Get("performance.multithreaded_rendering"), "true", StringComparison.OrdinalIgnoreCase);
+		string physicsMode = (yaml?.Get("performance.physics_worker_mode") ?? "throughput").Trim().ToLowerInvariant();
+		if (physicsMode == "latency")
+		{
+			flags.Remove("DFIntSimMidPhaseContactPipelineBatchSize");
+		}
+		else if (mtRendering || physicsMode == "throughput")
+		{
+			int stripped = 0;
+			foreach (string key in MocktailPerformancePolicyKeys)
+			{
+				if (flags.Remove(key))
+					stripped++;
+			}
+			if (stripped > 0)
+			{
+				App.Logger?.WriteLine(
+					"MocktailConfiguration",
+					"Skipped " + stripped + " FastFlag(s) managed by Mocktail built in performance policy to prevent launch conflicts"
+				);
+			}
+		}
+	}
+
+	private static string? NormalizeFastFlagValue(object? value)
+	{
+		if (value is null)
+			return null;
+		if (value is JsonElement element)
+		{
+			return element.ValueKind switch
+			{
+				JsonValueKind.True => "True",
+				JsonValueKind.False => "False",
+				JsonValueKind.String => element.GetString(),
+				JsonValueKind.Number when element.TryGetInt64(out long number) => number.ToString(System.Globalization.CultureInfo.InvariantCulture),
+				_ => null
+			};
+		}
+		return value switch
+		{
+			bool b => b ? "True" : "False",
+			string s => s,
+			sbyte or byte or short or ushort or int or uint or long or ulong => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture),
+			_ => null
+		};
 	}
 
 	private static HashSet<string> ReadManagedKeys(string path)

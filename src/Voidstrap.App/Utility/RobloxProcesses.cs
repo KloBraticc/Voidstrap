@@ -6,7 +6,7 @@ namespace Voidstrap.Utility;
 
 internal static class RobloxProcesses
 {
-    private static readonly string[] SoberNames = ["sober", "Sober", "org.vinegarhq.Sober"];
+    private static readonly string[] LinuxPlayerNames = ["sober", "Sober", "org.vinegarhq.Sober", "mocktail", "Mocktail", "space.bigrat.mocktail"];
 
     public static List<Process> Player()
     {
@@ -18,8 +18,25 @@ internal static class RobloxProcesses
             all.ForEach(process => process.Dispose());
             return [];
         }
-        IEnumerable<string> names = Platform.UsesLinuxHost ? SoberNames.Append(Platform.RobloxPlayerProcessName) : [Platform.RobloxPlayerProcessName];
-        return names.SelectMany(Process.GetProcessesByName).ToList();
+        IEnumerable<string> names = Platform.UsesLinuxHost ? LinuxPlayerNames.Append(Platform.RobloxPlayerProcessName) : [Platform.RobloxPlayerProcessName];
+        List<Process> list = names.SelectMany(Process.GetProcessesByName).ToList();
+        if (Platform.UsesLinuxHost)
+        {
+            HashSet<int> seen = new(list.Select(static p => p.Id));
+            foreach (int pid in Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.GetMocktailProcessIds())
+            {
+                if (!seen.Add(pid))
+                    continue;
+                try
+                {
+                    list.Add(Process.GetProcessById(pid));
+                }
+                catch
+                {
+                }
+            }
+        }
+        return list;
     }
 
     public static List<Process> Studio() => Process.GetProcessesByName(Platform.RobloxStudioProcessName).ToList();

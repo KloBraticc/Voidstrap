@@ -24,7 +24,7 @@ internal static class SupportBundle
 
     private const string CrashFileName = "Crash records.txt";
 
-    private static readonly string[] CrashKeywords = ["Voidstrap", "Roblox", "rishade", "sober"];
+    private static readonly string[] CrashKeywords = ["Voidstrap", "Roblox", "rishade", "sober", "mocktail", "rosemary", "vinegar"];
 
     private sealed record CrashRecords(string Text, int Count);
 

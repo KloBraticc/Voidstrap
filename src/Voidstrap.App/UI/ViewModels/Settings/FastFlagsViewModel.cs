@@ -618,13 +618,18 @@ public class FastFlagsViewModel : NotifyPropertyChangedViewModel
             if (pixels is null)
             {
                 _waterPreviewFrames = null;
+                bool linuxMocktail = Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail;
+                string linuxRuntimeName = linuxMocktail ? "Mocktail" : "Sober";
+                bool linuxRuntimeRunning = linuxMocktail
+                    ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                    : Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow();
                 _waterPreviewStatus =
                     style == 5 ? "Choose images to see a preview"
                     : Voidstrap.Utility.Platform.UsesLinuxHost
                         ? (
-                            Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
-                                ? "Close Roblox to load the water preview, Sober's files are read while it is closed"
-                                : "The Sober water textures could not be read. Make sure Sober has downloaded Roblox, then try again"
+                            linuxRuntimeRunning
+                                ? "Close Roblox to load the water preview, " + linuxRuntimeName + " files are read while it is closed"
+                                : "The " + linuxRuntimeName + " water textures could not be read. Make sure " + linuxRuntimeName + " has downloaded Roblox, then try again"
                         )
                     : "The Roblox water textures could not be read. Start Roblox once and try again";
             }

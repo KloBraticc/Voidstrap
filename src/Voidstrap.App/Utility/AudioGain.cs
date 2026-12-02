@@ -368,6 +368,18 @@ public static class AudioGain
                     .. ffmpegArguments,
                 ])
         );
+        yield return (
+            "the Mocktail runtime ffmpeg",
+            () =>
+                Voidstrap.Platform.Linux.LinuxFlatpakHost.Start([
+                    "run",
+                    "--command=ffmpeg",
+                    "--unshare=network",
+                    "--filesystem=" + work,
+                    Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId,
+                    .. ffmpegArguments,
+                ])
+        );
         string? gstreamer = processes.FindExecutable("gst-launch-1.0");
         if (gstreamer != null)
             yield return (

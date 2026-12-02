@@ -1155,7 +1155,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (value)
             {
                 string message = Voidstrap.Utility.Platform.UsesLinuxHost
-                    ? "Sober dark mode is required. Voidstrap will use X11 or XWayland the next time Sober launches."
+                    ? "Roblox dark mode is required. Voidstrap will use X11 or XWayland the next time Roblox launches."
                     : "Roblox light mode is not supported. Make sure Roblox dark mode is selected.";
                 Frontend.ShowMessageBox(message, MessageBoxImage.Warning);
             }

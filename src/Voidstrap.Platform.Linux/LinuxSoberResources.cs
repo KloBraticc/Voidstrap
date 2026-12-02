@@ -10,6 +10,7 @@ public readonly record struct LinuxSoberScope(string Unit, string CgroupDirector
 public static partial class LinuxSoberResources
 {
 	private const string SoberScopePrefix = "app-flatpak-org.vinegarhq.Sober";
+	private const string MocktailScopePrefix = "app-flatpak-space.bigrat.mocktail";
 	private const string CgroupRoot = "/sys/fs/cgroup";
 	private const int CpuSetBytes = 128;
 	private const int CommandTimeoutMilliseconds = 5000;
@@ -37,20 +38,31 @@ public static partial class LinuxSoberResources
 			? HostSupport.Value
 			: File.Exists(Path.Combine(CgroupRoot, "cgroup.controllers")) && !string.IsNullOrWhiteSpace(Systemctl.Value));
 
+	private static bool IsManagedScopeUnit(string unit) =>
+		(unit.StartsWith(SoberScopePrefix, StringComparison.Ordinal) || unit.StartsWith(MocktailScopePrefix, StringComparison.Ordinal))
+		&& unit.EndsWith(".scope", StringComparison.Ordinal);
+
+	public static IReadOnlyList<int> GetAllManagedProcessIds()
+	{
+		HashSet<int> processIds = new(LinuxSoberProcessProbe.GetSandboxProcessIds());
+		foreach (int mocktailPid in LinuxMocktailRuntimeProvider.GetMocktailProcessIds())
+			processIds.Add(mocktailPid);
+		return [.. processIds];
+	}
+
 	public static bool TryGetScope(out LinuxSoberScope scope)
 	{
 		if (LinuxFlatpakHost.IsSandboxed)
 			return TryGetHostScope(out scope);
 
 		scope = default;
-		foreach (int processId in LinuxSoberProcessProbe.GetSandboxProcessIds())
+		foreach (int processId in GetAllManagedProcessIds())
 		{
 			string? path = ReadUnifiedCgroupPath(processId);
 			if (path is null)
 				continue;
 			string unit = Path.GetFileName(path);
-			if (!unit.StartsWith(SoberScopePrefix, StringComparison.Ordinal)
-				|| !unit.EndsWith(".scope", StringComparison.Ordinal))
+			if (!IsManagedScopeUnit(unit))
 				continue;
 			scope = new LinuxSoberScope(unit, CgroupRoot + path);
 			return Directory.Exists(scope.CgroupDirectory);
@@ -72,13 +84,13 @@ public static partial class LinuxSoberResources
 			_hostScopeCheckedAt = now;
 			_hostScope = null;
 			scope = default;
-			if (!RunHost(["systemctl", "--user", "list-units", "--type=scope", "--state=running", "--plain", "--no-legend", "--no-pager", SoberScopePrefix + "*"], out string units))
+			if (!RunHost(["systemctl", "--user", "list-units", "--type=scope", "--state=running", "--plain", "--no-legend", "--no-pager", SoberScopePrefix + "*", MocktailScopePrefix + "*"], out string units))
 				return false;
 
 			foreach (string line in units.Split('\n'))
 			{
 				string unit = line.Trim().Split(' ', 2)[0];
-				if (!unit.StartsWith(SoberScopePrefix, StringComparison.Ordinal) || !unit.EndsWith(".scope", StringComparison.Ordinal))
+				if (!IsManagedScopeUnit(unit))
 					continue;
 				if (!RunHost(["systemctl", "--user", "show", "--property=ControlGroup", "--value", unit], out string group))
 					continue;
@@ -150,7 +162,30 @@ public static partial class LinuxSoberResources
 	public static IReadOnlyList<int> GetProcessIds(LinuxSoberScope scope)
 	{
 		if (!LinuxFlatpakHost.IsSandboxed)
-			return LinuxSoberProcessProbe.GetSandboxProcessIds();
+		{
+			if (!string.IsNullOrWhiteSpace(scope.CgroupDirectory))
+			{
+				try
+				{
+					string procsFile = Path.Combine(scope.CgroupDirectory, "cgroup.procs");
+					if (File.Exists(procsFile))
+					{
+						List<int> scoped = [];
+						foreach (string line in File.ReadLines(procsFile))
+						{
+							if (int.TryParse(line.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int pid))
+								scoped.Add(pid);
+						}
+						if (scoped.Count > 0)
+							return scoped;
+					}
+				}
+				catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+				{
+				}
+			}
+			return GetAllManagedProcessIds();
+		}
 
 		List<int> processIds = [];
 		if (RunHost(["cat", Path.Combine(scope.CgroupDirectory, "cgroup.procs")], out string output))
@@ -162,6 +197,50 @@ public static partial class LinuxSoberResources
 			}
 		}
 		return processIds;
+	}
+
+	public static bool TrySetBestEffortIoPriority(IReadOnlyList<int> processIds, int priority = 0)
+	{
+		if (!HostSystem.UsesLinuxHost || processIds.Count == 0)
+			return false;
+		int clamped = Math.Clamp(priority, 0, 7);
+		bool applied = false;
+		foreach (int pid in processIds)
+		{
+			if (pid <= 0)
+				continue;
+			string[] args = ["-c", "2", "-n", clamped.ToString(CultureInfo.InvariantCulture), "-p", pid.ToString(CultureInfo.InvariantCulture)];
+			if (LinuxFlatpakHost.IsSandboxed)
+			{
+				if (RunHost(["ionice", .. args], out _, 1500))
+					applied = true;
+			}
+			else
+			{
+				try
+				{
+					string? ionice = new Voidstrap.Core.SystemProcessService().FindExecutable("ionice");
+					if (string.IsNullOrWhiteSpace(ionice))
+						return false;
+					ProcessStartInfo startInfo = new(ionice)
+					{
+						UseShellExecute = false,
+						CreateNoWindow = true,
+						RedirectStandardOutput = true,
+						RedirectStandardError = true
+					};
+					foreach (string arg in args)
+						startInfo.ArgumentList.Add(arg);
+					using Process? process = Process.Start(startInfo);
+					if (process is not null && process.WaitForExit(1500) && process.ExitCode == 0)
+						applied = true;
+				}
+				catch (Exception)
+				{
+				}
+			}
+		}
+		return applied;
 	}
 
 	private static string FormatMask(byte[] mask)

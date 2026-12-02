@@ -14,7 +14,10 @@ internal static class LinuxEffectMapper
     static LinuxEffectMapper()
     {
         if (Platform.UsesLinuxHost)
+        {
             LinuxSoberRuntimeProvider.EffectLayersDisabled += OnEffectLayersDisabled;
+            LinuxMocktailRuntimeProvider.EffectLayersDisabled += OnEffectLayersDisabled;
+        }
     }
 
     private static void OnEffectLayersDisabled()

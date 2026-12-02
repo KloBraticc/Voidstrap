@@ -138,6 +138,13 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
+                Voidstrap.Enums.LaunchMode mode = SelectedLaunchModeIndex == 1
+                    ? Voidstrap.Enums.LaunchMode.Studio
+                    : Voidstrap.Enums.LaunchMode.Player;
+                if (Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode))
+                    return "Rosemary";
+                if (Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode))
+                    return "Mocktail";
                 return SelectedLaunchModeIndex == 1 ? "Vinegar" : "Sober";
             }
             string code = SelectedLaunchClient;

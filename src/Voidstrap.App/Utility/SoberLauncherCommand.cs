@@ -14,59 +14,83 @@ internal static class SoberLauncherCommand
 {
     private const string LogIdent = "SoberLauncherCommand";
 
-    public static async Task<LinuxSoberLauncher> ResolveAsync(string? text, CancellationToken token)
+    public static Task<LinuxSoberLauncher> ResolveAsync(string? text, CancellationToken token)
     {
+        return ResolveAsync(text, flatpak: true, flatpakAppId: null, token);
+    }
+
+    public static async Task<LinuxSoberLauncher> ResolveAsync(
+        string? text,
+        bool flatpak,
+        string? flatpakAppId,
+        CancellationToken token
+    )
+    {
+        string runtimeName = string.Equals(flatpakAppId, LinuxMocktailRuntimeProvider.ApplicationId, StringComparison.Ordinal) || !flatpak
+            ? "Mocktail"
+            : "Sober";
         List<string> words = Split(text);
         words.RemoveAll(static word => string.Equals(word, "%command%", StringComparison.Ordinal));
         LinuxSoberLauncher launcher = LinuxSoberLauncher.Create(words);
         Voidstrap.Core.SystemProcessService processes = new();
         if (launcher.MangoHud)
         {
-            App.Logger.WriteLine(LogIdent, "Preparing MangoHud for Sober's Flatpak runtime");
-            OperationResult installed = await LinuxEffectLayers
-                .InstallAsync(processes, LinuxEffectLayers.MangoHudLayerId, token)
-                .ConfigureAwait(false);
-            if (!installed.Succeeded)
-                throw new InvalidOperationException("MangoHud could not be prepared for Sober. " + installed.Failure?.Message);
-            List<string> arguments = [.. launcher.FlatpakArguments, "--filesystem=xdg-config/MangoHud:ro"];
-            if (!arguments.Any(static argument => argument.StartsWith("--env=MANGOHUD_CONFIGFILE=", StringComparison.Ordinal)))
+            if (flatpak)
             {
-                if (
-                    LinuxFlatpakHost.TryCreateHostCommand(
-                        processes,
-                        "sh",
-                        [
-                            "-c",
-                            "file=\"${XDG_CONFIG_HOME:-$HOME/.config}/MangoHud/MangoHud.conf\"; if [ -f \"$file\" ]; then printf '%s' \"$file\"; fi",
-                        ],
-                        out ProcessCommand configCommand
+                App.Logger.WriteLine(LogIdent, "Preparing MangoHud for " + runtimeName + " Flatpak runtime");
+                OperationResult installed = await LinuxEffectLayers
+                    .InstallAsync(processes, LinuxEffectLayers.MangoHudLayerId, flatpakAppId, token)
+                    .ConfigureAwait(false);
+                if (!installed.Succeeded)
+                    throw new InvalidOperationException("MangoHud could not be prepared for " + runtimeName + ". " + installed.Failure?.Message);
+                List<string> arguments = [.. launcher.FlatpakArguments, "--filesystem=xdg-config/MangoHud:ro"];
+                if (!arguments.Any(static argument => argument.StartsWith("--env=MANGOHUD_CONFIGFILE=", StringComparison.Ordinal)))
+                {
+                    if (
+                        LinuxFlatpakHost.TryCreateHostCommand(
+                            processes,
+                            "sh",
+                            [
+                                "-c",
+                                "file=\"${XDG_CONFIG_HOME:-$HOME/.config}/MangoHud/MangoHud.conf\"; if [ -f \"$file\" ]; then printf '%s' \"$file\"; fi",
+                            ],
+                            out ProcessCommand configCommand
+                        )
                     )
-                )
-                {
-                    OperationResult<ProcessExecution> config = await processes.ExecuteAsync(configCommand, token).ConfigureAwait(false);
-                    if (config.Succeeded && config.Value is { ExitCode: 0 } result && !string.IsNullOrWhiteSpace(result.StandardOutput))
-                        arguments.Add("--env=MANGOHUD_CONFIGFILE=" + result.StandardOutput);
+                    {
+                        OperationResult<ProcessExecution> config = await processes.ExecuteAsync(configCommand, token).ConfigureAwait(false);
+                        if (config.Succeeded && config.Value is { ExitCode: 0 } result && !string.IsNullOrWhiteSpace(result.StandardOutput))
+                            arguments.Add("--env=MANGOHUD_CONFIGFILE=" + result.StandardOutput);
+                    }
                 }
+                foreach (string argument in arguments.ToArray())
+                {
+                    if (
+                        argument.StartsWith("--env=MANGOHUD_CONFIGFILE=/", StringComparison.Ordinal)
+                        || argument.StartsWith("--env=MANGOHUD_PRESETSFILE=/", StringComparison.Ordinal)
+                    )
+                    {
+                        string path = argument[(argument.IndexOf('=') + 1)..];
+                        path = path[(path.IndexOf('=') + 1)..];
+                        arguments.Add("--filesystem=" + Path.GetDirectoryName(path) + ":ro");
+                    }
+                }
+                launcher = launcher with { FlatpakArguments = arguments };
             }
-            foreach (string argument in arguments.ToArray())
+            else if (!await ExistsOnHostAsync("mangohud", token).ConfigureAwait(false))
             {
-                if (
-                    argument.StartsWith("--env=MANGOHUD_CONFIGFILE=/", StringComparison.Ordinal)
-                    || argument.StartsWith("--env=MANGOHUD_PRESETSFILE=/", StringComparison.Ordinal)
-                )
-                {
-                    string path = argument[(argument.IndexOf('=') + 1)..];
-                    path = path[(path.IndexOf('=') + 1)..];
-                    arguments.Add("--filesystem=" + Path.GetDirectoryName(path) + ":ro");
-                }
+                App.Logger.WriteLine(
+                    LogIdent,
+                    "MangoHud was not found on the host, starting " + runtimeName + " without MangoHud"
+                );
+                launcher = launcher with { MangoHud = false };
             }
-            launcher = launcher with { FlatpakArguments = arguments };
         }
         if (launcher.HostPrefix.Count > 0 && !await ExistsOnHostAsync(launcher.HostPrefix[0], token).ConfigureAwait(false))
         {
             App.Logger.WriteLine(
                 LogIdent,
-                "The Sober launcher '" + launcher.HostPrefix[0] + "' was not found, starting Sober without that command"
+                "The launcher '" + launcher.HostPrefix[0] + "' was not found, starting " + runtimeName + " without that command"
             );
             launcher = launcher with { HostPrefix = [] };
         }

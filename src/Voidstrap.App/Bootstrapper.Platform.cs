@@ -416,21 +416,37 @@ public partial class Bootstrapper
         }
     }
 
-    internal static string SoberClientRoot => Path.Combine(Paths.Cache, "SoberClient");
+    internal static string SoberClientRoot =>
+        Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
+            ? Path.Combine(Paths.Cache, "MocktailClient")
+            : Path.Combine(Paths.Cache, "SoberClient");
+
+    private static SoberApkAssetIndexProvider CreateLinuxAssetIndexProvider()
+    {
+        if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
+        {
+            bool flatpak = Voidstrap.Utility.Platform.RuntimeHost is LinuxPlatformHost host && host.MocktailRuntime.UsesFlatpak;
+            return SoberApkAssetIndexProvider.CreateForMocktail(flatpak);
+        }
+        return SoberApkAssetIndexProvider.CreateDefault();
+    }
 
     internal static async Task<(string ClientDirectory, string VersionGuid)?> PrepareSoberClientTreeAsync(
         CancellationToken cancellationToken
     )
     {
         const string logIdent = "Bootstrapper::PrepareSoberClientTree";
-        OperationResult<SoberApkAssetIndex> indexResult = await SoberApkAssetIndexProvider.CreateDefault().LoadAsync(cancellationToken);
+        string runtimeName = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail ? "Mocktail" : "Sober";
+        OperationResult<SoberApkAssetIndex> indexResult = await CreateLinuxAssetIndexProvider().LoadAsync(cancellationToken);
         if (!indexResult.Succeeded || indexResult.Value is null)
         {
-            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? "The Sober Roblox package is unavailable");
+            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
             return null;
         }
 
         string sha = indexResult.Value.PackageSha256;
+        if (sha.StartsWith("DIR:", StringComparison.Ordinal))
+            sha = sha[4..];
         if (sha.Length < 16)
         {
             return null;
@@ -450,12 +466,12 @@ public partial class Bootstrapper
             OperationResult<int> extracted = await indexResult.Value.ExtractClientTreeAsync(directory, cancellationToken);
             if (!extracted.Succeeded)
             {
-                App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? "The Sober Roblox files could not be unpacked");
+                App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} Roblox files could not be unpacked");
                 return null;
             }
 
             await File.WriteAllTextAsync(marker, sha, cancellationToken);
-            App.Logger.WriteLine(logIdent, "Unpacked " + extracted.Value + " Sober Roblox files so mods can read the originals");
+            App.Logger.WriteLine(logIdent, $"Unpacked {extracted.Value} {runtimeName} Roblox files so mods can read the originals");
         }
 
         foreach (string stale in Directory.EnumerateFileSystemEntries(root))
@@ -481,7 +497,7 @@ public partial class Bootstrapper
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(logIdent, "An old Sober file cache could not be removed: " + ex.Message);
+                App.Logger.WriteLine(logIdent, $"An old {runtimeName} file cache could not be removed: " + ex.Message);
             }
         }
 
@@ -497,14 +513,16 @@ public partial class Bootstrapper
             return;
         }
 
-        OperationResult<SoberApkAssetIndex> indexResult = await SoberApkAssetIndexProvider.CreateDefault().LoadAsync(cancellationToken);
+        bool mocktail = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail;
+        string runtimeName = mocktail ? "Mocktail" : "Sober";
+        OperationResult<SoberApkAssetIndex> indexResult = await CreateLinuxAssetIndexProvider().LoadAsync(cancellationToken);
         if (!indexResult.Succeeded || indexResult.Value is null)
         {
-            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? "The Sober Roblox package is unavailable");
+            App.Logger.WriteLine(logIdent, indexResult.Failure?.Message ?? $"The {runtimeName} Roblox package is unavailable");
             return;
         }
 
-        string familiesDirectory = Path.Combine(Paths.Base, "Cache", "SoberFontFamilies");
+        string familiesDirectory = Path.Combine(Paths.Base, "Cache", mocktail ? "MocktailFontFamilies" : "SoberFontFamilies");
         OperationResult<int> extracted = await indexResult.Value.ExtractEntriesAsync(
             "content/fonts/families",
             familiesDirectory,
@@ -513,11 +531,11 @@ public partial class Bootstrapper
         );
         if (!extracted.Succeeded)
         {
-            App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? "The Sober font families could not be extracted");
+            App.Logger.WriteLine(logIdent, extracted.Failure?.Message ?? $"The {runtimeName} font families could not be extracted");
             return;
         }
 
-        App.Logger.WriteLine(logIdent, "Extracted " + extracted.Value + " font families from the Sober Roblox package");
+        App.Logger.WriteLine(logIdent, $"Extracted {extracted.Value} font families from the {runtimeName} Roblox package");
         Voidstrap.Utility.CustomFontMod.Apply(familiesDirectory, logIdent);
     }
 }

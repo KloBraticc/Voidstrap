@@ -32,6 +32,174 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 
 	public static bool StartedInThisProcess { get; set; }
 
+	public static bool ForceX11Session { get; set; }
+
+	public static LinuxSoberLauncher LauncherCommand { get; set; } = LinuxSoberLauncher.Empty;
+
+	public static IReadOnlyList<string> EffectLayerArguments { get; set; } = [];
+
+	public static IReadOnlyList<string> NvidiaArguments { get; set; } = [];
+
+	public static IReadOnlyDictionary<string, string> NativeEffectEnvironment { get; set; } = new Dictionary<string, string>();
+
+	public static IReadOnlyDictionary<string, string> NativeNvidiaEnvironment { get; set; } = new Dictionary<string, string>();
+
+	public static IReadOnlyDictionary<string, string> PerformanceEnvironment { get; set; } = new Dictionary<string, string>();
+
+	public static string? ModAssetRootPath { get; set; }
+
+	public static string? ModAssetContentPath { get; set; }
+
+	public static Action<string>? StartupStatus { get; set; }
+
+	public static event Action? EffectLayersDisabled;
+
+	public static FileStream? TryAcquireLaunchLease()
+	{
+		string directory = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } runtime && Path.IsPathRooted(runtime)
+			? runtime
+			: Path.GetTempPath();
+		try
+		{
+			Directory.CreateDirectory(directory);
+			return new FileStream(Path.Combine(directory, "voidstrap-mocktail-launch.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return null;
+		}
+	}
+
+	public static bool IsInstalled(string? configuredPath = null)
+	{
+		if (!IsSupportedHost)
+			return false;
+		if (!string.IsNullOrWhiteSpace(configuredPath))
+		{
+			try
+			{
+				if (File.Exists(Path.GetFullPath(configuredPath.Trim())))
+					return true;
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		SystemProcessService processes = new();
+		if (processes.FindExecutable("mocktail") is { Length: > 0 } onPath && File.Exists(onPath))
+			return true;
+		if (File.Exists(LinuxMocktailInstaller.ManagedExecutablePath))
+			return true;
+
+		if (OperatingSystem.IsLinux())
+		{
+			string home = GetHome();
+			string userFlatpak = Environment.GetEnvironmentVariable("FLATPAK_USER_DIR") is { Length: > 0 } custom
+				? custom
+				: Path.Combine(home, ".local", "share", "flatpak");
+			if (Directory.Exists(Path.Combine(userFlatpak, "app", ApplicationId, "current", "active"))
+				|| Directory.Exists(Path.Combine("/var", "lib", "flatpak", "app", ApplicationId, "current", "active")))
+				return true;
+			if (LinuxFlatpakHost.IsSandboxed)
+			{
+				(string Scope, string Reference)? flatpak = FindFlatpakSelectionAsync(processes, CancellationToken.None).GetAwaiter().GetResult();
+				if (flatpak is not null)
+					return true;
+			}
+		}
+
+		return false;
+	}
+
+	public static async Task<(string Scope, string Reference)?> FindFlatpakSelectionAsync(IProcessService processes, CancellationToken cancellationToken = default)
+	{
+		ArgumentNullException.ThrowIfNull(processes);
+		foreach (string[] args in new string[][] { ["info", "--user", ApplicationId], ["info", ApplicationId] })
+		{
+			if (!LinuxFlatpakHost.TryCreateCommand(processes, args, out ProcessCommand command))
+				continue;
+			OperationResult<ProcessExecution> result = await processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
+			if (!result.Succeeded || result.Value is not { ExitCode: 0 } execution)
+				continue;
+
+			string scope = args.Contains("--user", StringComparer.Ordinal) ? "--user" : "--system";
+			string? reference = null;
+			foreach (string rawLine in execution.StandardOutput.Split('\n'))
+			{
+				string line = rawLine.Trim();
+				if (line.StartsWith("Installation:", StringComparison.Ordinal))
+				{
+					string name = line["Installation:".Length..].Trim();
+					if (name == "user")
+						scope = "--user";
+					else if (name == "system")
+						scope = "--system";
+					else if (name.StartsWith("system (", StringComparison.Ordinal) && name.EndsWith(')'))
+					{
+						string id = name["system (".Length..^1];
+						if (id.Length is > 0 and <= 255 && !id.Any(char.IsControl))
+							scope = "--installation=" + id;
+					}
+				}
+				else if (line.StartsWith("Ref:", StringComparison.Ordinal))
+				{
+					string candidate = line["Ref:".Length..].Trim();
+					if (candidate.StartsWith("app/" + ApplicationId + "/", StringComparison.Ordinal))
+						reference = candidate;
+				}
+			}
+
+			return (scope, reference ?? ApplicationId);
+		}
+		return null;
+	}
+
+	public static string? ResolveActivePayloadAssetsDirectory(bool flatpak)
+	{
+		string dataRoot = Path.GetFullPath(MocktailDataRoot(flatpak));
+		string currentManifest = Path.Combine(dataRoot, "current.json");
+		if (File.Exists(currentManifest))
+		{
+			try
+			{
+				using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(currentManifest));
+				if (document.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+					&& document.RootElement.TryGetProperty("payload_path", out System.Text.Json.JsonElement payloadElement)
+					&& payloadElement.ValueKind == System.Text.Json.JsonValueKind.String
+					&& payloadElement.GetString() is { Length: > 0 } payloadPath)
+				{
+					string assetsDir = Path.GetFullPath(Path.Combine(dataRoot, payloadPath, "assets"));
+					if (assetsDir.StartsWith(dataRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal) && Directory.Exists(assetsDir))
+						return assetsDir;
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		string payloadsRoot = Path.Combine(dataRoot, "payloads");
+		if (Directory.Exists(payloadsRoot))
+		{
+			try
+			{
+				foreach (DirectoryInfo dir in new DirectoryInfo(payloadsRoot).EnumerateDirectories().OrderByDescending(static d => d.LastWriteTimeUtc))
+				{
+					string assetsDir = Path.Combine(dir.FullName, "assets");
+					if (Directory.Exists(assetsDir))
+						return assetsDir;
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		string linkedAssets = Path.Combine(dataRoot, "rbx_bin", "assets");
+		return Directory.Exists(linkedAssets) ? linkedAssets : null;
+	}
+
 	private readonly IProcessService _processes;
 	private string _configuredExecutable = string.Empty;
 	private bool _usesFlatpak;
@@ -179,7 +347,10 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 	public async Task<OperationResult<LaunchSession>> LaunchAsync(LaunchRequest request, CancellationToken cancellationToken = default)
 	{
 		cancellationToken.ThrowIfCancellationRequested();
-		if (request.Kind != RuntimeKind.Player || RobloxDeeplink.GetRuntimeKind(request.Deeplink.AbsoluteUri) != RuntimeKind.Player)
+		if (request.Kind != RuntimeKind.Player
+			|| !RobloxDeeplink.TryExtract(request.Deeplink.AbsoluteUri, out Uri? extracted)
+			|| extracted is null
+			|| RobloxDeeplink.GetRuntimeKind(extracted.AbsoluteUri) != RuntimeKind.Player)
 			return OperationResult<LaunchSession>.Fail("RuntimeKindMismatch", "Mocktail only runs the Roblox player");
 
 		RuntimeInstallation installation = await FindInstallationAsync(cancellationToken).ConfigureAwait(false);
@@ -187,44 +358,45 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			return OperationResult<LaunchSession>.Fail("MocktailUnavailable", installation.Capability.Reason,
 				installation.Capability.State);
 
-		List<string> arguments = [];
-		if (!IsDefaultHomeRequest(request.Deeplink))
-		{
-			arguments.Add("--launch-uri");
-			arguments.Add(request.Deeplink.AbsoluteUri);
-		}
+		if (!await TryCloseMocktailAsync(cancellationToken).ConfigureAwait(false))
+			return OperationResult<LaunchSession>.Fail("MocktailCloseFailed", "The current Mocktail session could not be closed before launching", CapabilityState.Experimental);
 
-		ProcessCommand command;
+		Uri normalizedLink = SoberLaunchLink.Normalize(extracted);
+		bool isHome = IsDefaultHomeRequest(normalizedLink) || SoberLaunchLink.IsHomeLaunch(normalizedLink);
 		bool flatpak = string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
-		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak);
 		if (flatpak)
-		{
-			List<string> flatpakArguments = _usesUserFlatpak ? ["run", "--user"] : ["run"];
-			if (forceX11)
-			{
-				flatpakArguments.Add("--nosocket=wayland");
-				flatpakArguments.Add("--socket=x11");
-			}
-			if (unsetEglPlatform)
-				flatpakArguments.Add("--unset-env=EGL_PLATFORM");
-			foreach (KeyValuePair<string, string> variable in launchEnvironment)
-				flatpakArguments.Add("--env=" + variable.Key + "=" + variable.Value);
-			flatpakArguments.Add(ApplicationId);
-			flatpakArguments.AddRange(arguments);
-			if (!LinuxFlatpakHost.TryCreateCommand(_processes, flatpakArguments, out command))
-				return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is unavailable to launch Mocktail", CapabilityState.RequiresExternalRuntime);
-		}
-		else
-		{
-			if (unsetEglPlatform && !launchEnvironment.ContainsKey("EGL_PLATFORM"))
-				launchEnvironment["EGL_PLATFORM"] = "x11";
-			command = new ProcessCommand(installation.Location!, arguments, Environment: launchEnvironment);
-		}
+			await LinuxFlatpakHost.PrepareSessionEnvironmentAsync(_processes, cancellationToken).ConfigureAwait(false);
 
-		OperationResult<ProcessStartResult> started = await _processes.StartAsync(command, cancellationToken).ConfigureAwait(false);
+		LinuxSoberLauncher launcher = LauncherCommand;
+		bool hasEffects = flatpak
+			? (EffectLayerArguments.Count > 0 || NvidiaArguments.Count > 0 || launcher.MangoHud)
+			: (NativeEffectEnvironment.Count > 0 || NativeNvidiaEnvironment.Count > 0 || launcher.MangoHud);
+
+		OperationResult<ProcessCommand> buildResult = await BuildLaunchCommandAsync(installation, normalizedLink, isHome, flatpak, launcher, disableEffects: false, cancellationToken).ConfigureAwait(false);
+		if (!buildResult.Succeeded || buildResult.Value is null)
+			return OperationResult<LaunchSession>.Fail(buildResult.Failure?.Code ?? "MocktailLaunchFailed",
+				buildResult.Failure?.Message ?? "Mocktail command could not be created", buildResult.Failure?.State ?? CapabilityState.Experimental);
+
+		OperationResult<ProcessStartResult> started = await _processes.StartAsync(buildResult.Value, cancellationToken).ConfigureAwait(false);
 		if (!started.Succeeded || started.Value is null)
 			return OperationResult<LaunchSession>.Fail(started.Failure?.Code ?? "MocktailLaunchFailed",
 				started.Failure?.Message ?? "Mocktail did not start", started.Failure?.State ?? CapabilityState.Experimental);
+
+		if (hasEffects && await ExitedImmediatelyWithErrorAsync(started.Value.Completion, cancellationToken).ConfigureAwait(false))
+		{
+			StartupStatus?.Invoke("Mocktail stopped with Vulkan effects enabled. Restarting Roblox without effects for this session");
+			EffectLayersDisabled?.Invoke();
+			await TryCloseMocktailAsync(cancellationToken).ConfigureAwait(false);
+			EffectLayerArguments = [];
+			NativeEffectEnvironment = new Dictionary<string, string>();
+			OperationResult<ProcessCommand> retryBuild = await BuildLaunchCommandAsync(installation, normalizedLink, isHome, flatpak, launcher, disableEffects: true, cancellationToken).ConfigureAwait(false);
+			if (retryBuild.Succeeded && retryBuild.Value is not null)
+			{
+				OperationResult<ProcessStartResult> retried = await _processes.StartAsync(retryBuild.Value, cancellationToken).ConfigureAwait(false);
+				if (retried.Succeeded && retried.Value is not null)
+					started = retried;
+			}
+		}
 
 		StartedInThisProcess = true;
 		return OperationResult<LaunchSession>.Success(new LaunchSession(
@@ -235,6 +407,124 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			installation,
 			IsDirectProcess: !flatpak,
 			ProcessCompletion: started.Value.Completion));
+	}
+
+	private static async Task<bool> ExitedImmediatelyWithErrorAsync(Task<ProcessExecution>? completion, CancellationToken cancellationToken)
+	{
+		if (completion is null)
+			return false;
+		Task delay = Task.Delay(TimeSpan.FromMilliseconds(1500), cancellationToken);
+		Task finished = await Task.WhenAny(completion, delay).ConfigureAwait(false);
+		if (!ReferenceEquals(finished, completion))
+			return false;
+		try
+		{
+			ProcessExecution execution = await completion.ConfigureAwait(false);
+			return execution.ExitCode != 0 && !IsMocktailRunningNow();
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	private async Task<OperationResult<ProcessCommand>> BuildLaunchCommandAsync(
+		RuntimeInstallation installation,
+		Uri normalizedLink,
+		bool isHome,
+		bool flatpak,
+		LinuxSoberLauncher launcher,
+		bool disableEffects,
+		CancellationToken cancellationToken)
+	{
+		(Dictionary<string, string> launchEnvironment, bool forceX11, bool unsetEglPlatform) = GetGraphicsLaunchOptions(flatpak);
+
+		foreach (KeyValuePair<string, string> perf in PerformanceEnvironment)
+		{
+			if (!string.IsNullOrWhiteSpace(perf.Key) && !launchEnvironment.ContainsKey(perf.Key))
+				launchEnvironment[perf.Key] = perf.Value;
+		}
+
+		if (!string.IsNullOrWhiteSpace(ModAssetContentPath) && Directory.Exists(ModAssetContentPath))
+		{
+			if (!string.IsNullOrWhiteSpace(ModAssetRootPath) && Directory.Exists(ModAssetRootPath))
+				launchEnvironment["MOCKTAIL_ASSET_ROOT"] = ModAssetRootPath;
+			launchEnvironment["MOCKTAIL_ASSET_PATH"] = ModAssetContentPath;
+		}
+
+		if (flatpak)
+		{
+			(string Scope, string Reference)? selected = await FindFlatpakSelectionAsync(_processes, cancellationToken).ConfigureAwait(false);
+			string scope = selected?.Scope ?? (_usesUserFlatpak ? "--user" : "--system");
+			string reference = selected?.Reference ?? ApplicationId;
+
+			List<string> flatpakArguments = ["run", scope];
+			flatpakArguments.AddRange(LinuxFlatpakHost.GetLaunchEnvironmentArguments());
+			if (forceX11)
+			{
+				flatpakArguments.Add("--nosocket=wayland");
+				flatpakArguments.Add("--socket=x11");
+			}
+			if (unsetEglPlatform)
+				flatpakArguments.Add("--unset-env=EGL_PLATFORM");
+			foreach (KeyValuePair<string, string> variable in launchEnvironment)
+				flatpakArguments.Add("--env=" + variable.Key + "=" + variable.Value);
+
+			if (!disableEffects)
+			{
+				foreach (string argument in EffectLayerArguments)
+					flatpakArguments.Add(argument);
+				foreach (string argument in NvidiaArguments)
+					flatpakArguments.Add(argument);
+			}
+
+			launcher.AppendRunArguments(flatpakArguments, reference, isHome ? new Uri("roblox://experiences/start") : normalizedLink, disableEffects, MocktailProcessName, useLaunchUriFlag: true);
+
+			if (!LinuxFlatpakHost.TryCreateCommand(_processes, flatpakArguments, out ProcessCommand command, false))
+				return OperationResult<ProcessCommand>.Fail("FlatpakMissing", "Flatpak is unavailable to launch Mocktail", CapabilityState.RequiresExternalRuntime);
+
+			string flatpakBinary = LinuxFlatpakHost.IsSandboxed ? "flatpak" : command.FileName;
+			List<string> wrapped = [flatpakBinary, .. flatpakArguments];
+			if (LinuxSoberResources.TryGetLaunchCpuList(out string cpuList))
+				wrapped = ["taskset", "--cpu-list", cpuList, .. wrapped];
+			if (launcher.HostPrefix.Count > 0)
+				wrapped = [.. launcher.HostPrefix, .. wrapped];
+			if (wrapped.Count > flatpakArguments.Count + 1
+				&& LinuxFlatpakHost.TryCreateHostCommand(_processes, wrapped[0], wrapped.GetRange(1, wrapped.Count - 1), out ProcessCommand wrappedCommand, false))
+				command = wrappedCommand;
+
+			return OperationResult<ProcessCommand>.Success(command);
+		}
+
+		if (forceX11)
+			launchEnvironment["WAYLAND_DISPLAY"] = string.Empty;
+		if (unsetEglPlatform && !launchEnvironment.ContainsKey("EGL_PLATFORM"))
+			launchEnvironment["EGL_PLATFORM"] = "x11";
+		if (!disableEffects)
+		{
+			foreach (KeyValuePair<string, string> effect in NativeEffectEnvironment)
+				launchEnvironment[effect.Key] = effect.Value;
+			foreach (KeyValuePair<string, string> nvidia in NativeNvidiaEnvironment)
+				launchEnvironment[nvidia.Key] = nvidia.Value;
+		}
+		launcher.ApplyToNativeEnvironment(launchEnvironment, disableEffects);
+
+		List<string> nativeArgs = [];
+		if (!isHome)
+		{
+			nativeArgs.Add("--launch-uri");
+			nativeArgs.Add(normalizedLink.AbsoluteUri);
+		}
+
+		List<string> chain = [installation.Location!, .. nativeArgs];
+		if (!disableEffects && launcher.MangoHud && !string.IsNullOrWhiteSpace(_processes.FindExecutable("mangohud")))
+			chain = ["mangohud", .. chain];
+		if (LinuxSoberResources.TryGetLaunchCpuList(out string nativeCpuList) && !string.IsNullOrWhiteSpace(_processes.FindExecutable("taskset")))
+			chain = ["taskset", "--cpu-list", nativeCpuList, .. chain];
+		if (launcher.HostPrefix.Count > 0)
+			chain = [.. launcher.HostPrefix, .. chain];
+
+		return OperationResult<ProcessCommand>.Success(new ProcessCommand(chain[0], chain.GetRange(1, chain.Count - 1), Environment: launchEnvironment));
 	}
 
 	public static bool IsMocktailRunningNow()
@@ -402,9 +692,15 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		bool nvidiaActive = IsProprietaryNvidiaActive();
 		bool forceX11 = false;
 
+		if (ForceX11Session && hasWayland && hasDisplay && string.IsNullOrWhiteSpace(explicitDriver))
+		{
+			variables["SDL_VIDEODRIVER"] = "x11";
+			forceX11 = true;
+		}
+
 		if (nvidiaActive && hasWayland)
 		{
-			if (string.IsNullOrWhiteSpace(explicitDriver))
+			if (string.IsNullOrWhiteSpace(explicitDriver) && !forceX11)
 			{
 				if (hasDisplay)
 				{
@@ -676,6 +972,14 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		if (ResolveExecutable() is not null)
 			return false;
 		string home = GetHome();
+		string userFlatpak = Environment.GetEnvironmentVariable("FLATPAK_USER_DIR") is { Length: > 0 } custom
+			? custom
+			: Path.Combine(home, ".local", "share", "flatpak");
+		if (Directory.Exists(Path.Combine(userFlatpak, "app", ApplicationId, "current", "active"))
+			|| Directory.Exists(Path.Combine("/var", "lib", "flatpak", "app", ApplicationId, "current", "active")))
+			return true;
+		if (File.Exists(LinuxMocktailInstaller.ManagedExecutablePath))
+			return false;
 		return Directory.Exists(Path.Combine(home, ".var", "app", ApplicationId));
 	}
 

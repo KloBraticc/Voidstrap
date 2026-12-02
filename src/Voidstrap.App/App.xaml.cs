@@ -277,6 +277,7 @@ public partial class App : Application
 
         try
         {
+            Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession();
             bool closed = false;
             if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
             {
@@ -2535,7 +2536,10 @@ public partial class App : Application
         TryShutdown(Voidstrap.Integrations.Fullscreen.RobloxFullscreen.Shutdown);
         TryShutdown(Voidstrap.Integrations.Fullscreen.RobloxTitleBarGuard.Shutdown);
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            TryShutdown(Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession);
             TryShutdown(Voidstrap.Integrations.Overlays.OverlayHub.Shutdown);
+        }
         TryShutdown(Voidstrap.Integrations.Overlays.RobloxWindowTracker.Shutdown);
         TryShutdown(Voidstrap.UI.LiveLanguageRefresher.Shutdown);
         TryShutdown(Voidstrap.UI.Utility.WindowScaling.Shutdown);

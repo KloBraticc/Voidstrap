@@ -100,7 +100,7 @@ internal static class SoberConfigurationMapper
             || RequiresNativeHomepageShader(settings);
     }
 
-    private static bool RequiresNativeHomepageShader(AppSettings settings)
+    internal static bool RequiresNativeHomepageShader(AppSettings settings)
     {
         if (!settings.HomepageBackgroundOverlayEnabled || VirtualMachineProfile.ShouldForceSafeGraphics)
             return false;

@@ -7,7 +7,7 @@ namespace Voidstrap.Integrations;
 
 public class Cleaner
 {
-    public static readonly Dictionary<string, string> Directories = new Dictionary<string, string>
+    public static Dictionary<string, string> Directories => new Dictionary<string, string>
     {
         {
             "VoidstrapLogs",
@@ -68,6 +68,16 @@ public class Cleaner
                     string[] array = RecursivlyGetFiles(value);
                     App.Logger.WriteLine("Cleaner::DoCleaning", $"Running cleaner in {key}, {array.Length} files found");
                     string activeLog = App.Logger.FileLocation ?? string.Empty;
+                    string? activeMocktailLog = null;
+                    if (key == "RobloxLogs"
+                        && Voidstrap.Utility.Platform.UsesLinuxHost
+                        && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
+                    {
+                        activeMocktailLog = array
+                            .Where(static path => path.EndsWith(".log", StringComparison.OrdinalIgnoreCase))
+                            .OrderByDescending(File.GetLastWriteTimeUtc)
+                            .FirstOrDefault();
+                    }
                     Lazy<HashSet<int>> livePids = new Lazy<HashSet<int>>(SnapshotProcessIds);
                     string[] array2 = array;
                     foreach (string text in array2)
@@ -77,6 +87,10 @@ public class Cleaner
                             continue;
                         }
                         if (activeLog.Length > 0 && string.Equals(Path.GetFullPath(text), Path.GetFullPath(activeLog), StringComparison.OrdinalIgnoreCase))
+                        {
+                            continue;
+                        }
+                        if (activeMocktailLog is not null && string.Equals(Path.GetFullPath(text), Path.GetFullPath(activeMocktailLog), StringComparison.OrdinalIgnoreCase))
                         {
                             continue;
                         }
@@ -222,7 +236,7 @@ public class Cleaner
             return false;
         }
         if (!file.Contains("Roblox") && !file.Contains("Voidstrap") && !file.Contains(Paths.Base)
-            && !(Voidstrap.Utility.Platform.UsesLinuxHost && file.Contains("/org.vinegarhq.Sober/", StringComparison.Ordinal)))
+            && !(Voidstrap.Utility.Platform.UsesLinuxHost && IsAllowedLinuxRuntimePath(file)))
         {
             throw new Exception(file + " was in disallowed directory");
         }
@@ -231,6 +245,30 @@ public class Cleaner
             throw new Exception(file + " was in Windows directory");
         }
         return true;
+    }
+
+    private static bool IsAllowedLinuxRuntimePath(string file)
+    {
+        if (file.Contains("/org.vinegarhq.Sober/", StringComparison.Ordinal)
+            || file.Contains("/space.bigrat.mocktail/", StringComparison.Ordinal))
+            return true;
+
+        string fullPath = Path.GetFullPath(file);
+        string[] allowedRoots =
+        [
+            Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailLogDirectory(false),
+            Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailCacheRoot(false),
+            Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailDataRoot(false),
+        ];
+        foreach (string root in allowedRoots)
+        {
+            if (string.IsNullOrWhiteSpace(root))
+                continue;
+            string prefix = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if (fullPath.StartsWith(prefix, StringComparison.Ordinal))
+                return true;
+        }
+        return false;
     }
 
     private static string[] RecursivlyGetFiles(string Folder)

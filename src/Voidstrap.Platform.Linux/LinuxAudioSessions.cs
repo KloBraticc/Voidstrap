@@ -13,6 +13,9 @@ public static class LinuxAudioSessions
 	private const string SoberApplicationId = "org.vinegarhq.Sober";
 	private const string SoberApplicationName = "Sober";
 	private const string SoberBinary = "sober";
+	private const string MocktailApplicationId = "space.bigrat.mocktail";
+	private const string MocktailApplicationName = "Mocktail";
+	private const string MocktailBinary = "mocktail";
 
 	private static readonly SystemProcessService Processes = new();
 
@@ -68,14 +71,15 @@ public static class LinuxAudioSessions
 	{
 		IReadOnlyList<int> soberProcessIds = LinuxSoberProcessProbe.GetSandboxProcessIds();
 		IReadOnlyList<int> rosemaryProcessIds = LinuxRosemary.IsSupportedHost ? LinuxRosemary.RunningProcessIds(RosemaryApplication.Player) : [];
-		if (soberProcessIds.Count == 0 && rosemaryProcessIds.Count == 0 && !LinuxFlatpakHost.IsSandboxed)
+		IReadOnlyList<int> mocktailProcessIds = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();
+		if (soberProcessIds.Count == 0 && rosemaryProcessIds.Count == 0 && mocktailProcessIds.Count == 0 && !LinuxFlatpakHost.IsSandboxed)
 			return [];
 		OperationResult<ProcessExecution> result = await RunAsync("pw-dump", [], cancellationToken).ConfigureAwait(false);
 		if (!result.Succeeded || result.Value is null || result.Value.ExitCode != 0)
 			return null;
 		try
 		{
-			return ParseRobloxStreams(result.Value.StandardOutput, soberProcessIds, rosemaryProcessIds);
+			return ParseRobloxStreams(result.Value.StandardOutput, soberProcessIds, rosemaryProcessIds, mocktailProcessIds);
 		}
 		catch (JsonException)
 		{
@@ -151,6 +155,15 @@ public static class LinuxAudioSessions
 
 	public static IReadOnlyList<LinuxAudioStream> ParseRobloxStreams(string dump, IReadOnlyCollection<int> soberProcessIds, IReadOnlyCollection<int> rosemaryProcessIds)
 	{
+		return ParseRobloxStreams(dump, soberProcessIds, rosemaryProcessIds, Array.Empty<int>());
+	}
+
+	public static IReadOnlyList<LinuxAudioStream> ParseRobloxStreams(
+		string dump,
+		IReadOnlyCollection<int> soberProcessIds,
+		IReadOnlyCollection<int> rosemaryProcessIds,
+		IReadOnlyCollection<int> mocktailProcessIds)
+	{
 		List<LinuxAudioStream> streams = [];
 		if (string.IsNullOrWhiteSpace(dump))
 			return streams;
@@ -182,7 +195,8 @@ public static class LinuxAudioSessions
 			if (TryGetInt(props, "client.id") is int clientId && clients.TryGetValue(clientId, out JsonElement clientProps))
 				client = clientProps;
 
-			if (!IsRoblox(props, soberProcessIds, rosemaryProcessIds) && (client is not JsonElement found || !IsRoblox(found, soberProcessIds, rosemaryProcessIds)))
+			if (!IsRoblox(props, soberProcessIds, rosemaryProcessIds, mocktailProcessIds)
+				&& (client is not JsonElement found || !IsRoblox(found, soberProcessIds, rosemaryProcessIds, mocktailProcessIds)))
 				continue;
 
 			streams.Add(new LinuxAudioStream(nodeId, ReadLinearVolume(item)));
@@ -191,13 +205,17 @@ public static class LinuxAudioSessions
 		return streams;
 	}
 
-	private static bool IsRoblox(JsonElement props, IReadOnlyCollection<int> soberProcessIds, IReadOnlyCollection<int> rosemaryProcessIds)
+	private static bool IsRoblox(
+		JsonElement props,
+		IReadOnlyCollection<int> soberProcessIds,
+		IReadOnlyCollection<int> rosemaryProcessIds,
+		IReadOnlyCollection<int> mocktailProcessIds)
 	{
 		if (rosemaryProcessIds.Count > 0
 			&& ((TryGetInt(props, "pipewire.sec.pid") is int securePid && rosemaryProcessIds.Contains(securePid))
 				|| (TryGetInt(props, "application.process.id") is int processId && rosemaryProcessIds.Contains(processId))))
 			return true;
-		return IsSober(props, soberProcessIds);
+		return IsSober(props, soberProcessIds) || IsMocktail(props, mocktailProcessIds);
 	}
 
 	private static bool IsSober(JsonElement props, IReadOnlyCollection<int> soberProcessIds)
@@ -208,6 +226,23 @@ public static class LinuxAudioSessions
 			return true;
 
 		return TryGetInt(props, "pipewire.sec.pid") is int processId && soberProcessIds.Contains(processId);
+	}
+
+	private static bool IsMocktail(JsonElement props, IReadOnlyCollection<int> mocktailProcessIds)
+	{
+		string? appName = TryGetString(props, "application.name");
+		if (string.Equals(TryGetString(props, "pipewire.access.portal.app_id"), MocktailApplicationId, StringComparison.Ordinal)
+			|| string.Equals(appName, MocktailApplicationName, StringComparison.OrdinalIgnoreCase)
+			|| string.Equals(TryGetString(props, "application.process.binary"), MocktailBinary, StringComparison.OrdinalIgnoreCase))
+			return true;
+
+		if (mocktailProcessIds.Count > 0)
+		{
+			if ((TryGetInt(props, "pipewire.sec.pid") is int securePid && mocktailProcessIds.Contains(securePid))
+				|| (TryGetInt(props, "application.process.id") is int processId && mocktailProcessIds.Contains(processId)))
+				return true;
+		}
+		return false;
 	}
 
 	private static float ReadLinearVolume(JsonElement node)

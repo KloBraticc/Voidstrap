@@ -34,6 +34,8 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
 
     private int? _appliedWeight;
 
+    private int? _appliedIoWeight;
+
     private string? _appliedMemoryHigh;
 
     private string? _appliedCpus;
@@ -46,6 +48,8 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
 
     private bool _trimmed;
 
+    private bool _ioPriorityApplied;
+
     private string? _lastFailure;
 
     public static bool ShouldRun(AppSettings? settings)
@@ -53,7 +57,11 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         return Platform.UsesLinuxHost
             && settings != null
             && LinuxSoberResources.IsSupported
-            && (settings.TasxOptimization || RobloxProcessOptimizer.ShouldRun(settings));
+            && (
+                settings.TasxOptimization
+                || RobloxProcessOptimizer.ShouldRun(settings)
+                || MocktailPerformanceEngine.IsPowerBoostActiveForMocktail(settings)
+            );
     }
 
     public void Start()
@@ -88,9 +96,25 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
 
     private void Apply()
     {
+        AppSettings settings = App.Settings.Prop;
+        bool mocktailPowerBoost = MocktailPerformanceEngine.IsPowerBoostActiveForMocktail(settings);
         if (!LinuxSoberResources.TryGetScope(out LinuxSoberScope scope))
         {
             _scope = null;
+            IReadOnlyList<int> directPids = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();
+            if (directPids.Count > 0)
+            {
+                ApplyCpuLimitForProcesses(settings, directPids);
+                if (mocktailPowerBoost && !_ioPriorityApplied)
+                {
+                    if (LinuxSoberResources.TrySetBestEffortIoPriority(directPids, 0))
+                    {
+                        _ioPriorityApplied = true;
+                        App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort class 0");
+                    }
+                }
+                return;
+            }
             ResetApplied();
             return;
         }
@@ -100,9 +124,9 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
             ResetApplied();
         }
 
-        AppSettings settings = App.Settings.Prop;
         bool focused = IsFocused();
-        int weight = ResolveWeight(settings, focused);
+        int weight = ResolveWeight(settings, focused, mocktailPowerBoost);
+        int ioWeight = mocktailPowerBoost && focused ? 500 : DefaultWeight;
         string memoryHigh =
             settings.RobloxMemoryLimitEnabled && !focused ? RobloxMemoryLimit.Clamp(settings.RobloxMemoryLimitMb) + "M" : NoMemoryLimit;
         if (settings.RobloxMemoryLimitEnabled && focused && !_foregroundLimitExplained)
@@ -110,13 +134,17 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
             _foregroundLimitExplained = true;
             App.Logger.WriteLine(
                 LogIdent,
-                "The Roblox memory limit only applies while Sober is in the background, a Linux memory cap makes the kernel stall the game when it gets close"
+                "The Roblox memory limit only applies while Roblox is in the background, a Linux memory cap makes the kernel stall the game when it gets close"
             );
         }
         List<string> assignments = new List<string>();
         if (_appliedWeight != weight)
         {
             assignments.Add("CPUWeight=" + weight);
+        }
+        if (_appliedIoWeight != ioWeight)
+        {
+            assignments.Add("IOWeight=" + ioWeight);
         }
         if (_appliedMemoryHigh != memoryHigh)
         {
@@ -130,34 +158,47 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
                 {
                     App.Logger.WriteLine(
                         LogIdent,
-                        "Sober CPU share set to " + weight + (focused ? " while Roblox is focused" : " while Roblox is unfocused")
+                        "Roblox CPU share set to " + weight + (focused ? " while Roblox is focused" : " while Roblox is unfocused")
                     );
+                }
+                if (_appliedIoWeight != ioWeight && ioWeight != DefaultWeight)
+                {
+                    App.Logger.WriteLine(LogIdent, "Roblox I/O share boosted to " + ioWeight + " while focused");
                 }
                 if (_appliedMemoryHigh != memoryHigh)
                 {
                     App.Logger.WriteLine(
                         LogIdent,
-                        memoryHigh == NoMemoryLimit ? "Sober memory limit removed" : "Sober memory limit set to " + memoryHigh + "B"
+                        memoryHigh == NoMemoryLimit ? "Roblox memory limit removed" : "Roblox memory limit set to " + memoryHigh + "B"
                     );
                 }
                 _appliedWeight = weight;
+                _appliedIoWeight = ioWeight;
                 _appliedMemoryHigh = memoryHigh;
                 _lastFailure = null;
             }
             else if (_lastFailure != error)
             {
                 _lastFailure = error;
-                App.Logger.WriteLine(LogIdent, "Sober resource controls could not be applied: " + error);
+                App.Logger.WriteLine(LogIdent, "Roblox resource controls could not be applied: " + error);
             }
         }
-        ApplyCpuLimit(settings, scope);
+        IReadOnlyList<int> scopePids = LinuxSoberResources.GetProcessIds(scope);
+        if (mocktailPowerBoost && !_ioPriorityApplied && scopePids.Count > 0)
+        {
+            if (LinuxSoberResources.TrySetBestEffortIoPriority(scopePids, 0))
+            {
+                _ioPriorityApplied = true;
+                App.Logger.WriteLine(LogIdent, "Raised Mocktail I/O priority to best effort class 0");
+            }
+        }
+        ApplyCpuLimitForProcesses(settings, scopePids);
         ApplyTrim(settings, focused, scope);
     }
 
-    private void ApplyCpuLimit(AppSettings settings, LinuxSoberScope scope)
+    private void ApplyCpuLimitForProcesses(AppSettings settings, IReadOnlyList<int> processIds)
     {
         int? limit = RobloxProcessOptimizer.GetCpuLimit(settings.SelectedCpuPriority);
-        IReadOnlyList<int> processIds = LinuxSoberResources.GetProcessIds(scope);
         if (limit.HasValue)
         {
             IReadOnlyList<int> cpus = CpuTopology.Select(limit.Value);
@@ -178,7 +219,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
                         + applied
                         + ", across "
                         + threads
-                        + " Sober threads"
+                        + " Roblox threads"
                 );
             }
             return;
@@ -213,7 +254,7 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         long before = LinuxSoberResources.ReadMemoryCurrent(scope);
         LinuxSoberResources.TryReclaimMemory(scope, before / 4);
         long after = LinuxSoberResources.ReadMemoryCurrent(scope);
-        App.Logger.WriteLine(LogIdent, "Released " + Math.Max(0, before - after) / 1048576 + " MB from Sober after it stayed unfocused");
+        App.Logger.WriteLine(LogIdent, "Released " + Math.Max(0, before - after) / 1048576 + " MB from Roblox after it stayed unfocused");
     }
 
     private void RestoreAffinity(IReadOnlyList<int> processIds)
@@ -226,6 +267,13 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
     {
         if (!LinuxSoberResources.TryGetScope(out LinuxSoberScope scope) || _scope != scope)
         {
+            if (_appliedCpus != null)
+            {
+                IReadOnlyList<int> directPids = LinuxMocktailRuntimeProvider.GetMocktailProcessIds();
+                if (directPids.Count > 0)
+                    RestoreAffinity(directPids);
+            }
+            ResetApplied();
             return;
         }
         List<string> assignments = new List<string>();
@@ -233,13 +281,17 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         {
             assignments.Add("CPUWeight=" + DefaultWeight);
         }
+        if (_appliedIoWeight.HasValue && _appliedIoWeight != DefaultWeight)
+        {
+            assignments.Add("IOWeight=" + DefaultWeight);
+        }
         if (_appliedMemoryHigh != null && _appliedMemoryHigh != NoMemoryLimit)
         {
             assignments.Add("MemoryHigh=" + NoMemoryLimit);
         }
         if (assignments.Count > 0 && !LinuxSoberResources.TrySetProperties(scope, assignments, out string error))
         {
-            App.Logger.WriteLine(LogIdent, "Sober resource controls could not be restored: " + error);
+            App.Logger.WriteLine(LogIdent, "Roblox resource controls could not be restored: " + error);
         }
         if (_appliedCpus != null)
         {
@@ -251,11 +303,13 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
     private void ResetApplied()
     {
         _appliedWeight = null;
+        _appliedIoWeight = null;
         _appliedMemoryHigh = null;
         _appliedCpus = null;
         _originalAffinity = null;
         _unfocusedSince = 0;
         _trimmed = false;
+        _ioPriorityApplied = false;
     }
 
     private static bool IsFocused()
@@ -264,8 +318,10 @@ internal sealed class LinuxRobloxResourceOptimizer : IDisposable
         return !geometry.Valid || geometry.Focused;
     }
 
-    private static int ResolveWeight(AppSettings settings, bool focused)
+    private static int ResolveWeight(AppSettings settings, bool focused, bool mocktailPowerBoost)
     {
+        if (mocktailPowerBoost && focused)
+            return 500;
         return RobloxProcessOptimizer.ResolveRuntimePriority(settings, focused) switch
         {
             ProcessPriorityClass.Idle => 10,

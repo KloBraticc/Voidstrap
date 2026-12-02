@@ -284,8 +284,24 @@ internal static partial class Cli
     {
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
         {
-            Console.Error.WriteLine("Mocktail is installed separately. Select its executable in Integrations or install it from mocktail.bigrat.space.");
-            return 1;
+            if (Voidstrap.Utility.Platform.RuntimeHost is not Voidstrap.Platform.Linux.LinuxPlatformHost host)
+            {
+                Console.Error.WriteLine("Mocktail installation is unavailable on this host.");
+                return 1;
+            }
+            host.MocktailRuntime.SetExecutablePath(App.Settings.Prop.MocktailExecutablePath);
+            Voidstrap.Platform.RuntimeInstallation current = await host.MocktailRuntime.FindInstallationAsync();
+            Voidstrap.Platform.OperationResult<string> result = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
+                host.Processes
+            ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: repair, report: Console.WriteLine);
+            if (!result.Succeeded)
+            {
+                Console.Error.WriteLine(result.Failure?.Message ?? "Mocktail could not be installed.");
+                return 1;
+            }
+            if (!string.IsNullOrWhiteSpace(result.Value))
+                Console.WriteLine(result.Value);
+            return 0;
         }
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
         {

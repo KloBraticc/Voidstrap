@@ -81,6 +81,17 @@ public sealed record LinuxSoberLauncher(IReadOnlyList<string> HostPrefix, IReadO
 
 	public void AppendRunArguments(List<string> arguments, string reference, Uri deeplink, bool disableEffects = false)
 	{
+		AppendRunArguments(arguments, reference, deeplink, disableEffects, "sober", false);
+	}
+
+	public void AppendRunArguments(
+		List<string> arguments,
+		string reference,
+		Uri deeplink,
+		bool disableEffects,
+		string flatpakBinary,
+		bool useLaunchUriFlag)
+	{
 		arguments.AddRange(FlatpakArguments);
 		if (disableEffects)
 			arguments.AddRange(["--env=ENABLE_VKBASALT=0", "--env=DISABLE_VKBASALT=1", "--env=ENABLE_LSFG=0", "--env=MANGOHUD=0", "--env=DISABLE_MANGOHUD=1"]);
@@ -88,9 +99,45 @@ public sealed record LinuxSoberLauncher(IReadOnlyList<string> HostPrefix, IReadO
 			arguments.Add("--command=" + MangoHudCommand);
 		arguments.Add(reference);
 		if (MangoHud && !disableEffects)
-			arguments.Add("sober");
+			arguments.Add(string.IsNullOrWhiteSpace(flatpakBinary) ? "sober" : flatpakBinary);
 		if (!SoberLaunchLink.IsHomeLaunch(deeplink))
+		{
+			if (useLaunchUriFlag)
+				arguments.Add("--launch-uri");
 			arguments.Add(deeplink.AbsoluteUri);
+		}
+	}
+
+	public void ApplyToNativeEnvironment(Dictionary<string, string> environment, bool disableEffects = false)
+	{
+		foreach (string arg in FlatpakArguments)
+		{
+			if (arg.StartsWith("--env=", StringComparison.Ordinal))
+			{
+				string pair = arg["--env=".Length..];
+				int equals = pair.IndexOf('=');
+				if (equals > 0)
+					environment[pair[..equals]] = pair[(equals + 1)..];
+			}
+			else if (arg.StartsWith("--unset-env=", StringComparison.Ordinal))
+			{
+				environment.Remove(arg["--unset-env=".Length..]);
+			}
+		}
+
+		if (disableEffects)
+		{
+			environment["ENABLE_VKBASALT"] = "0";
+			environment["DISABLE_VKBASALT"] = "1";
+			environment["ENABLE_LSFG"] = "0";
+			environment["MANGOHUD"] = "0";
+			environment["DISABLE_MANGOHUD"] = "1";
+		}
+		else if (MangoHud)
+		{
+			environment["MANGOHUD"] = "1";
+			environment["DISABLE_MANGOHUD"] = "0";
+		}
 	}
 
 	private static bool IsAssignment(string word)

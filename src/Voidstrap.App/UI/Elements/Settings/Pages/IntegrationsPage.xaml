@@ -394,6 +394,54 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10" DataContext="{Binding Mocktail, Mode=OneWay}">
+          <controls:OptionControl x:Name="MocktailRuntimeOption" Header="{resources:Loc Menu_Mocktail_Title}" Description="{Binding RuntimeStatus, Mode=OneWay}">
+            <StackPanel Orientation="Horizontal">
+              <ui:Button Margin="0,0,8,0" Content="Open Config Folder" Command="{Binding OpenFolderCommand}" />
+              <ui:Button Content="Reload" Command="{Binding ReloadCommand}" />
+            </StackPanel>
+          </controls:OptionControl>
+          <controls:OptionControl x:Name="MocktailExecutableOption" Margin="0,0,0,8" Header="Custom Executable Path" Description="Optional path to a local Mocktail binary or AppImage. Leave empty to use the detected Flatpak or managed install.">
+            <StackPanel Orientation="Horizontal">
+              <ui:TextBox Width="210" Margin="0,0,8,0" Text="{Binding ExecutablePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Auto detected" />
+              <ui:Button Content="{resources:Loc Common_Browse}" Command="{Binding BrowseExecutableCommand}" />
+            </StackPanel>
+          </controls:OptionControl>
+
+          <Expander x:Name="MocktailHighPerformanceExpander" Margin="0,0,0,6" Header="Voidstrap High Performance Engine (Zero Quality Loss)" IsExpanded="True">
+            <StackPanel Margin="0,6,0,8">
+              <ui:InfoBar Margin="0,0,0,8" Padding="8" Severity="Informational" IsClosable="False" IsOpen="True" Message="{Binding HighPerformanceEngineBanner, Mode=OneWay}" />
+              <controls:OptionControl x:Name="MocktailHighPerformanceEngineOption" Header="Enable High Performance Engine" Description="Uses more CPU power, host RAM, VRAM, and shader disk cache to eliminate stutters and maximize frame rates with zero visual quality loss.">
+                <ui:ToggleSwitch IsChecked="{Binding HighPerformanceEngine, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailHighPerformancePowerOption" Header="System Power and Priority Boost" Description="Switches the Linux power profile to performance while Mocktail runs, restores your original profile on exit, enables GameMode, and raises CPU and I/O priority." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding HighPerformancePowerBoost, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailHighPerformanceDriverOption" Header="GPU Shader Cache and Driver Boost" Description="Maintains a persistent 2 GB shader cache and enables NVIDIA threaded optimizations, AMD RADV Graphics Pipeline Library, and Mesa Vulkan submit threading." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding HighPerformanceDriverBoost, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailHighPerformanceLatencyOption" Header="Low Latency Frame Pacing" Description="Uses Mailbox triple buffering without VSync stall and limits NVIDIA pre rendered frame queuing to 1 frame." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+                <ui:ToggleSwitch IsChecked="{Binding HighPerformanceLowLatency, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+
+          <Expander x:Name="MocktailLinuxSessionExpander" Margin="0,0,0,6" Header="Voidstrap Linux Session and Display" IsExpanded="True">
+            <StackPanel Margin="0,6,0,8">
+              <controls:OptionControl x:Name="MocktailLauncherOption" Header="{resources:Loc Ui_Misc_Launcher}" Description="Optional command prefix such as mangohud or gamemoderun placed in front of Mocktail when launching.">
+                <ui:TextBox Width="230" Text="{Binding Launcher, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="{resources:Loc Ui_Misc_None}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailPreferXWaylandOption" Header="{resources:Loc Ui_Misc_RunRobloxThroughXWayland}" Description="{resources:Loc Ui_Misc_OnlyNeededForCustomRobloxCursors}">
+                <ui:ToggleSwitch IsChecked="{Binding PreferXWayland, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailAutoFullscreenOption" Header="{resources:Loc Ui_Misc_AutoFullscreen}" Description="{resources:Loc Ui_Misc_PutsRobloxIntoFullscreenWhenIt}">
+                <ui:ToggleSwitch IsChecked="{Binding AutoFullscreen, Mode=TwoWay}" />
+              </controls:OptionControl>
+              <controls:OptionControl x:Name="MocktailSharpnessOption" Header="{resources:Loc Ui_Misc_Sharpness}" Description="{resources:Loc Ui_Misc_SharpensTheGameToCounterThe}">
+                <ComboBox Width="230" ItemsSource="{Binding SharpnessChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding Sharpness, Mode=TwoWay}" />
+              </controls:OptionControl>
+            </StackPanel>
+          </Expander>
+
           <Expander Margin="0,0,0,0" Header="{resources:Loc Menu_Mocktail_Group_General}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_Device_Title}" Description="{resources:Loc Menu_Mocktail_Device_Description}">
@@ -428,13 +476,13 @@
           </Expander>
           <Expander Margin="0,6,0,0" Header="{resources:Loc Menu_Mocktail_Group_Performance}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MultithreadedRendering_Title}" Description="{resources:Loc Menu_Mocktail_MultithreadedRendering_Description}">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MultithreadedRendering_Title}" Description="{resources:Loc Menu_Mocktail_MultithreadedRendering_Description}" IsEnabled="{Binding IsBuiltInPerformancePresetActive, Mode=OneWay}">
                 <ui:ToggleSwitch IsChecked="{Binding MultithreadedRendering, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Title}" Description="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Description}">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Title}" Description="{resources:Loc Menu_Mocktail_PhysicsWorkerMode_Description}" IsEnabled="{Binding IsBuiltInPerformancePresetActive, Mode=OneWay}">
                 <ComboBox Width="230" ItemsSource="{Binding PhysicsChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding PhysicsWorkerMode, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MemoryLimit_Title}" Description="{resources:Loc Menu_Mocktail_MemoryLimit_Description}">
+              <controls:OptionControl Header="{resources:Loc Menu_Mocktail_MemoryLimit_Title}" Description="{resources:Loc Menu_Mocktail_MemoryLimit_Description}" IsEnabled="{Binding IsBuiltInPerformancePresetActive, Mode=OneWay}">
                 <ComboBox Width="230" ItemsSource="{Binding MemoryChoices, Mode=OneWay}" DisplayMemberPath="Display" SelectedValuePath="Value" SelectedValue="{Binding MemoryLimit, Mode=TwoWay}" />
               </controls:OptionControl>
               <controls:OptionControl Header="{resources:Loc Menu_Mocktail_GameMode_Title}" Description="{resources:Loc Menu_Mocktail_GameMode_Description}">

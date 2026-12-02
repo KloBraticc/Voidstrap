@@ -179,7 +179,7 @@ public sealed class NvidiaFastFlagsViewModel : INotifyPropertyChanged
 
     public string BenchmarkOverlayDescription =>
         IsLinux
-            ? "Shows a performance overlay with FPS and frame time graphs through the MangoHud layer. Sober runs slightly slower while it is shown."
+            ? "Shows a performance overlay with FPS and frame time graphs through the MangoHud layer. Roblox runs slightly slower while it is shown."
             : "Displays NVIDIA driver-level performance overlays such as FPS graphs and present timing data.";
 
     public string FrameRateLimitDescription =>
@@ -189,7 +189,7 @@ public sealed class NvidiaFastFlagsViewModel : INotifyPropertyChanged
 
     public string CplLowLatencyDescription =>
         IsLinux
-            ? "Makes the NVIDIA driver queue only one frame. Works when Sober uses the OpenGL renderer."
+            ? "Makes the NVIDIA driver queue only one frame. Works when Roblox uses the OpenGL renderer."
             : "Limits CPU-rendered frames queued by the NVIDIA Control Panel.";
 
     public event PropertyChangedEventHandler? PropertyChanged;

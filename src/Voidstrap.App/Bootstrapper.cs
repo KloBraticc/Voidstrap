@@ -1518,18 +1518,35 @@ public partial class Bootstrapper
                     return false;
                 }
 
-                LinuxSoberRuntimeProvider.ForceX11Session =
+                bool isMocktail = provider is LinuxMocktailRuntimeProvider;
+                bool forceX11 =
                     Voidstrap.Integrations.Overlays.OverlaySettings.RequiresLinuxX11Session
                     && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"));
+                if (isMocktail)
+                    LinuxMocktailRuntimeProvider.ForceX11Session = forceX11;
+                else
+                    LinuxSoberRuntimeProvider.ForceX11Session = forceX11;
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    Voidstrap.Integrations.Overlays.OverlaySettings.DescribeLinuxSoberSession(LinuxSoberRuntimeProvider.ForceX11Session)
+                    Voidstrap.Integrations.Overlays.OverlaySettings.DescribeLinuxSoberSession(forceX11)
                 );
 
-                LinuxSoberRuntimeProvider.LauncherCommand = await Voidstrap.Utility.SoberLauncherCommand.ResolveAsync(
+                bool mocktailFlatpak = isMocktail && string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
+                LinuxSoberLauncher resolvedLauncher = await Voidstrap.Utility.SoberLauncherCommand.ResolveAsync(
                     App.Settings.Prop.SoberLauncher,
+                    !isMocktail || mocktailFlatpak,
+                    mocktailFlatpak ? LinuxMocktailRuntimeProvider.ApplicationId : null,
                     cancellationToken
                 );
+                if (isMocktail)
+                {
+                    LinuxMocktailRuntimeProvider.LauncherCommand = resolvedLauncher;
+                    await Voidstrap.Utility.MocktailConfiguration.PrepareLaunchAsync(mocktailFlatpak, cancellationToken);
+                }
+                else
+                {
+                    LinuxSoberRuntimeProvider.LauncherCommand = resolvedLauncher;
+                }
                 LinuxRuntimeConfiguration configuration = LinuxRuntimeConfiguration.CreateDefault(Paths.Mods, host.Processes);
                 OperationResult prepared = await configuration.PrepareAsync(
                     installation,

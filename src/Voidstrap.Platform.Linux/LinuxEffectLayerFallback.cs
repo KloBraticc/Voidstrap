@@ -197,9 +197,25 @@ internal static class LinuxEffectLayerFallback
 
 	private static async Task<OperationResult> ValidateAsync(IProcessService processes, IReadOnlyList<string> libraries, CancellationToken cancellationToken)
 	{
+		string? scope = null;
+		string? reference = null;
 		OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> sober = await LinuxSoberRuntimeProvider.FindSoberInstallationAsync(processes, cancellationToken).ConfigureAwait(false);
-		if (!sober.Succeeded || sober.Value is null)
-			return OperationResult.Fail("EffectLayerIncompatible", sober.Failure?.Message ?? "Sober's runtime could not be queried");
+		if (sober.Succeeded && sober.Value is not null)
+		{
+			scope = sober.Value.Scope;
+			reference = sober.Value.Reference;
+		}
+		else
+		{
+			(string Scope, string Reference)? mocktail = await LinuxMocktailRuntimeProvider.FindFlatpakSelectionAsync(processes, cancellationToken).ConfigureAwait(false);
+			if (mocktail is not null)
+			{
+				scope = mocktail.Value.Scope;
+				reference = mocktail.Value.Reference;
+			}
+		}
+		if (scope is null || reference is null)
+			return OperationResult.Fail("EffectLayerIncompatible", sober.Failure?.Message ?? "The Flatpak runtime could not be queried");
 		const string probe = """
 			export LC_ALL=C
 			for library do
@@ -210,7 +226,7 @@ internal static class LinuxEffectLayerFallback
 				esac
 			done
 			""";
-		List<string> arguments = ["run", sober.Value.Scope, "--command=sh", sober.Value.Reference, "-c", probe, "voidstrap"];
+		List<string> arguments = ["run", scope, "--command=sh", reference, "-c", probe, "voidstrap"];
 		arguments.AddRange(libraries);
 		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 		timeout.CancelAfter(TimeSpan.FromSeconds(20));
@@ -218,7 +234,7 @@ internal static class LinuxEffectLayerFallback
 		cancellationToken.ThrowIfCancellationRequested();
 		return result.Succeeded && result.Value is { ExitCode: 0 }
 			? OperationResult.Success()
-			: OperationResult.Fail("EffectLayerIncompatible", "The effect layer does not load in Sober's runtime: " + Details(result));
+			: OperationResult.Fail("EffectLayerIncompatible", "The effect layer does not load in the Flatpak runtime: " + Details(result));
 	}
 
 	private static string Details(OperationResult<ProcessExecution> result)

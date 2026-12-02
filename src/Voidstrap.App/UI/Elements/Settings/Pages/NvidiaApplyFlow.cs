@@ -36,40 +36,55 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         {
             Voidstrap.Utility.LinuxNvidiaSettings.Choices choices = Voidstrap.Utility.LinuxNvidiaSettings.Read();
             string layer = Voidstrap.Platform.Linux.LinuxEffectLayers.MangoHudLayerId;
-            if (
-                Voidstrap.Utility.LinuxNvidiaSettings.OverlayConfiguration(choices.Overlay) is not null
-                && !await Task.Run(() => Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(layer))
-            )
+            bool mocktail = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail;
+            bool flatpak = !mocktail
+                || (Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost linuxHost && linuxHost.MocktailRuntime.UsesFlatpak);
+            string? flatpakAppId = mocktail && flatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null;
+            if (Voidstrap.Utility.LinuxNvidiaSettings.OverlayConfiguration(choices.Overlay) is not null)
             {
-                if (Voidstrap.Utility.Platform.RuntimeHost is not { } host)
+                if (!flatpak)
                 {
-                    Frontend.ShowMessageBox(
-                        "The benchmark overlay needs the MangoHud Vulkan layer, which could not be installed from here.",
-                        MessageBoxImage.Exclamation
-                    );
-                    return false;
-                }
-
-                if (
-                    Frontend.ShowMessageBox(
-                        "The benchmark overlay needs the MangoHud Vulkan layer. Install it now?",
-                        MessageBoxImage.Question,
-                        MessageBoxButton.YesNo
-                    ) == MessageBoxResult.Yes
-                )
-                {
-                    Voidstrap.Platform.OperationResult installed = await Voidstrap.Platform.Linux.LinuxEffectLayers.InstallAsync(
-                        host.Processes,
-                        layer
-                    );
-                    if (!installed.Succeeded)
+                    if (!await Task.Run(() => Voidstrap.Platform.Linux.LinuxEffectLayers.IsHostVulkanLayerInstalled(layer)))
                     {
                         Frontend.ShowMessageBox(
-                            "The MangoHud layer could not be installed.\n\n"
-                                + (installed.Failure?.Message ?? "The installation did not complete"),
+                            "The benchmark overlay needs MangoHud installed on your system when using a native Mocktail build.",
+                            MessageBoxImage.Exclamation
+                        );
+                    }
+                }
+                else if (!await Task.Run(() => Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(layer, flatpakAppId)))
+                {
+                    if (Voidstrap.Utility.Platform.RuntimeHost is not { } host)
+                    {
+                        Frontend.ShowMessageBox(
+                            "The benchmark overlay needs the MangoHud Vulkan layer, which could not be installed from here.",
                             MessageBoxImage.Exclamation
                         );
                         return false;
+                    }
+
+                    if (
+                        Frontend.ShowMessageBox(
+                            "The benchmark overlay needs the MangoHud Vulkan layer. Install it now?",
+                            MessageBoxImage.Question,
+                            MessageBoxButton.YesNo
+                        ) == MessageBoxResult.Yes
+                    )
+                    {
+                        Voidstrap.Platform.OperationResult installed = await Voidstrap.Platform.Linux.LinuxEffectLayers.InstallAsync(
+                            host.Processes,
+                            layer,
+                            flatpakAppId
+                        );
+                        if (!installed.Succeeded)
+                        {
+                            Frontend.ShowMessageBox(
+                                "The MangoHud layer could not be installed.\n\n"
+                                    + (installed.Failure?.Message ?? "The installation did not complete"),
+                                MessageBoxImage.Exclamation
+                            );
+                            return false;
+                        }
                     }
                 }
             }

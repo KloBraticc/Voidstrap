@@ -104,6 +104,22 @@ internal static class LinuxNvidiaSettings
         return arguments;
     }
 
+    public static Dictionary<string, string> BuildNativeLaunchEnvironment(Choices choices, bool overlayLayerInstalled)
+    {
+        Dictionary<string, string> environment = new(StringComparer.Ordinal);
+        string? overlay = OverlayConfiguration(choices.Overlay);
+        if (overlay is not null && overlayLayerInstalled)
+        {
+            environment["MANGOHUD"] = "1";
+            environment["MANGOHUD_CONFIG"] = overlay;
+        }
+
+        if (choices.LowLatency)
+            environment["__GL_MaxFramesAllowed"] = "1";
+
+        return environment;
+    }
+
     public static void ApplyFrameRateLimit(Choices choices)
     {
         if (choices.FrameRateLimit <= 0)

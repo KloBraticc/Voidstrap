@@ -127,7 +127,12 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 		}
 		else
 		{
-			yield return CreateRuntimeCapability(playerPrerequisite, "Requires the Sober Flatpak runtime", "Install Sober from Flathub");
+			CapabilityDescriptor effectivePlayer = playerPrerequisite.IsAvailable
+				? CreateRuntimeCapability(playerPrerequisite, "Requires Sober or Mocktail on Linux", "Install Sober or Mocktail")
+				: LinuxMocktailRuntimeProvider.IsSupportedHost
+					? new CapabilityDescriptor(FeatureId.RobloxPlayer, CapabilityState.RequiresExternalRuntime, "Requires Mocktail on this Linux architecture", "Install Mocktail from https://mocktail.bigrat.space/", true)
+					: playerPrerequisite;
+			yield return effectivePlayer;
 			yield return CreateRuntimeCapability(studioPrerequisite, "Roblox Studio requires Vinegar", "Install Vinegar");
 		}
 		yield return new CapabilityDescriptor(FeatureId.SecureStorage, CapabilityState.RequiresExternalRuntime, "Requires a Secret Service provider", "Install and unlock a Secret Service provider");
@@ -170,13 +175,13 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 				: new CapabilityDescriptor(FeatureId.AssetInjection, CapabilityState.Unavailable, "Asset overlays need Rosemary on x86_64");
 		}
 
-		if (playerPrerequisite.IsAvailable)
+		if (playerPrerequisite.IsAvailable || LinuxMocktailRuntimeProvider.IsSupportedHost)
 		{
 			return new CapabilityDescriptor(
 				FeatureId.AssetInjection,
 				CapabilityState.RequiresExternalRuntime,
-				"Sober Player and Vinegar Studio asset overlays are supported after the matching runtime is installed",
-				"Install Sober or Vinegar",
+				"Sober, Mocktail, and Vinegar asset overlays are supported after the matching runtime is installed",
+				"Install Sober, Mocktail, or Vinegar",
 				true);
 		}
 
@@ -232,28 +237,28 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 	private static CapabilityDescriptor CreateOverlayCapability()
 	{
 		return LinuxWindowInterop.IsAvailable
-			? new CapabilityDescriptor(FeatureId.Overlay, CapabilityState.Experimental, "The X11 overlay adapter can track and cover the Sober window", null, true)
+			? new CapabilityDescriptor(FeatureId.Overlay, CapabilityState.Experimental, "The X11 overlay adapter can track and cover the Roblox window", null, true)
 			: new CapabilityDescriptor(FeatureId.Overlay, CapabilityState.RequiresExternalRuntime, "Overlays require an X11 or XWayland session", "Start the desktop session on X11, or run Voidstrap with DISPLAY set");
 	}
 
 	private static CapabilityDescriptor CreateResourceOptimizationCapability()
 	{
 		return LinuxSoberResources.IsSupported
-			? new CapabilityDescriptor(FeatureId.ResourceOptimization, CapabilityState.Experimental, "Resource controls adjust the Sober sandbox through systemd and CPU affinity", null, true)
+			? new CapabilityDescriptor(FeatureId.ResourceOptimization, CapabilityState.Experimental, "Resource controls adjust the Roblox runtime through systemd and CPU affinity", null, true)
 			: new CapabilityDescriptor(FeatureId.ResourceOptimization, CapabilityState.Unavailable, "Resource controls need systemd and cgroup v2 outside a Flatpak sandbox");
 	}
 
 	private static CapabilityDescriptor CreateInputCapability()
 	{
 		return LinuxKeyboardInterceptor.CheckAccess() == LinuxInputAccessState.Ready
-			? new CapabilityDescriptor(FeatureId.GlobalInput, CapabilityState.Experimental, "Snap Tap reads the keyboard through evdev and replays it through a uinput keyboard while Sober is focused", null, true)
+			? new CapabilityDescriptor(FeatureId.GlobalInput, CapabilityState.Experimental, "Snap Tap reads the keyboard through evdev and replays it through a uinput keyboard while Roblox is focused", null, true)
 			: new CapabilityDescriptor(FeatureId.GlobalInput, CapabilityState.RequiresPermission, "Snap Tap needs access to the keyboard and to /dev/uinput", "Use Grant keyboard access in Voidstrap, or add your user to the input group");
 	}
 
 	private static CapabilityDescriptor CreateAudioSessionCapability()
 	{
 		return LinuxAudioSessions.IsAvailable
-			? new CapabilityDescriptor(FeatureId.AudioSession, CapabilityState.Experimental, "Roblox audio in Sober or Rosemary is lowered through PipeWire while its window is not focused", null, true)
+			? new CapabilityDescriptor(FeatureId.AudioSession, CapabilityState.Experimental, "Roblox audio in Sober, Mocktail, or Rosemary is lowered through PipeWire while its window is not focused", null, true)
 			: new CapabilityDescriptor(FeatureId.AudioSession, CapabilityState.Unavailable, "Lowering Roblox audio needs the PipeWire pw-dump and wpctl tools");
 	}
 }

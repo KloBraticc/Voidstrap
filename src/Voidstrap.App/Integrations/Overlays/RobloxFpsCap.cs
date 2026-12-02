@@ -68,29 +68,68 @@ namespace Voidstrap.Integrations.Overlays
                 if (_started)
                     return;
                 _started = true;
+                if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                    Voidstrap.Utility.LinuxRuntimeChoice.Changed += OnRuntimeChanged;
                 Reload();
                 _poll = new System.Threading.Timer(OnPoll, null, 5000, 5000);
-                try
+                StartWatcherLocked();
+            }
+        }
+
+        private static void StartWatcherLocked()
+        {
+            DisposeWatcherLocked();
+            try
+            {
+                string? dir = Path.GetDirectoryName(FilePath);
+                if (dir != null && Directory.Exists(dir))
                 {
-                    string? dir = Path.GetDirectoryName(FilePath);
-                    if (dir != null && Directory.Exists(dir))
+                    _debounce ??= new System.Threading.Timer(OnDebounce, null, Timeout.Infinite, Timeout.Infinite);
+                    _watcher = new FileSystemWatcher(dir, "GlobalBasicSettings_13.xml")
                     {
-                        _debounce = new System.Threading.Timer(OnDebounce, null, Timeout.Infinite, Timeout.Infinite);
-                        _watcher = new FileSystemWatcher(dir, "GlobalBasicSettings_13.xml")
-                        {
-                            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size,
-                        };
-                        _watcher.Changed += OnChanged;
-                        _watcher.Created += OnChanged;
-                        _watcher.Renamed += OnRenamed;
-                        _watcher.Error += OnWatcherError;
-                        _watcher.EnableRaisingEvents = true;
-                    }
+                        NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size,
+                    };
+                    _watcher.Changed += OnChanged;
+                    _watcher.Created += OnChanged;
+                    _watcher.Renamed += OnRenamed;
+                    _watcher.Error += OnWatcherError;
+                    _watcher.EnableRaisingEvents = true;
                 }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("RobloxFpsCap::EnsureStarted", ex);
-                }
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("RobloxFpsCap::EnsureStarted", ex);
+            }
+        }
+
+        private static void DisposeWatcherLocked()
+        {
+            if (_watcher == null)
+                return;
+            try
+            {
+                _watcher.EnableRaisingEvents = false;
+                _watcher.Changed -= OnChanged;
+                _watcher.Created -= OnChanged;
+                _watcher.Renamed -= OnRenamed;
+                _watcher.Error -= OnWatcherError;
+                _watcher.Dispose();
+            }
+            catch
+            {
+            }
+            _watcher = null;
+        }
+
+        private static void OnRuntimeChanged(object? sender, EventArgs e)
+        {
+            lock (_lock)
+            {
+                if (!_started)
+                    return;
+                _lastWriteUtc = DateTime.MinValue;
+                Reload();
+                StartWatcherLocked();
             }
         }
 
@@ -296,15 +335,9 @@ namespace Voidstrap.Integrations.Overlays
             {
                 try
                 {
-                    if (_watcher != null)
-                    {
-                        _watcher.EnableRaisingEvents = false;
-                        _watcher.Changed -= OnChanged;
-                        _watcher.Created -= OnChanged;
-                        _watcher.Renamed -= OnRenamed;
-                        _watcher.Dispose();
-                        _watcher = null;
-                    }
+                    if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                        Voidstrap.Utility.LinuxRuntimeChoice.Changed -= OnRuntimeChanged;
+                    DisposeWatcherLocked();
                     _debounce?.Dispose();
                     _debounce = null;
                     _poll?.Dispose();

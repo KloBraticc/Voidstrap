@@ -1657,6 +1657,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             case "soberpage":
                 OpenLinuxRuntimeTab(false);
                 break;
+            case "mocktail":
+            case "mocktailpage":
+                OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Mocktail);
+                break;
             case "rosemary":
             case "rosemarypage":
                 OpenLinuxRuntimeTab(true);
@@ -4314,6 +4318,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             case "sober":
                 navigated = OpenLinuxRuntimeTab(false);
                 break;
+            case "mocktail":
+                navigated = OpenLinuxRuntimeTabForRuntime(Voidstrap.Utility.LinuxRuntimeChoice.Mocktail);
+                break;
             case "rosemary":
                 navigated = OpenLinuxRuntimeTab(true);
                 break;
@@ -5885,7 +5892,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         try
         {
             _robloxRunningCached = Voidstrap.Utility.Platform.UsesLinuxHost
-                ? Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+                ? (
+                    Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                    || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
+                )
                 : (
                     Voidstrap.Utility.Platform.IsMacOS
                         ? Voidstrap.Utility.MacRobloxProcesses.IsGameRunning()
@@ -7422,7 +7432,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 if (Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(
                     studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player
                 ))
-                    return DownloadsViewModel.Shared.Items.FirstOrDefault(download => download.IsMocktail)?.IsInstalled == true;
+                    return Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsInstalled(App.Settings.Prop.MocktailExecutablePath);
                 if (
                     Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(
                         studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player

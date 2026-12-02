@@ -1129,8 +1129,7 @@ public partial class ActivityWatcher : IDisposable
     private static bool IsSelectedRuntimeLogDirectory(string? directory)
     {
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail)
-            return Voidstrap.Utility.Platform.RuntimeHost is Voidstrap.Platform.Linux.LinuxPlatformHost mocktailHost
-                && string.Equals(directory, mocktailHost.MocktailRuntime.LogsDirectory, StringComparison.Ordinal);
+            return Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailLogDirectories().Contains(directory, StringComparer.Ordinal);
         if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesRosemary)
             return Voidstrap.Platform.Linux.LinuxRosemary.LogDirectories().Contains(directory, StringComparer.Ordinal);
         return string.Equals(Path.GetFileName(directory), "sober_logs", StringComparison.Ordinal);

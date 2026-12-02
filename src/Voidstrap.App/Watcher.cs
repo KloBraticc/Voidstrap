@@ -1051,6 +1051,11 @@ public partial class Watcher : IDisposable
                     && UnixSystem.ProcessName(processId)?.StartsWith("RobloxPlayer", StringComparison.OrdinalIgnoreCase) == true)
                     return true;
             }
+            foreach (int processId in Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.GetMocktailProcessIds())
+            {
+                if (processId != exitedProcessId)
+                    return true;
+            }
             return false;
         }
 

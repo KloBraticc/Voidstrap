@@ -60,6 +60,134 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 		}
 	}
 
+	public bool HighPerformanceEngine
+	{
+		get => App.Settings.Prop.MocktailHighPerformanceEngine;
+		set
+		{
+			if (App.Settings.Prop.MocktailHighPerformanceEngine == value)
+				return;
+			App.Settings.Prop.MocktailHighPerformanceEngine = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(HighPerformanceEngine));
+			OnPropertyChanged(nameof(IsBuiltInPerformancePresetActive));
+			OnPropertyChanged(nameof(HighPerformanceEngineBanner));
+		}
+	}
+
+	public bool HighPerformancePowerBoost
+	{
+		get => App.Settings.Prop.MocktailHighPerformancePowerBoost;
+		set
+		{
+			if (App.Settings.Prop.MocktailHighPerformancePowerBoost == value)
+				return;
+			App.Settings.Prop.MocktailHighPerformancePowerBoost = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(HighPerformancePowerBoost));
+		}
+	}
+
+	public bool HighPerformanceDriverBoost
+	{
+		get => App.Settings.Prop.MocktailHighPerformanceDriverBoost;
+		set
+		{
+			if (App.Settings.Prop.MocktailHighPerformanceDriverBoost == value)
+				return;
+			App.Settings.Prop.MocktailHighPerformanceDriverBoost = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(HighPerformanceDriverBoost));
+		}
+	}
+
+	public bool HighPerformanceLowLatency
+	{
+		get => App.Settings.Prop.MocktailHighPerformanceLowLatency;
+		set
+		{
+			if (App.Settings.Prop.MocktailHighPerformanceLowLatency == value)
+				return;
+			App.Settings.Prop.MocktailHighPerformanceLowLatency = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(HighPerformanceLowLatency));
+		}
+	}
+
+	public bool IsBuiltInPerformancePresetActive => !HighPerformanceEngine;
+
+	public string HighPerformanceEngineBanner =>
+		HighPerformanceEngine
+			? "Active with zero quality loss. Native textures, full LOD, and desktop caches scaled to your hardware: "
+				+ MocktailPerformanceEngine.BuildHardwareSummary()
+			: "Replaces Mocktail mobile low end texture and cache caps with full quality desktop caches, full core worker scaling, persistent 2 GB shader caching, and Linux performance power boosting. Detected hardware: "
+				+ MocktailPerformanceEngine.BuildHardwareSummary();
+
+	public string Launcher
+	{
+		get => App.Settings.Prop.SoberLauncher;
+		set
+		{
+			string resolved = (value ?? string.Empty).Trim();
+			if (string.Equals(App.Settings.Prop.SoberLauncher, resolved, StringComparison.Ordinal))
+				return;
+			App.Settings.Prop.SoberLauncher = resolved;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(Launcher));
+		}
+	}
+
+	public bool PreferXWayland
+	{
+		get => App.Settings.Prop.SoberPreferXWayland;
+		set
+		{
+			if (App.Settings.Prop.SoberPreferXWayland == value)
+				return;
+			App.Settings.Prop.SoberPreferXWayland = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(PreferXWayland));
+		}
+	}
+
+	public bool AutoFullscreen
+	{
+		get => App.Settings.Prop.SoberAutoFullscreen;
+		set
+		{
+			if (App.Settings.Prop.SoberAutoFullscreen == value)
+				return;
+			App.Settings.Prop.SoberAutoFullscreen = value;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(AutoFullscreen));
+		}
+	}
+
+	public IReadOnlyList<Choice> SharpnessChoices { get; } =
+	[
+		new Choice("0", "Off"),
+		new Choice("30", "Light"),
+		new Choice("50", "Medium"),
+		new Choice("75", "Strong"),
+		new Choice("100", "Maximum"),
+	];
+
+	public string Sharpness
+	{
+		get => App.Settings.Prop.SoberSharpness.ToString(CultureInfo.InvariantCulture);
+		set
+		{
+			if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed))
+				parsed = 0;
+			int clamped = Math.Clamp(parsed, 0, 100);
+			if (App.Settings.Prop.SoberSharpness == clamped)
+				return;
+			App.Settings.Prop.SoberSharpness = clamped;
+			App.Settings.SaveDeferred();
+			OnPropertyChanged(nameof(Sharpness));
+		}
+	}
+
 	// ---- Choices ----
 	public IReadOnlyList<Choice> DeviceChoices { get; } = new Choice[] { new("pc-windows-11", "PC (Windows 11)"), new("mobile-pixel-7", "Mobile (Pixel 7)"), new("console-ps5", "Console (PS5)") };
 	public IReadOnlyList<Choice> ThemeChoices { get; } = new Choice[] { new("roblox", L("RobloxDefault")), new("dark", L("Dark")), new("light", L("Light")), new("system", L("System")) };

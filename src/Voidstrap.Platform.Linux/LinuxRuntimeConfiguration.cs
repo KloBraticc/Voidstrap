@@ -242,6 +242,11 @@ public sealed partial class LinuxRuntimeConfiguration
 		return PrepareAsync(installation, playerOptions, null, cancellationToken);
 	}
 
+	public static bool IsRendererSelectionFlag(string? name) =>
+		!string.IsNullOrWhiteSpace(name) && RendererSelectionFlags.Contains(name);
+
+	public static bool IsSafeFastFlagName(string? name) => IsSafeFlagName(name);
+
 	public async Task<OperationResult> PrepareAsync(
 		RuntimeInstallation installation,
 		LinuxPlayerPreparationOptions? playerOptions,
@@ -251,7 +256,14 @@ public sealed partial class LinuxRuntimeConfiguration
 		ArgumentNullException.ThrowIfNull(installation);
 
 		if (installation.Kind == RuntimeKind.Player)
+		{
+			if (installation.Provider.StartsWith("Mocktail", StringComparison.OrdinalIgnoreCase))
+			{
+				bool flatpak = string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
+				return await PrepareMocktailAsync(flatpak, playerOptions ?? new LinuxPlayerPreparationOptions(), cancellationToken).ConfigureAwait(false);
+			}
 			return await PreparePlayerAsync(playerOptions ?? new LinuxPlayerPreparationOptions(), cancellationToken).ConfigureAwait(false);
+		}
 
 		if (installation.Kind != RuntimeKind.Studio)
 			return OperationResult.Fail("LinuxRuntimeKindInvalid", "The selected runtime type is not supported on Linux");
@@ -304,6 +316,296 @@ public sealed partial class LinuxRuntimeConfiguration
 		finally
 		{
 			PreparationLock.Release();
+		}
+	}
+
+	public async Task<OperationResult> PrepareMocktailAsync(bool flatpak, LinuxPlayerPreparationOptions options, CancellationToken cancellationToken = default)
+	{
+		ArgumentNullException.ThrowIfNull(options);
+
+		await PreparationLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+		try
+		{
+			SkippedAssets = [];
+			AddedAssets = [];
+			ConflictingAssets = [];
+
+			string dataRoot = Path.GetFullPath(LinuxMocktailRuntimeProvider.MocktailDataRoot(flatpak));
+			string overlayRoot = Path.Combine(dataRoot, "voidstrap_assets");
+			string? manifestDirectory = Path.GetDirectoryName(Path.GetFullPath(_paths.SoberAssetManifestFile));
+			string manifestPath = Path.Combine(
+				string.IsNullOrWhiteSpace(manifestDirectory) ? Path.GetTempPath() : manifestDirectory,
+				flatpak ? "mocktail.flatpak.assets.json" : "mocktail.native.assets.json");
+
+			string? baseAssetsRoot = LinuxMocktailRuntimeProvider.ResolveActivePayloadAssetsDirectory(flatpak);
+			if (string.IsNullOrWhiteSpace(baseAssetsRoot) || !Directory.Exists(baseAssetsRoot))
+			{
+				LinuxMocktailRuntimeProvider.ModAssetRootPath = null;
+				LinuxMocktailRuntimeProvider.ModAssetContentPath = null;
+				return OperationResult.Success();
+			}
+
+			string sourceRoot = Path.GetFullPath(_paths.ModsDirectory);
+			OperationResult sourceSafety = ValidateSourceRootSafety(sourceRoot);
+			if (!sourceSafety.Succeeded)
+				return sourceSafety;
+
+			Func<string, bool> exclude = relative =>
+				string.Equals(relative, ClientSettingsRelativePath, StringComparison.OrdinalIgnoreCase)
+				|| options.IgnoreModFile?.Invoke(relative) == true;
+
+			OperationResult<List<SourceAsset>> sourceResult = options.ApplyModifications
+				? EnumerateSourceAssets(sourceRoot, exclude, cancellationToken)
+				: OperationResult<List<SourceAsset>>.Success([]);
+			if (!sourceResult.Succeeded || sourceResult.Value is null)
+				return OperationResult.Fail(sourceResult.Failure!.Code, sourceResult.Failure.Message, sourceResult.Failure.State);
+
+			OperationResult<List<SourceAsset>> mergedResult = MergeAdditionalSources(
+				sourceResult.Value,
+				options.ApplyModifications ? options.AdditionalModSources : null,
+				exclude);
+			if (!mergedResult.Succeeded || mergedResult.Value is null)
+				return OperationResult.Fail(mergedResult.Failure!.Code, mergedResult.Failure.Message, mergedResult.Failure.State);
+
+			List<SourceAsset> sourceAssets = mergedResult.Value;
+
+			SoberApkAssetIndex? assetIndex = null;
+			OperationResult<SoberApkAssetIndex> indexResult = await SoberApkAssetIndexProvider
+				.CreateForMocktail(flatpak)
+				.LoadAsync(cancellationToken)
+				.ConfigureAwait(false);
+			if (indexResult.Succeeded)
+				assetIndex = indexResult.Value;
+
+			if (assetIndex is not null && sourceAssets.Count > 0)
+			{
+				List<string> skippedAssets = [];
+				List<string> addedAssets = [];
+				OperationResult<List<SourceAsset>> mappedResult = MapToPackageAssets(sourceAssets, assetIndex, skippedAssets, addedAssets);
+				SkippedAssets = skippedAssets;
+				AddedAssets = addedAssets;
+				if (!mappedResult.Succeeded || mappedResult.Value is null)
+					return OperationResult.Fail(mappedResult.Failure!.Code, mappedResult.Failure.Message, mappedResult.Failure.State);
+				sourceAssets = mappedResult.Value;
+			}
+
+			AddMocktailLegacyFontOverrides(sourceAssets, baseAssetsRoot);
+
+			if (sourceAssets.Count == 0)
+			{
+				LinuxMocktailRuntimeProvider.ModAssetRootPath = null;
+				LinuxMocktailRuntimeProvider.ModAssetContentPath = null;
+				TryDeleteDirectory(overlayRoot);
+				if (File.Exists(manifestPath))
+					await WriteManifestAsync(manifestPath, new HashSet<string>(StringComparer.Ordinal), cancellationToken).ConfigureAwait(false);
+				return OperationResult.Success();
+			}
+
+			string stagingRoot = Path.Combine(dataRoot, ".voidstrap_assets." + Guid.NewGuid().ToString("N"));
+			string backupRoot = Path.Combine(dataRoot, ".voidstrap_assets.old." + Guid.NewGuid().ToString("N"));
+			try
+			{
+				Directory.CreateDirectory(stagingRoot);
+				HashSet<string> overrideDirectories = BuildOverrideDirectorySet(sourceAssets);
+				Dictionary<string, SourceAsset> overrideMap = new(StringComparer.OrdinalIgnoreCase);
+				foreach (SourceAsset asset in sourceAssets)
+					overrideMap[asset.RelativePath] = asset;
+
+				MirrorMocktailBaseTree(baseAssetsRoot, stagingRoot, string.Empty, overrideDirectories, overrideMap, cancellationToken);
+
+				foreach (SourceAsset asset in sourceAssets)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					OperationResult<string> destinationResult = ResolveContainedPath(stagingRoot, asset.RelativePath);
+					if (!destinationResult.Succeeded || destinationResult.Value is null)
+						return OperationResult.Fail(destinationResult.Failure!.Code, destinationResult.Failure.Message, destinationResult.Failure.State);
+					string destination = destinationResult.Value;
+					string? parent = Path.GetDirectoryName(destination);
+					if (!string.IsNullOrWhiteSpace(parent))
+						Directory.CreateDirectory(parent);
+					if (File.Exists(destination) || new FileInfo(destination).LinkTarget is not null)
+						File.Delete(destination);
+					await CopyFileAsync(asset.SourcePath, destination, cancellationToken).ConfigureAwait(false);
+				}
+
+				string stagedContent = Path.Combine(stagingRoot, "content");
+				Directory.CreateDirectory(stagedContent);
+				CreateOverlayBridgeLink(Path.Combine(stagingRoot, "ExtraContent"), Path.Combine(stagedContent, "ExtraContent"), "../ExtraContent");
+				CreateOverlayBridgeLink(Path.Combine(stagingRoot, "android"), Path.Combine(stagedContent, "android"), "../android");
+				CreateOverlayBridgeLink(Path.Combine(stagingRoot, "shaders"), Path.Combine(stagedContent, "shaders"), "../shaders");
+				CreateOverlayBridgeLink(Path.Combine(stagingRoot, "ssl"), Path.Combine(stagedContent, "ssl"), "../ssl");
+
+				if (Directory.Exists(overlayRoot))
+					Directory.Move(overlayRoot, backupRoot);
+				Directory.Move(stagingRoot, overlayRoot);
+				TryDeleteDirectory(backupRoot);
+
+				HashSet<string> manifestEntries = new(sourceAssets.Select(static asset => asset.RelativePath), StringComparer.Ordinal);
+				string? manifestDir = Path.GetDirectoryName(manifestPath);
+				if (!string.IsNullOrWhiteSpace(manifestDir))
+					Directory.CreateDirectory(manifestDir);
+				await WriteManifestAsync(manifestPath, manifestEntries, cancellationToken).ConfigureAwait(false);
+
+				LinuxMocktailRuntimeProvider.ModAssetRootPath = overlayRoot;
+				LinuxMocktailRuntimeProvider.ModAssetContentPath = Path.Combine(overlayRoot, "content");
+				return OperationResult.Success();
+			}
+			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+			{
+				TryDeleteDirectory(stagingRoot);
+				throw;
+			}
+			catch (Exception ex)
+			{
+				TryDeleteDirectory(stagingRoot);
+				if (!Directory.Exists(overlayRoot) && Directory.Exists(backupRoot))
+				{
+					try { Directory.Move(backupRoot, overlayRoot); }
+					catch (Exception) { }
+				}
+				LinuxMocktailRuntimeProvider.ModAssetRootPath = null;
+				LinuxMocktailRuntimeProvider.ModAssetContentPath = null;
+				return OperationResult.Fail("MocktailAssetSyncFailed", "Mocktail asset synchronization failed: " + ex.Message);
+			}
+		}
+		finally
+		{
+			PreparationLock.Release();
+		}
+	}
+
+	private static void AddMocktailLegacyFontOverrides(List<SourceAsset> sourceAssets, string baseAssetsRoot)
+	{
+		SourceAsset? customFont = sourceAssets.FirstOrDefault(static asset =>
+			string.Equals(asset.RelativePath, "content/fonts/CustomFont.ttf", StringComparison.OrdinalIgnoreCase));
+		if (customFont is null)
+			return;
+
+		HashSet<string> existing = new(sourceAssets.Select(static asset => asset.RelativePath), StringComparer.OrdinalIgnoreCase);
+		string legacyFontsDir = Path.Combine(baseAssetsRoot, "fonts");
+		if (Directory.Exists(legacyFontsDir))
+		{
+			foreach (string file in Directory.EnumerateFiles(legacyFontsDir, "*.ttf"))
+			{
+				string fileName = Path.GetFileName(file);
+				string legacyTarget = "fonts/" + fileName;
+				if (existing.Add(legacyTarget))
+					sourceAssets.Add(new SourceAsset(legacyTarget, customFont.SourcePath));
+				string contentTarget = "content/fonts/" + fileName;
+				if (existing.Add(contentTarget))
+					sourceAssets.Add(new SourceAsset(contentTarget, customFont.SourcePath));
+			}
+		}
+
+		string mappingsFile = Path.Combine(baseAssetsRoot, "android", "fonts", "font-mappings.json");
+		if (File.Exists(mappingsFile))
+		{
+			try
+			{
+				using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(mappingsFile));
+				if (doc.RootElement.ValueKind == JsonValueKind.Array)
+				{
+					foreach (JsonElement entry in doc.RootElement.EnumerateArray())
+					{
+						if (entry.ValueKind == JsonValueKind.Object
+							&& entry.TryGetProperty("font", out JsonElement fontElement)
+							&& fontElement.ValueKind == JsonValueKind.String
+							&& fontElement.GetString() is { Length: > 0 } fontFile
+							&& !fontFile.Contains('/')
+							&& !fontFile.Contains('\\'))
+						{
+							string target = "content/fonts/" + fontFile;
+							if (existing.Add(target))
+								sourceAssets.Add(new SourceAsset(target, customFont.SourcePath));
+						}
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+	}
+
+	private static HashSet<string> BuildOverrideDirectorySet(IReadOnlyList<SourceAsset> sourceAssets)
+	{
+		HashSet<string> directories = new(StringComparer.OrdinalIgnoreCase) { string.Empty, "content" };
+		foreach (SourceAsset asset in sourceAssets)
+		{
+			string current = asset.RelativePath;
+			while (true)
+			{
+				int separator = current.LastIndexOf('/');
+				if (separator <= 0)
+					break;
+				current = current[..separator];
+				if (!directories.Add(current))
+					break;
+			}
+		}
+		return directories;
+	}
+
+	private static void MirrorMocktailBaseTree(
+		string baseDirectory,
+		string destinationDirectory,
+		string relativeDirectory,
+		HashSet<string> overrideDirectories,
+		Dictionary<string, SourceAsset> overrideMap,
+		CancellationToken cancellationToken)
+	{
+		if (!Directory.Exists(baseDirectory))
+			return;
+
+		foreach (FileSystemInfo entry in new DirectoryInfo(baseDirectory).EnumerateFileSystemInfos())
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			string childRelative = string.IsNullOrEmpty(relativeDirectory)
+				? entry.Name
+				: relativeDirectory + "/" + entry.Name;
+			string destinationPath = Path.Combine(destinationDirectory, entry.Name);
+
+			if (entry is DirectoryInfo)
+			{
+				if (overrideDirectories.Contains(childRelative))
+				{
+					Directory.CreateDirectory(destinationPath);
+					MirrorMocktailBaseTree(entry.FullName, destinationPath, childRelative, overrideDirectories, overrideMap, cancellationToken);
+				}
+				else
+				{
+					string relativeTarget = Path.GetRelativePath(destinationDirectory, entry.FullName);
+					Directory.CreateSymbolicLink(destinationPath, relativeTarget);
+				}
+			}
+			else if (entry is FileInfo)
+			{
+				if (overrideMap.ContainsKey(childRelative))
+					continue;
+				string relativeTarget = Path.GetRelativePath(destinationDirectory, entry.FullName);
+				File.CreateSymbolicLink(destinationPath, relativeTarget);
+			}
+		}
+	}
+
+	private static void CreateOverlayBridgeLink(string sourceDirectory, string linkPath, string relativeTarget)
+	{
+		if (!Directory.Exists(sourceDirectory) && new DirectoryInfo(sourceDirectory).LinkTarget is null)
+			return;
+		if (Directory.Exists(linkPath) || File.Exists(linkPath) || new DirectoryInfo(linkPath).LinkTarget is not null)
+			return;
+		Directory.CreateSymbolicLink(linkPath, relativeTarget);
+	}
+
+	private static void TryDeleteDirectory(string path)
+	{
+		try
+		{
+			if (Directory.Exists(path))
+				Directory.Delete(path, true);
+		}
+		catch (Exception)
+		{
 		}
 	}
 

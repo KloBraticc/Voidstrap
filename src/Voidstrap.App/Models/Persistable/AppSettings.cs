@@ -219,6 +219,14 @@ namespace Voidstrap.Models.Persistable
 
         public string MocktailExecutablePath { get; set; } = "";
 
+        public bool MocktailHighPerformanceEngine { get; set; } = false;
+
+        public bool MocktailHighPerformancePowerBoost { get; set; } = true;
+
+        public bool MocktailHighPerformanceDriverBoost { get; set; } = true;
+
+        public bool MocktailHighPerformanceLowLatency { get; set; } = true;
+
         public string LinuxStudioRuntime { get; set; } = "vinegar";
 
         public string RosemarySwapInterval { get; set; } = "";

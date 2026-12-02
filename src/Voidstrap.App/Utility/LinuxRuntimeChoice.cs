@@ -200,10 +200,16 @@ public static class LinuxRuntimeChoice
 
     public static void SelectDefaults(bool rosemary)
     {
+        SelectDefaults(rosemary ? Rosemary : Sober);
+    }
+
+    public static void SelectDefaults(string playerRuntime)
+    {
         if (App.Settings?.Prop == null)
             return;
-        App.Settings.Prop.LinuxPlayerRuntime = rosemary ? Rosemary : Sober;
-        App.Settings.Prop.LinuxStudioRuntime = rosemary ? Rosemary : Vinegar;
+        string normalized = NormalizePlayerRuntime(playerRuntime);
+        App.Settings.Prop.LinuxPlayerRuntime = normalized;
+        App.Settings.Prop.LinuxStudioRuntime = normalized == Rosemary ? Rosemary : Vinegar;
         App.Settings.Save();
         _pageUsesRosemary = null;
         _pageRuntime = null;

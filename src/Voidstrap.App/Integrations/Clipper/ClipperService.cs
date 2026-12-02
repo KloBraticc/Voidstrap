@@ -44,7 +44,9 @@ public static class ClipperService
         _lastProcessCheckUtc = now;
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            _lastProcessAlive = Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow();
+            _lastProcessAlive =
+                Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow();
             return _lastProcessAlive;
         }
         try

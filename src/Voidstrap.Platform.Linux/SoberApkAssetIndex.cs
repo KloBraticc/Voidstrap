@@ -28,6 +28,21 @@ public sealed record SoberApkAssetIndexPaths(
 			Path.Combine(home, ".var", "app", "org.vinegarhq.Sober", "data", "sober"),
 			Path.Combine(cacheHome, "voidstrap", "sober.apk.assets.json"));
 	}
+
+	public static SoberApkAssetIndexPaths CreateForMocktail(bool flatpak)
+	{
+		string home = Environment.GetEnvironmentVariable("HOME") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		if (string.IsNullOrWhiteSpace(home) || !Path.IsPathRooted(home))
+			throw new DirectoryNotFoundException("The user home directory is unavailable");
+
+		string cacheHome = Environment.GetEnvironmentVariable("XDG_CACHE_HOME") ?? Path.Combine(home, ".cache");
+		if (!Path.IsPathRooted(cacheHome))
+			cacheHome = Path.Combine(home, ".cache");
+
+		return new SoberApkAssetIndexPaths(
+			LinuxMocktailRuntimeProvider.MocktailDataRoot(flatpak),
+			Path.Combine(cacheHome, "voidstrap", flatpak ? "mocktail.flatpak.apk.assets.json" : "mocktail.native.apk.assets.json"));
+	}
 }
 
 public sealed class SoberApkAssetIndex
@@ -184,6 +199,33 @@ public sealed class SoberApkAssetIndex
 		{
 			string root = Path.GetFullPath(destinationDirectory);
 			Directory.CreateDirectory(root);
+			if (Directory.Exists(PackageFile))
+			{
+				foreach (string relativeCanonical in CanonicalPaths)
+				{
+					cancellationToken.ThrowIfCancellationRequested();
+					string relative = relativeCanonical;
+					if (relative.StartsWith(AndroidPlatformRoot + "/", StringComparison.Ordinal))
+						relative = PlatformContentRoot + "pc" + relative[AndroidPlatformRoot.Length..];
+					else if (!relative.StartsWith("content/", StringComparison.Ordinal) && !relative.StartsWith("ExtraContent/", StringComparison.Ordinal))
+						continue;
+
+					string source = Path.Combine(PackageFile, relativeCanonical.Replace('/', Path.DirectorySeparatorChar));
+					if (!File.Exists(source))
+						continue;
+					string destination = Path.GetFullPath(Path.Combine(root, relative.Replace('/', Path.DirectorySeparatorChar)));
+					if (!destination.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+						continue;
+
+					Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+					await using FileStream input = new(source, FileMode.Open, FileAccess.Read, FileShare.Read);
+					await using FileStream output = new(destination, FileMode.Create, FileAccess.Write, FileShare.None);
+					await input.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
+					extracted++;
+				}
+				return OperationResult<int>.Success(extracted);
+			}
+
 			using ZipArchive archive = ZipFile.OpenRead(PackageFile);
 			foreach (ZipArchiveEntry entry in archive.Entries)
 			{
@@ -219,7 +261,7 @@ public sealed class SoberApkAssetIndex
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
 		{
-			return OperationResult<int>.Fail("SoberApkExtractFailed", "The installed Sober Roblox package could not be read: " + ex.Message);
+			return OperationResult<int>.Fail("SoberApkExtractFailed", "The installed Roblox package could not be read: " + ex.Message);
 		}
 
 		return OperationResult<int>.Success(extracted);
@@ -293,6 +335,27 @@ public sealed class SoberApkAssetIndex
 		try
 		{
 			Directory.CreateDirectory(destinationDirectory);
+			if (Directory.Exists(PackageFile))
+			{
+				string sourceDirectory = Path.Combine(PackageFile, normalized.Value.Replace('/', Path.DirectorySeparatorChar));
+				if (Directory.Exists(sourceDirectory))
+				{
+					foreach (string sourceFile in Directory.EnumerateFiles(sourceDirectory))
+					{
+						cancellationToken.ThrowIfCancellationRequested();
+						string name = Path.GetFileName(sourceFile);
+						if (!string.IsNullOrEmpty(searchExtension) && !name.EndsWith(searchExtension, StringComparison.OrdinalIgnoreCase))
+							continue;
+						string destination = Path.Combine(destinationDirectory, name);
+						await using FileStream input = new(sourceFile, FileMode.Open, FileAccess.Read, FileShare.Read);
+						await using FileStream output = new(destination, FileMode.Create, FileAccess.Write, FileShare.None);
+						await input.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
+						extracted++;
+					}
+				}
+				return OperationResult<int>.Success(extracted);
+			}
+
 			using ZipArchive archive = ZipFile.OpenRead(PackageFile);
 			foreach (ZipArchiveEntry entry in archive.Entries)
 			{
@@ -364,6 +427,11 @@ public sealed class SoberApkAssetIndexProvider
 		return new SoberApkAssetIndexProvider(SoberApkAssetIndexPaths.CreateDefault());
 	}
 
+	public static SoberApkAssetIndexProvider CreateForMocktail(bool flatpak)
+	{
+		return new SoberApkAssetIndexProvider(SoberApkAssetIndexPaths.CreateForMocktail(flatpak));
+	}
+
 	public async Task<OperationResult<SoberApkAssetIndex>> LoadAsync(CancellationToken cancellationToken = default)
 	{
 		try
@@ -374,18 +442,18 @@ public sealed class SoberApkAssetIndexProvider
 				return OperationResult<SoberApkAssetIndex>.Fail(packageResult.Failure!.Code, packageResult.Failure.Message, packageResult.Failure.State);
 
 			string packageFile = packageResult.Value;
-			string sha256;
-			await using (FileStream stream = new(packageFile, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan))
-			{
-				byte[] digest = await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false);
-				sha256 = Convert.ToHexString(digest);
-			}
+			bool directorySource = Directory.Exists(packageFile);
+			string sha256 = directorySource
+				? ComputeDirectoryDigest(packageFile)
+				: await ComputeFileDigestAsync(packageFile, cancellationToken).ConfigureAwait(false);
 
 			OperationResult<SoberApkAssetIndex>? cached = await TryReadCacheAsync(packageFile, sha256, cancellationToken).ConfigureAwait(false);
 			if (cached is not null)
 				return cached;
 
-			OperationResult<List<string>> readResult = ReadPackageAssets(packageFile, cancellationToken);
+			OperationResult<List<string>> readResult = directorySource
+				? ReadDirectoryAssets(packageFile, cancellationToken)
+				: ReadPackageAssets(packageFile, cancellationToken);
 			if (!readResult.Succeeded || readResult.Value is null)
 				return OperationResult<SoberApkAssetIndex>.Fail(readResult.Failure!.Code, readResult.Failure.Message, readResult.Failure.State);
 
@@ -408,12 +476,83 @@ public sealed class SoberApkAssetIndexProvider
 		}
 		catch (InvalidDataException ex)
 		{
-			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkInvalid", "The installed Sober Roblox package is invalid: " + ex.Message);
+			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkInvalid", "The installed Roblox package is invalid: " + ex.Message);
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
 		{
-			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkReadFailed", "The installed Sober Roblox package could not be indexed: " + ex.Message);
+			return OperationResult<SoberApkAssetIndex>.Fail("SoberApkReadFailed", "The installed Roblox package could not be indexed: " + ex.Message);
 		}
+	}
+
+	private static async Task<string> ComputeFileDigestAsync(string filePath, CancellationToken cancellationToken)
+	{
+		await using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan);
+		byte[] digest = await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false);
+		return Convert.ToHexString(digest);
+	}
+
+	private static string ComputeDirectoryDigest(string directoryPath)
+	{
+		string payloadJson = Path.Combine(Directory.GetParent(directoryPath)?.FullName ?? directoryPath, "roblox_payload.json");
+		if (File.Exists(payloadJson))
+		{
+			try
+			{
+				using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(payloadJson));
+				if (doc.RootElement.TryGetProperty("assets", out JsonElement assets)
+					&& assets.TryGetProperty("sha256_tree", out JsonElement tree)
+					&& tree.ValueKind == JsonValueKind.String
+					&& !string.IsNullOrWhiteSpace(tree.GetString()))
+					return "DIR:" + tree.GetString();
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(directoryPath + "|" + Directory.GetLastWriteTimeUtc(directoryPath).Ticks));
+		return "DIR:" + Convert.ToHexString(digest);
+	}
+
+	private static OperationResult<List<string>> ReadDirectoryAssets(string assetsDirectory, CancellationToken cancellationToken)
+	{
+		List<string> paths = [];
+		HashSet<string> exact = new(StringComparer.Ordinal);
+		HashSet<string> insensitive = new(StringComparer.OrdinalIgnoreCase);
+		Stack<string> pending = new();
+		pending.Push(assetsDirectory);
+		while (pending.Count > 0)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			string current = pending.Pop();
+			foreach (FileSystemInfo entry in new DirectoryInfo(current).EnumerateFileSystemInfos())
+			{
+				cancellationToken.ThrowIfCancellationRequested();
+				if (IsSymbolicLink(entry))
+					continue;
+				if (entry is DirectoryInfo)
+				{
+					pending.Push(entry.FullName);
+					continue;
+				}
+				if (entry is not FileInfo)
+					continue;
+				if (paths.Count >= MaximumAssetEntries)
+					return OperationResult<List<string>>.Fail("SoberApkTooLarge", "The installed Roblox package contains too many assets");
+				string relative = Path.GetRelativePath(assetsDirectory, entry.FullName).Replace('\\', '/');
+				OperationResult<string> normalized = SoberApkAssetIndex.Normalize(relative);
+				if (!normalized.Succeeded || normalized.Value is null)
+					continue;
+				if (!exact.Add(normalized.Value) || !insensitive.Add(normalized.Value))
+					continue;
+				paths.Add(normalized.Value);
+			}
+		}
+
+		if (paths.Count == 0)
+			return OperationResult<List<string>>.Fail("SoberApkAssetsMissing", "The installed Roblox package does not contain an assets directory");
+		paths.Sort(StringComparer.Ordinal);
+		return OperationResult<List<string>>.Success(paths);
 	}
 
 	private OperationResult<string> FindPackageFile(CancellationToken cancellationToken)
@@ -421,6 +560,10 @@ public sealed class SoberApkAssetIndexProvider
 		string activePackage = Path.GetFullPath(_paths.ActivePackageFile);
 		if (File.Exists(activePackage))
 			return ValidatePackageFile(activePackage);
+
+		OperationResult<string>? mocktailSource = TryFindMocktailPackageSource();
+		if (mocktailSource is not null)
+			return mocktailSource;
 
 		string packagesRoot = Path.GetFullPath(_paths.PackagesDirectory);
 		if (!Directory.Exists(packagesRoot))
@@ -470,6 +613,61 @@ public sealed class SoberApkAssetIndexProvider
 		});
 
 		return ValidatePackageFile(preferred[0].FullName);
+	}
+
+	private OperationResult<string>? TryFindMocktailPackageSource()
+	{
+		string dataRoot = Path.GetFullPath(_paths.SoberDataDirectory);
+		string currentManifest = Path.Combine(dataRoot, "current.json");
+		if (File.Exists(currentManifest))
+		{
+			try
+			{
+				using JsonDocument document = JsonDocument.Parse(File.ReadAllText(currentManifest));
+				if (document.RootElement.ValueKind == JsonValueKind.Object
+					&& document.RootElement.TryGetProperty("payload_path", out JsonElement payloadElement)
+					&& payloadElement.ValueKind == JsonValueKind.String
+					&& payloadElement.GetString() is { Length: > 0 } payloadPath)
+				{
+					string payloadRoot = Path.GetFullPath(Path.Combine(dataRoot, payloadPath));
+					if (payloadRoot.StartsWith(dataRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+					{
+						string baseApk = Path.Combine(payloadRoot, "sober_apk", "base.apk");
+						if (File.Exists(baseApk))
+							return ValidatePackageFile(baseApk);
+						string assetsDir = Path.Combine(payloadRoot, "assets");
+						if (Directory.Exists(assetsDir))
+							return OperationResult<string>.Success(assetsDir);
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		string payloadsRoot = Path.Combine(dataRoot, "payloads");
+		if (!Directory.Exists(payloadsRoot) || IsSymbolicLink(new DirectoryInfo(payloadsRoot)))
+			return null;
+
+		List<DirectoryInfo> payloadDirs = new DirectoryInfo(payloadsRoot)
+			.EnumerateDirectories()
+			.Where(static d => !IsSymbolicLink(d))
+			.OrderByDescending(static d => d.LastWriteTimeUtc)
+			.ToList();
+		foreach (DirectoryInfo dir in payloadDirs)
+		{
+			string baseApk = Path.Combine(dir.FullName, "sober_apk", "base.apk");
+			if (File.Exists(baseApk))
+				return ValidatePackageFile(baseApk);
+		}
+		foreach (DirectoryInfo dir in payloadDirs)
+		{
+			string assetsDir = Path.Combine(dir.FullName, "assets");
+			if (Directory.Exists(assetsDir))
+				return OperationResult<string>.Success(assetsDir);
+		}
+		return null;
 	}
 
 	private static OperationResult<string> ValidatePackageFile(string packageFile)

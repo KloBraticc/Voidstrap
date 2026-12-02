@@ -957,10 +957,11 @@ public sealed class ServerMatchmaker : IDisposable
             return;
         }
 
+        string runtimeName = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail ? "Mocktail" : "Sober";
         _linuxRejoinPlaceId = placeId;
         _linuxRejoinTarget = (targetName ?? "").Trim();
         BeginLinuxRejoinLease();
-        App.Logger.WriteLine(LOG_IDENT, "Closing Sober and joining the selected matchmaker server");
+        App.Logger.WriteLine(LOG_IDENT, "Closing " + runtimeName + " and joining the selected matchmaker server");
         Voidstrap.Platform.OperationResult<Voidstrap.Platform.LaunchSession> result;
         try
         {
@@ -975,19 +976,19 @@ public sealed class ServerMatchmaker : IDisposable
         catch (Exception ex)
         {
             ClearLinuxRejoin();
-            App.Logger.WriteLine(LOG_IDENT, "Sober matchmaker rejoin failed: " + ex.Message);
-            ShowAlert("Sober could not join the selected server: " + ex.Message, 10);
+            App.Logger.WriteLine(LOG_IDENT, runtimeName + " matchmaker rejoin failed: " + ex.Message);
+            ShowAlert(runtimeName + " could not join the selected server: " + ex.Message, 10);
             return;
         }
 
         if (result.Succeeded)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Sober accepted the matchmaker rejoin");
+            App.Logger.WriteLine(LOG_IDENT, runtimeName + " accepted the matchmaker rejoin");
             return;
         }
 
         ClearLinuxRejoin();
-        string error = result.Failure?.Message ?? "Sober did not accept the matchmaker rejoin";
+        string error = result.Failure?.Message ?? (runtimeName + " did not accept the matchmaker rejoin");
         App.Logger.WriteLine(LOG_IDENT, error);
         ShowAlert(error, 10);
     }

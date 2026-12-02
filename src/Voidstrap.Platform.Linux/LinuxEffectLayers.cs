@@ -42,24 +42,24 @@ public static class LinuxEffectLayers
 
 	private static readonly object BranchGate = new();
 
-	private static string? _layerBranch;
+	private static readonly Dictionary<string, string?> BranchByApp = new(StringComparer.Ordinal);
 
-	public static string LayerBranch
+	public static string LayerBranch => GetLayerBranch(null);
+
+	public static string GetLayerBranch(string? flatpakAppId)
 	{
-		get
+		string key = string.IsNullOrWhiteSpace(flatpakAppId) ? string.Empty : flatpakAppId;
+		lock (BranchGate)
 		{
-			lock (BranchGate)
-			{
-				if (_layerBranch is not null)
-					return _layerBranch;
+			if (BranchByApp.TryGetValue(key, out string? cached) && cached is not null)
+				return cached;
 
-				string? resolved = ResolveLayerBranch();
-				if (resolved is null)
-					return DefaultLayerBranch;
+			string? resolved = ResolveLayerBranch(string.IsNullOrWhiteSpace(flatpakAppId) ? null : flatpakAppId);
+			if (resolved is null)
+				return DefaultLayerBranch;
 
-				_layerBranch = resolved;
-				return resolved;
-			}
+			BranchByApp[key] = resolved;
+			return resolved;
 		}
 	}
 
@@ -89,17 +89,62 @@ public static class LinuxEffectLayers
 
 	public static bool IsInstalled(string layerId)
 	{
-		return IsNativeInstalled(layerId);
+		return IsInstalled(layerId, null);
 	}
 
-	private static bool IsNativeInstalled(string layerId)
+	public static bool IsInstalled(string layerId, string? flatpakAppId)
+	{
+		return IsNativeInstalled(layerId, flatpakAppId);
+	}
+
+	public static bool IsHostVulkanLayerInstalled(string layerId)
+	{
+		if (string.IsNullOrWhiteSpace(layerId))
+			return false;
+		string[] needles = layerId switch
+		{
+			ShaderLayerId => ["vkBasalt", "vkbasalt"],
+			MangoHudLayerId => ["MangoHud", "mangohud"],
+			FrameGenLayerId => ["LS_frame_generation", "lsfg"],
+			_ => [layerId]
+		};
+		string home = Environment.GetEnvironmentVariable("HOME") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		string dataHome = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } xdg ? xdg : Path.Combine(home, ".local", "share");
+		string[] directories =
+		[
+			"/usr/share/vulkan/implicit_layer.d",
+			"/etc/vulkan/implicit_layer.d",
+			"/usr/local/share/vulkan/implicit_layer.d",
+			Path.Combine(dataHome, "vulkan", "implicit_layer.d")
+		];
+		foreach (string directory in directories)
+		{
+			try
+			{
+				if (!Directory.Exists(directory))
+					continue;
+				foreach (string file in Directory.EnumerateFiles(directory, "*.json"))
+				{
+					string name = Path.GetFileName(file);
+					if (needles.Any(needle => name.Contains(needle, StringComparison.OrdinalIgnoreCase)))
+						return true;
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+		return false;
+	}
+
+	private static bool IsNativeInstalled(string layerId, string? flatpakAppId)
 	{
 		if (string.IsNullOrWhiteSpace(layerId))
 			return false;
 
 		try
 		{
-			string branch = LayerBranch;
+			string branch = GetLayerBranch(flatpakAppId);
 			if (LinuxFlatpakHost.IsSandboxed)
 			{
 				SystemProcessService processes = new();
@@ -136,7 +181,7 @@ public static class LinuxEffectLayers
 	public static void RefreshState()
 	{
 		lock (BranchGate)
-			_layerBranch = null;
+			BranchByApp.Clear();
 		LinuxEffectLayerFallback.RemoveLegacyCopies();
 	}
 
@@ -145,11 +190,24 @@ public static class LinuxEffectLayers
 		return new LinuxEffectLayerState(IsInstalled(ShaderLayerId), IsInstalled(FrameGenLayerId));
 	}
 
-	public static async Task<OperationResult> InstallAsync(IProcessService processes, string layerId, CancellationToken cancellationToken = default)
+	public static LinuxEffectLayerState GetState(bool flatpak, string? flatpakAppId = null)
+	{
+		return flatpak
+			? new LinuxEffectLayerState(IsInstalled(ShaderLayerId, flatpakAppId), IsInstalled(FrameGenLayerId, flatpakAppId))
+			: new LinuxEffectLayerState(IsHostVulkanLayerInstalled(ShaderLayerId), IsHostVulkanLayerInstalled(FrameGenLayerId));
+	}
+
+	public static Task<OperationResult> InstallAsync(IProcessService processes, string layerId, CancellationToken cancellationToken = default)
+	{
+		return InstallAsync(processes, layerId, null, cancellationToken);
+	}
+
+	public static async Task<OperationResult> InstallAsync(IProcessService processes, string layerId, string? flatpakAppId, CancellationToken cancellationToken = default)
 	{
 		ArgumentNullException.ThrowIfNull(processes);
 		cancellationToken.ThrowIfCancellationRequested();
-		if (IsInstalled(layerId))
+		string branch = GetLayerBranch(flatpakAppId);
+		if (IsInstalled(layerId, flatpakAppId))
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			return OperationResult.Success();
@@ -158,7 +216,7 @@ public static class LinuxEffectLayers
 		if (LinuxFlatpakHost.TryCreateCommand(processes, ["remote-add", "--if-not-exists", "--user", RemoteName, RemoteUrl], out ProcessCommand remote))
 			await processes.ExecuteAsync(remote, cancellationToken).ConfigureAwait(false);
 
-		if (!LinuxFlatpakHost.TryCreateCommand(processes, ["install", "--user", "--noninteractive", RemoteName, layerId + "//" + LayerBranch], out ProcessCommand command))
+		if (!LinuxFlatpakHost.TryCreateCommand(processes, ["install", "--user", "--noninteractive", RemoteName, layerId + "//" + branch], out ProcessCommand command))
 			return OperationResult.Fail("FlatpakMissing", "Flatpak is not installed");
 
 		OperationResult<ProcessExecution> result = await processes
@@ -169,33 +227,65 @@ public static class LinuxEffectLayers
 		if (!result.Succeeded || result.Value is null)
 			return OperationResult.Fail("EffectLayerInstallFailed", result.Failure?.Message ?? "The effect layer could not be installed");
 
-		if (result.Value.ExitCode != 0 && !IsInstalled(layerId))
+		if (result.Value.ExitCode != 0 && !IsInstalled(layerId, flatpakAppId))
 		{
 			OperationResult fallback = await LinuxEffectLayerFallback.PrepareAsync(processes, layerId, cancellationToken).ConfigureAwait(false);
 			return fallback.Succeeded
 				? fallback
-				: OperationResult.Fail("EffectLayerInstallFailed", "The " + LayerBranch + " effect layer could not be installed: " + LastLine(result.Value.StandardError) + "\n" + fallback.Failure?.Message);
+				: OperationResult.Fail("EffectLayerInstallFailed", "The " + branch + " effect layer could not be installed: " + LastLine(result.Value.StandardError) + "\n" + fallback.Failure?.Message);
 		}
 
-		return IsInstalled(layerId)
+		return IsInstalled(layerId, flatpakAppId)
 			? OperationResult.Success()
 			: OperationResult.Fail("EffectLayerInstallFailed", "The effect layer did not appear after installing");
 	}
 
-	private static string? ResolveLayerBranch()
+	private static string? ResolveLayerBranch(string? flatpakAppId)
 	{
 		try
 		{
 			SystemProcessService processes = new();
-			OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> sober = LinuxSoberRuntimeProvider.FindSoberInstallationAsync(processes, CancellationToken.None).GetAwaiter().GetResult();
-			if (!sober.Succeeded || sober.Value is null)
+			string? reference = null;
+			string? scope = null;
+			if (string.Equals(flatpakAppId, LinuxMocktailRuntimeProvider.ApplicationId, StringComparison.Ordinal))
+			{
+				(string Scope, string Reference)? mocktail = LinuxMocktailRuntimeProvider.FindFlatpakSelectionAsync(processes, CancellationToken.None).GetAwaiter().GetResult();
+				if (mocktail is not null)
+				{
+					scope = mocktail.Value.Scope;
+					reference = mocktail.Value.Reference;
+				}
+			}
+
+			if (reference is null)
+			{
+				OperationResult<LinuxSoberRuntimeProvider.SoberFlatpakSelection> sober = LinuxSoberRuntimeProvider.FindSoberInstallationAsync(processes, CancellationToken.None).GetAwaiter().GetResult();
+				if (sober.Succeeded && sober.Value is not null)
+				{
+					scope = sober.Value.Scope;
+					reference = sober.Value.Reference;
+				}
+			}
+
+			if (reference is null)
+			{
+				(string Scope, string Reference)? mocktail = LinuxMocktailRuntimeProvider.FindFlatpakSelectionAsync(processes, CancellationToken.None).GetAwaiter().GetResult();
+				if (mocktail is not null)
+				{
+					scope = mocktail.Value.Scope;
+					reference = mocktail.Value.Reference;
+				}
+			}
+
+			if (string.IsNullOrWhiteSpace(reference))
 				return null;
-			string? runtime = ReadMetadataValue(processes, sober.Value.Reference, "Application", "runtime", sober.Value.Scope);
+
+			string? runtime = ReadMetadataValue(processes, reference, "Application", "runtime", scope);
 			if (string.IsNullOrWhiteSpace(runtime))
 				return null;
 
-			string? version = ReadMetadataValue(processes, sober.Value.Reference, "Extension " + VulkanLayerExtension, "version", sober.Value.Scope)
-				?? ReadMetadataValue(processes, runtime, "Extension " + VulkanLayerExtension, "version", sober.Value.Scope)
+			string? version = ReadMetadataValue(processes, reference, "Extension " + VulkanLayerExtension, "version", scope)
+				?? ReadMetadataValue(processes, runtime, "Extension " + VulkanLayerExtension, "version", scope)
 				?? ReadMetadataValue(processes, runtime, "Extension " + VulkanLayerExtension, "version");
 			return string.IsNullOrWhiteSpace(version) ? null : version;
 		}
@@ -326,6 +416,11 @@ public static class LinuxEffectLayers
 
 	public static IReadOnlyList<string> BuildLaunchArguments(LinuxEffectOptions options)
 	{
+		return BuildLaunchArguments(options, null);
+	}
+
+	public static IReadOnlyList<string> BuildLaunchArguments(LinuxEffectOptions options, string? flatpakAppId)
+	{
 		List<string> arguments = [];
 		if (options is null || !options.Enabled)
 			return arguments;
@@ -335,19 +430,45 @@ public static class LinuxEffectLayers
 			|| !string.IsNullOrWhiteSpace(options.GradingShader)
 			|| !string.IsNullOrWhiteSpace(options.HomepageShader);
 
-		if (wantsShaders && IsInstalled(ShaderLayerId))
+		if (wantsShaders && IsInstalled(ShaderLayerId, flatpakAppId))
 		{
 			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
 			arguments.Add("--env=ENABLE_VKBASALT=1");
 			arguments.Add("--env=VKBASALT_CONFIG_FILE=" + ConfigFile);
 		}
 
-		if (options.FrameGenMultiplier > 1 && IsInstalled(FrameGenLayerId))
+		if (options.FrameGenMultiplier > 1 && IsInstalled(FrameGenLayerId, flatpakAppId))
 		{
 			arguments.Add("--env=ENABLE_LSFG=1");
 			arguments.Add("--env=LSFG_MULTIPLIER=" + options.FrameGenMultiplier.ToString(CultureInfo.InvariantCulture));
 		}
 
 		return arguments;
+	}
+
+	public static Dictionary<string, string> BuildNativeLaunchEnvironment(LinuxEffectOptions options)
+	{
+		Dictionary<string, string> environment = new(StringComparer.Ordinal);
+		if (options is null || !options.Enabled)
+			return environment;
+
+		bool wantsShaders = !string.IsNullOrWhiteSpace(options.AntiAliasing)
+			|| options.Sharpening
+			|| !string.IsNullOrWhiteSpace(options.GradingShader)
+			|| !string.IsNullOrWhiteSpace(options.HomepageShader);
+
+		if (wantsShaders && IsHostVulkanLayerInstalled(ShaderLayerId))
+		{
+			environment["ENABLE_VKBASALT"] = "1";
+			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;
+		}
+
+		if (options.FrameGenMultiplier > 1 && IsHostVulkanLayerInstalled(FrameGenLayerId))
+		{
+			environment["ENABLE_LSFG"] = "1";
+			environment["LSFG_MULTIPLIER"] = options.FrameGenMultiplier.ToString(CultureInfo.InvariantCulture);
+		}
+
+		return environment;
 	}
 }

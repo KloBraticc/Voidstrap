@@ -15,14 +15,16 @@ public static class LinuxSoberMemory
             if [ -r "$directory/cgroup" ]; then
                 while IFS= read -r group; do
                     case "$group" in
-                        *app-flatpak-org.vinegarhq.Sober-*.scope*) matched=1; break ;;
+                        *app-flatpak-org.vinegarhq.Sober-*.scope*|*app-flatpak-space.bigrat.mocktail-*.scope*) matched=1; break ;;
                     esac
                 done < "$directory/cgroup" 2>/dev/null
             fi
             if [ "$matched" = 0 ] && [ -r "$directory/comm" ]; then
                 IFS= read -r name < "$directory/comm" 2>/dev/null || continue
-                [ "$name" = sober ] || continue
-                matched=1
+                case "$name" in
+                    sober|mocktail) matched=1 ;;
+                    *) continue ;;
+                esac
             fi
             [ "$matched" = 1 ] || continue
             if [ ! -r "$directory/status" ]; then
@@ -76,8 +78,11 @@ public static class LinuxSoberMemory
             string? currentOwner = ReadOwner("/proc/self/status");
             if (currentOwner is null)
                 return null;
+            HashSet<int> processIds = new(LinuxSoberProcessProbe.GetSandboxProcessIds());
+            foreach (int mocktailPid in LinuxMocktailRuntimeProvider.GetMocktailProcessIds())
+                processIds.Add(mocktailPid);
             long total = 0;
-            foreach (int processId in LinuxSoberProcessProbe.GetSandboxProcessIds())
+            foreach (int processId in processIds)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string status = $"/proc/{processId}/status";

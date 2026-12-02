@@ -218,11 +218,15 @@ public static class FileModManager
             (directory, guid) = FindExistingSoberClient();
             if (directory is not null)
                 return (directory, guid);
-            if (Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow())
+            bool playerRunning = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail
+                ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
+                : Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow();
+            if (playerRunning)
             {
+                string runtimeName = Voidstrap.Utility.LinuxRuntimeChoice.PlayerUsesMocktail ? "Mocktail" : "Sober";
                 App.Logger?.WriteLine(
                     "FileModManager::FindPlayerVersion",
-                    "Sober is running, its Roblox files are unpacked after it closes"
+                    $"{runtimeName} is running, its Roblox files are unpacked after it closes"
                 );
                 return (null, null);
             }
