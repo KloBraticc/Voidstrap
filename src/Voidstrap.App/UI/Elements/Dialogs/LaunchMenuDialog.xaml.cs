@@ -321,6 +321,9 @@ public partial class LaunchMenuDialog : WpfUiWindow
         if (IsPortableAccountMenuOpen
             && !new Rect(AccountSelectorButton.RenderSize).Contains(e.GetPosition(AccountSelectorButton)))
             ClosePortableAccountMenu();
+        if (_portableLaunchTargetMenu != null
+            && !new Rect(LaunchTargetButton.RenderSize).Contains(e.GetPosition(LaunchTargetButton)))
+            ClosePortableLaunchTargetMenu();
         if (
             _launchTargetMenu?.IsOpen == true
             && !new Rect(LaunchTargetButton.RenderSize).Contains(e.GetPosition(LaunchTargetButton))

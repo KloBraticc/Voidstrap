@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 using Voidstrap.UI.ViewModels.Installer;
 
 namespace Voidstrap.UI.Elements.Dialogs;
@@ -106,6 +107,9 @@ public partial class LaunchMenuDialog
         menu.Closed -= OnPortableAccountMenuClosed;
         if (ReferenceEquals(_portableAccountMenu, menu))
             _portableAccountMenu = null;
+        PortableAccountCard.BeginAnimation(OpacityProperty, null);
+        if (PortableAccountCard.RenderTransform is TranslateTransform slide)
+            slide.BeginAnimation(TranslateTransform.YProperty, null);
         menu.Content = null;
         PortableAccountContent.Child = PortableAccountCard;
         PortableAccountRows.Children.Clear();

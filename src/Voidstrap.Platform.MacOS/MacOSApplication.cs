@@ -78,18 +78,18 @@ public static partial class MacOSApplication
 			if (application == 0)
 				return false;
 			SendBool(application, sel_registerName("activateIgnoringOtherApps:"), true);
-			nint windows = Send(application, sel_registerName("windows"));
-			nint count = windows == 0 ? 0 : Send(windows, sel_registerName("count"));
-			for (nint index = 0; index < count; index++)
+			nint existingKey = Send(application, sel_registerName("keyWindow"));
+			if (existingKey != 0 && SendReturnsBool(existingKey, sel_registerName("isVisible")))
+				return true;
+			nint target = FindFrontKeyWindow(Send(application, sel_registerName("orderedWindows")), reverse: false);
+			if (target == 0)
+				target = FindFrontKeyWindow(Send(application, sel_registerName("windows")), reverse: true);
+			if (target != 0)
 			{
-				nint window = SendIndex(windows, sel_registerName("objectAtIndex:"), (nuint)index);
-				if (window == 0 || !SendReturnsBool(window, sel_registerName("isVisible")) || !SendReturnsBool(window, sel_registerName("canBecomeKeyWindow")))
-					continue;
-				SendObject(window, sel_registerName("makeKeyAndOrderFront:"), 0);
-				nint content = Send(window, sel_registerName("contentView"));
+				SendObject(target, sel_registerName("makeKeyAndOrderFront:"), 0);
+				nint content = Send(target, sel_registerName("contentView"));
 				if (content != 0)
-					SendObject(window, sel_registerName("makeFirstResponder:"), content);
-				break;
+					SendObject(target, sel_registerName("makeFirstResponder:"), content);
 			}
 			return Send(application, sel_registerName("keyWindow")) != 0;
 		}
@@ -101,6 +101,25 @@ public static partial class MacOSApplication
 		{
 			objc_autoreleasePoolPop(pool);
 		}
+	}
+
+	private static nint FindFrontKeyWindow(nint windows, bool reverse)
+	{
+		if (windows == 0)
+			return 0;
+		nint count = Send(windows, sel_registerName("count"));
+		if (count <= 0)
+			return 0;
+		nint start = reverse ? count - 1 : 0;
+		nint step = reverse ? -1 : 1;
+		for (nint index = start; reverse ? index >= 0 : index < count; index += step)
+		{
+			nint window = SendIndex(windows, sel_registerName("objectAtIndex:"), (nuint)index);
+			if (window == 0 || !SendReturnsBool(window, sel_registerName("isVisible")) || !SendReturnsBool(window, sel_registerName("canBecomeKeyWindow")))
+				continue;
+			return window;
+		}
+		return 0;
 	}
 
 	public static bool SetDockIcon(string? pngPath)

@@ -2028,7 +2028,7 @@ public partial class App : Application
 
     private static void ActivateMacApplication(object sender, RoutedEventArgs e)
     {
-        if (_macApplicationActivated || sender is not Window { ShowActivated: true } window)
+        if (_macApplicationActivated || LaunchSettings?.WindowAuditFlag.Active == true || sender is not Window { ShowActivated: true } window)
             return;
         _macApplicationActivated = true;
         _macActivationTimer = new DispatcherTimer(DispatcherPriority.ApplicationIdle, window.Dispatcher)

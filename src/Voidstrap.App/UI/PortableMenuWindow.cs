@@ -17,9 +17,14 @@ internal sealed class PortableMenuWindow : Window
     private static readonly Duration OpenFadeDuration = new(TimeSpan.FromMilliseconds(120));
     private static readonly Duration OpenSlideDuration = new(TimeSpan.FromMilliseconds(160));
     private static readonly CubicEase OpenEase = CreateEase();
+    private const long MacOpenSettleMilliseconds = 350;
 
     private readonly FrameworkElement _anchor;
     private nint _x11Popup = 0;
+    private bool _opening;
+    private bool _dismissing;
+    private bool _macReactivated;
+    private long _openedAt;
 
     public PortableMenuWindow(Window owner, FrameworkElement anchor, FrameworkElement content, double width, double maxHeight)
     {
@@ -120,9 +125,20 @@ internal sealed class PortableMenuWindow : Window
 
     internal void ShowMenu()
     {
-        Show();
-        if (_x11Popup != 0)
-            LinuxWindowInterop.TryFocusWindow(_x11Popup);
+        _opening = true;
+        try
+        {
+            Show();
+            if (_x11Popup != 0)
+                LinuxWindowInterop.TryFocusWindow(_x11Popup);
+            else if (OperatingSystem.IsMacOS() && !_dismissing && IsVisible && !IsActive)
+                Activate();
+        }
+        finally
+        {
+            _opening = false;
+            _openedAt = Environment.TickCount64;
+        }
 
         if (!SystemParameters.ClientAreaAnimation || Content is not FrameworkElement content)
             return;
@@ -145,6 +161,7 @@ internal sealed class PortableMenuWindow : Window
 
     internal void Dismiss(bool restoreFocus)
     {
+        _dismissing = true;
         Window owner = Owner;
         Close();
         if (restoreFocus)
@@ -190,13 +207,43 @@ internal sealed class PortableMenuWindow : Window
         base.OnPreviewKeyDown(e);
     }
 
+    protected override void OnClosed(EventArgs e)
+    {
+        _dismissing = true;
+        base.OnClosed(e);
+    }
+
     protected override void OnDeactivated(EventArgs e)
     {
         base.OnDeactivated(e);
-        _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+        if (_dismissing || _opening)
+            return;
+        if (OperatingSystem.IsMacOS() && Environment.TickCount64 - _openedAt < MacOpenSettleMilliseconds)
         {
-            if (IsVisible && !IsActive && !(Owner.IsActive && _anchor.IsMouseOver))
-                Close();
-        }));
+            if (!_macReactivated && IsVisible && Owner?.IsActive == true)
+            {
+                _macReactivated = true;
+                _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(ReactivateAfterOpen));
+            }
+            return;
+        }
+        _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(CloseIfInactive));
+    }
+
+    private void ReactivateAfterOpen()
+    {
+        if (_dismissing || !IsVisible || IsActive)
+            return;
+        Activate();
+    }
+
+    private void CloseIfInactive()
+    {
+        if (_dismissing || _opening || !IsVisible || IsActive)
+            return;
+        if (OperatingSystem.IsMacOS() && Environment.TickCount64 - _openedAt < MacOpenSettleMilliseconds)
+            return;
+        if (!(Owner?.IsActive == true && _anchor.IsMouseOver))
+            Close();
     }
 }

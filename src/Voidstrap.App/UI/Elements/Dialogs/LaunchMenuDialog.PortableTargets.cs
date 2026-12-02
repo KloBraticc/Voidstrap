@@ -15,9 +15,9 @@ public partial class LaunchMenuDialog
 
     private void TogglePortableLaunchTargetMenu()
     {
-        if (_portableLaunchTargetMenu is { } openMenu)
+        if (_portableLaunchTargetMenu is not null)
         {
-            openMenu.Dismiss(restoreFocus: false);
+            ClosePortableLaunchTargetMenu();
             return;
         }
 
@@ -134,7 +134,19 @@ public partial class LaunchMenuDialog
 
     private void ClosePortableLaunchTargetMenu(bool restoreFocus = false)
     {
-        _portableLaunchTargetMenu?.Dismiss(restoreFocus);
+        if (_portableLaunchTargetMenu is not { } menu)
+            return;
+        DetachPortableLaunchTargetMenu(menu);
+        menu.Dismiss(restoreFocus);
+    }
+
+    private void DetachPortableLaunchTargetMenu(PortableMenuWindow menu)
+    {
+        menu.Closed -= PortableLaunchTargetMenu_Closed;
+        menu.Content = null;
+        if (ReferenceEquals(_portableLaunchTargetMenu, menu))
+            _portableLaunchTargetMenu = null;
+        RotateChevron(0);
     }
 
     private void PortableLaunchTargetMenu_Closed(object? sender, EventArgs e)
@@ -142,9 +154,9 @@ public partial class LaunchMenuDialog
         if (sender is not PortableMenuWindow menu)
             return;
         menu.Closed -= PortableLaunchTargetMenu_Closed;
-        menu.Content = null;
         if (ReferenceEquals(_portableLaunchTargetMenu, menu))
-            _portableLaunchTargetMenu = null;
-        RotateChevron(0);
+            DetachPortableLaunchTargetMenu(menu);
+        else
+            menu.Content = null;
     }
 }

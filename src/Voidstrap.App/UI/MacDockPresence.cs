@@ -13,7 +13,7 @@ internal static class MacDockPresence
 
     internal static void Install()
     {
-        if (!OperatingSystem.IsMacOS() || _timer != null)
+        if (!OperatingSystem.IsMacOS() || _timer != null || App.LaunchSettings?.WindowAuditFlag.Active == true)
             return;
         _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(750) };
         _timer.Tick += OnTick;
