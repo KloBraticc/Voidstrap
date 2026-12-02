@@ -105,10 +105,15 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		}
 
 		ProcessCommand command;
-		Dictionary<string, string> launchEnvironment = GetNvidiaWaylandLaunchEnvironment();
+		(Dictionary<string, string> launchEnvironment, bool forceX11) = GetNvidiaWaylandLaunchOptions();
 		if (string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal))
 		{
 			List<string> flatpakArguments = ["run"];
+			if (forceX11)
+			{
+				flatpakArguments.Add("--nosocket=wayland");
+				flatpakArguments.Add("--socket=x11");
+			}
 			foreach (KeyValuePair<string, string> variable in launchEnvironment)
 				flatpakArguments.Add("--env=" + variable.Key + "=" + variable.Value);
 			flatpakArguments.Add(ApplicationId);
@@ -136,25 +141,37 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			ProcessCompletion: started.Value.Completion));
 	}
 
-	private static Dictionary<string, string> GetNvidiaWaylandLaunchEnvironment()
+	private static (Dictionary<string, string> Environment, bool ForceX11) GetNvidiaWaylandLaunchOptions()
 	{
 		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY"))
 			|| !LinuxGpuCatalog.Cards.Any(static card => string.Equals(card.VendorId, "10de", StringComparison.OrdinalIgnoreCase)))
 		{
-			return [];
+			return ([], false);
 		}
 
 		Dictionary<string, string> variables = new(StringComparer.Ordinal);
-		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEODRIVER"))
-			&& string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER")))
+		bool hasExplicitDriver = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEODRIVER"))
+			|| !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SDL_VIDEO_DRIVER"));
+		bool forceX11 = false;
+
+		if (!hasExplicitDriver)
 		{
-			variables["SDL_VIDEODRIVER"] = "wayland";
+			// libEGL_nvidia segfaults on Wayland when Roblox destroys/recreates RenderView; prefer XWayland when available.
+			if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY")))
+			{
+				variables["SDL_VIDEODRIVER"] = "x11";
+				forceX11 = true;
+			}
+			else
+			{
+				variables["SDL_VIDEODRIVER"] = "wayland";
+			}
 		}
 
 		if (Environment.GetEnvironmentVariable("__NV_DISABLE_EXPLICIT_SYNC") is null)
 			variables["__NV_DISABLE_EXPLICIT_SYNC"] = "1";
 
-		return variables;
+		return (variables, forceX11);
 	}
 
 	public static string MocktailConfigRoot(bool flatpak)
@@ -241,10 +258,17 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		return !string.IsNullOrWhiteSpace(value) && Path.IsPathFullyQualified(value) ? value : fallback;
 	}
 
-	private static bool IsDefaultHomeRequest(Uri uri) =>
-		uri.Scheme.Equals("roblox", StringComparison.OrdinalIgnoreCase)
-		&& uri.AbsolutePath.TrimEnd('/').Equals("/experiences/start", StringComparison.OrdinalIgnoreCase)
-		&& string.IsNullOrWhiteSpace(uri.Query);
+	private static bool IsDefaultHomeRequest(Uri uri)
+	{
+		if (!uri.Scheme.Equals("roblox", StringComparison.OrdinalIgnoreCase) || !string.IsNullOrWhiteSpace(uri.Query))
+			return false;
+
+		string path = uri.AbsolutePath.TrimEnd('/');
+		return (uri.Host.Equals("experiences", StringComparison.OrdinalIgnoreCase)
+				&& path.Equals("/start", StringComparison.OrdinalIgnoreCase))
+			|| (string.IsNullOrEmpty(uri.Host)
+				&& path.Equals("/experiences/start", StringComparison.OrdinalIgnoreCase));
+	}
 
 	private static RuntimeInstallation Missing(string reason, CapabilityState state) => new(
 		RuntimeKind.Player,
