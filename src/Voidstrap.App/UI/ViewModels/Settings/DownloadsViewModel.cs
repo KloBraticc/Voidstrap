@@ -444,16 +444,28 @@ namespace Voidstrap.UI.ViewModels.Settings
                             return;
                         host.MocktailRuntime.SetExecutablePath(App.Settings.Prop.MocktailExecutablePath);
                         Voidstrap.Platform.RuntimeInstallation installation = await host.MocktailRuntime.FindInstallationAsync().ConfigureAwait(false);
+                        bool flatpak = installation.Provider.Contains("Flatpak", StringComparison.OrdinalIgnoreCase);
+                        string? robloxVersion = installation.Capability.IsAvailable
+                            ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.GetInstalledRobloxVersion(flatpak)
+                            : null;
                         Application.Current?.Dispatcher.BeginInvoke((Action)(() =>
                         {
                             IsInstalled = installation.Capability.IsAvailable;
-                            _mocktailFlatpak = installation.Provider.Contains("Flatpak", StringComparison.OrdinalIgnoreCase);
-                            LocationText = installation.Location
-                                ?? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailConfigRoot(false);
-                            VersionText = installation.Provider;
-							StatusText = IsInstalled ? Strings.Menu_Rosemary_Installed : Strings.Menu_Rosemary_NotInstalled;
+                            _mocktailFlatpak = flatpak;
+                            LocationText = flatpak
+                                ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailFlatpakRoot()
+                                : (installation.Location ?? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.MocktailConfigRoot(false));
+                            VersionText = robloxVersion ?? installation.Provider;
+                            StatusText = IsInstalled ? Strings.Menu_Rosemary_Installed : Strings.Menu_Rosemary_NotInstalled;
                             PrimaryButtonText = IsInstalled ? Strings.Common_Open : Strings.Common_Navigation_Install;
-                            Subtitle = "";
+                            if (!IsInstalled)
+                                Subtitle = string.IsNullOrWhiteSpace(installation.Capability.Reason)
+                                    ? Strings.Ui_Downloads_Mocktail_Subtitle
+                                    : installation.Capability.Reason;
+                            else if (robloxVersion is not null)
+                                Subtitle = "Roblox " + robloxVersion + " is ready to play";
+                            else
+                                Subtitle = Strings.Ui_Downloads_Mocktail_Subtitle;
                             SizeText = "";
                             UpdateAvailable = false;
                             OnPropertyChanged(nameof(Subtitle));

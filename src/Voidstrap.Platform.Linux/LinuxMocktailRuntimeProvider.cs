@@ -174,6 +174,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		return (variables, forceX11);
 	}
 
+	public static string MocktailFlatpakRoot() => Path.Combine(GetHome(), ".var", "app", ApplicationId);
+
 	public static string MocktailConfigRoot(bool flatpak)
 	{
 		string home = GetHome();
@@ -181,6 +183,27 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			return Path.Combine(home, ".var", "app", ApplicationId, "config", "mocktail");
 		string configHome = GetXdgHome("XDG_CONFIG_HOME", Path.Combine(home, ".config"));
 		return Path.Combine(configHome, "mocktail");
+	}
+
+	public static string? GetInstalledRobloxVersion(bool flatpak)
+	{
+		try
+		{
+			string current = Path.Combine(MocktailDataRoot(flatpak), "current.json");
+			if (!File.Exists(current))
+				return null;
+			using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(current));
+			return document.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+				&& document.RootElement.TryGetProperty("version_name", out System.Text.Json.JsonElement version)
+				&& version.ValueKind == System.Text.Json.JsonValueKind.String
+				&& !string.IsNullOrWhiteSpace(version.GetString())
+				? version.GetString()
+				: null;
+		}
+		catch (Exception)
+		{
+			return null;
+		}
 	}
 
 	public static string MocktailDataRoot(bool flatpak)
