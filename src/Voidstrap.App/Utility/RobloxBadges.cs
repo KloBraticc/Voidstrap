@@ -63,6 +63,8 @@ public static class RobloxBadges
 
     private static long _cooldownUntilTicks;
 
+    private static long _lastRateLimitTicks;
+
     private static int _throttleLevel;
 
     private static int _foreground;
@@ -399,12 +401,25 @@ public static class RobloxBadges
     )
     {
         Dictionary<long, DateTime> awarded = new();
+        bool firstChunk = true;
         foreach (Badge[] chunk in badges.Chunk(100))
         {
+            if (!firstChunk)
+                await Task.Delay(350, token).ConfigureAwait(false);
+            firstChunk = false;
             string url =
                 $"https://badges.roblox.com/v1/users/{userId}/badges/awarded-dates?badgeIds="
                 + string.Join(',', chunk.Select(badge => badge.Id));
-            using JsonDocument document = JsonDocument.Parse(await GetWithRetryAsync(url, token, signedIn: true).ConfigureAwait(false));
+            string payload;
+            try
+            {
+                payload = await GetWithRetryAsync(url, token, signedIn: true).ConfigureAwait(false);
+            }
+            catch (RateLimitedException) when (awarded.Count > 0)
+            {
+                break;
+            }
+            using JsonDocument document = JsonDocument.Parse(payload);
             if (!document.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 continue;
             foreach (JsonElement item in data.EnumerateArray())
@@ -502,12 +517,16 @@ public static class RobloxBadges
             if (wait > MaxCooldown)
                 wait = MaxCooldown;
             Interlocked.Exchange(ref _cooldownUntilTicks, now + (long)wait.TotalMilliseconds);
+            Volatile.Write(ref _lastRateLimitTicks, now);
             App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (int)wait.TotalSeconds + " seconds before asking again");
         }
     }
 
     private static void EaseThrottle()
     {
+        long last = Volatile.Read(ref _lastRateLimitTicks);
+        if (last > 0 && Environment.TickCount64 - last < 60_000)
+            return;
         int level;
         while ((level = Volatile.Read(ref _throttleLevel)) > 0 && Interlocked.CompareExchange(ref _throttleLevel, level - 1, level) != level) { }
     }
