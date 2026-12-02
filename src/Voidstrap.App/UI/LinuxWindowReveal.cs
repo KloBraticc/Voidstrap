@@ -79,12 +79,33 @@ internal static class LinuxWindowReveal
 		}
 	}
 
-	internal static void Prepare(object window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	private static void PrepareNonTaskbar(Window window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
 	{
-		if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+		if (InitializeHidden is null || window.ShowInTaskbar)
 			return;
 
+		try
+		{
+			InitializeHidden.Invoke(host, null);
+			nint handle = host.SilkWindow?.Native?.X11 is { } x11 ? (nint)x11.Window : 0;
+			if (handle != 0)
+				Voidstrap.Platform.Linux.LinuxWindowInterop.TrySetHiddenFromShell(handle);
+		}
+		catch (Exception ex)
+		{
+			App.Logger.WriteLine("LinuxWindowReveal", "Could not hide the taskbar entry for " + window.Title + ": " + ex.Message);
+		}
+	}
+
+	internal static void Prepare(object window, System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
 		if (window is Window overlay && PrepareOverlay(overlay, host))
+			return;
+
+		if (window is Window nonTaskbar && !nonTaskbar.ShowInTaskbar)
+			PrepareNonTaskbar(nonTaskbar, host);
+
+		if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
 			return;
 
 		bool dialog = window is IBootstrapperDialog;

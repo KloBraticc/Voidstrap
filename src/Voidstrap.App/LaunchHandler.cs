@@ -905,7 +905,9 @@ public static class LaunchHandler
                 ShowActivated = false,
                 WindowStyle = WindowStyle.None,
                 ResizeMode = ResizeMode.NoResize,
-                WindowState = System.Windows.WindowState.Minimized,
+                WindowState = Voidstrap.Utility.Platform.UsesLinuxHost
+                    ? System.Windows.WindowState.Normal
+                    : System.Windows.WindowState.Minimized,
             };
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
@@ -915,7 +917,7 @@ public static class LaunchHandler
             window.Hide();
             _launchKeepAliveWindow = window;
             application.MainWindow = window;
-            Voidstrap.UI.LinuxHiddenWindow.Hide(LaunchKeepAliveTitle);
+            Voidstrap.UI.LinuxHiddenWindow.Hide(window, LaunchKeepAliveTitle);
             CloseSettingsWindows(application);
             App.Logger.WriteLine("LaunchHandler::KeepAliveUntilPortableSessionEnds", "Holding the session open while Roblox starts");
         }
@@ -1196,6 +1198,8 @@ public static class LaunchHandler
             );
 
             Volatile.Write(ref _residentActive, 1);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
             App.Logger.WriteLine(
                 "LaunchHandler::StartStudioResident",
                 "Voidstrap is staying resident so the Roblox Studio presence keeps running"
@@ -1343,6 +1347,8 @@ public static class LaunchHandler
             if (Voidstrap.Utility.Platform.UsesLinuxHost && isPlayer)
                 Voidstrap.Utility.LinuxSessionHandoff.RegisterResident();
             Volatile.Write(ref _residentActive, 1);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
             App.Logger.WriteLine(
                 "LaunchHandler::StartResidentWatcher",
                 "Voidstrap is staying resident so overlays and integrations keep running"
@@ -2662,6 +2668,7 @@ public static class LaunchHandler
         {
             PortableSessionActive = true;
             KeepAliveUntilPortableSessionEnds();
+            Voidstrap.UI.LinuxTaskbarPresence.HideWhileSessionRuns();
         }
         Watcher watcher;
         try

@@ -2907,7 +2907,7 @@ public static partial class LinuxWindowInterop
 			XSetWindowAttributes attributes = default;
 			attributes.OverrideRedirect = 1;
 
-			_ = XUnmapWindow(display, window);
+			_ = XWithdrawWindow(display, window, XDefaultScreen(display));
 			_ = XSync(display, 0);
 			ReparentToRoot(display, window);
 			XChangeWindowAttributes(display, window, CwOverrideRedirect, ref attributes);
@@ -3512,6 +3512,50 @@ public static partial class LinuxWindowInterop
 		}
 	}
 
+	public static bool IsWindowMapped(nint window)
+	{
+		nint display = Display;
+		if (display == 0 || window == 0)
+			return false;
+
+		try
+		{
+			return XGetWindowAttributes(display, window, out XWindowAttributes attributes) != 0
+				&& attributes.MapState != IsUnmapped;
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	public static bool TryWithdrawWindow(nint window)
+	{
+		nint display = Display;
+		if (display == 0 || window == 0)
+			return false;
+
+		try
+		{
+			_ = XWithdrawWindow(display, window, XDefaultScreen(display));
+			nint state = XInternAtom(display, "_NET_WM_STATE", false);
+			nint skipTaskbar = XInternAtom(display, "_NET_WM_STATE_SKIP_TASKBAR", false);
+			nint skipPager = XInternAtom(display, "_NET_WM_STATE_SKIP_PAGER", false);
+			if (state != 0 && skipTaskbar != 0 && skipPager != 0)
+				SetWithdrawnWindowStates(display, window, state, true, skipTaskbar, skipPager);
+			_ = XFlush(display);
+			return true;
+		}
+		catch (DllNotFoundException)
+		{
+			return false;
+		}
+		catch (EntryPointNotFoundException)
+		{
+			return false;
+		}
+	}
+
 	public static bool TrySetHiddenFromShell(nint window)
 	{
 		nint display = Display;
@@ -3525,6 +3569,13 @@ public static partial class LinuxWindowInterop
 			nint skipPager = XInternAtom(display, "_NET_WM_STATE_SKIP_PAGER", false);
 			if (state == 0 || skipTaskbar == 0 || skipPager == 0)
 				return false;
+
+			if (XGetWindowAttributes(display, window, out XWindowAttributes attributes) != 0 && attributes.MapState == IsUnmapped)
+			{
+				SetWithdrawnWindowStates(display, window, state, true, skipTaskbar, skipPager);
+				_ = XFlush(display);
+				return true;
+			}
 
 			nint root = XDefaultRootWindow(display);
 
@@ -4236,6 +4287,9 @@ public static partial class LinuxWindowInterop
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XUnmapWindow(nint display, nint window);
+
+	[LibraryImport("libX11.so.6")]
+	private static partial int XWithdrawWindow(nint display, nint window, int screen);
 
 	[LibraryImport("libX11.so.6")]
 	private static partial int XMapWindow(nint display, nint window);

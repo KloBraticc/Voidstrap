@@ -133,14 +133,22 @@ internal static class LinuxTaskbarPresence
             List<nint> helpers = [];
             foreach (Window window in application.Windows.OfType<Window>())
             {
-                if (window.ShowInTaskbar && !string.IsNullOrWhiteSpace(window.Title))
+                if (window.IsVisible && window.ShowInTaskbar && !string.IsNullOrWhiteSpace(window.Title))
                     taskbarTitles.Add(window.Title);
 
                 nint handle = ResolveHandle(window);
                 if (handle == 0 || !known.Add(handle))
                     continue;
 
-                if (!window.ShowInTaskbar)
+                if (!window.IsVisible && !window.ShowInTaskbar)
+                {
+                    if (Voidstrap.Platform.Linux.LinuxWindowInterop.IsWindowMapped(handle))
+                        Voidstrap.Platform.Linux.LinuxWindowInterop.TryWithdrawWindow(handle);
+                    helpers.Add(handle);
+                    continue;
+                }
+
+                if (!window.ShowInTaskbar || !window.IsVisible)
                     helpers.Add(handle);
             }
 

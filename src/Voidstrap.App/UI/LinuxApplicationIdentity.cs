@@ -58,7 +58,11 @@ internal static class LinuxApplicationIdentity
                 delegate
                 {
                     foreach (Window window in application.Windows)
+                    {
+                        if (!window.ShowInTaskbar || RoundedWindowChrome.IsOverlaySurface(window))
+                            continue;
                         Apply(window, true);
+                    }
                 }
             );
         }
