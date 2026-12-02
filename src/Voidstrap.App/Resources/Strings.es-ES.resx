@@ -6045,7 +6045,7 @@ Roblox se descargará cuando lo inicies por primera vez a través de Voidstrap. 
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Desactivarlo todo</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Un fork de Corestrap sencillo pero avanzado.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

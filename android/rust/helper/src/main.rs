@@ -26,7 +26,7 @@ const TARGETS: [&str; 2] = ["com.roblox.client", "com.roblox.client.vnggames"];
 const STREAM_START: &str = "\u{1}START";
 const STREAM_EXIT: &str = "\u{1}EXIT";
 const STREAM_IDLE: &str = "\u{1}IDLE";
-const STREAM_MARKERS: [&str; 12] = [
+const STREAM_MARKERS: [&str; 13] = [
     "! Joining game",
     "game_join_loadtime",
     "UDMUX Address",
@@ -35,12 +35,13 @@ const STREAM_MARKERS: [&str; 12] = [
     "leaveUGCGameInternal",
     "doTeleport: joinScriptUrl",
     "[VoidstrapRPC]",
+    "[CorestrapRPC]",
     "[BloxstrapRPC]",
     "ExpChat/mountClientApp",
     "SocialCounterpartyManager",
     "setStage: (stage:",
 ];
-const STREAM_REGEX: &str = "Joining game|game_join_loadtime|UDMUX Address|serverId:|Time to disconnect|leaveUGCGameInternal|doTeleport|VoidstrapRPC|BloxstrapRPC|ExpChat|SocialCounterpartyManager|setStage";
+const STREAM_REGEX: &str = "Joining game|game_join_loadtime|UDMUX Address|serverId:|Time to disconnect|leaveUGCGameInternal|doTeleport|VoidstrapRPC|CorestrapRPC|BloxstrapRPC|ExpChat|SocialCounterpartyManager|setStage";
 const ALIVE_POLL: Duration = Duration::from_secs(3);
 const KEEPALIVE_TICKS: u32 = 10;
 const LINE_LIMIT: usize = 8000;

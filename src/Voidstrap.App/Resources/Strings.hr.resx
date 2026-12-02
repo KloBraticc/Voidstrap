@@ -6054,7 +6054,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Isključi sve</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Jednostavan, a ipak napredan fork Corestrapa.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

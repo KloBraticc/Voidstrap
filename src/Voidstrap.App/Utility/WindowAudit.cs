@@ -2939,8 +2939,8 @@ internal static class WindowAudit
                 return;
             }
 
-            int tagOffset = code.Text.IndexOf("BloxstrapCustomBootstrapper", StringComparison.Ordinal);
-            int caret = tagOffset >= 0 ? tagOffset + "BloxstrapCustomBootstrapper".Length : Math.Min(30, code.Text.Length);
+            int tagOffset = code.Text.IndexOf("VoidstrapCustomBootstrapper", StringComparison.Ordinal);
+            int caret = tagOffset >= 0 ? tagOffset + "VoidstrapCustomBootstrapper".Length : Math.Min(30, code.Text.Length);
             code.TextArea.Focus();
             code.CaretOffset = caret;
             Pump(300);
@@ -3369,10 +3369,10 @@ internal static class WindowAudit
 
             System.IO.File.WriteAllText(
                 System.IO.Path.Combine(folder, "Theme.xml"),
-                "<BloxstrapCustomBootstrapper Version=\"1\" Height=\"320\" Width=\"520\">"
+                "<VoidstrapCustomBootstrapper Version=\"1\" Height=\"320\" Width=\"520\">"
                     + "<WebPanel Source=\"theme://panel.html\" Height=\"240\" Width=\"480\" "
                     + "HorizontalAlignment=\"Center\" VerticalAlignment=\"Center\" />"
-                    + "</BloxstrapCustomBootstrapper>"
+                    + "</VoidstrapCustomBootstrapper>"
             );
 
             Voidstrap.UI.Elements.Bootstrapper.CustomDialog dialog = new(true);
@@ -3425,7 +3425,7 @@ internal static class WindowAudit
             System.IO.Directory.CreateDirectory(folder);
             System.IO.File.WriteAllText(
                 System.IO.Path.Combine(folder, "Theme.xml"),
-                "<BloxstrapCustomBootstrapper Version=\"1\" Height=\"200\" Width=\"300\" />"
+                "<VoidstrapCustomBootstrapper Version=\"1\" Height=\"200\" Width=\"300\" />"
             );
 
             Voidstrap.UI.Elements.Settings.Pages.AppearancePage page = new();
@@ -3606,9 +3606,9 @@ internal static class WindowAudit
             System.IO.Directory.CreateDirectory(folder);
             System.IO.File.WriteAllText(
                 System.IO.Path.Combine(folder, "theme.xml"),
-                "<BloxstrapCustomBootstrapper Version=\"1\" Height=\"200\" Width=\"300\">"
+                "<VoidstrapCustomBootstrapper Version=\"1\" Height=\"200\" Width=\"300\">"
                     + "<Image Source=\"theme://Logo.png\" Height=\"40\" Width=\"40\" />"
-                    + "</BloxstrapCustomBootstrapper>"
+                    + "</VoidstrapCustomBootstrapper>"
             );
 
             byte[] pixel =

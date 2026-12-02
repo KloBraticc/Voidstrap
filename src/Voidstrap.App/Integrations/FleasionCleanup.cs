@@ -443,6 +443,7 @@ internal static partial class FleasionCleanup
         [
             Path.Combine(localAppData, "Roblox", "Versions"),
             Path.Combine(localAppData, "Voidstrap", "RblxVersions"),
+            Path.Combine(localAppData, "Corestrap", "Versions"),
             Path.Combine(localAppData, "Bloxstrap", "Versions"),
             Path.Combine(localAppData, "Fishstrap", "Versions"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Roblox", "Versions"),

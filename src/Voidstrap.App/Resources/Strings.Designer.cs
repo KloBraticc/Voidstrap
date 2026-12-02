@@ -2605,7 +2605,7 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_TurnEverythingOff => ResourceManager.GetString("Ui.Pages.TurnEverythingOff", resourceCulture);
 
-        public static string Ui_Misc2_ASimpleYetAdvancedBloxstrapFork => ResourceManager.GetString("Ui.Misc2.ASimpleYetAdvancedBloxstrapFork", resourceCulture);
+        public static string Ui_Misc2_ASimpleYetAdvancedCorestrapFork => ResourceManager.GetString("Ui.Misc2.ASimpleYetAdvancedCorestrapFork", resourceCulture);
 
         public static string Ui_Misc2_ThankYouErik => ResourceManager.GetString("Ui.Misc2.ThankYouErik", resourceCulture);
 
@@ -6108,9 +6108,6 @@ namespace Voidstrap.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to A Bloxstrap Fork..
-        /// </summary>
         public static string Menu_About_Description {
             get {
                 return ResourceManager.GetString("Menu.About.Description", resourceCulture);

@@ -401,7 +401,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             };
         }
 
-        private static DummyFrameworkElement HandleXmlElement_BloxstrapCustomBootstrapper(ICustomThemeHost host, XElement xmlElement)
+        private static DummyFrameworkElement HandleXmlElement_CustomBootstrapper(ICustomThemeHost host, XElement xmlElement)
         {
             CustomDialog dialog = RequireDialog(host, xmlElement);
             xmlElement.SetAttributeValue("Visibility", "Collapsed"); // don't show the bootstrapper yet!!!
@@ -497,9 +497,8 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             }
         }
 
-        private static UIElement HandleXmlElement_BloxstrapCustomBootstrapper_Fake(ICustomThemeHost dialog, XElement xmlElement)
+        private static UIElement HandleXmlElement_CustomBootstrapper_Fake(ICustomThemeHost dialog, XElement xmlElement)
         {
-            // this only exists to error out the theme if someone tries to use two BloxstrapCustomBootstrappers
             throw new Exception($"{xmlElement.Parent!.Name} cannot have a child of {xmlElement.Name}");
         }
 

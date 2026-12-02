@@ -2,7 +2,7 @@ EAPI=8
 
 inherit desktop rust
 
-DESCRIPTION="Roblox bootstrapper for Linux, fork of Bloxstrap (launches Roblox through Sober)"
+DESCRIPTION="Roblox bootstrapper for Linux, fork of Corestrap (launches Roblox through Sober)"
 HOMEPAGE="https://github.com/KloBraticc/Voidstrap"
 
 SRC_URI="
@@ -117,7 +117,7 @@ src_install() {
 
         dodoc \
                 LICENSE.VOIDSTRAP \
-                LICENSE.BLOXSTRAP \
+                LICENSE.CORESTRAP \
                 LICENSE.FISHSTRAP \
                 README.md
 }

@@ -6051,7 +6051,7 @@ Mit szeretnél tenni?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Minden kikapcsolása</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Egy egyszerű, mégis fejlett Corestrap fork.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

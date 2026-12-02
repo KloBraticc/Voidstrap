@@ -5888,7 +5888,7 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Hamma narsani o'chiring</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Oddiy, ammo ilg'or Corestrap vilka.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

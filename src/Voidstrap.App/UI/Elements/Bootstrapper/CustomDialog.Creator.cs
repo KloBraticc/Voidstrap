@@ -10,7 +10,9 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private const int MinimumVersion = 1;
 
-        private static readonly string[] RootNames = { "VoidstrapCustomBootstrapper", "BloxstrapCustomBootstrapper", "FishstrapCustomBootstrapper" };
+        private static readonly string[] PublicRootNames = { "VoidstrapCustomBootstrapper", "CorestrapCustomBootstrapper", "FishstrapCustomBootstrapper" };
+
+        private static readonly string[] RootNames = { "VoidstrapCustomBootstrapper", "CorestrapCustomBootstrapper", "BloxstrapCustomBootstrapper", "FishstrapCustomBootstrapper" };
 
         private sealed class DummyFrameworkElement : FrameworkElement { }
 
@@ -33,9 +35,10 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
         private static Dictionary<string, HandleXmlElementDelegate> _elementHandlerMap = new Dictionary<string, HandleXmlElementDelegate>()
         {
-            ["BloxstrapCustomBootstrapper"] = HandleXmlElement_BloxstrapCustomBootstrapper_Fake,
-            ["VoidstrapCustomBootstrapper"] = HandleXmlElement_BloxstrapCustomBootstrapper_Fake,
-            ["FishstrapCustomBootstrapper"] = HandleXmlElement_BloxstrapCustomBootstrapper_Fake,
+            ["BloxstrapCustomBootstrapper"] = HandleXmlElement_CustomBootstrapper_Fake,
+            ["CorestrapCustomBootstrapper"] = HandleXmlElement_CustomBootstrapper_Fake,
+            ["VoidstrapCustomBootstrapper"] = HandleXmlElement_CustomBootstrapper_Fake,
+            ["FishstrapCustomBootstrapper"] = HandleXmlElement_CustomBootstrapper_Fake,
             ["TitleBar"] = HandleXmlElement_TitleBar,
             ["Button"] = HandleXmlElement_Button,
             ["ProgressBar"] = HandleXmlElement_ProgressBar,
@@ -127,7 +130,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
             string rootName = xml.Name.LocalName;
 
             if (!RootNames.Contains(rootName))
-                throw new CustomThemeException("CustomTheme.Errors.InvalidRoot", string.Join(" or ", RootNames));
+                throw new CustomThemeException("CustomTheme.Errors.InvalidRoot", string.Join(" or ", PublicRootNames));
 
             AssertThemeVersion(xml.Attribute("Version")?.Value, rootName);
 
@@ -136,8 +139,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
 
             _initialised = true;
 
-            // handle root
-            HandleXmlElement_BloxstrapCustomBootstrapper(this, xml);
+            HandleXmlElement_CustomBootstrapper(this, xml);
 
             // handle everything else
             foreach (var child in xml.Elements())

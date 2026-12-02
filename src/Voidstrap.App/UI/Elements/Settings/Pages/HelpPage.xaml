@@ -18,7 +18,7 @@
           <controls:MarkdownTextBlock MarkdownText="[Black Textures](https://devforum.roblox.com/t/texture-slow-loading-not-loading-at-all-and-result-in-grey-blank-character-constantly/2338035)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Rainbow UI Textures](https://devforum.roblox.com/t/texture-slow-loading-not-loading-at-all-and-result-in-grey-blank-character-constantly/2338035)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Loading Issues](https://devforum.roblox.com/t/everything-loads-extremely-slow/3789261)" Margin="0,0,0,4" />
-          <controls:MarkdownTextBlock MarkdownText="[FPS Capped When Uncapped](https://github.com/bloxstraplabs/bloxstrap/issues/2447)" Margin="0,0,0,4" />
+          <controls:MarkdownTextBlock MarkdownText="[FPS Capped When Uncapped](https://wiki.voidstrapp.pages.dev/features/troubleshooting/)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Quality Level Not Changing](https://devforum.roblox.com/t/roblox-settings-ui-quality-is-affected-by-game-graphics-bar-slider/3064536)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Black Sky](https://devforum.roblox.com/t/texture-slow-loading-not-loading-at-all-and-result-in-grey-blank-character-constantly/2338035)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Roblox Crashing](https://devforum.roblox.com/t/texture-slow-loading-not-loading-at-all-and-result-in-grey-blank-character-constantly/2338035)" Margin="0,0,0,4" />
@@ -28,8 +28,8 @@
       </controls:Expander>
       <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="AppsAddIn28" HeaderText="{resources:Loc Ui_Misc2_BootstrapperIssues}" IsExpanded="True">
         <StackPanel>
-          <controls:MarkdownTextBlock MarkdownText="[Discord Rich-Presence Not Working](https://github.com/pizzaboxer/bloxstrap/issues/2972)" Margin="0,0,0,4" />
-          <controls:MarkdownTextBlock MarkdownText="[Setup Failed](https://bloxstrape.com/bloxstrap-error-and-fixes-in-2025/)" Margin="0,0,0,4" />
+          <controls:MarkdownTextBlock MarkdownText="[Discord Rich Presence Not Working](https://wiki.voidstrapp.pages.dev/features/integrations/#discord-rich-presence)" Margin="0,0,0,4" />
+          <controls:MarkdownTextBlock MarkdownText="[Setup Failed](https://wiki.voidstrapp.pages.dev/features/troubleshooting/#roblox-does-not-launch)" Margin="0,0,0,4" />
           <controls:MarkdownTextBlock MarkdownText="[Connectivity Issue](https://devforum.roblox.com/t/texture-slow-loading-not-loading-at-all-and-result-in-grey-blank-character-constantly/2338035)" Margin="0,0,0,4" />
         </StackPanel>
       </controls:Expander>

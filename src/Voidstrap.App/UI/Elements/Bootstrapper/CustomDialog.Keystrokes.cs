@@ -20,6 +20,7 @@ namespace Voidstrap.UI.Elements.Bootstrapper
         private static readonly HashSet<string> DialogOnlyElementNames = new(StringComparer.Ordinal)
         {
             "BloxstrapCustomBootstrapper",
+            "CorestrapCustomBootstrapper",
             "VoidstrapCustomBootstrapper",
             "FishstrapCustomBootstrapper",
             "TitleBar",

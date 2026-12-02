@@ -5975,7 +5975,7 @@ Que souhaitez-vous faire ?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Tout désactiver</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Un fork de Corestrap simple mais avancé.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

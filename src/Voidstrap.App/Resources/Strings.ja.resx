@@ -6063,7 +6063,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>すべてオフにする</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>シンプルながら高機能な Corestrap のフォーク。</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

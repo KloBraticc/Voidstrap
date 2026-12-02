@@ -6087,7 +6087,7 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Išjungti viską</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Paprastas, bet pažangus Corestrap atšakos projektas.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

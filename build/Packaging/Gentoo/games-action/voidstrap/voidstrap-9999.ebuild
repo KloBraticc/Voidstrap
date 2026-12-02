@@ -2,7 +2,7 @@ EAPI=8
 
 inherit desktop git-r3 rust
 
-DESCRIPTION="Roblox bootstrapper for Linux, fork of Bloxstrap (launches Roblox through Sober)"
+DESCRIPTION="Roblox bootstrapper for Linux, fork of Corestrap (launches Roblox through Sober)"
 HOMEPAGE="https://github.com/KloBraticc/Voidstrap"
 
 EGIT_REPO_URI="https://github.com/KloBraticc/Voidstrap.git"
@@ -121,7 +121,7 @@ src_install() {
 
 	dodoc \
 		LICENSE \
-		LICENSE.BLOXSTRAP \
+		LICENSE.CORESTRAP \
 		LICENSE.FISHSTRAP \
 		README.md
 }

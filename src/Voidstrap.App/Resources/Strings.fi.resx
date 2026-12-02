@@ -6045,7 +6045,7 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Poista kaikki käytöstä</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Yksinkertainen mutta edistynyt Corestrap-haara.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

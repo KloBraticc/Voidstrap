@@ -5888,7 +5888,7 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Múch gach rud</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Forc Corestrap simplí fós chun cinn.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

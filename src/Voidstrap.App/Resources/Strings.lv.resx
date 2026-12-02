@@ -5888,7 +5888,7 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Izslēdziet visu</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Vienkārša, bet moderna Corestrap dakša.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

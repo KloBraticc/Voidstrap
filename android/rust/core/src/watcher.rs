@@ -217,11 +217,9 @@ fn removed(line: &str) -> Option<&str> {
 
 fn rpc(line: &str) -> Option<&str> {
     let v = line.find("[VoidstrapRPC] ");
+    let c = line.find("[CorestrapRPC] ");
     let b = line.find("[BloxstrapRPC] ");
-    let at = match (v, b) {
-        (Some(x), Some(y)) => x.min(y),
-        (x, y) => x.or(y)?,
-    };
+    let at = [v, c, b].into_iter().flatten().min()?;
     Some(until_terminator(&line[at + "[VoidstrapRPC] ".len()..]))
 }
 
@@ -329,7 +327,7 @@ impl Watcher {
                         self.reserved_marker = true;
                     }
                 }
-            } else if line.contains("[VoidstrapRPC]") || line.contains("[BloxstrapRPC]") {
+            } else if line.contains("[VoidstrapRPC]") || line.contains("[CorestrapRPC]") || line.contains("[BloxstrapRPC]") {
                 if let Some(body) = rpc(line) {
                     if now - self.last_rpc > 1000 {
                         let parsed = serde_json::Deserializer::from_str(body).into_iter::<Value>().next();

@@ -23,6 +23,7 @@ namespace Voidstrap.Integrations;
 public partial class ActivityWatcher : IDisposable
 {
     private const string GameMessageEntry = "[FLog::Output] [VoidstrapRPC]";
+    private const string CorestrapGameMessageEntry = "[FLog::Output] [CorestrapRPC]";
     private const string SdkGameMessageEntry = "[FLog::Output] [BloxstrapRPC]";
     private const string GameJoiningEntry = "[FLog::Output] ! Joining game";
     private const string GameTeleportEntry = "[FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl";
@@ -51,6 +52,7 @@ public partial class ActivityWatcher : IDisposable
         GameLoadedEntry,
         GameTeleportEntry,
         SdkGameMessageEntry,
+        CorestrapGameMessageEntry,
         GameMessageEntry,
         GamePlayerDiscoveryEntry,
         GamePlayerJoinLeaveEntry,
@@ -81,7 +83,7 @@ public partial class ActivityWatcher : IDisposable
     [GeneratedRegex("Server Prefix: \\S*?_(\\d{8}T\\d{6})Z_RCC_", RegexOptions.CultureInvariant)]
     private static partial Regex ServerPrefixPattern { get; }
 
-    [GeneratedRegex("\\[(?:Bloxstrap|Voidstrap)RPC\\] (.*)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex("\\[(?:Bloxstrap|Corestrap|Voidstrap)RPC\\] (.*)", RegexOptions.CultureInvariant)]
     private static partial Regex RpcPayloadPattern { get; }
 
     [GeneratedRegex("(added|removed): (.*) ([0-9]+)\\s*$", RegexOptions.CultureInvariant)]

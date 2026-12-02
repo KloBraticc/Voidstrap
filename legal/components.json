@@ -14,14 +14,14 @@
   },
   {
     "ecosystem": "asset",
-    "name": "Bloxstrap",
+    "name": "Corestrap",
     "version": "bundled",
     "license": "MIT",
-    "source": "https://github.com/bloxstraplabs/bloxstrap",
+    "source": "https://github.com/selvoxel/corestrap",
     "documents": [
       {
         "path": "texts/9cfe1c673fefa4f03aa0.txt",
-        "source": "LICENSE.BLOXSTRAP"
+        "source": "LICENSE.CORESTRAP"
       }
     ]
   },

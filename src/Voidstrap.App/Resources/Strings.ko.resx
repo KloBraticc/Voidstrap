@@ -6066,7 +6066,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>모두 끄기</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>단순하면서도 고급스러운 Corestrap 포크입니다.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

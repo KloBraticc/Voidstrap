@@ -5888,7 +5888,7 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Trowch bopeth i ffwrdd</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>Fforch Corestrap syml ond datblygedig.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

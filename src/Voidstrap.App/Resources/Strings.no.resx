@@ -5888,7 +5888,7 @@ Hva vil du gjøre?</value>
   <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
     <value>Slå av alt</value>
   </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedBloxstrapFork" xml:space="preserve">
+  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
     <value>En enkel, men avansert Corestrap-gaffel.</value>
   </data>
   <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">

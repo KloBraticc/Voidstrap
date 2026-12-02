@@ -12,9 +12,9 @@ Google Play libraries keep their publisher terms. They are not licensed under Vo
   Terms: GPL-3.0
   Source: https://github.com/ful1e5/Bibata_Cursor/tree/v2.0.7
 
-- Bloxstrap bundled (asset)
+- Corestrap bundled (asset)
   Terms: MIT
-  Source: https://github.com/bloxstraplabs/bloxstrap
+  Source: https://github.com/selvoxel/corestrap
 
 - Chevstrap attributed Android adaptations (asset)
   Terms: MIT
@@ -19995,8 +19995,8 @@ SOFTWARE.
 
 ### Notice 105
 
-Bloxstrap bundled
-Origin: LICENSE.BLOXSTRAP
+Corestrap bundled
+Origin: LICENSE.CORESTRAP
 
 
 MIT License

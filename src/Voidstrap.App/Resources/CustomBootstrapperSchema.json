@@ -51,7 +51,7 @@
         "Glass": "bool"
       }
     },
-    "BloxstrapCustomBootstrapper": {
+    "CorestrapCustomBootstrapper": {
       "SuperClass": "Control",
       "IsCreatable": true,
       "Attributes": {
