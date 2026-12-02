@@ -10722,4 +10722,416 @@ Instal·leu SteamVR ara?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Il·limitat</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Motor d'alt rendiment Voidstrap (pèrdua de qualitat zero)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Habilita el motor d'alt rendiment</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Utilitza més potència CPU, host RAM, VRAM i memòria cau de disc shader per eliminar les tartamudes i maximitzar les velocitats de fotogrames sense pèrdua de qualitat visual.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Potència del sistema i millora de prioritats</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Canvia el perfil de potència de l'Linux al rendiment mentre s'executa l'Mocktail, restaura el teu perfil original a la sortida, activa GameMode i augmenta la prioritat de CPU i I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache i Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Manté una memòria cau de shader 2 GB persistent i habilita les optimitzacions de fils NVIDIA, la biblioteca de canals gràfics AMD RADV i el fil d'enviament Mesa Vulkan.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>ritme de trama de baixa latència</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Utilitza la memòria intermèdia triple de la bústia de correu sense bloqueig de VSync i limita la cua de fotogrames pre renderitzats de NVIDIA a 1 fotograma.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Sessió i visualització</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Prefix d'ordre opcional, com ara mangohud o gamemoderun, col·locat davant de Mocktail quan s'inicia.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Llum</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Mitjana</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Fort</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Màxim</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mòbil (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Consola (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Immediatament</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Executa el client Android Roblox a Linux x86_64 i ARM64 a Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap no s'ha pogut acabar d'instal·lar en aquesta ubicació.{0}
+
+Tria una carpeta diferent i torna-ho a provar.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>S'està instal·lant Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>S'està instal·lant Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Mocktail</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Mocktail: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Rosemary</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Rosemary: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Instal·lar</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Instal·lació</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Desinstal·la</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Eliminant</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Descarrega ara</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Descàrrega</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Descarregat</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>S'està comprovant Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>S'està comprovant Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>S'està instal·lant Sober, això pot trigar uns minuts...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>No s'ha pogut instal·lar Sober</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober encara no està instal·lat. Baixa ara instal·la Sober i després Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} està baixat i llest per jugar</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox encara no s'ha baixat dins de Sober. Es descarrega al primer llançament o descarrega'l ara</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Obrint Sober per descarregar Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox no s'ha acabat de baixar. Acabeu la configuració a la finestra Sober i torneu-ho a provar</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>No s'ha pogut detectar Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Vols suprimir Sober i totes les seves dades? S'haurà de tornar a baixar Roblox.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>S'està eliminant Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober s'ha eliminat.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>No s'ha pogut eliminar Sober</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Canvieu al mode d'escriptori per afegir Roblox i Voidstrap a la vostra biblioteca Steam, Steam s'ha de tancar un moment mentre la seva biblioteca s'actualitza.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Afegeix Roblox i Voidstrap a la vostra biblioteca Steam amb il·lustracions, de manera que s'obren des del mode de joc a SteamOS i Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>L'accés d'accessibilitat està llest. Snap Tap només canvia les tecles aparellades mentre Roblox està enfocat.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Activeu Voidstrap a Configuració del sistema, Privadesa i seguretat, Accessibilitat. Torneu aquí i activeu Snap Tap després de concedir l'accés.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Concedeix l'accés una vegada perquè Snap Tap pugui fer-se càrrec del teclat mentre l'Roblox està enfocat.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Últimes victòries clau (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Neutre, ambdues tecles es cancel·len</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>La primera clau de la llista sempre guanya</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Elimina el límit de 240 FPS. No disponible mentre la generació de fotogrames està activada.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Doble moviment</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Configuració d'emulació del controlador</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Substitueix l'entrada del teclat WASD per un llapis analògic Xbox 360 o DualShock 4 virtual. Les altres tecles i el ratolí no es veuen afectats. El sistema es desactiva automàticament quan Roblox no està enfocat.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Activa el doble moviment</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>L'WASD no pot arribar a Roblox i es converteix en un llapis analògic. Les altres tecles i el ratolí passen normalment.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Tipus de controlador</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Quin tipus de controlador emular (Xbox 360 o PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Configuració d'angle</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Angle cap endavant</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Pendent de les diagonals cap endavant (W+A, W+D). Baix = més de costat, més alt = més endavant.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Angle de col·locació</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Pendent de les diagonals cap enrere (S+A, S+D). Baix = més de costat, més alt = més enrere.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Resposta i SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Sensibilitat</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Ampliació de la magnitud global del llapis virtual.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Corba d'entrada</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Corba de resposta per al moviment analògic. Lineal = mapatge directe, exponencial = més precís a velocitats baixes.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Mode SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Com es resolen les tecles oposades (W+S, A+D) quan es mantenen simultàniament.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>L'última entrada guanya</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Cancel·la (neutre)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Prioritat amunt</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Enquadernacions de tecles</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Assigna les tecles del teclat als botons del controlador. Feu clic a un nom de clau i, a continuació, premeu la tecla desitjada per tornar a vincular. Les claus no assignades es bloquegen per evitar conflictes d'entrada mixtes.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Feu clic i després premeu la tecla que voleu vincular</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Elimina aquesta unió</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Afegeix enquadernació</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Restableix els enllaços</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Enllaços de ratolí i desplaçament</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Els botons del ratolí i el desplaçament estan bloquejats des de Roblox i s'assignen als botons del controlador. El moviment del ratolí impulsa el llapis analògic adequat per a la càmera. El desplaçament activa un breu pols 50ms.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Clic esquerre</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Clic dret</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Clic central</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (enrere)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Endavant)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Desplaça't cap amunt</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Desplaceu-vos cap avall</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Sensibilitat del ratolí</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Quant moviment del ratolí es tradueix en desviació del pal dret. Més alt = càmera més ràpida.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Restableix els valors per defecte</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Restableix tots els paràmetres de doble moviment als valors predeterminats de fàbrica</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Desa i tanca</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Desa la configuració i tanca aquesta finestra</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>S'està processant...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Equilibrat, recomanable</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Rendiment</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Qualitat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox per defecte</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Ocult</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Quadrats</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Pis</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Onades ajustades</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>suau</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Congelat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Animació personalitzada</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Petit</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Gran</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Automàtic</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (el més baix)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (el més alt)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Comoditat</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intensa</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (vermell/verd)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (vermell/verd)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (blau/groc)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>La majoria de jugadors</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Menys jugadors</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Ping més baix</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Tot</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Clàssic</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Lineal</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Escriviu o enganxeu les marques aquí en format JSON...
+Exemple:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

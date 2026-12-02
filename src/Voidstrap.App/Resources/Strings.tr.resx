@@ -8194,7 +8194,7 @@ Bu dosyayı size yardım eden kişiye gönderin. Bilgisayar kullanıcı adınız
     <value>Studio eklentilerinde ara</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.FilterStore" xml:space="preserve">
-    <value>Creator Store</value>
+    <value>Yaratıcı Mağaza</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.FilterInstalled" xml:space="preserve">
     <value>Yüklü</value>
@@ -11031,5 +11031,417 @@ SteamVR şimdi kurulsun mu?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Sınırsız</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Yüksek Performanslı Motor (Sıfır Kalite Kaybı)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Yüksek Performanslı Motoru Etkinleştir</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Takılmaları ortadan kaldırmak ve sıfır görsel kalite kaybıyla kare hızlarını en üst düzeye çıkarmak için daha fazla CPU gücü, ana RAM, VRAM ve gölgelendirici disk önbelleğini kullanır.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Sistem Gücü ve Öncelik Artışı</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail çalışırken Linux güç profilini performansa geçirir, çıkışta orijinal profilinizi geri yükler, GameMode'i etkinleştirir ve CPU ile I/O önceliğini yükseltir.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Gölgelendirici Önbelleği ve Sürücü Desteği</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Kalıcı bir 2 GB gölgelendirici önbelleğini korur ve NVIDIA iş parçacığı optimizasyonlarını, AMD RADV Grafik İşlem Hattı Kitaplığını ve Mesa Vulkan gönderim iş parçacığını etkinleştirir.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Düşük Gecikmeli Kare Hızı</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync duraklaması olmadan Posta Kutusu üçlü arabelleğe alma özelliğini kullanır ve NVIDIA önceden oluşturulmuş kare sıralamasını 1 kareyle sınırlar.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Oturumu ve Görüntüleme</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Başlatma sırasında Mocktail'in önüne yerleştirilen mangohud veya gamemoderun gibi isteğe bağlı komut öneki.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Işık</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Güçlü</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobil (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsol (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Hemen</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox istemcisini Linux x86_64 ve ARM64'te Mocktail aracılığıyla çalıştırır</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap bu konuma yüklemeyi tamamlayamadı.{0}
+
+Farklı bir klasör seçip tekrar deneyin.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail'i yükleme</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober'i yükleme</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail yüklenemedi</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail yüklenemedi: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary yüklenemedi</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary yüklenemedi: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober yüklenemedi: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Düzenlemek</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Kurulum</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Kaldırılıyor</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Şimdi indir</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>İndiriliyor</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>İndirildi</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober kontrol ediliyor...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox kontrol ediliyor...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober'in kurulumu birkaç dakika sürebilir...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober yüklenemedi</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober henüz kurulmadı. Şimdi indir, Sober'i ve ardından Roblox'i yükler</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} indirildi ve oynamaya hazır</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox henüz Sober içine indirilmedi. İlk başlatmanızda indirilir veya şimdi indirin</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox'i indirmek için Sober açılıyor</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox indirmeyi tamamlamadı. Sober penceresinde kurulumu tamamlayıp tekrar deneyin</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober algılanamadı: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober ve tüm verileri kaldırılsın mı? Roblox'in tekrar indirilmesi gerekecek.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober kaldırılıyor...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober kaldırıldı.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober kaldırılamadı</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Roblox ve Voidstrap'i Steam kitaplığınıza eklemek için Masaüstü Moduna geçin, Steam'in kitaplığı güncellenirken bir süreliğine kapanması gerekir.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox ve Voidstrap'i sanat eserleriyle birlikte Steam kitaplığınıza ekler, böylece SteamOS ve Steam Deck'te Oyun Modundan açılırlar.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Erişilebilirlik erişimi hazır. Snap Tap yalnızca Roblox odaklanmışken eşleştirilmiş tuşları değiştirir.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Sistem Ayarları, Gizlilik ve Güvenlik, Erişilebilirlik bölümünde Voidstrap'i etkinleştirin. Buraya geri dönün ve erişim verdikten sonra Snap Tap'ı etkinleştirin.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Roblox odaklanırken Snap Tap'in klavyeyi devralabilmesi için bir kez erişim izni verin.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Son anahtar kazanır (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Nötr, her iki tuş da iptal eder</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>İlk listelenen anahtar her zaman kazanır</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS sınırını kaldırın. Çerçeve Oluşturma etkinken kullanılamaz.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Çift Hareket</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Denetleyici Emülasyon Ayarları</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD klavye girişini sanal Xbox 360 veya DualShock 4 analog çubukla değiştirir. Diğer tuşlar ve fare etkilenmez. Roblox odaklanmadığında sistem otomatik olarak devreden çıkar.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Çift Hareketi Etkinleştir</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD'in Roblox'e ulaşması engellenir ve analog çubuğa dönüştürülür. Diğer tuşlar ve fare normal şekilde geçiyor.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Denetleyici Türü</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Hangi denetleyici türünün taklit edileceği (Xbox 360 veya PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Açı Ayarları</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>İleri Açı</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Ön köşegenlerin dikliği (W+A, W+D). Aşağı = daha fazla yan, daha yüksek = daha ileri.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Açısı</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Geriye doğru köşegenlerin dikliği (S+A, S+D). Aşağı = daha fazla yana doğru, daha yüksek = daha geriye doğru.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Yanıt ve SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Hassasiyet</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Sanal çubuğun genel büyüklük ölçeklendirmesi.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Giriş Eğrisi</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Analog hareket için tepki eğrisi. Doğrusal = doğrudan haritalama, Üstel = düşük hızlarda daha hassas.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD Modu</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Zıt tuşların (W+S, A+D) aynı anda tutulduğunda nasıl çözüldüğü.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Son Giren Kazanır</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>İptal (Nötr)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Yukarı Öncelik</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Anahtar Bağlamaları</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Klavye tuşlarını denetleyici düğmeleriyle eşleyin. Bir anahtar adına tıklayın ve ardından yeniden bağlamak için istediğiniz tuşa basın. Karışık giriş çakışmalarını önlemek için eşlenmemiş anahtarlar engellenir.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Tıklayın ve bağlamak istediğiniz tuşa basın</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Bu bağlamayı kaldır</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Bağlama Ekle</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Bağlantıları Sıfırla</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Fare ve Kaydırma Bağlamaları</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Fare düğmeleri ve kaydırma Roblox'te engellenir ve denetleyici düğmeleriyle eşlenir. Fare hareketi, kamera için doğru analog çubuğu çalıştırır. Kaydırma, kısa bir 50ms darbesini tetikler.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Sol Tıklama</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Sağ Tıklama</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Orta Tıklama</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Geri)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (İleri)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Yukarı Kaydır</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Aşağı Kaydır</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Fare Hassasiyeti</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Ne kadar fare hareketi sağ çubuğun sapmasına karşılık gelir. Daha yüksek = daha hızlı kamera.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Varsayılanlara Sıfırla</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Tüm Çift Hareket ayarlarını fabrika varsayılanlarına sıfırlayın</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Kaydet ve Kapat</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Ayarları kaydedin ve bu pencereyi kapatın</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>İşleme...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Dengeli, Önerilen</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Performans</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox varsayılan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Gizlenmiş</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Kareler</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Düz</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Düzeltilmiş dalgalanmalar</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Düz</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Dondurulmuş</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>aksaklık</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Özel animasyon</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Küçük</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Büyük</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (En düşük)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (En yüksek)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Konfor</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Yoğun</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopi (kırmızı/yeşil)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Döteranopi (kırmızı/yeşil)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopi (mavi/sarı)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Çoğu oyuncu</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>En az oyuncu</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>En düşük ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Her şey</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Doğrusal</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radyal</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Bayrakları JSON formatında buraya yazın veya yapıştırın...
+Örnek:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

@@ -820,7 +820,7 @@ Kas soovite oma praegu installitud versiooni uuendada?</value>
     <value>Corestrap kahvel.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Discord server</value>
+    <value>Discordi server</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub hoidla</value>
@@ -10721,5 +10721,417 @@ Kas installida SteamVR kohe?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Piiramatu</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap suure jõudlusega mootor (null kvaliteedikadu)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Lubage suure jõudlusega mootor</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Kasutab rohkem CPU võimsust, hosti RAM, VRAM ja varjutaja ketta vahemälu, et kõrvaldada kogelemine ja maksimeerida kaadrisagedust ilma visuaalse kvaliteedi kadumiseta.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Süsteemi võimsus ja prioriteedi suurendamine</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Lülitab Linux toiteprofiili jõudlusele Mocktail töötamise ajal, taastab väljumisel teie algse profiili, lubab GameMode ja tõstab CPU ja I/O prioriteeti.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache ja Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Säilitab püsiva 2 GB varjundi vahemälu ja võimaldab NVIDIA keermestatud optimeerimist, AMD RADV graafikakonveieri teeki ja Mesa Vulkan esitamise lõime.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Madala latentsusega kaadri tempo</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Kasutab postkasti kolmekordset puhverdamist ilma VSync seiskumiseta ja piirab NVIDIA eelrenderdatud kaadri järjekorda 1 kaadriga.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux seanss ja ekraan</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Valikuline käsu eesliide (nt mangohud või gamemoderun), mis asetatakse käivitamisel Mocktail ette.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Valgus</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Keskmine</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Tugev</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maksimaalne</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobiil (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsool (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Vahetu</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Käitab Android Roblox klienti seadmetes Linux x86_64 ja ARM64 kuni Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ei saanud sellesse asukohta installimist lõpetada.{0}
+
+Valige mõni muu kaust ja proovige uuesti.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail installimine</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober installimine</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ei saanud installida</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ei saanud installida: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ei saanud installida</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ei saanud installida: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ei saanud installida: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Installige</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Paigaldamine</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Desinstallige</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Eemaldamine</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Laadige kohe alla</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Allalaadimine</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Alla laaditud</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober kontrollimine...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox kontrollimine...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober installimine võib võtta mõne minuti...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ei saanud installida</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober pole veel installitud. Laadi alla kohe installib Sober ja seejärel Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} on alla laaditud ja mängimiseks valmis</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox pole Sober-i sees veel alla laaditud. See laaditakse alla teie esimesel käivitamisel või laadige see alla kohe</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Sober avamine Roblox allalaadimiseks</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ei lõpetanud allalaadimist. Lõpetage häälestus aknas Sober ja proovige uuesti</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ei õnnestunud tuvastada: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Kas eemaldada Sober ja kõik selle andmed? Roblox tuleb uuesti alla laadida.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober eemaldamine...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober on eemaldatud.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ei saanud eemaldada</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Roblox ja Voidstrap lisamiseks Steam teeki lülituge töölauarežiimile, Steam peab hetkeks sulgema, kuni selle teeki värskendatakse.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Lisab Roblox ja Voidstrap teie Steam teeki koos kunstiteostega, nii et need avanevad SteamOS ja Steam Deck mängurežiimist.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Juurdepääs juurdepääsetavus on valmis. Snap Tap muudab seotud võtmeid ainult siis, kui Roblox on fokuseeritud.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Luba Voidstrap jaotises Süsteemi seaded, Privaatsus ja turvalisus, Juurdepääsetavus. Naaske siia ja lubage pärast juurdepääsu andmist Snap Tap.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Andke juurdepääs üks kord, et Snap Tap saaks klaviatuuri üle võtta, kui Roblox on fokusseeritud.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Viimane võti võidab (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Neutraalne, mõlemad klahvid tühistavad</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Esimene loetletud võti võidab alati</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Eemaldage 240 kaadrit sekundis piirang. Pole saadaval, kui raami genereerimine on lubatud.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Kahekordne liikumine</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Kontrolleri emulatsiooni sätted</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Asendab WASD klaviatuurisisendi virtuaalse Xbox 360 või DualShock 4 analoogpulgaga. Muid klahve ja hiirt see ei mõjuta. Süsteem lülitub automaatselt välja, kui Roblox ei ole teravustatud.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Luba topeltliikumine</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD on blokeeritud, et jõuda Roblox-i ja teisendatakse analoogpulgaks. Muud klahvid ja hiir käivad läbi normaalselt.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Kontrolleri tüüp</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Millist kontrolleri tüüpi emuleerida (Xbox 360 või PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Nurga sätted</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Ettepoole suunatud nurk</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Esidiagonaalide järsus (W+A, W+D). Madalam = rohkem külili, kõrgem = rohkem ettepoole.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Tagurpidi diagonaalide järsus (S+A, S+D). Madalam = rohkem külili, kõrgem = rohkem tahapoole.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Vastus &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Tundlikkus</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Virtuaalse pulga üldise ulatuse skaleerimine.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Sisendkõver</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Analoogliikumise reaktsioonikõver. Lineaarne = otsene kaardistamine, eksponentsiaalne = täpsem madalatel kiirustel.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD režiim</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Vastandklahvide (W+S, A+D) lahendamine, kui neid korraga hoida.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Viimane sisend võidab</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Tühista (neutraalne)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Üles prioriteet</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Klahvide sidumised</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Klaviatuuriklahvide vastendamine kontrolleri nuppudega. Klõpsake võtme nimel, seejärel vajutage uuesti sidumiseks soovitud klahvi. Vastandamata võtmed blokeeritakse, et vältida segasisendi konflikte.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Klõpsake ja vajutage klahvi, mida soovite siduda</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Eemaldage see side</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Lisa sidumine</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Lähtesta sidemed</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Hiire ja kerimise sidemed</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Hiirenupud ja kerimine on Roblox-st blokeeritud ja vastendatud kontrolleri nuppudega. Hiire liikumine juhib kaamera jaoks õiget analoogpulka. Kerimine käivitab lühikese 50ms impulsi.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Vasak klõps</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Paremklõps</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Keskmine klõps</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (tagasi)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (edasi)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Kerige üles</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Kerige alla</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Hiire tundlikkus</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Kui palju hiire liikumist tähendab pulga paremale painutamist. Kõrgem = kiirem kaamera.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Lähtestage vaikeseadetele</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Lähtestage kõik Double Movementi sätted tehase vaikeseadetele</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Salvesta ja sulge</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Salvestage seaded ja sulgege see aken</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Töötlemine...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Tasakaalustatud, soovitatav</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Esitus</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kvaliteet</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox vaikimisi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Peidetud</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Ruudud</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Korter</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Kohandatud lainetus</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Sujuv</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Külmunud</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Vigane</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Kohandatud animatsioon</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Väike</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Tavaline</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Suur</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Automaatne</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (madalaim)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (kõrgeim)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Mugavus</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intensiivne</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (punane/roheline)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranoopia (punane/roheline)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (sinine/kollane)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Enamik mängijaid</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Kõige vähem mängijaid</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Madalaim ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klassikaline</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Lineaarne</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radiaalne</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Sisestage või kleepige siia lipud JSON-vormingus...
+Näide:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

@@ -41,9 +41,9 @@
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_TextSize}" Description="{resources:Loc Ui_Gbs_ControlsTheOverallUITextSize}">
       <ComboBox SelectedValuePath="Tag" Width="200" SelectedValue="{Binding PreferredTextSize, Mode=TwoWay}">
-        <ComboBoxItem Content="Small"><FrameworkElement.Tag><sys:Int32>0</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="Normal"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="Large"><FrameworkElement.Tag><sys:Int32>2</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_TextSize_Small}"><FrameworkElement.Tag><sys:Int32>0</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_TextSize_Normal}"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_TextSize_Large}"><FrameworkElement.Tag><sys:Int32>2</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
       </ComboBox>
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_ReducedMotion}" Description="{resources:Loc Ui_Gbs_DisableUIAnimationsForAccessibility}">
@@ -70,8 +70,8 @@
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_GraphicsQuality}" Description="{resources:Loc Ui_Gbs_ChooseAutomaticOrSetAFixed}">
       <ComboBox SelectedValuePath="Tag" Width="200" SelectedValue="{Binding GraphicsQuality, Mode=TwoWay}">
-        <ComboBoxItem Content="Automatic"><FrameworkElement.Tag><sys:Int32>0</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="1 (Lowest)"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_Quality_Automatic}"><FrameworkElement.Tag><sys:Int32>0</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_Quality_Lowest}"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
         <ComboBoxItem Content="2"><FrameworkElement.Tag><sys:Int32>2</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
         <ComboBoxItem Content="3"><FrameworkElement.Tag><sys:Int32>3</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
         <ComboBoxItem Content="4"><FrameworkElement.Tag><sys:Int32>4</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
@@ -80,7 +80,7 @@
         <ComboBoxItem Content="7"><FrameworkElement.Tag><sys:Int32>7</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
         <ComboBoxItem Content="8"><FrameworkElement.Tag><sys:Int32>8</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
         <ComboBoxItem Content="9"><FrameworkElement.Tag><sys:Int32>9</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="10 (Highest)"><FrameworkElement.Tag><sys:Int32>10</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_Quality_Highest}"><FrameworkElement.Tag><sys:Int32>10</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
       </ComboBox>
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_Fullscreen}" Description="{resources:Loc Ui_Gbs_ToggleFullscreenMode}">
@@ -141,9 +141,9 @@
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_VRComfortSetting}" Description="{resources:Loc Ui_Gbs_ControlsCameraMovementInVR}">
       <ComboBox SelectedValuePath="Tag" Width="200" SelectedValue="{Binding VRComfortSetting, Mode=TwoWay}">
-        <ComboBoxItem Content="Comfort"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="Normal"><FrameworkElement.Tag><sys:Int32>2</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
-        <ComboBoxItem Content="Intense"><FrameworkElement.Tag><sys:Int32>3</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_VrComfort_Comfort}"><FrameworkElement.Tag><sys:Int32>1</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_TextSize_Normal}"><FrameworkElement.Tag><sys:Int32>2</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
+        <ComboBoxItem Content="{resources:Loc Ui_Gbs_VrComfort_Intense}"><FrameworkElement.Tag><sys:Int32>3</sys:Int32></FrameworkElement.Tag></ComboBoxItem>
       </ComboBox>
     </controls:OptionControl>
     <controls:OptionControl Header="{resources:Loc Ui_Gbs_VignetteInVR}" Description="{resources:Loc Ui_Gbs_EnableVignetteForMotionSicknessReduction}">

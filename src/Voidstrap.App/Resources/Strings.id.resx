@@ -8194,7 +8194,7 @@ Unduhannya {0} MB. Jika Anda menolak, perkiraan bawaan akan digunakan. Anda dapa
     <value>Cari plugin Studio</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.FilterStore" xml:space="preserve">
-    <value>Creator Store</value>
+    <value>Toko Pembuat</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.FilterInstalled" xml:space="preserve">
     <value>Terpasang</value>
@@ -9431,7 +9431,7 @@ Mod yang saling tumpang tindih dapat membuat Roblox terlihat atau berperilaku an
     <value>Cari</value>
   </data>
   <data name="Ui.VsEditor.SolutionExplorer" xml:space="preserve">
-    <value>Solution Explorer</value>
+    <value>Penjelajah Solusi</value>
   </data>
   <data name="Ui.VsEditor.Output" xml:space="preserve">
     <value>Output</value>
@@ -10668,7 +10668,7 @@ Instal SteamVR sekarang?</value>
     <value>Produk Pengembang</value>
   </data>
   <data name="Ui.Session.Robux.GamePass" xml:space="preserve">
-    <value>Game Pass</value>
+    <value>Tiket Permainan</value>
   </data>
   <data name="Ui.Session.Robux.PrivateServer" xml:space="preserve">
     <value>Server Pribadi</value>
@@ -11032,5 +11032,417 @@ Instal SteamVR sekarang?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Tak terbatas</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Mesin Performa Tinggi Voidstrap (Tidak Ada Kehilangan Kualitas)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Aktifkan Mesin Kinerja Tinggi</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Menggunakan lebih banyak daya CPU, host RAM, VRAM, dan cache disk shader untuk menghilangkan kegagapan dan memaksimalkan kecepatan bingkai tanpa kehilangan kualitas visual.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Kekuatan Sistem dan Peningkatan Prioritas</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mengalihkan profil daya Linux ke kinerja saat Mocktail berjalan, memulihkan profil asli Anda saat keluar, mengaktifkan GameMode, dan meningkatkan prioritas CPU dan I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>Cache Shader GPU dan Peningkatan Driver</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Mempertahankan cache shader 2 GB yang persisten dan mengaktifkan optimasi threaded NVIDIA, Library Pipeline Grafis AMD RADV, dan threading pengiriman Mesa Vulkan.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Kecepatan Bingkai Latensi Rendah</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Menggunakan buffering rangkap tiga di Kotak Surat tanpa terhentinya VSync dan membatasi antrian frame pra-render NVIDIA menjadi 1 frame.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Sesi dan Tampilan Voidstrap Linux</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Awalan perintah opsional seperti mangohud atau gamemoderun ditempatkan di depan Mocktail saat diluncurkan.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Lampu</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Kuat</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Seluler (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsol (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Segera</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Menjalankan klien Android Roblox di Linux x86_64 dan ARM64 melalui Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap tidak dapat menyelesaikan instalasi ke lokasi ini.{0}
+
+Pilih folder lain dan coba lagi.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Menginstal Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Menginstal Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail tidak dapat diinstal</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail tidak dapat diinstal: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary tidak dapat diinstal</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary tidak dapat diinstal: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober tidak dapat diinstal: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Memasang</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Menginstal</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Copot pemasangan</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Menghapus</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Unduh sekarang</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Mengunduh</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Diunduh</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Memeriksa Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Memeriksa Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Menginstal Sober, ini dapat memakan waktu beberapa menit...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober tidak dapat diinstal</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober belum diinstal. Unduh sekarang instal Sober dan kemudian Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} telah diunduh dan siap dimainkan</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox belum diunduh di dalam Sober. Itu diunduh pada peluncuran pertama Anda, atau unduh sekarang</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Membuka Sober untuk mengunduh Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox tidak selesai mengunduh. Selesaikan penyiapan di jendela Sober, lalu coba lagi</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober tidak dapat dideteksi: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Hapus Sober dan semua datanya? Roblox perlu diunduh lagi.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Menghapus Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober telah dihapus.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober tidak dapat dihapus</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Beralih ke Mode Desktop untuk menambahkan Roblox dan Voidstrap ke perpustakaan Steam Anda, Steam harus ditutup sejenak sementara perpustakaannya diperbarui.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Menambahkan Roblox dan Voidstrap ke perpustakaan Steam Anda dengan karya seni, sehingga dibuka dari Mode Game di SteamOS dan Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Akses aksesibilitas sudah siap. Snap Tap hanya mengubah kunci yang dipasangkan saat Roblox fokus.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Aktifkan Voidstrap di Pengaturan Sistem, Privasi &amp; Keamanan, Aksesibilitas. Kembali ke sini dan aktifkan Snap Tap setelah memberikan akses.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Berikan akses satu kali agar Snap Tap dapat mengambil alih keyboard saat Roblox fokus.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Kemenangan kunci terakhir (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Netral, kedua tombol dibatalkan</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Kunci terdaftar pertama selalu menang</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Hapus batas 240 FPS. Tidak tersedia saat Pembuatan Bingkai diaktifkan.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Gerakan Ganda</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Pengaturan Emulasi Pengontrol</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Menggantikan input keyboard WASD dengan stik analog virtual Xbox 360 atau DualShock 4. Tombol dan mouse lainnya tidak terpengaruh. Sistem secara otomatis terputus ketika Roblox tidak fokus.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Aktifkan Gerakan Ganda</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD diblokir agar tidak mencapai Roblox dan diubah menjadi stik analog. Tombol dan mouse lainnya melewati secara normal.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Tipe Pengontrol</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Jenis pengontrol mana yang akan ditiru (Xbox 360 atau PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Pengaturan Sudut</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Sudut Depan</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Kecuraman diagonal depan (W+A, W+D). Lebih rendah = lebih ke samping, lebih tinggi = lebih ke depan.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Sudut Terobosan</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Kecuraman diagonal ke belakang (S+A, S+D). Lebih rendah = lebih ke samping, lebih tinggi = lebih ke belakang.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Respon &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Kepekaan</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Penskalaan besaran keseluruhan dari tongkat virtual.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Kurva Masukan</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Kurva respons untuk gerakan analog. Linear = pemetaan langsung, Eksponensial = lebih presisi pada kecepatan rendah.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Modus SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Bagaimana tombol yang berlawanan (W+S, A+D) teratasi bila ditahan secara bersamaan.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Input Terakhir Menang</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Batal (Netral)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Prioritas Atas</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Ikatan Kunci</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Petakan tombol keyboard ke tombol pengontrol. Klik nama kunci lalu tekan tombol yang diinginkan untuk mengikat ulang. Kunci yang belum dipetakan diblokir untuk mencegah konflik masukan campuran.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Klik lalu tekan tombol yang ingin Anda ikat</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Hapus ikatan ini</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Tambahkan Pengikatan</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Setel Ulang Binding</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Pengikatan Mouse &amp; Gulir</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Tombol mouse dan gulir diblokir dari Roblox dan dipetakan ke tombol pengontrol. Gerakan mouse menggerakkan stik analog kanan untuk kamera. Gulir memicu pulsa 50ms singkat.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Klik Kiri</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Klik Kanan</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Klik Tengah</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Kembali)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Maju)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Gulir ke Atas</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Gulir ke Bawah</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Sensitivitas Tikus</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Berapa banyak gerakan mouse yang berarti defleksi stick kanan. Lebih tinggi = kamera lebih cepat.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Atur Ulang ke Default</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Reset semua pengaturan Gerakan Ganda ke default pabrik</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Simpan &amp; Tutup</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Simpan pengaturan dan tutup jendela ini</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Pengolahan...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Seimbang, Direkomendasikan</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Pertunjukan</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kualitas</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox bawaan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Tersembunyi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Kotak</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Datar</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Riak yang disesuaikan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Mulus</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Beku</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>bermasalah</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Animasi khusus</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Kecil</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Besar</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Otomatis</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Terendah)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Tertinggi)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Kenyamanan</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intens</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (merah/hijau)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (merah/hijau)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (biru/kuning)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Pemain terbanyak</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Pemain paling sedikit</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Ping terendah</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Semuanya</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linier</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Ketik atau tempel tanda di sini dalam format JSON...
+Contoh:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

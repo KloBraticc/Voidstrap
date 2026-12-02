@@ -10723,4 +10723,416 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>لامحدود</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap د لوړ فعالیت انجن (د صفر کیفیت ضایع)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>د لوړ فعالیت انجن فعال کړئ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>د سټټرونو له مینځه وړو او د صفر لید کیفیت له لاسه ورکولو سره د فریم نرخ اعظمي کولو لپاره ډیر CPU بریښنا ، کوربه RAM ، VRAM ، او د شیډر ډیسک کیچ کاروي.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>د سیسټم ځواک او لومړیتوب وده</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>د Linux بریښنا پروفایل فعالیت ته بدلوي پداسې حال کې چې Mocktail چلیږي ، ستاسو اصلي پروفایل په وتلو کې بحالوي ، GameMode وړوي ، او د CPU او I/O لومړیتوب لوړوي.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>د GPU شیډر کیچ او ډرایور بوسټ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>دوامداره 2 GB شیډر کیچ ساتي او د NVIDIA تار شوي اصلاح کول ، AMD RADV ګرافیک پایپ لاین کتابتون ، او Mesa Vulkan سپارلو وړ کوي.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>د ټیټ لیټینسی فریم پیسینګ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>د VSync سټال پرته میل باکس درې ځله بفرینګ کاروي او د NVIDIA دمخه وړاندې شوي چوکاټ قطار 1 چوکاټ ته محدودوي.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux ناسته او ښودنه</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>د اختیاري کمانډ مختګ لکه mangohud یا gamemoderun د Mocktail مخې ته کیښودل کیږي کله چې پیل کیږي.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>رڼا</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>منځنی</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>قوي</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>اعظمي</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>کمپیوټر (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>موبایل (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>کنسول (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>سمدستي</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>د Android Roblox مراجع په Linux x86_64 او ARM64 د Mocktail له لارې چلوي</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap نشي کولی پدې ځای کې نصب کول پای ته ورسوي.{0}
+
+یو بل فولډر غوره کړئ او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>د Mocktail نصب کول</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>د Sober نصب کول</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail نشي نصب کیدی</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail نشي نصب کیدی: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary نشي نصب کیدی</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary نشي نصب کیدی: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober نشي نصب کیدی: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>نصب کړئ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>نصب کول</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>غیر نصب کړئ</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>لرې کول</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>همدا اوس ډاونلوډ کړئ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>کښته کول</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ډاونلوډ شوی</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>د Sober لپاره چک کول...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>د Roblox لپاره چک کول...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>د Sober نصب کول، دا یو څو دقیقې وخت نیسي ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober نشي نصب کیدی</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober لا نه دی نصب شوی. اوس ډاونلوډ کړئ Sober او بیا Roblox نصب کړئ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ډاونلوډ شوی او لوبو ته چمتو دی</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox لا تر اوسه د Sober دننه نه دی ډاونلوډ شوی. دا ستاسو په لومړي لانچ کې ډاونلوډ کیږي ، یا اوس یې ډاونلوډ کړئ</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>د Roblox ډاونلوډ کولو لپاره د Sober پرانیستل</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ډاونلوډ بشپړ نه کړ. په Sober کړکۍ کې تنظیم بشپړ کړئ، بیا بیا هڅه وکړئ</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober نشي موندلی: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober او د هغې ټول معلومات لرې کړئ؟ Roblox به بیا ډاونلوډ ته اړتیا ولري.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>د Sober لرې کول...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober لرې شوی.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober نشي لرې کولی</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>خپل Steam کتابتون کې د Roblox او Voidstrap اضافه کولو لپاره ډیسټاپ حالت ته لاړشئ، Steam باید د یوې شیبې لپاره وتړل شي پداسې حال کې چې د دې کتابتون تازه شوی.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>ستاسو د Steam کتابتون ته د هنري کار سره Roblox او Voidstrap اضافه کوي، نو دوی په SteamOS او Steam Deck کې د لوبې حالت څخه خلاصوي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>د لاسرسي لاسرسی چمتو دی. سنیپ ټاپ یوازې جوړه شوي کیلي بدلوي پداسې حال کې چې Roblox تمرکز کوي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>د سیسټم ترتیباتو، محرمیت او امنیت، لاسرسي کې Voidstrap فعال کړئ. دلته بیرته راشئ او د لاسرسي له ورکولو وروسته سنیپ ټاپ فعال کړئ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. یوځل لاسرسی ورکړئ نو سنیپ ټاپ کولی شي کیبورډ په غاړه واخلي پداسې حال کې چې Roblox متمرکز وي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>وروستنۍ کلیدي بریاوې (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>بې طرفه، دواړه کیلي لغوه کوي</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>لومړی لیست شوی کیلي تل ګټل کیږي</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>د 240 FPS حد لرې کړئ. شتون نلري پداسې حال کې چې د چوکاټ تولید فعال شوی وي.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>دوه ګونی حرکت</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>د کنټرولر ایمولیشن ترتیبات</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>د WASD کیبورډ ان پټ د مجازی Xbox 360 یا DualShock 4 انلاګ سټیک سره بدلوي. نورې کیلي او موږک بې اغیزې دي. سیسټم په اوتومات ډول منحل کیږي کله چې Roblox متمرکز نه وي.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>دوه ځله حرکت فعال کړئ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD Roblox ته د رسیدو څخه منع شوی او د انلاګ سټیک ته بدل شوی. نور کیلي او موږک په نورمال ډول تیریږي.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>د کنټرولر ډول</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>کوم کنټرولر ډول چې تقلید وکړي (Xbox 360 یا PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>د زاویې ترتیبات</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>مخکینۍ زاویه</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>د مخکینۍ ډیګونالونو ګړندیتوب (W+A, W+D). ښکته = ډیر اړخونه، لوړ = ډیر مخکې.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>د سټراف زاویه</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>د شاته ویښتو ګړندیتوب (S+A, S+D). ټيټ = ډیر اړخونه، لوړ = ډیر شاته.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ځواب او SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>حساسیت</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>د مجازی سټیک ټولیز اندازه کول.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>د ننوتو وکر</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>د انلاګ حرکت لپاره د غبرګون وکر. خطي = مستقیم نقشه کول، توضیحي = په ټیټ سرعت کې ډیر دقیق.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>د SOCD حالت</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>څنګه مخالف کیلي (W+S، A+D) حل کیږي کله چې په یو وخت کې ونیول شي.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>وروستی ان پټ وګټل</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>لغوه (بې طرفه)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>لوړ لومړیتوب</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>کلیدي بندیزونه</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>د کنټرولر بټونو ته د کیبورډ کیلي نقشه کړئ. د کلیدي نوم کلیک وکړئ بیا د بیا تړلو لپاره مطلوب کیلي فشار ورکړئ. بې نقشه شوي کیلي د مخلوط داخلي شخړو مخنیوي لپاره بندې شوي.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>کلیک وکړئ بیا هغه کیلي فشار ورکړئ چې تاسو یې تړل غواړئ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>دا بندیز لرې کړئ</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ پابند اضافه کړئ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>بندیزونه بیا تنظیم کړئ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>د موږک او سکرول پابندۍ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>د موږک تڼۍ او سکرول د Roblox څخه بند شوي او د کنټرولر بټونو ته نقشه شوي. د موږک حرکت د کیمرې لپاره سم انلاګ سټیک چلوي. سکرول یو لنډ 50ms نبض هڅوي.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>کیڼ کلیک وکړئ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>ښي کلیک وکړئ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>منځنی کلیک</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (شاته)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (مخکې)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>پورته سکرول</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>لاندې سکرول</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>د موږک حساسیت</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>د موږک څومره حرکت د ښي لښتي انعکاس ته ژباړي. لوړ = ګړندی کیمره.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>ډیفالټ ته بیا تنظیم کړئ</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>ټول د ډبل حرکت تنظیمات د فابریکې ډیفالټ ته تنظیم کړئ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>خوندي او بند کړئ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>ترتیبات خوندي کړئ او دا کړکۍ بنده کړئ</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>پروسس کول...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>متوازن، وړاندیز شوی</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>فعالیت</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>کیفیت</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox ډیفالټ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>پټ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>چوکۍ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>فلیټ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>تعدیل شوي څپې</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>سمسور</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>منجمد شوی</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>ګړندی</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>دودیز حرکت</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>کوچنی</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>نورمال</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>لوی</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>اتوماتیک</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (تر ټولو ټیټ)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (تر ټولو لوړ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>راحت</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>شدید</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>پروتانوپیا (سور/شین)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (سور/شین)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>تریتانوپیا (زیړ / نیلي)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>ډیری لوبغاړي</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>تر ټولو لږ لوبغاړي</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ترټولو ټیټ پینګ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>هر څه</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>کلاسیک</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>خطي</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ریډیل</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>دلته بیرغونه په JSON بڼه کې ټایپ یا پیسټ کړئ...
+بېلګه:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

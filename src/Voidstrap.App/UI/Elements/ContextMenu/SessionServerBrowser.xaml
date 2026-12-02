@@ -151,9 +151,9 @@
           <StackPanel Orientation="Horizontal" Margin="0,2,16,2">
             <TextBlock Text="{resources:Loc Ui_Session_SortBy}" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
             <ComboBox x:Name="SortBox" Width="150" SelectedIndex="0" SelectionChanged="Filter_Changed">
-              <ComboBoxItem Content="Most players" />
-              <ComboBoxItem Content="Fewest players" />
-              <ComboBoxItem Content="Lowest ping" />
+              <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_MostPlayers}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_FewestPlayers}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Session_Sort_LowestPing}" />
             </ComboBox>
           </StackPanel>
           <StackPanel Orientation="Horizontal" Margin="0,2,16,2">

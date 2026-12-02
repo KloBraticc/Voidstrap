@@ -8575,7 +8575,7 @@ Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiad
  Voidstrap newid sut mae Voidstrap yn gweithio a newid ei osodiadau. Trowch mods rydych chi'n ymddiried ynddynt yn unig.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>Voidstrap mods</value>
+    <value>mods Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>Nid oes unrhyw mod Voidstrap wedi agor cwarel eto. Rhowch mods yn y ffolder mods ac maen nhw'n llwytho'n awtomatig.</value>
@@ -10721,5 +10721,417 @@ Gosod SteamVR nawr?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Diderfyn</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Peiriant Perfformiad Uchel Voidstrap (Dim Colli Ansawdd)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Galluogi Peiriant Perfformiad Uchel</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Yn defnyddio mwy o bŵer CPU, cynnal RAM, VRAM, a storfa disg shader i ddileu tagwyr a gwneud y mwyaf o gyfraddau ffrâm gyda dim colled o ansawdd gweledol.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Pŵer System a Hwb Blaenoriaeth</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Yn newid y proffil pŵer Linux i berfformiad tra bod Mocktail yn rhedeg, yn adfer eich proffil gwreiddiol wrth ymadael, yn galluogi GameMode, ac yn codi blaenoriaeth CPU ac I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>Cache Shader GPU a Hwb Gyrwyr</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Yn cynnal storfa arlliwiwr 2 GB parhaus ac yn galluogi optimeiddio edau NVIDIA, Llyfrgell Piblinell Graffeg AMD RADV, a Mesa Vulkan cyflwyno edafu.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Cyflymder Ffrâm Latency Isel</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Yn defnyddio byffro triphlyg Blwch Post heb stondin VSync ac yn cyfyngu ar giwio ffrâm NVIDIA wedi'i rendro ymlaen llaw i 1 ffrâm.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Sesiwn ac Arddangos</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Rhagddodiad gorchymyn dewisol fel mangohud neu gamemoderun wedi'i osod o flaen Mocktail wrth lansio.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Ysgafn</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Canolig</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Cryf</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Uchafswm</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Symudol (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Consol (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Ar unwaith</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Yn rhedeg y cleient Android Roblox ar Linux x86_64 ac ARM64 trwy Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Ni allai Voidstrap orffen gosod i'r lleoliad hwn.{0}
+
+Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Gosod Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Gosod Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Nid oedd modd gosod Mocktail</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Ni ellid gosod Mocktail: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Nid oedd modd gosod Rosemary</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Ni ellid gosod Rosemary: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Ni ellid gosod Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Gosod</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Gosod</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Dadosod</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Tynnu</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Lawrlwythwch nawr</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Wrthi'n llwytho i lawr</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Wedi'i lawrlwytho</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Wrthi'n gwirio am Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Wrthi'n gwirio am Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Wrth osod Sober, gall hyn gymryd ychydig funudau ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Nid oedd modd gosod Sober</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Nid yw Sober wedi'i osod eto. Mae lawrlwytho nawr yn gosod Sober ac yna Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox Mae {0} wedi'i lawrlwytho ac yn barod i'w chwarae</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Nid yw Roblox wedi'i lawrlwytho y tu mewn i Sober eto. Mae'n llwytho i lawr ar eich lansiad cyntaf, neu ei lawrlwytho nawr</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Agor Sober i lawrlwytho Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Ni orffennodd Roblox lawrlwytho. Gorffennwch y gosodiad yn y ffenestr Sober, yna ceisiwch eto</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Nid oedd modd canfod Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Dileu Sober a'i holl ddata? Bydd angen lawrlwytho Roblox eto.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Tynnu Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Mae Sober wedi'i ddileu.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Nid oedd modd tynnu Sober</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Newidiwch i'r Modd Penbwrdd i ychwanegu Roblox ac Voidstrap i'ch llyfrgell Steam, mae'n rhaid i Steam gau am eiliad tra bod ei lyfrgell yn cael ei diweddaru.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Yn ychwanegu Roblox ac Voidstrap i'ch llyfrgell Steam gyda gwaith celf, fel eu bod yn agor o Game Mode ar SteamOS a'r Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Mae mynediad hygyrchedd yn barod. Mae Snap Tap ond yn newid allweddi pâr tra bod Roblox yn canolbwyntio.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Galluogi Voidstrap mewn Gosodiadau System, Preifatrwydd a Diogelwch, Hygyrchedd. Dychwelwch yma a galluogi Snap Tap ar ôl caniatáu mynediad.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Caniatáu mynediad unwaith fel y gall Snap Tap gymryd drosodd y bysellfwrdd tra bod Roblox yn canolbwyntio.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Allwedd olaf yn ennill (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Niwtral, mae'r ddwy allwedd yn canslo</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Allwedd restredig gyntaf bob amser yn ennill</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Dileu'r terfyn 240 FPS. Ddim ar gael tra bod Frame Generation wedi'i alluogi.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Symudiad Dwbl</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Gosodiadau Efelychu Rheolydd</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Yn disodli mewnbwn bysellfwrdd WASD gyda ffon analog rhithwir Xbox 360 neu DualShock 4. Nid yw allweddi a llygoden eraill yn cael eu heffeithio. Mae'r system yn ymddieithrio'n awtomatig pan nad yw Roblox yn canolbwyntio.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Galluogi Symud Dwbl</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>Mae WASD yn cael ei rwystro rhag cyrraedd Roblox a'i drawsnewid yn ffon analog. Mae allweddi a llygoden eraill yn pasio drwodd fel arfer.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Math o Reolwr</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Pa fath o reolwr i'w efelychu (Xbox 360 neu PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Gosodiadau Ongl</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Ongl Ymlaen</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Serthder croeslinau blaen (W+A, W+D). Is = mwy i'r ochr, uwch = mwy ymlaen.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Ongl Strafe</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Serthder croeslinau tuag yn ôl (S+A, S+D). Is = mwy i'r ochr, uwch = mwy yn ôl.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Ymateb &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Sensitifrwydd</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Graddio maint cyffredinol y ffon rithwir.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Cromlin Mewnbwn</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Cromlin ymateb ar gyfer symudiad analog. Llinol = mapio uniongyrchol, Esbonyddol = mwy manwl gywir ar gyflymder isel.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Modd SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Sut mae bysellau cyferbyn (W+S, A+D) yn datrys pan gânt eu dal ar yr un pryd.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Mewnbwn Diwethaf yn Ennill</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Diddymu (Niwtral)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Blaenoriaeth i Fyny</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Rhwymiadau Allweddol</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Mapio allweddi bysellfwrdd i fotymau rheolydd. Cliciwch ar enw allwedd yna pwyswch yr allwedd a ddymunir i'w ail-rwymo. Mae bysellau heb eu mapio yn cael eu rhwystro i atal gwrthdaro mewnbwn cymysg.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Cliciwch yna pwyswch yr allwedd rydych chi am ei rhwymo</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Tynnwch y rhwymiad hwn</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Ychwanegu Rhwymo</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Ailosod Rhwymiadau</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Rhwymiadau Llygoden a Sgroliwch</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Mae botymau llygoden a sgrôl yn cael eu rhwystro o Roblox a'u mapio i fotymau rheolydd. Mae symudiad llygoden yn gyrru'r ffon analog gywir ar gyfer camera. Mae sgrolio yn sbarduno curiad byr 50ms.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Cliciwch Chwith</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Cliciwch ar y dde</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Cliciwch Canol</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Yn ôl)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Ymlaen)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Sgroliwch i Fyny</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Sgroliwch i Lawr</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Sensitifrwydd Llygoden</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Faint o symudiad llygoden sy'n gyfystyr â gwyriad ffon dde. Uwch = camera cyflymach.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Ailosod i'r Rhagosodiadau</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Ailosod pob gosodiad Symud Dwbl i ragosodiadau ffatri</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Cadw a Chau</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Cadw gosodiadau a chau'r ffenestr hon</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Wrthi'n prosesu...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Cytbwys, Argymhellir</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Perfformiad</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Ansawdd</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox rhagosodedig</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Cudd</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Sgwariau</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Fflat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Crychdonnau wedi'u haddasu</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Llyfn</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Wedi rhewi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Animeiddiad personol</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Bach</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Arferol</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Mawr</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Awtomatig</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Isaf)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Uchaf)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Cysur</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Dwys</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (coch/gwyrdd)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (coch/gwyrdd)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (glas/melyn)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Rhan fwyaf o chwaraewyr</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Y nifer lleiaf o chwaraewyr</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Y ping isaf</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Popeth</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Clasurol</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Llinol</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Rheiddiol</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Teipiwch neu gludwch faneri yma mewn fformat JSON...
+Enghraifft:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

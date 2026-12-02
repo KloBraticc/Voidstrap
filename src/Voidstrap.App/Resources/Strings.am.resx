@@ -10722,4 +10722,416 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>ያልተገደበ</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap ከፍተኛ አፈጻጸም ሞተር (ዜሮ ጥራት ማጣት)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>ከፍተኛ አፈጻጸም ሞተርን አንቃ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>መንተባተብን ለማስወገድ እና የፍሬም ፍጥነቶችን በዜሮ የእይታ ጥራት ኪሳራ ለማሳደግ ተጨማሪ CPU ሃይል፣ አስተናጋጅ RAM፣ VRAM እና shader disk cache ይጠቀማል።</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>የስርዓት ኃይል እና ቅድሚያ መጨመር</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail በሚሰራበት ጊዜ የLinux ሃይል ፕሮፋይሉን ወደ አፈጻጸም ይቀይረዋል፣ በመውጣት ላይ የመጀመሪያውን መገለጫዎን ወደነበረበት ይመልሳል፣ GameModeን ያስችላል እና የCPU እና I/O ቅድሚያን ያሳድጋል።</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU ሻደር መሸጎጫ እና የአሽከርካሪ ማበልጸጊያ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>ቀጣይነት ያለው የ2 GB የሻደር መሸጎጫ ያቆያል እና የNVIDIA ፈትል ማሻሻያዎችን፣ AMD RADV Graphics Pipeline Library እና Mesa Vulkan ክሮች ማስገባትን ያስችላል።</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>ዝቅተኛ የመዘግየት ፍሬም ፓሲንግ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>የመልእክት ሳጥን ባለሶስት ጊዜ ማቋት ያለ VSync መሸጫ ቦታ ይጠቀማል እና NVIDIA ቀድሞ የተሰራ ፍሬም ወረፋ ወደ 1 ፍሬም ይገድባል።</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux ክፍለ ጊዜ እና ማሳያ</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>እንደ mangohud ወይም gamemoderun ያለ አማራጭ የትዕዛዝ ቅድመ ቅጥያ ሲጀመር ከMocktail ፊት ለፊት ተቀምጧል።</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>ብርሃን</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>መካከለኛ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>ጠንካራ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>ከፍተኛ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>ፒሲ (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>ሞባይል (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>ኮንሶል (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>ወዲያውኑ</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>የAndroid Roblox ደንበኛን በLinux x86_64 እና ARM64 በMocktail ያስኬዳል</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ወደዚህ ቦታ መጫኑን መጨረስ አልቻለም።{0}
+
+የተለየ አቃፊ ይምረጡ እና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail በመጫን ላይ</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober በመጫን ላይ</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail መጫን አልተቻለም</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail መጫን አልተቻለም፡ {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary መጫን አልተቻለም</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary መጫን አልተቻለም፡ {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober መጫን አልተቻለም፡ {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>ጫን</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>በመጫን ላይ</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>አራግፍ</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>በማስወገድ ላይ</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>አሁን ያውርዱ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>በማውረድ ላይ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ወርዷል</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Soberን በመፈተሽ ላይ...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Robloxን በመፈተሽ ላይ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober ን በመጫን ላይ፣ ይሄ ጥቂት ደቂቃዎችን ሊወስድ ይችላል...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober መጫን አልተቻለም</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ገና አልተጫነም። አሁን ያውርዱ Sober እና ከዚያ Roblox ይጭናል።</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ወርዶ ለመጫወት ዝግጁ ነው።</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ገና በSober ውስጥ አልወረደም። በመጀመሪያ ጅምርዎ ላይ ይወርዳል ወይም አሁን ያውርዱት</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox ለማውረድ XP1X በመክፈት ላይ</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ማውረዱን አላጠናቀቀም። ማዋቀሩን በSober መስኮት ይጨርሱ እና እንደገና ይሞክሩ</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ሊታወቅ አልቻለም፡ {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober እና ሁሉም ውሂቡ ይወገድ? Roblox እንደገና መውረድ አለበት።</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Soberን በማስወገድ ላይ...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ተወግዷል።</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ሊወገድ አልቻለም</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>ወደ Steam ቤተ-መጽሐፍትህ Roblox እና Voidstrap ለመጨመር ወደ ዴስክቶፕ ሁነታ ቀይር፣ Steam ቤተ-መጽሐፍቱ ሲዘምን ለአፍታ መዝጋት አለበት።</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>በጥበብ ስራ Roblox እና Voidstrapን ወደ Steam ቤተ-መጽሐፍት ያክላል፣ ስለዚህ ከጨዋታ ሁነታ በSteamOS እና በSteam Deck ይከፈታሉ።</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>የተደራሽነት መዳረሻ ዝግጁ ነው። Roblox ትኩረት በሚሰጥበት ጊዜ ስናፕ መታ ማድረግ የተጣመሩ ቁልፎችን ብቻ ይለውጣል።</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>በስርዓት ቅንብሮች፣ ግላዊነት እና ደህንነት፣ ተደራሽነት ውስጥ Voidstrapን ያንቁ። እዚህ ይመለሱ እና መዳረሻ ከሰጡ በኋላ Snap Tapን ያንቁ።</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0} Roblox በሚያተኩርበት ጊዜ Snap Tap የቁልፍ ሰሌዳውን እንዲረከብ አንዴ መዳረሻ ይስጡ።</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>የመጨረሻው ቁልፍ አሸነፈ (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>ገለልተኛ፣ ሁለቱም ቁልፎች ይሰርዛሉ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>በመጀመሪያ የተዘረዘረው ቁልፍ ሁል ጊዜ ያሸንፋል</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>የ240 FPS ገደብ ያስወግዱ። ፍሬም ማመንጨት ሲነቃ አይገኝም።</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>ድርብ እንቅስቃሴ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>ተቆጣጣሪ የማስመሰል ቅንብሮች</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>የWASD ቁልፍ ሰሌዳ ግብዓትን በምናባዊ Xbox 360 ወይም DualShock 4 አናሎግ ዱላ ይተካል። ሌሎች ቁልፎች እና መዳፊት አልተነኩም። Roblox ትኩረት በማይሰጥበት ጊዜ ስርዓቱ በራስ-ሰር ይጠፋል።</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>ድርብ እንቅስቃሴን አንቃ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD Roblox እንዳይደርስ ታግዶ ወደ አናሎግ ዱላ ተቀይሯል። ሌሎች ቁልፎች እና መዳፊት በመደበኛነት ያልፋሉ።</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>የመቆጣጠሪያ አይነት</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>የትኛውን መቆጣጠሪያ ለመምሰል (Xbox 360 ወይም PlayStation 4)።</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>የማዕዘን ቅንብሮች</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ወደፊት አንግል</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>የፊት ሰያፍ (W+A፣ W+D) ጥብቅነት። ዝቅተኛ = ብዙ ወደ ጎን ፣ ከፍ ያለ = የበለጠ ወደፊት።</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe አንግል</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>የኋለኛው ሰያፍ ቁልቁል (S+A፣ S+D)። ዝቅተኛ = ብዙ ወደ ጎን ፣ ከፍ ያለ = የበለጠ ወደ ኋላ።</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ምላሽ &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>ስሜታዊነት</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>የምናባዊ ዱላ አጠቃላይ መጠን ልኬት።</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>የግቤት ኩርባ</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>ለአናሎግ እንቅስቃሴ የምላሽ ኩርባ። መስመራዊ = ቀጥተኛ ካርታ፣ ገላጭ = በዝቅተኛ ፍጥነት የበለጠ ትክክለኛ።</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD ሁነታ</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ተቃራኒ ቁልፎች (W+S፣ A+D) በአንድ ጊዜ ሲያዙ እንዴት እንደሚፈቱ።</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>የመጨረሻው ግቤት አሸነፈ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>ሰርዝ (ገለልተኛ)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>ቅድሚያ የሚሰጠው</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>ቁልፍ ማያያዣዎች</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>የመቆጣጠሪያ አዝራሮች የካርታ ቁልፍ ሰሌዳ ቁልፎች. የቁልፍ ስምን ጠቅ ያድርጉ እና እንደገና ለማያያዝ የሚፈልጉትን ቁልፍ ይጫኑ። የተቀላቀሉ የግቤት ግጭቶችን ለመከላከል ካርታ የሌላቸው ቁልፎች ታግደዋል።</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ጠቅ ያድርጉ እና ማሰር የሚፈልጉትን ቁልፍ ይጫኑ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ይህን ማሰሪያ ያስወግዱ</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ ማሰሪያ ያክሉ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>ማሰሪያዎችን ዳግም አስጀምር</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>መዳፊት እና ሸብልል ማያያዣዎች</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>የመዳፊት አዝራሮች እና ማሸብለል ከRoblox ታግደዋል እና ወደ መቆጣጠሪያ ቁልፎች ተቀርፀዋል። የመዳፊት እንቅስቃሴ ለካሜራ ትክክለኛውን የአናሎግ ዱላ ይነዳል። ሸብልል አጭር የ50ms ምት ያስነሳል።</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>ግራ ጠቅ ያድርጉ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>በቀኝ ጠቅ ያድርጉ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>መካከለኛ ጠቅታ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (ተመለስ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ወደ ፊት)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>ወደ ላይ ሸብልል</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>ወደ ታች ሸብልል</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>የመዳፊት ስሜት</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>ምን ያህል የመዳፊት እንቅስቃሴ ወደ ቀኝ ዱላ ማዞር ይተረጎማል። ከፍተኛ = ፈጣን ካሜራ።</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>ወደ ነባሪዎች ዳግም አስጀምር</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>ሁሉንም ድርብ እንቅስቃሴ ቅንብሮች ወደ ፋብሪካ ነባሪዎች ዳግም ያስጀምሩ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>አስቀምጥ እና ዝጋ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>ቅንብሮችን ያስቀምጡ እና ይህንን መስኮት ይዝጉ</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>በማሰናዳት ላይ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>ሚዛናዊ፣ የሚመከር</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>አፈጻጸም</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>ጥራት</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>የ Roblox ነባሪ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>ተደብቋል</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>ካሬዎች</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>ጠፍጣፋ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>የተስተካከሉ ሞገዶች</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>ለስላሳ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>የቀዘቀዘ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>ብልጭልጭ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>ብጁ እነማ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>ትንሽ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>መደበኛ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>ትልቅ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>አውቶማቲክ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ዝቅተኛው)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (ከፍተኛ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>ማጽናኛ</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>ኃይለኛ</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>ፕሮታኖፒያ (ቀይ/አረንጓዴ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (ቀይ/አረንጓዴ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>ትሪታኖፒያ (ሰማያዊ/ቢጫ)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>አብዛኞቹ ተጫዋቾች</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>በጣም ጥቂት ተጫዋቾች</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ዝቅተኛው ፒንግ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>ሁሉም ነገር</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>ክላሲክ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>መስመራዊ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ራዲያል</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>ባንዲራዎችን እዚህ በJSON ቅርጸት ይተይቡ ወይም ይለጥፉ...
+ምሳሌ፡-
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

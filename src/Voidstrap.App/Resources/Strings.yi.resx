@@ -10722,4 +10722,416 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>ונלימיטעד</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap הויך פאָרשטעלונג מאָטאָר (נול קוואַליטעט אָנווער)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>געבן הויך פאָרשטעלונג מאָטאָר</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>ניצט מער CPU מאַכט, באַלעבאָס RAM, VRAM און שאַדער דיסק קאַש צו עלימינירן סטאַטערז און מאַקסאַמייז ראַם רייץ מיט נול אָנווער פון וויזשאַוואַל קוואַליטעט.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>סיסטעם מאַכט און בילכערקייַט בוסט</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>סוויטשיז די Linux מאַכט פּראָפיל צו פאָרשטעלונג בשעת Mocktail לויפט, ריסטאָרז דיין אָריגינעל פּראָפיל אויף אַרויסגאַנג, ינייבאַלז GameMode און רייזאַז CPU און I/O בילכערקייַט.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader קאַש און דרייווער בוסט</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>מיינטיינז אַ פּערסיסטענט 2 GB שיידער קאַש און ינייבאַלז NVIDIA טרעדיד אַפּטאַמאַזיישאַנז, AMD RADV גראַפיקס רערנ - ליניע ביבליאָטעק און Mesa Vulkan פאָרלייגן טרעדינג.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>נידעריק לאַטאַנסי ראַם פּייסינג</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>ניצט פּאָסטבאָקס דרייַיק באַפערינג אָן VSync סטאָל און לימאַץ NVIDIA פאַר רענדערד ראַם ריי צו 1 ראַם.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux סעסיע און ווייַז</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>אַפּשאַנאַל באַפֿעלן פּרעפיקס אַזאַ ווי mangohud אָדער gamemoderun געשטעלט אין פראָנט פון Mocktail ווען לאָנטשינג.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>ליכט</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>מיטל</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>שטאַרק</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>מאַקסימום</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>פּיסי (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>מאָביל (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>קאַנסאָול (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>גלייך</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>לויפט די Android Roblox קליענט אויף Linux x86_64 און ARM64 דורך Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap קען נישט ענדיקן ינסטאָלינג אויף דעם אָרט.{0}
+
+קלייַבן אַ אַנדערש טעקע און פּרובירן ווידער.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>ינסטאָלינג Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>ינסטאָלינג Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail קען נישט זיין אינסטאַלירן</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail קען נישט זיין אינסטאַלירן: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary קען נישט זיין אינסטאַלירן</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary קען נישט זיין אינסטאַלירן: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober קען נישט זיין אינסטאַלירן: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>ינסטאַלירן</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>ינסטאָלינג</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>נעם אַוועק</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>רימוווינג</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>אראפקאפיע איצט</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>דאַונלאָודינג</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>דאַונלאָודיד</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>טשעק פֿאַר Sober ...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>טשעק פֿאַר Roblox ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>ינסטאָלינג Sober, דאָס קען נעמען אַ ביסל מינוט ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober קען נישט זיין אינסטאַלירן</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober איז נישט אינסטאַלירן נאָך. אראפקאפיע איצט ינסטאָלז Sober און דעמאָלט Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} איז דאַונלאָודיד און גרייט צו שפּילן</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox איז נאָך נישט דאַונלאָודיד אין Sober. עס דאַונלאָודז אויף דיין ערשטער קאַטער, אָדער אראפקאפיע עס איצט</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>עפן Sober צו אָפּלאָדירן Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox האט נישט ענדיקן דאַונלאָודינג. ענדיקן די סעטאַפּ אין די Sober פֿענצטער, און פּרובירן ווידער</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober קען נישט זיין דיטעקטאַד: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>אַראָפּנעמען Sober און אַלע זייַן דאַטן? Roblox וועט דאַרפֿן צו זיין דאַונלאָודיד ווידער.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>רימוווינג Sober ...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober איז אַוועקגענומען.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober קען נישט זיין אַוועקגענומען</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>באַשטימען צו דעסקטאָפּ מאָדע צו לייגן Roblox און Voidstrap צו דיין Steam ביבליאָטעק, Steam מוזן פאַרמאַכן פֿאַר אַ מאָמענט בשעת זיין ביבליאָטעק איז דערהייַנטיקט.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>מוסיף Roblox און Voidstrap צו דיין Steam ביבליאָטעק מיט אַרטוואָרק, אַזוי זיי עפענען פֿון שפּיל מאָדע אויף SteamOS און Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>אַקסעסאַביליטי אַקסעס איז גרייט. קנאַקן טאַפּ בלויז ענדערונגען פּערד שליסלען בשעת Roblox איז פאָוקיסט.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>געבן Voidstrap אין סיסטעם סעטטינגס, פּריוואַטקייט און זיכערהייט, אַקסעסאַביליטי. צוריקקומען דאָ און געבן Snap Tap נאָך געבן אַקסעס.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. געבן אַקסעס אַמאָל אַזוי Snap Tap קענען נעמען איבער די קלאַוויאַטור בשעת Roblox איז פאָוקיסט.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>לעצטע שליסל ווינס (קנאַקן טאַפּ)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>נייטראַל, ביידע שליסלען באָטל מאַכן</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>ערשטער ליסטעד שליסל שטענדיק ווינס</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>אַראָפּנעמען די 240 FPS שיעור. אַנאַוויילאַבאַל בשעת ראַם גענעראַטיאָן איז ענייבאַלד.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>טאָפּל באַוועגונג</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>קאָנטראָללער עמולאַטיאָן סעטטינגס</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>ריפּלייסיז WASD קלאַוויאַטור אַרייַנשרייַב מיט אַ ווירטואַל Xbox 360 אָדער DualShock 4 אַנאַלאָג שטעקן. אנדערע שליסלען און מויז זענען אַנאַפעקטיד. די סיסטעם אויטאָמאַטיש דיסענדז ווען Roblox איז נישט פאָוקיסט.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>געבן טאָפּל באַוועגונג</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD איז אפגעשטעלט פון ריטשינג Roblox און קאָנווערטעד צו אַנאַלאָג שטעקן. אנדערע שליסלען און מויז פאָרן נאָרמאַלי.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>קאָנטראָללער טיפּ</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>וואָס קאָנטראָללער טיפּ צו עמיאַלייט (Xbox 360 אָדער PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>ווינקל סעטטינגס</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>פאָרויס ווינקל</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>סטעעפּנעסס פון פאָרויס דייאַגאַנאַלז (W+A, W+D). נידעריקער = מער סיידווייז, העכער = מער פאָרויס.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>שטראָף ווינקל</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>סטעעפּנעסס פון צוריק דיאַגאָנאַלס (S+A, S+D). נידעריקער = מער סיידווייז, העכער = מער צוריק.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ענטפער &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>סענסיטיוויטי</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>קוילעלדיק מאַגנאַטוד סקיילינג פון די ווירטואַל שטעקן.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>אַרייַנשרייַב קורווע</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>ענטפער ויסבייג פֿאַר אַנאַלאָג באַוועגונג. לינעאַר = דירעקט מאַפּינג, עקספּאָונענשאַל = מער גענוי ביי נידעריק ספּידז.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD מאָדע</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ווי פאַרקערט שליסלען (W+S, A+D) האַלטן סיימאַלטייניאַסלי.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>לעצטע אַרייַנשרייַב ווינס</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>באָטל מאַכן (נייטראַל)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>אַרויף בילכערקייַט</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>שליסל בינדינגס</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>מאַפּע קלאַוויאַטור שליסלען צו קאָנטראָללער קנעפּלעך. גיט אַ שליסל נאָמען און דריקן די געבעטן שליסל צו ריבינדן. ונמאַפּפּעד שליסלען זענען אפגעשטעלט צו פאַרמייַדן געמישט אַרייַנשרייַב קאָנפליקט.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>דריקט און דריקן דעם שליסל איר ווילן צו בינדן</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>אַראָפּנעמען דעם ביינדינג</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ לייג בינדינג</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>באַשטעטיק בינדינגס</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>מויז &amp; מעגילע בינדינגס</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>מויז קנעפּלעך און מעגילע זענען אפגעשטעלט פון Roblox און מאַפּט צו קאָנטראָללער קנעפּלעך. מויז באַוועגונג דרייווז די רעכט אַנאַלאָג שטעקן פֿאַר אַפּאַראַט. מעגילע טריגערז אַ קורץ 50ms דויפעק.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>לינקס דריקט</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>רעכט גיט</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>מיטל דריקט</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (צוריק)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (פאָרווערטס)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>מעגילע אַרויף</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>מעגילע אַראָפּ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>מויז סענסיטיוויטי</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>ווי פיל מויז באַוועגונג טראַנזלייץ ​​צו רעכט שטעקן דעפלעקטיאָן. העכער = פאַסטער אַפּאַראַט.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>באַשטעטיק צו דיפאָלץ</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>באַשטעטיק אַלע סעטטינגס פון טאָפּל באַוועגונג צו פאַבריק דיפאָלץ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>היט &amp; נאָענט</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>היט סעטטינגס און פאַרמאַכן דעם פֿענצטער</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>פּראַסעסינג...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>באַלאַנסט, רעקאַמענדיד</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>פאָרשטעלונג</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>קוואַליטעט</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox פעליקייַט</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>פאַרבאָרגן</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>סקווערז</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>פלאַך</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>אַדזשאַסטיד ריפּאַלז</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>גלאַט</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>פאַרפרוירן</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>גליטשיק</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>מנהג אַנאַמיישאַן</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>קליין</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>נאָרמאַל</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>גרויס</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>אָטאַמאַטיק</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (לאָואַסט)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (העכסטן)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>טרייסט</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>טיף</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>פּראָטאַנאָפּיאַ (רויט / גרין)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>דעוטעראַנאָפּיאַ (רויט / גרין)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>טריטאַנאָפּיאַ (בלוי / געל)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>רובֿ פּלייַערס</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ווייניגסטע פּלייַערס</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>לאָואַסט פּינג</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>אַלץ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>קלאַסיש</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>לינעאַר</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ראַדיאַל</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>טיפּ אָדער פּאַפּ פלאַגס דאָ אין JSON פֿאָרמאַט ...
+בייַשפּיל:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

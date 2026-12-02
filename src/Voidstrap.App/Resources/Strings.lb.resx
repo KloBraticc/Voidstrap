@@ -988,7 +988,7 @@ Sidd Dir sécher datt Dir weider wëllt?</value>
     <value>Show preset Fändelen</value>
   </data>
   <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag Editor</value>
+    <value>Fast Fändel Editor</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Géi zréck</value>
@@ -1668,13 +1668,13 @@ Wëllt Dir den Testmodus aktivéieren?</value>
     <value>Vulkan</value>
   </data>
   <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Backups</value>
+    <value>Fast Fändel Backups</value>
   </data>
   <data name="Menu_FlagProfiles_Description" xml:space="preserve">
     <value>Späichert a lued séier Fändel Backups.</value>
   </data>
   <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag Editor</value>
+    <value>Fast Fändel Editor</value>
   </data>
   <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
     <value>Retten aktuell Fändelen</value>
@@ -10361,7 +10361,7 @@ SteamVR elo installéieren?</value>
     <value>Spillpass</value>
   </data>
   <data name="Ui.Session.Robux.PrivateServer" xml:space="preserve">
-    <value>Private Server</value>
+    <value>Privat Server</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
     <value>R$ {0}</value>
@@ -10722,5 +10722,417 @@ SteamVR elo installéieren?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Onlimitéiert</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap High Performance Engine (Null Qualitéitsverloscht)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Aktivéiert High Performance Engine</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Benotzt méi CPU Kraaft, Host RAM, VRAM, a Shader Disk Cache fir Stutteren ze eliminéieren a Frame Tariffer mat null visuelle Qualitéitsverloscht ze maximéieren.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>System Power a Prioritéit Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Schalt den Linux Kraaftprofil op d'Performance wärend Mocktail leeft, restauréiert Ären urspréngleche Profil beim Ausgang, erméiglecht GameMode, an erhéicht CPU an I/O Prioritéit.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache a Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Erhält e persistent 2 GB Shader Cache an erméiglecht NVIDIA threaded Optimisatiounen, AMD RADV Grafik Pipeline Library, an Mesa Vulkan Submit Threading.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>niddereg latency Frame pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Benotzt Mailbox Triple Puffer ouni VSync Stall a limitéiert NVIDIA pre rendered Frame Schlaang op 1 Frame.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Sessioun a Display</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Optional Kommando Präfix wéi mangohud oder gamemoderun plazéiert virun Mocktail beim Start.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Liicht</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Mëttelméisseg</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Staark</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobile (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsol (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Direkt</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Leeft den Android Roblox Client op Linux x86_64 an ARM64 duerch Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap konnt d'Installatioun op dëser Plaz net fäerdeg maachen.{0}
+
+Wielt en aneren Dossier a probéiert nach eng Kéier.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Installéiert Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Installéiert Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail konnt net installéiert ginn</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail konnt net installéiert ginn: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary konnt net installéiert ginn</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary konnt net installéiert ginn: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober konnt net installéiert ginn: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Installéieren</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Installéieren</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Deinstalléieren</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Ewechzehuelen</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Elo eroflueden</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Eroflueden</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Eroflueden</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Iwwerpréift fir Sober ...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Iwwerpréift fir Roblox ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Installéiert Sober, dëst kann e puer Minutten daueren ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober konnt net installéiert ginn</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ass nach net installéiert. Download elo installéiert Sober an dann Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ass erofgeluede a prett fir ze spillen</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ass nach net bannent Sober erofgeluede ginn. Et gëtt op Ärem éischte Start erofgelueden, oder luet se elo erof</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Sober opmaachen fir Roblox erofzelueden</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox huet den Download net fäerdeg. Fäerdeg de Setup an der Sober Fënster, probéiert dann nach eng Kéier</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober konnt net festgestallt ginn: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Ewechzehuelen Sober an all seng Donnéeën? Roblox muss erëm erofgeluede ginn.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober läschen ...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober gouf geläscht.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober konnt net geläscht ginn</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Wiesselt op Desktop Modus fir Roblox an Voidstrap op Är Steam Bibliothéik ze addéieren, Steam muss e Moment zoumaachen, während seng Bibliothéik aktualiséiert gëtt.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Füügt Roblox an Voidstrap op Är Steam Bibliothéik mat Konschtwierker, sou datt se vum Spillmodus op SteamOS an dem Steam Deck opmaachen.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Accessibilitéit Zougang ass prett. Snap Tap ännert nëmme gepaart Schlësselen wärend Roblox fokusséiert ass.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Aktivéiert Voidstrap an Systemastellungen, Privatsphär a Sécherheet, Accessibilitéit. Zréck hei zréck an aktivéiert Snap Tap nodeems Dir Zougang zougitt.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Gitt eemol Zougang sou datt Snap Tap d'Tastatur iwwerhuelen kann während Roblox fokusséiert ass.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Déi lescht Schlëssel gewënnt (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Neutral, béid Schlësselen annuléieren</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Éischt opgezielt Schlëssel gewënnt ëmmer</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Ewechzehuelen der 240 FPS Limite. Net verfügbar wärend Frame Generatioun aktivéiert ass.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Duebel Bewegung</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Controller Emulatioun Astellunge</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Ersetzt WASD Keyboard Input mat engem virtuellen Xbox 360 oder DualShock 4 Analog Stick. Aner Schlësselen a Maus sinn net beaflosst. System trennt automatesch wann Roblox net fokusséiert ass.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Aktivéiert Double Movement</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD ass blockéiert fir Roblox z'erreechen an an Analog Stick ëmgewandelt. Aner Schlësselen a Maus passéieren normalerweis duerch.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Controller Typ</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Wéi ee Controllertyp fir ze emuléieren (Xbox 360 oder PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Wénkel Astellunge</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Forward Wénkel</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Steepness vun Forward Diagonaler (W+A, W+D). Méi niddereg = méi Säit, méi héich = méi no vir.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Wénkel</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Steepness vun zréck diagonals (S+A, S+D). Méi niddereg = méi Säit, méi héich = méi no hannen.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Äntwert &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Sensibilitéit</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Gesamtgréisst Skala vum virtuelle Stick.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Input Curve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Äntwertskurve fir analog Bewegung. Linear = direkt Kartéierung, Exponentiell = méi präzis bei nidderegen Geschwindegkeeten.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD Modus</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Wéi Géigewier Schlësselen (W+S, A+D) léisen wann gläichzäiteg ofgehalen.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Last Input gewënnt</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Annuléieren (Neutral)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Prioritéit erop</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Schlëssel Bindungen</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Kaart Keyboard Schlësselen ze Controller Knäppercher. Klickt e Schlësselnumm an dréckt dann op de gewënschte Schlëssel fir nei ze binden. Unmapped Schlësselen sinn blockéiert fir gemëschte Input Konflikter ze verhënneren.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Klickt dann dréckt de Schlëssel deen Dir wëllt binden</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Ewechzehuelen dës Bindung</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Bindung addéieren</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Zerécksetzen Bindungen</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Maus &amp; Scroll Bindungen</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Maus Knäppercher a Scroll sinn aus Roblox gespaart a mapéiert op Controller Knäppercher. Mausbewegung fiert de richtege analoge Stick fir d'Kamera. Scroll ausléist e kuerzen 50ms-Impuls.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Lénks klickt</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Riets klickt</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Mëtt Klick</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (zréck)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Forward)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Scroll Up</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Scroll Down</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Maus Sensibilitéit</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Wéi vill Mausbewegung iwwersetzt zu rietse Stickablenkungen. Méi héich = méi séier Kamera.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Zerécksetzen op Default</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Reset all Double Movement Astellungen op Fabréck Default</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Späicheren &amp; Zoumaachen</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Astellunge späicheren an dës Fënster zoumaachen</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Veraarbechtung...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Equilibréiert, recommandéiert</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Leeschtung</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Qualitéit</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox Standard</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Verstoppt</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Plaze</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Flaach</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ajustéiert Ripples</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Glat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Gefruer</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Benotzerdefinéiert Animatioun</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Kleng</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Grouss</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Automatesch</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Niddregsten)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Héichsten)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Komfort</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intens</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (rout/gréng)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (rout/gréng)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (blo/giel)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Meeschte Spiller</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Manner Spiller</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Niddregsten Ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klassesch</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Typ oder Paste Fändelen hei am JSON Format ...
+Beispill:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

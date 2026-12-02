@@ -20,7 +20,7 @@
             <TextBlock MinWidth="64" TextAlignment="Center" FontSize="10" Text="{x:Static resources:Strings.Menu_About_Title}" />
           </ui:NavigationItem>
           <ui:NavigationItem Width="76" Margin="0,0,0,8" Icon="Heart24" Tag="supporters" PageTag="supporters" PageType="{x:Type pages:SupportersPage}">
-            <TextBlock MinWidth="64" TextAlignment="Center" FontSize="10" Text="Supporters" />
+            <TextBlock MinWidth="64" TextAlignment="Center" FontSize="10" Text="{x:Static resources:Strings.Ui_Misc3_Supporters}" />
           </ui:NavigationItem>
           <ui:NavigationItem Width="76" Margin="0,0,0,8" Icon="Translate24" Tag="translators" PageTag="translators" PageType="{x:Type pages:TranslatorsPage}">
             <TextBlock x:Name="TranslatorsText" MinWidth="64" TextAlignment="Center" FontSize="10" Text="{x:Static resources:Strings.About_Translators_Title}" />

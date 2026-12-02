@@ -988,7 +988,7 @@ Er du sikker på, at du vil fortsætte?</value>
     <value>Vis forudindstillede flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag Editor</value>
+    <value>Hurtig Flag Editor</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Gå tilbage</value>
@@ -1355,7 +1355,7 @@ Noget tekst er muligvis ikke oversat til det foretrukne sprog.</value>
     <value>Indtastningen for '{0}' er ikke gyldig, da stedfilteret ikke er formateret korrekt.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Voidstrap Installer</value>
+    <value>Voidstrap installationsprogram</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Velkomst</value>
@@ -1674,7 +1674,7 @@ Vil du aktivere testtilstand?</value>
     <value>Gem og indlæs hurtig flag sikkerhedskopier.</value>
   </data>
   <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag Editor</value>
+    <value>Hurtig Flag Editor</value>
   </data>
   <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
     <value>Gem aktuelle flag</value>
@@ -2516,8 +2516,8 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>Flagværdier skal være strenge, tal eller booleaner.</value></data>
   <data name="FlagSearch.LineError" xml:space="preserve"><value>Hver tekstlinje skal bruge navn=værdi.</value></data>
   <data name="FlagSearch.EmptyInput" xml:space="preserve"><value>Der blev ikke fundet nogen flagposter.</value></data>
-  <data name="FlagSearch.Label1" xml:space="preserve"><value>Find Fast Flags</value></data>
-  <data name="FlagSearch.Label2" xml:space="preserve"><value>Find Fast Flags</value></data>
+  <data name="FlagSearch.Label1" xml:space="preserve"><value>Find hurtige flag</value></data>
+  <data name="FlagSearch.Label2" xml:space="preserve"><value>Find hurtige flag</value></data>
   <data name="FlagSearch.Label3" xml:space="preserve"><value>Fast Flag Søg og validering</value></data>
   <data name="FlagSearch.Label4" xml:space="preserve"><value>Søg, valider og opdag Fast Flags fra flere kilder</value></data>
   <data name="FlagSearch.Label5" xml:space="preserve"><value>Opdater kilder</value></data>
@@ -8575,7 +8575,7 @@ Hold Voidstrap og editoren åbne, mens AI arbejder. Dens ændringer vises i forh
  Voidstrap-mods kan ændre, hvordan Voidstrap fungerer, og ændre dens indstillinger. Tænd kun mods, du har tillid til.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>Voidstrap mods</value>
+    <value>Voidstrap-mods</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>Ingen Voidstrap-mod har åbnet en rude endnu. Læg mods i mods-mappen, og de indlæses automatisk.</value>
@@ -10721,5 +10721,417 @@ Installer SteamVR nu?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Ubegrænset</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap High Performance Engine (Nul kvalitetstab)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Aktiver High Performance Engine</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Bruger mere CPU-kraft, vært RAM, VRAM og shader-diskcache for at eliminere hakken og maksimere billedhastigheden uden tab af visuel kvalitet.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>System Power og Priority Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Skifter Linux-strømprofilen til ydeevne, mens Mocktail kører, gendanner din originale profil ved afslutning, aktiverer GameMode og hæver CPU- og I/O-prioriteten.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache og Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Vedligeholder en vedvarende 2 GB shader-cache og muliggør NVIDIA-trådede optimeringer, AMD RADV Graphics Pipeline Library og Mesa Vulkan submit threading.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Lav latency Frame Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Bruger Mailbox triple buffering uden VSync stall og begrænser NVIDIA pre-rendered frame kø til 1 frame.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Session og skærm</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Valgfrit kommandopræfiks såsom mangohud eller gamemoderun placeret foran Mocktail ved lancering.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Stærk</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobil (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsol (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Umiddelbar</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Kører Android Roblox-klienten på Linux x86_64 og ARM64 til Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap kunne ikke afslutte installationen på denne placering.{0}
+
+Vælg en anden mappe, og prøv igen.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Installation af Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Installation af Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail kunne ikke installeres</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail kunne ikke installeres: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary kunne ikke installeres</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary kunne ikke installeres: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober kunne ikke installeres: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Installere</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Installerer</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Afinstaller</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Fjernelse</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Download nu</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Downloader</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Downloadet</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Søger efter Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Søger efter Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Installerer Sober, dette kan tage et par minutter...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober kunne ikke installeres</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober er ikke installeret endnu. Download nu installerer Sober og derefter Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} er downloadet og klar til at spille</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox er ikke blevet downloadet inde i Sober endnu. Det downloader ved din første lancering, eller download det nu</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Åbning af Sober for at downloade Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox blev ikke færdig med at downloade. Afslut opsætningen i Sober-vinduet, og prøv derefter igen</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober kunne ikke findes: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Vil du fjerne Sober og alle dens data? Roblox skal downloades igen.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Fjerner Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober er blevet fjernet.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober kunne ikke fjernes</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Skift til skrivebordstilstand for at tilføje Roblox og Voidstrap til dit Steam-bibliotek, Steam skal lukke et øjeblik, mens biblioteket opdateres.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Tilføjer Roblox og Voidstrap til dit Steam-bibliotek med illustrationer, så de åbner fra Game Mode på SteamOS og Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Tilgængelighedsadgang er klar. Snap Tap only changes paired keys while Roblox is focused.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Aktiver Voidstrap i Systemindstillinger, Privatliv og Sikkerhed, Tilgængelighed. Vend tilbage hertil og aktiver Snap Tap efter at have givet adgang.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Giv adgang én gang, så Snap Tap kan overtage tastaturet, mens Roblox er fokuseret.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Sidste nøglevinder (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Neutral, begge taster annullerer</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Først anførte nøgle vinder altid</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Fjern grænsen på 240 FPS. Ikke tilgængelig, mens Frame Generation er aktiveret.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Dobbelt bevægelse</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Controlleremuleringsindstillinger</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Replaces WASD keyboard input with a virtual Xbox 360 or DualShock 4 analog stick. Andre taster og mus påvirkes ikke. System automatically disengages when Roblox is not focused.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Aktiver dobbelt bevægelse</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD is blocked from reaching Roblox and converted to analog stick. Andre nøgler og mus passerer normalt igennem.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Controller type</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Hvilken controller-type skal efterlignes (Xbox 360 eller PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Vinkelindstillinger</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Fremad vinkel</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Stejlhed af fremadgående diagonaler (W+A, W+D). Lavere = mere sidelæns, højere = mere fremad.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe vinkel</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Stejlhed af baglæns diagonaler (S+A, S+D). Lavere = mere sidelæns, højere = mere bagud.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Respons &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Følsomhed</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Samlet størrelsesskalering af den virtuelle pind.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Indgangskurve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Responskurve for analog bevægelse. Linear = direct mapping, Exponential = more precise at low speeds.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD-tilstand</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Hvordan modsatte taster (W+S, A+D) løses, når de holdes nede samtidigt.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Sidste input vinder</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Annuller (neutral)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Prioritet op</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Nøglebindinger</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Tilknyt tastaturtaster til controllerknapper. Klik på et nøglenavn, og tryk derefter på den ønskede tast for at genbinde. Ikke-tilknyttede nøgler er blokeret for at forhindre blandede inputkonflikter.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Klik og tryk derefter på den tast, du vil binde</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Fjern denne binding</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Tilføj binding</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Nulstil bindinger</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Mus &amp; Scroll-bindinger</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Museknapper og rulle er blokeret fra Roblox og tilknyttet controllerknapper. Musebevægelser driver den rigtige analoge pind til kameraet. Scroll udløser en kort 50ms-puls.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Venstre klik</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Højreklik</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Mellemklik</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (tilbage)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (fremad)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Rul op</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Rul ned</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Musens følsomhed</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Hvor meget musebevægelse oversættes til højre pind afbøjning. Højere = hurtigere kamera.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Nulstil til standarder</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Nulstil alle Double Movement-indstillinger til fabriksindstillinger</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Gem og luk</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Gem indstillinger og luk dette vindue</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Forarbejdning...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Afbalanceret, anbefales</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Præstation</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kvalitet</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox standard</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Skjult</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Firkanter</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Flad</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Justerede krusninger</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Glat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Frossen</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitrende</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Brugerdefineret animation</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Lille</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Stor</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (laveste)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (højeste)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Komfort</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intens</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (rød/grøn)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (rød/grøn)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (blå/gul)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>De fleste spillere</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Færre spillere</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Laveste ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klassisk</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Lineær</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Indtast eller indsæt flag her i JSON-format...
+Eksempel:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

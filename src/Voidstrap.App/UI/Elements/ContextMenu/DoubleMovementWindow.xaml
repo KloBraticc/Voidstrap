@@ -9,7 +9,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="Double Movement"
+    Title="{resources:Loc DoubleMovement_Title}"
     Width="500"
     MinWidth="450"
     Height="780"
@@ -37,7 +37,7 @@
         <ui:TitleBar
             Grid.Row="0"
             Padding="8"
-            Title="Double Movement"
+            Title="{resources:Loc DoubleMovement_Title}"
             ShowMinimize="False"
             ShowMaximize="False"
             CanMaximize="False"
@@ -46,21 +46,21 @@
 
         <ScrollViewer Grid.Row="1" Margin="16,8,16,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
-                <TextBlock FontSize="14" FontWeight="SemiBold" Text="Controller Emulation Settings" Margin="0,0,0,4" />
+                <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc DoubleMovement_Section_ControllerEmulation}" Margin="0,0,0,4" />
                 <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           Text="Replaces WASD keyboard input with a virtual Xbox 360 or DualShock 4 analog stick. Non-WASD keys and mouse are unaffected. System auto-disengages when Roblox is not focused." />
+                           Text="{resources:Loc DoubleMovement_Section_ControllerEmulation_Description}" />
 
                 <StackPanel IsEnabled="{Binding ViGEmIsReady}">
                     <controls:OptionControl
-                        Header="Enable Double Movement"
-                        Description="WASD is blocked from reaching Roblox and converted to analog stick. Other keys and mouse pass through normally.">
+                        Header="{resources:Loc DoubleMovement_Enable_Title}"
+                        Description="{resources:Loc DoubleMovement_Enable_Description}">
                         <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding DoubleMovementEnabled, Mode=TwoWay}" />
                     </controls:OptionControl>
 
                     <controls:OptionControl
-                        Header="Controller Type"
-                        Description="Which controller type to emulate (Xbox 360 or PlayStation 4).">
+                        Header="{resources:Loc DoubleMovement_ControllerType_Title}"
+                        Description="{resources:Loc DoubleMovement_ControllerType_Description}">
                         <ComboBox Width="200" Padding="10,5,10,5" SelectedValuePath="Content" SelectedValue="{Binding DoubleMovementControllerType, Mode=TwoWay}">
                             <ComboBoxItem Content="Xbox360" />
                             <ComboBoxItem Content="DualShock4" />
@@ -69,12 +69,12 @@
 
                     <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
                         <ui:CardExpander.Header>
-                            <TextBlock FontSize="13" FontWeight="Medium" Text="Angle Settings" />
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="{resources:Loc DoubleMovement_Section_Angles}" />
                         </ui:CardExpander.Header>
                         <StackPanel>
                             <controls:OptionControl
-                                Header="Forward Angle"
-                                Description="Steepness of forward diagonals (W+A, W+D). Lower = more sideways, higher = more forward.">
+                                Header="{resources:Loc DoubleMovement_ForwardAngle_Title}"
+                                Description="{resources:Loc DoubleMovement_ForwardAngle_Description}">
                                 <DockPanel LastChildFill="True">
                                     <TextBlock Text="{Binding DoubleMovementForwardAngle, StringFormat={}{0:0}°}" VerticalAlignment="Center" Width="40" Margin="8,0,0,0" DockPanel.Dock="Right" />
                                     <Slider Minimum="5" Maximum="85" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DoubleMovementForwardAngle, Mode=TwoWay}" />
@@ -82,8 +82,8 @@
                             </controls:OptionControl>
 
                             <controls:OptionControl
-                                Header="Strafe Angle"
-                                Description="Steepness of backward diagonals (S+A, S+D). Lower = more sideways, higher = more backward.">
+                                Header="{resources:Loc DoubleMovement_StrafeAngle_Title}"
+                                Description="{resources:Loc DoubleMovement_StrafeAngle_Description}">
                                 <DockPanel LastChildFill="True">
                                     <TextBlock Text="{Binding DoubleMovementStrafeAngle, StringFormat={}{0:0}°}" VerticalAlignment="Center" Width="40" Margin="8,0,0,0" DockPanel.Dock="Right" />
                                     <Slider Minimum="5" Maximum="85" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DoubleMovementStrafeAngle, Mode=TwoWay}" />
@@ -94,12 +94,12 @@
 
                     <ui:CardExpander Margin="0,8,0,0" IsExpanded="True">
                         <ui:CardExpander.Header>
-                            <TextBlock FontSize="13" FontWeight="Medium" Text="Response &amp; SOCD" />
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="{resources:Loc DoubleMovement_Section_ResponseSocd}" />
                         </ui:CardExpander.Header>
                         <StackPanel>
                             <controls:OptionControl
-                                Header="Sensitivity"
-                                Description="Overall magnitude scaling of the virtual stick.">
+                                Header="{resources:Loc DoubleMovement_Sensitivity_Title}"
+                                Description="{resources:Loc DoubleMovement_Sensitivity_Description}">
                                 <DockPanel LastChildFill="True">
                                     <TextBlock Text="{Binding DoubleMovementSensitivity, StringFormat={}{0:0.0}x}" VerticalAlignment="Center" Width="40" Margin="8,0,0,0" DockPanel.Dock="Right" />
                                     <Slider Minimum="0.1" Maximum="2.0" TickFrequency="0.1" IsSnapToTickEnabled="True" Value="{Binding DoubleMovementSensitivity, Mode=TwoWay}" />
@@ -107,8 +107,8 @@
                             </controls:OptionControl>
 
                             <controls:OptionControl
-                                Header="Input Curve"
-                                Description="Response curve for analog movement. Linear = direct mapping, Exponential = more precise at low speeds.">
+                                Header="{resources:Loc DoubleMovement_InputCurve_Title}"
+                                Description="{resources:Loc DoubleMovement_InputCurve_Description}">
                                 <ComboBox Width="200" Padding="10,5,10,5" SelectedValuePath="Content" SelectedValue="{Binding DoubleMovementCurve, Mode=TwoWay}">
                                     <ComboBoxItem Content="Linear" />
                                     <ComboBoxItem Content="Exponential" />
@@ -116,12 +116,12 @@
                             </controls:OptionControl>
 
                             <controls:OptionControl
-                                Header="SOCD Mode"
-                                Description="How opposite keys (W+S, A+D) resolve when held simultaneously.">
+                                Header="{resources:Loc DoubleMovement_SocdMode_Title}"
+                                Description="{resources:Loc DoubleMovement_SocdMode_Description}">
                                 <ComboBox Width="200" Padding="10,5,10,5" SelectedIndex="{Binding DoubleMovementSocdMode, Mode=TwoWay}">
-                                    <ComboBoxItem Content="Last Input Wins" />
-                                    <ComboBoxItem Content="Cancel (Neutral)" />
-                                    <ComboBoxItem Content="Up Priority" />
+                                    <ComboBoxItem Content="{resources:Loc DoubleMovement_Socd_LastInputWins}" />
+                                    <ComboBoxItem Content="{resources:Loc DoubleMovement_Socd_CancelNeutral}" />
+                                    <ComboBoxItem Content="{resources:Loc DoubleMovement_Socd_UpPriority}" />
                                 </ComboBox>
                             </controls:OptionControl>
                         </StackPanel>
@@ -130,10 +130,10 @@
 
                 <Separator Margin="0,12,0,8" />
 
-                <TextBlock FontSize="14" FontWeight="SemiBold" Text="Key Bindings" Margin="0,0,0,4" />
+                <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc DoubleMovement_Section_KeyBindings}" Margin="0,0,0,4" />
                 <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           Text="Map keyboard keys to controller buttons. Click a key name then press the desired key to rebind. Unmapped keys are blocked to prevent mixed input conflicts." />
+                           Text="{resources:Loc DoubleMovement_Section_KeyBindings_Description}" />
 
                 <ListBox x:Name="KeybindListBox"
                          ItemsSource="{Binding Keybinds}"
@@ -147,7 +147,7 @@
                                 <Button Content="{Binding Key}"
                                         Width="110" Height="26"
                                         Click="OnCaptureKeyClick"
-                                        ToolTip="Click then press the key you want to bind" />
+                                        ToolTip="{resources:Loc DoubleMovement_CaptureKey_Tooltip}" />
                                 <ComboBox SelectedValuePath="Content"
                                           SelectedValue="{Binding Button, Mode=TwoWay}"
                                           Width="130" Height="26" Margin="4,0,0,0">
@@ -172,27 +172,27 @@
                                 <Button Content="X"
                                         Width="26" Height="26"
                                         Click="OnRemoveKeybindClick"
-                                        ToolTip="Remove this binding" />
+                                        ToolTip="{resources:Loc DoubleMovement_RemoveBinding_Tooltip}" />
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
 
                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                    <Button Content="+ Add Binding" Click="OnAddKeybindClick" MinWidth="100" Height="26" />
-                    <Button Content="Reset Bindings" Click="OnResetKeybindsClick" MinWidth="110" Height="26" Margin="8,0,0,0" />
+                    <Button Content="{resources:Loc DoubleMovement_AddBinding}" Click="OnAddKeybindClick" MinWidth="100" Height="26" />
+                    <Button Content="{resources:Loc DoubleMovement_ResetBindings}" Click="OnResetKeybindsClick" MinWidth="110" Height="26" Margin="8,0,0,0" />
                 </StackPanel>
 
                 <Separator Margin="0,12,0,8" />
 
-                <TextBlock FontSize="14" FontWeight="SemiBold" Text="Mouse &amp; Scroll Bindings" Margin="0,0,0,4" />
+                <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc DoubleMovement_Section_MouseBindings}" Margin="0,0,0,4" />
                 <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           Text="Mouse buttons and scroll are blocked from Roblox and mapped to controller buttons. Mouse movement drives the right analog stick for camera. Scroll triggers a brief 50ms pulse." />
+                           Text="{resources:Loc DoubleMovement_Section_MouseBindings_Description}" />
 
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="Left Click" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_LeftClick}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMMouseLeft, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -204,7 +204,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="Right Click" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_RightClick}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMMouseRight, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -216,7 +216,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="Middle Click" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_MiddleClick}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMMouseMiddle, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -228,7 +228,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="X1 (Back)" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_X1Back}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMMouseX1, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -240,7 +240,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="X2 (Forward)" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_X2Forward}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMMouseX2, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -252,7 +252,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="Scroll Up" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_ScrollUp}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMScrollUp, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -264,7 +264,7 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,2">
-                        <TextBlock Text="Scroll Down" Width="100" VerticalAlignment="Center" />
+                        <TextBlock Text="{resources:Loc DoubleMovement_Mouse_ScrollDown}" Width="100" VerticalAlignment="Center" />
                         <ComboBox SelectedValue="{Binding DMScrollDown, Mode=TwoWay}" Width="130" SelectedValuePath="Content">
                             <ComboBoxItem Content="" /><ComboBoxItem Content="A" /><ComboBoxItem Content="B" /><ComboBoxItem Content="X" /><ComboBoxItem Content="Y" />
                             <ComboBoxItem Content="LeftShoulder" /><ComboBoxItem Content="RightShoulder" />
@@ -278,8 +278,8 @@
                 </StackPanel>
 
                 <controls:OptionControl
-                    Header="Mouse Sensitivity"
-                    Description="How much mouse movement translates to right stick deflection. Higher = faster camera.">
+                    Header="{resources:Loc DoubleMovement_MouseSensitivity_Title}"
+                    Description="{resources:Loc DoubleMovement_MouseSensitivity_Description}">
                     <DockPanel LastChildFill="True">
                         <TextBlock Text="{Binding DMMouseSensitivity, StringFormat={}{0:0.0}x}" VerticalAlignment="Center" Width="40" Margin="8,0,0,0" DockPanel.Dock="Right" />
                         <Slider Minimum="0.5" Maximum="20.0" TickFrequency="0.5" IsSnapToTickEnabled="True" Value="{Binding DMMouseSensitivity, Mode=TwoWay}" />
@@ -296,13 +296,13 @@
                 <Button x:Name="ResetButton"
                         MinWidth="100"
                         Margin="0,0,8,0"
-                        Content="Reset to Defaults"
-                        ToolTip="Reset all Double Movement settings to factory defaults" />
+                        Content="{resources:Loc DoubleMovement_ResetDefaults}"
+                        ToolTip="{resources:Loc DoubleMovement_ResetDefaults_Tooltip}" />
                 <Button x:Name="SaveButton"
                         MinWidth="100"
                         Margin="0,0,8,0"
-                        Content="Save &amp; Close"
-                        ToolTip="Save settings and close this window" />
+                        Content="{resources:Loc DoubleMovement_SaveClose}"
+                        ToolTip="{resources:Loc DoubleMovement_SaveClose_Tooltip}" />
             </StackPanel>
         </Border>
 
@@ -312,7 +312,7 @@
                     Padding="20" CornerRadius="12">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock x:Name="ViGEmProgressTitle" FontSize="16" FontWeight="Bold"
-                               Text="Processing..." Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                               Text="{resources:Loc DoubleMovement_Processing}" Margin="0,0,0,10" HorizontalAlignment="Center"/>
                     <ProgressBar Width="400" Height="12" IsIndeterminate="True"/>
                 </StackPanel>
             </Border>

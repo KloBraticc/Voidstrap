@@ -10722,4 +10722,416 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>வரம்பற்ற</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap உயர் செயல்திறன் இயந்திரம் (ஜீரோ தர இழப்பு)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>உயர் செயல்திறன் இயந்திரத்தை இயக்கவும்</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>மேலும் CPU பவர், ஹோஸ்ட் RAM, VRAM மற்றும் ஷேடர் டிஸ்க் கேச் ஆகியவற்றைப் பயன்படுத்துகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>சிஸ்டம் பவர் மற்றும் முன்னுரிமை பூஸ்ட்</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail இயங்கும் போது Linux பவர் சுயவிவரத்தை செயல்திறனுக்கு மாற்றுகிறது, வெளியேறும்போது உங்கள் அசல் சுயவிவரத்தை மீட்டெடுக்கிறது, GameMode ஐ இயக்குகிறது மற்றும் CPU மற்றும் I/O முன்னுரிமையை உயர்த்துகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU ஷேடர் கேச் மற்றும் டிரைவர் பூஸ்ட்</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>நிலையான 2 GB ஷேடர் கேச் பராமரிக்கிறது மற்றும் NVIDIA திரிக்கப்பட்ட மேம்படுத்தல்கள், AMD RADV கிராபிக்ஸ் பைப்லைன் லைப்ரரி மற்றும் Mesa Vulkan சமர்ப்பி த்ரெடிங்கை செயல்படுத்துகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>குறைந்த லேட்டன்சி ஃப்ரேம் பேசிங்</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync ஸ்டால் இல்லாமல் அஞ்சல் பெட்டி டிரிபிள் பஃபரிங் பயன்படுத்துகிறது மற்றும் NVIDIA முன் ரெண்டர் செய்யப்பட்ட பிரேம் வரிசையை 1 ஃபிரேமுக்கு வரம்பிடுகிறது.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux அமர்வு மற்றும் காட்சி</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>தொடங்கும் போது Mocktail க்கு முன்னால் mangohud அல்லது gamemoderun போன்ற விருப்ப கட்டளை முன்னொட்டு வைக்கப்படும்.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>ஒளி</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>நடுத்தர</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>வலுவான</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>அதிகபட்சம்</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>மொபைல் (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>கன்சோல் (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>உடனடியாக</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox கிளையண்டை Linux x86_64 மற்றும் ARM64 இல் Mocktail மூலம் இயக்குகிறது</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap இந்த இடத்தில் நிறுவுவதை முடிக்க முடியவில்லை.{0}
+
+வேறு கோப்புறையைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail ஐ நிறுவுகிறது</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober ஐ நிறுவுகிறது</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ஐ நிறுவ முடியவில்லை</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ஐ நிறுவ முடியவில்லை: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ஐ நிறுவ முடியவில்லை</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ஐ நிறுவ முடியவில்லை: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ஐ நிறுவ முடியவில்லை: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>நிறுவவும்</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>நிறுவுதல்</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>நிறுவல் நீக்கவும்</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>நீக்குகிறது</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>இப்போது பதிவிறக்கவும்</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>பதிவிறக்குகிறது</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>பதிவிறக்கம் செய்யப்பட்டது</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober ஐச் சரிபார்க்கிறது...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox ஐச் சரிபார்க்கிறது...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober ஐ நிறுவுகிறது, இதற்கு சில நிமிடங்கள் ஆகலாம்...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ஐ நிறுவ முடியவில்லை</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober இன்னும் நிறுவப்படவில்லை. இப்போது பதிவிறக்கம் Sober மற்றும் Robloxஐ நிறுவுகிறது</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} பதிவிறக்கம் செய்யப்பட்டு விளையாடத் தயாராக உள்ளது</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox Sober இல் இன்னும் பதிவிறக்கம் செய்யப்படவில்லை. இது உங்கள் முதல் வெளியீட்டில் பதிவிறக்கம் செய்யப்படுகிறது அல்லது இப்போது பதிவிறக்கவும்</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Robloxஐப் பதிவிறக்க Soberஐத் திறக்கிறது</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox பதிவிறக்கத்தை முடிக்கவில்லை. Sober சாளரத்தில் அமைவை முடித்து, மீண்டும் முயலவும்</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober கண்டறிய முடியவில்லை: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober மற்றும் அதன் எல்லா தரவையும் அகற்றவா? Roblox ஐ மீண்டும் பதிவிறக்கம் செய்ய வேண்டும்.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober ஐ அகற்றுகிறது...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober அகற்றப்பட்டது.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ஐ அகற்ற முடியவில்லை</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>உங்கள் Steam நூலகத்தில் Roblox மற்றும் Voidstrapஐச் சேர்க்க டெஸ்க்டாப் பயன்முறைக்கு மாறவும், Steam நூலகம் புதுப்பிக்கப்படும்போது சிறிது நேரம் மூட வேண்டும்.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox மற்றும் Voidstrap கலைப்படைப்புகளுடன் உங்கள் Steam நூலகத்தில் சேர்க்கிறது, எனவே அவை SteamOS மற்றும் Steam Deck இல் கேம் பயன்முறையிலிருந்து திறக்கப்படும்.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>அணுகல் அணுகல் தயாராக உள்ளது. Roblox கவனம் செலுத்தும் போது Snap Tap இணைக்கப்பட்ட விசைகளை மட்டுமே மாற்றுகிறது.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>கணினி அமைப்புகள், தனியுரிமை &amp; பாதுகாப்பு, அணுகல்தன்மை ஆகியவற்றில் Voidstrap ஐ இயக்கவும். அணுகலை வழங்கிய பிறகு இங்கே திரும்பி, Snap Tap ஐ இயக்கவும்.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. ஒருமுறை அணுகலை வழங்கவும், Roblox கவனம் செலுத்தும்போது Snap Tap ஆனது விசைப்பலகையை எடுத்துக்கொள்ளும்.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>கடைசி முக்கிய வெற்றிகள் (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>நடுநிலை, இரண்டு விசைகளும் ரத்துசெய்யப்படுகின்றன</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>முதலில் பட்டியலிடப்பட்ட விசை எப்போதும் வெற்றி பெறும்</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS வரம்பை அகற்றவும். ஃபிரேம் உருவாக்கம் இயக்கப்பட்டிருக்கும் போது கிடைக்காது.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>இரட்டை இயக்கம்</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>கன்ட்ரோலர் எமுலேஷன் அமைப்புகள்</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD விசைப்பலகை உள்ளீட்டை மெய்நிகர் Xbox 360 அல்லது DualShock 4 அனலாக் ஸ்டிக் மூலம் மாற்றுகிறது. மற்ற விசைகள் மற்றும் சுட்டிகள் பாதிக்கப்படாது. Roblox ஃபோகஸ் செய்யப்படாதபோது கணினி தானாகவே துண்டிக்கப்படும்.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>இரட்டை இயக்கத்தை இயக்கு</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD ஆனது Roblox ஐ அடைவதிலிருந்து தடுக்கப்பட்டு அனலாக் ஸ்டிக்காக மாற்றப்பட்டது. மற்ற விசைகள் மற்றும் சுட்டிகள் சாதாரணமாக கடந்து செல்கின்றன.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>கட்டுப்படுத்தி வகை</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>எந்த வகையான கட்டுப்படுத்தி பின்பற்ற வேண்டும் (Xbox 360 அல்லது PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>கோண அமைப்புகள்</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>முன்னோக்கி கோணம்</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>முன்னோக்கி மூலைவிட்டங்களின் செங்குத்தான தன்மை (W+A, W+D). கீழ் = மேலும் பக்கவாட்டில், உயர் = மேலும் முன்னோக்கி.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>ஸ்ட்ராஃப் ஆங்கிள்</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>பின்தங்கிய மூலைவிட்டங்களின் செங்குத்தான தன்மை (S+A, S+D). கீழ் = மேலும் பக்கவாட்டில், அதிக = மிகவும் பின்தங்கிய.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>பதில் &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>உணர்திறன்</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>மெய்நிகர் குச்சியின் ஒட்டுமொத்த அளவு அளவிடுதல்.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>உள்ளீட்டு வளைவு</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>அனலாக் இயக்கத்திற்கான பதில் வளைவு. நேரியல் = நேரடி மேப்பிங், அதிவேக = குறைந்த வேகத்தில் மிகவும் துல்லியமானது.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD பயன்முறை</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ஒரே நேரத்தில் வைத்திருக்கும் போது எதிர் விசைகள் (W+S, A+D) எவ்வாறு தீர்க்கப்படுகின்றன.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>கடைசி உள்ளீடு வெற்றி</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>ரத்து செய் (நடுநிலை)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>முன்னுரிமை</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>முக்கிய பிணைப்புகள்</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>விசைப்பலகை விசைகளை கட்டுப்படுத்தி பொத்தான்களுக்கு வரைபடமாக்குங்கள். ஒரு முக்கிய பெயரைக் கிளிக் செய்து, ரீபைண்ட் செய்ய விரும்பிய விசையை அழுத்தவும். கலப்பு உள்ளீட்டு முரண்பாடுகளைத் தடுக்க மேப் செய்யப்படாத விசைகள் தடுக்கப்பட்டுள்ளன.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>நீங்கள் பிணைக்க விரும்பும் விசையை அழுத்தவும்</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>இந்த பிணைப்பை அகற்றவும்</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ பிணைப்பைச் சேர்க்கவும்</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>பிணைப்புகளை மீட்டமைக்கவும்</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>மவுஸ் &amp; ஸ்க்ரோல் பைண்டிங்ஸ்</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>மவுஸ் பொத்தான்கள் மற்றும் ஸ்க்ரோல் Roblox இலிருந்து தடுக்கப்பட்டு கட்டுப்படுத்தி பொத்தான்களுக்கு மேப் செய்யப்பட்டுள்ளது. மவுஸ் இயக்கம் கேமராவிற்கான சரியான அனலாக் ஸ்டிக்கை இயக்குகிறது. ஸ்க்ரோல் ஒரு சுருக்கமான 50ms துடிப்பை தூண்டுகிறது.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>இடது கிளிக் செய்யவும்</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>வலது கிளிக் செய்யவும்</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>மிடில் கிளிக்</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (பின்புறம்)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (முன்னோக்கி)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>மேலே உருட்டவும்</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>கீழே உருட்டவும்</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>சுட்டி உணர்திறன்</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>வலது குச்சி விலகல் எவ்வளவு சுட்டி இயக்கத்தை மொழிபெயர்க்கிறது. உயர் = வேகமான கேமரா.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>இயல்புநிலைக்கு மீட்டமைக்கவும்</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>அனைத்து இரட்டை இயக்க அமைப்புகளையும் தொழிற்சாலை இயல்புநிலைகளுக்கு மீட்டமைக்கவும்</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>சேமி &amp; மூடு</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>அமைப்புகளைச் சேமித்து இந்த சாளரத்தை மூடவும்</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>செயலாக்குகிறது...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>சமச்சீர், பரிந்துரைக்கப்படுகிறது</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>செயல்திறன்</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>தரம்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox இயல்புநிலை</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>மறைக்கப்பட்டது</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>சதுரங்கள்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>பிளாட்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>சரிசெய்யப்பட்ட அலைகள்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>மென்மையானது</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>உறைந்திருக்கும்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>தடுமாற்றம்</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>தனிப்பயன் அனிமேஷன்</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>சிறியது</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>இயல்பானது</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>பெரியது</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>தானியங்கி</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (குறைந்த)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (அதிகபட்சம்)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>ஆறுதல்</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>தீவிரமானது</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>புரோட்டானோபியா (சிவப்பு/பச்சை)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>டியூட்டரனோபியா (சிவப்பு/பச்சை)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>ட்ரைடானோபியா (நீலம்/மஞ்சள்)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>பெரும்பாலான வீரர்கள்</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>மிகக் குறைந்த வீரர்கள்</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>குறைந்த பிங்</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>எல்லாம்</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>கிளாசிக்</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>நேரியல்</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ரேடியல்</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>கொடிகளை இங்கே JSON வடிவத்தில் தட்டச்சு செய்யவும் அல்லது ஒட்டவும்...
+எடுத்துக்காட்டு:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

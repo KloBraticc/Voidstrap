@@ -10354,7 +10354,7 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
     <value>ဝယ်ယူမှု</value>
   </data>
   <data name="Ui.Session.Robux.DeveloperProduct" xml:space="preserve">
-    <value>Developer Product</value>
+    <value>Developer ထုတ်ကုန်</value>
   </data>
   <data name="Ui.Session.Robux.GamePass" xml:space="preserve">
     <value>Game Pass</value>
@@ -10721,5 +10721,417 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>အကန့်အသတ်</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap စွမ်းဆောင်ရည်မြင့် အင်ဂျင် (အရည်အသွေး ဆုံးရှုံးမှု လုံးဝမရှိ)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>စွမ်းဆောင်ရည်မြင့်အင်ဂျင်ကို ဖွင့်ပါ။</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>စကားထစ်ခြင်းများကို ဖယ်ရှားပြီး ရုပ်ထွက်အရည်အသွေး ဆုံးရှုံးမှု သုညဖြင့် ဖရိမ်နှုန်းများကို အများဆုံးချဲ့ထွင်ရန်အတွက် CPU ပါဝါ၊ လက်ခံဆောင်ရွက်ပေးသည့် RAM၊ VRAM နှင့် shader disk cache ကို အသုံးပြုသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>စနစ်ပါဝါနှင့် ဦးစားပေးမြှင့်တင်ခြင်း။</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail လည်ပတ်နေစဉ်တွင် Linux ပါဝါပရိုဖိုင်ကို စွမ်းဆောင်ရည်အဖြစ် ပြောင်းပေးသည်၊ ထွက်ပေါက်တွင် သင့်မူရင်းပရိုဖိုင်ကို ပြန်လည်ပြုလုပ်သည်၊ GameMode ကိုဖွင့်ကာ CPU နှင့် I/O ဦးစားပေးမှုကို မြှင့်တင်သည်။</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache နှင့် Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>အမြဲရှိနေသော 2 GB shader cache ကိုထိန်းသိမ်းထားပြီး NVIDIA threaded optimizations၊ AMD RADV Graphics Pipeline Library နှင့် Mesa Vulkan တွင် threading တင်သွင်းခြင်းကို ဖွင့်ပေးသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>နှောင့်နှေးမှုနည်းသော ဖရိမ်ထိန်းညှိမှု</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync တင်းကုပ်မပါဘဲ စာတိုက်ပုံးကို သုံးဆ အရှိန်မြှင့်ပြီး သုံးကာ NVIDIA ကို တန်းစီနေသည့် ဖရိန် 1 ဘောင်သို့ ကန့်သတ်ထားသည်။</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Session နှင့် Display</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>စတင်ချိန်တွင် Mocktail ၏ရှေ့တွင် mangohud သို့မဟုတ် gamemoderun ကဲ့သို့သော ရွေးချယ်နိုင်သော ညွှန်ကြားချက်ရှေ့ဆက်။</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>အလင်း</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>လတ်</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>ခိုင်မာတယ်။</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>အများဆုံး</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>မိုဘိုင်း (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>ကွန်ဆိုးလ် (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>ချက်ချင်း</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox client ကို Linux x86_64 နှင့် ARM64 တွင် Mocktail မှ လုပ်ဆောင်သည်</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ကို ဤနေရာသို့ ထည့်သွင်းခြင်း မပြီးဆုံးနိုင်ပါ။{0}
+
+အခြားဖိုင်တွဲတစ်ခုကို ရွေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail ကို ထည့်သွင်းခြင်း။</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober ကို ထည့်သွင်းခြင်း။</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ကို ထည့်သွင်း၍မရပါ။</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ကို ထည့်သွင်း၍မရပါ- {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ကို ထည့်သွင်း၍မရပါ။</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ကို ထည့်သွင်း၍မရပါ- {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ကို ထည့်သွင်း၍မရပါ- {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>တပ်ဆင်ပါ။</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>တပ်ဆင်ခြင်း။</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>ဖြုတ်ပါ။</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>ဖယ်ရှားခြင်း။</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ယခုဒေါင်းလုဒ်လုပ်ပါ။</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>ဒေါင်းလုဒ်လုပ်နေသည်။</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ဒေါင်းလုဒ်လုပ်ထားသည်။</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober အတွက် စစ်ဆေးနေသည်...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox အတွက် စစ်ဆေးနေသည်...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober ကို ထည့်သွင်းနေသည်၊ ၎င်းသည် မိနစ်အနည်းငယ် ကြာနိုင်သည်...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ကို ထည့်သွင်း၍မရပါ။</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ကို မတပ်ဆင်ရသေးပါ။ ယခုဒေါင်းလုဒ်လုပ်ပါ Sober နှင့် Roblox ကို ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ကို ဒေါင်းလုဒ်လုပ်ပြီး ကစားရန် အသင့်ဖြစ်ပါပြီ။</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ကို Sober တွင် ဒေါင်းလုဒ်မလုပ်ရသေးပါ။ ၎င်းသည် သင်၏ပထမဆုံးစတင်ခြင်းတွင် ဒေါင်းလုဒ်လုပ်သည်၊ သို့မဟုတ် ယခုဒေါင်းလုဒ်လုပ်ပါ။</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox ကိုဒေါင်းလုဒ်လုပ်ရန် Sober ကိုဖွင့်နေသည်။</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox သည် ဒေါင်းလုဒ်မပြီးဆုံးပါ။ Sober ဝင်းဒိုးတွင် စနစ်ထည့်သွင်းမှုကို အပြီးသတ်ပြီးနောက် ထပ်လုပ်ကြည့်ပါ။</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ကို ရှာမတွေ့နိုင်ပါ- {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober နှင့် ၎င်း၏ဒေတာအားလုံးကို ဖယ်ရှားမလား။ Roblox ကို ထပ်မံဒေါင်းလုဒ်လုပ်ရန် လိုအပ်ပါမည်။</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober ကို ဖယ်ရှားနေသည်...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ကို ဖယ်ရှားလိုက်ပါပြီ။</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ကို ဖယ်ရှား၍မရပါ။</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>သင်၏ Steam ဒစ်ဂျစ်တိုက်သို့ Roblox နှင့် Voidstrap ပေါင်းထည့်ရန် ဒက်စ်တော့မုဒ်သို့ ပြောင်းပါ၊ Steam သည် ၎င်း၏ဒစ်ဂျစ်တိုက်ကို အပ်ဒိတ်လုပ်နေချိန်တွင် ခဏပိတ်ရပါမည်။</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox နှင့် Voidstrap ကို အနုပညာလက်ရာဖြင့် သင်၏ Steam ဒစ်ဂျစ်တိုက်သို့ ပေါင်းထည့်သောကြောင့် ၎င်းတို့ကို SteamOS နှင့် Steam Deck တွင် Game Mode မှ ဖွင့်ထားသည်။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>အများသုံးစွဲနိုင်မှု အသုံးပြုခွင့် အဆင်သင့်ဖြစ်နေပါပြီ။ Roblox ကို အာရုံစိုက်နေချိန်တွင် Snap Tap သည် တွဲချိတ်ထားသောကီးများကိုသာ ပြောင်းလဲပါသည်။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>စနစ်ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာနှင့် လုံခြုံရေး၊ သုံးစွဲနိုင်မှုတွင် Voidstrap ကို ဖွင့်ပါ။ ဝင်သုံးခွင့်ပေးပြီးနောက် ဤနေရာကိုပြန်လာပြီး Snap Tap ကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0} Roblox ကို အာရုံစိုက်နေချိန်တွင် Snap Tap သည် ကီးဘုတ်ကို လွှမ်းမိုးနိုင်စေရန် တစ်ကြိမ်ဝင်ရောက်ခွင့်ပေးပါ။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>နောက်ဆုံးသော့အနိုင်ရသည် (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>ကြားနေ၊ သော့နှစ်ခုလုံး ပယ်ဖျက်သည်။</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>ပထမစာရင်းဝင်သော့သည် အမြဲတမ်းအနိုင်ရသည်။</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS ကန့်သတ်ချက်ကို ဖယ်ရှားပါ။ Frame Generation ကို ဖွင့်ထားချိန်တွင် မရရှိနိုင်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>နှစ်ချက်လှုပ်ရှားမှု</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Controller Emulation ဆက်တင်များ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD ကီးဘုတ်ထည့်သွင်းမှုကို virtual Xbox 360 သို့မဟုတ် DualShock 4 analog stick ဖြင့် အစားထိုးသည်။ အခြားသော့များနှင့် မောက်စ်များကို ထိခိုက်ခြင်းမရှိပါ။ Roblox ကို အာရုံမစိုက်သည့်အခါ စနစ်သည် အလိုအလျောက် ဖြုတ်သည်။</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Double Movement ကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD သည် Roblox သို့ ရောက်ရှိခြင်းမှ ပိတ်ဆို့ထားပြီး analog stick သို့ ပြောင်းလဲထားသည်။ အခြားသော့များနှင့် မောက်စ်များသည် ပုံမှန်အားဖြင့် ဖြတ်သန်းသွားနိုင်သည်။</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Controller အမျိုးအစား</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>အတုယူရန် မည်သည့် controller အမျိုးအစား (Xbox 360 သို့မဟုတ် PlayStation 4)။</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>ထောင့်ဆက်တင်များ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ရှေ့ရှုထောင့်</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>ရှေ့ထောင့်ဖြတ်များ၏ မတ်စောက်ခြင်း (W+A၊ W+D)။ အနိမ့် = ပိုဘေးတိုက်၊ ပိုမြင့် = ရှေ့သို့ ပိုသည်။</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>နောက်ပြန်ထောင့်ဖြတ်များ၏ မတ်စောက်ခြင်း (S+A၊ S+D)။ အောက် = ပိုဘေးတိုက်၊ ပိုမြင့် = နောက်ပြန်။</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>တုံ့ပြန်မှု &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>ထိလွယ်ရှလွယ်</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>virtual stick ၏ စုစုပေါင်းပြင်းအား အတိုင်းအတာ။</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Input Curve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Analog လှုပ်ရှားမှုအတွက် တုံ့ပြန်မှုမျဉ်းကွေး။ Linear = တိုက်ရိုက်မြေပုံဆွဲခြင်း၊ Exponential = နိမ့်သောအမြန်နှုန်းဖြင့် ပိုမိုတိကျသည်။</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD မုဒ်</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ဆန့်ကျင်ဘက်သော့များ (W+S၊ A+D) သည် တစ်ပြိုင်နက် ကိုင်ထားသည့်အခါ မည်သို့ဖြေရှင်းမည်နည်း။</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>နောက်ဆုံးထည့်သွင်းမှုအနိုင်ရ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>ပယ်ဖျက်ပါ (ကြားနေ)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>ဦးစားပေး</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>သော့ချိတ်များ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>ထိန်းချုပ်ခလုတ်များဆီသို့ ကီးဘုတ်ခလုတ်များကို မြေပုံဆွဲပါ။ သော့အမည်ကို နှိပ်ပြီး ပြန်စည်းရန် လိုချင်သောကီးကို နှိပ်ပါ။ ရောနှောထည့်သွင်းခြင်းဆိုင်ရာ ပဋိပက္ခများကို ကာကွယ်ရန် မြေပုံမပြထားသောသော့များကို ပိတ်ဆို့ထားသည်။</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ပြီးရင် ချိတ်ချင်တဲ့ ကီးကို နှိပ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ဤချည်နှောင်မှုကို ဖယ်ရှားပါ။</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ စည်းနှောင်မှုထည့်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>စည်းနှောင်မှုများကို ပြန်လည်သတ်မှတ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Mouse နှင့် Scroll Bindings</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Mouse ခလုတ်များနှင့် scroll များကို Roblox မှ ပိတ်ဆို့ထားပြီး controller ခလုတ်များသို့ ပုံဖော်ထားသည်။ မောက်စ်လှုပ်ရှားမှုသည် ကင်မရာအတွက် မှန်ကန်သော analog stick ကို မောင်းနှင်သည်။ Scroll သည် အတိုချုံး 50ms သွေးခုန်နှုန်းကို အစပျိုးသည်။</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>ဘယ်ကိုနှိပ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Right Click နှိပ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>အလယ်ကိုနှိပ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (နောက်)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ရှေ့သို့)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>အပေါ်ကို ဆင်းပါ။</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>အောက်သို့ဆင်းပါ။</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Mouse Sensitivity</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>မောက်စ်လှုပ်ရှားမှု မည်မျှရွေ့လျားသည်ကို ညာချောင်းဘက်ပြောင်းခြင်းသို့ ဘာသာပြန်သည်။ ပိုမြင့် = ပိုမြန်တဲ့ ကင်မရာ။</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>မူရင်းအတိုင်း ပြန်လည်သတ်မှတ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Double Movement ဆက်တင်အားလုံးကို စက်ရုံထုတ်ပုံသေများအဖြစ် ပြန်လည်သတ်မှတ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>သိမ်းဆည်းပြီး ပိတ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>ဆက်တင်များကို သိမ်းဆည်းပြီး ဤဝင်းဒိုးကို ပိတ်ပါ။</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>လုပ်ဆောင်နေသည်...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>မျှမျှတတ၊ အကြံပြုထားသည်။</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>စွမ်းဆောင်ရည်</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>အရည်အသွေး</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox မူရင်း</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>ဝှက်ထားသည်။</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>ရင်ပြင်များ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>အပြား</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>ချိန်ညှိထားသောလှိုင်းများ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>ချောတယ်။</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>ဖြူဖြူ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>ချို့ယွင်းချက်</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>စိတ်ကြိုက်ကာတွန်း</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>သေးငယ်သည်။</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>ပုံမှန်</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>ကြီးမားသည်။</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>အလိုအလျောက်</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (အနိမ့်ဆုံး)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (အမြင့်ဆုံး)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>နှစ်သိမ့်မှု</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>ပြင်းထန်သော</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (အနီ/စိမ်း)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (အနီ/စိမ်း)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (အပြာ/အဝါ)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>ကစားသမားအများစု</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ကစားသမားအနည်းဆုံး</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>အနိမ့်ဆုံး ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>အရာအားလုံး</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>ဂန္ထဝင်</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>တစ်ပြေးညီ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>အချင်းဝက်</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>အလံများကို ဤနေရာတွင် JSON ဖော်မတ်ဖြင့် ရိုက်ထည့်ပါ သို့မဟုတ် ကူးထည့်ပါ...
+ဥပမာ-
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

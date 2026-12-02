@@ -394,40 +394,26 @@
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10" DataContext="{Binding Mocktail, Mode=OneWay}">
-          <controls:OptionControl x:Name="MocktailRuntimeOption" Header="{resources:Loc Menu_Mocktail_Title}" Description="{Binding RuntimeStatus, Mode=OneWay}">
-            <StackPanel Orientation="Horizontal">
-              <ui:Button Margin="0,0,8,0" Content="Open Config Folder" Command="{Binding OpenFolderCommand}" />
-              <ui:Button Content="Reload" Command="{Binding ReloadCommand}" />
-            </StackPanel>
-          </controls:OptionControl>
-          <controls:OptionControl x:Name="MocktailExecutableOption" Margin="0,0,0,8" Header="Custom Executable Path" Description="Optional path to a local Mocktail binary or AppImage. Leave empty to use the detected Flatpak or managed install.">
-            <StackPanel Orientation="Horizontal">
-              <ui:TextBox Width="210" Margin="0,0,8,0" Text="{Binding ExecutablePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Auto detected" />
-              <ui:Button Content="{resources:Loc Common_Browse}" Command="{Binding BrowseExecutableCommand}" />
-            </StackPanel>
-          </controls:OptionControl>
-
-          <Expander x:Name="MocktailHighPerformanceExpander" Margin="0,0,0,6" Header="Voidstrap High Performance Engine (Zero Quality Loss)" IsExpanded="True">
+          <Expander x:Name="MocktailHighPerformanceExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_HighPerformance}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
-              <ui:InfoBar Margin="0,0,0,8" Padding="8" Severity="Informational" IsClosable="False" IsOpen="True" Message="{Binding HighPerformanceEngineBanner, Mode=OneWay}" />
-              <controls:OptionControl x:Name="MocktailHighPerformanceEngineOption" Header="Enable High Performance Engine" Description="Uses more CPU power, host RAM, VRAM, and shader disk cache to eliminate stutters and maximize frame rates with zero visual quality loss.">
+              <controls:OptionControl x:Name="MocktailHighPerformanceEngineOption" Header="{resources:Loc Menu_Mocktail_HighPerformance_Title}" Description="{resources:Loc Menu_Mocktail_HighPerformance_Description}">
                 <ui:ToggleSwitch IsChecked="{Binding HighPerformanceEngine, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl x:Name="MocktailHighPerformancePowerOption" Header="System Power and Priority Boost" Description="Switches the Linux power profile to performance while Mocktail runs, restores your original profile on exit, enables GameMode, and raises CPU and I/O priority." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+              <controls:OptionControl x:Name="MocktailHighPerformancePowerOption" Header="{resources:Loc Menu_Mocktail_HighPerformancePower_Title}" Description="{resources:Loc Menu_Mocktail_HighPerformancePower_Description}" IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
                 <ui:ToggleSwitch IsChecked="{Binding HighPerformancePowerBoost, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl x:Name="MocktailHighPerformanceDriverOption" Header="GPU Shader Cache and Driver Boost" Description="Maintains a persistent 2 GB shader cache and enables NVIDIA threaded optimizations, AMD RADV Graphics Pipeline Library, and Mesa Vulkan submit threading." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+              <controls:OptionControl x:Name="MocktailHighPerformanceDriverOption" Header="{resources:Loc Menu_Mocktail_HighPerformanceDriver_Title}" Description="{resources:Loc Menu_Mocktail_HighPerformanceDriver_Description}" IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
                 <ui:ToggleSwitch IsChecked="{Binding HighPerformanceDriverBoost, Mode=TwoWay}" />
               </controls:OptionControl>
-              <controls:OptionControl x:Name="MocktailHighPerformanceLatencyOption" Header="Low Latency Frame Pacing" Description="Uses Mailbox triple buffering without VSync stall and limits NVIDIA pre rendered frame queuing to 1 frame." IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
+              <controls:OptionControl x:Name="MocktailHighPerformanceLatencyOption" Header="{resources:Loc Menu_Mocktail_HighPerformanceLatency_Title}" Description="{resources:Loc Menu_Mocktail_HighPerformanceLatency_Description}" IsEnabled="{Binding HighPerformanceEngine, Mode=OneWay}">
                 <ui:ToggleSwitch IsChecked="{Binding HighPerformanceLowLatency, Mode=TwoWay}" />
               </controls:OptionControl>
             </StackPanel>
           </Expander>
 
-          <Expander x:Name="MocktailLinuxSessionExpander" Margin="0,0,0,6" Header="Voidstrap Linux Session and Display" IsExpanded="True">
+          <Expander x:Name="MocktailLinuxSessionExpander" Margin="0,0,0,6" Header="{resources:Loc Menu_Mocktail_Group_LinuxSession}" IsExpanded="True">
             <StackPanel Margin="0,6,0,8">
-              <controls:OptionControl x:Name="MocktailLauncherOption" Header="{resources:Loc Ui_Misc_Launcher}" Description="Optional command prefix such as mangohud or gamemoderun placed in front of Mocktail when launching.">
+              <controls:OptionControl x:Name="MocktailLauncherOption" Header="{resources:Loc Ui_Misc_Launcher}" Description="{resources:Loc Menu_Mocktail_Launcher_Description}">
                 <ui:TextBox Width="230" Text="{Binding Launcher, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="{resources:Loc Ui_Misc_None}" />
               </controls:OptionControl>
               <controls:OptionControl x:Name="MocktailPreferXWaylandOption" Header="{resources:Loc Ui_Misc_RunRobloxThroughXWayland}" Description="{resources:Loc Ui_Misc_OnlyNeededForCustomRobloxCursors}">

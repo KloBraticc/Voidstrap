@@ -227,7 +227,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
         {
             App.Logger.WriteException("InstallViewModel::DoInstall", ex);
             Frontend.ShowMessageBox(
-                "Voidstrap could not finish installing to this location.\n\n" + ex.Message + "\n\nPick a different folder and try again.",
+                string.Format(Strings.Installer_Install_LocationFailed, ex.Message),
                 MessageBoxImage.Hand
             );
             SetCanContinueEvent?.Invoke(this, e: true);
@@ -245,7 +245,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
         }
         if (Voidstrap.Utility.Platform.UsesLinuxHost && UseMocktail)
         {
-            SoberInstallStatus = "Installing Mocktail";
+            SoberInstallStatus = Strings.Installer_Linux_InstallingMocktail;
             using System.Threading.CancellationTokenSource cancellation = new();
             _soberCancellation = cancellation;
             Action<string> status = message =>
@@ -267,7 +267,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 );
                 if (!result.Succeeded)
                     Frontend.ShowMessageBox(
-                        result.Failure?.Message ?? "Mocktail could not be installed",
+                        result.Failure?.Message ?? Strings.Installer_Linux_MocktailInstallFailed,
                         MessageBoxImage.Error,
                         MessageBoxButton.OK
                     );
@@ -280,7 +280,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
             catch (Exception ex)
             {
                 App.Logger.WriteException("InstallViewModel::DoInstall", ex);
-                Frontend.ShowMessageBox("Mocktail could not be installed: " + ex.Message, MessageBoxImage.Error, MessageBoxButton.OK);
+                Frontend.ShowMessageBox(string.Format(Strings.Installer_Linux_MocktailInstallFailedReason, ex.Message), MessageBoxImage.Error, MessageBoxButton.OK);
             }
             finally
             {
@@ -325,7 +325,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                     Frontend.ShowMessageBox(
                         runtime.Failure?.Code == "RosemaryMissing"
                             ? Strings.Menu_Rosemary_NotInstalledFreeBSD
-                            : runtime.Failure?.Message ?? "Rosemary could not be installed",
+                            : runtime.Failure?.Message ?? Strings.Installer_Linux_RosemaryInstallFailed,
                         MessageBoxImage.Error,
                         MessageBoxButton.OK
                     );
@@ -338,7 +338,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
             catch (Exception ex)
             {
                 App.Logger.WriteException("InstallViewModel::DoInstall", ex);
-                Frontend.ShowMessageBox("Rosemary could not be installed: " + ex.Message, MessageBoxImage.Error, MessageBoxButton.OK);
+                Frontend.ShowMessageBox(string.Format(Strings.Installer_Linux_RosemaryInstallFailedReason, ex.Message), MessageBoxImage.Error, MessageBoxButton.OK);
             }
             finally
             {
@@ -347,7 +347,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
         }
         else if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            SoberInstallStatus = "Installing Sober";
+            SoberInstallStatus = Strings.Installer_Linux_InstallingSober;
             using System.Threading.CancellationTokenSource cancellation = new();
             _soberCancellation = cancellation;
             try
@@ -361,7 +361,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 );
                 if (!result.Succeeded)
                     Frontend.ShowMessageBox(
-                        result.Failure?.Message ?? "Sober could not be installed",
+                        result.Failure?.Message ?? Strings.Menu_Sober_Status_InstallFailed,
                         MessageBoxImage.Error,
                         MessageBoxButton.OK
                     );
@@ -374,7 +374,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
             catch (Exception ex)
             {
                 App.Logger.WriteException("InstallViewModel::DoInstall", ex);
-                Frontend.ShowMessageBox("Sober could not be installed: " + ex.Message, MessageBoxImage.Error, MessageBoxButton.OK);
+                Frontend.ShowMessageBox(string.Format(Strings.Installer_Linux_SoberInstallFailedReason, ex.Message), MessageBoxImage.Error, MessageBoxButton.OK);
             }
             finally
             {

@@ -10723,4 +10723,416 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>لامحدود</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap اعلي ڪارڪردگي انجڻ (صفر معيار نقصان)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>اعلي ڪارڪردگي انجڻ کي فعال ڪريو</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>استعمال ڪري ٿو وڌيڪ CPU پاور، ميزبان RAM، VRAM، ۽ شيڊر ڊسڪ ڪيش اسٽٽرز کي ختم ڪرڻ ۽ صفر بصري معيار جي نقصان سان فريم جي شرح کي وڌائڻ لاء.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>سسٽم پاور ۽ ترجيحي واڌارو</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Linux پاور پروفائل کي ڪارڪردگي ۾ تبديل ڪري ٿو جڏهن Mocktail هلندو آهي، توهان جي اصلي پروفائل کي نڪرڻ تي بحال ڪري ٿو، GameMode کي فعال ڪري ٿو، ۽ CPU ۽ I/O جي ترجيح کي وڌائي ٿو.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU شيڊر ڪيش ۽ ڊرائيور بوسٽ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>هڪ مستقل 2 GB شيڊر ڪيش کي برقرار رکي ٿو ۽ NVIDIA ٿريڊ ٿيل اصلاحن کي فعال ڪري ٿو، AMD RADV گرافڪس پائپ لائن لائبريري، ۽ Mesa Vulkan جمع ٿيل ٿريڊنگ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>گھٽ ويڪرائي فريم پيڪنگ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync اسٽال کان سواءِ ميل باڪس ٽرپل بفرنگ استعمال ڪري ٿو ۽ NVIDIA کان اڳ رينڊر ٿيل فريم قطار کي 1 فريم تائين محدود ڪري ٿو.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux سيشن ۽ ڊسپلي</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>اختياري ڪمانڊ پريفڪس جهڙوڪ mangohud يا gamemoderun Mocktail جي سامهون رکيل آهي جڏهن لانچ ڪيو وڃي.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>روشني</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>وچولي</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>مضبوط</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>وڌ ۾ وڌ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>موبائل (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>ڪنسول (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>فوري</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox ڪلائنٽ کي Linux x86_64 ۽ ARM64 ذريعي Mocktail تي هلائي ٿو</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ھن جڳھ تي انسٽال ڪرڻ مڪمل نه ٿي سگھيو.{0}
+
+هڪ مختلف فولڊر چونڊيو ۽ ٻيهر ڪوشش ڪريو.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail انسٽال ڪرڻ</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober انسٽال ڪرڻ</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail انسٽال نه ٿي سگهيو</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail انسٽال نه ٿي سگهيو: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary انسٽال نه ٿي سگهيو</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary انسٽال نه ٿي سگهيو: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober انسٽال نه ٿي سگهيو: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>انسٽال ڪريو</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>انسٽال ڪرڻ</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>انسٽال ڪريو</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>هٽائڻ</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ھاڻي ڊائون لوڊ ڪريو</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>ڊائون لوڊ ڪندي</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ڊائون لوڊ ٿيل</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober لاءِ چيڪ ڪيو پيو وڃي...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox لاءِ چيڪ ڪيو پيو وڃي...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober انسٽال ڪري رهيو آهي، اهو ڪجهه منٽ وٺي سگھي ٿو...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober انسٽال نه ٿي سگهيو</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober اڃا انسٽال ٿيل ناهي. ھاڻي ڊائون لوڊ ڪريو انسٽال ڪريو Sober ۽ پوءِ Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ڊائون لوڊ ۽ راند ڪرڻ لاء تيار آهي</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox اڃا تائين Sober اندر ڊائون لوڊ نه ڪيو ويو آهي. اهو توهان جي پهرين لانچ تي ڊائون لوڊ ٿئي ٿو، يا هاڻي ڊائون لوڊ ڪريو</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox ڊائون لوڊ ڪرڻ لاءِ Sober کوليو</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ڊائون لوڊ مڪمل نه ڪيو. Sober ونڊو ۾ سيٽ اپ ختم ڪريو، پوء ٻيهر ڪوشش ڪريو</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ڳولي نه سگهيو: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober ۽ ان جي سڀني ڊيٽا کي هٽايو؟ Roblox کي ٻيهر ڊائون لوڊ ڪرڻ جي ضرورت پوندي.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober کي هٽايو پيو وڃي...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober هٽايو ويو آهي.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ختم نه ٿي سگهيو</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>پنهنجي Steam لائبريري ۾ Roblox ۽ Voidstrap کي شامل ڪرڻ لاءِ ڊيسڪٽاپ موڊ تي سوئچ ڪريو، Steam کي هڪ لمحي لاءِ بند ڪرڻو پوندو جڏهن ته ان جي لائبريري اپڊيٽ ٿيل آهي.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox ۽ Voidstrap کي توهان جي Steam لائبريري ۾ آرٽ ورڪ سان شامل ڪري ٿو، تنهنڪري اهي SteamOS ۽ Steam Deck تي گيم موڊ کان کليل آهن.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>رسائي جي رسائي تيار آهي. سنيپ ٽيپ صرف جوڙيل چابيون تبديل ڪري ٿي جڏهن ته Roblox مرکوز آهي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>سسٽم سيٽنگون، رازداري ۽ سيڪيورٽي، رسائي ۾ Voidstrap کي فعال ڪريو. هتي واپس وڃو ۽ رسائي ڏيڻ کان پوء سنيپ ٽيپ کي فعال ڪريو.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. هڪ ڀيرو رسائي ڏيو ته جيئن سنيپ ٽيپ ڪيبورڊ تي قبضو ڪري سگهي جڏهن ته Roblox مرکوز آهي.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>آخري اهم فتح (سنيپ ٽيپ)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>غير جانبدار، ٻئي ڪنجيون منسوخ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>پهرين لسٽ ڪيل ڪي هميشه کٽي ٿي</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS جي حد کي هٽايو. دستياب ناهي جڏهن فريم ٺاهڻ فعال آهي.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>ٻيڻو تحريڪ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>ڪنٽرولر ايموليشن سيٽنگون</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD ڪيبورڊ ان پٽ کي ورچوئل Xbox 360 يا DualShock 4 اينالاگ اسٽڪ سان بدلائي ٿو. ٻيون ڪنجيون ۽ ماؤس متاثر نه ٿيا. سسٽم خودڪار طريقي سان ختم ٿي ويندو آهي جڏهن Roblox مرکوز نه آهي.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>ڊبل موومينٽ کي فعال ڪريو</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD کي Roblox تائين پهچڻ کان روڪيو ويو آهي ۽ اينالاگ اسٽيڪ ۾ تبديل ڪيو ويو آهي. ٻيون چاٻيون ۽ مائوس عام طور تي گذري ٿو.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>ڪنٽرولر جو قسم</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>ڪهڙي قسم جو ڪنٽرولر ايميوليٽ ڪرڻ لاءِ (Xbox 360 يا PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>زاويه سيٽنگون</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>اڳتي وڌڻ جو زاويو</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>اڳتي ويندڙن جي اوچائي (W+A، W+D). هيٺيون = وڌيڪ پاسو، مٿاهون = وڌيڪ اڳتي.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>اسٽريف اينگل</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>پٺتي پيل ڊاريگنن (S+A، S+D). هيٺيون = وڌيڪ پاسو، مٿاهون = وڌيڪ پوئتي.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>جواب ۽ SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>حساسيت</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>مجازي لٺ جي مجموعي شدت اسڪيلنگ.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>ان پٽ وکر</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>اينالاگ حرڪت لاءِ جوابي وکر. لڪير = سڌو نقشو، Exponential = گهٽ رفتار تي وڌيڪ درست.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD موڊ</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ڪيئن سامهون ڪنجيون (W+S، A+D) حل ٿي جڏهن هڪ ئي وقت ۾ منعقد.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>آخري ان پٽ Wins</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>منسوخ ڪريو (غير جانبدار)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>مٿي اوليت</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>اهم پابنديون</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>ڪيبورڊ ڪيبورڊ کي ڪنٽرولر بٽڻن ڏانهن نقشو. هڪ اهم نالي تي ڪلڪ ڪريو پوءِ ٻيهر بائنڊ ڪرڻ لاءِ گهربل ڪيٻي کي دٻايو. اڻ ميپ ٿيل چابيون بلاڪ ٿيل آھن مخلوط ان پٽ تڪرار کي روڪڻ لاءِ.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ڪلڪ ڪريو پوءِ ان کي دٻايو جنھن کي توھان پابند ڪرڻ چاھيو ٿا</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>هن پابند کي هٽايو</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ پابند شامل ڪريو</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>پابنديون ري سيٽ ڪريو</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>ماؤس ۽ اسڪرول بائنڊنگ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>مائوس بٽڻ ۽ اسڪرول کي Roblox کان بلاڪ ڪيو ويو آهي ۽ ڪنٽرولر بٽڻ تي نقشو ڪيو ويو آهي. مائوس جي حرڪت ڪئميرا لاءِ صحيح اينالاگ اسٽڪ هلائي ٿي. سکرول هڪ مختصر 50ms نبض کي متحرڪ ڪري ٿو.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>کاٻي ڪلڪ ڪريو</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>ساڄي ڪلڪ ڪريو</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>وچولي ڪلڪ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (واپس)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (اڳتي)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>مٿي ڇڪيو</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>ھيٺ لٿو</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>ماؤس جي حساسيت</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>ماؤس جي حرڪت ڪيتري قدر ساڄي لٺ جي ڦيري کي ترجمو ڪري ٿي. اعليٰ = تيز ڪئميرا.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Defaults ڏانهن ري سيٽ ڪريو</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>فيڪٽري ڊفالٽ تي سڀ ڊبل موومينٽ سيٽنگون ري سيٽ ڪريو</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>محفوظ ڪريو ۽ بند ڪريو</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>سيٽنگون محفوظ ڪريو ۽ ھن ونڊو کي بند ڪريو</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>پروسيسنگ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>متوازن ، تجويز ڪيل</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>ڪارڪردگي</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>ڪيفيت</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox ڊفالٽ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>لڪيل</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>چورس</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>فليٽ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>ترتيب ڏنل ڦڙا</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>هموار</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>منجهيل</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>چمڪندڙ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>ڪسٽم اينيميشن</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>ننڍو</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>وڏو</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>خودڪار</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (گهٽ ۾ گهٽ)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (سڀ کان وڌيڪ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>آرام</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>شديد</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>پروٽانپيا (ڳاڙهو / سائو)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (ڳاڙهو / سائو)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (نيرو / پيلو)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>گهڻا رانديگر</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>تمام گھٽ رانديگر</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>گھٽ ۾ گھٽ پنگ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>سڀ ڪجهه</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>ڪلاسيڪل</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>لڪير</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ريڊيل</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>هتي JSON فارميٽ ۾ جھنڊو ٽائپ يا پيسٽ ڪريو...
+مثال:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

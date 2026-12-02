@@ -10722,4 +10722,418 @@ Faka i-SteamVR manje?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Okungenamkhawulo</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>I-Voidstrap High Performance Engine (Zero Quality Loss)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Nika amandla Injini Esebenza Kakhulu</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Isebenzisa amandla e-CPU engeziwe, ibamba i-RAM, i-VRAM, kanye nenqolobane yediski ye-shader ukuze kuqedwe ama-stutter futhi kukhuliswe izilinganiso zozimele ngokulahleka kwekhwalithi yokubuka eyiziro.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Amandla Esistimu kanye Nokukhuthaza Okubalulekile</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Ishintsha iphrofayela yamandla ye-Linux isebenze ngenkathi i-Mocktail isebenza, ibuyisela iphrofayela yakho yoqobo ekuphumeni, inika amandla i-GameMode, futhi iphakamisa ukubaluleka kwe-CPU ne-I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>I-GPU Shader Cache kanye ne-Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Igcina inqolobane ye-shader ye-2 GB eqhubekayo futhi inika amandla ukulungiselelwa kochungechunge lwe-NVIDIA, I-AMD RADV I-Graphics Pipeline Library, kanye ne-Mesa Vulkan ihambisa ukuthungelwa.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>I-Low Latency Frame Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Isebenzisa ibhafa yebhokisi lemeyili ngaphandle kwe-VSync stall futhi ikhawulela i-NVIDIA yozimele onikezwe ngaphambili umugqa kuzimele ongu-1.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Iseshini ye-Voidstrap Linux nesibonisi</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>I-Prefix yomyalo ongayikhetha njenge-mangohud noma i-gamemoderun ebekwe ngaphambi kwe-Mocktail lapho yethulwa.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Ukukhanya</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Maphakathi</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Iqinile</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Ubuningi</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>I-PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Iselula (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Ikhonsoli (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Ngokushesha</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Isebenzisa iklayenti le-Android Roblox ku-Linux x86_64 kanye ne-ARM64 nge-Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>I-Voidstrap ayikwazanga ukuqedela ukufaka kule ndawo.
+
+{0}
+
+Khetha ifolda ehlukile bese uzama futhi.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Ifaka i-Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Ifaka i-Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>I-Mocktail ayikwazanga ukufakwa</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>I-Mocktail ayikwazanga ukufakwa: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>I-Rosemary ayikwazanga ukufakwa</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>I-Rosemary ayikwazanga ukufakwa: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>I-Sober ayikwazanga ukufakwa: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Faka</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Iyafaka</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Khipha</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Iyasusa</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Landa manje</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Iyalanda</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Ilandiwe</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Ihlolela i-Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Ihlolela i-Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Ifaka i-Sober, lokhu kungathatha amaminithi ambalwa...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>I-Sober ayikwazanga ukufakwa</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>I-Sober ayifakiwe okwamanje. Ukulanda manje kufakwa i-Sober bese kuba i-Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>I-Roblox {0} ilandiwe futhi isilungele ukudlala</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>I-Roblox ayikalandwa ngaphakathi kwe-Sober okwamanje. Ilanda ekuqaliseni kwakho kokuqala, noma uyilande manje</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Ivula i-Sober ukuze ulande i-Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>I-Roblox ayiqedanga ukulanda. Qedela ukusetha ewindini le-Sober, bese uyazama futhi</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>I-Sober ayitholakalanga: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Susa i-Sober nayo yonke idatha yayo? I-Roblox izodinga ukulayishwa futhi.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Isusa i-Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>I-Sober ikhishiwe.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>I-Sober ayikwazanga ukususwa</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Shintshela kuNqubo Yedeskithophu ukuze wengeze i-Roblox ne-Voidstrap kulabhulali yakho ye-Steam, i-Steam kufanele ivalwe isikhashana ngenkathi umtapo wayo usabuyekezwa.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Ingeza i-Roblox ne-Voidstrap kulabhulali yakho ye-Steam enomsebenzi wobuciko, ukuze ivuleke ku-Game Mode ku-SteamOS naku-Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Ukufinyelela kokufinyelela kulungile. I-Snap Tap ishintsha kuphela okhiye ababhanqiwe ngenkathi i-Roblox igxilile.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Nika amandla i-Voidstrap kokuthi Izilungiselelo Zesistimu, Ubumfihlo Nokuphepha, Ukufinyeleleka. Buyela lapha futhi unike amandla i-Snap Tap ngemva kokunikeza ukufinyelela.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Nikeza ukufinyelela kanye ukuze i-Snap Tap ithathe ikhibhodi kuyilapho i-Roblox igxilile.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Ukhiye wokugcina uwinile (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Imaphakathi, bobabili okhiye bayakhansela</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Ukhiye wokuqala esohlwini uhlala ewina</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Susa umkhawulo we-240 FPS. Ayitholakali ngenkathi i-Frame Generation inikwe amandla.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>I-Double Movement</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Izilungiselelo Zokulingisa Isilawuli</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Imiselela okokufaka kwekhibhodi ye-WASD ngothi lwe-analog ebonakalayo ye-Xbox 360 noma i-DualShock 4. Abanye okhiye negundane azithinteki. Isistimu iyazinqamula ngokuzenzakalelayo lapho i-Roblox ingagxilile.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Nika amandla i-Double Movement</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>I-WASD ivinjiwe ukuthi ifinyelele i-Roblox futhi iguqulelwe ku-analog stick. Abanye okhiye negundane kudlula ngokujwayelekile.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Uhlobo lwesilawuli</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Iluphi uhlobo lwesilawuli okufanele silingise (Xbox 360 noma PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Izilungiselelo ze-engeli</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>I-Engeli Yangaphambili</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Ukujula kwama-diagonal aya phambili (W+A, W+D). Phansi = ngaphezulu emaceleni, ephakeme = phambili ngaphezulu.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>I-Angle ye-Strafe</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Ukujula kwama-diagonal abuyela emuva (S+A, S+D). Phansi = ngaphezulu emaceleni, ephakeme = ngaphezulu emuva.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Impendulo &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Ukuzwela</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Ukukalwa kobukhulu bebonke benduku ebonakalayo.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Ijika Lokufaka</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Ijika lempendulo lokunyakaza kwe-analog. Ulayini = ukwenza imephu eqondile, I-Exponential = inemba kakhudlwana ngesivinini esiphansi.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Imodi ye-SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Ukuthi okhiye abaphambene (W+S, A+D) baxazulula kanjani lapho bebanjwe kanyekanye.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Okokufaka Kokugcina Kuyawina</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Khansela (Maphakathi)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Okubalulekile Okuphezulu</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Izibopho Eziyinhloko</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Imephu okhiye bekhibhodi ezinkinobho zesilawuli. Chofoza igama elingukhiye bese ucindezela inkinobho oyifunayo ukuze ubophe kabusha. Okhiye abangafakwanga kumephu bavinjiwe ukuze kuvinjelwe ukungqubuzana kokokufaka okuxubile.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Chofoza bese ucindezela inkinobho ofuna ukuyibopha</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Susa lokhu kubophezela</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Engeza Ukubopha</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Setha kabusha Izibopho</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>I-Mouse &amp; Skrola Izibopho</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Izinkinobho zegundane nokuskrola kuvinjiwe kusukela ku-Roblox futhi kumephuzwe izinkinobho zesilawuli. Ukunyakaza kwegundane kushayela induku ye-analog efanele yekhamera. Ukuskrola kubangela ukushaya kwe-50ms kafushane.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Chofoza kwesokunxele</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Chofoza kwesokudla</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Chofoza Phakathi</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Emuva)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>I-X2 (Phambili)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Skrolela Phezulu</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Skrolela Phansi</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Ukuzwela kwegundane</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Kungakanani ukunyakaza kwegundane okuhumusheka ekuphambukeni kwenduku yesokudla. Ephakeme = ikhamera esheshayo.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Setha kabusha kokuthi Okuzenzakalelayo</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Setha kabusha zonke izilungiselelo ze-Double Movement zibe okumisiwe kwasembonini</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Londoloza &amp; Vala</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Londoloza izilungiselelo bese uvala leli windi</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Iyacubungula...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA XP1X</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Kulinganisiwe, Kunconyiwe</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Ukusebenza</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Ikhwalithi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Okuzenzakalelayo kwe-Roblox</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Kufihliwe</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Izikwele</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Isicaba</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ama-ripples alungisiwe</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Bushelelezi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Iqandisiwe</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Opopayi ngokwezifiso</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Encane</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Okuvamile</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Okukhulu</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Okuzenzakalelayo</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Ephansi)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Phezulu kakhulu)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Induduzo</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Okukhulu</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>I-Protanopia (bomvu/luhlaza)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>I-Deuteranopia (bomvu/luhlaza)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>I-Tritanopia (blue/yellow)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Iningi labadlali</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Abadlali abambalwa</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>I-ping ephansi kakhulu</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Konke</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Okwakudala</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>I-Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Thayipha noma unamathisele amafulegi lapha ngefomethi ye-JSON...
+Isibonelo:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

@@ -1,8 +1,5 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
-using CommunityToolkit.Mvvm.Input;
-using Microsoft.Win32;
 using Voidstrap.Platform.Linux;
 using Voidstrap.Resources;
 using Voidstrap.Utility;
@@ -18,46 +15,16 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 
 	private MocktailYaml _yaml = new(string.Empty);
 	private string _configPath = string.Empty;
-	private string _runtimeStatus = string.Empty;
 
 	public MocktailViewModel()
 	{
-		ReloadCommand = new AsyncRelayCommand(LoadAsync);
-		OpenFolderCommand = new AsyncRelayCommand(OpenFolderAsync);
-		BrowseExecutableCommand = new RelayCommand(BrowseExecutable);
 		_ = LoadAsync();
 	}
-
-	public ICommand ReloadCommand { get; }
-	public ICommand OpenFolderCommand { get; }
-	public ICommand BrowseExecutableCommand { get; }
 
 	public string ConfigPath
 	{
 		get => _configPath;
 		private set => SetProperty(ref _configPath, value);
-	}
-
-	public string RuntimeStatus
-	{
-		get => _runtimeStatus;
-		private set => SetProperty(ref _runtimeStatus, value);
-	}
-
-	public string ExecutablePath
-	{
-		get => App.Settings.Prop.MocktailExecutablePath;
-		set
-		{
-			string path = value?.Trim() ?? string.Empty;
-			if (App.Settings.Prop.MocktailExecutablePath == path)
-				return;
-			App.Settings.Prop.MocktailExecutablePath = path;
-			App.Settings.Save();
-			UpdateProviderPath();
-			OnPropertyChanged(nameof(ExecutablePath));
-			_ = LoadAsync();
-		}
 	}
 
 	public bool HighPerformanceEngine
@@ -71,7 +38,6 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 			App.Settings.SaveDeferred();
 			OnPropertyChanged(nameof(HighPerformanceEngine));
 			OnPropertyChanged(nameof(IsBuiltInPerformancePresetActive));
-			OnPropertyChanged(nameof(HighPerformanceEngineBanner));
 		}
 	}
 
@@ -116,13 +82,6 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 
 	public bool IsBuiltInPerformancePresetActive => !HighPerformanceEngine;
 
-	public string HighPerformanceEngineBanner =>
-		HighPerformanceEngine
-			? "Active with zero quality loss. Native textures, full LOD, and desktop caches scaled to your hardware: "
-				+ MocktailPerformanceEngine.BuildHardwareSummary()
-			: "Replaces Mocktail mobile low end texture and cache caps with full quality desktop caches, full core worker scaling, persistent 2 GB shader caching, and Linux performance power boosting. Detected hardware: "
-				+ MocktailPerformanceEngine.BuildHardwareSummary();
-
 	public string Launcher
 	{
 		get => App.Settings.Prop.SoberLauncher;
@@ -163,13 +122,13 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 		}
 	}
 
-	public IReadOnlyList<Choice> SharpnessChoices { get; } =
+	public IReadOnlyList<Choice> SharpnessChoices =>
 	[
-		new Choice("0", "Off"),
-		new Choice("30", "Light"),
-		new Choice("50", "Medium"),
-		new Choice("75", "Strong"),
-		new Choice("100", "Maximum"),
+		new Choice("0", L("Off")),
+		new Choice("30", Strings.Menu_Mocktail_Sharpness_Light),
+		new Choice("50", Strings.Menu_Mocktail_Sharpness_Medium),
+		new Choice("75", Strings.Menu_Mocktail_Sharpness_Strong),
+		new Choice("100", Strings.Menu_Mocktail_Sharpness_Maximum),
 	];
 
 	public string Sharpness
@@ -189,11 +148,11 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 	}
 
 	// ---- Choices ----
-	public IReadOnlyList<Choice> DeviceChoices { get; } = new Choice[] { new("pc-windows-11", "PC (Windows 11)"), new("mobile-pixel-7", "Mobile (Pixel 7)"), new("console-ps5", "Console (PS5)") };
+	public IReadOnlyList<Choice> DeviceChoices { get; } = new Choice[] { new("pc-windows-11", L("DevicePc")), new("mobile-pixel-7", L("DeviceMobile")), new("console-ps5", L("DeviceConsole")) };
 	public IReadOnlyList<Choice> ThemeChoices { get; } = new Choice[] { new("roblox", L("RobloxDefault")), new("dark", L("Dark")), new("light", L("Light")), new("system", L("System")) };
 	public IReadOnlyList<Choice> BackendChoices { get; } = new Choice[] { new("direct-vulkan", "Vulkan"), new("opengl", "OpenGL"), new("system", L("System")), new("angle-vulkan", "Vulkan (ANGLE)") };
 	public IReadOnlyList<Choice> AutoOnOffChoices { get; } = new Choice[] { new("auto", L("Auto")), new("on", L("On")), new("off", L("Off")) };
-	public IReadOnlyList<Choice> PresentModeChoices { get; } = new Choice[] { new("auto", L("Auto")), new("fifo", "FIFO"), new("mailbox", "Mailbox"), new("immediate", "Immediate") };
+	public IReadOnlyList<Choice> PresentModeChoices { get; } = new Choice[] { new("auto", L("Auto")), new("fifo", "FIFO"), new("mailbox", "Mailbox"), new("immediate", L("Immediate")) };
 	public IReadOnlyList<Choice> PhysicsChoices { get; } = new Choice[] { new("auto", L("Auto")), new("latency", L("Latency")), new("throughput", L("Throughput")) };
 	public IReadOnlyList<Choice> SourceChoices { get; } = new Choice[] { new("auto", L("Auto")), new("apk-pure", "APKPure") };
 
@@ -323,13 +282,11 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 		{
 			MocktailConfiguration.ConfigLocation location = await MocktailConfiguration.ResolveAsync().ConfigureAwait(true);
 			ConfigPath = location.YamlPath;
-			RuntimeStatus = location.Provider;
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or PlatformNotSupportedException)
 		{
 			App.Logger?.WriteLine("MocktailViewModel::Load", ex.Message);
 			ConfigPath = LinuxMocktailRuntimeProvider.MocktailConfigRoot(false) + Path.DirectorySeparatorChar + "config.yaml";
-			RuntimeStatus = Strings.Menu_Mocktail_Title;
 		}
 
 		try
@@ -349,33 +306,5 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 			App.Logger?.WriteLine("MocktailViewModel::Load", ex.Message);
 		}
 		OnPropertyChanged(string.Empty);
-	}
-
-	private async Task OpenFolderAsync()
-	{
-		try
-		{
-			string folder = Path.GetDirectoryName(ConfigPath)!;
-			Directory.CreateDirectory(folder);
-			PlatformShell.TryOpenUrl(folder);
-		}
-		catch (Exception ex)
-		{
-			App.Logger?.WriteException("MocktailViewModel::OpenFolder", ex);
-		}
-		await Task.CompletedTask;
-	}
-
-	private void BrowseExecutable()
-	{
-		OpenFileDialog dialog = new() { CheckFileExists = true, Multiselect = false };
-		if (dialog.ShowDialog() == true)
-			ExecutablePath = dialog.FileName;
-	}
-
-	private static void UpdateProviderPath()
-	{
-		if (Voidstrap.Utility.Platform.RuntimeHost is LinuxPlatformHost host)
-			host.SelectPlayerRuntime(LinuxRuntimeChoice.PlayerRuntime, App.Settings.Prop.MocktailExecutablePath);
 	}
 }

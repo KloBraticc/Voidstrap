@@ -332,9 +332,9 @@
         <StackPanel>
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/overlays/#server-readout" Header="{resources:Loc ContextMenu_ServerInformation_Type}">
             <ComboBox SelectedIndex="{Binding ColorBlindnessType, Mode=TwoWay}">
-              <ComboBoxItem Content="Protanopia (red/green)" />
-              <ComboBoxItem Content="Deuteranopia (red/green)" />
-              <ComboBoxItem Content="Tritanopia (blue/yellow)" />
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_ColorBlindness_Protanopia}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_ColorBlindness_Deuteranopia}" />
+              <ComboBoxItem Content="{resources:Loc Ui_Mods_ColorBlindness_Tritanopia}" />
             </ComboBox>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_Strength}">

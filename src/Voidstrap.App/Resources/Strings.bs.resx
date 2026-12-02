@@ -3804,7 +3804,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Način renderovanja</value>
   </data>
   <data name="Ui.FastFlags.AdvancedFFlags" xml:space="preserve">
-    <value>Advanced FFlags</value>
+    <value>Napredni FFlags</value>
   </data>
   <data name="Ui.FastFlags.SwapRobloxTexturesForParticlesStuds" xml:space="preserve">
     <value>Zamijenite Roblox teksture za čestice, klinove, teren i vodu.</value>
@@ -4230,7 +4230,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Blokirajte Roblox telemetriju. Administratorski pristup je potreban jednom.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
-    <value>FPS unlocker</value>
+    <value>FPS otključavanje</value>
   </data>
   <data name="Ui.Integrations.WhenTwoOppositeKeysAreHeld" xml:space="preserve">
     <value>Kada se drže dva suprotna tastera, poslednji pritisnut odmah pobeđuje.</value>
@@ -4461,7 +4461,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Način rada za efikasnost</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
-    <value>Roblox Priority</value>
+    <value>Roblox Prioritet</value>
   </data>
   <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
     <value>Kada je onemogućen, Roblox se neće ažurirati na novije verzije.</value>
@@ -5049,7 +5049,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Kartice za pretragu</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>Voidstrap Session</value>
+    <value>Voidstrap Sesija</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Prijatelji na ovom serveru</value>
@@ -7307,7 +7307,7 @@ Greška: {0}</value>
     <value>Kontrole teme</value>
   </data>
   <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Raw JSON</value>
+    <value>Sirovi JSON</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
     <value>Nanesite Raw JSON</value>
@@ -7544,7 +7544,7 @@ Greška: {0}</value>
     <value>DLSS-u je potrebna NVIDIA RTX grafička kartica.</value>
   </data>
   <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox runtime</value>
+    <value>Roblox vrijeme izvođenja</value>
   </data>
   <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
     <value>Odaberite kako Voidstrap pokreće Roblox na Linux. Možete se prebaciti u bilo koje vrijeme iz menija verzije Roblox .</value>
@@ -10721,5 +10721,417 @@ Instalirati SteamVR sada?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Neograničeno</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Motor visokih performansi (nulti gubitak kvaliteta)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Omogući High Performance Engine</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Koristi više snage CPU, host RAM, VRAM i keš diska shadera da eliminiše zastoje i maksimizira brzinu kadrova bez gubitka vizuelnog kvaliteta.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Snaga sistema i povećanje prioriteta</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Prebacuje Linux profil napajanja na performanse dok Mocktail radi, vraća vaš originalni profil pri izlasku, omogućava GameMode i podiže prioritet CPU i I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache i Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Održava postojan 2 GB shader keš i omogućava NVIDIA optimizacije navoja, AMD RADV Graphics Pipeline Library i Mesa Vulkan submit threading.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Pacing okvira niske latencije</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Koristi trostruko baferovanje poštanskog sandučeta bez zaustavljanja VSync i ograničava čekanje unapred renderovanog okvira za NVIDIA na 1 okvir.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Sesija i prikaz</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Opcioni prefiks komande kao što je mangohud ili gamemoderun postavljen ispred Mocktail prilikom pokretanja.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Srednje</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Jaka</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobilni (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>konzola (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Odmah</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Pokreće Android Roblox klijenta na Linux x86_64 i ARM64 do Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap nije mogao završiti instalaciju na ovoj lokaciji.{0}
+
+Odaberite drugi folder i pokušajte ponovo.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Instaliranje Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Instaliranje Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Nije moguće instalirati Mocktail</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail nije mogao biti instaliran: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Nije moguće instalirati Rosemary</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary nije mogao biti instaliran: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober nije mogao biti instaliran: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Instaliraj</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Instaliranje</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Deinstaliraj</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Uklanjanje</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Preuzmite sada</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Preuzimanje</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Preuzeto</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Provjera Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Provjera Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Instaliranje Sober, ovo može potrajati nekoliko minuta...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Nije moguće instalirati Sober</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober još nije instaliran. Preuzimanje sada instalira Sober, a zatim Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} je preuzet i spreman za reprodukciju</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox još nije preuzet unutar Sober. Preuzima se pri vašem prvom pokretanju ili ga preuzmite sada</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Otvaranje Sober za preuzimanje Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox nije završio preuzimanje. Završite podešavanje u prozoru Sober, a zatim pokušajte ponovo</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober nije mogao biti otkriven: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Ukloniti Sober i sve njegove podatke? Roblox će se morati ponovo preuzeti.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Uklanjanje Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober je uklonjen.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober nije bilo moguće ukloniti</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Prebacite se na radni način da dodate Roblox i Voidstrap u vašu Steam biblioteku, Steam se mora zatvoriti na trenutak dok se njegova biblioteka ažurira.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Dodaje Roblox i Voidstrap vašoj Steam biblioteci sa umetničkim delima, tako da se otvaraju iz režima igre na SteamOS i Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Pristup pristupačnosti je spreman. Snap Tap mijenja samo uparene tipke dok je Roblox fokusiran.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Omogućite Voidstrap u Sistemskim postavkama, Privatnost i sigurnost, Pristupačnost. Vratite se ovdje i omogućite Snap Tap nakon odobravanja pristupa.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Odobrite pristup jednom kako bi Snap Tap mogao preuzeti tastaturu dok je Roblox fokusiran.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Zadnji ključ pobjeđuje (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Neutralno, oba ključa otkazuju</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Prvi na listi ključ uvijek pobjeđuje</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Uklonite ograničenje od 240 FPS. Nije dostupno dok je generisanje okvira omogućeno.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Double Movement</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Postavke emulacije kontrolera</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Zamjenjuje WASD unos sa tastature virtuelnim Xbox 360 ili DualShock 4 analognim štapom. Ostale tipke i miš su nepromijenjeni. Sistem se automatski isključuje kada Roblox nije fokusiran.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Omogući dvostruko kretanje</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD je blokiran da dosegne Roblox i pretvara se u analogni stick. Ostali tasteri i miš prolaze normalno.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Tip kontrolera</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Koji tip kontrolera emulirati (Xbox 360 ili PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Postavke ugla</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Ugao naprijed</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Strmina dijagonala naprijed (W+A, W+D). Niže = više bočno, više = više naprijed.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Strmina dijagonala unazad (S+A, S+D). Niže = više bočno, više = više unazad.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Odgovor &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Osjetljivost</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Skaliranje ukupne veličine virtualnog štapa.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Input Curve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Kriva odgovora za analogno kretanje. Linearno = direktno mapiranje, Eksponencijalno = preciznije pri malim brzinama.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD Mode</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Kako se suprotni tasteri (W+S, A+D) rešavaju kada se drže istovremeno.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Poslednji unos pobeđuje</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Otkaži (neutralno)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Prioritet gore</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Vezi ključeva</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Preslikajte tipke tastature na tipke kontrolera. Kliknite na naziv ključa, a zatim pritisnite željeni ključ za ponovno povezivanje. Nemapirani ključevi su blokirani kako bi se spriječili miješani sukobi unosa.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Kliknite, a zatim pritisnite tipku koju želite vezati</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Uklonite ovu vezu</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Dodaj vezivanje</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Resetuj vezivanja</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Vezi za miš i skrolovanje</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Dugmad miša i skrol su blokirani od Roblox i mapirani na tipke kontrolera. Pokret miša pokreće pravi analogni štap za kameru. Scroll pokreće kratak 50ms puls.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Kliknite lijevo</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Desni klik</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Srednji klik</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (nazad)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (naprijed)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Scroll Up</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Scroll down</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Osetljivost miša</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Koliko kretanja miša se pretvara u skretanje desnog štapa. Viša = brža kamera.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Vrati na zadane postavke</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Vratite sve postavke Double Movement na tvorničke postavke</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Sačuvaj i zatvori</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Sačuvajte postavke i zatvorite ovaj prozor</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Obrada...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Uravnoteženo, preporučeno</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Performanse</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kvaliteta</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox default</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Skriveno</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Kvadrati</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Prilagođeno talasanje</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Glatko</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Frozen</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Prilagođena animacija</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Mala</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normalno</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Veliki</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Automatski</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (najniže)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (najviše)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Udobnost</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intenzivno</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopija (crvena/zelena)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopija (crvena/zelena)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>tritanopija (plava/žuta)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Većina igrača</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Najmanje igrača</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Najniži ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linearno</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radijalno</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Otkucajte ili zalijepite zastavice ovdje u JSON formatu...
+primjer:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

@@ -154,9 +154,9 @@
                 <controls:SearchFilterBox Grid.Column="0" Grid.ColumnSpan="2" x:Name="SearchBox" TextChanged="SearchBox_TextChanged" PlaceholderText="{resources:Loc Ui_Pages_SearchYourInstalls}">
                   <controls:SearchFilterBox.Filter>
                     <ComboBox x:Name="FilterCombo" MinWidth="140" Style="{StaticResource SearchPillComboBox}" SelectedIndex="0" SelectionChanged="FilterCombo_SelectionChanged">
-                    <ComboBoxItem Content="Everything" />
+                    <ComboBoxItem Content="{resources:Loc Ui_Downloads_Filter_Everything}" />
                     <ComboBoxItem Content="Roblox" />
-                    <ComboBoxItem Content="Classic" />
+                    <ComboBoxItem Content="{resources:Loc Ui_Downloads_Filter_Classic}" />
                     <ComboBoxItem Content="VR" />
                     </ComboBox>
                   </controls:SearchFilterBox.Filter>

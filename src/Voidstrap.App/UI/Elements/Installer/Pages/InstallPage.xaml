@@ -95,7 +95,7 @@
         <controls:OptionControl Margin="0,8,0,4" Header="{resources:Loc Installer_Linux_Runtime_Sober}" Description="{resources:Loc Installer_Linux_Runtime_SoberHint}">
           <RadioButton GroupName="LinuxRuntime" IsChecked="{Binding UseSober, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Margin="0,0,0,4" Header="Mocktail" Description="Runs the Android Roblox client on Linux x86_64 and ARM64 through Mocktail" Visibility="{Binding MocktailOptionVisibility, Mode=OneTime}">
+        <controls:OptionControl Margin="0,0,0,4" Header="{resources:Loc Menu_Mocktail_Title}" Description="{resources:Loc Installer_Linux_Runtime_MocktailHint}" Visibility="{Binding MocktailOptionVisibility, Mode=OneTime}">
           <RadioButton GroupName="LinuxRuntime" IsChecked="{Binding UseMocktail, Mode=TwoWay}" />
         </controls:OptionControl>
         <controls:OptionControl Margin="0,0,0,4" Header="{resources:Loc Installer_Linux_Runtime_Rosemary}" Description="{resources:Loc Installer_Linux_Runtime_RosemaryHint}" Visibility="{Binding RosemaryOptionVisibility, Mode=OneTime}">

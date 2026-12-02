@@ -99,7 +99,7 @@
               <ui:Button Name="ValidateButton" Margin="0,0,10,0" Content="{resources:Loc FlagSearch_Label24}" Click="ValidateButton_Click" />
               <ui:Button Name="ClearValidationButton" Margin="0,0,10,0" Content="{resources:Loc FlagSearch_Label25}" Click="ClearValidationButton_Click" />
             </StackPanel>
-            <ui:TextBox Name="ValidationInputTextBox" Height="140" AcceptsReturn="True" AllowDrop="True" HorizontalScrollBarVisibility="Auto" PlaceholderText="Type or paste flags here in JSON format...&#xA;Example:&#xA;{&#xA;  &quot;FFlagDebugDisplayFPS&quot;: &quot;True&quot;,&#xA;  &quot;DFIntTaskSchedulerTargetFps&quot;: &quot;120&quot;&#xA;}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">
+            <ui:TextBox Name="ValidationInputTextBox" Height="140" AcceptsReturn="True" AllowDrop="True" HorizontalScrollBarVisibility="Auto" PlaceholderText="{resources:Loc FlagSearch_ValidationPlaceholder}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">
               <FrameworkElement.ContextMenu>
                 <ContextMenu>
                   <MenuItem Header="{resources:Loc FlagSearch_Label26}" InputGestureText="{resources:Loc FlagSearch_Label27}" Click="PasteMenuItem_Click">

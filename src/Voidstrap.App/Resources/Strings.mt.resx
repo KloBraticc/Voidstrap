@@ -1222,7 +1222,7 @@ Jekk tagħżel 'Le' tinjora din it-twissija u tkompli l-installazzjoni.</value>
     <value>Voidstrap Settings Issejvjati!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Voidstrap Settings</value>
+    <value>Settings Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Agħżel il-lingwa preferuta</value>
@@ -1668,7 +1668,7 @@ Tixtieq li tippermetti l-mod tat-test?</value>
     <value>Vulkan</value>
   </data>
   <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Backups</value>
+    <value>Backups tal-Bandiera Mgħaġġla</value>
   </data>
   <data name="Menu_FlagProfiles_Description" xml:space="preserve">
     <value>Issejvja u tagħbija backups veloċi tal-bandiera.</value>
@@ -1842,7 +1842,7 @@ Tixtieq taqleb għall-kanal default ({1})?</value>
     <value>Debug</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox Menu</value>
+    <value>Menu Roblox</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
     <value>Debloat menu Roblox b'toggles personalizzati</value>
@@ -2118,7 +2118,7 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
     <value>Il-ħwienet appoġġaw kredenzjali permezz tas-Servizz Sigriet tad-desktop.</value>
   </data>
   <data name="Menu.Sober.OpenGl.Title" xml:space="preserve">
-    <value>OpenGL renderer</value>
+    <value>Renderer OpenGL</value>
   </data>
   <data name="Menu.Sober.OpenGl.Description" xml:space="preserve">
     <value>Juża OpenGL minflok il-backend tal-grafika default ta' Sober.</value>
@@ -2958,7 +2958,7 @@ X'tixtieq tagħmel?</value>
     <value>Konfigurazzjoni</value>
   </data>
   <data name="Ui.Nav.FastFlagSettings" xml:space="preserve">
-    <value>FastFlag Settings</value>
+    <value>Settings FastFlag</value>
   </data>
   <data name="Ui.Nav.FastFlagEditor" xml:space="preserve">
     <value>EditurFastFlag</value>
@@ -10722,5 +10722,417 @@ Installa SteamVR issa?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Illimitat</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Magna ta' Prestazzjoni Għolja Voidstrap (Telf ta' Kwalità Żero)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Jippermettu Magna ta 'Prestazzjoni Għolja</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Juża aktar qawwa CPU, host RAM, VRAM, u shader disk cache biex jelimina stutters u jimmassimizza r-rati tal-frejms mingħajr telf ta 'kwalità viżwali.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Qawwa tas-Sistema u Spinta ta' Prijorità</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Jaqleb il-profil tal-qawwa Linux għall-prestazzjoni waqt li Mocktail jaħdem, jirrestawra l-profil oriġinali tiegħek mal-ħruġ, jippermetti GameMode, u jgħolli l-prijorità CPU u I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache u Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Iżomm 2 GB shader cache persistenti u tippermetti ottimizzazzjonijiet bil-kamin NVIDIA, AMD RADV Graphics Pipeline Library, u Mesa Vulkan jissottomettu threading.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Pacing tal-qafas b'latenza baxxa</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Juża buffering triplu tal-Kaxxa tal-Posta mingħajr stall VSync u jillimita l-kju tal-frejm imfassal minn qabel NVIDIA għal qafas 1.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Sessjoni u Wiri</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Prefiss tal-kmand fakultattiv bħal mangohud jew gamemoderun imqiegħed quddiem Mocktail meta jitnieda.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Dawl</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Medju</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Qawwija</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Massimu</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobbli (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Konsola (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Immedjata</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Imexxi l-klijent Android Roblox fuq Linux x86_64 u ARM64 permezz Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ma setax itemm l-installazzjoni f'dan il-post.{0}
+
+Agħżel folder differenti u erġa' pprova.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Installazzjoni ta' Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Installazzjoni ta' Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ma setax jiġi installat</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ma setax jiġi installat: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ma setax jiġi installat</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ma setax jiġi installat: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ma setax jiġi installat: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Installa</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Installazzjoni</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Iddiżinstalla</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Tneħħija</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Niżżel issa</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Tniżżil</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Niżżel</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Qed niċċekkja għal Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Qed niċċekkja għal Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>L-installazzjoni ta' Sober, dan jista' jieħu ftit minuti...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ma setax jiġi installat</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober għadu mhux installat. Niżżel issa jinstalla Sober u mbagħad Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} huwa mniżżel u lest biex jilgħab</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox għadu ma ġiex imniżżel ġewwa Sober. Jitniżżel fl-ewwel tnedija tiegħek, jew niżżlu issa</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Ftuħ Sober biex tniżżel Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ma spiċċax tniżżel. Lesti s-setup fit-tieqa Sober, imbagħad erġa' pprova</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ma setax jiġi skopert: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Neħħi Sober u d-dejta kollha tiegħu? Roblox jeħtieġ li jerġa' jitniżżel.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Neħħi Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober tneħħa.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ma setax jitneħħa</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Aqleb għall-Modalità Desktop biex iżżid Roblox u Voidstrap mal-librerija Steam tiegħek, Steam irid jagħlaq għal mument waqt li l-librerija tiegħu tkun aġġornata.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Iżżid Roblox u Voidstrap mal-librerija Steam tiegħek b'xogħol artistiku, sabiex jinfetħu mill-Modalità Logħba fuq SteamOS u Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>L-aċċess għall-aċċessibbiltà huwa lest. Snap Tap ibiddel biss iċ-ċwievet paired waqt li Roblox ikun iffukat.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Ippermetti Voidstrap f'Settings tas-Sistema, Privatezza u Sigurtà, Aċċessibilità. Irritorna hawn u ppermetti Snap Tap wara li tagħti aċċess.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Agħti aċċess darba sabiex Snap Tap ikun jista' jieħu f'idejh it-tastiera waqt li Roblox ikun iffukat.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>L-aħħar rebħiet ewlenin (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Newtrali, iż-żewġ ċwievet jikkanċellaw</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>L-ewwel ċavetta elenkata dejjem tirbaħ</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Neħħi l-limitu ta '240 FPS. Mhux disponibbli waqt li l-Ġenerazzjoni tal-Frame hija attivata.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Moviment Doppju</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Settings tal-Emulazzjoni tal-Kontrollur</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Jissostitwixxi l-input tat-tastiera WASD bi stick analogu virtwali Xbox 360 jew DualShock 4. Ċwievet u maws oħra mhumiex affettwati. Is-sistema tinżel awtomatikament meta Roblox ma jkunx iffukat.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Ippermetti l-Moviment Doppju</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD huwa mblukkat milli jilħaq Roblox u konvertit għal stick analogu. Ċwievet oħra u maws jgħaddu b'mod normali.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Tip ta' Kontrollur</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Liema tip ta 'kontrollur biex timita (Xbox 360 jew PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Issettjar tal-Angolu</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Angolu 'l quddiem</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Wieqaf tad-djagonali 'l quddiem (W+A, W+D). Lower = aktar fuq il-ġenb, ogħla = aktar 'il quddiem.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Angolu Strafe</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Wieqaf tad-djagonali b'lura (S+A, S+D). Lower = aktar fuq il-ġenb, ogħla = aktar lura.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Rispons &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Sensittività</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Skala tal-kobor ġenerali tal-stick virtwali.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Kurva tad-dħul</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Kurva tar-rispons għall-moviment analogu. Lineari = immappjar dirett, Esponenzjali = aktar preċiż f'veloċitajiet baxxi.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Modalità SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Kif isolvu ċwievet opposti (W+S, A+D) meta jinżammu fl-istess ħin.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>L-aħħar Input Jirbaħ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Ikkanċella (Newtrali)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Up Prijorità</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Bindings ewlenin</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Mappa ċwievet tat-tastiera għall-buttuni tal-kontrollur. Ikklikkja isem taċ-ċavetta imbagħad agħfas iċ-ċavetta mixtieqa biex terġa' tgħaqqad. Iċ-ċwievet mhux immappjati huma mblukkati biex jipprevjenu kunflitti ta' input imħallat.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Ikklikkja mbagħad agħfas iċ-ċavetta li trid torbot</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Neħħi din l-irbit</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Żid l-Irbit</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Irrisettja l-Irbit</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>rbit tal-maws u scroll</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Il-buttuni tal-maws u l-iscroll huma mblukkati minn Roblox u mmappjati mal-buttuni tal-kontrollur. Il-moviment tal-maws imexxi l-stick Analog dritt għall-kamera. Scroll iqanqal polz 50ms qasir.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Ikklikkja Xellug</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Ikklikkja Dritt</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Ikklikkja Nofsani</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Lura)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Il quddiem)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Skrollja 'l fuq</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Skrollja 'l isfel</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Sensittività tal-ġurdien</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Kemm moviment tal-ġurdien jittraduċi għal devjazzjoni tal-stick tal-lemin. Ogħla = kamera aktar mgħaġġla.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Irrisettja għal Defaults</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Irrisettja s-settings kollha tal-Moviment Doppju għal defaults tal-fabbrika</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Ħlief u Agħlaq</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Issejvja s-settings u agħlaq din it-tieqa</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Ipproċessar...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Ibbilanċjat, Rakkomandat</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Prestazzjoni</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Kwalità</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox default</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Moħbija</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Kwadri</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Ċatt</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ripples aġġustati</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Lixx</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Iffriżat</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Animazzjoni apposta</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Żgħir</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Normali</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Kbir</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Awtomatiku</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (l-inqas)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (l-ogħla)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Kumdità</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Intens</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (aħmar/aħdar)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (aħmar/aħdar)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (blu/isfar)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Ħafna plejers</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>L-inqas plejers</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>L-inqas ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Kollox</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Klassiku</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Lineari</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radjali</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Ittajpja jew waħħal il-bnadar hawn fil-format JSON...
+Eżempju:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

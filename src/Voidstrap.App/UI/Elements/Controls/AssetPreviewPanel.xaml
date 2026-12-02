@@ -42,7 +42,7 @@
             <ui:Button Name="AudioPlayButton" Icon="Play24" Padding="10,4" Click="AudioPlay_Click" />
             <ui:Button Name="AudioLoopButton" Icon="ArrowRepeatAll24" Padding="10,4" Margin="6,0,0,0" ToolTip="{resources:Loc Ui_Misc2_Loop}" Click="AudioLoop_Click" />
             <ComboBox Name="AudioFormatCombo" Width="120" Margin="10,0,0,0" VerticalAlignment="Center" SelectedIndex="0" ToolTip="{resources:Loc Ui_Misc2_OutputFormat}">
-              <ComboBoxItem Content="Original" />
+              <ComboBoxItem Tag="Original" Content="{resources:Loc Ui_ModGen_Original}" />
               <ComboBoxItem Content="WAV" />
               <ComboBoxItem Content="MP3" />
               <ComboBoxItem Content="AAC (M4A)" />

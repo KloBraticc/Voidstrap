@@ -10723,4 +10723,416 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>ບໍ່ຈຳກັດ</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>ເຄື່ອງຈັກປະສິດທິພາບສູງ Voidstrap (ການສູນເສຍຄຸນນະພາບສູນ)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>ເປີດໃຊ້ເຄື່ອງຈັກປະສິດທິພາບສູງ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>ໃຊ້ພະລັງງານ CPU ຫຼາຍຂຶ້ນ, ໂຮສ RAM, VRAM, ແລະບ່ອນເກັບຂໍ້ມູນຂອງແຜ່ນ shader ເພື່ອກໍາຈັດການຕິດຂັດ ແລະເພີ່ມອັດຕາເຟຣມສູງສຸດດ້ວຍການສູນເສຍຄຸນນະພາບທາງສາຍຕາ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>ການເພີ່ມພະລັງງານຂອງລະບົບ ແລະບູລິມະສິດ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>ສະຫຼັບໂປຣໄຟລ໌ໄຟ Linux ໃຫ້ເປັນປະສິດທິພາບໃນຂະນະທີ່ Mocktail ແລ່ນ, ຟື້ນຟູໂປຣໄຟລ໌ຕົ້ນສະບັບຂອງທ່ານໃນທາງອອກ, ເປີດໃຊ້ GameMode, ແລະເພີ່ມຄວາມສຳຄັນ CPU ແລະ I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache ແລະ Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>ຮັກສາ cache 2 GB shader ທີ່ຄົງຄ້າງ ແລະເປີດໃຊ້ການປັບແຕ່ງ NVIDIA threaded, AMD RADV Graphics Pipeline Library, ແລະ Mesa Vulkan ສົ່ງ threading.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>ຊ່ວງເວລາແພັກເຟຣມຕ່ຳ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>ໃຊ້ Mailbox buffering triple ໂດຍບໍ່ມີການ stall VSync ແລະຈໍາກັດ NVIDIA prerendered frame queuing ເປັນ 1 frame.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>ເຊດຊັນ ແລະການສະແດງ Voidstrap Linux</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>ຄໍານໍາຫນ້າທາງເລືອກເຊັ່ນ mangohud ຫຼື gamemoderun ວາງຢູ່ທາງຫນ້າຂອງ Mocktail ເມື່ອເປີດຕົວ.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>ແສງສະຫວ່າງ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>ຂະຫນາດກາງ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>ເຂັ້ມແຂງ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>ສູງສຸດ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>ມືຖື (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>ຄອນໂຊນ (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>ທັນທີ</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>ແລ່ນລູກຂ່າຍ Android Roblox ເທິງ Linux x86_64 ແລະ ARM64 ຜ່ານ Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ບໍ່ສາມາດສຳເລັດການຕິດຕັ້ງໃສ່ສະຖານທີ່ນີ້ໄດ້.{0}
+
+ເລືອກໂຟນເດີອື່ນແລ້ວລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>ການຕິດຕັ້ງ Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>ການຕິດຕັ້ງ Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Mocktail ໄດ້</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Mocktail ໄດ້: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Rosemary ໄດ້</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Rosemary ໄດ້: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Sober ໄດ້: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>ຕິດຕັ້ງ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>ການຕິດຕັ້ງ</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>ຖອນການຕິດຕັ້ງ</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>ກຳລັງເອົາອອກ</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ດາວໂຫລດດຽວນີ້</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>ກຳລັງດາວໂຫຼດ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ດາວໂຫຼດແລ້ວ</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>ກຳລັງກວດສອບ Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>ກຳລັງກວດສອບ Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>ການຕິດຕັ້ງ Sober, ນີ້ອາດໃຊ້ເວລາສອງສາມນາທີ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດຕິດຕັ້ງ Sober ໄດ້</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ຍັງບໍ່ໄດ້ຕິດຕັ້ງເທື່ອ. ດາວໂຫລດດຽວນີ້ຕິດຕັ້ງ Sober ແລະຫຼັງຈາກນັ້ນ Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>ດາວໂຫຼດ Roblox {0} ແລະພ້ອມຫຼິ້ນແລ້ວ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ຍັງບໍ່ໄດ້ດາວໂຫຼດຢູ່ໃນ Sober ເທື່ອ. ມັນດາວໂຫຼດຢູ່ໃນການເປີດຕົວຄັ້ງທຳອິດຂອງເຈົ້າ, ຫຼືດາວໂຫຼດມັນດຽວນີ້</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>ກຳລັງເປີດ Sober ເພື່ອດາວໂຫລດ Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ບໍ່ໄດ້ສໍາເລັດການດາວໂຫຼດ. ສຳເລັດການຕັ້ງຄ່າໃນໜ້າຈໍ Sober, ຈາກນັ້ນລອງໃໝ່ອີກຄັ້ງ</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດກວດພົບ Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>ລຶບ Sober ແລະຂໍ້ມູນທັງໝົດຂອງມັນອອກບໍ? Roblox ຈະຕ້ອງຖືກດາວໂຫຼດອີກຄັ້ງ.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>ກຳລັງລຶບ Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ຖືກລຶບອອກແລ້ວ.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ບໍ່ສາມາດເອົາອອກໄດ້</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>ສະຫຼັບໄປໂໝດເດັສທັອບເພື່ອເພີ່ມ Roblox ແລະ Voidstrap ໃສ່ຫ້ອງສະໝຸດ Steam ຂອງທ່ານ, Steam ຕ້ອງປິດຊົ່ວຄາວໃນຂະນະທີ່ຫ້ອງສະໝຸດຂອງມັນຖືກອັບເດດ.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>ເພີ່ມ Roblox ແລະ Voidstrap ໃສ່ຫ້ອງສະໝຸດ Steam ຂອງທ່ານດ້ວຍງານສິລະປະ, ດັ່ງນັ້ນພວກມັນຈຶ່ງເປີດຈາກໂໝດເກມເທິງ SteamOS ແລະ Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>ການເຂົ້າເຖິງການຊ່ວຍເຂົ້າເຖິງແມ່ນພ້ອມແລ້ວ. Snap Tap ພຽງແຕ່ປ່ຽນປຸ່ມທີ່ຈັບຄູ່ໃນຂະນະທີ່ Roblox ຖືກສຸມໃສ່.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>ເປີດໃຊ້ Voidstrap ໃນການຕັ້ງຄ່າລະບົບ, ຄວາມເປັນສ່ວນຕົວ &amp; ຄວາມປອດໄພ, ການເຂົ້າຫາ. ກັບຄືນທີ່ນີ້ ແລະເປີດໃຊ້ Snap Tap ຫຼັງຈາກອະນຸຍາດໃຫ້ເຂົ້າເຖິງ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. ໃຫ້ການເຂົ້າເຖິງຄັ້ງດຽວເພື່ອໃຫ້ Snap Tap ສາມາດຄອບຄອງແປ້ນພິມໄດ້ ໃນຂະນະທີ່ Roblox ຖືກເນັ້ນໃສ່.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>ຊະນະກະແຈສຸດທ້າຍ (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>ເປັນກາງ, ປຸ່ມທັງສອງຍົກເລີກ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>ລະຫັດລາຍຊື່ທໍາອິດຊະນະສະເຫມີ</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>ເອົາຂອບເຂດຈໍາກັດ 240 FPS. ບໍ່ສາມາດໃຊ້ໄດ້ໃນຂະນະທີ່ການສ້າງເຟຣມຖືກເປີດໃຊ້.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>ການເຄື່ອນໄຫວຄູ່</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>ການຕັ້ງຄ່າການຈຳລອງຕົວຄວບຄຸມ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>ແທນທີ່ການປ້ອນຂໍ້ມູນແປ້ນພິມ WASD ດ້ວຍໄມ້ອັດອະນາລັອກ Xbox 360 ຫຼື DualShock 4 virtual. ກະແຈ ແລະ ເມົາສ໌ອື່ນໆແມ່ນບໍ່ໄດ້ຮັບຜົນກະທົບ. ລະບົບຈະຕັດອັດຕະໂນມັດເມື່ອ Roblox ບໍ່ໄດ້ສຸມໃສ່.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>ເປີດໃຊ້ການເຄື່ອນໄຫວຄູ່</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD ຖືກບລັອກບໍ່ໃຫ້ເຂົ້າຫາ Roblox ແລະປ່ຽນເປັນໄມ້ອັດອະນາລັອກ. ກະແຈ ແລະ ເມົ້າອື່ນໆຜ່ານໄດ້ຕາມປົກກະຕິ.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>ປະເພດການຄວບຄຸມ</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>ຕົວຄວບຄຸມປະເພດໃດທີ່ຈະເຮັດຕາມ (Xbox 360 ຫຼື PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>ການຕັ້ງຄ່າມຸມ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ມຸມສົ່ງຕໍ່</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>ຄວາມສູງຊັນຂອງເສັ້ນຂວາງທາງໜ້າ (W+A, W+D). ຕ່ໍາ = ຫຼາຍ sideways, ສູງກວ່າ = ຫຼາຍໄປຂ້າງຫນ້າ.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>ຄວາມສູງຊັນຂອງເສັ້ນຂວາງດ້ານຫຼັງ (S+A, S+D). ຕ່ໍາ = ຫຼາຍ sideways, ສູງກວ່າ = ຫຼາຍກັບຄືນໄປບ່ອນ.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ການຕອບສະໜອງ &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>ຄວາມອ່ອນໄຫວ</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>ການຂະຫຍາຍຂະໜາດໂດຍລວມຂອງໄມ້ສະເໝືອນ.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>ເສັ້ນໂຄ້ງປ້ອນຂໍ້ມູນ</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>ເສັ້ນໂຄ້ງການຕອບສະໜອງສຳລັບການເຄື່ອນໄຫວແບບອະນາລັອກ. Linear = ແຜນທີ່ໂດຍກົງ, Exponential = ຊັດເຈນກວ່າໃນຄວາມໄວຕ່ໍາ.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>ໂໝດ SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ປຸ່ມກົງກັນຂ້າມ (W+S, A+D) ແກ້ໄຂແນວໃດເມື່ອຖືພ້ອມກັນ.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>ການປ້ອນຂໍ້ມູນຫຼ້າສຸດຊະນະ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>ຍົກເລີກ (ເປັນກາງ)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>ບູລິມະສິດສູງສຸດ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>ການຜູກມັດກະແຈ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>ແຜນທີ່ປຸ່ມແປ້ນພິມໄປຫາປຸ່ມຄວບຄຸມ. ຄລິກ​ໃສ່​ຊື່​ທີ່​ສໍາ​ຄັນ​ຈາກ​ນັ້ນ​ກົດ​ປຸ່ມ​ທີ່​ຕ້ອງ​ການ​ເພື່ອ rebind​. ກະແຈທີ່ບໍ່ມີແຜນທີ່ຖືກບລັອກໄວ້ເພື່ອປ້ອງກັນການຂັດກັນການປ້ອນຂໍ້ມູນແບບປະສົມ.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ກົດຫຼັງຈາກນັ້ນກົດປຸ່ມທີ່ທ່ານຕ້ອງການຜູກມັດ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ເອົາການຜູກມັດນີ້ອອກ</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ ເພີ່ມການຜູກມັດ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>ຣີເຊັດການຜູກມັດ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>ການຜູກມັດຂອງຫນູແລະເລື່ອນ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>ປຸ່ມເມົາສ໌ ແລະເລື່ອນຖືກບລັອກຈາກ Roblox ແລະຖືກຕັ້ງໃສ່ປຸ່ມຄວບຄຸມ. ການເຄື່ອນໄຫວຂອງເມົາສ໌ເຮັດໃຫ້ໄມ້ອະນາລັອກທີ່ເໝາະສົມສຳລັບກ້ອງຖ່າຍຮູບ. ເລື່ອນກະຕຸ້ນການເຕັ້ນຂອງຈັງຫວະ 50ms ໂດຍຫຍໍ້.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>ກົດຊ້າຍ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>ຄລິກຂວາ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>ຄລິກກາງ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (ກັບ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ສົ່ງຕໍ່)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>ເລື່ອນຂຶ້ນ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>ເລື່ອນລົງ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>ຄວາມອ່ອນໄຫວຂອງຫນູ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>ການເຄື່ອນໄຫວຂອງເມົາສ໌ຫຼາຍປານໃດ ແປວ່າ ການຫັນໄມ້ຂວາ. ສູງກວ່າ = ກ້ອງໄວກວ່າ.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>ຣີເຊັດການຕັ້ງຄ່າ Double Movement ທັງໝົດເປັນຄ່າເລີ່ມຕົ້ນຈາກໂຮງງານ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>ບັນທຶກ ແລະປິດ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>ບັນທຶກການຕັ້ງຄ່າ ແລະປິດໜ້າຈໍນີ້</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>ກຳລັງປະມວນຜົນ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>ສົມດູນ, ແນະນໍາ</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>ການປະຕິບັດ</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>ຄຸນະພາບ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox ຄ່າເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>ເຊື່ອງໄວ້</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>ສີ່ຫຼ່ຽມ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>ຮາບພຽງ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>ປັບ ripples</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>ກ້ຽງ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>ແຊ່ແຂງ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>ເງົາ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>ອະນິເມຊັນແບບກຳນົດເອງ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>ຂະຫນາດນ້ອຍ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>ປົກກະຕິ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>ຂະຫນາດໃຫຍ່</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>ອັດຕະໂນມັດ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ຕໍ່າສຸດ)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (ສູງສຸດ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>ສະດວກສະບາຍ</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>ສຸມ</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (ສີແດງ/ສີຂຽວ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (ສີແດງ/ສີຂຽວ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (ສີຟ້າ/ສີເຫຼືອງ)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>ຜູ້ນຫຼາຍທີ່ສຸດ</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ຜູ້ນຫນ້ອຍທີ່ສຸດ</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ping ຕໍ່າສຸດ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>ທຸກຢ່າງ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>ຄລາສິກ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>ເສັ້ນ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>ພິມ ຫຼືວາງທຸງໃສ່ບ່ອນນີ້ໃນຮູບແບບ JSON...
+ຕົວຢ່າງ:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

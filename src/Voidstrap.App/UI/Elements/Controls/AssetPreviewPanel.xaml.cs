@@ -726,7 +726,8 @@ public partial class AssetPreviewPanel : UserControl
         {
             return;
         }
-        string text = (AudioFormatCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Original";
+        ComboBoxItem? selectedFormat = AudioFormatCombo.SelectedItem as ComboBoxItem;
+        string text = selectedFormat?.Tag?.ToString() ?? selectedFormat?.Content?.ToString() ?? "Original";
         string text2;
         string text3;
         switch (text)

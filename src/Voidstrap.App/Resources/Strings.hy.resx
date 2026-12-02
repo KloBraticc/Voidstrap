@@ -10723,4 +10723,416 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Անսահմանափակ</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap բարձր արդյունավետության շարժիչ (զրո որակի կորուստ)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Միացնել բարձր արդյունավետության շարժիչը</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Օգտագործում է ավելի շատ CPU հզորություն, հյուրընկալող RAM, VRAM և ստվերային սկավառակի քեշ՝ կակազները վերացնելու և կադրերի արագությունը առավելագույնի հասցնելու համար՝ տեսողական որակի զրոյական կորստով:</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Համակարգի հզորությունը և առաջնահերթության բարձրացումը</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Միացնում է Linux էներգիայի պրոֆիլը կատարողականի, մինչ Mocktail-ն աշխատում է, վերականգնում է ձեր սկզբնական պրոֆիլը ելքի ժամանակ, միացնում է GameMode-ը և բարձրացնում CPU և I/O առաջնահերթությունները:</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache և Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Պահպանում է կայուն 2 GB ստվերային քեշը և հնարավորություն է տալիս NVIDIA թելերով օպտիմիզացումներ, AMD RADV գրաֆիկական խողովակաշարերի գրադարան և Mesa Vulkan ուղարկել threading:</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Շրջանակի ցածր ձգձգման արագություն</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Օգտագործում է Mailbox-ի եռակի բուֆերավորումը առանց VSync-ի խցանման և սահմանափակում է NVIDIA-ի նախնական ցուցադրված շրջանակի հերթը մինչև 1 կադր:</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux նստաշրջան և ցուցադրում</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Ընտրովի հրամանի նախածանց, ինչպիսին է mangohud կամ gamemoderun, տեղադրված է Mocktail-ի դիմաց գործարկման ժամանակ:</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Լույս</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Միջին</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Ուժեղ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Առավելագույնը</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>ԱՀ (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Բջջային (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Վահանակ (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Անմիջապես</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Աշխատում է Android Roblox հաճախորդը Linux x86_64 և ARM64-ից Mocktail-ի վրա</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap-ը չկարողացավ ավարտել տեղադրումը այս վայրում:{0}
+
+Ընտրեք մեկ այլ պանակ և նորից փորձեք:</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail-ի տեղադրում</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober-ի տեղադրում</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail-ը չհաջողվեց տեղադրել</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail-ը հնարավոր չէ տեղադրել. {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary-ը չհաջողվեց տեղադրել</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary-ը հնարավոր չէ տեղադրել. {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober-ը հնարավոր չէ տեղադրել. {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Տեղադրեք</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Տեղադրում</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Տեղահանել</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Հեռացնելով</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Ներբեռնեք հիմա</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Ներբեռնում</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Ներբեռնված</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober-ի առկայությունը ստուգվում է...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox-ի առկայությունը ստուգվում է...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober-ի տեղադրումը կարող է տևել մի քանի րոպե...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober-ը չհաջողվեց տեղադրել</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober-ը դեռ տեղադրված չէ: Ներբեռնումը հիմա տեղադրում է Sober, ապա Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0}-ը ներբեռնված է և պատրաստ է խաղալ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox-ը դեռ չի ներբեռնվել Sober-ի ներսում: Այն ներբեռնվում է ձեր առաջին գործարկման ժամանակ կամ ներբեռնեք հիմա</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Sober-ը բացվում է՝ Roblox-ը ներբեռնելու համար</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox-ի ներբեռնումը չի ավարտվել: Ավարտեք կարգավորումը Sober պատուհանում, այնուհետև նորից փորձեք</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober-ը չհաջողվեց հայտնաբերել. {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Հեռացնե՞լ Sober-ն ու դրա բոլոր տվյալները: Roblox-ը նորից պետք է ներբեռնվի:</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober-ի հեռացում...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober-ը հեռացվել է:</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober-ը չհաջողվեց հեռացնել</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Ձեր Steam գրադարանում Roblox և Voidstrap ավելացնելու համար անցեք Desktop Mode-ին, Steam-ը պետք է մի պահ փակվի, մինչ իր գրադարանը թարմացվի:</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Ավելացնում է Roblox և Voidstrap ձեր Steam գրադարանին գեղարվեստական ​​գործերով, որպեսզի դրանք բացվեն Game Mode-ից SteamOS-ում և Steam Deck-ում:</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Մատչելիության հասանելիությունը պատրաստ է: Snap Tap-ը փոխում է միայն զուգակցված ստեղները, երբ Roblox-ը կենտրոնացված է:</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Միացրեք Voidstrap-ը Համակարգի կարգավորումներում, Գաղտնիություն և անվտանգություն, Մատչելիություն: Վերադարձեք այստեղ և միացրեք Snap Tap-ը՝ մուտքի թույլտվությունից հետո:</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Թույլ տվեք մեկ անգամ մուտք գործել, որպեսզի Snap Tap-ը կարողանա տիրել ստեղնաշարին, մինչ Roblox-ը կենտրոնացած է:</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Վերջին բանալիների հաղթանակները (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Չեզոք, երկու ստեղները չեղարկվում են</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Առաջին թվարկված բանալին միշտ հաղթում է</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Հեռացրեք 240 FPS սահմանաչափը: Հասանելի չէ, քանի դեռ Frame Generation-ը միացված է:</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Կրկնակի շարժում</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Կարգավորիչի էմուլյացիայի կարգավորումներ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Փոխարինում է WASD ստեղնաշարի մուտքագրումը վիրտուալ Xbox 360 կամ DualShock 4 անալոգային փայտիկով: Մյուս ստեղները և մկնիկը չեն ազդում: Համակարգն ավտոմատ անջատվում է, երբ Roblox-ը կենտրոնացված չէ:</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Միացնել կրկնակի շարժումը</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD-ը արգելափակված է Roblox-ին հասնելու համար և վերածվում է անալոգային փայտիկի: Մյուս ստեղները և մկնիկը անցնում են նորմալ:</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Վերահսկիչի տեսակը</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Կարգավորիչի ո՞ր տեսակն է ընդօրինակել (Xbox 360 կամ PlayStation 4):</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Անկյունի կարգավորումներ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Առջևի անկյուն</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Առջևի անկյունագծերի կտրուկությունը (W+A, W+D): Ստորին = ավելի կողք, ավելի բարձր = ավելի առաջ:</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Հետընթաց անկյունագծերի կտրուկությունը (S+A, S+D): Ստորին = ավելի կողք, ավելի բարձր = ավելի հետամնաց:</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Պատասխան և SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Զգայունություն</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Վիրտուալ փայտիկի ընդհանուր մեծության մասշտաբը:</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Ներածման կոր</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Անալոգային շարժման արձագանքման կորը: Գծային = ուղղակի քարտեզագրում, Exponential = ավելի ճշգրիտ ցածր արագությունների դեպքում:</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD ռեժիմ</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Ինչպես են հակադիր ստեղները (W+S, A+D) լուծում, երբ պահվում են միաժամանակ:</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Վերջին մուտքագրումը հաղթում է</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Չեղարկել (չեզոք)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Առաջնահերթություն</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Բանալի կապեր</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Քարտեզագրեք ստեղնաշարի ստեղները կարգավորիչի կոճակներին: Սեղմեք բանալի անունը, այնուհետև սեղմեք ցանկալի ստեղնը՝ նորից կապելու համար: Չքարտեզագրված բանալիներն արգելափակված են՝ կանխելու խառը մուտքային կոնֆլիկտները:</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Սեղմեք, ապա սեղմեք այն բանալին, որը ցանկանում եք կապել</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Հեռացրեք այս կապը</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Ավելացնել պարտադիր</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Վերականգնել կապերը</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Մկնիկի և ոլորման կապեր</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Մկնիկի կոճակները և ոլորումը արգելափակված են Roblox-ից և քարտեզագրված են կարգավորիչի կոճակներին: Մկնիկի շարժումը մղում է տեսախցիկի ճիշտ անալոգային փայտիկը: Ոլորումը գործարկում է կարճ 50ms զարկերակ:</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Ձախ սեղմեք</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Աջ սեղմեք</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Միջին սեղմում</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Հետ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Առաջ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Ոլորել Վերև</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Ոլորեք ներքև</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Մկնիկի զգայունություն</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Մկնիկի որքան շարժումը թարգմանվում է որպես աջ ձողի շեղում: Ավելի բարձր = ավելի արագ տեսախցիկ:</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Վերականգնել լռելյայն</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Վերականգնել Double Movement-ի բոլոր կարգավորումները գործարանային պարամետրերին</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Պահպանել և փակել</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Պահպանեք կարգավորումները և փակեք այս պատուհանը</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Մշակվում է...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Հավասարակշռված, խորհուրդ է տրվում</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Կատարում</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Որակ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox կանխադրված</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Թաքնված</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Քառակուսիներ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Հարթ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ճշգրտված ալիքներ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Հարթ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Սառեցված</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Պատվերով անիմացիա</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Փոքրիկ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Նորմալ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Մեծ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Ավտոմատ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Նվազագույն)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Ամենաբարձր)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Հարմարավետություն</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Ինտենսիվ</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Պրոտանոպիա (կարմիր/կանաչ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Դեյտերանոպիա (կարմիր/կանաչ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Տրիտանոպիա (կապույտ/դեղին)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Խաղացողների մեծ մասը</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Ամենաքիչ խաղացողները</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Նվազագույն պինգ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Ամեն ինչ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Դասական</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Գծային</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Ճառագայթային</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Մուտքագրեք կամ տեղադրեք դրոշներ այստեղ JSON ձևաչափով...
+Օրինակ՝
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

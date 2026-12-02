@@ -40,8 +40,8 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
     private bool _installed;
     private bool _downloadingRoblox;
     private string? _robloxVersion;
-    private string _status = "Checking for Sober...";
-    private string _robloxStatus = "Checking for Roblox...";
+    private string _status = Strings.Menu_Sober_Status_CheckingSober;
+    private string _robloxStatus = Strings.Menu_Sober_Status_CheckingRoblox;
 
     public SoberViewModel()
     {
@@ -62,7 +62,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
 
     public bool CanRunAction => !_uninstalling && !_installing && !_downloadingRoblox;
 
-    public string ActionLabel => _installing ? "Installing" : _uninstalling ? "Removing" : _installed ? "Uninstall" : "Install";
+    public string ActionLabel => _installing ? Strings.Menu_Sober_Action_Installing : _uninstalling ? Strings.Menu_Sober_Action_Removing : _installed ? Strings.Menu_Sober_Action_Uninstall : Strings.Menu_Sober_Action_Install;
 
     public Wpf.Ui.Common.ControlAppearance ActionAppearance => _installed
         ? Wpf.Ui.Common.ControlAppearance.Danger
@@ -87,7 +87,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
 
         _installing = true;
         RefreshUninstallState();
-        InstallationStatus = "Installing Sober, this can take a few minutes...";
+        InstallationStatus = Strings.Menu_Sober_Status_InstallingSober;
         bool installed = false;
         try
         {
@@ -99,7 +99,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
             if (!installed)
             {
                 Frontend.ShowMessageBox(
-                    result.Failure?.Message ?? "Sober could not be installed",
+                    result.Failure?.Message ?? Strings.Menu_Sober_Status_InstallFailed,
                     MessageBoxImage.Error,
                     MessageBoxButton.OK);
             }
@@ -144,7 +144,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
 
     public bool CanDownloadRoblox => !_uninstalling && !_installing && !_downloadingRoblox && _robloxVersion is null;
 
-    public string RobloxActionLabel => _downloadingRoblox ? "Downloading" : _robloxVersion is not null ? "Downloaded" : "Download now";
+    public string RobloxActionLabel => _downloadingRoblox ? Strings.Menu_Sober_Action_Downloading : _robloxVersion is not null ? Strings.Menu_Sober_Action_Downloaded : Strings.Menu_Sober_Action_DownloadNow;
 
     public ICommand DownloadRobloxCommand => new RelayCommand(DownloadRoblox);
 
@@ -154,10 +154,10 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
         if (!_downloadingRoblox)
         {
             RobloxStatus = !_installed
-                ? "Sober is not installed yet. Download now installs Sober and then Roblox"
+                ? Strings.Menu_Sober_Status_NotInstalledDownload
                 : _robloxVersion is not null
-                    ? "Roblox " + _robloxVersion + " is downloaded and ready to play"
-                    : "Roblox has not been downloaded inside Sober yet. It downloads on your first launch, or download it now";
+                    ? string.Format(Strings.Menu_Sober_Status_RobloxReady, _robloxVersion)
+                    : Strings.Menu_Sober_Status_RobloxNotDownloaded;
         }
         OnPropertyChanged(nameof(CanDownloadRoblox));
         OnPropertyChanged(nameof(RobloxActionLabel));
@@ -174,7 +174,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
         }
         _downloadingRoblox = true;
         RefreshUninstallState();
-        RobloxStatus = "Opening Sober to download Roblox";
+        RobloxStatus = Strings.Menu_Sober_Status_OpeningSoberDownload;
         RefreshRobloxState();
         _ = RunRobloxDownloadAsync();
     }
@@ -197,7 +197,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
             RefreshUninstallState();
             RefreshRobloxState();
             if (!downloaded && _robloxVersion is null)
-                RobloxStatus = "Roblox did not finish downloading. Finish the setup in the Sober window, then try again";
+                RobloxStatus = Strings.Menu_Sober_Status_DownloadIncomplete;
         }
     }
 
@@ -229,7 +229,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
         catch (Exception ex)
         {
             _installed = false;
-            InstallationStatus = "Sober could not be detected: " + ex.Message;
+            InstallationStatus = string.Format(Strings.Menu_Sober_Status_DetectFailed, ex.Message);
         }
         finally
         {
@@ -252,7 +252,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
             return;
 
         MessageBoxResult answer = Frontend.ShowMessageBox(
-            "Remove Sober and all of its data? Roblox will need to be downloaded again.",
+            Strings.Menu_Sober_Status_ConfirmRemove,
             MessageBoxImage.Warning,
             MessageBoxButton.YesNo);
 
@@ -261,7 +261,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
 
         _uninstalling = true;
         RefreshUninstallState();
-        InstallationStatus = "Removing Sober...";
+        InstallationStatus = Strings.Menu_Sober_Status_RemovingSober;
 
         _ = RunUninstallAsync();
     }
@@ -275,7 +275,7 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
                 .ConfigureAwait(true);
 
             Frontend.ShowMessageBox(
-                result.Succeeded ? "Sober has been removed." : result.Failure?.Message ?? "Sober could not be removed",
+                result.Succeeded ? Strings.Menu_Sober_Status_Removed : result.Failure?.Message ?? Strings.Menu_Sober_Status_RemoveFailed,
                 result.Succeeded ? MessageBoxImage.Information : MessageBoxImage.Error,
                 MessageBoxButton.OK);
         }
@@ -332,11 +332,11 @@ public sealed class SoberViewModel : NotifyPropertyChangedViewModel
 
     public IReadOnlyList<Choice<int>> SharpnessChoices { get; } =
     [
-        new Choice<int>(0, "Off"),
-        new Choice<int>(30, "Light"),
-        new Choice<int>(50, "Medium"),
-        new Choice<int>(75, "Strong"),
-        new Choice<int>(100, "Maximum")
+        new Choice<int>(0, Strings.Menu_Mocktail_Choice_Off),
+        new Choice<int>(30, Strings.Menu_Mocktail_Sharpness_Light),
+        new Choice<int>(50, Strings.Menu_Mocktail_Sharpness_Medium),
+        new Choice<int>(75, Strings.Menu_Mocktail_Sharpness_Strong),
+        new Choice<int>(100, Strings.Menu_Mocktail_Sharpness_Maximum)
     ];
 
     public Choice<int> SharpnessChoice

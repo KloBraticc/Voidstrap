@@ -1668,7 +1668,7 @@ Ma jeclaan lahayd inaad karti u yeelato qaabka tijaabada?</value>
     <value>Vulkan</value>
   </data>
   <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Backups</value>
+    <value>Kaydka Calanka Degdega ah</value>
   </data>
   <data name="Menu_FlagProfiles_Description" xml:space="preserve">
     <value>Keydso oo si degdeg ah u qaado Kaydka calanka.</value>
@@ -3300,7 +3300,7 @@ Maxaad jeclaan lahayd inaad samayso?</value>
     <value>Interface</value>
   </data>
   <data name="Ui.Mods.OldRobloxTopbarUi" xml:space="preserve">
-    <value>Old Roblox TopBar UI</value>
+    <value>Hore XP0X TopBar UI</value>
   </data>
   <data name="Ui.Mods.The2014To2015TopbarAnd" xml:space="preserve">
     <value>2014 ilaa 2015 topbar iyo liiska ciyaarta, sida dulsaar ah.</value>
@@ -5739,7 +5739,7 @@ Maxaad jeclaan lahayd inaad samayso?</value>
     <value>Abuurayaasha</value>
   </data>
   <data name="Ui.Pages.NVIDIAFFlagEditor" xml:space="preserve">
-    <value>NVIDIA FFlag Editor</value>
+    <value>NVIDIA FFlag Tafatiraha</value>
   </data>
   <data name="Ui.Pages.ManageNVIDIASettingsSavedInYour" xml:space="preserve">
     <value>Maamul dejinta NVIDIA ee ku kaydsan astaantaada NIP</value>
@@ -7544,7 +7544,7 @@ Voidstrap wax u qori kari waayay galka miiska.</value>
     <value>DLSS waxay u baahan tahay kaarka sawirada NVIDIA RTX.</value>
   </data>
   <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox runtime</value>
+    <value>XP0X runtime</value>
   </data>
   <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
     <value>Dooro sida Voidstrap ugu shaqeeyo Roblox on Linux. Waxaad wakhti kasta ka bedeli kartaa liiska nooca Roblox .</value>
@@ -10688,7 +10688,7 @@ Hadda rakib SteamVR?</value>
     <value>Aaminid Fleasion's shahaado maamulka si ay wax uga beddesho hantida Roblox.</value>
   </data>
   <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
-    <value>Roblox default</value>
+    <value>XP0X default</value>
   </data>
   <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
     <value>Madow</value>
@@ -10722,5 +10722,419 @@ Hadda rakib SteamVR?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Aan xad lahayn</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Matoorka Waxqabadka Sare (Wasaarida Tayada Eber)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Daar mishiinka Waxqabadka Sare</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Wuxuu adeegsadaa awood dheeri ah oo CPU ah, martigeliyaha RAM, VRAM, iyo khasnado diskka shader si uu meesha uga saaro stutters oo uu sare ugu qaado heerarka jir ee lumin tayada muuqaalka eber.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Awooda Nidaamka iyo Kobcinta Mudnaanta</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>U beddelo astaanta awoodda Linux una beddelo waxqabadka halka Mocktail uu socdo, dib u soo celiya astaantaagii asalka ahaa markii aad bixisey, awoodna u siisay XP0X, oo waxay kor u qaadaysaa mudnaanta CPU iyo I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache iyo Kordhinta Darawalka</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Waxay ilaalisaa kaydka shader 2 GB oo joogto ah oo waxay suurta gelisaa NVIDIA hagaajinta dunta, AMD RADV Graphics Pipeline Library, iyo Mesa Vulkan waxay soo gudbiyaan dunta.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Qaabka Daahista Hoose ee Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Wuxuu adeegsadaa sanduuqa boostada saddex laab la'aan isagoon haysan xero VSync wuxuuna xaddidaa NVIDIA safka hore ee loo sameeyay 1 jir.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Kulanka Voidstrap Linux iyo Bandhigga</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Horgalayaasha amarka ikhtiyaariga ah sida mangohud ama gamemoderun oo la dhigo hore Mocktail marka la bilaabayo.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Iftiin</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Dhexdhexaad</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Xoog badan</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Ugu badnaan</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobile (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Console (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Isla markiiba</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Ku socodsiiya macmiilka Android Roblox Linux x86_64 iyo ARM64 ilaa Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap wuu dhamayn kari waayay ku rakibida goobtan.
+
+{0}
+
+Dooro gal ka duwan oo isku day mar kale.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Rakibaya XP0X</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Rakibaya XP0X</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>XP0X lama rakibi karo</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>XP1X lama rakibi karo: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>XP0X lama rakibi karo</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>XP1X lama rakibi karo: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>XP1X lama rakibi karo: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Ku rakib</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Rakibaadda</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Ka saar</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Ka saarida</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Soo deji hadda</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Soo dejinta</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>La soo dejiyay</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Hubinta XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Hubinta XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Ku rakibida Sober, tani waxay qaadan kartaa dhowr daqiiqo...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>XP0X lama rakibi karo</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>XP1X weli lama rakibin. Soo deji hadda waxay rakibtay XP2X ka dibna XP0X</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} waa la soo dejiyay oo diyaar u ah inuu ciyaaro</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox laguma soo dejin gudaha Sober weli. Waxay soo dejisanaysaa bilawgaaga ugu horreeya, ama soo deji hadda</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Furitaanka XP1X si loo soo dejiyo XP0X</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>XP0X ma dhamayn soo dejintii Ku dhame habaynta daaqada Sober, ka dib isku day mar kale</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober lama ogaan karo: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Ka saar XP1X iyo dhammaan xogteeda? Roblox waxay u baahan doontaa in dib loo soo dejiyo.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Waxa meesha ka saaraya XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>XP0X waa laga saaray</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>XP0X waa la saari waayay</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>U beddel Qaabka Desktop-ka si aad ugu darto Roblox iyo Voidstrap maktabadaada Steam, Steam waa inay xirtaa wax yar inta maktabadeeda la cusboonaysiinayo.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Waxay ku daraa Roblox iyo Voidstrap maktabadaada Steam oo wata farshaxan farshaxan, si ay uga furmaan Habka Ciyaarta ee SteamOS iyo Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Helitaanka gelitaanka waa diyaar. Taabo Qabo kaliya ayaa bedesha furayaasha lammaane halka Roblox diiradda la saarayo.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Ka yeel XP0X gudaha Nidaamka Dejinta, Qarsoonaanta &amp; Amniga, Helitaanka Halkan ku soo celi oo awood Snap Tap ka dib markaad ogolaato gelitaanka</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0} Sii gelitaanka hal mar si Snap Tap uu ula wareego kiiboodhka inta Roblox diiradda saarayo.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Guulihii ugu dambeeyay ee furaha (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Dhexdhexaad, labada furayaashu way tirtireen</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Furaha ugu horreeya ee la taxay had iyo jeer wuu guuleystaa</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Ka saar xadka 240 FPS. Lama heli karo inta Frame Generation shaqaynayo</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Dhaqdhaqaaq laba jibaaran</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Xakamaynta Ku Daynta Settings</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Ku beddela gelinta kiiboodhka WASD oo ku beddelaya usha analoogga ah ee Xbox 360 ama DualShock 4. Furayaasha kale iyo jiirka waxba ma saameeyaan. Nidaamku si toos ah ayuu u baxaa marka Roblox aan diiradda la saarin.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Daar dhaqdhaqaaqa labanlaabka ah</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD waa laga xannibay inuu gaaro Roblox waxaana loo beddelaa ul analoog ah. Furayaasha kale iyo jiirka ayaa si caadi ah u mara.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Nooca Koontaroolka</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Nooca kantaroolaha ee lagu daydo (Xbox 360 ama PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Dejinta xagasha</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Xagasha hore</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Dhererka xajiyeyaasha hore (W+A, W+D). Hoose = dhinacyo badan, sare = hore u badan.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Xagasha Strafe</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Dhererka geesaha gadaal-u-dhaca (S+A, S+D). Hoose = dhinacyo badan, sare = gadaal u badan.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Jawaabta &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Dareenka</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Guud ahaan cabbirka cabbirka usha farsamada.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Qalooca Gelida</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Qallooca jawaabta dhaqdhaqaaqa analoogga. Khariidad toos ah = khariidad toos ah, jibbaaran = aad u saxsan xawaarihiisa hoose.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Habka XP0X</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Sida furayaasha iska soo horjeeda (W+S, A+D) u xalliyaan marka isku mar la qabto.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Gelidii Ugu Dambeysay Ayaa Guuleysata</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Jooji (dhexdhexaad ah)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Mudnaanta Sare</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Xirmooyinka Muhiimka ah</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Khariidadda furaha kiiboodhka badhamada xakamaynta. Guji magaca muhiimka ah ka dibna taabo furaha la rabo si aad dib ugu xirto. Furayaasha aan khariidad lahayn waa la xannibay si looga hortago isku dhacyo isku dhafan.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Guji kadibna taabo furaha aad rabto inaad xidho</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Ka saar xidhitaankan</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Ku dar xidhidhiyaha</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Dib u deji xidhidhka</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Jiirka &amp; Wareegga Xirmooyinka</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Badhamada mouse-ka iyo duubitaanku waa laga xannibay Roblox waxaana lagu sawiray badhamada xakamaynta. Dhaqdhaqaaqa mouse wuxuu wadaa usha analooga ah ee saxda ah ee kamarada. Wareegi waxay kicisaa garaaca garaaca 50ms kooban.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Guji bidix</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Midig ku dhufo</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Guji Dhexe</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Dib)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Hore)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Kor u rog</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Hoos u dhaadhac</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Dareenka Jiirka</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Intee in le'eg dhaqdhaqaaqa jiirka ayaa u tarjuma leexashada usha midig. Sare = kamarad dheeraysa.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Dib u dajinta Defaults</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Dib u cusboonaysii dhammaan goobaha Dhaqdhaqaaqa labanlaabka ah ee warshadda</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Kaydi oo xidh</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Keydi dejinta oo xidh daaqadan</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Habaynta...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>XP1X XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>XP0X XP1X</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Isku dheeli tiran, lagu taliyay</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Waxqabadka</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Tayada</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>XP0X default</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Qarsoon</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>labajibaaran</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>fidsan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ripples la hagaajiyay</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Dabacsan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>La qaboojiyey</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Qurux badan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>animation gaar ah</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Yar</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Caadi ah</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Weyn</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Toos ah</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ugu hooseeya)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (ugu sarreeya)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Raaxada</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Xoogan</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (cas/cagaar)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (cas/cagaar)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (buluug/jaalle)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Inta badan ciyaartoyda</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Ciyaartoyda ugu yar</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Pining ugu hooseeya</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Wax walba</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>toosan</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Ku qor ama ku dheji calanka halkan qaabka XP0X...
+Tusaale:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

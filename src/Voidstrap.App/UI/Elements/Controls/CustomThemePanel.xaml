@@ -132,8 +132,8 @@
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <ComboBox Name="GradientTypeBox" Grid.Column="0" Width="120" Padding="10,5" SelectionChanged="GradientTypeBox_SelectionChanged">
-              <ComboBoxItem Content="Linear" />
-              <ComboBoxItem Content="Radial" />
+              <ComboBoxItem Content="{resources:Loc Ui_CustomTheme_Gradient_Linear}" />
+              <ComboBoxItem Content="{resources:Loc Ui_CustomTheme_Gradient_Radial}" />
             </ComboBox>
             <Grid Name="AnglePanel" Grid.Column="1" Margin="14,0,0,0">
               <Grid.ColumnDefinitions>

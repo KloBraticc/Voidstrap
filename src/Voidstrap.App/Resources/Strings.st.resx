@@ -9308,7 +9308,7 @@ E lumella?</value>
     <value>{0} hr</value>
   </data>
   <data name="Library.HoursMinutes" xml:space="preserve">
-    <value>{0} hr {1} min</value>
+    <value>Lihora tse {0} {1} mots</value>
   </data>
   <data name="Library.UpdatedToday" xml:space="preserve">
     <value>E ntlafalitsoe kajeno</value>
@@ -10721,5 +10721,419 @@ Kenya SteamVR hona joale?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Se nang moeli</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Enjene ea Ts'ebetso e Phahameng (Zero Quality Tahlehelo)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Numella Enjene ea Ts'ebetso e Phahameng</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>E sebelisa matla a CPU a mangata, e amohelang RAM, VRAM, le cache ea disk ea shader ho felisa li-stutters le ho eketsa litekanyetso tsa foreimi ka tahlehelo ea boleng ba pono.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Matla a Sisteme le Matla a Bohlokoa</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>E fetolela boemo ba motlakase ba Linux tšebetsong ha Mocktail e ntse e sebetsa, e khutlisetsa boemo ba hau ba pele ha o tsoa, ​​e nolofalletsa GameMode, 'me e phahamisa CPU le I/O tse tlang pele.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache le Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>E boloka cache e tsitsitseng ea 2 GB ea shader 'me e thusa NVIDIA optimizations, AMD RADV Graphics Pipeline Library, le Mesa Vulkan e romela khoele.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Tlas'a Latency Frame Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>E sebelisa li-buffering tse tharo tsa lebokose la poso ntle le sethala sa VSync le meeli NVIDIA e etselitsoeng pele foreimi e kolokileng foreiming e le 'ngoe.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Session le Pontšo</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Sehlongoa sa pele sa taelo se kang mangohud kapa gamemoderun se behiloe ka pele ho Mocktail ha se qala.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Leseli</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Mahareng</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>E matla</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Boholo</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Mobile (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Console (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Hanghang</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>E tsamaisa moreki oa Android Roblox ho Linux x86_64 le ARM64 ka Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ha e khone ho qeta ho kenya sebakeng sena.
+
+{0}
+
+Khetha sephutheli se seng 'me u leke hape.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>E kenya XP0X</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>E kenya XP0X</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ha e khone ho kengoa</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ha e khone ho kengoa: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ha e khone ho kengoa</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ha e khone ho kengoa: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ha e khone ho kengoa: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Kenya</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Ho kenya</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Tlosa</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Ho tlosa</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Khoasolla hona joale</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>E jarolla</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>E jarollotsoe</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>E batla Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>E batla Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>E kenya Sober, sena se ka nka metsotso e seng mekae...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ha e khone ho kengoa</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ha e so kengoe. Khoasolla hona joale e kenya Sober ebe Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} e jarollotsoe 'me e loketse ho bapala</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ha e so jarolleloe ka har'a Sober hajoale. E khoasolla ha u qala ho qala, kapa u e khoasolle hona joale</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>E bula Sober ho khoasolla Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ha e ea qeta ho khoasolla. Qetella ho seta ka fensetere ea Sober, ebe u leka hape</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ha e ea fumanoa: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Tlosa XP1X le lintlha tsohle tsa eona? Roblox e tla hloka ho khoasolloa hape.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>E tlosa Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober e tlositsoe.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ha e khone ho tlosoa</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Fetolela ho Mode oa Desktop ho kenya Roblox le Voidstrap ho laeborari ea hau ea Steam, Steam e tlameha ho koala nakoana ha laeborari ea eona e ntse e nchafatsoa.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>E eketsa Roblox le Voidstrap ho laeborari ea Steam ka mosebetsi oa bonono, kahoo li bula ho tloha Mode oa Lipapali ho SteamOS le Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Mokhoa oa ho fihlella o se o lokile. Snap Tap e fetola feela linotlolo tse palaneng ha Roblox e tsepamisitse maikutlo.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Numella Voidstrap ho Litlhophiso tsa Sistimi, Lekunutu le Ts'ireletso, phihlello. Khutlela mona 'me u lumelle Snap Tap ka mor'a ho fana ka phihlello.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Fana ka monyetla oa ho fihlella hang hore Snap Tap e khone ho laola keyboard ha Roblox e tsepamisitse maikutlo.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Ho hapa linotlolo tsa ho qetela (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Ho se nke lehlakore, linotlolo ka bobeli lia hlakola</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Senotlolo sa pele se thathamisitsoeng se hlola kamehla</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Tlosa moeli oa 240 FPS. Ha e fumanehe ha Frame Generation e ntse e sebetsa.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Motsamao Habeli</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Laola Emulation Settings</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>E nkela sebaka sa keyboard ea WASD ka thupa ea analoge ea Xbox 360 kapa DualShock 4. Linotlolo tse ling le mouse ha li amehe. Sistimi e itokolla ka bo eona ha Roblox e sa tsepame.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Numella Double Movement</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD e thibetsoe ho fihla Roblox mme e fetoleloa ho thupa ea analoge. Linotlolo tse ling le mouse li feta ka tsela e tloaelehileng.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Mofuta oa Molaoli</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Ke mofuta ofe oa molaoli ea lokelang ho etsisa (Xbox 360 kapa PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Litlhophiso tsa Angle</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Angle ea Pele</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Moepa oa li-diagonal tse ka pele (W+A, W+D). Ka tlaase = ho feta mahlakoreng, holimo = ho ea pele.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Botenya ba li-diagonal tse ka morao (S+A, S+D). Ka tlaase = ho feta mahlakoreng, holimo = ho khutlela morao.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Karabo &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Kutloelo-bohloko</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Kakaretso ea boholo ba "virtual stick".</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Kenya Curve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Sekhahla sa karabo bakeng sa motsamao oa analoge. Linear = 'mapa o tobileng, Exponential = e nepahetseng haholoanyane ka lebelo le tlase.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Mokhoa oa XP0X</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Linotlolo tse fapaneng (W+S, A+D) li rarolla joang ha li tšoaroa ka nako e le 'ngoe.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Kenyo ya ho Qetela e Hlōtse</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Hlakola (Nye lehlakore)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Holimo Pele</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Litlamo tse ka Sehloohong</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Likonopo tsa keyboard tsa 'mapa ho likonopo tsa controller. Tobetsa lebitso la senotlolo ebe o tobetsa konopo e lakatsehang ho kopanya hape. Linotlolo tse sa hlahisoang 'mapeng li koetsoe ho thibela likhohlano tsa ho kenya letsoho.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Tobetsa ebe o tobetsa konopo eo u batlang ho e tlama</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Tlosa tlamahano ena</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Kenya Tlama</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Seta Botjha Litlamo</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Litlamo tsa Mouse &amp; Tsamaisetsa</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Likonopo tsa toeba le moqolo li koetsoe ho tloha Roblox 'me li entsoe 'mapa ho likonopo tsa taolo. Motsamao oa mouse o khanna thupa e nepahetseng ea analog bakeng sa khamera. Moqolo o hlahisa molumo o mokhuts'oane oa 50ms.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Left Click</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Tobetsa ka ho le letona</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Tlanya Bohareng</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Ka morao)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Forward)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Tsamaisetsa Holimo</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Tsamaisetsa Tlase</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Bohloko ba Toeba</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Motsamao oa litoeba o kae o fetolela ho kheloha thupa e ka ho le letona. E phahameng = k'hamera e potlakileng.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Khutlela ho Defaults</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Seta bocha li-setting tsohle tsa Double Movement hore e be tsa feme</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Boloka &amp; Kwala</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Boloka litlhophiso 'me u koale fensetere ena</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>E ntse e sebetsa...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>XP0X XP1X</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>E leka-lekaneng, E khothalelitsoe</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Tshebetso</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Boleng</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox ea kamehla</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>E patiloe</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Masekwere</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>E bataletseng</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Li-ripples tse fetotsoeng</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Boreleli</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Qhekehile</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Custom animation</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Nyenyane</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Tloaelehileng</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>E kholoanyane</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Ka ho iketsa</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (tlase)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Ho holimo-limo)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Matšeliso</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>E matla</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (e khubelu/e tala)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (e khubelu/e tala)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (boputsoa/bosehla)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Boholo ba libapali</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Libapali tse fokolang</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Ping e tlase ka ho fetisisa</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Tsohle</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Ea khale</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Ngola kapa u manamise lifolakha mona ka mokhoa oa JSON...
+Mohlala:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

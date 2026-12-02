@@ -10723,4 +10723,418 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Хязгааргүй</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Өндөр гүйцэтгэлтэй хөдөлгүүр (Чанарын алдагдал тэг)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Өндөр гүйцэтгэлтэй хөдөлгүүрийг идэвхжүүл</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Илүү их CPU хүч, RAM, VRAM хост болон шэйдер дискний кэшийг ашиглан гацах явдлыг арилгаж, фрэймийн хурдыг нэмэгдүүлэхийн тулд харааны чанарын алдагдалгүй болно.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Системийн хүч ба тэргүүлэх чиглэлийг нэмэгдүүлэх</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail ажиллаж байх үед Linux тэжээлийн профайлыг гүйцэтгэлд шилжүүлж, гарах үед таны анхны профайлыг сэргээж, GameMode-г идэвхжүүлж, CPU болон I/O-ийн давуу талыг нэмэгдүүлнэ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache болон Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Тогтвортой 2 GB шэйдер кэшийг хадгалж, NVIDIA урсгалтай оновчлол, AMD RADV График дамжуулах номын сан, Mesa Vulkan илгээх урсгалыг идэвхжүүлдэг.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Бага хоцролттой Frame Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync зогсолтгүйгээр шуудангийн хайрцгийн гурвалсан буферлэлтийг ашигладаг бөгөөд NVIDIA-ийн урьдчилан харуулсан фрэймийн дарааллыг 1 фреймээр хязгаарладаг.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux сесс ба дэлгэц</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>mangohud эсвэл gamemoderun гэх мэт нэмэлт командын угтварыг эхлүүлэх үед Mocktail-ийн өмнө байрлуулна.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Гэрэл</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Дунд зэрэг</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Хүчтэй</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Хамгийн их</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>Компьютер (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Гар утас (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Консол (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Шууд</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox клиентийг Linux x86_64 болон ARM64 дээр Mocktail-ээр ажиллуулдаг</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap-г энэ байршилд суулгаж дуусгаж чадсангүй.
+
+{0}
+
+Өөр фолдер сонгоод дахин оролдоно уу.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>XP0X суулгаж байна</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>XP0X суулгаж байна</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>XP0X суулгаж чадсангүй</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail-г суулгаж чадсангүй: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>XP0X суулгаж чадсангүй</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary-г суулгаж чадсангүй: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober-г суулгаж чадсангүй: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Суулгах</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Суулгаж байна</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Устгах</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Устгаж байна</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Одоо татаж аваарай</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Татаж байна</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Татаж авсан</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>XP0X-г шалгаж байна...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>XP0X-г шалгаж байна...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober суулгаж байна, үүнд хэдэн минут зарцуулагдана...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>XP0X суулгаж чадсангүй</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>XP1X хараахан суулгаагүй байна. Одоо татаж аваад Sober, дараа нь Roblox суулгана</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} татаж аваад тоглоход бэлэн боллоо</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox-г Sober дотор хараахан татаж аваагүй байна. Энэ нь таны анхны эхлүүлэх үед татагдах эсвэл яг одоо татаж авах болно</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox татаж авахын тулд Sober-г нээж байна</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>XP0X татаж дуусаагүй байна. Sober цонхонд тохиргоог дуусгаад дахин оролдоно уу</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober илрүүлж чадсангүй: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>XP1X болон түүний бүх өгөгдлийг устгах уу? XP0X-г дахин татаж авах шаардлагатай.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>XP0X-г устгаж байна...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>XP0X устгагдсан.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>XP0X-г устгаж чадсангүй</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Steam номын сандаа Roblox болон Voidstrap нэмэхийн тулд ширээний горим руу шилжинэ. Steam номын сан шинэчлэгдэж байх хооронд хэсэг хугацаанд хаах шаардлагатай.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox болон Voidstrap-ийг Steam номын санд урлагийн бүтээлээр нэмдэг тул SteamOS болон Steam Deck дээрх Тоглоомын горимоос нээгдэнэ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Хандалтын хандалт бэлэн боллоо. Snap Tap нь зөвхөн Roblox төвлөрч байх үед хосолсон товчлууруудыг өөрчилдөг.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Системийн тохиргоо, Нууцлал, Аюулгүй байдал, Хандалт хэсэгт Voidstrap-г идэвхжүүлнэ үү. Энд буцаж очоод хандалт өгсний дараа Snap Tap-г идэвхжүүлнэ үү.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Роблокс анхаарлаа төвлөрүүлж байх үед Snap Tap нь гарыг авахын тулд нэг удаа хандалт олго.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Сүүлийн түлхүүр хожсон (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Төвийг сахисан, хоёр түлхүүр цуцлагдана</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Эхний жагсаасан түлхүүр үргэлж ялдаг</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS хязгаарыг арилгана уу. Frame Generation идэвхжсэн үед боломжгүй.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Давхар хөдөлгөөн</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Хянагчийн эмуляцийн тохиргоо</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD гарны оролтыг виртуал Xbox 360 эсвэл DualShock 4 аналог зөөгчөөр солино. Бусад товчлуурууд болон хулганауудад нөлөөлөхгүй. Roblox анхаарлаа төвлөрүүлээгүй үед систем автоматаар унтардаг.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Давхар хөдөлгөөнийг идэвхжүүлнэ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD нь Roblox-д хүрэхийг хориглож, аналог зөөгч болгон хувиргасан. Бусад товчлуурууд болон хулгана нь хэвийн байдлаар дамждаг.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Хянагчийн төрөл</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Аль хянагчийг дуурайх вэ (Xbox 360 эсвэл PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Өнцгийн тохиргоо</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Урагш өнцөг</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Урагшаа диагональуудын эгц байдал (W+A, W+D). Доод = илүү хажуу тийш, өндөр = илүү урагш.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Хатуу өнцөг</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Буцах диагональуудын эгц байдал (S+A, S+D). Доод = илүү хажуу тийш, өндөр = илүү хойшоо.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Хариулт &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Мэдрэмж</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Виртуал зөөгчийн нийт хэмжээ.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Оролтын муруй</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Аналог хөдөлгөөний хариу муруй. Шугаман = шууд зураглал, Экспоненциал = бага хурдтай үед илүү нарийвчлалтай.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD горим</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Эсрэг товчлуурууд (W+S, A+D) зэрэг дарагдсан үед хэрхэн шийдэгддэг.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Сүүлийн оролт хожсон</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Цуцлах (төвийг сахисан)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Дээш тэргүүлэх чиглэл</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Түлхүүр холбоосууд</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Гарын товчлууруудыг удирдлагын товчлууртай харьцуулна уу. Түлхүүрийн нэр дээр дараад дахин холбохын тулд хүссэн товчлуурыг дарна уу. Холимог оролтын зөрчлөөс урьдчилан сэргийлэхийн тулд зураглаагүй түлхүүрүүдийг блоклодог.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Дараа нь холбохыг хүссэн товчлуураа дарна уу</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Энэ холболтыг арилгана уу</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Binding нэмэх</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Холболтыг дахин тохируулах</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Хулгана ба гүйлгэх холбоосууд</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Хулганы товчлуур болон гүйлгэхийг Roblox-ээс хааж, хянагч товчлуурууд руу буулгасан. Хулганы хөдөлгөөн нь камерт тохирох аналог зөөгчийг жолооддог. Scroll нь богино 50ms импульсийг өдөөдөг.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Зүүн товш</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Баруун товш</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Дунд товшилт</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Буцах)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Урагшаа)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Дээш гүйлгэх</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Доош гүйлгэх</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Хулганы мэдрэмж</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Хулганы хэр их хөдөлгөөн нь баруун зөөгч хазайлтыг орчуулдаг. Илүү өндөр = илүү хурдан камер.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Өгөгдмөл рүү дахин тохируулна уу</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Давхар хөдөлгөөний бүх тохиргоог үйлдвэрийн өгөгдмөл байдалд дахин тохируулна уу</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Хадгалах &amp; Хаах</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Тохиргоог хадгалаад энэ цонхыг хаа</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Боловсруулж байна...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Тэнцвэртэй, санал болгож байна</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Гүйцэтгэл</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Чанартай</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox өгөгдмөл</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Нуугдсан</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Квадратууд</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Хавтгай</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Тохируулах долгион</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Гөлгөр</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Хөлдөөсөн</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Муухай</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Захиалгат хөдөлгөөнт дүрс</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Жижиг</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Ердийн</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Том</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Автомат</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Хамгийн бага)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Хамгийн өндөр)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Тайтгарал</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Хүчтэй</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Протанопи (улаан/ногоон)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Дейтеранопи (улаан/ногоон)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Тританопи (цэнхэр/шар)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Ихэнх тоглогчид</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Хамгийн цөөн тоглогчид</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Хамгийн бага пинг</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Бүх зүйл</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Сонгодог</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Шугаман</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Радиаль</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Энд JSON форматаар туг бичнэ үү...
+Жишээ:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

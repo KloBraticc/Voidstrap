@@ -10722,4 +10722,416 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>అపరిమిత</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap హై పెర్ఫార్మెన్స్ ఇంజిన్ (జీరో క్వాలిటీ లాస్)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>అధిక పనితీరు ఇంజిన్‌ను ప్రారంభించండి</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>మరింత CPU పవర్, హోస్ట్ RAM, VRAM మరియు షేడర్ డిస్క్ కాష్‌ని ఉపయోగించి నత్తిగా మాట్లాడటం మరియు సున్నా దృశ్య నాణ్యత నష్టంతో ఫ్రేమ్ రేట్లను పెంచడం.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>సిస్టమ్ పవర్ మరియు ప్రాధాన్యత బూస్ట్</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail నడుస్తున్నప్పుడు Linux పవర్ ప్రొఫైల్‌ను పనితీరుకు మారుస్తుంది, నిష్క్రమణలో మీ అసలు ప్రొఫైల్‌ను పునరుద్ధరిస్తుంది, GameModeని ప్రారంభిస్తుంది మరియు CPU మరియు I/O ప్రాధాన్యతలను పెంచుతుంది.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU షేడర్ కాష్ మరియు డ్రైవర్ బూస్ట్</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>నిరంతర 2 GB షేడర్ కాష్‌ని నిర్వహిస్తుంది మరియు NVIDIA థ్రెడ్ ఆప్టిమైజేషన్‌లు, AMD RADV గ్రాఫిక్స్ పైప్‌లైన్ లైబ్రరీ మరియు Mesa Vulkan సబ్‌మిట్ థ్రెడింగ్‌ను ప్రారంభిస్తుంది.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>తక్కువ జాప్యం ఫ్రేమ్ పేసింగ్</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync స్టాల్ లేకుండా మెయిల్‌బాక్స్ ట్రిపుల్ బఫరింగ్‌ని ఉపయోగిస్తుంది మరియు NVIDIA ముందే రెండర్ చేసిన ఫ్రేమ్‌ని 1 ఫ్రేమ్‌కి పరిమితం చేస్తుంది.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux సెషన్ మరియు డిస్ప్లే</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>ప్రారంభించేటప్పుడు Mocktail ముందు ఉంచబడిన mangohud లేదా gamemoderun వంటి ఐచ్ఛిక కమాండ్ ప్రిఫిక్స్.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>కాంతి</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>మధ్యస్థం</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>బలమైన</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>గరిష్టం</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>మొబైల్ (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>కన్సోల్ (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>వెంటనే</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox క్లయింట్‌ని Linux x86_64 మరియు ARM64 ద్వారా Mocktail ద్వారా అమలు చేస్తుంది</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ఈ స్థానానికి ఇన్‌స్టాల్ చేయడాన్ని పూర్తి చేయలేకపోయింది.{0}
+
+వేరే ఫోల్డర్‌ని ఎంచుకుని, మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktailని ఇన్‌స్టాల్ చేస్తోంది</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Soberని ఇన్‌స్టాల్ చేస్తోంది</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktailని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktailని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemaryని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemaryని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Soberని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేస్తోంది</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>అన్‌ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>తొలగిస్తోంది</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ఇప్పుడే డౌన్‌లోడ్ చేయండి</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>డౌన్‌లోడ్ చేస్తోంది</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>డౌన్‌లోడ్ చేయబడింది</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober కోసం తనిఖీ చేస్తోంది...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox కోసం తనిఖీ చేస్తోంది...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Soberని ఇన్‌స్టాల్ చేస్తోంది, దీనికి కొన్ని నిమిషాలు పట్టవచ్చు...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Soberని ఇన్‌స్టాల్ చేయడం సాధ్యపడలేదు</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ఇంకా ఇన్‌స్టాల్ చేయబడలేదు. డౌన్‌లోడ్ ఇప్పుడు Soberని ఇన్‌స్టాల్ చేసి ఆపై Robloxని ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} డౌన్‌లోడ్ చేయబడింది మరియు ప్లే చేయడానికి సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox Sober లోపల ఇంకా డౌన్‌లోడ్ కాలేదు. ఇది మీ మొదటి లాంచ్‌లో డౌన్‌లోడ్ అవుతుంది లేదా ఇప్పుడే డౌన్‌లోడ్ చేసుకోండి</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Robloxని డౌన్‌లోడ్ చేయడానికి Soberని తెరుస్తోంది</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox డౌన్‌లోడ్ పూర్తి కాలేదు. Sober విండోలో సెటప్‌ను పూర్తి చేసి, ఆపై మళ్లీ ప్రయత్నించండి</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober కనుగొనబడలేదు: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober మరియు దాని మొత్తం డేటాను తీసివేయాలా? Robloxని మళ్లీ డౌన్‌లోడ్ చేయాలి.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Soberని తీసివేస్తోంది...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober తీసివేయబడింది.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober తీసివేయబడలేదు</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>మీ Steam లైబ్రరీకి Roblox మరియు Voidstrapని జోడించడానికి డెస్క్‌టాప్ మోడ్‌కి మారండి, Steam దాని లైబ్రరీ అప్‌డేట్ చేయబడినప్పుడు ఒక క్షణం మూసివేయాలి.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>కళాకృతితో మీ Steam లైబ్రరీకి Roblox మరియు Voidstrapని జోడిస్తుంది, కాబట్టి అవి SteamOS మరియు Steam Deckలో గేమ్ మోడ్ నుండి తెరవబడతాయి.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>యాక్సెసిబిలిటీ యాక్సెస్ సిద్ధంగా ఉంది. Roblox ఫోకస్ అయినప్పుడు Snap Tap జత చేసిన కీలను మాత్రమే మారుస్తుంది.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>సిస్టమ్ సెట్టింగ్‌లు, గోప్యత &amp; భద్రత, ప్రాప్యతలో Voidstrapని ప్రారంభించండి. యాక్సెస్ మంజూరు చేసిన తర్వాత ఇక్కడకు తిరిగి వచ్చి స్నాప్ ట్యాప్‌ని ప్రారంభించండి.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. ఒకసారి యాక్సెస్‌ను మంజూరు చేయండి, తద్వారా Roblox ఫోకస్‌లో ఉన్నప్పుడు Snap Tap కీబోర్డ్‌ను ఆక్రమించగలదు.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>చివరి కీ విజయాలు (స్నాప్ ట్యాప్)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>తటస్థ, రెండు కీలు రద్దు</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>మొదట జాబితా చేయబడిన కీ ఎల్లప్పుడూ గెలుస్తుంది</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS పరిమితిని తీసివేయండి. ఫ్రేమ్ జనరేషన్ ప్రారంభించబడినప్పుడు అందుబాటులో ఉండదు.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>డబుల్ ఉద్యమం</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>కంట్రోలర్ ఎమ్యులేషన్ సెట్టింగ్‌లు</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD కీబోర్డ్ ఇన్‌పుట్‌ని వర్చువల్ Xbox 360 లేదా DualShock 4 అనలాగ్ స్టిక్‌తో భర్తీ చేస్తుంది. ఇతర కీలు మరియు మౌస్ ప్రభావితం కావు. Roblox ఫోకస్ చేయనప్పుడు సిస్టమ్ స్వయంచాలకంగా నిలిపివేయబడుతుంది.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>డబుల్ మూవ్‌మెంట్‌ని ప్రారంభించండి</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD Robloxకి చేరుకోకుండా బ్లాక్ చేయబడింది మరియు అనలాగ్ స్టిక్‌గా మార్చబడింది. ఇతర కీలు మరియు మౌస్ సాధారణంగా గుండా వెళతాయి.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>కంట్రోలర్ రకం</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>ఏ కంట్రోలర్ రకాన్ని అనుకరించాలి (Xbox 360 లేదా PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>యాంగిల్ సెట్టింగ్‌లు</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ఫార్వర్డ్ యాంగిల్</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>ఫార్వర్డ్ వికర్ణాల ఏటవాలు (W+A, W+D). దిగువ = మరింత పక్కకి, ఎక్కువ = మరింత ముందుకు.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>స్ట్రాఫ్ యాంగిల్</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>వెనుకబడిన వికర్ణాల ఏటవాలు (S+A, S+D). దిగువ = మరింత పక్కకి, అధిక = మరింత వెనుకకు.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ప్రతిస్పందన &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>సున్నితత్వం</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>వర్చువల్ స్టిక్ యొక్క మొత్తం మాగ్నిట్యూడ్ స్కేలింగ్.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>ఇన్‌పుట్ కర్వ్</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>అనలాగ్ కదలిక కోసం ప్రతిస్పందన వక్రరేఖ. లీనియర్ = డైరెక్ట్ మ్యాపింగ్, ఎక్స్‌పోనెన్షియల్ = తక్కువ వేగంతో మరింత ఖచ్చితమైనది.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD మోడ్</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>వ్యతిరేక కీలు (W+S, A+D) ఏకకాలంలో పట్టుకున్నప్పుడు ఎలా పరిష్కరిస్తాయి.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>చివరి ఇన్‌పుట్ గెలుస్తుంది</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>రద్దు చేయి (తటస్థంగా)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>అప్ ప్రాధాన్యత</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>కీ బైండింగ్‌లు</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>కంట్రోలర్ బటన్‌లకు కీబోర్డ్ కీలను మ్యాప్ చేయండి. కీ పేరును క్లిక్ చేసి, రీబైండ్ చేయడానికి కావలసిన కీని నొక్కండి. మిశ్రమ ఇన్‌పుట్ వైరుధ్యాలను నివారించడానికి మ్యాప్ చేయని కీలు బ్లాక్ చేయబడ్డాయి.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>క్లిక్ చేసి, మీరు బైండ్ చేయాలనుకుంటున్న కీని నొక్కండి</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ఈ బైండింగ్‌ని తీసివేయండి</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ బైండింగ్ జోడించండి</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>బైండింగ్‌లను రీసెట్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>మౌస్ &amp; స్క్రోల్ బైండింగ్‌లు</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>మౌస్ బటన్లు మరియు స్క్రోల్ Roblox నుండి బ్లాక్ చేయబడ్డాయి మరియు కంట్రోలర్ బటన్‌లకు మ్యాప్ చేయబడ్డాయి. మౌస్ కదలిక కెమెరా కోసం సరైన అనలాగ్ స్టిక్‌ను డ్రైవ్ చేస్తుంది. స్క్రోల్ సంక్షిప్త 50ms పల్స్‌ను ట్రిగ్గర్ చేస్తుంది.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>ఎడమ క్లిక్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>రైట్ క్లిక్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>మధ్య క్లిక్</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (వెనుకకు)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ఫార్వర్డ్)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>పైకి స్క్రోల్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>క్రిందికి స్క్రోల్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>మౌస్ సున్నితత్వం</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>మౌస్ కదలిక కుడి కర్ర విక్షేపణకు ఎంత అనువదిస్తుంది. అధిక = వేగవంతమైన కెమెరా.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>డిఫాల్ట్‌లకు రీసెట్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>అన్ని డబుల్ మూవ్‌మెంట్ సెట్టింగ్‌లను ఫ్యాక్టరీ డిఫాల్ట్‌లకు రీసెట్ చేయండి</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>సేవ్ &amp; మూసివేయి</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>సెట్టింగ్‌లను సేవ్ చేసి, ఈ విండోను మూసివేయండి</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>ప్రాసెస్ చేస్తోంది...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>సమతుల్యం, సిఫార్సు చేయబడింది</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>ప్రదర్శన</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>నాణ్యత</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox డిఫాల్ట్</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>దాచబడింది</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>చతురస్రాలు</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>ఫ్లాట్</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>సర్దుబాటు చేసిన అలలు</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>మృదువైన</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>ఘనీభవించింది</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>గ్లిచీ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>అనుకూల యానిమేషన్</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>చిన్నది</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>సాధారణ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>పెద్దది</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>ఆటోమేటిక్</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (అత్యల్ప)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (అత్యధిక)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>కంఫర్ట్</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>తీవ్రమైన</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>ప్రొటానోపియా (ఎరుపు/ఆకుపచ్చ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>డ్యూటెరానోపియా (ఎరుపు/ఆకుపచ్చ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>ట్రైటానోపియా (నీలం/పసుపు)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>చాలా మంది ఆటగాళ్ళు</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>అతి తక్కువ మంది ఆటగాళ్లు</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>అత్యల్ప పింగ్</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>అంతా</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>క్లాసిక్</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>లీనియర్</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>రేడియల్</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>JSON ఆకృతిలో ఇక్కడ ఫ్లాగ్‌లను టైప్ చేయండి లేదా అతికించండి...
+ఉదాహరణ:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

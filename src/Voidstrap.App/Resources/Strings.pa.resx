@@ -10723,4 +10723,416 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>ਅਸੀਮਤ</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap ਉੱਚ ਪ੍ਰਦਰਸ਼ਨ ਇੰਜਣ (ਜ਼ੀਰੋ ਕੁਆਲਿਟੀ ਦਾ ਨੁਕਸਾਨ)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>ਉੱਚ ਪ੍ਰਦਰਸ਼ਨ ਇੰਜਣ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>ਸਟਟਰਾਂ ਨੂੰ ਖਤਮ ਕਰਨ ਅਤੇ ਜ਼ੀਰੋ ਵਿਜ਼ੂਅਲ ਕੁਆਲਿਟੀ ਦੇ ਨੁਕਸਾਨ ਦੇ ਨਾਲ ਫਰੇਮ ਦਰਾਂ ਨੂੰ ਵੱਧ ਤੋਂ ਵੱਧ ਕਰਨ ਲਈ ਵਧੇਰੇ CPU ਪਾਵਰ, ਹੋਸਟ RAM, VRAM, ਅਤੇ ਸ਼ੈਡਰ ਡਿਸਕ ਕੈਸ਼ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>ਸਿਸਟਮ ਪਾਵਰ ਅਤੇ ਤਰਜੀਹੀ ਬੂਸਟ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Linux ਪਾਵਰ ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਪ੍ਰਦਰਸ਼ਨ 'ਤੇ ਸਵਿੱਚ ਕਰਦਾ ਹੈ ਜਦੋਂ Mocktail ਚੱਲਦਾ ਹੈ, ਬਾਹਰ ਜਾਣ 'ਤੇ ਤੁਹਾਡੀ ਅਸਲੀ ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਰੀਸਟੋਰ ਕਰਦਾ ਹੈ, GameMode ਨੂੰ ਸਮਰੱਥ ਬਣਾਉਂਦਾ ਹੈ, ਅਤੇ CPU ਅਤੇ I/O ਤਰਜੀਹ ਨੂੰ ਵਧਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU ਸ਼ੈਡਰ ਕੈਸ਼ ਅਤੇ ਡਰਾਈਵਰ ਬੂਸਟ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>ਇੱਕ ਸਥਾਈ 2 GB ਸ਼ੇਡਰ ਕੈਸ਼ ਬਣਾਈ ਰੱਖਦਾ ਹੈ ਅਤੇ NVIDIA ਥ੍ਰੈਡਡ ਅਨੁਕੂਲਨ, AMD RADV ਗ੍ਰਾਫਿਕਸ ਪਾਈਪਲਾਈਨ ਲਾਇਬ੍ਰੇਰੀ, ਅਤੇ Mesa Vulkan ਸਪੁਰਦ ਥ੍ਰੈਡਿੰਗ ਨੂੰ ਸਮਰੱਥ ਬਣਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>ਘੱਟ ਲੇਟੈਂਸੀ ਫਰੇਮ ਪੇਸਿੰਗ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync ਸਟਾਲ ਤੋਂ ਬਿਨਾਂ ਮੇਲਬਾਕਸ ਟ੍ਰਿਪਲ ਬਫਰਿੰਗ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ ਅਤੇ NVIDIA ਪ੍ਰੀ ਰੈਂਡਰਡ ਫਰੇਮ ਕਤਾਰ ਨੂੰ 1 ਫਰੇਮ ਤੱਕ ਸੀਮਿਤ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux ਸੈਸ਼ਨ ਅਤੇ ਡਿਸਪਲੇ</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>ਵਿਕਲਪਿਕ ਕਮਾਂਡ ਅਗੇਤਰ ਜਿਵੇਂ ਕਿ mangohud ਜਾਂ gamemoderun ਲਾਂਚ ਕਰਨ ਵੇਲੇ Mocktail ਦੇ ਸਾਹਮਣੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>ਚਾਨਣ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>ਦਰਮਿਆਨਾ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>ਮਜ਼ਬੂਤ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>ਅਧਿਕਤਮ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>ਮੋਬਾਈਲ (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>ਕੰਸੋਲ (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>ਤੁਰੰਤ</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox ਕਲਾਇੰਟ ਨੂੰ Linux x86_64 ਅਤੇ ARM64 ਦੁਆਰਾ Mocktail 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ਇਸ ਟਿਕਾਣੇ 'ਤੇ ਸਥਾਪਤ ਕਰਨਾ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਿਆ।{0}
+
+ਕੋਈ ਵੱਖਰਾ ਫੋਲਡਰ ਚੁਣੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail ਇੰਸਟਾਲ ਕਰਨਾ</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober ਇੰਸਟਾਲ ਕਰਨਾ</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>ਇੰਸਟਾਲ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>ਇੰਸਟਾਲ ਕਰ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>ਅਣਇੰਸਟੌਲ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>ਹਟਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ਡਾਊਨਲੋਡ ਕੀਤਾ</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober ਲਈ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox ਲਈ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober ਨੂੰ ਸਥਾਪਿਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ, ਇਸ ਵਿੱਚ ਕੁਝ ਮਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ਅਜੇ ਸਥਾਪਤ ਨਹੀਂ ਹੈ। ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ Sober ਅਤੇ ਫਿਰ Roblox ਨੂੰ ਸਥਾਪਿਤ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ਡਾਊਨਲੋਡ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਚਲਾਉਣ ਲਈ ਤਿਆਰ ਹੈ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ਨੂੰ ਅਜੇ ਤੱਕ Sober ਦੇ ਅੰਦਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ। ਇਹ ਤੁਹਾਡੇ ਪਹਿਲੇ ਲਾਂਚ 'ਤੇ ਡਾਊਨਲੋਡ ਹੁੰਦਾ ਹੈ, ਜਾਂ ਇਸਨੂੰ ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ Sober ਨੂੰ ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ਨੇ ਡਾਊਨਲੋਡ ਕਰਨਾ ਪੂਰਾ ਨਹੀਂ ਕੀਤਾ। Sober ਵਿੰਡੋ ਵਿੱਚ ਸੈੱਟਅੱਪ ਨੂੰ ਪੂਰਾ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ਖੋਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober ਅਤੇ ਇਸਦੇ ਸਾਰੇ ਡੇਟਾ ਨੂੰ ਹਟਾਉਣਾ ਹੈ? Roblox ਨੂੰ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰਨ ਦੀ ਲੋੜ ਹੋਵੇਗੀ।</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober ਨੂੰ ਹਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ਨੂੰ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>ਆਪਣੀ Steam ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ Roblox ਅਤੇ Voidstrap ਨੂੰ ਜੋੜਨ ਲਈ ਡੈਸਕਟੌਪ ਮੋਡ ਵਿੱਚ ਸਵਿੱਚ ਕਰੋ, Steam ਨੂੰ ਇੱਕ ਪਲ ਲਈ ਬੰਦ ਕਰਨਾ ਪਵੇਗਾ ਜਦੋਂ ਕਿ ਇਸਦੀ ਲਾਇਬ੍ਰੇਰੀ ਅੱਪਡੇਟ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>ਆਰਟਵਰਕ ਦੇ ਨਾਲ ਤੁਹਾਡੀ Steam ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ Roblox ਅਤੇ Voidstrap ਨੂੰ ਜੋੜਦਾ ਹੈ, ਇਸ ਲਈ ਉਹ SteamOS ਅਤੇ Steam Deck 'ਤੇ ਗੇਮ ਮੋਡ ਤੋਂ ਖੁੱਲ੍ਹਦੇ ਹਨ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>ਪਹੁੰਚਯੋਗਤਾ ਪਹੁੰਚ ਤਿਆਰ ਹੈ। ਸਨੈਪ ਟੈਪ ਸਿਰਫ਼ ਪੇਅਰ ਕੀਤੀਆਂ ਕੁੰਜੀਆਂ ਨੂੰ ਬਦਲਦਾ ਹੈ ਜਦੋਂ ਕਿ Roblox ਫੋਕਸ ਹੁੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ, ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ, ਪਹੁੰਚਯੋਗਤਾ ਵਿੱਚ Voidstrap ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ। ਇੱਥੇ ਵਾਪਸ ਆਓ ਅਤੇ ਪਹੁੰਚ ਦੇਣ ਤੋਂ ਬਾਅਦ ਸਨੈਪ ਟੈਪ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}। ਇੱਕ ਵਾਰ ਪਹੁੰਚ ਦਿਓ ਤਾਂ ਕਿ Roblox ਫੋਕਸ ਹੋਣ 'ਤੇ Snap Tap ਕੀਬੋਰਡ ਨੂੰ ਆਪਣੇ ਕਬਜ਼ੇ ਵਿੱਚ ਲੈ ਸਕੇ।</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>ਆਖਰੀ ਮੁੱਖ ਜਿੱਤਾਂ (ਸਨੈਪ ਟੈਪ)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>ਨਿਰਪੱਖ, ਦੋਵੇਂ ਕੁੰਜੀਆਂ ਰੱਦ ਹੁੰਦੀਆਂ ਹਨ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>ਪਹਿਲੀ ਸੂਚੀਬੱਧ ਕੁੰਜੀ ਹਮੇਸ਼ਾ ਜਿੱਤਦੀ ਹੈ</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS ਸੀਮਾ ਹਟਾਓ। ਫ੍ਰੇਮ ਜਨਰੇਸ਼ਨ ਚਾਲੂ ਹੋਣ 'ਤੇ ਅਣਉਪਲਬਧ।</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>ਡਬਲ ਅੰਦੋਲਨ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>ਕੰਟਰੋਲਰ ਇਮੂਲੇਸ਼ਨ ਸੈਟਿੰਗਾਂ</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD ਕੀਬੋਰਡ ਇਨਪੁਟ ਨੂੰ ਇੱਕ ਵਰਚੁਅਲ Xbox 360 ਜਾਂ DualShock 4 ਐਨਾਲਾਗ ਸਟਿੱਕ ਨਾਲ ਬਦਲਦਾ ਹੈ। ਹੋਰ ਕੁੰਜੀਆਂ ਅਤੇ ਮਾਊਸ ਪ੍ਰਭਾਵਿਤ ਨਹੀਂ ਹਨ। Roblox ਫੋਕਸ ਨਾ ਹੋਣ 'ਤੇ ਸਿਸਟਮ ਆਪਣੇ ਆਪ ਬੰਦ ਹੋ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>ਡਬਲ ਮੂਵਮੈਂਟ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD ਨੂੰ Roblox ਤੱਕ ਪਹੁੰਚਣ ਤੋਂ ਰੋਕਿਆ ਗਿਆ ਹੈ ਅਤੇ ਐਨਾਲਾਗ ਸਟਿੱਕ ਵਿੱਚ ਬਦਲਿਆ ਗਿਆ ਹੈ। ਹੋਰ ਕੁੰਜੀਆਂ ਅਤੇ ਮਾਊਸ ਆਮ ਤੌਰ 'ਤੇ ਲੰਘਦੇ ਹਨ।</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>ਕੰਟਰੋਲਰ ਦੀ ਕਿਸਮ</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>ਕਿਸ ਕੰਟਰੋਲਰ ਕਿਸਮ ਦੀ ਨਕਲ ਕਰਨੀ ਹੈ (Xbox 360 ਜਾਂ PlayStation 4)।</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>ਕੋਣ ਸੈਟਿੰਗਾਂ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ਅੱਗੇ ਕੋਣ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>ਅਗਾਂਹਵਧੂ ਵਿਕਰਣਾਂ (W+A, W+D) ਦੀ ਖੜੋਤ। ਨੀਚ = ਹੋਰ ਪਾਸੇ, ਉੱਚਾ = ਹੋਰ ਅੱਗੇ।</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>ਸਟ੍ਰੈਫ ਐਂਗਲ</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>ਪਿਛੜੇ ਵਿਕਰਣਾਂ (S+A, S+D) ਦੀ ਸਟੀਪਨੀਸ। ਨੀਚ = ਹੋਰ ਪਾਸੇ, ਉੱਚਾ = ਹੋਰ ਪਿਛਾਂਹ।</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>ਜਵਾਬ ਅਤੇ SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>ਸੰਵੇਦਨਸ਼ੀਲਤਾ</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>ਵਰਚੁਅਲ ਸਟਿੱਕ ਦੀ ਸਮੁੱਚੀ ਤੀਬਰਤਾ ਸਕੇਲਿੰਗ।</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>ਇਨਪੁਟ ਕਰਵ</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>ਐਨਾਲਾਗ ਅੰਦੋਲਨ ਲਈ ਜਵਾਬ ਵਕਰ। ਰੇਖਿਕ = ਸਿੱਧੀ ਮੈਪਿੰਗ, ਘਾਤਕ = ਘੱਟ ਗਤੀ 'ਤੇ ਵਧੇਰੇ ਸਟੀਕ।</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD ਮੋਡ</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>ਇੱਕੋ ਸਮੇਂ ਰੱਖਣ 'ਤੇ ਉਲਟ ਕੁੰਜੀਆਂ (W+S, A+D) ਕਿਵੇਂ ਹੱਲ ਹੁੰਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>ਆਖਰੀ ਇਨਪੁਟ ਜਿੱਤਾਂ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>ਰੱਦ ਕਰੋ (ਨਿਰਪੱਖ)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>ਉੱਪਰ ਤਰਜੀਹ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>ਕੁੰਜੀ ਬੰਧਨ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>ਕੰਟਰੋਲਰ ਬਟਨਾਂ ਲਈ ਕੀਬੋਰਡ ਕੁੰਜੀਆਂ ਦਾ ਨਕਸ਼ਾ। ਇੱਕ ਕੁੰਜੀ ਦੇ ਨਾਮ 'ਤੇ ਕਲਿੱਕ ਕਰੋ ਫਿਰ ਰੀਬਾਈਡ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀ ਕੁੰਜੀ ਦਬਾਓ। ਮਿਕਸਡ ਇਨਪੁਟ ਟਕਰਾਅ ਨੂੰ ਰੋਕਣ ਲਈ ਅਣਮੈਪ ਕੀਤੀਆਂ ਕੁੰਜੀਆਂ ਨੂੰ ਬਲੌਕ ਕੀਤਾ ਗਿਆ ਹੈ।</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ਕਲਿਕ ਕਰੋ ਫਿਰ ਉਸ ਕੁੰਜੀ ਨੂੰ ਦਬਾਓ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਬੰਨ੍ਹਣਾ ਚਾਹੁੰਦੇ ਹੋ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ਇਸ ਬਾਈਡਿੰਗ ਨੂੰ ਹਟਾਓ</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ ਬਾਈਡਿੰਗ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>ਬਾਈਡਿੰਗ ਰੀਸੈਟ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>ਮਾਊਸ ਅਤੇ ਸਕ੍ਰੋਲ ਬਾਈਡਿੰਗ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>ਮਾਊਸ ਬਟਨ ਅਤੇ ਸਕ੍ਰੋਲ ਨੂੰ Roblox ਤੋਂ ਬਲੌਕ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੰਟਰੋਲਰ ਬਟਨਾਂ ਨਾਲ ਮੈਪ ਕੀਤਾ ਗਿਆ ਹੈ। ਮਾਊਸ ਦੀ ਮੂਵਮੈਂਟ ਕੈਮਰੇ ਲਈ ਸਹੀ ਐਨਾਲਾਗ ਸਟਿੱਕ ਚਲਾਉਂਦੀ ਹੈ। ਸਕ੍ਰੌਲ ਇੱਕ ਸੰਖੇਪ 50ms ਪਲਸ ਨੂੰ ਚਾਲੂ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>ਖੱਬਾ ਕਲਿਕ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>ਸੱਜਾ ਕਲਿੱਕ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>ਮਿਡਲ ਕਲਿਕ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (ਪਿੱਛੇ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ਅੱਗੇ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>ਉੱਪਰ ਸਕ੍ਰੋਲ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>ਮਾਊਸ ਸੰਵੇਦਨਸ਼ੀਲਤਾ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>ਮਾਊਸ ਦੀ ਹਿੱਲਜੁਲ ਸੱਜੇ ਸਟਿੱਕ ਡਿਫਲੈਕਸ਼ਨ ਵਿੱਚ ਕਿੰਨੀ ਕੁ ਅਨੁਵਾਦ ਕਰਦੀ ਹੈ। ਉੱਚਾ = ਤੇਜ਼ ਕੈਮਰਾ।</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>ਪੂਰਵ-ਨਿਰਧਾਰਤ 'ਤੇ ਰੀਸੈਟ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>ਸਾਰੀਆਂ ਡਬਲ ਮੂਵਮੈਂਟ ਸੈਟਿੰਗਾਂ ਨੂੰ ਫੈਕਟਰੀ ਡਿਫੌਲਟ 'ਤੇ ਰੀਸੈਟ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>ਸੰਭਾਲੋ ਅਤੇ ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>ਸੈਟਿੰਗਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ ਅਤੇ ਇਸ ਵਿੰਡੋ ਨੂੰ ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>ਪ੍ਰਕਿਰਿਆ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>ਸੰਤੁਲਿਤ, ਸਿਫਾਰਸ਼ ਕੀਤੀ</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>ਪ੍ਰਦਰਸ਼ਨ</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>ਗੁਣਵੱਤਾ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox ਡਿਫੌਲਟ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>ਲੁਕਿਆ ਹੋਇਆ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>ਵਰਗ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>ਫਲੈਟ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>ਵਿਵਸਥਿਤ ਤਰੰਗਾਂ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>ਨਿਰਵਿਘਨ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>ਜੰਮੇ ਹੋਏ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>ਗਲੈਚੀ</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>ਕਸਟਮ ਐਨੀਮੇਸ਼ਨ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>ਛੋਟਾ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>ਸਧਾਰਣ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>ਵੱਡਾ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ਸਭ ਤੋਂ ਘੱਟ)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (ਉੱਚਤਮ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>ਆਰਾਮ</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>ਤੀਬਰ</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>ਪ੍ਰੋਟੈਨੋਪੀਆ (ਲਾਲ/ਹਰਾ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>ਡਿਊਟਰੈਨੋਪੀਆ (ਲਾਲ/ਹਰਾ)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>ਟ੍ਰਾਈਟੈਨੋਪੀਆ (ਨੀਲਾ/ਪੀਲਾ)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>ਜ਼ਿਆਦਾਤਰ ਖਿਡਾਰੀ</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਘੱਟ ਖਿਡਾਰੀ</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਘੱਟ ਪਿੰਗ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>ਸਭ ਕੁਝ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>ਕਲਾਸਿਕ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>ਰੇਖਿਕ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>ਰੇਡੀਅਲ</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>JSON ਫਾਰਮੈਟ ਵਿੱਚ ਇੱਥੇ ਫਲੈਗ ਟਾਈਪ ਕਰੋ ਜਾਂ ਪੇਸਟ ਕਰੋ...
+ਉਦਾਹਰਨ:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

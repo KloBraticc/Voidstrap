@@ -10722,4 +10722,418 @@ Fi sori ẹrọ SteamVR bayi?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Kolopin</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap Ẹrọ Iṣẹ-giga (Padanu Didara Zero)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Jeki High Performance Engine</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Nlo agbara CPU diẹ sii, agbalejo RAM, VRAM, ati kaṣe disk shader lati yọkuro awọn stutters ati mu awọn iwọn fireemu pọ si pẹlu pipadanu didara wiwo odo.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>System Power ati ayo didn</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Yipada profaili agbara Linux si iṣẹ lakoko ti Mocktail nṣiṣẹ, mu pada profaili atilẹba rẹ ni ijade, mu XP0X ṣiṣẹ, ati gbe CPU ati I/O ni ayo.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache ati Igbega Awakọ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Ṣe itọju kaṣe shader 2 GB ti o tẹsiwaju ati mu ki awọn iṣapeye asapo NVIDIA ṣiṣẹ, ile-ikawe Pipeline Graphics AMD RADV, ati Mesa Vulkan ifakalẹ ifisilẹ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Low Lairi Frame Pacing</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Nlo Apoti ifiweranṣẹ ti o ni idamu mẹta laisi iduro VSync ati fi opin si NVIDIA ti a ṣe tẹlẹ fireemu ti isinyi si 1 fireemu.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux Ikoni ati Ifihan</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Ipilẹṣẹ aṣẹ iyan gẹgẹbi mangohud tabi gamemoderun ti a gbe si iwaju Mocktail nigbati o ba ṣe ifilọlẹ.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Imọlẹ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Alabọde</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Alagbara</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>O pọju</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Alagbeka (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Console (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Lẹsẹkẹsẹ</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Ṣiṣẹ alabara Android Roblox lori Linux x86_64 ati ARM64 nipasẹ Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ko le pari fifi sori ẹrọ si ipo yii.
+
+{0}
+
+Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Fifi XP0X sori ẹrọ</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Fifi XP0X sori ẹrọ</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>XP0X ko le fi sii</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ko le fi sii: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>XP0X ko le fi sii</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ko le fi sii: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ko le fi sii: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Fi sori ẹrọ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Fifi sori ẹrọ</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Yọ kuro</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Yiyọ kuro</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Ṣe igbasilẹ ni bayi</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Gbigba lati ayelujara</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>gbaa lati ayelujara</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Ṣiṣayẹwo fun XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Ṣiṣayẹwo fun XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Fifi Sober sori ẹrọ, eyi le gba iṣẹju diẹ ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>XP0X ko le fi sii</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>XP1X ko ti fi sii sibẹsibẹ. Ṣe igbasilẹ ni bayi fi sori ẹrọ XP2X ati lẹhinna XP0X</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ti ṣe igbasilẹ ati setan lati ṣere</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ko ti ṣe igbasilẹ inu XP1X sibẹsibẹ. O ṣe igbasilẹ lori ifilọlẹ akọkọ rẹ, tabi ṣe igbasilẹ ni bayi</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Ṣii XP1X lati ṣe igbasilẹ XP0X</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox ko pari gbigba lati ayelujara. Pari iṣeto ni window XP1X, lẹhinna gbiyanju lẹẹkansi</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ko ṣee wa-ri: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Yọ XP1X kuro ati gbogbo data rẹ bi? XP0X yoo nilo lati ṣe igbasilẹ lẹẹkansii.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>yiyọ XP0X kuro...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>XP0X ti yọkuro.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>XP0X ko le yọkuro</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Yipada si Ipo Ojú-iṣẹ lati ṣafikun Roblox ati Voidstrap si ile-ikawe Steam rẹ, Steam ni lati tii fun iṣẹju kan lakoko ti ile-ikawe rẹ ti ni imudojuiwọn.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Ṣe afikun Roblox ati Voidstrap si ile-ikawe Steam rẹ pẹlu iṣẹ ọna, nitorinaa wọn ṣii lati Ipo Ere lori SteamOS ati Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Wiwọle wiwọle ti šetan. Tẹ ni kia kia nikan ni iyipada awọn bọtini so pọ nigba ti Roblox wa ni idojukọ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Mu XP0X ṣiṣẹ ni Eto Eto, Aṣiri &amp; Aabo, Wiwọle. Pada si ibi ki o mu Snap Tap ṣiṣẹ lẹhin fifun ni wiwọle.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Fifun wiwọle ni ẹẹkan ki Snap Tap le gba lori keyboard nigba ti Roblox wa ni idojukọ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Awọn bori bọtini ikẹhin (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Idaduro, awọn bọtini mejeeji fagilee</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Akọkọ akojọ bọtini nigbagbogbo AamiEye</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Yọ 240 FPS opin. Ko si nigba ti Frame generation ti ṣiṣẹ.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Ilọpo meji</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Adarí Emulation Eto</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Rọpo igbewọle keyboard WASD pẹlu Xbox 360 foju foju tabi ọpá afọwọṣe DualShock 4. Awọn bọtini miiran ati Asin ko ni ipa. Eto laifọwọyi yọ kuro nigbati Roblox ko ni idojukọ.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Mu Iṣipopada Meji ṣiṣẹ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD ti dinamọ lati de ọdọ Roblox ati yi pada si igi afọwọṣe. Awọn bọtini miiran ati Asin kọja nipasẹ deede.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Adarí Iru</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Iru oludari wo lati farawe (Xbox 360 tabi PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Eto igun</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Igun Iwaju</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Gigun ti awọn diagonals siwaju (W+A, W+D). Isalẹ = diẹ ẹ sii ẹgbẹ, ti o ga = siwaju sii siwaju.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Igun</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Gigun ti awọn diagonals sẹhin (S+A, S+D). Isalẹ = diẹ ẹ sii ẹgbẹ, ti o ga = diẹ sẹhin.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Idahun &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Ifamọ</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Ìwò igbelosoke ti awọn foju stick.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Input Curve</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Idahun idahun fun afọwọṣe ronu. Linear = aworan agbaye taara, Exponential = kongẹ diẹ sii ni awọn iyara kekere.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Ipo XP0X</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Bawo ni awọn bọtini idakeji (W+S, A+D) yanju nigbati o waye ni nigbakannaa.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Ti o kẹhin Input AamiEye</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Fagilee (Aiduroṣinṣin)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Up ayo</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Awọn Idemọ bọtini</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Awọn bọtini itẹwe maapu si awọn bọtini idari. Tẹ orukọ bọtini kan lẹhinna tẹ bọtini ti o fẹ lati tun so pọ. Awọn bọtini ti a ko ti ya aworan jẹ dinamọ lati ṣe idiwọ awọn ija igbewọle ti o dapọ.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Tẹ lẹhinna tẹ bọtini ti o fẹ dè</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Yọọ abuda yii kuro</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Fi Asopọmọra kun</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Tun Bindings</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Asin &amp; Yi lọ Awọn isopọ</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Awọn bọtini Asin ati yi lọ ti dinamọ lati Roblox ati ti ya aworan si awọn bọtini oludari. Asin ronu wakọ ọpá afọwọṣe ọtun fun kamẹra. Yi lọ okunfa kan kukuru 50ms polusi.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Osi Tẹ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Ọtun Tẹ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Arin Tẹ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Pada)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Siwaju)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Yi lọ Soke</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Yi lọ si isalẹ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Asin ifamọ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Elo agbeka Asin ṣe tumọ si iyipada ọpá ọtun. Ti o ga = yiyara kamẹra.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Tunto si Awọn aiyipada</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Tun gbogbo awọn eto Iṣipopada Double pada si awọn aṣiṣe ile-iṣẹ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Fipamọ &amp; Pade</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Fi eto pamọ ki o si pa window yii</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Nṣiṣẹ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>XP1X XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>XP0X XP1X</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Iwontunwonsi, Niyanju</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Iṣẹ ṣiṣe</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Didara</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>XP0X aiyipada</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Farasin</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Awọn onigun mẹrin</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Alapin</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Titunse ripples</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Dan</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Didi</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Aṣa iwara</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Kekere</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Deede</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Tobi</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Laifọwọyi</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Ti o kere julọ)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Ti o ga julọ)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Itunu</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Inira</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (pupa/alawọ ewe)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (pupa/alawọ ewe)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (bulu/ofeefee)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Ọpọlọpọ awọn ẹrọ orin</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Awọn oṣere to kere julọ</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Pingi ti o kere julọ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Ohun gbogbo</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Alailẹgbẹ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Laini</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Tẹ tabi lẹẹmọ awọn asia nibi ni ọna kika JSON...
+Apeere:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

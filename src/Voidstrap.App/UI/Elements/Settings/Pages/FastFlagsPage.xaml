@@ -12,7 +12,7 @@
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
             <ui:SymbolIcon Symbol="Flag48" Margin="0,0,6,0" />
-            <TextBlock Text="Roblox FFlags" />
+            <TextBlock Text="{resources:Loc Ui_FastFlags_Tab_Roblox}" />
           </StackPanel>
         </TabItem.Header>
         <StackPanel Margin="10">
@@ -218,9 +218,9 @@
           </ui:CardAction>
     <StackPanel Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
       <ComboBox Name="RecommendedProfileBox" SelectedIndex="0">
-        <ComboBoxItem Content="Balanced, Recommended" Tag="Balanced" />
-        <ComboBoxItem Content="Performance" Tag="Performance" />
-        <ComboBoxItem Content="Quality" Tag="Quality" />
+        <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Profile_BalancedRecommended}" Tag="Balanced" />
+        <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Profile_Performance}" Tag="Performance" />
+        <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Profile_Quality}" Tag="Quality" />
       </ComboBox>
       <Button Name="CheckSystemButton" Margin="8,0,0,0" Content="{resources:Loc Ui_FastFlags_ApplyProfile}" Click="CheckSystemButton_Click" />
     </StackPanel>
@@ -237,9 +237,9 @@
           <ui:InfoBar Padding="8" IsClosable="False" IsOpen="True" Severity="Informational" Message="{resources:Loc Ui_FastFlags_TheseOptionsOnlySwapSomeOf}" />
           <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/fastflags/#geometry" Header="{resources:Loc Ui_FastFlags_Particles}" Description="{resources:Loc Ui_FastFlags_FireSmokeExplosionsSparklesAndForce}">
             <ComboBox Width="200" Padding="10,5,10,5" SelectedIndex="{Binding TextureParticleStyle, Mode=TwoWay}">
-              <ComboBoxItem Content="Roblox default" />
-              <ComboBoxItem Content="Hidden" />
-              <ComboBoxItem Content="Squares" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_RobloxDefault}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Hidden}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Squares}" />
             </ComboBox>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_FastFlags_SquareOpacity}" Description="{resources:Loc Ui_FastFlags_HowSolidTheSquaresLook}" Visibility="{Binding TextureParticleSquares, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -250,8 +250,8 @@
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_FastFlags_Studs}" Description="{resources:Loc Ui_FastFlags_TheStudPatternOnParts}">
             <ComboBox Width="200" Padding="10,5,10,5" SelectedIndex="{Binding TextureStudStyle, Mode=TwoWay}">
-              <ComboBoxItem Content="Roblox default" />
-              <ComboBoxItem Content="Flat" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_RobloxDefault}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Flat}" />
             </ComboBox>
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_FastFlags_FlatShade}" Description="{resources:Loc Ui_FastFlags_HowBrightFlatSurfacesLook50}" Visibility="{Binding TextureStudFlat, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -262,12 +262,12 @@
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_FastFlags_Water}" Description="{resources:Loc Ui_FastFlags_TheRipplesOnTerrainWater}">
             <ComboBox Width="200" Padding="10,5,10,5" SelectedIndex="{Binding TextureWaterStyle, Mode=TwoWay}">
-              <ComboBoxItem Content="Roblox default" />
-              <ComboBoxItem Content="Adjusted ripples" />
-              <ComboBoxItem Content="Smooth" />
-              <ComboBoxItem Content="Frozen" />
-              <ComboBoxItem Content="Glitchy" />
-              <ComboBoxItem Content="Custom animation" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_RobloxDefault}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_AdjustedRipples}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Smooth}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Frozen}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_Glitchy}" />
+              <ComboBoxItem Content="{resources:Loc Ui_FastFlags_Texture_CustomAnimation}" />
             </ComboBox>
           </controls:OptionControl>
           <Border Margin="0,8,0,0" Padding="16,12,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}">
@@ -337,7 +337,7 @@
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
             <ui:SymbolIcon Symbol="Flag48" Margin="0,0,6,0" />
-            <TextBlock Text="NVIDIA FFlags" />
+            <TextBlock Text="{resources:Loc Ui_FastFlags_Tab_Nvidia}" />
           </StackPanel>
         </TabItem.Header>
         <Grid>

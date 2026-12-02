@@ -654,7 +654,7 @@ Windows кийинки сертификатты жок кылууну ыраст
 Эгер андай болбосо, анда бул өзгөчөлүк жөнүндө [GitHub чыгарылышы]({1}) жана түзүлгөн журнал файлынын көчүрмөсү аркылуу кабарлаңыз.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Voidstrap Exception</value>
+    <value>XP0X Exception</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Ыңгайлаштырылган</value>
@@ -2892,10 +2892,10 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Logs папкасын ачуу</value>
   </data>
   <data name="Ui.Main.VoidstrapLogs" xml:space="preserve">
-    <value>Voidstrap Logs</value>
+    <value>XP0X журналдары</value>
   </data>
   <data name="Ui.Main.RobloxLogs" xml:space="preserve">
-    <value>Roblox Logs</value>
+    <value>XP0X журналдары</value>
   </data>
   <data name="Ui.Main.OpenAppFolder" xml:space="preserve">
     <value>Колдонмо папкасын ачыңыз</value>
@@ -5697,7 +5697,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Издөө кеңейтүүлөрү</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>Voidstrap Assets</value>
+    <value>XP0X Assets</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Кеңейтүүлөргө кайтуу</value>
@@ -6210,7 +6210,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Уюштуруу</value>
   </data>
   <data name="Ui.Misc2.RobloxNews" xml:space="preserve">
-    <value>Roblox News</value>
+    <value>XP0X жаңылыктары</value>
   </data>
   <data name="Ui.Misc2.OpenFeed" xml:space="preserve">
     <value>Түрмөктү ачуу</value>
@@ -10722,5 +10722,419 @@ SteamVR азыр орнотулбу?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Чексиз</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>XP0X Жогорку өндүрүмдүүлүк кыймылдаткычы (нөл сапатты жоготуу)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Жогорку өндүрүмдүүлүк кыймылдаткычын иштетүү</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Кекечтиктерди жок кылуу жана визуалдык сапатты жоготуу менен кадр ылдамдыгын максималдаштыруу үчүн көбүрөөк CPU кубаттуулугун, RAM, VRAM хостун жана шейдер дискинин кэшин колдонот.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Системанын күчү жана приоритетти жогорулатуу</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail иштеп жатканда Linux кубат профилин аткарууга которот, чыкканда баштапкы профилиңизди калыбына келтирет, GameModeти иштетип, CPU жана I/O артыкчылыктарын жогорулатат.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader кэши жана драйверди жогорулатуу</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Туруктуу 2 GB шейдер кэшин сактайт жана NVIDIA жиптүү оптималдаштырууну, AMD RADV Графикалык түтүк китепканасын жана Mesa Vulkan жөнөтүүнү иштетет.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Төмөнкү кечигүү кадр ылдамдыгы</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync токтобостон Почта кутусунун үч эсе буферлөөсүн колдонот жана NVIDIA алдын ала көрсөтүлгөн кадр кезегин 1 кадрга чейин чектейт.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux сессиясы жана дисплей</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>mangohud же gamemoderun сыяктуу кошумча буйрук префикси ишке киргизүүдө Mocktailтин алдына коюлат.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Жарык</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Орто</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Күчтүү</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Максималдуу</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Мобилдик (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Консол (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Дароо</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox кардарын Linux x86_64 жана ARM64 аркылуу Mocktail аркылуу иштетет</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap бул жерге орнотуп бүтө алган жок.
+
+{0}
+
+Башка папканы тандап, кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>XP0X орнотулууда</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>XP0X орнотулууда</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>XP0X орнотулбай койду</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>XP1X орнотулбай койду: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>XP0X орнотулбай койду</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>XP1X орнотулбай койду: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>XP1X орнотулбай койду: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Орнотуу</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Орнотулууда</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Чыгаруу</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Алып салуу</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Азыр жүктөп алыңыз</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Жүктөлүүдө</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Жүктөлүп алынды</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>XP0X текшерилүүдө...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>XP0X текшерилүүдө...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>XP0X орнотулууда, бул бир нече мүнөткө созулушу мүмкүн...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>XP0X орнотулбай койду</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>XP1X азырынча орнотула элек. Азыр жүктөп алуу Sober жана андан кийин Roblox орнотот</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} жүктөлүп алынды жана ойноого даяр</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>XP0X Sober ичинде али жүктөлө элек. Ал биринчи ишке киргизгениңизде жүктөлөт же азыр жүктөп алыңыз</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Roblox жүктөп алуу үчүн Sober ачылууда</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>XP0X жүктөлүп бүтө элек. Sober терезесинде орнотууну бүтүрүп, кайра аракет кылыңыз</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Собер табылган жок: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>XP1X жана анын бардык дайындары жок кылынсынбы? XP0X кайра жүктөлүшү керек болот.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>XP0X алынып салынууда...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>XP0X алынып салынды.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>XP0X алынып салынбай койду</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Steam китепканаңызга Roblox жана Voidstrap кошуу үчүн Иш такта режимине которулуңуз, анын китепканасы жаңыртылганда Steam бир азга жабылышы керек.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox жана Voidstrap Steam китепканаңызга көркөм чыгармалар менен кошот, ошондуктан алар SteamOS жана Steam Deckдеги Оюн режиминен ачылат.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Атайын мүмкүнчүлүктөр даяр. Roblox фокусталганда Snap Tap жупташтырылган баскычтарды гана өзгөртөт.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Системанын жөндөөлөрүндө, Купуялык жана Коопсуздук, Жеткиликтүүлүктө Voidstrap иштетиңиз. Бул жерге кайтып келип, мүмкүнчүлүк бергенден кийин Snap Tap функциясын иштетиңиз.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Roblox фокусталганда Snap Tap клавиатураны ээлеп алышы үчүн бир жолу уруксат бериңиз.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Акыркы ачкыч жеңиштери (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Нейтралдуу, эки баскыч тең жокко чыгарат</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Биринчи тизмеленген ачкыч ар дайым утат</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS чегин алып салуу. Frame Generation иштетилгенде жеткиликсиз.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Кош кыймыл</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>контроллердин эмуляция орнотуулары</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD клавиатура киргизүүнү виртуалдык Xbox 360 же DualShock 4 аналогдук таякчасына алмаштырат. Башка баскычтар жана чычкандар таасир этпейт. XP2X фокусталбай калганда система автоматтык түрдө өчүрүлөт.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Кош кыймылды иштетүү</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD Robloxке жетүү үчүн бөгөттөлүп, аналогдук таякчага айландырылат. Башка баскычтар жана чычкандар кадимкидей өтөт.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Controller Type</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Кайсы контроллердин түрүн эмуляциялоо керек (Xbox 360 же PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Бурч орнотуулары</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Forward Angle</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Алдыга диагональдардын тиктиги (W+A, W+D). Төмөнкү = көбүрөөк каптал, жогору = көбүрөөк алдыга.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Артка диагональдардын тиктиги (S+A, S+D). Төмөнкү = көбүрөөк каптал, жогору = көбүрөөк артка.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Жооп жана XP0X</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Сезимталдуулук</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Виртуалдык таякчанын жалпы масштабы.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Киргизүү ийри</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Аналогдук кыймыл үчүн жооп ийри сызыгы. Сызыктуу = түз карта, Экспоненциалдык = төмөн ылдамдыкта так.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>XP0X режими</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Карама-каршы баскычтар (W+S, A+D) бир убакта кармаганда кантип чечилет.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Акыркы киргизүү утат</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Жокко чыгаруу (нейтралдуу)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Жогорку артыкчылык</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Key Bindings</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Клавиатура баскычтарын контроллердин баскычтарына картаңыз. Ачкычтын атын чыкылдатыңыз, анан кайра байлоо үчүн каалаган баскычты басыңыз. Карталанбаган баскычтар аралаш киргизүү чыр-чатактарынын алдын алуу үчүн бөгөттөлгөн.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>чыкылдатыңыз, анан байгыңыз келген баскычты басыңыз</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Бул байланышты алып салыңыз</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Байланыш кошуу</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Байланыштарды баштапкы абалга келтирүү</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Чычкан жана Сыдыруу Байланыштары</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Чычкан баскычтары жана жылдыруу Robloxден бөгөттөлүп, контроллердин баскычтарына окшоштурулган. Чычкандын кыймылы камера үчүн туура аналогдук таякчаны айдайт. Сыдыруу кыска 50ms импульсун козгойт.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Сол чыкылдатуу</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Оң чыкылдатуу</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Орто чыкылдатуу</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Артка)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Алга)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Өйдө сыдыруу</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Төмөн сыдырыңыз</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Чычкан сезгичтиги</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Канча чычкандын кыймылы оң таякчаны буруп которот. Жогорку = ылдамыраак камера.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Демейкиге кайтаруу</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Бардык Double Movement жөндөөлөрүн баштапкы абалга келтириңиз</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Сактоо жана жабуу</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Жөндөөлөрдү сактап, бул терезени жабыңыз</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Иштелүүдө...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>XP0X FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Салмактуу, Сунушталган</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Сапат</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>XP0X демейки</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Жашырылган</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Квадраттар</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Жалпак</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Туураланган толкундар</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Жылмакай</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Frozen</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Ыңгайлаштырылган анимация</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Кадимки</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Чоң</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Автоматтык</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (эң төмөн)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Эң жогорку)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Комфорт</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Интенсивдүү</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Протанопия (кызыл/жашыл)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Дейтеранопия (кызыл/жашыл)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Тританопия (көк/сары)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Көпчүлүк оюнчулар</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Эң аз оюнчулар</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Эң төмөн пинг</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Баары</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Сызыктуу</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Радиалдык</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Бул жерге желектерди JSON форматында териңиз же чаптаңыз...
+Мисал:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

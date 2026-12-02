@@ -10723,4 +10723,416 @@ Uptime: {1}
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>შეუზღუდავი</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap მაღალი ხარისხის ძრავა (ხარისხის ნულოვანი დაკარგვა)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>ჩართეთ მაღალი ხარისხის ძრავა</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>იყენებს მეტ CPU სიმძლავრეს, მასპინძელ RAM, VRAM და შადერის დისკის ქეშს, რათა აღმოფხვრას ჭუჭყიანი და მაქსიმალურად გაზარდოს კადრების სიხშირე ვიზუალური ხარისხის ნულოვანი დაკარგვით.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>სისტემის სიმძლავრე და პრიორიტეტის გაზრდა</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>ცვლის Linux კვების პროფილს შესრულებაზე, სანამ Mocktail მუშაობს, აღადგენს თქვენს თავდაპირველ პროფილს გასვლისას, რთავს GameMode-ს და ზრდის CPU და I/O პრიორიტეტს.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache და Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>ინარჩუნებს მუდმივ 2 GB შადერის ქეშს და საშუალებას აძლევს NVIDIA ხრახნიანი ოპტიმიზაციას, AMD RADV გრაფიკული მილსადენის ბიბლიოთეკას და Mesa Vulkan წარდგენის თემას.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>დაბალი ლატენტური ჩარჩოს ტემპი</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>იყენებს საფოსტო ყუთის სამმაგ ბუფერირებას VSync დაყოვნების გარეშე და ზღუდავს NVIDIA წინასწარ გაფორმებულ ჩარჩოს 1 კადრამდე.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux სესია და ჩვენება</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>არჩევითი ბრძანების პრეფიქსი, როგორიცაა mangohud ან gamemoderun, განთავსებულია Mocktail-ის წინ გაშვებისას.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>სინათლე</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>საშუალო</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>ძლიერი</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>მაქსიმალური</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>კომპიუტერი (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>მობილური (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>კონსოლი (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>დაუყოვნებლივ</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>აწარმოებს Android Roblox კლიენტს Linux x86_64-ზე და ARM64-დან Mocktail-მდე</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap-მა ვერ დაასრულა ინსტალაცია ამ ადგილას.{0}
+
+აირჩიეთ სხვა საქაღალდე და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail-ის ინსტალაცია</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober-ის ინსტალაცია</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail ვერ დაინსტალირდა</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail ვერ დაინსტალირდა: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary ვერ დაინსტალირდა</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary ვერ დაინსტალირდა: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober ვერ დაინსტალირდა: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>დააინსტალირეთ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>ინსტალაცია</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>დეინსტალაცია</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>ამოღება</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ჩამოტვირთეთ ახლა</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>ჩამოტვირთვა</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>ჩამოტვირთულია</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>მიმდინარეობს Sober-ის შემოწმება...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>მიმდინარეობს Roblox-ის შემოწმება...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober-ის ინსტალაცია, ამას შეიძლება რამდენიმე წუთი დასჭირდეს...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober ვერ დაინსტალირდა</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober ჯერ არ არის დაინსტალირებული. ჩამოტვირთეთ ახლა დააინსტალირებს Sober და შემდეგ Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} ჩამოტვირთულია და მზადაა სათამაშოდ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ჯერ არ არის ჩამოტვირთული Sober-ში. ის ჩამოტვირთავს თქვენს პირველ გაშვებას, ან ჩამოტვირთეთ ახლავე</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>იხსნება Sober Roblox-ის ჩამოსატვირთად</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox-ის ჩამოტვირთვა არ დასრულებულა. დაასრულეთ დაყენება Sober ფანჯარაში და სცადეთ ხელახლა</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober ვერ იქნა აღმოჩენილი: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>წაიშალოს Sober და მისი ყველა მონაცემი? Roblox ხელახლა უნდა გადმოიტვირთოს.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>მიმდინარეობს Sober-ის წაშლა...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ამოღებულია.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober ვერ წაიშალა</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>გადართეთ დესკტოპის რეჟიმში Roblox და Voidstrap თქვენს Steam ბიბლიოთეკაში დასამატებლად, Steam უნდა დაიხუროს ერთი წუთით, სანამ მისი ბიბლიოთეკა განახლდება.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>ამატებს Roblox და Voidstrap თქვენს Steam ბიბლიოთეკას ნამუშევრებით, რათა ისინი გაიხსნას თამაშის რეჟიმიდან SteamOS-ზე და Steam Deck-ზე.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>ხელმისაწვდომობის წვდომა მზად არის. Snap Tap ცვლის მხოლოდ დაწყვილებულ კლავიშებს, როცა Roblox ფოკუსირებულია.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>ჩართეთ Voidstrap სისტემის პარამეტრებში, კონფიდენციალურობა და უსაფრთხოება, ხელმისაწვდომობა. დაბრუნდით აქ და ჩართეთ Snap Tap წვდომის მინიჭების შემდეგ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. მიეცით წვდომა ერთხელ, რათა Snap Tap-მა შეძლოს კლავიატურაზე კონტროლი, სანამ Roblox ფოკუსირებულია.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>ბოლო გასაღების მოგება (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>ნეიტრალური, ორივე გასაღები გაუქმებულია</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>პირველი ჩამოთვლილი გასაღები ყოველთვის იმარჯვებს</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>ამოიღეთ 240 FPS ლიმიტი. მიუწვდომელია, სანამ ჩარჩოს გენერაცია ჩართულია.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>ორმაგი მოძრაობა</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>კონტროლერის ემულაციის პარამეტრები</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>ცვლის WASD კლავიატურის შეყვანას ვირტუალური Xbox 360 ან DualShock 4 ანალოგური ჯოხით. სხვა გასაღებები და მაუსი არ იმოქმედებს. სისტემა ავტომატურად გამორთულია, როდესაც Roblox არ არის ფოკუსირებული.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>ჩართეთ ორმაგი მოძრაობა</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD დაბლოკილია Roblox-მდე მიღწევა და გარდაიქმნება ანალოგურ ჯოხად. სხვა გასაღებები და მაუსი ჩვეულებრივ გადის.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>კონტროლერის ტიპი</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>რომელი ტიპის კონტროლერი უნდა მივბაძოთ (Xbox 360 ან PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>კუთხის პარამეტრები</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>წინა კუთხე</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>წინა დიაგონალების ციცაბო (W+A, W+D). ქვედა = მეტი გვერდით, უფრო მაღალი = უფრო წინ.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>უკანა დიაგონალების ციცაბო (S+A, S+D). ქვედა = მეტი გვერდით, უფრო მაღალი = უფრო უკან.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>პასუხი და SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>მგრძნობელობა</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>ვირტუალური ჯოხის საერთო სიდიდის სკალირება.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>შეყვანის მრუდი</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>რეაგირების მრუდი ანალოგური მოძრაობისთვის. ხაზოვანი = პირდაპირი რუქა, ექსპონენციალური = უფრო ზუსტი დაბალი სიჩქარით.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD რეჟიმი</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>როგორ წყდება საპირისპირო კლავიშები (W+S, A+D) ერთდროულად დაჭერისას.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>ბოლო შეყვანა იგებს</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>გაუქმება (ნეიტრალური)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>პრიორიტეტი</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>გასაღების საკინძები</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>კლავიატურის ღილაკების რუკა კონტროლერის ღილაკებისთვის. დააწკაპუნეთ გასაღების სახელზე, შემდეგ დააჭირეთ სასურველ ღილაკს ხელახლა დასაკავშირებლად. გაუმართავი კლავიშები დაბლოკილია შერეული შეყვანის კონფლიქტების თავიდან ასაცილებლად.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>დააწკაპუნეთ შემდეგ დააჭირეთ ღილაკს, რომლის დაკავშირებაც გსურთ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>ამოიღეთ ეს შეკვრა</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ დაამატე Binding</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>საკინძების გადატვირთვა</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>მაუსის და გადახვევის საკინძები</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>მაუსის ღილაკები და გადახვევა დაბლოკილია Roblox-დან და შედგენილია კონტროლერის ღილაკებზე. მაუსის მოძრაობა მართავს კამერის სწორ ანალოგს. გადახვევა იწვევს ხანმოკლე 50ms პულსს.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>მარცხენა დაწკაპუნებით</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>დააწკაპუნეთ მარჯვენა ღილაკით</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>შუა დაწკაპუნება</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (უკან)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (წინ)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>გადახვევა ზემოთ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>გადახვევა ქვემოთ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>თაგვის მგრძნობელობა</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>რამდენი თაგვის მოძრაობა ითარგმნება როგორც მარჯვენა ჯოხის გადახრა. უმაღლესი = უფრო სწრაფი კამერა.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>გადატვირთეთ ნაგულისხმევად</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>გადააყენეთ ორმაგი მოძრაობის ყველა პარამეტრი ქარხნულ პარამეტრებზე</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>შენახვა და დახურვა</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>შეინახეთ პარამეტრები და დახურეთ ეს ფანჯარა</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>დამუშავება...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>დაბალანსებული, რეკომენდებული</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>შესრულება</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>ხარისხიანი</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>ნაგულისხმევი Roblox</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>დამალული</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>კვადრატები</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>ბინა</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>მორგებული ტალღები</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>გლუვი</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>გაყინული</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>გლიჩი</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>მორგებული ანიმაცია</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>პატარა</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>ნორმალური</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>დიდი</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>ავტომატური</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ყველაზე დაბალი)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (უმაღლესი)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>კომფორტი</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>ინტენსიური</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>პროტანოპია (წითელი/მწვანე)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>დეიტერანოპია (წითელი/მწვანე)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>ტრიტანოპია (ლურჯი/ყვითელი)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>მოთამაშეების უმეტესობა</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ყველაზე ცოტა მოთამაშე</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ყველაზე დაბალი პინგი</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>ყველაფერი</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>კლასიკური</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>ხაზოვანი</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>რადიალური</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>აკრიფეთ ან ჩასვით დროშები აქ JSON ფორმატში...
+მაგალითი:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

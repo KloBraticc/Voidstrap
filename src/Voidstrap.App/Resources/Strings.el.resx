@@ -2118,7 +2118,7 @@
     <value>Αποθηκεύει τα υποστηριζόμενα διαπιστευτήρια μέσω της Secret Service για υπολογιστές.</value>
   </data>
   <data name="Menu.Sober.OpenGl.Title" xml:space="preserve">
-    <value>OpenGL renderer</value>
+    <value>Πρόγραμμα απόδοσης OpenGL</value>
   </data>
   <data name="Menu.Sober.OpenGl.Description" xml:space="preserve">
     <value>Χρησιμοποιεί το OpenGL αντί για το προεπιλεγμένο backend γραφικών του Sober.</value>
@@ -10721,5 +10721,417 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Απεριόριστος</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Μηχανή υψηλής απόδοσης Voidstrap (μηδενική απώλεια ποιότητας)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Ενεργοποίηση μηχανής υψηλής απόδοσης</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Χρησιμοποιεί περισσότερη ισχύ CPU, κεντρικά RAM, VRAM και κρυφή μνήμη δίσκου shader για την εξάλειψη του τραυλισμού και τη μεγιστοποίηση των ρυθμών καρέ με μηδενική απώλεια οπτικής ποιότητας.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Ενίσχυση συστήματος και ενίσχυση προτεραιότητας</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Αλλάζει το προφίλ ισχύος Linux σε απόδοση κατά την εκτέλεση του Mocktail, επαναφέρει το αρχικό προφίλ σας κατά την έξοδο, ενεργοποιεί το GameMode και αυξάνει την προτεραιότητα CPU και I/O.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache και Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Διατηρεί μια μόνιμη κρυφή μνήμη shader 2 GB και επιτρέπει τις βελτιστοποιήσεις με νήματα NVIDIA, τη Βιβλιοθήκη Pipeline Graphics AMD RADV και την υποβολή νημάτων Mesa Vulkan.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Βηματοδότηση καρέ χαμηλής καθυστέρησης</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Χρησιμοποιεί την τριπλή προσωρινή αποθήκευση γραμματοκιβωτίου χωρίς αναστολή VSync και περιορίζει την ουρά των NVIDIA που έχουν προαποδοθεί καρέ σε 1 καρέ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Συνεδρία και οθόνη Voidstrap Linux</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Προαιρετικό πρόθεμα εντολής όπως mangohud ή gamemoderun τοποθετημένο μπροστά από το Mocktail κατά την εκκίνηση.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Φως</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Μέσον</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Ισχυρός</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Ανώτατο όριο</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>Η/Υ (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Κινητό (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Κονσόλα (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Αμεσος</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Εκτελεί το πρόγραμμα-πελάτη Android Roblox σε Linux x86_64 και ARM64 έως Mocktail</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Το Voidstrap δεν μπόρεσε να ολοκληρώσει την εγκατάσταση σε αυτήν την τοποθεσία.{0}
+
+Επιλέξτε διαφορετικό φάκελο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Εγκατάσταση Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Εγκατάσταση Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Mocktail</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Mocktail: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Rosemary</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Rosemary: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Εγκαθιστώ</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Απεγκατάσταση</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Αφαίρεση</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Λήψη τώρα</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Λήψη</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Λήψη</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Έλεγχος για Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Έλεγχος για Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Με την εγκατάσταση του Sober, αυτό μπορεί να διαρκέσει μερικά λεπτά...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση του Sober</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Το Sober δεν έχει εγκατασταθεί ακόμα. Η λήψη τώρα εγκαθιστά το Sober και μετά το Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox Το {0} έχει ληφθεί και είναι έτοιμο για αναπαραγωγή</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Το Roblox δεν έχει γίνει ακόμα λήψη στο Sober. Γίνεται λήψη κατά την πρώτη εκκίνηση ή λήψη του τώρα</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Ανοίγουμε το Sober για λήψη του Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Η λήψη του Roblox δεν ολοκληρώθηκε. Ολοκληρώστε τη ρύθμιση στο παράθυρο Sober και δοκιμάστε ξανά</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο εντοπισμός του Sober: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Κατάργηση του Sober και όλων των δεδομένων του; Το Roblox θα πρέπει να ληφθεί ξανά.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Κατάργηση Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Το Sober έχει αφαιρεθεί.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αφαίρεση του Sober</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Μεταβείτε στη Λειτουργία επιφάνειας εργασίας για να προσθέσετε Roblox και Voidstrap στη βιβλιοθήκη Steam, το Steam πρέπει να κλείσει για λίγο όσο ενημερώνεται η βιβλιοθήκη του.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Προσθέτει Roblox και Voidstrap στη βιβλιοθήκη Steam σας με έργα τέχνης, ώστε να ανοίγουν από τη λειτουργία παιχνιδιού στο SteamOS και στο Steam Deck.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Η πρόσβαση προσβασιμότητας είναι έτοιμη. Το Snap Tap αλλάζει μόνο τα ζευγαρωμένα πλήκτρα ενώ το Roblox είναι εστιασμένο.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Ενεργοποιήστε το Voidstrap στις Ρυθμίσεις συστήματος, Απόρρητο και ασφάλεια, Προσβασιμότητα. Επιστρέψτε εδώ και ενεργοποιήστε το Snap Tap αφού παραχωρήσετε πρόσβαση.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Παραχωρήστε πρόσβαση μία φορά, ώστε το Snap Tap να μπορεί να καταλάβει το πληκτρολόγιο ενώ το Roblox είναι εστιασμένο.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Νίκες τελευταίου κλειδιού (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Ουδέτερο, και τα δύο πλήκτρα ακυρώνουν</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Το πρώτο κλειδί κερδίζει πάντα</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Καταργήστε το όριο των 240 FPS. Μη διαθέσιμο ενώ είναι ενεργοποιημένη η Δημιουργία πλαισίων.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Διπλή Κίνηση</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Ρυθμίσεις εξομοίωσης ελεγκτή</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Αντικαθιστά την είσοδο πληκτρολογίου WASD με ένα εικονικό αναλογικό μοχλό Xbox 360 ή DualShock 4. Τα άλλα πλήκτρα και το ποντίκι δεν επηρεάζονται. Το σύστημα αποδεσμεύεται αυτόματα όταν το Roblox δεν είναι εστιασμένο.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Ενεργοποίηση διπλής κίνησης</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>Το WASD εμποδίζεται να φτάσει στο Roblox και μετατρέπεται σε αναλογικό stick. Τα άλλα πλήκτρα και το ποντίκι περνούν κανονικά.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Τύπος ελεγκτή</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Ποιον τύπο ελεγκτή να προσομοιώσετε (Xbox 360 ή PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Ρυθμίσεις γωνίας</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Μπροστινή γωνία</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Κλίση εμπρός διαγωνίων (W+A, W+D). Κάτω = πιο πλάγια, ψηλότερα = πιο μπροστά.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Κλίση των προς τα πίσω διαγωνίων (S+A, S+D). Κάτω = πιο πλάγια, ψηλότερα = πιο πίσω.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Απόκριση &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Ευαισθησία</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Συνολική κλίμακα μεγέθους του εικονικού μοχλού.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Καμπύλη εισόδου</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Καμπύλη απόκρισης για αναλογική κίνηση. Γραμμική = απευθείας χαρτογράφηση, Εκθετική = πιο ακριβής σε χαμηλές ταχύτητες.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Λειτουργία SOCD</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Πώς επιλύονται τα αντίθετα πλήκτρα (W+S, A+D) όταν κρατούνται ταυτόχρονα.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Η τελευταία είσοδος κερδίζει</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Ακύρωση (Ουδέτερο)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Δεσμοί κλειδιών</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Αντιστοιχίστε τα πλήκτρα πληκτρολογίου στα κουμπιά του ελεγκτή. Κάντε κλικ σε ένα όνομα κλειδιού και, στη συνέχεια, πατήστε το επιθυμητό πλήκτρο για επανασύνδεση. Τα μη αντιστοιχισμένα κλειδιά αποκλείονται για την αποφυγή μικτών διενέξεων εισόδου.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Κάντε κλικ και πατήστε το πλήκτρο που θέλετε να δεσμεύσετε</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Αφαιρέστε αυτό το δέσιμο</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Προσθήκη δέσμευσης</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Επαναφορά δεσμεύσεων</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Δεσμοί ποντικιού και κύλισης</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Τα κουμπιά του ποντικιού και η κύλιση είναι αποκλεισμένα από το Roblox και αντιστοιχίζονται στα κουμπιά του ελεγκτή. Η κίνηση του ποντικιού οδηγεί το σωστό αναλογικό μοχλό για κάμερα. Η κύλιση ενεργοποιεί έναν σύντομο παλμό 50ms.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Αριστερό κλικ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Κάντε δεξί κλικ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Μεσαίο κλικ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Πίσω)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Εμπρός)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Κύλιση προς τα επάνω</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Κάντε κύλιση προς τα κάτω</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Ευαισθησία ποντικιού</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Πόση κίνηση του ποντικιού μεταφράζεται σε εκτροπή του δεξιού ραβδιού. Υψηλότερο = ταχύτερη κάμερα.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Επαναφορά στις προεπιλογές</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Επαναφέρετε όλες τις ρυθμίσεις Double Movement στις εργοστασιακές προεπιλογές</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Αποθήκευση &amp; Κλείσιμο</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Αποθηκεύστε τις ρυθμίσεις και κλείστε αυτό το παράθυρο</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Επεξεργασία...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Ισορροπημένο, Προτεινόμενο</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Εκτέλεση</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Ποιότητα</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Προεπιλογή Roblox</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Κεκρυμμένος</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Τετράγωνα</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Επίπεδα</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Ρυθμισμένοι κυματισμοί</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Λείος</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Παγωμένος</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Προσαρμοσμένο κινούμενο σχέδιο</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Μικρό</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Κανονικός</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Μεγάλο</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Αυτόματο</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Χαμηλότερο)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (Υψηλότερο)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Ανεση</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Εντονος</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Protanopia (κόκκινο/πράσινο)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Δευτερονωπία (κόκκινο/πράσινο)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Τριτανοπία (μπλε/κίτρινο)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Οι περισσότεροι παίκτες</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Λιγότεροι παίκτες</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Χαμηλότερο ping</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Πάντα</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Κλασσικός</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Γραμμικός</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Ακτινικός</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Πληκτρολογήστε ή επικολλήστε εδώ σημαίες σε μορφή JSON...
+Παράδειγμα:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

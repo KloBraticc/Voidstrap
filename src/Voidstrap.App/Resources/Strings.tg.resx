@@ -10722,4 +10722,418 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>Бемаҳдуд</value>
   </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Муҳаррики баландсифати Voidstrap (талафоти сифр)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>Муҳаррики баландсифатро фаъол созед</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>Қувваи бештари CPU, мизбони RAM, VRAM ва кэши диски шейдерро истифода мебарад, то тоқҳоро нест кунад ва суръати чаҳорчӯбаро бо сифр талафоти сифати визуалӣ ба ҳадди аксар расонад.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>Қувваи система ва афзоиши афзалият</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Ҳангоми кор кардани Mocktail профили қувваи Linux-ро ба иҷроиш иваз мекунад, профили аслии шуморо ҳангоми баромадан барқарор мекунад, GameMode-ро фаъол мекунад ва афзалияти CPU ва I/O-ро баланд мекунад.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache ва Driver Boost</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>Кэши доимии shader 2 GB-ро нигоҳ медорад ва имкон медиҳад, ки оптимизатсияи риштаи NVIDIA, Китобхонаи қубури графикии AMD RADV ва риштаи ирсоли Mesa Vulkan.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>Пашингии чаҳорчӯбаи таъхири паст</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>Буферкунии сегонаи паёмдони почтаро бидуни таваққуфгоҳи VSync истифода мебарад ва навбатдории чаҳорчӯбаи қаблан пешниҳодшудаи NVIDIA-ро то 1 кадр маҳдуд мекунад.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux сессия ва намоиш</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>Префикси фармони ихтиёрӣ ба монанди mangohud ё gamemoderun ҳангоми оғозёбӣ дар пеши Mocktail ҷойгир карда мешавад.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>Нур</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>Миёна</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>Қавӣ</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>Компютер (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>Мобилӣ (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Консол (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>Фавран</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Мизоҷи Android Roblox-ро дар Linux x86_64 ва ARM64 тавассути Mocktail иҷро мекунад</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap ба ин макон насб карда натавонист.
+
+{0}
+
+Папкаи дигарро интихоб кунед ва бори дигар кӯшиш кунед.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Насб кардани Mocktail</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Насб кардани Sober</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail насб карда нашуд</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail насб карда нашуд: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary насб карда нашуд</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary насб карда нашуд: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober насб карда нашуд: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>Насб кунед</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>Насб кардан</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>Хориҷ кардан</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>Ҳоло зеркашӣ кунед</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>Зеркашӣ кардан</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>Боргиришуда</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Санҷиши Sober...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Санҷиши Roblox...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Насб кардани Sober, ин метавонад чанд дақиқа тӯл кашад...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober насб карда нашуд</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>XP1X ҳанӯз насб нашудааст. Ҳоло зеркашӣ кунед Sober ва сипас Roblox -ро насб мекунад</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} бор карда шудааст ва барои бозӣ омода аст</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox ҳанӯз дар дохили Sober зеркашӣ нашудааст. Он ҳангоми оғози аввалини шумо зеркашӣ мешавад ё ҳоло зеркашӣ кунед</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Кушодани Sober барои зеркашии Roblox</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox зеркаширо ба охир нарасонд. Насбкуниро дар равзанаи Sober анҷом диҳед ва аз нав кӯшиш кунед</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober муайян карда нашуд: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober ва тамоми маълумоти онро нест кунед? Roblox-ро дубора зеркашӣ кардан лозим аст.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Хориҷ кардани XP0X...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>XP0X хориҷ карда шуд.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>XP0X хориҷ карда нашуд</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>Барои илова кардани Roblox ва Voidstrap ба китобхонаи Steam-и худ ба Реҷаи Мизи корӣ гузаред, Steam ҳангоми навсозӣ кардани китобхонаи он бояд як лаҳза баста шавад.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>Roblox ва Voidstrap-ро ба китобхонаи Steam-и худ бо асарҳои санъат илова мекунад, то онҳо аз Ҳолати бозӣ дар SteamOS ва Steam Deck кушода шаванд.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>Дастрасии дастрасӣ омода аст. Snap Tap танҳо калидҳои ҷуфтшударо ҳангоми тамаркузи Roblox тағир медиҳад.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>Voidstrap-ро дар Танзимоти система, Махфият ва Амният, Дастрасӣ фаъол созед. Ба ин ҷо баргардед ва пас аз додани дастрасӣ Snap Tap -ро фаъол созед.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Дастрасиро як маротиба диҳед, то Snap Tap тавонад клавиатураро дар ҳоле, ки Roblox тамаркуз мекунад, ба даст орад.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>Бурдҳои охирини калид (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>Нейтрал, ҳарду калидҳо бекор мекунанд</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>Калиди дар аввал номбаршуда ҳамеша ғолиб меояд</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>Маҳдудияти 240 FPS-ро хориҷ кунед. Дар ҳоле ки тавлиди чаҳорчӯба фаъол аст, дастрас нест.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>Ҳаракати дукарата</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>Танзимоти эмуляцияи контроллер</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>Вуруди клавиатураи WASD-ро бо чӯби аналогии Xbox 360 ё DualShock 4 виртуалӣ иваз мекунад. Дигар калидҳо ва муш бетаъсир нестанд. Вақте ки Roblox мутамарказ нест, система ба таври худкор хомӯш мешавад.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>Ҳаракати дукаратаро фаъол созед</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD аз расидан ба Roblox баста шуда, ба чӯби аналогӣ табдил дода мешавад. Калидҳои дигар ва муш ба таври муқаррарӣ мегузаранд.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>Навъи назораткунанда</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>Кадом навъи контроллер барои тақлид кардан (Xbox 360 ё PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>Танзимоти кунҷ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>Кунҷи пеш</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>Аниқии диагоналҳои пеш (W+A, W+D). Поён = бештар паҳлӯ, баландтар = бештар ба пеш.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Angle Strafe</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>Нирӯи диагоналҳои ақиб (S+A, S+D). Поён = бештар паҳлӯ, баландтар = бештар ақиб.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>Ҷавоб ва XP0X</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>Ҳассосият</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>Миқёси умумии чӯби виртуалӣ.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>Каҷи вуруд</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>Каҷи вокуниш ба ҳаракати аналогӣ. Хатӣ = харитасозии мустақим, Экспоненсиалӣ = дақиқтар дар суръати паст.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>Реҷаи XP0X</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>Чӣ тавр калидҳои муқобил (W+S, A+D) ҳангоми дар як вақт нигоҳ доштан ҳал мешаванд.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>Вуруди охирин бурд мекунад</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>Бекор (бетараф)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Афзалияти боло</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>Пайвастҳои калидӣ</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>Харитаи калидҳои клавиатура ба тугмаҳои контроллер. Номи калидро клик кунед ва барои дубора пайваст кардан тугмаи дилхоҳро пахш кунед. Калидҳои хаританашуда барои пешгирӣ кардани ихтилофоти воридоти омехта баста мешаванд.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>Клик кунед ва тугмаеро пахш кунед, ки мехоҳед пайваст кунед</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>Ин бастаро хориҷ кунед</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ Иловаи ҳатмӣ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>Барқарорсозии пайвандҳо</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>Пайвасткунии муш ва паймоиш</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>Тугмаҳои муш ва паймоиш аз Roblox баста шудаанд ва ба тугмаҳои контроллер харита карда мешаванд. Ҳаракати муш чӯби аналогии дурустро барои камера меронад. Паймоиш набзи кӯтоҳи 50ms-ро ба вуҷуд меорад.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>Клики чап</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>Тугмаи ростро пахш кунед</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>Клики миёна</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (Бозгашт)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (Ба пеш)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>Ба боло ҳаракат кунед</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>Ба поён ҳаракат кунед</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>Ҳассосияти муш</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>Чӣ қадар ҳаракати муш ба каҷкунии чӯби рост табдил меёбад. Баландтар = камераи тезтар.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>Баргардонед ба пешфарзҳо</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>Ҳама танзимоти ҳаракати дукаратаро ба пешфарзҳои завод баргардонед</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>Захира &amp; Пӯшед</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>Танзимотҳоро захира кунед ва ин тирезаро пӯшед</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>Коркард...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox XP0X</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>Мувозинат, тавсия дода мешавад</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>Намоиш</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>Сифат</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox пешфарз</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>Пинҳон</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>Майдонҳо</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>Ҳамвор</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>Мавҷҳои танзимшуда</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>Ҳамвор</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>Яхшуда</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Мушкилот</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Аниматсияи фармоишӣ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>Хурд</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>Муқаррарӣ</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>Калон</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>Автоматӣ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (Пасттарин)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (баландтарин)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>Бароҳат</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>Бошиддат</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>Протанопия (сурх/сабз)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Дейтеранопия (сурх/сабз)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Тританопия (кабуд/зард)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>Аксари бозигарон</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>Камтарин бозигарон</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>Пинги пасттарин</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>Ҳама чиз</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>Классик</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Хатӣ</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Радиалӣ</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>Парчамҳоро дар формати JSON дар ин ҷо нависед ё часбонед...
+Мисол:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
+  </data>
 </root>

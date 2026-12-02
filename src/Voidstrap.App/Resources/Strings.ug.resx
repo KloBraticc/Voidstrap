@@ -3804,7 +3804,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>كۆرسىتىش ھالىتى</value>
   </data>
   <data name="Ui.FastFlags.AdvancedFFlags" xml:space="preserve">
-    <value>Advanced FFlags</value>
+    <value>ئىلغار FFlags</value>
   </data>
   <data name="Ui.FastFlags.SwapRobloxTexturesForParticlesStuds" xml:space="preserve">
     <value>زەررىچىلەر ، ستۇدېنتلار ، يەر شەكلى ۋە سۇ ئۈچۈن Roblox توقۇلمىلىرىنى ئالماشتۇرۇڭ.</value>
@@ -10721,5 +10721,417 @@ Uptime: {1}
   </data>
   <data name="Menu.Mocktail.Choice.Unlimited" xml:space="preserve">
     <value>چەكلىمىسىز</value>
+  </data>
+  <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
+    <value>Voidstrap يۇقىرى ئىقتىدارلىق ماتور (نۆل سۈپەت يوقىتىش)</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
+    <value>يۇقىرى ئىقتىدارلىق ماتورنى قوزغىتىڭ</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
+    <value>تېخىمۇ كۆپ CPU قۇۋۋىتى ، باش ئاپپارات RAM ، VRAM ۋە سايە دىسكا ساقلىغۇچ ئىشلىتىپ ، تۇراقسىزلىقنى يوقىتىپ ، كۆرۈش سۈپىتىنى تۆۋەنلىتىش بىلەن رامكا نىسبىتىنى ئەڭ يۇقىرى چەككە يەتكۈزىدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
+    <value>سىستېما كۈچى ۋە مۇھىملىقى يۇقىرى كۆتۈرۈلدى</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
+    <value>Mocktail ئىجرا بولغاندا Linux قۇۋۋەت ئارخىپىنى ئىقتىدارغا ئالماشتۇرىدۇ ، چىقىشتىكى ئەسلى ئارخىپىڭىزنى ئەسلىگە كەلتۈرىدۇ ، GameMode نى قوزغىتىدۇ ۋە CPU ۋە I/O ئەۋزەللىكىنى ئۆستۈرىدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
+    <value>GPU Shader Cache ۋە قوزغاتقۇچ كۈچەيتىلگەن</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
+    <value>ئىزچىل داۋاملاشقان 2 GB سايە ساقلىغۇچنى ساقلاپ ، NVIDIA تېمىنى ئەلالاشتۇرۇش ، AMD RADV گرافىك تۇرۇبا كۇتۇپخانىسى ۋە Mesa Vulkan تېما يوللايدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
+    <value>تۆۋەن كەڭ بەلۋاغ رامكىسى</value>
+  </data>
+  <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
+    <value>VSync يايمىسىز خەت ساندۇقى ئۈچ خىل بۇففېرنى ئىشلىتىدۇ ھەمدە NVIDIA ئالدىن بېرىلگەن رامكا ئۆچرەتلىرىنى 1 رامكا بىلەن چەكلەيدۇ.</value>
+  </data>
+  <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
+    <value>Voidstrap Linux يىغىن ۋە كۆرسىتىش</value>
+  </data>
+  <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
+    <value>قوزغالغاندا mangohud ياكى gamemoderun غا ئوخشاش ئىختىيارى بۇيرۇق ئالدى قوشۇلغۇچىسى.</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
+    <value>نۇر</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Medium" xml:space="preserve">
+    <value>ئوتتۇراھال</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Strong" xml:space="preserve">
+    <value>كۈچلۈك</value>
+  </data>
+  <data name="Menu.Mocktail.Sharpness.Maximum" xml:space="preserve">
+    <value>ئەڭ چوڭ</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
+    <value>PC (Windows 11)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
+    <value>كۆچمە (Pixel 7)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
+    <value>Console (PS5)</value>
+  </data>
+  <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
+    <value>دەرھال</value>
+  </data>
+  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
+    <value>Android Roblox خېرىدارنى Linux x86_64 ۋە ARM64 ئارقىلىق Mocktail ئارقىلىق ئىجرا قىلىدۇ</value>
+  </data>
+  <data name="Installer.Install.LocationFailed" xml:space="preserve">
+    <value>Voidstrap بۇ ئورۇنغا قاچىلاشنى تاماملىيالمىدى.{0}
+
+باشقا ھۆججەت قىسقۇچنى تاللاڭ ۋە قايتا سىناڭ.</value>
+  </data>
+  <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
+    <value>Mocktail نى قاچىلاش</value>
+  </data>
+  <data name="Installer.Linux.InstallingSober" xml:space="preserve">
+    <value>Sober نى قاچىلاش</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
+    <value>Mocktail نى قاچىلىغىلى بولمىدى</value>
+  </data>
+  <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
+    <value>Mocktail نى قاچىلىغىلى بولمىدى: {0}</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
+    <value>Rosemary نى قاچىلىغىلى بولمىدى</value>
+  </data>
+  <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
+    <value>Rosemary نى قاچىلىغىلى بولمىدى: {0}</value>
+  </data>
+  <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
+    <value>Sober نى قاچىلىغىلى بولمىدى: {0}</value>
+  </data>
+  <data name="Menu.Sober.Action.Install" xml:space="preserve">
+    <value>قاچىلاش</value>
+  </data>
+  <data name="Menu.Sober.Action.Installing" xml:space="preserve">
+    <value>قاچىلاش</value>
+  </data>
+  <data name="Menu.Sober.Action.Uninstall" xml:space="preserve">
+    <value>ئۆچۈرۈۋېتىڭ</value>
+  </data>
+  <data name="Menu.Sober.Action.Removing" xml:space="preserve">
+    <value>ئۆچۈرۈش</value>
+  </data>
+  <data name="Menu.Sober.Action.DownloadNow" xml:space="preserve">
+    <value>ھازىر چۈشۈرۈڭ</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloading" xml:space="preserve">
+    <value>چۈشۈرۈش</value>
+  </data>
+  <data name="Menu.Sober.Action.Downloaded" xml:space="preserve">
+    <value>چۈشۈرۈلدى</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
+    <value>Sober نى تەكشۈرۈش ...</value>
+  </data>
+  <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
+    <value>Roblox نى تەكشۈرۈش ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
+    <value>Sober نى قاچىلاشقا بىر قانچە مىنۇت ۋاقىت كېتىدۇ ...</value>
+  </data>
+  <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
+    <value>Sober نى قاچىلىغىلى بولمىدى</value>
+  </data>
+  <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
+    <value>Sober تېخى ئورنىتىلمىدى. ھازىر چۈشۈرۈڭ Sober نى ، ئاندىن Roblox نى قاچىلاڭ</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
+    <value>Roblox {0} چۈشۈرۈلۈپ ئويناشقا تەييار</value>
+  </data>
+  <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
+    <value>Roblox تېخى Sober نىڭ ئىچىدە چۈشۈرۈلمىدى. ئۇ تۇنجى قويۇپ بەرگەندە چۈشۈرىدۇ ياكى ھازىر چۈشۈرۈڭ</value>
+  </data>
+  <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
+    <value>Sober نى چۈشۈرۈش ئۈچۈن Sober نى ئېچىڭ</value>
+  </data>
+  <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
+    <value>Roblox چۈشۈرۈشنى تاماملىمىدى. Sober كۆزنىكىدە تەڭشەشنى تاماملاڭ ، ئاندىن قايتا سىناڭ</value>
+  </data>
+  <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
+    <value>Sober نى بايقىيالمىدى: {0}</value>
+  </data>
+  <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
+    <value>Sober ۋە ئۇنىڭ بارلىق سانلىق مەلۇماتلىرىنى ئۆچۈرەمسىز؟ Roblox نى قايتا چۈشۈرۈش كېرەك.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
+    <value>Sober نى ئېلىۋېتىش ...</value>
+  </data>
+  <data name="Menu.Sober.Status.Removed" xml:space="preserve">
+    <value>Sober ئۆچۈرۈلدى.</value>
+  </data>
+  <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
+    <value>Sober نى ئۆچۈرگىلى بولمايدۇ</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
+    <value>ئۈستەل يۈزى ھالىتىگە ئالماشتۇرۇپ Roblox ۋە Voidstrap نى Steam كۈتۈپخانىڭىزغا قوشۇڭ ، Steam كۈتۈپخانىسى يېڭىلانغان ۋاقىتتا بىر ئاز تاقىلىشى كېرەك.</value>
+  </data>
+  <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
+    <value>سەنئەت ئەسەرلىرى بىلەن Steam كۈتۈپخانىڭىزغا Roblox ۋە Voidstrap قوشىدۇ ، شۇڭا ئۇلار SteamOS ۋە Steam Deck دىكى ئويۇن ھالىتىدىن ئېچىلىدۇ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
+    <value>زىيارەت قىلىش ئىقتىدارى تەييار. Snap Tap پەقەت Roblox فوكۇسلانغان ۋاقىتتا جۈپ كۇنۇپكىلارنىلا ئۆزگەرتىدۇ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
+    <value>سىستېما تەڭشىكى ، مەخپىيەتلىك ۋە بىخەتەرلىك ، قولايلىقلىقىدا Voidstrap نى قوزغىتىڭ. بۇ يەرگە قايتىپ ، ئىجازەت بەرگەندىن كېيىن Snap Tap نى قوزغىتىڭ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
+    <value>{0}. Roblox فوكۇسلانغان ۋاقىتتا Snap Tap كۇنۇپكا تاختىسىنى ئىگىلىيەلەيدۇ.</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.LastKeyWins" xml:space="preserve">
+    <value>ئاخىرقى ئاچقۇچ يەڭدى (Snap Tap)</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.Neutral" xml:space="preserve">
+    <value>نېيترال ، ھەر ئىككى كۇنۇپكا بىكار قىلىنىدۇ</value>
+  </data>
+  <data name="Ui.Integrations.SnapTapMode.FirstKeyWins" xml:space="preserve">
+    <value>بىرىنچى تىزىملىكتىكى ئاچقۇچ ھەمىشە غەلىبە قىلىدۇ</value>
+  </data>
+  <data name="Ui.Integrations.UncapFps.Description" xml:space="preserve">
+    <value>240 FPS چەكلىمىسىنى چىقىرىۋېتىڭ. Frame Generation قوزغىتىلغان ۋاقىتتا ئىشلەتكىلى بولمايدۇ.</value>
+  </data>
+  <data name="DoubleMovement.Title" xml:space="preserve">
+    <value>قوش ھەرىكەت</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation" xml:space="preserve">
+    <value>كونتروللىغۇچ تەقلىد تەڭشىكى</value>
+  </data>
+  <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
+    <value>WASD كۇنۇپكا تاختىسىنى مەۋھۇم Xbox 360 ياكى DualShock 4 ئوخشىتىش تاياقچىسى بىلەن ئالماشتۇرىدۇ. باشقا كۇنۇپكىلار ۋە چاشقىنەكلەر تەسىرگە ئۇچرىمايدۇ. Roblox فوكۇسلانمىغاندا سىستېما ئاپتوماتىك چېكىنىدۇ.</value>
+  </data>
+  <data name="DoubleMovement.Enable.Title" xml:space="preserve">
+    <value>قوش ھەرىكەتنى قوزغىتىڭ</value>
+  </data>
+  <data name="DoubleMovement.Enable.Description" xml:space="preserve">
+    <value>WASD Roblox غا يېتىشتىن توسۇلۇپ ، ئوخشىتىش تاياقچىسىغا ئايلاندۇرۇلغان. باشقا كۇنۇپكىلار ۋە چاشقىنەك نورمال ئۆتىدۇ.</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
+    <value>كونتروللىغۇچ تىپى</value>
+  </data>
+  <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
+    <value>قايسى كونتروللىغۇچنى ئۈلگە قىلىش (Xbox 360 ياكى PlayStation 4).</value>
+  </data>
+  <data name="DoubleMovement.Section.Angles" xml:space="preserve">
+    <value>بۇلۇڭ تەڭشەكلىرى</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Title" xml:space="preserve">
+    <value>ئالدى بۇلۇڭ</value>
+  </data>
+  <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
+    <value>ئالدى دىئاگونالنىڭ تىكلىكى (W+A, W+D). تۆۋەن = تېخىمۇ كۆپ يان تەرەپ ، تېخىمۇ يۇقىرى = تېخىمۇ ئىلگىرى.</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
+    <value>Strafe Angle</value>
+  </data>
+  <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
+    <value>قالاق دىئاگوناللارنىڭ تىكلىكى (S+A, S+D). تۆۋەن = تېخىمۇ كۆپ يان تەرەپ ، تېخىمۇ يۇقىرى = تېخىمۇ ئارقىدا.</value>
+  </data>
+  <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
+    <value>جاۋاب &amp; SOCD</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
+    <value>سەزگۈرلۈك</value>
+  </data>
+  <data name="DoubleMovement.Sensitivity.Description" xml:space="preserve">
+    <value>مەۋھۇم تاياقنىڭ ئومۇمىي چوڭلۇقى.</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Title" xml:space="preserve">
+    <value>كىرگۈزۈش ئەگرى سىزىقى</value>
+  </data>
+  <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
+    <value>ئوخشىتىش ھەرىكىتىنىڭ ئىنكاس ئەگرى سىزىقى. سىزىقلىق = بىۋاسىتە خەرىتە ، Exponential = تۆۋەن سۈرئەتتە تېخىمۇ ئېنىق.</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
+    <value>SOCD ھالىتى</value>
+  </data>
+  <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
+    <value>بىرلا ۋاقىتتا تۇتقاندا قارشى كۇنۇپكىلار (W+S ، A+D) قانداق ھەل بولىدۇ.</value>
+  </data>
+  <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
+    <value>ئاخىرقى كىرگۈزۈش غەلىبە قىلىدۇ</value>
+  </data>
+  <data name="DoubleMovement.Socd.CancelNeutral" xml:space="preserve">
+    <value>بىكار قىلىش (بىتەرەپ)</value>
+  </data>
+  <data name="DoubleMovement.Socd.UpPriority" xml:space="preserve">
+    <value>Up Priority</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings" xml:space="preserve">
+    <value>ئاچقۇچلۇق باغلىنىش</value>
+  </data>
+  <data name="DoubleMovement.Section.KeyBindings.Description" xml:space="preserve">
+    <value>كونترول كۇنۇپكىلىرىنىڭ خەرىتە كۇنۇپكا تاختىسى. ئاچقۇچلۇق ئىسىمنى چېكىپ ئاندىن لازىملىق كۇنۇپكىنى بېسىڭ. ئارىلاشما كۇنۇپكىلار توسۇلۇپ ، ئارىلاشما كىرگۈزۈش توقۇنۇشىنىڭ ئالدىنى ئالىدۇ.</value>
+  </data>
+  <data name="DoubleMovement.CaptureKey.Tooltip" xml:space="preserve">
+    <value>ئاندىن چېكىپ ، باغلىماقچى بولغان كۇنۇپكىنى بېسىڭ</value>
+  </data>
+  <data name="DoubleMovement.RemoveBinding.Tooltip" xml:space="preserve">
+    <value>بۇ باغلىنىشنى ئۆچۈرۈڭ</value>
+  </data>
+  <data name="DoubleMovement.AddBinding" xml:space="preserve">
+    <value>+ باغلاشنى قوشۇڭ</value>
+  </data>
+  <data name="DoubleMovement.ResetBindings" xml:space="preserve">
+    <value>باغلىنىشنى ئەسلىگە كەلتۈرۈش</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
+    <value>مائۇس ۋە سىيرىلما باغلاش</value>
+  </data>
+  <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
+    <value>چاشقىنەك كۇنۇپكىسى ۋە سىيرىلىش Roblox دىن توسۇلۇپ ، كونتروللىغۇچ كۇنۇپكىسىغا سىزىلغان. چاشقىنەك ھەرىكىتى كامېرا ئۈچۈن توغرا ئوخشىتىش تاياقچىسى قوزغىتىدۇ. سىيرىلما قىسقا 50ms تومۇرنى قوزغىتىدۇ.</value>
+  </data>
+  <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
+    <value>سول چېكىڭ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.RightClick" xml:space="preserve">
+    <value>ئوڭ چېكىڭ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.MiddleClick" xml:space="preserve">
+    <value>ئوتتۇرا چېكىڭ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X1Back" xml:space="preserve">
+    <value>X1 (قايتىش)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.X2Forward" xml:space="preserve">
+    <value>X2 (ئالدىغا)</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollUp" xml:space="preserve">
+    <value>ئۆرلەڭ</value>
+  </data>
+  <data name="DoubleMovement.Mouse.ScrollDown" xml:space="preserve">
+    <value>ئاستىغا يۆتكەڭ</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Title" xml:space="preserve">
+    <value>چاشقاننىڭ سەزگۈرلۈكى</value>
+  </data>
+  <data name="DoubleMovement.MouseSensitivity.Description" xml:space="preserve">
+    <value>چاشقىنەكنىڭ ھەرىكىتى ئوڭ تاياقچە ئېغىشقا قانچىلىك تەرجىمە قىلىدۇ. يۇقىرى = تېز كامېرا.</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
+    <value>سۈكۈتتىكى ھالەتكە قايتىڭ</value>
+  </data>
+  <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
+    <value>بارلىق قوش ھەرىكەت تەڭشەكلىرىنى زاۋۇتنىڭ سۈكۈتتىكى ھالىتىگە قايتۇرۇڭ</value>
+  </data>
+  <data name="DoubleMovement.SaveClose" xml:space="preserve">
+    <value>ساقلاش ۋە تاقاش</value>
+  </data>
+  <data name="DoubleMovement.SaveClose.Tooltip" xml:space="preserve">
+    <value>تەڭشەكلەرنى ساقلاڭ ۋە بۇ كۆزنەكنى تاقاڭ</value>
+  </data>
+  <data name="DoubleMovement.Processing" xml:space="preserve">
+    <value>بىر تەرەپ قىلىش ...</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
+    <value>Roblox FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
+    <value>NVIDIA FFlags</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
+    <value>تەڭپۇڭلاشتۇرۇلغان ، تەۋسىيە قىلىنغان</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Performance" xml:space="preserve">
+    <value>ئىقتىدار</value>
+  </data>
+  <data name="Ui.FastFlags.Profile.Quality" xml:space="preserve">
+    <value>سۈپەت</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
+    <value>Roblox سۈكۈتتىكى</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
+    <value>يۇشۇرۇن</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Squares" xml:space="preserve">
+    <value>مەيدان</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Flat" xml:space="preserve">
+    <value>تەكشى</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.AdjustedRipples" xml:space="preserve">
+    <value>تەڭشەلگەن تەۋرىنىش</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Smooth" xml:space="preserve">
+    <value>سىلىق</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Frozen" xml:space="preserve">
+    <value>توڭلىتىلغان</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.Glitchy" xml:space="preserve">
+    <value>Glitchy</value>
+  </data>
+  <data name="Ui.FastFlags.Texture.CustomAnimation" xml:space="preserve">
+    <value>Custom animation</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Small" xml:space="preserve">
+    <value>كىچىك</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Normal" xml:space="preserve">
+    <value>نورمال</value>
+  </data>
+  <data name="Ui.Gbs.TextSize.Large" xml:space="preserve">
+    <value>چوڭ</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Automatic" xml:space="preserve">
+    <value>ئاپتوماتىك</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Lowest" xml:space="preserve">
+    <value>1 (ئەڭ تۆۋەن)</value>
+  </data>
+  <data name="Ui.Gbs.Quality.Highest" xml:space="preserve">
+    <value>10 (ئەڭ يۇقىرى)</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Comfort" xml:space="preserve">
+    <value>راھەت</value>
+  </data>
+  <data name="Ui.Gbs.VrComfort.Intense" xml:space="preserve">
+    <value>كەسكىن</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Protanopia" xml:space="preserve">
+    <value>پروتانوپىيە (قىزىل / يېشىل)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Deuteranopia" xml:space="preserve">
+    <value>Deuteranopia (قىزىل / يېشىل)</value>
+  </data>
+  <data name="Ui.Mods.ColorBlindness.Tritanopia" xml:space="preserve">
+    <value>Tritanopia (كۆك / سېرىق)</value>
+  </data>
+  <data name="Ui.Session.Sort.MostPlayers" xml:space="preserve">
+    <value>كۆپىنچە توپچىلار</value>
+  </data>
+  <data name="Ui.Session.Sort.FewestPlayers" xml:space="preserve">
+    <value>ئەڭ ئاز توپچىلار</value>
+  </data>
+  <data name="Ui.Session.Sort.LowestPing" xml:space="preserve">
+    <value>ئەڭ تۆۋەن پىڭ</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
+    <value>ھەممە نەرسە</value>
+  </data>
+  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
+    <value>كلاسسىك</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="Ui.CustomTheme.Gradient.Radial" xml:space="preserve">
+    <value>Radial</value>
+  </data>
+  <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
+    <value>بۇ يەرگە بايراقنى JSON شەكلىدە كىرگۈزۈڭ ياكى چاپلاڭ ...
+مىسال:
+{
+  "FFlagDebugDisplayFPS": "True",
+  "DFIntTaskSchedulerTargetFps": "120"
+}</value>
   </data>
 </root>

@@ -66,8 +66,8 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
 
     public string SteamShortcutDescription =>
         Voidstrap.Platform.Linux.LinuxSteamOS.Current.IsGameMode
-            ? "Switch to Desktop Mode to add Roblox and Voidstrap to your Steam library, Steam has to close for a moment while its library is updated."
-            : "Adds Roblox and Voidstrap to your Steam library with artwork, so they open from Game Mode on SteamOS and the Steam Deck.";
+            ? Strings.Ui_Integrations_SteamShortcut_GameModeDescription
+            : Strings.Ui_Integrations_SteamShortcut_DesktopDescription;
 
     private Voidstrap.Platform.Linux.LinuxInputAccessState _snapTapAccess = Voidstrap.Platform.Linux.LinuxInputAccessState.Ready;
 
@@ -82,10 +82,11 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     public string SnapTapAccessDescription =>
         Voidstrap.Utility.Platform.IsMacOS
             ? Voidstrap.Platform.MacOS.MacOSInputAccess.IsGranted
-                ? "Accessibility access is ready. Snap Tap only changes paired keys while Roblox is focused."
-                : "Enable Voidstrap in System Settings, Privacy & Security, Accessibility. Return here and enable Snap Tap after granting access."
-            : Voidstrap.KeyRouting.LinuxSnapTap.DescribeAccess(_snapTapAccess)
-                + ". Grant access once so Snap Tap can take over the keyboard while Sober is focused.";
+                ? Strings.Ui_Integrations_SnapTapAccess_MacGranted
+                : Strings.Ui_Integrations_SnapTapAccess_MacDenied
+            : string.Format(
+                Strings.Ui_Integrations_SnapTapAccess_LinuxHint,
+                Voidstrap.KeyRouting.LinuxSnapTap.DescribeAccess(_snapTapAccess));
 
     private SoberViewModel? _sober;
     private VinegarViewModel? _vinegar;
@@ -360,7 +361,12 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     }
 
     public IReadOnlyList<string> SnapTapModes { get; } =
-        new[] { "Last key wins (Snap Tap)", "Neutral, both keys cancel", "First listed key always wins" };
+        new[]
+        {
+            Strings.Ui_Integrations_SnapTapMode_LastKeyWins,
+            Strings.Ui_Integrations_SnapTapMode_Neutral,
+            Strings.Ui_Integrations_SnapTapMode_FirstKeyWins
+        };
 
     public int SnapTapMode
     {
@@ -714,7 +720,7 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     public string UncapFpsDescription =>
         Voidstrap.Utility.Platform.IsMacOS
             ? string.Format(Strings.Ui_Integrations_MacVirtualDisplay_Description, Voidstrap.Utility.MacVirtualDisplaySession.CurrentRefreshRate)
-            : "Remove the 240 FPS limit. Unavailable while Frame Generation is enabled.";
+            : Strings.Ui_Integrations_UncapFps_Description;
 
     public IReadOnlyList<int> MacVirtualDisplayRefreshRates { get; } = new[] { 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480 };
 
