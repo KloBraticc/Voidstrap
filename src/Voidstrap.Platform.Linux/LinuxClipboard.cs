@@ -168,9 +168,8 @@ public static class LinuxClipboard
 				CreateNoWindow = true,
 				RedirectStandardInput = true,
 				RedirectStandardOutput = false,
-				RedirectStandardError = true,
-				StandardInputEncoding = new UTF8Encoding(false),
-				StandardErrorEncoding = new UTF8Encoding(false)
+				RedirectStandardError = false,
+				StandardInputEncoding = new UTF8Encoding(false)
 			};
 
 			foreach (string argument in command.Arguments)
@@ -180,7 +179,6 @@ public static class LinuxClipboard
 			if (!process.Start())
 				return false;
 
-			Task<string> errorTask = process.StandardError.ReadToEndAsync();
 			process.StandardInput.Write(text);
 			process.StandardInput.Flush();
 			process.StandardInput.Close();
@@ -197,7 +195,6 @@ public static class LinuxClipboard
 				return false;
 			}
 
-			_ = errorTask.GetAwaiter().GetResult();
 			return process.ExitCode == 0;
 		}
 		catch (Exception)
@@ -248,14 +245,14 @@ public static class LinuxClipboard
 				return false;
 			}
 
-			_ = errorTask.GetAwaiter().GetResult();
+			_ = errorTask.Wait(250);
 
 			if (process.ExitCode is 126 or 127)
 				return false;
 
 			if (process.ExitCode == 0)
 			{
-				text = outputTask.GetAwaiter().GetResult();
+				text = outputTask.Wait(250) ? outputTask.Result : string.Empty;
 				return true;
 			}
 
