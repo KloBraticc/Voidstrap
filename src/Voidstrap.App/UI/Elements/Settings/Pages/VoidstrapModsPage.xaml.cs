@@ -1211,10 +1211,10 @@ public partial class VoidstrapModsPage : UiPage
             return;
         int vote = ModVotes.Get(target.ModId).Mine == target.Value ? 0 : target.Value;
         RefreshVoteButtons();
-        ModVoteWindow.Show(target.ModId, vote, (tally, error) => OnVoteFinished(target.ModId, tally, error));
+        ModVoteWindow.Show(target.ModId, vote, (tally, error) => OnVoteFinished(target.ModId, vote, tally, error));
     }
 
-    private void OnVoteFinished(string modId, ModVotes.Tally? tally, int error)
+    private void OnVoteFinished(string modId, int expectedVote, ModVotes.Tally? tally, int error)
     {
         const string LOG_IDENT = "VoidstrapModsPage::OnVoteFinished";
         App.Logger.WriteLine(LOG_IDENT, tally != null ? "Saved the vote on " + modId : error == 0 ? "The vote window for " + modId + " was closed" : error < 0 ? "Opened the vote for " + modId + " in the browser" : "The vote on " + modId + " failed with status " + error);
@@ -1227,7 +1227,7 @@ public partial class VoidstrapModsPage : UiPage
             RefreshVoteButtons();
         if (error < 0)
         {
-            _ = RefreshVotesLaterAsync();
+            ModVotes.WatchBrowserVote(modId, expectedVote);
             return;
         }
         if (error > 0)
@@ -1238,17 +1238,6 @@ public partial class VoidstrapModsPage : UiPage
                 MessageBoxImage.Warning
             );
     }
-
-    private static async Task RefreshVotesLaterAsync()
-    {
-        foreach (int seconds in VoteBrowserRefreshSeconds)
-        {
-            await Task.Delay(TimeSpan.FromSeconds(seconds));
-            await ModVotes.RefreshAsync(CancellationToken.None, true);
-        }
-    }
-
-    private static readonly int[] VoteBrowserRefreshSeconds = [15, 30, 60];
 
     private void LibraryView_Click(object sender, RoutedEventArgs e)
     {

@@ -7280,6 +7280,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     protected override void OnActivated(EventArgs e)
     {
         base.OnActivated(e);
+        Voidstrap.Integrations.Plugins.ModVotes.NotifyWindowActivated();
         if (_introFinished && Voidstrap.Utility.ModInstallLink.HasPending)
             OpenView(Voidstrap.UI.TaskbarJumpList.ModInstallView);
         UpdateButtonContent();

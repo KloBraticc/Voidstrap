@@ -16,7 +16,19 @@ internal static class ModVotes
 
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromMinutes(10);
 
+    private static readonly int[] BrowserVotePollSeconds = [3, 4, 5, 8, 12, 20, 30];
+
     private static DateTime _lastRefresh = DateTime.MinValue;
+
+    private static string? _browserVoteModId;
+
+    private static int _browserVoteExpected;
+
+    private static DateTime _browserVoteUntil = DateTime.MinValue;
+
+    private static DateTime _lastActivatedRefresh = DateTime.MinValue;
+
+    private static int _browserVoteGeneration;
 
     public static event Action? Changed;
 
@@ -58,7 +70,12 @@ internal static class ModVotes
         }
         try
         {
-            byte[] bytes = await Client.GetByteArrayAsync(App.ProjectWebsite + "/api/mod-votes", token).ConfigureAwait(false);
+            using HttpRequestMessage request = new(HttpMethod.Get, App.ProjectWebsite + "/api/mod-votes");
+            if (force)
+                request.Headers.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true };
+            using HttpResponseMessage response = await Client.SendAsync(request, token).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+            byte[] bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
             if (JsonNode.Parse(bytes) is not JsonObject root)
             {
                 MarkUnavailable();
@@ -144,7 +161,70 @@ internal static class ModVotes
     public static void Apply(string modId, Tally tally)
     {
         lock (Tallies)
+        {
             Tallies[modId] = tally;
+            if (string.Equals(_browserVoteModId, modId, StringComparison.Ordinal) && tally.Mine == _browserVoteExpected)
+                _browserVoteUntil = DateTime.MinValue;
+        }
         Changed?.Invoke();
+    }
+
+    public static void WatchBrowserVote(string modId, int expectedVote)
+    {
+        int generation;
+        lock (Tallies)
+        {
+            _browserVoteModId = modId;
+            _browserVoteExpected = Math.Clamp(expectedVote, -1, 1);
+            _browserVoteUntil = DateTime.UtcNow.AddMinutes(2);
+            generation = ++_browserVoteGeneration;
+        }
+        _ = PollBrowserVoteAsync(modId, Math.Clamp(expectedVote, -1, 1), generation);
+    }
+
+    public static void NotifyWindowActivated()
+    {
+        string? modId;
+        int expected;
+        lock (Tallies)
+        {
+            DateTime now = DateTime.UtcNow;
+            if (_browserVoteModId == null || now > _browserVoteUntil || now - _lastActivatedRefresh < TimeSpan.FromSeconds(1))
+                return;
+            _lastActivatedRefresh = now;
+            modId = _browserVoteModId;
+            expected = _browserVoteExpected;
+        }
+        _ = RefreshBrowserVoteOnceAsync(modId, expected);
+    }
+
+    private static async Task PollBrowserVoteAsync(string modId, int expectedVote, int generation)
+    {
+        foreach (int seconds in BrowserVotePollSeconds)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(seconds)).ConfigureAwait(false);
+            lock (Tallies)
+            {
+                if (generation != _browserVoteGeneration || DateTime.UtcNow > _browserVoteUntil)
+                    return;
+            }
+            if (await RefreshBrowserVoteOnceAsync(modId, expectedVote).ConfigureAwait(false))
+                return;
+        }
+    }
+
+    private static async Task<bool> RefreshBrowserVoteOnceAsync(string modId, int expectedVote)
+    {
+        await RefreshAsync(CancellationToken.None, true).ConfigureAwait(false);
+        lock (Tallies)
+        {
+            if (Tallies.TryGetValue(modId, out Tally? tally) && tally.Mine == expectedVote)
+            {
+                if (string.Equals(_browserVoteModId, modId, StringComparison.Ordinal))
+                    _browserVoteUntil = DateTime.MinValue;
+                return true;
+            }
+        }
+        return false;
     }
 }
