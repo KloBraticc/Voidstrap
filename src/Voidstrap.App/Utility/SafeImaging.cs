@@ -659,14 +659,17 @@ internal static class SafeImaging
     public static IReadOnlyList<(BitmapSource Frame, int DelayMilliseconds)> DecodeAnimationPortable(
         byte[]? bytes,
         int decodeWidth = 0,
-        CancellationToken token = default
+        CancellationToken token = default,
+        long maxDecodedBytes = 0
     )
     {
         if (bytes == null || bytes.Length == 0 || bytes.LongLength > MaxCompressedImageBytes)
             return [];
         try
         {
-            long budget = Platform.IsLinux ? MaxDecodedAnimationBytes / 4 : MaxDecodedAnimationBytes;
+            long budget = maxDecodedBytes > 0
+                ? maxDecodedBytes
+                : (Platform.IsLinux ? MaxDecodedAnimationBytes / 4 : MaxDecodedAnimationBytes);
             return DecodeAnimationFrames(bytes, decodeWidth, budget, token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)

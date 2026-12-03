@@ -20,11 +20,25 @@ internal static class IconFontLoader
             "FluentSystemIconsFilled",
             "FluentSystemIcons-Filled.ttf",
             "FluentSystemIcons-Filled",
-            Platform.IsMacOS || Platform.IsLinux
+            Platform.UsesPortableUi
                 ? "pack://application:,,,/Resources/Fonts/SymbolIcons/FluentSystemIcons-Filled.ttf"
                 : "pack://application:,,,/Wpf.Ui;component/Fonts/FluentSystemIcons-Filled.ttf"
         ),
     };
+
+    private static string FontDirectory()
+    {
+        if (!Platform.IsWindows && !Platform.IsMacOS)
+        {
+            string? xdgCache = Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+            string root = !string.IsNullOrWhiteSpace(xdgCache)
+                ? xdgCache
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache");
+            if (!string.IsNullOrWhiteSpace(root))
+                return Path.Combine(root, "voidstrap", "Fonts");
+        }
+        return Path.Combine(Path.GetTempPath(), "Voidstrap", "Fonts");
+    }
 
     public static void Install()
     {
@@ -36,7 +50,7 @@ internal static class IconFontLoader
         string directory;
         try
         {
-            directory = Path.Combine(Path.GetTempPath(), "Voidstrap", "Fonts");
+            directory = FontDirectory();
             Directory.CreateDirectory(directory);
         }
         catch (Exception ex)
@@ -140,7 +154,7 @@ internal static class IconFontLoader
     {
         try
         {
-            string directory = Path.Combine(Paths.Temp, "Fonts");
+            string directory = FontDirectory();
             if (!Directory.Exists(directory))
                 return null;
 

@@ -1,10 +1,14 @@
 using System;
+using System.Buffers.Binary;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Media;
@@ -26,11 +30,55 @@ internal static class MediaContentFilter
     private const string OnnxRuntimeHash = "e7eedec6a6f26dc39dc948276a75ef6d2bee3fff944d874ceed0bbd3b97bff40";
     private const string PortableOnnxRuntimeUrl =
         "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.4/microsoft.ml.onnxruntime.1.24.4.nupkg";
-    private static readonly HttpClient Http = VpnHttpClient.Create(TimeSpan.FromSeconds(60));
+    private const string IntelMacOnnxRuntimeUrl =
+        "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.23.2/microsoft.ml.onnxruntime.1.23.2.nupkg";
+    private static readonly HttpClient Http = VpnHttpClient.Create(TimeSpan.FromMinutes(3));
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static InferenceSession? _session;
     private static DateTime _retryAfter;
     private static bool _resolverRegistered;
+    private static int _prewarmRunning;
+
+    internal static bool IsReady => _session != null;
+
+    internal static void EnsurePrewarmed()
+    {
+        if (_session != null || string.IsNullOrEmpty(Paths.Cache) || OnnxRuntimeAsset() == null)
+            return;
+        string folder = Path.Combine(Paths.Cache, "MediaFilter");
+        string onnxDll = Path.Combine(folder, OnnxLibraryName);
+        string rishadeDll = Path.Combine(Paths.LocalAppData, "RiShade", "onnxruntime.dll");
+        string modelPath = Path.Combine(folder, "content.onnx");
+        if ((File.Exists(onnxDll) || (Platform.IsWindows && File.Exists(rishadeDll))) && File.Exists(modelPath))
+            return;
+        if (Interlocked.Exchange(ref _prewarmRunning, 1) != 0)
+            return;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Gate.WaitAsync().ConfigureAwait(false);
+                try
+                {
+                    if (_session == null && DateTime.UtcNow >= _retryAfter)
+                        await EnsureAssetsAsync().ConfigureAwait(false);
+                }
+                catch (Exception ex)
+                {
+                    _retryAfter = DateTime.UtcNow.AddSeconds(15);
+                    App.Logger?.WriteLine("MediaContentFilter", "Background content checker setup failed: " + ex.GetType().Name);
+                }
+                finally
+                {
+                    Gate.Release();
+                }
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _prewarmRunning, 0);
+            }
+        });
+    }
 
     internal static async Task<BitmapSource?> LoadCheckedIconAsync(string path)
     {
@@ -54,15 +102,28 @@ internal static class MediaContentFilter
             {
                 if (bytes.Length > MaxIconBytes)
                     return null;
-                using MemoryStream stream = new(bytes, false);
-                BitmapDecoder decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.IgnoreImageCache, BitmapCacheOption.OnLoad);
-                BitmapFrame[] frames = decoder.Frames.ToArray();
-                if (frames.Length == 0 || frames.Length > 64)
+                BitmapSource? shown;
+                if (Platform.IsWindows)
+                {
+                    using MemoryStream stream = new(bytes, false);
+                    BitmapDecoder decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.IgnoreImageCache, BitmapCacheOption.OnLoad);
+                    BitmapFrame[] frames = decoder.Frames.ToArray();
+                    if (frames.Length == 0 || frames.Length > 64)
+                        return null;
+                    BitmapFrame best = frames.OrderByDescending(frame => frame.PixelWidth).First();
+                    best.Freeze();
+                    shown = best;
+                }
+                else
+                {
+                    shown = SafeImaging.FromBytes(bytes);
+                    if (shown == null)
+                        return null;
+                    if (!shown.IsFrozen && shown.CanFreeze)
+                        shown.Freeze();
+                }
+                if (shown.PixelWidth <= 0 || shown.PixelHeight <= 0 || shown.PixelWidth > MaxIconPixels || shown.PixelHeight > MaxIconPixels)
                     return null;
-                BitmapFrame shown = frames.OrderByDescending(frame => frame.PixelWidth).First();
-                if (shown.PixelWidth > MaxIconPixels || shown.PixelHeight > MaxIconPixels)
-                    return null;
-                shown.Freeze();
                 string approval = ApprovalPath(bytes);
                 if (verifiedLibraryIcon)
                 {
@@ -75,7 +136,7 @@ internal static class MediaContentFilter
                         return null;
                     RememberApproval(approval);
                 }
-                return (BitmapSource?)shown;
+                return shown;
             }
             catch (Exception ex)
             {
@@ -84,8 +145,43 @@ internal static class MediaContentFilter
             }
         });
 
-    private static string ApprovalPath(byte[] bytes) =>
-        Path.Combine(Paths.Cache, "MediaFilter", "Approved-" + ModelHash[..12], Convert.ToHexString(SHA256.HashData(bytes)));
+    internal static bool TryIsApprovedCached(byte[] bytes, int frameWidth = 0, int frameHeight = 0)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(Paths.Cache))
+                return false;
+            return File.Exists(ApprovalPath(bytes, frameWidth, frameHeight));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    internal static void RememberApproval(byte[] bytes, int frameWidth = 0, int frameHeight = 0)
+    {
+        if (string.IsNullOrEmpty(Paths.Cache))
+            return;
+        RememberApproval(ApprovalPath(bytes, frameWidth, frameHeight));
+    }
+
+    private static string ApprovalPath(byte[] bytes, int frameWidth = 0, int frameHeight = 0)
+    {
+        byte[] hash;
+        if (frameWidth == 0 && frameHeight == 0)
+        {
+            hash = SHA256.HashData(bytes);
+        }
+        else
+        {
+            using IncrementalHash incremental = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            incremental.AppendData(bytes);
+            incremental.AppendData(Encoding.UTF8.GetBytes("\0" + frameWidth + "\0" + frameHeight));
+            hash = incremental.GetHashAndReset();
+        }
+        return Path.Combine(Paths.Cache, "MediaFilter", "Approved-" + ModelHash[..12], Convert.ToHexString(hash));
+    }
 
     private static void RememberApproval(string path)
     {
@@ -173,9 +269,8 @@ internal static class MediaContentFilter
         return Check(resized, 255) && (!transparent || Check(resized, 0));
     }
 
-    private static async Task InitializeAsync()
+    private static async Task<string> EnsureAssetsAsync()
     {
-        RegisterResolver();
         string folder = Path.Combine(Paths.Cache, "MediaFilter");
         Directory.CreateDirectory(folder);
         string onnxDll = Path.Combine(folder, OnnxLibraryName);
@@ -193,6 +288,13 @@ internal static class MediaContentFilter
             .ConfigureAwait(false);
         await EnsureNoticeAsync(folder, "MODEL_NOTICES.md", "265c7254d699ce034c215fb1c10d0e45a2b7fd5572b4f0786cff8af3bc1fc908")
             .ConfigureAwait(false);
+        return path;
+    }
+
+    private static async Task InitializeAsync()
+    {
+        RegisterResolver();
+        string path = await EnsureAssetsAsync().ConfigureAwait(false);
         using SessionOptions options = new() { IntraOpNumThreads = 2, InterOpNumThreads = 1 };
         _session = new InferenceSession(path, options);
     }
@@ -214,6 +316,11 @@ internal static class MediaContentFilter
                 PortableOnnxRuntimeUrl,
                 "runtimes/osx-arm64/native/libonnxruntime.dylib",
                 "0db33e160224e480c17932799d1dfaea59853b8e722b57bf61932c87e03586f0"
+            ),
+            (true, Architecture.X64) => (
+                IntelMacOnnxRuntimeUrl,
+                "runtimes/osx-x64/native/libonnxruntime.dylib",
+                "8c9c78de65ea3786f987c0d980e9c1b13a3a5fbc6b3e2965ba05b450e6e4c054"
             ),
             (false, Architecture.X64) => (
                 PortableOnnxRuntimeUrl,
@@ -252,9 +359,6 @@ internal static class MediaContentFilter
                         string local = Path.Combine(Paths.Cache, "MediaFilter", OnnxLibraryName);
                         if (File.Exists(local) && NativeLibrary.TryLoad(local, out IntPtr handle))
                             return handle;
-                        string rishade = Path.Combine(Paths.LocalAppData, "RiShade", "onnxruntime.dll");
-                        if (File.Exists(rishade) && NativeLibrary.TryLoad(rishade, out IntPtr rishadeHandle))
-                            return rishadeHandle;
                     }
                     return IntPtr.Zero;
                 }
@@ -267,7 +371,10 @@ internal static class MediaContentFilter
     {
         if (OnnxRuntimeAsset() is not { } asset)
             return;
+        if (await TryDownloadZipEntryRangeAsync(asset.Url, asset.Entry, asset.Hash, target).ConfigureAwait(false))
+            return;
         string tempZip = target + ".zip.tmp";
+        string tempDll = target + ".tmp";
         try
         {
             using (
@@ -283,7 +390,6 @@ internal static class MediaContentFilter
             ZipArchiveEntry? entry = zip.GetEntry(asset.Entry);
             if (entry != null)
             {
-                string tempDll = target + ".tmp";
                 entry.ExtractToFile(tempDll, true);
                 byte[] bytes = await File.ReadAllBytesAsync(tempDll).ConfigureAwait(false);
                 if (MatchesHash(bytes, asset.Hash))
@@ -292,12 +398,152 @@ internal static class MediaContentFilter
                     File.Delete(tempDll);
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine("MediaContentFilter", "The local content checker runtime could not be downloaded: " + ex.GetType().Name);
+        }
         finally
         {
             if (File.Exists(tempZip))
                 File.Delete(tempZip);
+            if (File.Exists(tempDll))
+                File.Delete(tempDll);
         }
+    }
+
+    private static async Task<bool> TryDownloadZipEntryRangeAsync(string url, string entryName, string expectedHash, string target)
+    {
+        string tempDll = target + ".tmp";
+        try
+        {
+            using HttpRequestMessage headRequest = new(HttpMethod.Head, url);
+            using HttpResponseMessage headResponse = await Http.SendAsync(headRequest, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+            if (!headResponse.IsSuccessStatusCode || headResponse.Content.Headers.ContentLength is not long totalLength || totalLength < 22)
+                return false;
+
+            long tailStart = Math.Max(0, totalLength - 65557);
+            byte[]? tail = await GetRangeAsync(url, tailStart, totalLength - 1).ConfigureAwait(false);
+            if (tail == null || tail.Length < 22)
+                return false;
+
+            int eocd = -1;
+            for (int i = tail.Length - 22; i >= 0; i--)
+            {
+                if (tail[i] == 0x50 && tail[i + 1] == 0x4b && tail[i + 2] == 0x05 && tail[i + 3] == 0x06)
+                {
+                    eocd = i;
+                    break;
+                }
+            }
+            if (eocd < 0)
+                return false;
+
+            uint cdSize = BinaryPrimitives.ReadUInt32LittleEndian(tail.AsSpan(eocd + 12, 4));
+            uint cdOffset = BinaryPrimitives.ReadUInt32LittleEndian(tail.AsSpan(eocd + 16, 4));
+            if (cdSize == 0 || cdSize == uint.MaxValue || cdOffset == uint.MaxValue || (long)cdOffset + cdSize > totalLength)
+                return false;
+
+            byte[]? centralDirectory = await GetRangeAsync(url, cdOffset, (long)cdOffset + cdSize - 1).ConfigureAwait(false);
+            if (centralDirectory == null || centralDirectory.Length != cdSize)
+                return false;
+
+            int pos = 0;
+            while (pos + 46 <= centralDirectory.Length)
+            {
+                if (
+                    centralDirectory[pos] != 0x50
+                    || centralDirectory[pos + 1] != 0x4b
+                    || centralDirectory[pos + 2] != 0x01
+                    || centralDirectory[pos + 3] != 0x02
+                )
+                    break;
+                ushort method = BinaryPrimitives.ReadUInt16LittleEndian(centralDirectory.AsSpan(pos + 10, 2));
+                uint compressedSize = BinaryPrimitives.ReadUInt32LittleEndian(centralDirectory.AsSpan(pos + 20, 4));
+                uint uncompressedSize = BinaryPrimitives.ReadUInt32LittleEndian(centralDirectory.AsSpan(pos + 24, 4));
+                ushort nameLength = BinaryPrimitives.ReadUInt16LittleEndian(centralDirectory.AsSpan(pos + 28, 2));
+                ushort extraLength = BinaryPrimitives.ReadUInt16LittleEndian(centralDirectory.AsSpan(pos + 30, 2));
+                ushort commentLength = BinaryPrimitives.ReadUInt16LittleEndian(centralDirectory.AsSpan(pos + 32, 2));
+                uint localOffset = BinaryPrimitives.ReadUInt32LittleEndian(centralDirectory.AsSpan(pos + 42, 4));
+                if (pos + 46 + nameLength > centralDirectory.Length)
+                    break;
+                string name = Encoding.UTF8.GetString(centralDirectory, pos + 46, nameLength);
+                pos += 46 + nameLength + extraLength + commentLength;
+                if (!string.Equals(name, entryName, StringComparison.Ordinal))
+                    continue;
+                if (
+                    method is not (0 or 8)
+                    || compressedSize == 0
+                    || compressedSize == uint.MaxValue
+                    || uncompressedSize == uint.MaxValue
+                    || localOffset == uint.MaxValue
+                    || uncompressedSize > 96 * 1024 * 1024
+                )
+                    return false;
+
+                long headerEnd = Math.Min(totalLength - 1, (long)localOffset + 29);
+                byte[]? localHeader = await GetRangeAsync(url, localOffset, headerEnd).ConfigureAwait(false);
+                if (
+                    localHeader == null
+                    || localHeader.Length < 30
+                    || localHeader[0] != 0x50
+                    || localHeader[1] != 0x4b
+                    || localHeader[2] != 0x03
+                    || localHeader[3] != 0x04
+                )
+                    return false;
+                ushort localNameLength = BinaryPrimitives.ReadUInt16LittleEndian(localHeader.AsSpan(26, 2));
+                ushort localExtraLength = BinaryPrimitives.ReadUInt16LittleEndian(localHeader.AsSpan(28, 2));
+                long dataOffset = (long)localOffset + 30 + localNameLength + localExtraLength;
+                if (dataOffset + compressedSize > totalLength)
+                    return false;
+
+                byte[]? compressed = await GetRangeAsync(url, dataOffset, dataOffset + compressedSize - 1).ConfigureAwait(false);
+                if (compressed == null || compressed.Length != compressedSize)
+                    return false;
+
+                byte[] extracted;
+                if (method == 0)
+                {
+                    extracted = compressed;
+                }
+                else
+                {
+                    using MemoryStream input = new(compressed, false);
+                    using DeflateStream deflate = new(input, CompressionMode.Decompress);
+                    using MemoryStream output = new((int)uncompressedSize);
+                    await deflate.CopyToAsync(output).ConfigureAwait(false);
+                    extracted = output.ToArray();
+                }
+
+                if (extracted.Length != uncompressedSize || !MatchesHash(extracted, expectedHash))
+                    return false;
+
+                await File.WriteAllBytesAsync(tempDll, extracted).ConfigureAwait(false);
+                File.Move(tempDll, target, true);
+                return true;
+            }
+            return false;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine("MediaContentFilter", "Range download fallback triggered: " + ex.GetType().Name);
+            return false;
+        }
+        finally
+        {
+            if (File.Exists(tempDll))
+                File.Delete(tempDll);
+        }
+    }
+
+    private static async Task<byte[]?> GetRangeAsync(string url, long from, long to)
+    {
+        using HttpRequestMessage request = new(HttpMethod.Get, url);
+        request.Headers.Range = new RangeHeaderValue(from, to);
+        using HttpResponseMessage response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+        if (response.StatusCode != HttpStatusCode.PartialContent)
+            return null;
+        return await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
     }
 
     private static async Task EnsureNoticeAsync(string folder, string name, string hash)

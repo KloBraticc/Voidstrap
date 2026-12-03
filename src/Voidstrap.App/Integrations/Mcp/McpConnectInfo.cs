@@ -33,6 +33,8 @@ public static class McpConnectInfo
 
     public static string ExecutablePath()
     {
+        if (!string.IsNullOrWhiteSpace(Paths.LaunchExecutable))
+            return Paths.LaunchExecutable;
         if (!string.IsNullOrWhiteSpace(Paths.Process))
             return Paths.Process;
         return Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, Voidstrap.Utility.Platform.IsWindows ? "Voidstrap.exe" : "Voidstrap");

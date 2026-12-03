@@ -73,6 +73,7 @@ public static class PluginCursor
             _hasUpHook = false;
             _hasEnterHook = false;
             _hasLeaveHook = false;
+            _hasScrollHook = false;
         }
     }
 

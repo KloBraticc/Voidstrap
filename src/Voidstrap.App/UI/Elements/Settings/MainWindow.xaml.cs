@@ -643,7 +643,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return 0;
     }
 
-    private void OpenView(string view)
+    internal void OpenView(string view)
     {
         if (_isClosed)
             return;

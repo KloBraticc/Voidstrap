@@ -22,10 +22,24 @@ internal static class ModVoteWindow
 #if CROSSPLAT
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
-            new MacVoteWindow(url, done) { Title = App.ProjectName, Width = WindowWidth, Height = WindowHeight, WindowStartupLocation = WindowStartupLocation.CenterScreen }.Show();
+            Window? owner = Application.Current?.MainWindow is { IsVisible: true } main ? main : null;
+            new MacVoteWindow(url, done)
+            {
+                Title = App.ProjectName,
+                Width = WindowWidth,
+                Height = WindowHeight,
+                ResizeMode = ResizeMode.NoResize,
+                Background = System.Windows.Media.Brushes.Black,
+                Owner = owner,
+                WindowStartupLocation = owner != null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen,
+            }.Show();
             return;
         }
-        if (NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.WebKit, out _) && NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _) && Voidstrap.UI.LinuxWebPanel.EnsureGtk())
+        if (
+            Voidstrap.UI.LinuxWebPanel.EnsureWebKit()
+            && NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _)
+            && Voidstrap.UI.LinuxWebPanel.EnsureGtk()
+        )
         {
             Directory.CreateDirectory(DataFolder);
             Voidstrap.UI.LinuxWebPanel.Post(() => LinuxVoteWindow.Open(url, done));
@@ -61,17 +75,23 @@ internal static class ModVoteWindow
         {
             _start = start;
             _done = done;
-            ContentRendered += OnRendered;
+            ContentRendered += OnHostReady;
+            LayoutUpdated += OnHostReady;
+            Activated += OnHostReady;
             SizeChanged += OnResized;
             Closed += OnClosed;
         }
 
-        private void OnRendered(object? sender, EventArgs e)
+        private void OnHostReady(object? sender, EventArgs e)
         {
-            const string LOG_IDENT = "ModVoteWindow::OnRendered";
+            if (_view != null || _finished)
+                return;
+            const string LOG_IDENT = "ModVoteWindow::OnHostReady";
             try
             {
                 nint native = Voidstrap.UI.MacWindowMode.ResolveNativeWindow(this);
+                if (native == 0)
+                    return;
                 _view = new Voidstrap.Platform.MacOS.MacOSWebView(native, "", "", [], 0, Decide, _start, new Guid("6d6f6476-6f74-6573-0000-000000000001"));
                 Place();
             }
@@ -107,7 +127,9 @@ internal static class ModVoteWindow
 
         private void OnClosed(object? sender, EventArgs e)
         {
-            ContentRendered -= OnRendered;
+            ContentRendered -= OnHostReady;
+            LayoutUpdated -= OnHostReady;
+            Activated -= OnHostReady;
             SizeChanged -= OnResized;
             Closed -= OnClosed;
             _view?.Dispose();
@@ -132,6 +154,7 @@ internal static class ModVoteWindow
             IntPtr settings = Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_get_settings(view);
             Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_enable_developer_extras(settings, false);
             Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_javascript_can_open_windows_automatically(settings, false);
+            Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_hardware_acceleration_policy(settings, 2);
             IntPtr window = Voidstrap.UI.LinuxWebKitInterop.gtk_window_new(0);
             bool finished = false;
             void Finish(ModVotes.Tally? tally, int error)
@@ -144,7 +167,12 @@ internal static class ModVoteWindow
             Voidstrap.UI.LinuxWebKitInterop.DecidePolicyHandler policy = (_, decision, type, _) =>
             {
                 if (type == 2)
-                    return false;
+                {
+                    if (Voidstrap.UI.LinuxWebKitInterop.webkit_response_policy_decision_is_mime_type_supported(decision))
+                        return false;
+                    Voidstrap.UI.LinuxWebKitInterop.webkit_policy_decision_ignore(decision);
+                    return true;
+                }
                 IntPtr action = Voidstrap.UI.LinuxWebKitInterop.webkit_navigation_policy_decision_get_navigation_action(decision);
                 IntPtr request = action == IntPtr.Zero ? IntPtr.Zero : Voidstrap.UI.LinuxWebKitInterop.webkit_navigation_action_get_request(action);
                 string uri = (request == IntPtr.Zero ? null : Marshal.PtrToStringUTF8(Voidstrap.UI.LinuxWebKitInterop.webkit_uri_request_get_uri(request))) ?? "";

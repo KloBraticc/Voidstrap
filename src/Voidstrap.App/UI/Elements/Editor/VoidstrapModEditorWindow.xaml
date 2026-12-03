@@ -151,7 +151,7 @@
           </ScrollViewer>
         </Border>
         <Border Grid.Row="1" Background="{DynamicResource VsDocumentBrush}">
-          <avalonedit:TextEditor x:Name="CodeEditor" controls:CodeEditorBehavior.Language=".tsx" Padding="4,0,0,0" Background="{DynamicResource VsDocumentBrush}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontFamily="JetBrains Mono, Cascadia Mono, Consolas" FontSize="13" ShowLineNumbers="True" LineNumbersForeground="{DynamicResource TextFillColorTertiaryBrush}" IsReadOnly="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+          <avalonedit:TextEditor x:Name="CodeEditor" controls:CodeEditorBehavior.Language=".tsx" Padding="4,0,0,0" Background="{DynamicResource VsDocumentBrush}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontFamily="JetBrains Mono, Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="13" ShowLineNumbers="True" LineNumbersForeground="{DynamicResource TextFillColorTertiaryBrush}" IsReadOnly="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
         </Border>
         <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
         <Grid x:Name="OutputPane" Grid.Row="3" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
@@ -160,7 +160,7 @@
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
           <TextBlock Style="{StaticResource VsPaneHeader}" Text="{resources:Loc Ui_VsEditor_Output}" />
-          <avalonedit:TextEditor x:Name="OutputBox" Grid.Row="1" IsReadOnly="True" Background="{DynamicResource VsDocumentBrush}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontFamily="JetBrains Mono, Cascadia Mono, Consolas" FontSize="12" Padding="6,2" WordWrap="True" VerticalScrollBarVisibility="Auto" />
+          <avalonedit:TextEditor x:Name="OutputBox" Grid.Row="1" IsReadOnly="True" Background="{DynamicResource VsDocumentBrush}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontFamily="JetBrains Mono, Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="12" Padding="6,2" WordWrap="True" VerticalScrollBarVisibility="Auto" />
         </Grid>
       </Grid>
       <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" />

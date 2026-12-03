@@ -10,9 +10,13 @@ namespace Voidstrap;
 
 internal static class Paths
 {
-    private static readonly StringComparison PathComparison = OperatingSystem.IsWindows()
+    internal static readonly StringComparison PathComparison = OperatingSystem.IsWindows()
         ? StringComparison.OrdinalIgnoreCase
         : StringComparison.Ordinal;
+
+    internal static readonly StringComparer PathComparer = OperatingSystem.IsWindows()
+        ? StringComparer.OrdinalIgnoreCase
+        : StringComparer.Ordinal;
 
     public static string Temp => Path.Combine(Path.GetTempPath(), "Voidstrap");
 

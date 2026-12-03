@@ -18,7 +18,7 @@
     <StackPanel Grid.Row="1" Margin="16,4,16,16">
       <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_VoidstrapMods_SignInSteps}" />
       <Border Margin="0,14,0,10" Padding="12" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
-        <TextBlock x:Name="CodeText" HorizontalAlignment="Center" FontFamily="Cascadia Mono, Consolas" FontSize="30" FontWeight="SemiBold" Text="........" />
+        <TextBlock x:Name="CodeText" HorizontalAlignment="Center" FontFamily="Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="30" FontWeight="SemiBold" Text="........" />
       </Border>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
         <ui:Button x:Name="OpenButton" Margin="0,0,8,0" Appearance="Primary" Icon="Open24" IsEnabled="False" Content="{resources:Loc Ui_VoidstrapMods_SignInOpen}" Click="Open_Click" />

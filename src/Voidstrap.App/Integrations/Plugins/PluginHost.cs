@@ -329,6 +329,8 @@ public static class PluginHost
                 _watcher.Dispose();
                 _watcher = null;
             }
+            _watcherRetryTimer?.Dispose();
+            _watcherRetryTimer = null;
             _reloadTimer?.Dispose();
             _reloadTimer = null;
             doomed = Loaded.ToList();
@@ -384,9 +386,13 @@ public static class PluginHost
             _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
     }
 
+    private static int _watcherErrors;
+    private static DateTime _lastWatcherErrorUtc;
+    private static Timer? _watcherRetryTimer;
+
     private static void OnPluginsRenamed(object sender, RenamedEventArgs e)
     {
-        if (!IsGenerated(e.FullPath) && !IsGenerated(e.OldFullPath))
+        if (!IsGenerated(e.FullPath) || !IsGenerated(e.OldFullPath))
             _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
     }
 
@@ -397,36 +403,58 @@ public static class PluginHost
             App.Logger.WriteLine(LogIdent, "The mods folder watch hit an error: " + Describe(e.GetException()));
             lock (Gate)
             {
-                if (_started)
+                if (!_started)
+                    return;
+                _watcher?.Dispose();
+                _watcher = null;
+                DateTime now = DateTime.UtcNow;
+                if (now - _lastWatcherErrorUtc > TimeSpan.FromMinutes(1))
+                    _watcherErrors = 0;
+                _lastWatcherErrorUtc = now;
+                _watcherErrors++;
+                if (_watcherErrors > 5)
                 {
-                    _watcher?.Dispose();
-                    _watcher = null;
-                    try
-                    {
-                        FileSystemWatcher replacement = new(Paths.Plugins)
-                        {
-                            IncludeSubdirectories = true,
-                            NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite,
-                        };
-                        replacement.Changed += OnPluginsChanged;
-                        replacement.Created += OnPluginsChanged;
-                        replacement.Deleted += OnPluginsChanged;
-                        replacement.Renamed += OnPluginsRenamed;
-                        replacement.Error += OnPluginsWatcherError;
-                        replacement.EnableRaisingEvents = true;
-                        _watcher = replacement;
-                        _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
-                    }
-                    catch (Exception ex)
-                    {
-                        App.Logger.WriteLine(LogIdent, "The mods folder could not be watched again: " + ex.Message);
-                    }
+                    App.Logger.WriteLine(LogIdent, "Paused automatic mods folder watching after repeated errors");
+                    return;
                 }
+                int delayMs = Math.Min(16000, 500 * (1 << Math.Min(_watcherErrors - 1, 5)));
+                _watcherRetryTimer?.Dispose();
+                _watcherRetryTimer = new Timer(_ => RecreateWatcher(), null, delayMs, Timeout.Infinite);
             }
         }
         catch (Exception ex)
         {
             App.Logger.WriteLine(LogIdent, "The mods folder watch error could not be handled: " + ex.Message);
+        }
+    }
+
+    private static void RecreateWatcher()
+    {
+        lock (Gate)
+        {
+            if (!_started || _watcher != null)
+                return;
+            try
+            {
+                Directory.CreateDirectory(Paths.Plugins);
+                FileSystemWatcher replacement = new(Paths.Plugins)
+                {
+                    IncludeSubdirectories = true,
+                    NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite,
+                };
+                replacement.Changed += OnPluginsChanged;
+                replacement.Created += OnPluginsChanged;
+                replacement.Deleted += OnPluginsChanged;
+                replacement.Renamed += OnPluginsRenamed;
+                replacement.Error += OnPluginsWatcherError;
+                replacement.EnableRaisingEvents = true;
+                _watcher = replacement;
+                _reloadTimer?.Change(ReloadDelayMs, Timeout.Infinite);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LogIdent, "The mods folder could not be watched again: " + ex.Message);
+            }
         }
     }
 
@@ -534,6 +562,8 @@ public static class PluginHost
                         Statuses.Remove(plugin);
                     Loaded.AddRange(fresh);
                 }
+                if (fresh.Count > 0)
+                    Voidstrap.Utility.MediaContentFilter.EnsurePrewarmed();
                 PluginDialogManager.ClosePluginDialogs(unchangedNames);
                 foreach (LoadedPlugin plugin in replaced)
                     plugin.Dispose();

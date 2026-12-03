@@ -44,6 +44,14 @@
         <string>roblox-studio-auth</string>
       </array>
     </dict>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>Voidstrap</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>voidstrap</string>
+      </array>
+    </dict>
   </array>
   <key>NSHighResolutionCapable</key>
   <true/>

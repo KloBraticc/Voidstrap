@@ -86,7 +86,11 @@ internal static class EditorAppearance
             editor.SetResourceReference(Control.ForegroundProperty, "TextFillColorPrimaryBrush");
         else
             editor.Foreground = new SolidColorBrush(ParseColor(settings.EditorForeground, Colors.White));
-        editor.FontFamily = new System.Windows.Media.FontFamily(string.IsNullOrWhiteSpace(settings.EditorFontFamily) ? "Cascadia Mono, Consolas" : settings.EditorFontFamily);
+        editor.FontFamily = new System.Windows.Media.FontFamily(
+            string.IsNullOrWhiteSpace(settings.EditorFontFamily)
+                ? "Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace"
+                : settings.EditorFontFamily
+        );
         editor.FontSize = Math.Clamp(settings.EditorFontSize, 8.0, 40.0);
         editor.WordWrap = settings.EditorWordWrap;
         editor.ShowLineNumbers = settings.EditorLineNumbers;
@@ -118,12 +122,23 @@ internal static class EditorAppearance
             return new SolidColorBrush(color);
         try
         {
-            BitmapImage image = new();
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.UriSource = new Uri(path);
-            image.EndInit();
-            image.Freeze();
+            BitmapSource? image;
+            if (!Voidstrap.Utility.Platform.IsWindows)
+            {
+                image = SafeImaging.FromFile(path);
+                if (image == null)
+                    return new SolidColorBrush(color);
+            }
+            else
+            {
+                BitmapImage decoded = new();
+                decoded.BeginInit();
+                decoded.CacheOption = BitmapCacheOption.OnLoad;
+                decoded.UriSource = new Uri(path);
+                decoded.EndInit();
+                decoded.Freeze();
+                image = decoded;
+            }
             Rect area = new(0, 0, image.PixelWidth, image.PixelHeight);
             DrawingGroup group = new();
             group.Children.Add(new GeometryDrawing(new SolidColorBrush(color), null, new RectangleGeometry(area)));
@@ -281,7 +296,7 @@ internal sealed class EditorSettingsWindow : WpfUiWindow
         var settings = App.Settings.Prop;
         settings.EditorBackground = "";
         settings.EditorForeground = "";
-        settings.EditorFontFamily = "JetBrains Mono, Cascadia Mono, Consolas";
+        settings.EditorFontFamily = "JetBrains Mono, Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace";
         settings.EditorFontSize = 13;
         settings.EditorWordWrap = false;
         settings.EditorLineNumbers = true;

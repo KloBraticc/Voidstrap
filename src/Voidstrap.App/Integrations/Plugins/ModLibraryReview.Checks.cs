@@ -388,8 +388,15 @@ internal static partial class ModLibraryReview
                 return;
             }
             string hooksRoot = Path.GetFullPath(Path.Combine(folder, "hooks"));
-            string entry = Path.GetFullPath(Path.Combine(hooksRoot, module));
-            if (!entry.StartsWith(hooksRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || !File.Exists(entry))
+            string normalizedModule = module.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+            string entry = Path.GetFullPath(Path.Combine(hooksRoot, normalizedModule));
+            if (
+                Path.IsPathRooted(normalizedModule)
+                || module.Contains(':')
+                || module.Contains('\0')
+                || !entry.StartsWith(hooksRoot + Path.DirectorySeparatorChar, Paths.PathComparison)
+                || !File.Exists(entry)
+            )
                 errors.Add("the hooks module must exist inside hooks/");
         }
         catch (Exception ex)

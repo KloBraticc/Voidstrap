@@ -53,7 +53,7 @@ internal static class PluginFiles
         }
         string root = Path.GetFullPath(RootOf(mod));
         string full = Path.GetFullPath(Path.Combine([root, .. parts]));
-        if (full != root && !full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(full, root, Paths.PathComparison) && !full.StartsWith(root + Path.DirectorySeparatorChar, Paths.PathComparison))
             throw new InvalidOperationException("paths must stay inside this mod's own folder");
         if (isFile && !AllowedExtensions.Contains(Path.GetExtension(full)))
             throw new InvalidOperationException("this file type is not allowed for mods, programs and scripts can never be stored");
@@ -79,6 +79,11 @@ internal static class PluginFiles
             && (content[0] == 'M' && content[1] == 'Z' || content[0] == '#' && content[1] == '!' || content[0] == 'P' && content[1] == 'K')
             || content.Length >= 4 && content[0] == 0x7F && content[1] == 'E' && content[2] == 'L' && content[3] == 'F'
             || content.Length >= 4 && content[0] == 0xCF && content[1] == 0xFA && content[2] == 0xED && content[3] == 0xFE
+            || content.Length >= 4 && content[0] == 0xCE && content[1] == 0xFA && content[2] == 0xED && content[3] == 0xFE
+            || content.Length >= 4 && content[0] == 0xFE && content[1] == 0xED && content[2] == 0xFA && content[3] == 0xCF
+            || content.Length >= 4 && content[0] == 0xFE && content[1] == 0xED && content[2] == 0xFA && content[3] == 0xCE
+            || content.Length >= 4 && content[0] == 0xCA && content[1] == 0xFE && content[2] == 0xBA && content[3] == 0xBE
+            || content.Length >= 4 && content[0] == 0xBE && content[1] == 0xBA && content[2] == 0xFE && content[3] == 0xCA
         )
             throw new InvalidOperationException("programs and archives can never be stored by a mod");
     }

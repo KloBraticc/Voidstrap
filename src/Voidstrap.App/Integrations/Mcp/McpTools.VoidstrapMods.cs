@@ -517,10 +517,13 @@ public static partial class McpTools
 
     private static string? ModFilePath(string folder, string relative)
     {
-        if (relative.Length == 0)
+        if (relative.Length == 0 || relative.Contains(':') || relative.Contains('\0'))
+            return null;
+        string normalized = relative.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        if (Path.IsPathRooted(normalized))
             return null;
         string root = Path.GetFullPath(folder);
-        string full = Path.GetFullPath(Path.Combine(root, relative));
-        return full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ? full : null;
+        string full = Path.GetFullPath(Path.Combine(root, normalized));
+        return full.StartsWith(root + Path.DirectorySeparatorChar, Paths.PathComparison) ? full : null;
     }
 }

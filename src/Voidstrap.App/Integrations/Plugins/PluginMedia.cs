@@ -69,6 +69,7 @@ internal static class PluginMedia
                 return;
             string key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity + "\0" + frameWidth + "\0" + frameHeight)));
             Task<Media?> task;
+            bool reused;
             lock (Cache)
             {
                 if (
@@ -83,10 +84,14 @@ internal static class PluginMedia
                                 || DateTime.UtcNow - found.Created < TimeSpan.FromMinutes(5)
                             )
                         )
-                        || DateTime.UtcNow - found.Created < TimeSpan.FromMinutes(1)
+                        || DateTime.UtcNow - found.Created
+                            < (MediaContentFilter.IsReady ? TimeSpan.FromMinutes(1) : TimeSpan.FromSeconds(5))
                     )
                 )
+                {
                     task = found.Task;
+                    reused = true;
+                }
                 else
                 {
                     if (Cache.Count >= 128)
@@ -98,9 +103,10 @@ internal static class PluginMedia
                     }
                     task = Task.Run(() => LoadAsync(source, path, frameWidth, frameHeight));
                     Cache[key] = new Entry(task, DateTime.UtcNow);
+                    reused = false;
                 }
             }
-            if (task.IsCompletedSuccessfully)
+            if (reused && task.IsCompletedSuccessfully)
                 Display(image, task.Result, frameIndex, fps, animate);
             else
                 _ = DisplayAsync(image, task, frameIndex, fps, animate);
@@ -113,12 +119,15 @@ internal static class PluginMedia
 
     internal static string? ResolveLocalPath(string? directory, string source)
     {
-        if (string.IsNullOrEmpty(directory) || Path.IsPathRooted(source))
+        if (string.IsNullOrEmpty(directory) || source.Contains(':') || source.Contains('\0'))
             return null;
-        string root = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        string full = Path.GetFullPath(Path.Combine(root, source));
-        StringComparison comparison = Utility.Platform.IsWindows ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        if (!full.StartsWith(root, comparison))
+        string normalized = source.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        if (Path.IsPathRooted(normalized))
+            return null;
+        string rootDir = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string root = rootDir + Path.DirectorySeparatorChar;
+        string full = Path.GetFullPath(Path.Combine(root, normalized));
+        if (!full.StartsWith(root, Paths.PathComparison) || !File.Exists(full))
             return null;
         for (
             FileSystemInfo? current = new FileInfo(full);
@@ -128,6 +137,9 @@ internal static class PluginMedia
         {
             if ((current.Attributes & FileAttributes.ReparsePoint) != 0)
                 return null;
+            string currentPath = current.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (string.Equals(currentPath, rootDir, Paths.PathComparison))
+                break;
         }
         return full;
     }
@@ -222,7 +234,7 @@ internal static class PluginMedia
                 int count = CountGifFrames(bytes);
                 if (count < 1 || (long)width * height * 4 * count > MaxDecodedBytes || frameWidth != 0 || frameHeight != 0)
                     return null;
-                frames.AddRange(SafeImaging.DecodeAnimationPortable(bytes));
+                frames.AddRange(SafeImaging.DecodeAnimationPortable(bytes, maxDecodedBytes: MaxDecodedBytes));
                 if (frames.Count != count)
                     return null;
             }
@@ -246,13 +258,17 @@ internal static class PluginMedia
                 else
                     frames.Add((ToBitmap(raster), 100));
             }
-            foreach ((BitmapSource frame, _) in frames)
+            if (!MediaContentFilter.TryIsApprovedCached(bytes, frameWidth, frameHeight))
             {
-                if (!await MediaContentFilter.IsAllowedAsync(frame).ConfigureAwait(false))
+                foreach ((BitmapSource frame, _) in frames)
                 {
-                    App.Logger?.WriteLine("PluginMedia", "Media was hidden by local content checking");
-                    return null;
+                    if (!await MediaContentFilter.IsAllowedAsync(frame).ConfigureAwait(false))
+                    {
+                        App.Logger?.WriteLine("PluginMedia", "Media was hidden by local content checking");
+                        return null;
+                    }
                 }
+                MediaContentFilter.RememberApproval(bytes, frameWidth, frameHeight);
             }
             return new Media(frames, frames.Sum(frame => (long)frame.Frame.PixelWidth * frame.Frame.PixelHeight * 4));
         }

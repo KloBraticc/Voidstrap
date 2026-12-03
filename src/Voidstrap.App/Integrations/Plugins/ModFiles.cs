@@ -168,10 +168,13 @@ public static partial class ModFiles
                     total += entry.Length;
                     if (total > MaxUnpackedBytes)
                         throw new InvalidDataException("the mod is too large when unpacked");
-                    string target = Path.GetFullPath(Path.Combine(staging, entry.FullName));
-                    if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                    string normalized = entry.FullName.Replace('\\', '/');
+                    if (normalized.Contains(':') || normalized.Contains('\0'))
                         throw new InvalidDataException("the file holds an unsafe path: " + entry.FullName);
-                    if (entry.Name.Length == 0)
+                    string target = Path.GetFullPath(Path.Combine(staging, normalized.Replace('/', Path.DirectorySeparatorChar)));
+                    if (!target.StartsWith(root, Paths.PathComparison))
+                        throw new InvalidDataException("the file holds an unsafe path: " + entry.FullName);
+                    if (entry.Name.Length == 0 || normalized.EndsWith('/'))
                     {
                         Directory.CreateDirectory(target);
                         continue;

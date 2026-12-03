@@ -33,7 +33,12 @@ public static class McpBridgeServer
     private static string PortableSocketPath()
     {
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        string folder = Voidstrap.Utility.Platform.IsMacOS ? Path.Combine(home, "Library", "Caches") : Path.Combine(home, ".cache");
+        string? xdgCache = Voidstrap.Utility.Platform.IsMacOS ? null : Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+        string folder = Voidstrap.Utility.Platform.IsMacOS
+            ? Path.Combine(home, "Library", "Caches")
+            : !string.IsNullOrWhiteSpace(xdgCache)
+                ? xdgCache
+                : Path.Combine(home, ".cache");
         Directory.CreateDirectory(folder);
         return Path.Combine(folder, "voidstrap-mcp.sock");
     }

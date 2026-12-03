@@ -485,6 +485,14 @@ internal static partial class PluginRestyle
                     invoke.Invoke();
                 else if (peer?.GetPattern(PatternInterface.Toggle) is IToggleProvider toggle)
                     toggle.Toggle();
+                else if (element is ToggleButton toggleButton)
+                    toggleButton.IsChecked = !(toggleButton.IsChecked ?? false);
+                else if (element is ButtonBase button)
+                {
+                    if (button.Command?.CanExecute(button.CommandParameter) == true)
+                        button.Command.Execute(button.CommandParameter);
+                    button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button));
+                }
                 else
                     return Failed("that button cannot be pressed");
                 return new JsonObject { ["ok"] = true, ["matched"] = 1, ["errors"] = new JsonArray() };
@@ -598,6 +606,12 @@ internal static partial class PluginRestyle
                 return Failed("unknown preset " + preset + ", use " + string.Join(", ", StylePresets.Keys));
             foreach (KeyValuePair<string, JsonNode?> entry in values)
                 merged[entry.Key] = entry.Value?.DeepClone();
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && string.Equals(preset, "glass", StringComparison.OrdinalIgnoreCase))
+            {
+                merged["background"] = "#FF14141C";
+                merged["surface"] = "#FF1F1F29";
+                merged["border"] = "#FF343444";
+            }
         }
         foreach (KeyValuePair<string, JsonNode?> entry in request)
             if (entry.Key != "preset")

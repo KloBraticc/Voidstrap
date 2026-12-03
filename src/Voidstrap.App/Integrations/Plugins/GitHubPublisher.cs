@@ -132,7 +132,11 @@ public static class GitHubPublisher
                     }
                 );
                 stream.Write(plain);
-                File.SetUnixFileMode(TokenPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                try
+                {
+                    File.SetUnixFileMode(TokenPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException) { }
             }
         }
     }

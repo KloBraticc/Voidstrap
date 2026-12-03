@@ -128,6 +128,16 @@ public partial class CreateVoidstrapModDialog : WpfUiWindow
     {
         try
         {
+            if (!Voidstrap.Utility.Platform.IsWindows)
+            {
+                byte[] bytes = System.IO.File.ReadAllBytes(path);
+                if (
+                    System.IO.Path.GetExtension(path).Equals(".ico", StringComparison.OrdinalIgnoreCase)
+                    && (bytes.Length < 22 || bytes[0] != 0 || bytes[1] != 0 || bytes[2] != 1 || bytes[3] != 0)
+                )
+                    return null;
+                return Voidstrap.Utility.SafeImaging.FromBytes(bytes);
+            }
             BitmapDecoder decoder = BitmapDecoder.Create(new Uri(path), BitmapCreateOptions.IgnoreImageCache, BitmapCacheOption.OnLoad);
             BitmapFrame frame = decoder.Frames.OrderByDescending(f => f.PixelWidth).First();
             frame.Freeze();

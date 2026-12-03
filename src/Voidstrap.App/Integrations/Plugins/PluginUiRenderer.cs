@@ -427,7 +427,7 @@ internal static class PluginUiRenderer
         if (props["italic"] is JsonValue italic && italic.TryGetValue(out bool isItalic) && isItalic)
             block.FontStyle = FontStyles.Italic;
         if (props["mono"] is JsonValue mono && mono.TryGetValue(out bool isMono) && isMono)
-            block.FontFamily = new System.Windows.Media.FontFamily("Cascadia Mono, Consolas, monospace");
+            block.FontFamily = new System.Windows.Media.FontFamily("Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace");
         if (props["size"] is JsonValue size && size.TryGetValue(out double points))
             block.FontSize = Math.Clamp(points, 8, 64);
         string align = props["align"]?.ToString() ?? "";

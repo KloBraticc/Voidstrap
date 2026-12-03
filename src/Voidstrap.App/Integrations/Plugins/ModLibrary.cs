@@ -432,6 +432,7 @@ public static partial class ModLibrary
         InstallState state = GetState(mod);
         if (state == InstallState.NameTaken)
             throw new InvalidOperationException("a different mod named " + mod.Name + " is already installed");
+        Voidstrap.Utility.MediaContentFilter.EnsurePrewarmed();
         string staging = Path.Combine(Paths.Temp, "ModLibrary", Guid.NewGuid().ToString("N"));
         string root = Path.GetFullPath(staging) + Path.DirectorySeparatorChar;
         try
@@ -439,8 +440,9 @@ public static partial class ModLibrary
             foreach (LibraryFile file in mod.Files)
             {
                 byte[] bytes = await DownloadVerifiedAsync(index, mod, file, token);
-                string target = Path.GetFullPath(Path.Combine(staging, file.Path.Replace('/', Path.DirectorySeparatorChar)));
-                if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                string normalized = file.Path.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+                string target = Path.GetFullPath(Path.Combine(staging, normalized));
+                if (!target.StartsWith(root, Paths.PathComparison))
                     throw new InvalidDataException("unsafe path " + file.Path);
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 await File.WriteAllBytesAsync(target, bytes, token);

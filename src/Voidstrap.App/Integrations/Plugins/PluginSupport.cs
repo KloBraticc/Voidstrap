@@ -1653,15 +1653,10 @@ internal static class PluginRoblox
         );
         try
         {
-            string exe = Paths.Application;
-            if (!File.Exists(exe))
-                exe = Environment.ProcessPath ?? "";
-            if (string.IsNullOrEmpty(exe))
-                return;
-            string args;
+            List<string> launchArgs = [];
             if (mode == "studio")
             {
-                args = "-studio";
+                launchArgs.Add("-studio");
             }
             else if (placeId > 0)
             {
@@ -1669,20 +1664,34 @@ internal static class PluginRoblox
                     "roblox://experiences/start?placeId="
                     + placeId
                     + (jobId.Length > 0 ? "&gameInstanceId=" + Uri.EscapeDataString(jobId) : "");
-                args = "-player \"" + deeplink + "\"";
+                launchArgs.Add("-player");
+                launchArgs.Add(deeplink);
             }
             else
             {
-                args = "-player";
+                launchArgs.Add("-player");
             }
-            Process.Start(
-                new ProcessStartInfo
-                {
-                    FileName = exe,
-                    Arguments = args,
-                    UseShellExecute = false,
-                }
-            );
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed)
+            {
+                List<string> flatpakArguments = ["run", Voidstrap.Platform.Linux.LinuxFlatpakHost.CurrentApplicationId, .. launchArgs];
+                Voidstrap.Platform.Linux.LinuxFlatpakHost.Start(flatpakArguments);
+                return;
+            }
+            string exe = Paths.LaunchExecutable;
+            if (string.IsNullOrEmpty(exe) || !File.Exists(exe))
+                exe = Paths.Application;
+            if (string.IsNullOrEmpty(exe) || !File.Exists(exe))
+                exe = Environment.ProcessPath ?? "";
+            if (string.IsNullOrEmpty(exe))
+                return;
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = exe,
+                UseShellExecute = false,
+            };
+            foreach (string arg in launchArgs)
+                startInfo.ArgumentList.Add(arg);
+            Process.Start(startInfo);
         }
         catch (Exception ex)
         {

@@ -49,19 +49,26 @@ internal static partial class PluginWeb
             Mod = mod;
             _hosts = hosts;
             _start = start;
-            _scripts = scripts;
+            _scripts = scripts.Where(script => script.Length > 0).ToArray();
             _profile = new Guid(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(mod)));
-            ContentRendered += OnRendered;
+            Background = System.Windows.Media.Brushes.Black;
+            ContentRendered += OnHostReady;
+            LayoutUpdated += OnHostReady;
+            Activated += OnHostReady;
             SizeChanged += OnResized;
             Closed += OnClosed;
         }
 
-        private void OnRendered(object? sender, EventArgs e)
+        private void OnHostReady(object? sender, EventArgs e)
         {
+            if (_view != null)
+                return;
             try
             {
                 nint native = Voidstrap.UI.MacWindowMode.ResolveNativeWindow(this);
-                _view = new Voidstrap.Platform.MacOS.MacOSWebView(native, "", "", _scripts, 0, uri => IsAllowedFrame(uri, _hosts), _start, _profile);
+                if (native == 0)
+                    return;
+                _view = new Voidstrap.Platform.MacOS.MacOSWebView(native, "", "", _scripts, 0, uri => IsAllowedFrame(uri, _hosts), _start, _profile, mainFrameOnly: false);
                 Place();
             }
             catch (Exception ex)
@@ -77,10 +84,13 @@ internal static partial class PluginWeb
 
         private void OnClosed(object? sender, EventArgs e)
         {
-            ContentRendered -= OnRendered;
+            ContentRendered -= OnHostReady;
+            LayoutUpdated -= OnHostReady;
+            Activated -= OnHostReady;
             SizeChanged -= OnResized;
             Closed -= OnClosed;
             _view?.Dispose();
+            _view = null;
         }
     }
 
@@ -138,6 +148,11 @@ internal static partial class PluginWeb
         LinuxWebRequest linuxRequest = new(manifest.Name, hosts, url, title, width, height, fullscreen, scripts);
         if (!EnsureLinuxWebKit())
         {
+            if (!Voidstrap.Utility.Platform.IsLinux)
+            {
+                App.Logger.WriteLine(LOG_IDENT, manifest.Name + ": WebKitGTK is not installed on this system");
+                return new JsonObject { ["ok"] = false, ["reason"] = "WebKitGTK is not installed on this system" };
+            }
             QueueLinuxWebRequest(linuxRequest);
             return new JsonObject { ["ok"] = true, ["reason"] = "" };
         }
@@ -149,10 +164,10 @@ internal static partial class PluginWeb
     {
         lock (LinuxWebKitGate)
         {
-            if (_linuxGtkLibrary == IntPtr.Zero)
-                NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _linuxGtkLibrary);
             if (_linuxWebKitLibrary == IntPtr.Zero && Voidstrap.UI.LinuxWebPanel.EnsureWebKit())
                 NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.WebKit, out _linuxWebKitLibrary);
+            if (_linuxGtkLibrary == IntPtr.Zero)
+                NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _linuxGtkLibrary);
             return _linuxGtkLibrary != IntPtr.Zero && _linuxWebKitLibrary != IntPtr.Zero;
         }
     }
@@ -216,11 +231,12 @@ internal static partial class PluginWeb
                 PendingLinuxWebRequests.Clear();
                 _linuxWebKitInstallTask = null;
             }
-            await Application.Current.Dispatcher.InvokeAsync(() =>
-            {
-                foreach (LinuxWebRequest request in requests)
-                    QueueLinuxWebWindow(request);
-            });
+            if (Application.Current?.Dispatcher is { HasShutdownStarted: false } dispatcher)
+                await dispatcher.InvokeAsync(() =>
+                {
+                    foreach (LinuxWebRequest request in requests)
+                        QueueLinuxWebWindow(request);
+                });
         }
         catch (Exception ex)
         {
@@ -247,6 +263,7 @@ internal static partial class PluginWeb
         IntPtr settings = Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_get_settings(view);
         Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_enable_developer_extras(settings, false);
         Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_javascript_can_open_windows_automatically(settings, false);
+        Voidstrap.UI.LinuxWebKitInterop.webkit_settings_set_hardware_acceleration_policy(settings, 2);
         IntPtr content = Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_get_user_content_manager(view);
         foreach (string source in scripts.Where(script => script.Length > 0))
             Voidstrap.UI.LinuxWebKitInterop.webkit_user_content_manager_add_script(content, Voidstrap.UI.LinuxWebKitInterop.webkit_user_script_new(source, 0, 0, IntPtr.Zero, IntPtr.Zero));
@@ -258,13 +275,25 @@ internal static partial class PluginWeb
             return true;
         };
         IntPtr window = Voidstrap.UI.LinuxWebKitInterop.gtk_window_new(0);
+        List<Delegate> owned = [];
         Voidstrap.UI.LinuxWebKitInterop.DestroyHandler destroyed = (_, _) =>
         {
-            if (LinuxWindows.TryGetValue(mod, out List<IntPtr>? open))
-                open.Remove(window);
+            lock (LinuxWindows)
+            {
+                if (LinuxWindows.TryGetValue(mod, out List<IntPtr>? open))
+                {
+                    open.Remove(window);
+                    if (open.Count == 0)
+                        LinuxWindows.Remove(mod);
+                }
+            }
+            lock (LinuxHandlers)
+                foreach (Delegate handler in owned)
+                    LinuxHandlers.Remove(handler);
         };
+        owned.AddRange([policy, menu, permission, destroyed]);
         lock (LinuxHandlers)
-            LinuxHandlers.AddRange([policy, menu, permission, destroyed]);
+            LinuxHandlers.AddRange(owned);
         Connect(view, "decide-policy", policy);
         Connect(view, "context-menu", menu);
         Connect(view, "permission-request", permission);
@@ -276,9 +305,12 @@ internal static partial class PluginWeb
             Voidstrap.UI.LinuxWebKitInterop.gtk_window_fullscreen(window);
         Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(window);
         Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_load_uri(view, url);
-        if (!LinuxWindows.TryGetValue(mod, out List<IntPtr>? list))
-            LinuxWindows[mod] = list = [];
-        list.Add(window);
+        lock (LinuxWindows)
+        {
+            if (!LinuxWindows.TryGetValue(mod, out List<IntPtr>? list))
+                LinuxWindows[mod] = list = [];
+            list.Add(window);
+        }
     }
 
     private static void Connect(IntPtr target, string signal, Delegate handler) =>
@@ -320,11 +352,17 @@ internal static partial class PluginWeb
         }
         lock (LinuxWebKitGate)
             PendingLinuxWebRequests.RemoveAll(request => request.Mod == mod);
-        if (Voidstrap.Utility.Platform.UsesLinuxHost && LinuxWindows.Count > 0)
+        bool hasWindows;
+        lock (LinuxWindows)
+            hasWindows = LinuxWindows.Count > 0;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost && hasWindows)
             Voidstrap.UI.LinuxWebPanel.Post(() =>
             {
-                if (LinuxWindows.TryGetValue(mod, out List<IntPtr>? open))
-                    foreach (IntPtr window in open.ToList())
+                List<IntPtr>? snapshot;
+                lock (LinuxWindows)
+                    snapshot = LinuxWindows.TryGetValue(mod, out List<IntPtr>? open) ? open.ToList() : null;
+                if (snapshot != null)
+                    foreach (IntPtr window in snapshot)
                         Voidstrap.UI.LinuxWebKitInterop.gtk_widget_destroy(window);
             });
     }

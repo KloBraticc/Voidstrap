@@ -275,11 +275,16 @@ internal static partial class PluginNative
     public static string ContentHash(PluginManifest manifest)
     {
         using IncrementalHash hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        foreach (string file in Directory.EnumerateFiles(manifest.Directory, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+        foreach (
+            (string file, string relative) in Directory
+                .EnumerateFiles(manifest.Directory, "*", SearchOption.AllDirectories)
+                .Select(file => (File: file, Relative: Path.GetRelativePath(manifest.Directory, file).Replace('\\', '/')))
+                .OrderBy(entry => entry.Relative, StringComparer.Ordinal)
+        )
         {
             if (IsGeneratedType(file))
                 continue;
-            hash.AppendData(Encoding.UTF8.GetBytes(Path.GetRelativePath(manifest.Directory, file)));
+            hash.AppendData(Encoding.UTF8.GetBytes(relative));
             hash.AppendData(HashableContent(file));
         }
         return Convert.ToHexString(hash.GetHashAndReset());

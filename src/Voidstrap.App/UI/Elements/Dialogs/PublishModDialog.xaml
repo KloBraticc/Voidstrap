@@ -27,7 +27,7 @@
         <TextBlock x:Name="SummaryText" Margin="0,0,0,8" FontWeight="SemiBold" />
         <TextBlock x:Name="NetworkText" Margin="0,0,0,8" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         <Expander x:Name="FilesExpander" Margin="0,0,0,10">
-          <TextBlock x:Name="FilesText" FontFamily="Cascadia Mono, Consolas" FontSize="11.5" TextWrapping="Wrap" />
+          <TextBlock x:Name="FilesText" FontFamily="Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="11.5" TextWrapping="Wrap" />
         </Expander>
         <Border x:Name="ProblemsBox" Visibility="Collapsed" Margin="0,0,0,10" Padding="10" CornerRadius="6" Background="#33C42B1C">
           <StackPanel>

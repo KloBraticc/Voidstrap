@@ -115,8 +115,14 @@ public sealed partial class PluginManifest
             return false;
         }
         string root = Path.GetFullPath(folder);
-        string modulePath = Path.GetFullPath(Path.Combine(root, "hooks", module));
-        if (!modulePath.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        string normalizedModule = module.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        if (Path.IsPathRooted(normalizedModule) || module.Contains(':') || module.Contains('\0'))
+        {
+            error = "the module must be inside the plugin folder";
+            return false;
+        }
+        string modulePath = Path.GetFullPath(Path.Combine(root, "hooks", normalizedModule));
+        if (!modulePath.StartsWith(root + Path.DirectorySeparatorChar, Paths.PathComparison))
         {
             error = "the module must be inside the plugin folder";
             return false;

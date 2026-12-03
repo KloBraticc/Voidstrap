@@ -55,6 +55,7 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
         Title = mod != null ? string.Format(Strings.Ui_VoidstrapMods_EditorTitle, mod) : Strings.Ui_ModCode_Title;
         WindowTitleBar.Title = Title;
         EditorAppearance.Attach(CodeEditor);
+        EditorAppearance.AttachPanel(this);
         CodeEditor.Options.IndentationSize = 2;
         CodeEditor.Options.ConvertTabsToSpaces = true;
         CodeEditor.Options.HighlightCurrentLine = true;
@@ -188,7 +189,7 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
 
     private void OpenFile(string path)
     {
-        OpenDocument? document = _documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.OrdinalIgnoreCase));
+        OpenDocument? document = _documents.FirstOrDefault(d => string.Equals(d.Path, path, Paths.PathComparison));
         if (document == null)
         {
             try
@@ -210,10 +211,14 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
     private Border MakeTab(OpenDocument document)
     {
         StackPanel content = new() { Orientation = Orientation.Horizontal };
-        content.Children.Add(new System.Windows.Controls.TextBlock { FontSize = 12, Foreground = System.Windows.Media.Brushes.White, VerticalAlignment = VerticalAlignment.Center });
+        System.Windows.Controls.TextBlock label = new() { FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+        label.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+        content.Children.Add(label);
+        SymbolIcon dismissIcon = new() { Symbol = SymbolRegular.Dismiss24, FontSize = 10 };
+        dismissIcon.SetResourceReference(SymbolIcon.ForegroundProperty, "TextFillColorPrimaryBrush");
         System.Windows.Controls.Button close = new()
         {
-            Content = new SymbolIcon { Symbol = SymbolRegular.Dismiss24, FontSize = 10, Foreground = System.Windows.Media.Brushes.White },
+            Content = dismissIcon,
             Style = (Style)FindResource("VsToolButton"),
             Margin = new Thickness(6, 0, 0, 0),
             Padding = new Thickness(2),
@@ -315,16 +320,24 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.B && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+        ModifierKeys modifiers = Keyboard.Modifiers;
+        bool primary = (modifiers & ModifierKeys.Control) != 0 || (Voidstrap.Utility.Platform.IsMacOS && (modifiers & ModifierKeys.Windows) != 0);
+        if (!primary)
+            return;
+        bool shift = (modifiers & ModifierKeys.Shift) != 0;
+        bool alt = (modifiers & ModifierKeys.Alt) != 0;
+        if (alt)
+            return;
+        if (e.Key == Key.B && shift)
         {
             e.Handled = true;
             _ = SaveAndReloadAsync();
             return;
         }
-        if (e.Key != Key.S || (Keyboard.Modifiers & ModifierKeys.Control) == 0)
+        if (e.Key != Key.S)
             return;
         e.Handled = true;
-        if ((Keyboard.Modifiers & ModifierKeys.Shift) != 0)
+        if (shift)
             SaveAll();
         else
             _ = SaveAndReloadAsync();
@@ -501,9 +514,14 @@ public partial class VoidstrapModEditorWindow : WpfUiWindow
 
     private static string? ResolvePath(string mod, string relative)
     {
+        if (string.IsNullOrWhiteSpace(relative) || relative.Contains(':') || relative.Contains('\0'))
+            return null;
+        string normalized = relative.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        if (Path.IsPathRooted(normalized))
+            return null;
         string root = Path.GetFullPath(Path.Combine(Paths.Plugins, mod));
-        string full = Path.GetFullPath(Path.Combine(root, relative));
-        return full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) ? full : null;
+        string full = Path.GetFullPath(Path.Combine(root, normalized));
+        return full.StartsWith(root + Path.DirectorySeparatorChar, Paths.PathComparison) ? full : null;
     }
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e) =>

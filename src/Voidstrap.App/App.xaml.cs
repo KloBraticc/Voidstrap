@@ -1285,11 +1285,15 @@ public partial class App : Application
 
     private async void OnMacOSUrlReceived(string value)
     {
-        if (!Voidstrap.Core.RobloxDeeplink.TryExtract(value, out Uri? deeplink) || deeplink is null)
+        bool isModInstall = Voidstrap.Utility.ModInstallLink.TryParse(value, out string modId);
+        Uri? deeplink = null;
+        if (!isModInstall && (!Voidstrap.Core.RobloxDeeplink.TryExtract(value, out deeplink) || deeplink is null))
             return;
 
         try
         {
+            if (isModInstall)
+                Voidstrap.Utility.ModInstallLink.SetPending(modId);
             await _macOSStartupReady.Task.WaitAsync(_lifetimeCancellation.SafeToken());
             if (Dispatcher.HasShutdownStarted)
                 return;
@@ -1298,9 +1302,23 @@ public partial class App : Application
                 {
                     if (Dispatcher.HasShutdownStarted)
                         return;
+                    if (isModInstall)
+                    {
+                        Logger.WriteLine("App::OnMacOSUrlReceived", "Received Voidstrap mod install link for " + modId);
+                        if (Windows.OfType<UI.Elements.Settings.MainWindow>().FirstOrDefault() is { } settings)
+                        {
+                            settings.Show();
+                            settings.OpenView(Voidstrap.UI.TaskbarJumpList.ModInstallView);
+                        }
+                        else if (!RestartApplication([value], closeRuntime: false))
+                        {
+                            Logger.WriteLine("App::OnMacOSUrlReceived", "The mod install link could not be passed to a new launch");
+                        }
+                        return;
+                    }
                     Logger.WriteLine(
                         "App::OnMacOSUrlReceived",
-                        deeplink.Scheme.StartsWith("roblox-studio", StringComparison.OrdinalIgnoreCase)
+                        deeplink!.Scheme.StartsWith("roblox-studio", StringComparison.OrdinalIgnoreCase)
                             ? "Received Roblox Studio link"
                             : "Received Roblox player link"
                     );

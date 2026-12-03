@@ -22,7 +22,7 @@ public sealed unsafe partial class MacOSWebView : IDisposable
 
 	public event Action? NavigationFinished;
 
-	public MacOSWebView(nint window, string file, string folder, IEnumerable<string> scripts, double cornerRadius, Func<string, bool> isAllowed, string? remoteUrl = null, Guid? profile = null)
+	public MacOSWebView(nint window, string file, string folder, IEnumerable<string> scripts, double cornerRadius, Func<string, bool> isAllowed, string? remoteUrl = null, Guid? profile = null, bool mainFrameOnly = true)
 	{
 		if (!OperatingSystem.IsMacOS() || window == 0)
 			throw new InvalidOperationException("A web panel requires a native window");
@@ -41,7 +41,9 @@ public sealed unsafe partial class MacOSWebView : IDisposable
 			_controller = Send(Send(configuration, Sel("userContentController")), Sel("retain"));
 			foreach (string source in scripts)
 			{
-				nint script = CreateUserScript(Send(objc_getClass("WKUserScript"), Sel("alloc")), Sel("initWithSource:injectionTime:forMainFrameOnly:"), NSString(source), 0, true);
+				if (string.IsNullOrEmpty(source))
+					continue;
+				nint script = CreateUserScript(Send(objc_getClass("WKUserScript"), Sel("alloc")), Sel("initWithSource:injectionTime:forMainFrameOnly:"), NSString(source), 0, mainFrameOnly);
 				SendObject(_controller, Sel("addUserScript:"), script);
 				Send(script, Sel("release"));
 			}
@@ -185,6 +187,7 @@ public sealed unsafe partial class MacOSWebView : IDisposable
 			return false;
 		class_addMethod(created, Sel("userContentController:didReceiveScriptMessage:"), (nint)(delegate* unmanaged<nint, nint, nint, nint, void>)&OnScriptMessage, "v@:@@");
 		class_addMethod(created, Sel("webView:decidePolicyForNavigationAction:decisionHandler:"), (nint)(delegate* unmanaged<nint, nint, nint, nint, nint, void>)&OnDecidePolicy, "v@:@@@?");
+		class_addMethod(created, Sel("webView:decidePolicyForNavigationResponse:decisionHandler:"), (nint)(delegate* unmanaged<nint, nint, nint, nint, nint, void>)&OnDecideResponsePolicy, "v@:@@@?");
 		class_addMethod(created, Sel("webView:didFinishNavigation:"), (nint)(delegate* unmanaged<nint, nint, nint, nint, void>)&OnFinished, "v@:@@");
 		objc_registerClassPair(created);
 		_delegateClass = created;
@@ -223,6 +226,23 @@ public sealed unsafe partial class MacOSWebView : IDisposable
 				if (!string.IsNullOrEmpty(address) && view._isAllowed(address))
 					policy = PolicyAllow;
 			}
+		}
+		catch (Exception)
+		{
+			policy = PolicyCancel;
+		}
+		if (handler != 0)
+			((delegate* unmanaged<nint, nint, void>)(*(nint*)(handler + 16)))(handler, policy);
+	}
+
+	[UnmanagedCallersOnly]
+	private static void OnDecideResponsePolicy(nint self, nint selector, nint webView, nint response, nint handler)
+	{
+		nint policy = PolicyCancel;
+		try
+		{
+			if (Views.ContainsKey(self) && response != 0 && SendReturnsBool(response, Sel("canShowMIMEType")))
+				policy = PolicyAllow;
 		}
 		catch (Exception)
 		{

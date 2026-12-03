@@ -28,6 +28,7 @@ internal sealed class PowerfulModDialog : WpfUiWindow
         ResizeMode = ResizeMode.NoResize;
         ExtendsContentIntoTitleBar = true;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        SetResourceReference(BackgroundProperty, "ApplicationBackgroundBrush");
 
         StackPanel body = new() { Margin = new Thickness(18, 6, 18, 18) };
         body.Children.Add(Line(name + " " + version, 16, FontWeights.SemiBold));

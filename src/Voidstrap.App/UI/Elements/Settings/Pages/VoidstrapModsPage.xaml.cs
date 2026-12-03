@@ -105,7 +105,7 @@ public partial class VoidstrapModsPage : UiPage
 
     private string _lastModSignature = "";
 
-    private static readonly ConcurrentDictionary<string, (DateTime Stamp, BitmapSource? Icon)> _iconCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, (DateTime Stamp, BitmapSource? Icon)> _iconCache = new(Paths.PathComparer);
 
     private void RenderMods()
     {
@@ -446,7 +446,7 @@ public partial class VoidstrapModsPage : UiPage
             System.Windows.Controls.TextBlock problems = new()
             {
                 Text = string.Join(Environment.NewLine, mod.Problems.TakeLast(10)),
-                FontFamily = new System.Windows.Media.FontFamily("Consolas, Cascadia Mono, monospace"),
+                FontFamily = new System.Windows.Media.FontFamily("Cascadia Mono, Consolas, SF Mono, Menlo, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace"),
                 FontSize = 11,
                 TextWrapping = TextWrapping.Wrap,
             };
@@ -894,6 +894,11 @@ public partial class VoidstrapModsPage : UiPage
                         _libraryIcons[id] = icon;
                         if (_libraryIconHosts.TryGetValue(id, out Border? host) && index.Mods.FirstOrDefault(m => m.Id == id) is { } shownMod)
                             host.Child = BuildIcon(shownMod, 8, 34);
+                        if (_detailMod?.Id == id && LibraryDetail.Visibility == Visibility.Visible)
+                        {
+                            DetailIcon.Source = icon;
+                            DetailIconFallback.Visibility = Visibility.Collapsed;
+                        }
                     }
                 }
                 RenderMods();

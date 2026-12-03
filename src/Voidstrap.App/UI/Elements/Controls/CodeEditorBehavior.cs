@@ -98,14 +98,21 @@ public static class CodeEditorBehavior
             App.Logger?.WriteLine(LOG_IDENT, "Search is unavailable: " + ex.Message);
         }
 
-        Bind(editor, Key.F, ModifierKeys.Control, () => OpenSearch(editor, replace: false));
-        Bind(editor, Key.H, ModifierKeys.Control, () => OpenSearch(editor, replace: true));
-        Bind(editor, Key.G, ModifierKeys.Control, () => GoToLine(editor));
-        Bind(editor, Key.D, ModifierKeys.Control, () => DuplicateLine(editor));
-        Bind(editor, Key.L, ModifierKeys.Control | ModifierKeys.Shift, () => DeleteLine(editor));
-        Bind(editor, Key.OemQuestion, ModifierKeys.Control, () => ToggleComment(editor));
+        BindPrimary(editor, Key.F, ModifierKeys.None, () => OpenSearch(editor, replace: false));
+        BindPrimary(editor, Key.H, ModifierKeys.None, () => OpenSearch(editor, replace: true));
+        BindPrimary(editor, Key.G, ModifierKeys.None, () => GoToLine(editor));
+        BindPrimary(editor, Key.D, ModifierKeys.None, () => DuplicateLine(editor));
+        BindPrimary(editor, Key.L, ModifierKeys.Shift, () => DeleteLine(editor));
+        BindPrimary(editor, Key.OemQuestion, ModifierKeys.None, () => ToggleComment(editor));
         Bind(editor, Key.Up, ModifierKeys.Alt, () => MoveLine(editor, -1));
         Bind(editor, Key.Down, ModifierKeys.Alt, () => MoveLine(editor, 1));
+    }
+
+    private static void BindPrimary(TextEditor editor, Key key, ModifierKeys extra, Action action)
+    {
+        Bind(editor, key, ModifierKeys.Control | extra, action);
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            Bind(editor, key, ModifierKeys.Windows | extra, action);
     }
 
     private static void Bind(TextEditor editor, Key key, ModifierKeys modifiers, Action action)
