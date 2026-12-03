@@ -323,7 +323,20 @@ public partial class App : Application
             {
                 return false;
             }
-            ProcessStartInfo startInfo = new() { FileName = executable, UseShellExecute = !Voidstrap.Utility.Platform.IsMacOS };
+            bool isWindows = Voidstrap.Utility.Platform.IsWindows;
+            string? setsid = Voidstrap.Utility.Platform.UsesLinuxHost
+                ? new Voidstrap.Core.SystemProcessService().FindExecutable("setsid")
+                : null;
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = !string.IsNullOrWhiteSpace(setsid) ? setsid : executable,
+                UseShellExecute = isWindows,
+                CreateNoWindow = !isWindows,
+            };
+            if (!string.IsNullOrWhiteSpace(setsid))
+            {
+                startInfo.ArgumentList.Add(executable);
+            }
             foreach (string argument in arguments)
             {
                 startInfo.ArgumentList.Add(argument);

@@ -291,20 +291,24 @@ public partial class ChannelPage : UiPage
         try
         {
             App.PendingSettingTasks.Clear();
-            ProcessStartInfo startInfo = new()
-            {
-                FileName = Voidstrap.Utility.Platform.IsWindows ? Paths.Application : Paths.LaunchExecutable,
-                UseShellExecute = Voidstrap.Utility.Platform.IsWindows,
-            };
             if (!Voidstrap.Utility.Platform.IsWindows)
             {
-                startInfo.ArgumentList.Add("-factoryreset");
-                startInfo.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                string[] resetArguments =
+                    Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxFlatpakHost.IsSandboxed
+                        ? ["-factoryreset"]
+                        : ["-factoryreset", Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture)];
+                if (!App.RestartApplication(resetArguments, closeRuntime: false))
+                {
+                    throw new InvalidOperationException("Voidstrap could not start the factory reset");
+                }
+                return;
             }
-            else
+            ProcessStartInfo startInfo = new()
             {
-                startInfo.Arguments = "-factoryreset " + Environment.ProcessId;
-            }
+                FileName = Paths.Application,
+                UseShellExecute = true,
+                Arguments = "-factoryreset " + Environment.ProcessId,
+            };
             using Process process =
                 Process.Start(startInfo) ?? throw new InvalidOperationException("Voidstrap could not start the factory reset");
             Application.Current.Shutdown();
