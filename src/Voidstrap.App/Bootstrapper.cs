@@ -1519,6 +1519,21 @@ public partial class Bootstrapper
                 }
 
                 bool isMocktail = provider is LinuxMocktailRuntimeProvider;
+                bool mocktailFlatpak = isMocktail && string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
+                bool usesFlatpakRuntime =
+                    (runtimeKind == RuntimeKind.Player && (!isMocktail || mocktailFlatpak))
+                    || (runtimeKind == RuntimeKind.Studio && string.Equals(installation.Provider, "Vinegar Flatpak", StringComparison.Ordinal));
+                if (usesFlatpakRuntime)
+                {
+                    await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(
+                        host.Processes,
+                        SetStatus,
+                        message => App.Logger.WriteLine(LOG_IDENT, message),
+                        cancellationToken
+                    );
+                    cancellationToken.ThrowIfCancellationRequested();
+                }
+
                 bool forceX11 =
                     Voidstrap.Integrations.Overlays.OverlaySettings.RequiresLinuxX11Session
                     && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"));
@@ -1531,7 +1546,6 @@ public partial class Bootstrapper
                     Voidstrap.Integrations.Overlays.OverlaySettings.DescribeLinuxSoberSession(forceX11)
                 );
 
-                bool mocktailFlatpak = isMocktail && string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
                 LinuxSoberLauncher resolvedLauncher = await Voidstrap.Utility.SoberLauncherCommand.ResolveAsync(
                     App.Settings.Prop.SoberLauncher,
                     !isMocktail || mocktailFlatpak,

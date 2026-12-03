@@ -1855,6 +1855,21 @@ public static class LaunchHandler
                     return;
                 }
 
+                bool usesFlatpakRuntime =
+                    (runtimeKind == Voidstrap.Platform.RuntimeKind.Player && !mocktail)
+                    || (mocktail && string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal))
+                    || (runtimeKind == Voidstrap.Platform.RuntimeKind.Studio && string.Equals(installation.Provider, "Vinegar Flatpak", StringComparison.Ordinal));
+                if (usesFlatpakRuntime)
+                {
+                    await Voidstrap.Platform.Linux.LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(
+                        host.Processes,
+                        SetPortableLaunchStatus,
+                        message => App.Logger.WriteLine("LaunchHandler::FlatpakNvidiaDriver", message),
+                        cancellation
+                    );
+                    cancellation.ThrowIfCancellationRequested();
+                }
+
                 if (mocktail)
                 {
                     bool mocktailFlatpak = string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);

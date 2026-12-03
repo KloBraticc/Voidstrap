@@ -1244,6 +1244,14 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 					|| detail.Contains("video subsystem", StringComparison.OrdinalIgnoreCase))
 					return new OperationFailure("SoberDisplayUnavailable", "Sober could not open a window. Start Voidstrap from your desktop session and check that Sober has access to its Wayland or X11 socket.", CapabilityState.Experimental);
 				detail = new string(detail.Where(character => !char.IsControl(character)).Take(256).ToArray());
+				if (detail.Contains("GLX visual", StringComparison.OrdinalIgnoreCase)
+					|| detail.Contains("graphics device", StringComparison.OrdinalIgnoreCase)
+					|| detail.Contains("Vulkan", StringComparison.OrdinalIgnoreCase))
+				{
+					string? driverHint = LinuxFlatpakNvidiaDriver.DescribeMissingDriverHint();
+					if (!string.IsNullOrWhiteSpace(driverHint))
+						detail += driverHint;
+				}
 				return new OperationFailure("SoberStartupCrash", "Sober stopped while starting: " + detail, CapabilityState.Experimental);
 			}
 		}
@@ -1525,6 +1533,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 			OperationResult<SoberFlatpakSelection> discovered = await FindSoberInstallationAsync(processes, cancellationToken).ConfigureAwait(false);
 			if (!discovered.Succeeded || discovered.Value is null)
 				return false;
+			await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(processes, report, null, cancellationToken).ConfigureAwait(false);
 			SoberFlatpakSelection selection = discovered.Value;
 			StartedInThisProcess = true;
 			process = assist is null
@@ -1817,6 +1826,7 @@ public sealed partial class LinuxSoberRuntimeProvider : IRobloxRuntimeProvider
 		RuntimeInstallation installation = selection.Installation;
 
 		await LinuxFlatpakHost.PrepareSessionEnvironmentAsync(_processes, cancellationToken).ConfigureAwait(false);
+		await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, StartupStatus, null, cancellationToken).ConfigureAwait(false);
 		List<string> arguments = ["run", selection.Scope];
 		arguments.AddRange(LinuxFlatpakHost.GetLaunchEnvironmentArguments());
 		if (ForceX11Session)
@@ -2101,9 +2111,11 @@ public sealed partial class LinuxVinegarStudioRuntimeProvider : IRobloxRuntimePr
 			if (!LinuxFlatpakHost.TryCreateHostCommand(_processes, installation.Location, arguments, out launchCommand, false))
 				return OperationResult<LaunchSession>.Fail("VinegarLaunchFailed", "The native Vinegar launcher is unavailable", CapabilityState.RequiresExternalRuntime);
 		}
-		else if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out launchCommand, false))
+		else
 		{
-			return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is not installed", CapabilityState.RequiresExternalRuntime);
+			await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, null, null, cancellationToken).ConfigureAwait(false);
+			if (!LinuxFlatpakHost.TryCreateCommand(_processes, arguments, out launchCommand, false))
+				return OperationResult<LaunchSession>.Fail("FlatpakMissing", "Flatpak is not installed", CapabilityState.RequiresExternalRuntime);
 		}
 		OperationResult<ProcessStartResult> result = await _processes.StartAsync(
 			launchCommand,

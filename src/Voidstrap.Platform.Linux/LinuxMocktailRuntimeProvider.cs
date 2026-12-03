@@ -365,7 +365,10 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 		bool isHome = IsDefaultHomeRequest(normalizedLink) || SoberLaunchLink.IsHomeLaunch(normalizedLink);
 		bool flatpak = string.Equals(installation.Provider, "Mocktail (Flatpak)", StringComparison.Ordinal);
 		if (flatpak)
+		{
 			await LinuxFlatpakHost.PrepareSessionEnvironmentAsync(_processes, cancellationToken).ConfigureAwait(false);
+			await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, StartupStatus, null, cancellationToken).ConfigureAwait(false);
+		}
 
 		LinuxSoberLauncher launcher = LauncherCommand;
 		bool hasEffects = flatpak

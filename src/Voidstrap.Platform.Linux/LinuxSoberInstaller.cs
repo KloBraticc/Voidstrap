@@ -189,17 +189,32 @@ public sealed partial class LinuxSoberInstaller
 		if (remote.Succeeded)
 		{
 			OperationResult fromRemote = await InstallTargetAsync([RemoteName, SoberApplicationId], "Installing Sober from Flathub", cancellationToken).ConfigureAwait(false);
-			if (fromRemote.Succeeded || fromRemote.Failure?.Code == StalledCode)
+			if (fromRemote.Succeeded)
+			{
+				await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, Report, null, cancellationToken).ConfigureAwait(false);
+				return fromRemote;
+			}
+			if (fromRemote.Failure?.Code == StalledCode)
 			{
 				return fromRemote;
 			}
 
 			OperationResult fromReference = await InstallTargetAsync([ReferenceUrl], "Trying the Sober download reference", cancellationToken).ConfigureAwait(false);
-			return fromReference.Succeeded ? fromReference : fromRemote;
+			if (fromReference.Succeeded)
+			{
+				await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, Report, null, cancellationToken).ConfigureAwait(false);
+				return fromReference;
+			}
+			return fromRemote;
 		}
 
 		OperationResult referenceOnly = await InstallTargetAsync([ReferenceUrl], "Installing Sober from its download reference", cancellationToken).ConfigureAwait(false);
-		return referenceOnly.Succeeded ? referenceOnly : remote;
+		if (referenceOnly.Succeeded)
+		{
+			await LinuxFlatpakNvidiaDriver.EnsureInstalledAsync(_processes, Report, null, cancellationToken).ConfigureAwait(false);
+			return referenceOnly;
+		}
+		return remote;
 	}
 
 	private static async Task WaitForInstallElsewhereAsync(int processId, CancellationToken cancellationToken)
