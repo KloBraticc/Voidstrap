@@ -11444,4 +11444,19 @@
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>التحكم بالمركب X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>تجاوز أو تعطيل مكون X11 مؤقتًا أثناء تشغيل Roblox واستعادته عند الخروج. يؤدي تجاوز النافذة إلى تجنب حدوث خلل في العرض على أجهزة العرض المتعددة وأجهزة GPU المختلطة.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>عن</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>تجاوز لكل نافذة (مستحسن)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>تعطيل الملحن أثناء اللعب</value>
+  </data>
 </root>

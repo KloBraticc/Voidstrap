@@ -11444,4 +11444,19 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 合成器控制</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>在 Roblox 运行时绕过或暂时禁用 X11 合成器，并在退出时恢复它。每个窗口旁路可避免多显示器和混合 GPU 设置上的显示故障。</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>离开</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>每个窗口绕过（推荐）</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>播放时禁用合成器</value>
+  </data>
 </root>

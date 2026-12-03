@@ -11135,4 +11135,19 @@ Piemērs:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompositora vadība</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Apejiet vai īslaicīgi atspējojiet X11 kompositoru, kamēr Roblox darbojas, un atjaunojiet to, izejot. Viena loga apiešana novērš displeja traucējumus vairāku monitoru un hibrīda GPU iestatījumos.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Izslēgts</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Katram logam apiet (ieteicams)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Atspējot kompozīciju atskaņošanas laikā</value>
+  </data>
 </root>

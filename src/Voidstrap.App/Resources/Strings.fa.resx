@@ -11444,4 +11444,19 @@ SteamVR را الان نصب کنم؟</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>کنترل کامپوزیتور X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>هنگامی که Roblox اجرا می شود، کامپوزیتور X11 را دور بزنید یا موقتاً غیرفعال کنید و در هنگام خروج آن را بازیابی کنید. دور زدن هر پنجره از اشکالات نمایش در تنظیمات چند مانیتور و هیبریدی GPU جلوگیری می کند.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>دور زدن هر پنجره (توصیه می شود)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>هنگام بازی، Compositor را غیرفعال کنید</value>
+  </data>
 </root>

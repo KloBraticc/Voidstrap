@@ -11135,4 +11135,19 @@ Tauira:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 mana kaitito</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Haere, whakakorehia ranei mo te wa poto te kaitito X11 i te wa e rere ana a Roblox me te whakahoki ano i te putanga. Ma te maataki matapihi ka karo i nga raru whakaatu i runga i te maha o te aroturuki me te ranu GPU setups.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Wehe</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Ia matapihi karohia (e taunakitia ana)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Monokia te kaitito i te wa e purei ana</value>
+  </data>
 </root>

@@ -11444,4 +11444,19 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Контроль композитора X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Обійти або тимчасово вимкнути композитор X11 під час роботи Roblox і відновити його після виходу. Повіконний обхід дозволяє уникнути збоїв відображення на кількох моніторах і гібридних налаштуваннях GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Обхід вікна (рекомендовано)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Вимкнути композитор під час відтворення</value>
+  </data>
 </root>

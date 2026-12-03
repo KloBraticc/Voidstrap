@@ -11137,4 +11137,19 @@ SteamVR-г одоо суулгах уу?</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 композиторын хяналт</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox ажиллаж байх үед X11 композиторыг тойрч гарах буюу түр идэвхгүй болгож, гарах үед сэргээнэ үү. Цонх бүрийг тойрч гарах нь олон монитор болон эрлийз GPU тохиргооны дэлгэцийн доголдлоос зайлсхийдэг.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Унтраах</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Цонх тойрч гарах (санал болгож байна)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Тоглож байх үед композиторыг идэвхгүй болгох</value>
+  </data>
 </root>

@@ -11134,4 +11134,19 @@ Voorbeeld:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 samesteller beheer</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Omseil of deaktiveer die X11-samesteller tydelik terwyl Roblox loop en herstel dit by uitgang. Per venster-omleiding vermy vertoonfoute op multimonitor en baster GPU-opstellings.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Af</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Per vensteromleiding (aanbeveel)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Deaktiveer samesteller terwyl jy speel</value>
+  </data>
 </root>

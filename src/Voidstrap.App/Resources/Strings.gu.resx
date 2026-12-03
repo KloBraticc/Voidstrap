@@ -11135,4 +11135,19 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 કમ્પોઝિટર નિયંત્રણ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>જ્યારે Roblox ચાલે છે ત્યારે X11 કમ્પોઝિટરને બાયપાસ કરો અથવા અસ્થાયી રૂપે અક્ષમ કરો અને બહાર નીકળવા પર તેને પુનઃસ્થાપિત કરો. પ્રતિ વિન્ડો બાયપાસ મલ્ટી મોનિટર અને હાઇબ્રિડ GPU સેટઅપ પર ડિસ્પ્લે ગ્લીચને ટાળે છે.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>બંધ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>વિન્ડો બાયપાસ દીઠ (ભલામણ કરેલ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>વગાડતી વખતે કમ્પોઝિટરને અક્ષમ કરો</value>
+  </data>
 </root>

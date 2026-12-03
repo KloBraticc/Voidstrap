@@ -11135,4 +11135,19 @@ Shembull:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Kontrolli i kompozitorit X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Anashkaloni ose çaktivizoni përkohësisht kompozitorin X11 ndërsa Roblox funksionon dhe rivendoseni atë në dalje. Anashkalimi për dritare shmang defektet e ekranit në konfigurimet e shumë monitorëve dhe GPU hibride.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Joaktiv</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Për anashkalim të dritares (rekomandohet)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Çaktivizo kompozitorin gjatë lojës</value>
+  </data>
 </root>

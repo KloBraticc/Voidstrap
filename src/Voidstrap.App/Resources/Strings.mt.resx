@@ -11135,4 +11135,19 @@ Eżempju:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Kontroll tal-kompożitur X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Bypass jew iddiżattiva temporanjament il-kompożitur X11 waqt li Roblox jaħdem u restawrah mal-ħruġ. Il-bypass għal kull tieqa jevita glitches tal-wiri fuq multi monitor u setups GPU ibridi.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Mitfi</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Kull bypass tat-tieqa (rakkomandat)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Iddiżattiva l-kompożitur waqt il-logħob</value>
+  </data>
 </root>

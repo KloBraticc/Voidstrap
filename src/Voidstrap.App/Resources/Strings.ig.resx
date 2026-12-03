@@ -11135,4 +11135,19 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Njikwa ihe nchịkọta X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Nyefee ma ọ bụ gbanyụọ ihe nchịkọta X11 nwa oge ka Roblox na-agba ma weghachi ya na ọpụpụ. Otu ngafe mpio ọ bụla na-ezere glitches ngosi na ọtụtụ ihe nleba anya yana nhazi ngwakọ GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Gbanyụọ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Kwa ngafe mpio (atụ aro)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Gbanyụọ onye na-ede ihe mgbe ị na-egwu egwu</value>
+  </data>
 </root>

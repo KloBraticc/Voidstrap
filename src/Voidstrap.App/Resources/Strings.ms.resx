@@ -11445,4 +11445,19 @@ Contoh:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Kawalan penggubah X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Pintas atau lumpuhkan sementara penggubah X11 semasa Roblox berjalan dan pulihkannya semasa keluar. Pintasan setiap tetingkap mengelakkan gangguan paparan pada pelbagai monitor dan persediaan GPU hibrid.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Mati</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Setiap pintasan tetingkap (disyorkan)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Lumpuhkan penggubah semasa bermain</value>
+  </data>
 </root>

@@ -11136,4 +11136,19 @@ SteamVR-ро ҳозир насб кунед?</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Назорати композитори X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Ҳангоми кор кардани Roblox композитори X11-ро паси сар кунед ё муваққатан ғайрифаъол кунед ва ҳангоми баромадан онро барқарор кунед. Дар як гузари тиреза хатогиҳои намоишро дар танзимоти бисёр монитор ва гибридии GPU пешгирӣ мекунад.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Хомӯш</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Дар як гузаргоҳи тиреза (тавсия дода мешавад)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Композиторро ҳангоми бозӣ хомӯш кунед</value>
+  </data>
 </root>

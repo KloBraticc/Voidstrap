@@ -11135,4 +11135,19 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>ការគ្រប់គ្រងសមាសធាតុ X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>រំលង ឬបិទកម្មវិធីតែង X11 ជាបណ្ដោះអាសន្ន ខណៈពេលដែល Roblox ដំណើរការ ហើយស្ដារវានៅពេលចេញ។ រាល់ការឆ្លងកាត់បង្អួច ជៀសវាងការមិនប្រក្រតីនៃអេក្រង់នៅលើម៉ូនីទ័រច្រើន និងការដំឡើង GPU កូនកាត់។</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ឆ្លងកាត់បង្អួចមួយ (បានណែនាំ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>បិទកម្មវិធីតែងពេលកំពុងលេង</value>
+  </data>
 </root>

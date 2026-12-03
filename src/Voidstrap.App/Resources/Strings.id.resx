@@ -11445,4 +11445,19 @@ Contoh:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Kontrol kompositor X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Lewati atau nonaktifkan sementara kompositor X11 saat Roblox berjalan dan pulihkan saat keluar. Bypass per jendela menghindari gangguan tampilan pada pengaturan multi monitor dan hybrid GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Mati</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Bypass per jendela (disarankan)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Nonaktifkan kompositor saat bermain</value>
+  </data>
 </root>

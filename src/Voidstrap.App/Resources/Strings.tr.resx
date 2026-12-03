@@ -11444,4 +11444,19 @@ Farklı bir klasör seçip tekrar deneyin.</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 birleştirici kontrolü</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox çalışırken X11 oluşturucuyu atlayın veya geçici olarak devre dışı bırakın ve çıkışta onu geri yükleyin. Her pencereyi atlama, çoklu monitör ve hibrit GPU kurulumlarında ekran hatalarını önler.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Pencere baypas başına (önerilir)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Oynatma sırasında besteciyi devre dışı bırak</value>
+  </data>
 </root>

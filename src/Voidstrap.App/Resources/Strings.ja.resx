@@ -11445,4 +11445,19 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 コンポジター コントロール</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox の実行中に X11 コンポジターをバイパスまたは一時的に無効にし、終了時に復元します。ウィンドウごとのバイパスにより、マルチ モニターおよびハイブリッド GPU セットアップでの表示の不具合が回避されます。</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ウィンドウごとのバイパス (推奨)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>再生中にコンポジターを無効にする</value>
+  </data>
 </root>

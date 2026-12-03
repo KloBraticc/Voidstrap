@@ -11134,4 +11134,19 @@ Adibidea:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 konposaketa kontrola</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Saihestu edo desgaitu aldi baterako X11 konposatzailea Roblox abiarazten den bitartean eta leheneratu irtetean. Leiho bakoitzeko saihespenak monitore anitzeko eta GPU konfigurazio hibridoetan bistaratze akatsak saihesten ditu.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Desaktibatuta</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Leiho saihesbide bakoitzeko (gomendatua)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Desgaitu konposatzailea erreproduzitzen ari zaren bitartean</value>
+  </data>
 </root>

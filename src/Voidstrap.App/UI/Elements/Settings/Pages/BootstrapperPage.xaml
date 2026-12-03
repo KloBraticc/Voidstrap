@@ -224,6 +224,9 @@
           <controls:OptionControl Header="{resources:Loc Ui_Integrations_FPSUnlocker}" Description="{Binding UncapFpsDescription, Mode=OneWay}" IsEnabled="{Binding UncapFpsToggleEnabled, Mode=OneWay}">
             <ui:ToggleSwitch IsChecked="{Binding UncapFPS, Mode=TwoWay}" />
           </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Integrations_X11Compositor_Title}" Description="{resources:Loc Ui_Integrations_X11Compositor_Description}" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}">
+            <ComboBox MinWidth="240" ItemsSource="{Binding LinuxX11CompositorModes}" SelectedIndex="{Binding LinuxX11CompositorModeIndex, Mode=TwoWay}" />
+          </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Integrations_MacVirtualDisplayRefreshRate}" Description="{resources:Loc Ui_Integrations_MacVirtualDisplayRefreshRate_Description}" IsEnabled="{Binding UncapFPS, Mode=OneWay}" Visibility="{x:Static platform:PlatformFeatureVisibility.MacOSIntegration}">
             <ComboBox MinWidth="120" ItemsSource="{Binding MacVirtualDisplayRefreshRates}" SelectedItem="{Binding MacVirtualDisplayRefreshRate, Mode=TwoWay}" ItemStringFormat="{}{0} Hz" />
           </controls:OptionControl>

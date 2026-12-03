@@ -11134,4 +11134,19 @@ primjer:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kontrola kompozitora</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Zaobiđite ili privremeno onemogućite X11 kompozitor dok Roblox radi i vratite ga na izlaz. Zaobilaženje po prozoru izbjegava probleme s prikazom na više monitora i hibridnim GPU postavkama.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Zaobilaznica po prozoru (preporučeno)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Onemogućite kompozitor tokom igranja</value>
+  </data>
 </root>

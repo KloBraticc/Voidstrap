@@ -11137,4 +11137,19 @@ SteamVR азыр орнотулбу?</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>XP0X түзүүчү башкаруу</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox иштеп жатканда X11 түзүүчүсүн айланып өтүңүз же убактылуу өчүрүңүз жана чыгууда аны калыбына келтириңиз. Ар бир терезени айланып өтүү мульти монитордогу жана гибриддик GPU орнотууларындагы дисплейдеги мүчүлүштүктөрдү болтурбайт.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Өчүк</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Ар бир терезени айланып өтүү (сунушталат)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Ойноп жатканда түзүүчүнү өчүрүңүз</value>
+  </data>
 </root>

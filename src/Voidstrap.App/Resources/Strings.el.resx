@@ -11134,4 +11134,19 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Έλεγχος συνθέτη X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Παρακάμψτε ή απενεργοποιήστε προσωρινά τον συνθέτη X11 ενώ εκτελείται το Roblox και επαναφέρετέ τον κατά την έξοδο. Η παράκαμψη ανά παράθυρο αποφεύγει δυσλειτουργίες στην οθόνη σε ρυθμίσεις πολλαπλών οθονών και υβριδικών GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Μακριά από</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Παράκαμψη ανά παράθυρο (συνιστάται)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Απενεργοποιήστε το compositor κατά την αναπαραγωγή</value>
+  </data>
 </root>

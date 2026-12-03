@@ -278,6 +278,9 @@ public partial class App : Application
         try
         {
             Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession();
+            Voidstrap.Platform.Linux.LinuxX11CompositorController.EndSession(
+                message => Logger.WriteLine("LinuxX11Compositor", message)
+            );
             bool closed = false;
             if (Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow())
             {
@@ -1184,6 +1187,15 @@ public partial class App : Application
         if (!LaunchSettings.WatcherFlag.Active)
         {
             TryStartup("AssetWarp leftover cleanup", AssetWarpLegacyCleanup.Run);
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                TryStartup(
+                    "Linux X11 compositor restore",
+                    () => Voidstrap.Platform.Linux.LinuxX11CompositorController.RestoreInterruptedSession(
+                        message => Logger.WriteLine("LinuxX11Compositor", message)
+                    )
+                );
+            }
         }
         if (TryAutoElevateForFrameGen())
         {
@@ -2538,6 +2550,11 @@ public partial class App : Application
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             TryShutdown(Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession);
+            TryShutdown(() =>
+                Voidstrap.Platform.Linux.LinuxX11CompositorController.EndSession(
+                    message => Logger.WriteLine("LinuxX11Compositor", message)
+                )
+            );
             TryShutdown(Voidstrap.Integrations.Overlays.OverlayHub.Shutdown);
         }
         TryShutdown(Voidstrap.Integrations.Overlays.RobloxWindowTracker.Shutdown);

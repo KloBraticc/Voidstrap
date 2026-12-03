@@ -11135,4 +11135,19 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 සංයුක්ත පාලනය</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox ධාවනය වන අතරතුර X11 සංයුක්තකාරකය මඟහැර හෝ තාවකාලිකව අක්‍රිය කර පිටවීමේදී එය ප්‍රතිසාධනය කරන්න. එක් කවුළුවක බයිපාස් බහු මොනිටරය සහ දෙමුහුන් GPU සැකසුම් වල සංදර්ශක දෝෂ මග හැරේ.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>අක්රියයි</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>එක් කවුළුවකට මග හැරීම (නිර්දේශිත)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ක්‍රීඩා කරන අතරතුර සංයුතිය අක්‍රිය කරන්න</value>
+  </data>
 </root>

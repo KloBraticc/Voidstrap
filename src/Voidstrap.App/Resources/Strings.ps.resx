@@ -11135,4 +11135,19 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>د X11 کمپوزټر کنټرول</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>د X11 کمپوزټر بای پاس یا په لنډمهاله توګه غیر فعال کړئ پداسې حال کې چې Roblox چلیږي او د وتلو پرمهال یې بحال کړئ. د هرې کړکۍ بای پاس په ملټي مانیټر او هایبرډ GPU سیټ اپونو کې د ښودلو غلطیو څخه مخنیوی کوي.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>بند</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>هره کړکۍ بای پاس (سپارښتنه)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>د لوبې کولو پرمهال کمپوزونکی غیر فعال کړئ</value>
+  </data>
 </root>

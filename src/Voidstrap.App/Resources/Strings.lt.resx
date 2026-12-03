@@ -11445,4 +11445,19 @@ Pavyzdys:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompozitoriaus valdymas</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Apeiti arba laikinai išjungti X11 kompozitorių, kol Roblox veikia, ir atstatyti jį išėjus. Vieno lango apėjimas leidžia išvengti ekrano trikdžių kelių monitorių ir hibridinėse GPU sąrankose.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Išjungta</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Vienam lango apėjimui (rekomenduojama)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Žaidžiant išjungti kompozitorių</value>
+  </data>
 </root>

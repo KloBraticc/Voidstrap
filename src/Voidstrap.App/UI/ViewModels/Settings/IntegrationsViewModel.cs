@@ -730,6 +730,28 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
             ? string.Format(Strings.Ui_Integrations_MacVirtualDisplay_Description, Voidstrap.Utility.MacVirtualDisplaySession.CurrentRefreshRate)
             : Strings.Ui_Integrations_UncapFps_Description;
 
+    public IReadOnlyList<string> LinuxX11CompositorModes { get; } =
+        new[]
+        {
+            Strings.Ui_Integrations_X11Compositor_Off,
+            Strings.Ui_Integrations_X11Compositor_PerWindowBypass,
+            Strings.Ui_Integrations_X11Compositor_DisableWhilePlaying
+        };
+
+    public int LinuxX11CompositorModeIndex
+    {
+        get => Math.Clamp(App.Settings.Prop.LinuxX11CompositorMode, 0, LinuxX11CompositorModes.Count - 1);
+        set
+        {
+            int clamped = Math.Clamp(value, 0, LinuxX11CompositorModes.Count - 1);
+            if (App.Settings.Prop.LinuxX11CompositorMode == clamped)
+                return;
+            App.Settings.Prop.LinuxX11CompositorMode = clamped;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(LinuxX11CompositorModeIndex));
+        }
+    }
+
     public IReadOnlyList<int> MacVirtualDisplayRefreshRates { get; } = new[] { 60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 280, 300, 360, 480 };
 
     public int MacVirtualDisplayRefreshRate

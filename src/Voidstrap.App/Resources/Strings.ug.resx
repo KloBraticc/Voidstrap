@@ -11134,4 +11134,19 @@ Uptime: {1}
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 بىرىكمە كونترول</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox ئىجرا بولغاندا X11 كومپوزىتورنى ئىككى قېتىم بېسىپ ياكى ۋاقىتلىق توختىتىڭ ۋە چېكىنىپ ئەسلىگە كەلتۈرۈڭ. ھەر بىر كۆزنەكتىن ئايلىنىپ ئۆتۈش كۆپ كۆرسەتكۈچ ۋە ئارىلاش ماتورلۇق GPU تەڭشىكىدە كاشىلا كۆرۈلۈشىدىن ساقلىنىدۇ.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ھەر بىر كۆزنەكتىن ئايلىنىپ ئۆتۈش (تەۋسىيە قىلىنغان)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ئويناۋاتقاندا كومپوزىتورنى چەكلەڭ</value>
+  </data>
 </root>

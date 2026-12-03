@@ -11135,4 +11135,19 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 կոմպոզիտորի կառավարում</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Շրջանցեք կամ ժամանակավորապես անջատեք X11 կոմպոզիտորը մինչ Roblox-ն աշխատում է և վերականգնեք այն ելքի ժամանակ: Մեկ պատուհանի շրջանցմամբ խուսափում են ցուցադրման խափանումները բազմամոնիտորի և հիբրիդային GPU կարգավորումների վրա:</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Անջատված</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Մեկ պատուհանի շրջանցում (խորհուրդ է տրվում)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Անջատել կոմպոզիտորը խաղալիս</value>
+  </data>
 </root>

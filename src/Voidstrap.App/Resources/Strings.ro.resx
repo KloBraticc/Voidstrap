@@ -11445,4 +11445,19 @@ Exemplu:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Controlul compozitorului X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Ocoliți sau dezactivați temporar compozitorul X11 în timp ce Roblox rulează și restabiliți-l la ieșire. Ocolirea per fereastră evită erorile de afișare pe setările multimonitoare și hibride GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Ocolire pe fereastră (recomandat)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Dezactivează compozitorul în timpul redării</value>
+  </data>
 </root>

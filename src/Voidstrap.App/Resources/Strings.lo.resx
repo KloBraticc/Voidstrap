@@ -11135,4 +11135,19 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>ການຄວບຄຸມອົງປະກອບ X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>ຂ້າມ ຫຼືປິດການໃຊ້ງານຕົວປະກອບ X11 ຊົ່ວຄາວ ໃນຂະນະທີ່ Roblox ແລ່ນ ແລະຟື້ນຟູມັນໃນເວລາອອກ. ຂ້າມຜ່ານປ່ອງຢ້ຽມເພື່ອຫຼີກເວັ້ນການສະແດງຂໍ້ບົກພ່ອງໃນຫຼາຍຈໍພາບ ແລະການຕິດຕັ້ງ GPU ແບບປະສົມ.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ປິດ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ຂ້າມປ່ອງຢ້ຽມ (ແນະນຳ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ປິດການໃຊ້ງານຕົວປະກອບໃນຂະນະທີ່ກຳລັງຫຼິ້ນ</value>
+  </data>
 </root>

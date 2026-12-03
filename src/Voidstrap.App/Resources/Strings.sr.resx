@@ -11137,4 +11137,19 @@ Voidstrap блокира програме, друге фасцикле и ваш
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>КСПХ0Кс контрола композитора</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Заобиђите или привремено онемогућите КСПХ0Кс композитор док КСПХ1Кс ради и вратите га по изласку. Заобилажење по прозору избегава проблеме са приказом на више монитора и хибридним КСПХ2Кс подешавањима.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Офф</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Заобилажење по прозору (препоручено)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Онемогућите композитор током играња</value>
+  </data>
 </root>

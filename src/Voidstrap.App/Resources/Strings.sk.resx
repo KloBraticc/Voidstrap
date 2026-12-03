@@ -11135,4 +11135,19 @@ Príklad:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Ovládanie skladateľa X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Obíďte alebo dočasne zakážte kompozíciu X11 počas spustenia Roblox a obnovte ho pri ukončení. Obtok na okno zabraňuje chybám zobrazenia pri nastaveniach viacerých monitorov a hybridných GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Vypnuté</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Obtok na okno (odporúčané)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Zakázať skladateľ počas hrania</value>
+  </data>
 </root>

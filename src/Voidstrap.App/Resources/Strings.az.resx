@@ -11136,4 +11136,19 @@ Misal:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompozitor nəzarəti</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox işləyərkən X11 kompozitorunu keçin və ya müvəqqəti olaraq söndürün və çıxışda onu bərpa edin. Pəncərədən keçmək çoxlu monitor və hibrid GPU quraşdırmalarında displey xətalarının qarşısını alır.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Söndür</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Hər pəncərə bypass (tövsiyə olunur)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Oynayarkən kompozitoru deaktiv edin</value>
+  </data>
 </root>

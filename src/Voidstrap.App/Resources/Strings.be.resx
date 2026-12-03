@@ -11134,4 +11134,19 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Кіраванне кампазітарам X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Абыйсці або часова адключыць кампазітар X11 падчас працы Roblox і аднавіць яго пры выхадзе. Пааконны абыход дазваляе пазбегнуць збояў адлюстравання на некалькіх маніторах і гібрыдных наладах GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Выкл</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Абыход акна (рэкамендуецца)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Адключыць кампазітар падчас гульні</value>
+  </data>
 </root>

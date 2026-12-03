@@ -11136,4 +11136,19 @@ Mfano:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Udhibiti wa mtunzi wa X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Bypass au zima kwa muda mtunzi X11 wakati Roblox inaendesha na kuirejesha inapotoka. Kwa kila dirisha bypass huepuka hitilafu za kuonyesha kwenye vifuatiliaji vingi na usanidi wa mseto wa GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Imezimwa</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Kwa kila dirisha (inapendekezwa)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Zima mtunzi wakati wa kucheza</value>
+  </data>
 </root>

@@ -11135,4 +11135,19 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 कंपोझिटर नियंत्रण</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox चालत असताना बायपास करा किंवा X11 कंपोझिटर तात्पुरते अक्षम करा आणि बाहेर पडताना पुनर्संचयित करा. प्रति विंडो बायपास मल्टी मॉनिटर आणि हायब्रिड GPU सेटअपवर डिस्प्ले ग्लिच टाळतो.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>प्रति विंडो बायपास (शिफारस केलेले)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>प्ले करताना कंपोझिटर अक्षम करा</value>
+  </data>
 </root>

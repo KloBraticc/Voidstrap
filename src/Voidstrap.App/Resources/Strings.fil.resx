@@ -11443,4 +11443,19 @@ Halimbawa:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 compositor control</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>I-bypass o pansamantalang i-disable ang X11 compositor habang tumatakbo ang Roblox at i-restore ito sa labasan. Iniiwasan ng bawat window bypass ang display glitches sa multi monitor at hybrid GPU setup.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Naka-off</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Bawat window bypass (inirerekomenda)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Huwag paganahin ang kompositor habang naglalaro</value>
+  </data>
 </root>

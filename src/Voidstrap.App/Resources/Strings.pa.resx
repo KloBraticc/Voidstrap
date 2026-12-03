@@ -11135,4 +11135,19 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 ਕੰਪੋਜ਼ਿਟਰ ਕੰਟਰੋਲ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>X11 ਕੰਪੋਜ਼ਿਟਰ ਨੂੰ ਬਾਈਪਾਸ ਕਰੋ ਜਾਂ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਅਸਮਰੱਥ ਕਰੋ ਜਦੋਂ ਕਿ Roblox ਚੱਲਦਾ ਹੈ ਅਤੇ ਬਾਹਰ ਜਾਣ 'ਤੇ ਇਸਨੂੰ ਰੀਸਟੋਰ ਕਰੋ। ਪ੍ਰਤੀ ਵਿੰਡੋ ਬਾਈਪਾਸ ਮਲਟੀ ਮਾਨੀਟਰ ਅਤੇ ਹਾਈਬ੍ਰਿਡ GPU ਸੈਟਅਪਾਂ 'ਤੇ ਡਿਸਪਲੇਅ ਗਲਤੀਆਂ ਤੋਂ ਬਚਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ਪ੍ਰਤੀ ਵਿੰਡੋ ਬਾਈਪਾਸ (ਸਿਫਾਰਸ਼ੀ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ਚਲਾਉਣ ਵੇਲੇ ਕੰਪੋਜ਼ਿਟਰ ਨੂੰ ਅਯੋਗ ਕਰੋ</value>
+  </data>
 </root>

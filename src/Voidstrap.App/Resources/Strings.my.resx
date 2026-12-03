@@ -11134,4 +11134,19 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 ပေါင်းစပ်ထိန်းချုပ်မှု</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox လည်ပတ်နေစဉ်တွင် X11 ပေါင်းစပ်မှုကို ရှောင်ကွင်း သို့မဟုတ် ယာယီပိတ်ပါ။ Window bypass သည် multi monitor နှင့် hybrid GPU ဆက်တင်များတွင် display ချို့ယွင်းချက်များကို ရှောင်ရှားသည်။</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ပိတ်သည်။</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ဝင်းဒိုးကို ကျော်ဖြတ်ရန် (အကြံပြုထားသည်)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ကစားနေစဉ် တေးစုကို ပိတ်ပါ။</value>
+  </data>
 </root>

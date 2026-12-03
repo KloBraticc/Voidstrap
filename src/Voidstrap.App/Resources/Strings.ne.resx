@@ -11135,4 +11135,19 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 कम्पोजिटर नियन्त्रण</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox चलिरहेको बेला X11 कम्पोजिटरलाई बाइपास गर्नुहोस् वा अस्थायी रूपमा असक्षम गर्नुहोस् र बाहिर निस्कँदा यसलाई पुनर्स्थापना गर्नुहोस्। प्रति सञ्झ्याल बाइपासले बहु मोनिटर र हाइब्रिड GPU सेटअपहरूमा प्रदर्शन ग्लिचहरूलाई बेवास्ता गर्छ।</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>बन्द</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>प्रति विन्डो बाइपास (सिफारिस गरिएको)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>प्ले गर्दा कम्पोजिटर असक्षम पार्नुहोस्</value>
+  </data>
 </root>

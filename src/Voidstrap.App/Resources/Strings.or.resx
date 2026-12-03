@@ -11135,4 +11135,19 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 କମ୍ପୋଜିଟର ନିୟନ୍ତ୍ରଣ |</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox ଚାଲୁଥିବାବେଳେ X11 କମ୍ପୋଜିଟରକୁ ବାଇପାସ୍ କିମ୍ବା ଅସ୍ଥାୟୀ ଭାବରେ ଅକ୍ଷମ କରନ୍ତୁ | ପ୍ରତି ୱିଣ୍ଡୋ ବାଇପାସ୍ ମଲ୍ଟି ମନିଟର ଏବଂ ହାଇବ୍ରିଡ୍ GPU ସେଟଅପ୍ ଉପରେ ପ୍ରଦର୍ଶିତ ଗ୍ଲିଚ୍ କୁ ଏଡାଇଥାଏ |</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ବନ୍ଦ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ପ୍ରତି ୱିଣ୍ଡୋ ବାଇପାସ୍ (ପରାମର୍ଶିତ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ଖେଳିବା ସମୟରେ ରଚନାକୁ ଅକ୍ଷମ କରନ୍ତୁ |</value>
+  </data>
 </root>

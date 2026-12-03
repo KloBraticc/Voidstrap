@@ -11444,4 +11444,19 @@ Ví dụ:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Điều khiển bộ tổng hợp X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Bỏ qua hoặc tạm thời vô hiệu hóa bộ tổng hợp X11 trong khi Roblox chạy và khôi phục nó khi thoát. Bỏ qua mỗi cửa sổ sẽ tránh được sự cố hiển thị trên nhiều màn hình và thiết lập GPU kết hợp.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Bỏ qua mỗi cửa sổ (được khuyến nghị)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Vô hiệu hóa bộ tổng hợp trong khi chơi</value>
+  </data>
 </root>

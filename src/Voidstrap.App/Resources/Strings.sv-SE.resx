@@ -11443,4 +11443,19 @@ Exempel:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompositörkontroll</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Förbigå eller inaktivera X11-kompositören tillfälligt medan Roblox körs och återställ den vid utgång. Förbikoppling per fönster undviker skärmfel på multimonitor och hybrid GPU-inställningar.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Förbikoppling per fönster (rekommenderas)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Inaktivera kompositör medan du spelar</value>
+  </data>
 </root>

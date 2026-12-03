@@ -11134,4 +11134,19 @@ Mysal:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompozitor dolandyryşy</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox işleýän wagtynda X11 kompozitoryny aýlaň ýa-da wagtlaýyn öçüriň we çykyşda dikeldiň. Her penjireden aýlanyp geçmek, köp monitorda we gibrid GPU sazlamalarynda görkezilişden gaça durýar.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Öçürilen</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Penjireden aýlanyp geçmek (maslahat berilýär)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Oýnaýarka kompozitory öçüriň</value>
+  </data>
 </root>

@@ -11134,4 +11134,19 @@ Näide:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompositori juhtimine</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Minge X11 kompositorist mööda või ajutiselt keelake Roblox töötamise ajal ja taastage see väljumisel. Aknast möödaviimine väldib kuva tõrkeid mitme monitori ja hübriidse GPU seadistuste korral.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Väljas</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Akna ümbersõidu kohta (soovitatav)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Keelake kompositor mängimise ajal</value>
+  </data>
 </root>

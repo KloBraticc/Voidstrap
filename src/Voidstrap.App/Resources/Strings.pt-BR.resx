@@ -11445,4 +11445,19 @@ Exemplo:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Controle do compositor X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Ignore ou desative temporariamente o compositor X11 enquanto o Roblox é executado e restaure-o ao sair. O desvio por janela evita falhas de exibição em configurações GPU híbridas e de vários monitores.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Bypass por janela (recomendado)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Desative o compositor durante a reprodução</value>
+  </data>
 </root>

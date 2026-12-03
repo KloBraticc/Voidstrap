@@ -11135,4 +11135,19 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 ಸಂಯೋಜಕ ನಿಯಂತ್ರಣ</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox ರನ್ ಆಗುತ್ತಿರುವಾಗ X11 ಸಂಯೋಜಕವನ್ನು ಬೈಪಾಸ್ ಮಾಡಿ ಅಥವಾ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ ಮತ್ತು ನಿರ್ಗಮಿಸುವಾಗ ಅದನ್ನು ಮರುಸ್ಥಾಪಿಸಿ. ಪ್ರತಿ ವಿಂಡೋ ಬೈಪಾಸ್ ಬಹು ಮಾನಿಟರ್ ಮತ್ತು ಹೈಬ್ರಿಡ್ GPU ಸೆಟಪ್‌ಗಳಲ್ಲಿ ಡಿಸ್‌ಪ್ಲೇ ಗ್ಲಿಚ್‌ಗಳನ್ನು ತಪ್ಪಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ಆಫ್</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ಪ್ರತಿ ವಿಂಡೋ ಬೈಪಾಸ್ (ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ಆಡುವಾಗ ಸಂಯೋಜಕವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ</value>
+  </data>
 </root>

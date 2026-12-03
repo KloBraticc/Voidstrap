@@ -10720,5 +10720,10 @@ namespace Voidstrap.Resources {
         public static string Ui_CustomTheme_Gradient_Linear => ResourceManager.GetString("Ui.CustomTheme.Gradient.Linear", resourceCulture);
         public static string Ui_CustomTheme_Gradient_Radial => ResourceManager.GetString("Ui.CustomTheme.Gradient.Radial", resourceCulture);
         public static string FlagSearch_ValidationPlaceholder => ResourceManager.GetString("FlagSearch.ValidationPlaceholder", resourceCulture);
+        public static string Ui_Integrations_X11Compositor_Title => ResourceManager.GetString("Ui.Integrations.X11Compositor.Title", resourceCulture);
+        public static string Ui_Integrations_X11Compositor_Description => ResourceManager.GetString("Ui.Integrations.X11Compositor.Description", resourceCulture);
+        public static string Ui_Integrations_X11Compositor_Off => ResourceManager.GetString("Ui.Integrations.X11Compositor.Off", resourceCulture);
+        public static string Ui_Integrations_X11Compositor_PerWindowBypass => ResourceManager.GetString("Ui.Integrations.X11Compositor.PerWindowBypass", resourceCulture);
+        public static string Ui_Integrations_X11Compositor_DisableWhilePlaying => ResourceManager.GetString("Ui.Integrations.X11Compositor.DisableWhilePlaying", resourceCulture);
     }
 }

@@ -11134,4 +11134,19 @@ Ekzemplo:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Kontrolo de kompostisto X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Preterpasu aŭ provizore malŝaltu la kompostiston X11 dum Roblox funkcias kaj restarigu ĝin ĉe eliro. Per fenestro pretervojo evitas ekranajn misfunkciadojn sur mult-ekrano kaj hibridaj agordoj de GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Malŝaltita</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Per fenestro pretervojo (rekomendita)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Malebligu kompostiston dum ludado</value>
+  </data>
 </root>

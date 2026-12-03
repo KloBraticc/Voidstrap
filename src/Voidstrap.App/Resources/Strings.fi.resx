@@ -11444,4 +11444,19 @@ Esimerkki:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kompositoriohjaus</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Ohita X11-kompositori tai poista se väliaikaisesti käytöstä Roblox:n ollessa käynnissä ja palauta se poistuttaessa. Ikkunakohtainen ohitus välttää näyttöhäiriöt moninäyttö- ja hybridi-GPU-asetuksissa.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Ikkunan ohitus (suositus)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Poista kompositori käytöstä pelaamisen aikana</value>
+  </data>
 </root>

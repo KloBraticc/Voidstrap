@@ -11445,4 +11445,19 @@ Esempio:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Controllo del compositore X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Ignora o disabilita temporaneamente il compositore X11 mentre Roblox è in esecuzione e ripristinalo all'uscita. Il bypass per finestra evita problemi di visualizzazione su configurazioni multi monitor e GPU ibride.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Spento</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Per bypass finestra (consigliato)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Disabilita il compositore durante la riproduzione</value>
+  </data>
 </root>

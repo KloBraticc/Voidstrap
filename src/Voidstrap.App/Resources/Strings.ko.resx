@@ -11445,4 +11445,19 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 컴포지터 제어</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox가 실행되는 동안 X11 합성기를 우회하거나 일시적으로 비활성화하고 종료 시 복원합니다. 창별 우회는 다중 모니터 및 하이브리드 GPU 설정에서 디스플레이 결함을 방지합니다.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>끄다</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>창별 우회(권장)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>재생하는 동안 컴포지터 비활성화</value>
+  </data>
 </root>

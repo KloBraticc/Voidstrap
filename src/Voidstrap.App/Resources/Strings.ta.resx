@@ -11134,4 +11134,19 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 கலவை கட்டுப்பாடு</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Roblox இயங்கும் போது X11 கம்போசிட்டரைத் தவிர்க்கவும் அல்லது தற்காலிகமாக முடக்கவும் மற்றும் வெளியேறும்போது அதை மீட்டெடுக்கவும். ஒரு விண்டோ பைபாஸ் பல மானிட்டர் மற்றும் ஹைப்ரிட் GPU அமைப்புகளில் காட்சி குறைபாடுகளைத் தவிர்க்கிறது.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ஆஃப்</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>ஒவ்வொரு சாளரத்திற்கும் பைபாஸ் (பரிந்துரைக்கப்படுகிறது)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>விளையாடும்போது கம்போசிட்டரை முடக்கவும்</value>
+  </data>
 </root>

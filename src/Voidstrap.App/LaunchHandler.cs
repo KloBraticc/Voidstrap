@@ -1313,7 +1313,12 @@ public static class LaunchHandler
 
                     App.Logger.WriteLine("LaunchHandler::StartResidentWatcher", "Roblox has exited, shutting down");
                     if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                    {
                         Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession();
+                        Voidstrap.Platform.Linux.LinuxX11CompositorController.EndSession(
+                            message => App.Logger.WriteLine("LinuxX11Compositor", message)
+                        );
+                    }
                     Voidstrap.Integrations.Overlays.LinuxGameOverlay.Stop();
                     if (Voidstrap.Utility.Platform.IsMacOS && !Voidstrap.Integrations.ServerMatchmaker.MacHandoffStarted)
                         Voidstrap.Utility.MacRobloxIcon.Restore();
@@ -2127,6 +2132,13 @@ public static class LaunchHandler
                 mocktailStartupStatusInstalled = true;
                 Voidstrap.Utility.MocktailPerformanceEngine.BeginPowerBoostSession();
             }
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
+            {
+                Voidstrap.Platform.Linux.LinuxX11CompositorController.BeginSession(
+                    (Voidstrap.Platform.Linux.LinuxX11CompositorMode)Math.Clamp(App.Settings.Prop.LinuxX11CompositorMode, 0, 2),
+                    message => App.Logger.WriteLine("LinuxX11Compositor", message)
+                );
+            }
             if (OperatingSystem.IsMacOS() && runtimeKind == Voidstrap.Platform.RuntimeKind.Player)
             {
                 Voidstrap.Utility.MacRobloxProcesses.CloseIdleMenuBarHelpers();
@@ -2201,7 +2213,12 @@ public static class LaunchHandler
             if (!stayResident && !restarting)
             {
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                {
                     Voidstrap.Utility.MocktailPerformanceEngine.EndPowerBoostSession();
+                    Voidstrap.Platform.Linux.LinuxX11CompositorController.EndSession(
+                        message => App.Logger.WriteLine("LinuxX11Compositor", message)
+                    );
+                }
                 PortableSessionEnded.TrySetResult(true);
                 App.SoftTerminate();
             }

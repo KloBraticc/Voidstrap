@@ -11134,4 +11134,19 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 קאָמפּאָסיטאָר קאָנטראָל</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>בייפּאַס אָדער טעמפּערעראַלי דיסייבאַל די X11 קאָמפּאָסיטאָר בשעת Roblox לויפט און ומקערן עס אויף אַרויסגאַנג. פּער פֿענצטער בייפּאַס אַוווידז אַרויסווייַזן גליטשיז אויף מולטי מאָניטאָר און כייבריד GPU סעטאַפּס.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>אַוועק</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>פּער פֿענצטער בייפּאַס (רעקאַמענדיד)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>דיסייבאַל קאָמפּאָסיטאָר בשעת פּלייינג</value>
+  </data>
 </root>

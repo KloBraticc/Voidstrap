@@ -11445,4 +11445,19 @@ Primjer:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 kontrola sastavljača</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Zaobiđite ili privremeno onemogućite sastavljač X11 dok Roblox radi i vratite ga na izlaz. Premosnica po prozoru izbjegava greške u prikazu na više monitora i hibridnim postavkama GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Premosnica po prozoru (preporučeno)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Onemogući kompozitor tijekom reprodukcije</value>
+  </data>
 </root>

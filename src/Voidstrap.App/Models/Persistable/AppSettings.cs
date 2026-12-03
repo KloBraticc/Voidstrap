@@ -213,6 +213,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool SoberPreferXWayland { get; set; } = false;
 
+        public int LinuxX11CompositorMode { get; set; } = 0;
+
         public string SoberLauncher { get; set; } = "";
 
         public string LinuxPlayerRuntime { get; set; } = "sober";

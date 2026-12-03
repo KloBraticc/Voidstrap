@@ -11135,4 +11135,19 @@ Ohatra:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 fanaraha-maso compositor</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Mandalo na manafoana vonjimaika ny mpamoron-kira X11 rehefa mandeha ny Roblox ary avereno amin'ny fivoahana izany. Isaky ny fikandrana fikandrana dia misoroka ny tsy fahatomombanan'ny fampisehoana amin'ny setup multi-monitor sy hybrid GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>NIALA</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Isaky ny fikandrana fikandrana (aroso)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Atsaharo ny compositor rehefa milalao</value>
+  </data>
 </root>

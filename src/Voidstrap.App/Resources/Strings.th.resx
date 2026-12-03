@@ -11444,4 +11444,19 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>การควบคุมผู้แต่ง X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>บายพาสหรือปิดการใช้งานตัวประกอบ X11 ชั่วคราวในขณะที่ Roblox รันและกู้คืนเมื่อออก บายพาสต่อหน้าต่าง หลีกเลี่ยงข้อผิดพลาดในการแสดงผลบนหลายจอภาพและการตั้งค่า GPU แบบไฮบริด</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>บายพาสต่อหน้าต่าง (แนะนำ)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>ปิดการใช้งานผู้แต่งขณะเล่น</value>
+  </data>
 </root>

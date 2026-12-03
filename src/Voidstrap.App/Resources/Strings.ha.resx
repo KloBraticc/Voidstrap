@@ -11135,4 +11135,19 @@ Misali:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 sarrafa mai haɗawa</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Kewaya ko kashe mai haɗawa X11 na ɗan lokaci yayin da Roblox ke gudana da mayar da shi yayin fita. Kowane wucewa ta taga yana nisantar nunin glitches akan Multi duba da tsarin saitin GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Kashe</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Kowane tagar wucewa (an bada shawarar)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Kashe mahaɗa yayin wasa</value>
+  </data>
 </root>

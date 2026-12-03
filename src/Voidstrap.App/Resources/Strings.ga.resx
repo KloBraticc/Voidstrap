@@ -11135,4 +11135,19 @@ Sampla:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Rialú cumaisc X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Déan an cumadóir X11 a sheachbhóthar nó a dhíchumasú go sealadach fad a ritheann Roblox agus cuir ar ais é nuair a théann sé amach. Seachnaíonn seachbhóthar na fuinneoige glitches taispeána ar ilmhonatóirí agus socruithe hibrideacha GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>as</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>seachbhóthar na fuinneoige (molta)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Díchumasaigh an cumadóir agus tú ag imirt</value>
+  </data>
 </root>

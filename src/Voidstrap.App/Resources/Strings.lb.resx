@@ -11135,4 +11135,19 @@ Beispill:
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>X11 Kompositor Kontroll</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Bypass oder temporär auszeschalten den X11 Compositor wärend Roblox leeft a restauréiert et beim Ausgang. Pro Fënster Contournement vermeit Display Glitches op Multi Monitor an Hybrid GPU Setups.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Per Fënsterbypass (recommandéiert)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Desaktivéiere Compositor beim Spillen</value>
+  </data>
 </root>

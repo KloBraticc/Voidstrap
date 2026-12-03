@@ -11445,4 +11445,19 @@ Voidstrap блокирует программы, другие папки и Ва
   "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
+  <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
+    <value>Управление наборщиком X11</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
+    <value>Обход или временное отключение композитора X11 во время работы Roblox и восстановление его при выходе. Обход каждого окна позволяет избежать сбоев изображения на нескольких мониторах и в гибридных установках GPU.</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
+    <value>Выключенный</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.PerWindowBypass" xml:space="preserve">
+    <value>Обход каждого окна (рекомендуется)</value>
+  </data>
+  <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
+    <value>Отключить композитор во время игры</value>
+  </data>
 </root>
