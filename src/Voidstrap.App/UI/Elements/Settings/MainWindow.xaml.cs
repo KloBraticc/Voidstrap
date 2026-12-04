@@ -1127,7 +1127,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         UpdateSidebarToggleIcon();
         Voidstrap.Utility.MemoryManager.TrimAfterNavigation();
-        if (!Voidstrap.Utility.Platform.IsWindows && (e.Content is DownloadsPage or ExtensionPage))
+        if (!Voidstrap.Utility.Platform.IsWindows && (e.Content is DownloadsPage || (e.Content is ExtensionPage && !Voidstrap.Utility.Platform.UsesLinuxHost)))
         {
             if (e.Content is FrameworkElement hiddenPage)
             {
@@ -2175,7 +2175,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool IsTitleBarPage(NavigationItem item)
     {
-        return Voidstrap.Utility.Platform.IsWindows && (ReferenceEquals(item, ExtensionsNavItem) || ReferenceEquals(item, ManagerNavItem));
+        return ((Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.UsesLinuxHost) && ReferenceEquals(item, ExtensionsNavItem))
+            || (Voidstrap.Utility.Platform.IsWindows && ReferenceEquals(item, ManagerNavItem));
     }
 
     private Dictionary<Type, string> GetSidebarPageNames()
@@ -8232,7 +8233,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     public bool Navigate(Type pageType)
     {
-        if (!Voidstrap.Utility.Platform.IsWindows && (pageType == typeof(DownloadsPage) || pageType == typeof(ExtensionPage)))
+        if (!Voidstrap.Utility.Platform.IsWindows && (pageType == typeof(DownloadsPage) || (pageType == typeof(ExtensionPage) && !Voidstrap.Utility.Platform.UsesLinuxHost)))
         {
             return false;
         }

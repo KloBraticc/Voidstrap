@@ -41,21 +41,27 @@ public static class ExtensionCatalog
                 Author = "Voidstrap",
                 AuthorIcon = RiShadeIcon,
                 Type = ExtensionViewModel.TypeExtensions,
-                WorksWith = ["Roblox Player"],
+                WorksWith = Voidstrap.Utility.Platform.UsesLinuxHost ? ["Sober", "Mocktail"] : ["Roblox Player"],
                 Tags = ["Shaders", "Visuals", "Screenshots"],
-                Summary =
-                    "Runs ReShade shaders and presets on Roblox without touching the game. Press Home in game to open the ReShade menu.",
-                Description =
-                [
-                    "RiShade runs the official ReShade runtime inside Voidstrap instead of inside Roblox. It captures the Roblox window, applies your ReShade effects to each frame and draws the result in an overlay on top of the game, so nothing is injected into the Roblox client.",
-                    "Use any ReShade preset and shader pack. Press Home in game to open the ReShade menu, or pick a preset from this page.",
-                    "Roblox does not share its depth buffer, so RiShade works out depth on your GPU. Pick an AI depth model (Depth Anything V2) for the sharpest depth, or keep the built in estimate, which needs no download.",
-                    "Shaders cost frames, so it is best used for screenshots and videos rather than competitive play.",
-                ],
+                Summary = Voidstrap.Utility.Platform.UsesLinuxHost
+                    ? "Runs RiShade Vulkan post processing shaders, depth effects and sky/weather presets on Sober and Mocktail without touching Roblox shaders."
+                    : "Runs ReShade shaders and presets on Roblox without touching the game. Press Home in game to open the ReShade menu.",
+                Description = Voidstrap.Utility.Platform.UsesLinuxHost
+                    ? [
+                        "RiShade uses RiShade's native Vulkan shader pipeline on Sober and Mocktail to graft post processing, depth aware effects and custom sky/weather directly into the Vulkan render pass.",
+                        "Adjust any of the 16 shader strengths (Sharpen, Vibrance, Contrast, Warmth, Vignette, Bloom, Motion Blur, Ambient Occlusion, Reflections, Global Illumination, Tone Mapping, God Rays, Contact Shadows, Depth of Field, Lens Flare and Fog), toggle Reflect Everything, or pick a Sky/Weather preset right on this page.",
+                        "Only Sober and Mocktail's Vulkan renderer are used on Linux.",
+                    ]
+                    : [
+                        "RiShade runs the official ReShade runtime inside Voidstrap instead of inside Roblox. It captures the Roblox window, applies your ReShade effects to each frame and draws the result in an overlay on top of the game, so nothing is injected into the Roblox client.",
+                        "Use any ReShade preset and shader pack. Press Home in game to open the ReShade menu, or pick a preset from this page.",
+                        "Roblox does not share its depth buffer, so RiShade works out depth on your GPU. Pick an AI depth model (Depth Anything V2) for the sharpest depth, or keep the built in estimate, which needs no download.",
+                        "Shaders cost frames, so it is best used for screenshots and videos rather than competitive play.",
+                    ],
                 Icon = RiShadeIcon,
-                CanOpen = App.RiShadeAvailable,
+                CanOpen = App.RiShadeAvailable && !Voidstrap.Utility.Platform.UsesLinuxHost,
                 ComingSoon = !App.RiShadeAvailable,
-                SearchText = "RiShade ReShade shaders presets visuals effects depth overlay Home",
+                SearchText = "RiShade RiShade shaders sky weather visuals effects depth Vulkan Sober Mocktail",
             },
             new ExtensionEntry("community", () => vm.communitycontentenabler, value => vm.communitycontentenabler = value)
             {
@@ -161,6 +167,8 @@ public static class ExtensionCatalog
                     SearchText = "SwiftTunnel Swift Tunnel game network latency routing split tunneling Windows",
                 }
             );
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            return entries.Where(entry => entry.Id == "rishade").ToList();
         return entries.OrderBy(entry => Array.IndexOf(DisplayOrder, entry.Id) is int index && index >= 0 ? index : int.MaxValue).ToList();
     }
 }

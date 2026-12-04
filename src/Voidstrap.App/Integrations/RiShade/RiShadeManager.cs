@@ -592,8 +592,11 @@ namespace Voidstrap.Integrations.RiShade
             Install();
             if (enabled && !App.Settings.Prop.RiShadeEnabled)
             {
+                string prompt = Voidstrap.Utility.Platform.UsesLinuxHost
+                    ? "RiShade uses RiShade's Vulkan shader pipeline on Sober and Mocktail without touching Roblox shaders.\n\nEnable RiShade?"
+                    : "RiShade runs official ReShade as an overlay on top of Roblox. It never injects anything into the Roblox client.\n\nEnable RiShade?";
                 MessageBoxResult result = Frontend.ShowMessageBox(
-                    "RiShade runs official ReShade as an overlay on top of Roblox. It never injects anything into the Roblox client.\n\nEnable RiShade?",
+                    prompt,
                     MessageBoxImage.Information,
                     MessageBoxButton.YesNo,
                     MessageBoxResult.Yes

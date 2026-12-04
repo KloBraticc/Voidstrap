@@ -118,16 +118,59 @@
             <StackPanel Margin="10">
               <Border x:Name="RiShadeTools" Visibility="Collapsed" Margin="0,0,0,16" Padding="16" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1">
                 <StackPanel>
-                  <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_RiShade_Preset_Title}" />
-                  <Grid>
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ComboBox x:Name="RiShadePresetPicker" Grid.Column="0" Height="34" VerticalContentAlignment="Center" DisplayMemberPath="Name" SelectionChanged="RiShadePreset_SelectionChanged" />
-                    <ui:Button Grid.Column="1" Height="34" Margin="8,0,0,0" Content="{resources:Loc Common_Refresh}" Click="RiShadePreset_Refresh_Click" />
-                  </Grid>
-                  <TextBlock x:Name="RiShadePresetStatus" Margin="0,6,0,0" Visibility="Collapsed" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  <StackPanel Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+                    <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_RiShade_Preset_Title}" />
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <ComboBox x:Name="RiShadePresetPicker" Grid.Column="0" Height="34" VerticalContentAlignment="Center" DisplayMemberPath="Name" SelectionChanged="RiShadePreset_SelectionChanged" />
+                      <ui:Button Grid.Column="1" Height="34" Margin="8,0,0,0" Content="{resources:Loc Common_Refresh}" Click="RiShadePreset_Refresh_Click" />
+                    </Grid>
+                    <TextBlock x:Name="RiShadePresetStatus" Margin="0,6,0,0" Visibility="Collapsed" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  </StackPanel>
+                  <StackPanel x:Name="RiShadeShaderTools" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}">
+                    <Grid Margin="0,0,0,12">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource DetailLabel}" Text="RiShade Shaders (Sober &amp; Mocktail)" />
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Vulkan post processing, depth effects and sky/weather presets for Sober and Mocktail." />
+                      </StackPanel>
+                      <ui:Button Grid.Column="1" Height="32" VerticalAlignment="Center" Content="Reset all" Click="RiShadeResetAll_Click" />
+                    </Grid>
+                    <Grid Margin="0,0,0,12">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="180" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource DetailLabel}" Margin="0" Text="Sky &amp; Weather" />
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Replaces the Roblox skybox and atmospheric lighting." />
+                      </StackPanel>
+                      <ComboBox x:Name="RiShadeSkyPicker" Grid.Column="1" Height="34" VerticalContentAlignment="Center" DisplayMemberPath="Label" SelectionChanged="RiShadeSkyPicker_SelectionChanged" />
+                    </Grid>
+                    <CheckBox x:Name="RiShadeReflectEverythingToggle" Margin="0,0,0,12" Content="Reflect everything (apply reflections on every surface)" Click="RiShadeReflectEverything_Click" />
+                    <ItemsControl x:Name="RiShadeShaderSliders">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="170" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="46" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="13" Text="{Binding Label}" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Value, Mode=TwoWay}" ValueChanged="RiShadeSlider_ValueChanged" />
+                            <TextBlock Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding DisplayValue}" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
                   <StackPanel x:Name="RiShadeDepthModel" Margin="0,14,0,0">
                     <CheckBox x:Name="RiShadeDepthModelToggle" VerticalContentAlignment="Top" Click="RiShadeDepthModel_Click">
                       <StackPanel>

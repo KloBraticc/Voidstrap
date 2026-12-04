@@ -118,15 +118,21 @@
 
 	<PropertyGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == 'linux-arm64'">
 		<VoidLayerLibrary>$(BaseIntermediateOutputPath)voidlayer/$(RuntimeIdentifier)/libvoidstrap_overlay.so</VoidLayerLibrary>
+		<RiShadeLayerLibrary>$(BaseIntermediateOutputPath)rishade_layer/$(RuntimeIdentifier)/libvoidstrap_rishade.so</RiShadeLayerLibrary>
 	</PropertyGroup>
 
 	<Target Name="BuildVoidLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/voidlayer/voidstrap_overlay.c;$(MSBuildProjectDirectory)/../../native/voidlayer/shaders.h;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidlayer.sh" Outputs="$(VoidLayerLibrary)">
 		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidlayer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(VoidLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 
-	<Target Name="IncludeVoidLayer" DependsOnTargets="BuildVoidLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != ''">
+	<Target Name="BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(RiShadeLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/rishade_layer/graphics/vulkan/layer_entry.cc;$(MSBuildProjectDirectory)/../../native/rishade_layer/graphics/vulkan/sky_shaders.cc;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh" Outputs="$(RiShadeLayerLibrary)">
+		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(RiShadeLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
+	</Target>
+
+	<Target Name="IncludeVoidLayer" DependsOnTargets="BuildVoidLayer;BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != ''">
 		<ItemGroup>
 			<EmbeddedResource Condition="Exists('$(VoidLayerLibrary)')" Include="$(VoidLayerLibrary)" LogicalName="Voidstrap.Resources.Linux.libvoidstrap_overlay.so" />
+			<EmbeddedResource Condition="Exists('$(RiShadeLayerLibrary)')" Include="$(RiShadeLayerLibrary)" LogicalName="Voidstrap.Resources.Linux.libvoidstrap_rishade.so" />
 		</ItemGroup>
 	</Target>
 

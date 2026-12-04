@@ -432,7 +432,7 @@
       <Button x:Name="PagesMenuButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Main_PalettePages}" AutomationProperties.Name="{resources:Loc Ui_Main_PalettePages}" Click="PagesMenuButton_Click">
         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z M8 8h8 M8 12h8 M8 16h8" /></Canvas></Viewbox>
       </Button>
-      <Button x:Name="ExtensionsTitleButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_Extensions}" AutomationProperties.Name="{resources:Loc Ui_Nav_Extensions}" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}" Click="ExtensionsTitleButton_Click">
+      <Button x:Name="ExtensionsTitleButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_Extensions}" AutomationProperties.Name="{resources:Loc Ui_Nav_Extensions}" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsAndLinuxIntegration}" Click="ExtensionsTitleButton_Click">
         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M12 3l8 4.5v9l-8 4.5 -8 -4.5v-9z M4 7.5l8 4.5 8 -4.5 M12 12v9" /></Canvas></Viewbox>
       </Button>
       <Button x:Name="ModPacksTitleButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Mods_ModPacks}" AutomationProperties.Name="{resources:Loc Ui_Mods_ModPacks}" Click="TopNavModPacks_Click">
@@ -839,7 +839,7 @@
             <ui:NavigationItem Cache="True" Name="ModsNavItem" Content="{resources:Loc Menu_Mods_Title}" Icon="WrenchScrewdriver20" PageType="{x:Type pages:ModsPage}" />
           </ui:NavigationBase.Items>
           <ui:NavigationBase.Footer>
-            <ui:NavigationItem Cache="True" Name="ExtensionsNavItem" Content="{resources:Loc Ui_Nav_Extensions}" Icon="CubeAdd20" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}" PageType="{x:Type pages:ExtensionPage}" />
+            <ui:NavigationItem Cache="True" Name="ExtensionsNavItem" Content="{resources:Loc Ui_Nav_Extensions}" Icon="CubeAdd20" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsAndLinuxIntegration}" PageType="{x:Type pages:ExtensionPage}" />
             <ui:NavigationItem Cache="True" Name="ManagerNavItem" Content="{resources:Loc Ui_Nav_Manager}" Icon="ArrowDownload24" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}" PageType="{x:Type pages:DownloadsPage}" />
             <ui:NavigationItem Cache="True" Name="GlobalNavItem" Content="{resources:Loc Ui_Nav_Global}" Icon="GlobeLocation20" PageType="{x:Type pages:GBSEditorPage}" />
             <ui:NavigationItem Cache="True" Name="ShortcutsNavItem" Content="{resources:Loc Common_Shortcuts}" Icon="Apps32" PageType="{x:Type pages:ShortcutsPage}" />

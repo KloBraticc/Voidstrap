@@ -278,7 +278,10 @@ public partial class ExtensionPage : UiPage
         RiShadeTools.Visibility = asset.Id == "rishade" ? Visibility.Visible : Visibility.Collapsed;
         if (asset.Id == "rishade")
         {
-            RefreshRiShadePresets();
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                RefreshRiShadeControls();
+            else
+                RefreshRiShadePresets();
             RefreshRiShadeDepthModel();
             RefreshRiShadeDlss();
             ShowRiShadeKey(null);
@@ -633,10 +636,143 @@ public partial class ExtensionPage : UiPage
             ShowAssetDetail(asset);
     }
 
+    private bool _refreshingRiShadeControls;
+
+    private sealed class RiShadeShaderItem : INotifyPropertyChanged
+    {
+        private readonly Func<int> _getter;
+        private readonly Action<int> _setter;
+
+        public RiShadeShaderItem(string label, Func<int> getter, Action<int> setter)
+        {
+            Label = label;
+            _getter = getter;
+            _setter = setter;
+        }
+
+        public string Label { get; }
+
+        public int Value
+        {
+            get => _getter();
+            set
+            {
+                int clamped = Math.Clamp(value, 0, 100);
+                if (_getter() == clamped)
+                    return;
+                _setter(clamped);
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Value)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DisplayValue)));
+            }
+        }
+
+        public string DisplayValue => Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    private sealed record RiShadeSkyOption(string Key, string Label);
+
+    private void RefreshRiShadeControls()
+    {
+        _refreshingRiShadeControls = true;
+        try
+        {
+            var s = App.Settings.Prop;
+            List<RiShadeSkyOption> skies = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.SkyOptions
+                .Select(pair => new RiShadeSkyOption(pair.Key, pair.Label))
+                .ToList();
+            RiShadeSkyPicker.ItemsSource = skies;
+            RiShadeSkyPicker.SelectedItem = skies.FirstOrDefault(item =>
+                string.Equals(item.Key, s.RiShadeSky ?? string.Empty, StringComparison.OrdinalIgnoreCase)
+            ) ?? skies[0];
+            RiShadeReflectEverythingToggle.IsChecked = s.RiShadeReflectEverything;
+            RiShadeShaderSliders.ItemsSource = new List<RiShadeShaderItem>
+            {
+                new("Sharpen", () => s.RiShadeSharpen, v => s.RiShadeSharpen = v),
+                new("Vibrance", () => s.RiShadeVibrance, v => s.RiShadeVibrance = v),
+                new("Contrast", () => s.RiShadeContrast, v => s.RiShadeContrast = v),
+                new("Warmth", () => s.RiShadeWarmth, v => s.RiShadeWarmth = v),
+                new("Vignette", () => s.RiShadeVignette, v => s.RiShadeVignette = v),
+                new("Bloom", () => s.RiShadeBloom, v => s.RiShadeBloom = v),
+                new("Motion Blur", () => s.RiShadeMotionBlur, v => s.RiShadeMotionBlur = v),
+                new("Ambient Occlusion", () => s.RiShadeAmbientOcclusion, v => s.RiShadeAmbientOcclusion = v),
+                new("Reflections", () => s.RiShadeReflections, v => s.RiShadeReflections = v),
+                new("Global Illumination", () => s.RiShadeGlobalIllumination, v => s.RiShadeGlobalIllumination = v),
+                new("Tone Mapping", () => s.RiShadeTonemapping, v => s.RiShadeTonemapping = v),
+                new("God Rays", () => s.RiShadeGodrays, v => s.RiShadeGodrays = v),
+                new("Contact Shadows", () => s.RiShadeContactShadows, v => s.RiShadeContactShadows = v),
+                new("Depth of Field", () => s.RiShadeDepthOfField, v => s.RiShadeDepthOfField = v),
+                new("Lens Flare", () => s.RiShadeLensFlare, v => s.RiShadeLensFlare = v),
+                new("Fog", () => s.RiShadeFog, v => s.RiShadeFog = v),
+            };
+        }
+        finally
+        {
+            _refreshingRiShadeControls = false;
+        }
+    }
+
+    private void RiShadeSkyPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || _refreshingRiShadeControls || RiShadeSkyPicker.SelectedItem is not RiShadeSkyOption sky)
+            return;
+        App.Settings.Prop.RiShadeSky = sky.Key;
+        App.Settings.SaveDeferred();
+    }
+
+    private void RiShadeReflectEverything_Click(object sender, RoutedEventArgs e)
+    {
+        if (_refreshingRiShadeControls)
+            return;
+        bool enabled = RiShadeReflectEverythingToggle.IsChecked == true;
+        App.Settings.Prop.RiShadeReflectEverything = enabled;
+        if (enabled && App.Settings.Prop.RiShadeReflections <= 0)
+        {
+            App.Settings.Prop.RiShadeReflections = 50;
+            RefreshRiShadeControls();
+        }
+        App.Settings.SaveDeferred();
+    }
+
+    private void RiShadeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (!IsLoaded || _refreshingRiShadeControls)
+            return;
+        App.Settings.SaveDeferred();
+    }
+
+    private void RiShadeResetAll_Click(object sender, RoutedEventArgs e)
+    {
+        var s = App.Settings.Prop;
+        s.RiShadeSky = string.Empty;
+        s.RiShadeReflectEverything = false;
+        s.RiShadeSharpen = 0;
+        s.RiShadeVibrance = 0;
+        s.RiShadeContrast = 0;
+        s.RiShadeWarmth = 0;
+        s.RiShadeVignette = 0;
+        s.RiShadeBloom = 0;
+        s.RiShadeMotionBlur = 0;
+        s.RiShadeAmbientOcclusion = 0;
+        s.RiShadeReflections = 0;
+        s.RiShadeGlobalIllumination = 0;
+        s.RiShadeTonemapping = 0;
+        s.RiShadeGodrays = 0;
+        s.RiShadeContactShadows = 0;
+        s.RiShadeDepthOfField = 0;
+        s.RiShadeLensFlare = 0;
+        s.RiShadeFog = 0;
+        App.Settings.SaveDeferred();
+        RefreshRiShadeControls();
+    }
+
     private static void OpenRiShade()
     {
         try
         {
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                return;
             Voidstrap.Integrations.RiShade.RiShadePanel.Toggle(fromUi: true);
         }
         catch (Exception ex)

@@ -2405,16 +2405,38 @@ public static class LaunchHandler
         {
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
+            App.Logger.WriteLine(
+                "LaunchHandler::PrepareLinuxEffectLayers",
+                "RiShade state: RiShadeEnabled=" + App.Settings.Prop.RiShadeEnabled
+                    + ", Sky=" + (App.Settings.Prop.RiShadeSky ?? "")
+                    + ", Shaders=" + Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildShaderSpec()
+            );
+            Dictionary<string, string>? elixirEnv = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildEnvironment(forMocktail);
             if (!options.Enabled)
             {
                 if (forMocktail)
                 {
-                    Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = [];
-                    Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment = new Dictionary<string, string>();
+                    if (!flatpak)
+                    {
+                        Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = [];
+                        Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment =
+                            elixirEnv ?? new Dictionary<string, string>();
+                    }
+                    else
+                    {
+                        Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments =
+                            elixirEnv is null
+                                ? []
+                                : Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildFlatpakArguments(elixirEnv);
+                        Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment = new Dictionary<string, string>();
+                    }
                 }
                 else
                 {
-                    Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.EffectLayerArguments = [];
+                    Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.EffectLayerArguments =
+                        elixirEnv is null
+                            ? []
+                            : Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildFlatpakArguments(elixirEnv);
                 }
                 Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(false);
                 return;
@@ -2445,6 +2467,11 @@ public static class LaunchHandler
             if (forMocktail && !flatpak)
             {
                 Dictionary<string, string> nativeEnv = Voidstrap.Platform.Linux.LinuxEffectLayers.BuildNativeLaunchEnvironment(options);
+                if (elixirEnv is not null)
+                {
+                    foreach (KeyValuePair<string, string> pair in elixirEnv)
+                        nativeEnv[pair.Key] = pair.Value;
+                }
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = [];
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment = nativeEnv;
                 Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(
@@ -2459,7 +2486,9 @@ public static class LaunchHandler
                 return;
             }
 
-            IReadOnlyList<string> arguments = Voidstrap.Platform.Linux.LinuxEffectLayers.BuildLaunchArguments(options, flatpakAppId);
+            List<string> arguments = [.. Voidstrap.Platform.Linux.LinuxEffectLayers.BuildLaunchArguments(options, flatpakAppId)];
+            if (elixirEnv is not null)
+                arguments.AddRange(Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildFlatpakArguments(elixirEnv));
             if (forMocktail)
             {
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = arguments;

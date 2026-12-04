@@ -37,7 +37,7 @@ public partial class App : Application
 
     public const string SteamVrLaunchClientCode = "steamvr";
 
-    public static readonly bool RiShadeAvailable = false;
+    public static readonly bool RiShadeAvailable = Voidstrap.Utility.Platform.UsesLinuxHost;
 
     public const int MacVirtualDisplayDefaultRefreshRate = 240;
 

@@ -33,6 +33,24 @@ namespace Voidstrap.Models.Persistable
         public string RiShadeDepthModel { get; set; } = "RiDepth";
         public bool RiShadePerformancePromptShown { get; set; }
         public OverlayShortcut RiShadeOverlayShortcut { get; set; } = new() { Modifiers = 0, Key = 0x24 };
+        public string RiShadeSky { get; set; } = string.Empty;
+        public bool RiShadeReflectEverything { get; set; } = false;
+        public int RiShadeSharpen { get; set; } = 0;
+        public int RiShadeVibrance { get; set; } = 0;
+        public int RiShadeContrast { get; set; } = 0;
+        public int RiShadeWarmth { get; set; } = 0;
+        public int RiShadeVignette { get; set; } = 0;
+        public int RiShadeBloom { get; set; } = 0;
+        public int RiShadeMotionBlur { get; set; } = 0;
+        public int RiShadeAmbientOcclusion { get; set; } = 0;
+        public int RiShadeReflections { get; set; } = 0;
+        public int RiShadeGlobalIllumination { get; set; } = 0;
+        public int RiShadeTonemapping { get; set; } = 0;
+        public int RiShadeGodrays { get; set; } = 0;
+        public int RiShadeContactShadows { get; set; } = 0;
+        public int RiShadeDepthOfField { get; set; } = 0;
+        public int RiShadeLensFlare { get; set; } = 0;
+        public int RiShadeFog { get; set; } = 0;
         public bool StudioReShadeEnabled { get; set; } = false;
         public int AntiAliasingMethodIndex { get; set; } = 0;
         public int MotionBlurStrengthIndex { get; set; } = 0;
