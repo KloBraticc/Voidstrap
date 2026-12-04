@@ -265,6 +265,7 @@ internal static class MacWindowMode
         state.Maximized = maximized;
         state.ChangedAt = Environment.TickCount64;
         LinuxTitleBar.RefreshMaximized(window, maximized);
+        RoundedWindowChrome.Refresh(window);
     }
 
     private static State CreateState(Window window) => new();

@@ -644,6 +644,8 @@ public static class RoundedWindowChrome
     {
         if (LinuxWindowMode.IsFullscreen(window))
             return true;
+        if (Voidstrap.Utility.Platform.IsMacOS && MacWindowMode.IsMaximized(window))
+            return true;
         return Voidstrap.Utility.Platform.UsesLinuxHost
             ? LinuxWindowMode.IsCompositorMaximized(window)
             : window.WindowState == System.Windows.WindowState.Maximized;

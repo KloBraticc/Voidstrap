@@ -60,6 +60,7 @@ internal sealed class WindowEdgeResizer
         window.PreviewMouseLeftButtonDown += resizer.OnPreviewMouseDown;
         window.PreviewMouseMove += resizer.OnPreviewMouseMove;
         window.PreviewMouseLeftButtonUp += resizer.OnPreviewMouseUp;
+        window.MouseLeave += resizer.OnMouseLeave;
         window.LostMouseCapture += resizer.OnLostCapture;
         window.Deactivated += resizer.OnDeactivated;
         window.Closed += resizer.OnClosed;
@@ -70,11 +71,20 @@ internal sealed class WindowEdgeResizer
         _window.PreviewMouseLeftButtonDown -= OnPreviewMouseDown;
         _window.PreviewMouseMove -= OnPreviewMouseMove;
         _window.PreviewMouseLeftButtonUp -= OnPreviewMouseUp;
+        _window.MouseLeave -= OnMouseLeave;
         _window.LostMouseCapture -= OnLostCapture;
         _window.Deactivated -= OnDeactivated;
         _window.Closed -= OnClosed;
         StopPointerPolling();
         Attached.Remove(_window);
+    }
+
+    private void OnMouseLeave(object sender, MouseEventArgs e)
+    {
+        if (!_resizing && Mouse.OverrideCursor != null)
+        {
+            Mouse.OverrideCursor = null;
+        }
     }
 
     private ResizeEdge HitTest(Point position)
@@ -148,7 +158,83 @@ internal sealed class WindowEdgeResizer
         return _window.WindowState == System.Windows.WindowState.Normal
             && _window.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip
             && !LinuxWindowMode.IsFullscreen(_window)
-            && !LinuxWindowMode.IsMaximized(_window);
+            && !LinuxWindowMode.IsMaximized(_window)
+            && !(Voidstrap.Utility.Platform.IsMacOS && MacWindowMode.IsMaximized(_window));
+    }
+
+    private nint _macWindow;
+
+    private Voidstrap.Platform.MacOS.MacOSWindow.Rect _macStartFrame;
+
+    private (double X, double Y) _macStartMouse;
+
+    private bool TryBeginMacResize(ResizeEdge edge)
+    {
+        if (!Voidstrap.Utility.Platform.IsMacOS)
+            return false;
+        nint native = MacWindowMode.ResolveNativeWindow(_window);
+        if (native == 0)
+            return false;
+        _macWindow = native;
+        _macStartFrame = Voidstrap.Platform.MacOS.MacOSWindow.GetFrame(native);
+        _macStartMouse = Voidstrap.Platform.MacOS.MacOSWindow.MouseLocation();
+        _edge = edge;
+        _resizing = true;
+        _window.CaptureMouse();
+        StartPointerPolling();
+        return true;
+    }
+
+    private void ApplyMacResize()
+    {
+        if (_macWindow == 0)
+            return;
+        (double mouseX, double mouseY) = Voidstrap.Platform.MacOS.MacOSWindow.MouseLocation();
+        double dx = mouseX - _macStartMouse.X;
+        double dy = mouseY - _macStartMouse.Y;
+        double minWidth = double.IsNaN(_window.MinWidth) || _window.MinWidth <= 0.0 ? 320.0 : _window.MinWidth;
+        double minHeight = double.IsNaN(_window.MinHeight) || _window.MinHeight <= 0.0 ? 240.0 : _window.MinHeight;
+        double maxWidth = double.IsNaN(_window.MaxWidth) || _window.MaxWidth <= 0.0 ? double.PositiveInfinity : _window.MaxWidth;
+        double maxHeight = double.IsNaN(_window.MaxHeight) || _window.MaxHeight <= 0.0 ? double.PositiveInfinity : _window.MaxHeight;
+        minWidth = Math.Min(minWidth, maxWidth);
+        minHeight = Math.Min(minHeight, maxHeight);
+        Voidstrap.Platform.MacOS.MacOSWindow.Rect start = _macStartFrame;
+        double x = start.X;
+        double y = start.Y;
+        double width = start.Width;
+        double height = start.Height;
+        if ((_edge & ResizeEdge.Right) != 0)
+        {
+            width = Math.Clamp(start.Width + dx, minWidth, maxWidth);
+        }
+        else if ((_edge & ResizeEdge.Left) != 0)
+        {
+            width = Math.Clamp(start.Width - dx, minWidth, maxWidth);
+            x = start.X + start.Width - width;
+        }
+        if ((_edge & ResizeEdge.Bottom) != 0)
+        {
+            height = Math.Clamp(start.Height - dy, minHeight, maxHeight);
+            y = start.Y + start.Height - height;
+        }
+        else if ((_edge & ResizeEdge.Top) != 0)
+        {
+            height = Math.Clamp(start.Height + dy, minHeight, maxHeight);
+        }
+        Voidstrap.Platform.MacOS.MacOSWindow.Rect current = Voidstrap.Platform.MacOS.MacOSWindow.GetFrame(_macWindow);
+        Voidstrap.Platform.MacOS.MacOSWindow.Rect next = new(x, y, width, height);
+        if (Math.Abs(current.X - x) < 0.5 && Math.Abs(current.Y - y) < 0.5 && Math.Abs(current.Width - width) < 0.5 && Math.Abs(current.Height - height) < 0.5)
+            return;
+        Voidstrap.Platform.MacOS.MacOSWindow.SetFrame(_macWindow, next, false);
+        double top = Voidstrap.Platform.MacOS.MacOSWindow.PrimaryScreenHeight() - (y + height);
+        if (Math.Abs(_window.Width - width) > 0.5)
+            _window.Width = width;
+        if (Math.Abs(_window.Height - height) > 0.5)
+            _window.Height = height;
+        if (Math.Abs(_window.Left - x) > 0.5)
+            _window.Left = x;
+        if (Math.Abs(_window.Top - top) > 0.5)
+            _window.Top = top;
     }
 
     private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
@@ -169,6 +255,11 @@ internal sealed class WindowEdgeResizer
         if (Voidstrap.Utility.Platform.UsesLinuxHost && TryBeginWindowManagerResize(edge))
         {
             Mouse.OverrideCursor = null;
+            e.Handled = true;
+            return;
+        }
+        if (TryBeginMacResize(edge))
+        {
             e.Handled = true;
             return;
         }
@@ -215,7 +306,10 @@ internal sealed class WindowEdgeResizer
             EndResize();
             return;
         }
-        ApplyResize(ScreenLogical(e));
+        if (_macWindow != 0)
+            ApplyMacResize();
+        else
+            ApplyResize(ScreenLogical(e));
         e.Handled = true;
     }
 
@@ -335,7 +429,7 @@ internal sealed class WindowEdgeResizer
 
     private void StartPointerPolling()
     {
-        if (!Voidstrap.Utility.Platform.UsesLinuxHost || _pollTimer != null)
+        if (!(Voidstrap.Utility.Platform.UsesLinuxHost || Voidstrap.Utility.Platform.IsMacOS) || _pollTimer != null)
         {
             return;
         }
@@ -371,6 +465,17 @@ internal sealed class WindowEdgeResizer
         if (!_resizing)
         {
             StopPointerPolling();
+            return;
+        }
+
+        if (_macWindow != 0)
+        {
+            if (!Voidstrap.Platform.MacOS.MacOSWindow.IsLeftMouseDown())
+            {
+                EndResize();
+                return;
+            }
+            ApplyMacResize();
             return;
         }
 
@@ -412,7 +517,7 @@ internal sealed class WindowEdgeResizer
 
     private void OnLostCapture(object sender, MouseEventArgs e)
     {
-        if (_resizing)
+        if (_resizing && _macWindow == 0)
         {
             _resizing = false;
             _edge = ResizeEdge.None;
@@ -421,9 +526,13 @@ internal sealed class WindowEdgeResizer
 
     private void EndResize()
     {
+        bool mac = _macWindow != 0;
         _resizing = false;
         _edge = ResizeEdge.None;
         _nativeWindow = 0;
+        _macWindow = 0;
+        if (mac)
+            MacWindowMode.SyncAfterResize(_window);
         StopPointerPolling();
         if (_window.IsMouseCaptured)
         {

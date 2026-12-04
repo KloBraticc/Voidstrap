@@ -155,6 +155,9 @@ public static partial class MacOSWindow
 		}
 	}
 
+	public static bool IsLeftMouseDown() =>
+		OperatingSystem.IsMacOS() && (SendMask(objc_getClass("NSEvent"), sel_registerName("pressedMouseButtons")) & 1) != 0;
+
 	public static (double X, double Y) MouseLocation()
 	{
 		Point point = SendPoint(objc_getClass("NSEvent"), sel_registerName("mouseLocation"));
