@@ -2760,6 +2760,8 @@ void ConfigureSkyShaders(const SkyOptions& options) {
   const bool wanted = state.trace || state.hide_interface || !state.sky.empty() || state.look.Any();
   if (wanted) {
     std::size_t pos = 0;
+    bool classic_vertex = false;
+    bool atmosphere_vertex = false;
     while (pos < options.shader_pack.size()) {
       std::size_t sep = options.shader_pack.find(L':', pos);
       std::wstring one_pack = sep == std::wstring::npos
@@ -2771,16 +2773,18 @@ void ConfigureSkyShaders(const SkyOptions& options) {
       std::vector<ShaderPackEntry> entries;
       if (ReadWholeFile(one_pack, kLargestShaderPack, &bytes) &&
           ReadShaderPack(bytes, &entries)) {
-      bool classic_vertex = false;
-      bool atmosphere_vertex = false;
       for (const ShaderPackEntry& entry : entries) {
         const CodeKey key{HashShaderCode(bytes.data() + entry.offset, entry.size), entry.size};
-        if (!state.names.emplace(key, entry.name).second) continue;
         const bool classic = entry.name == kClassicVertex || OneOf(entry.name, kClassicFragments);
         const bool atmosphere = entry.name == kAtmosphereVertex || OneOf(entry.name, kAtmosphereFragments);
-        if (!classic && !atmosphere) continue;
         classic_vertex = classic_vertex || entry.name == kClassicVertex;
         atmosphere_vertex = atmosphere_vertex || entry.name == kAtmosphereVertex;
+        auto [name, inserted] = state.names.emplace(key, entry.name);
+        if (!inserted) {
+          if (classic || atmosphere) name->second = entry.name;
+          continue;
+        }
+        if (!classic && !atmosphere) continue;
         std::vector<std::uint32_t> words(entry.size / 4);
         std::memcpy(words.data(), bytes.data() + entry.offset, words.size() * 4);
         ShaderInterface shader;
@@ -2790,10 +2794,10 @@ void ConfigureSkyShaders(const SkyOptions& options) {
         std::string& changed = classic ? state.classic_changed : state.atmosphere_changed;
         if (!why.empty() && changed.empty()) changed = entry.name + ": " + why;
       }
-      if (!classic_vertex && state.classic_changed.empty()) state.classic_changed = "SkyVS is missing";
-      if (!atmosphere_vertex && state.atmosphere_changed.empty()) state.atmosphere_changed = "AdvSkyVS is missing";
       }
     }
+    if (!classic_vertex && state.classic_changed.empty()) state.classic_changed = "SkyVS is missing";
+    if (!atmosphere_vertex && state.atmosphere_changed.empty()) state.atmosphere_changed = "AdvSkyVS is missing";
     if (!state.names.empty() && options.weather != 0) state.weather = WeatherKindFor(state.sky);
     if (state.weather != WeatherKind::kNone) {
       Log("weather: %s falls over the whole picture, not only in the sky; it goes into the step Roblox finishes the "

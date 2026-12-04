@@ -101,6 +101,12 @@ namespace Voidstrap.Integrations.RiShade
             {
                 ["VK_ADD_LAYER_PATH"] = layerDir,
                 ["VK_INSTANCE_LAYERS"] = LayerName,
+                ["VK_LOADER_LAYERS_DISABLE"] = AddVulkanLayerDisableFilter(
+                    Environment.GetEnvironmentVariable("VK_LOADER_LAYERS_DISABLE"),
+                    "VK_LAYER_VKBASALT_post_processing"
+                ),
+                ["ENABLE_VKBASALT"] = "0",
+                ["DISABLE_VKBASALT"] = "1",
             };
 
             string spec = BuildShaderSpec();
@@ -119,6 +125,16 @@ namespace Voidstrap.Integrations.RiShade
                 env["VOIDSTRAP_RISHADE_SHADER_PACK"] = shaderPack;
 
             return env;
+        }
+
+        private static string AddVulkanLayerDisableFilter(string? filters, string layer)
+        {
+            if (string.IsNullOrWhiteSpace(filters))
+                return layer;
+            string[] entries = filters.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (entries.Contains(layer, StringComparer.Ordinal))
+                return filters;
+            return filters + "," + layer;
         }
 
         public static IReadOnlyList<string> BuildFlatpakArguments(IReadOnlyDictionary<string, string> env)

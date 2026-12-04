@@ -2475,8 +2475,12 @@ public static class LaunchHandler
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.EffectLayerArguments = [];
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment = nativeEnv;
                 Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(
-                    !string.IsNullOrWhiteSpace(options.HomepageShader) && nativeEnv.ContainsKey("ENABLE_VKBASALT")
+                    !string.IsNullOrWhiteSpace(options.HomepageShader)
+                        && nativeEnv.ContainsKey("ENABLE_VKBASALT")
+                        && !nativeEnv.ContainsKey("DISABLE_VKBASALT")
                 );
+                if (forMocktail && nativeEnv.ContainsKey("DISABLE_VKBASALT"))
+                    App.Logger.WriteLine("LaunchHandler::PrepareLinuxEffectLayers", "RiShade excludes vkBasalt from Vulkan because it crashed Mocktail on this system");
                 App.Logger.WriteLine(
                     "LaunchHandler::PrepareLinuxEffectLayers",
                     nativeEnv.Count == 0
@@ -2487,6 +2491,8 @@ public static class LaunchHandler
             }
 
             List<string> arguments = [.. Voidstrap.Platform.Linux.LinuxEffectLayers.BuildLaunchArguments(options, flatpakAppId)];
+            if (elixirEnv?.ContainsKey("VK_LOADER_LAYERS_DISABLE") == true)
+                arguments.RemoveAll(argument => argument.StartsWith("--env=ENABLE_VKBASALT=", StringComparison.Ordinal));
             if (elixirEnv is not null)
                 arguments.AddRange(Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildFlatpakArguments(elixirEnv));
             if (forMocktail)
@@ -2501,7 +2507,10 @@ public static class LaunchHandler
             Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(
                 !string.IsNullOrWhiteSpace(options.HomepageShader)
                     && arguments.Any(argument => argument.Contains("ENABLE_VKBASALT=1", StringComparison.Ordinal))
+                    && !arguments.Any(argument => argument.Contains("DISABLE_VKBASALT=1", StringComparison.Ordinal))
             );
+            if (forMocktail && elixirEnv?.ContainsKey("DISABLE_VKBASALT") == true)
+                App.Logger.WriteLine("LaunchHandler::PrepareLinuxEffectLayers", "RiShade excludes vkBasalt from Vulkan because it crashed Mocktail on this system");
             App.Logger.WriteLine(
                 "LaunchHandler::PrepareLinuxEffectLayers",
                 arguments.Count == 0
