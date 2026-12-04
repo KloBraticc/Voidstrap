@@ -27,6 +27,7 @@ struct SkyOptions {
   int weather = 1;
   bool light_match = false;
   bool everywhere = false;
+  bool live_controls = false;
 };
 
 std::vector<std::string> SkyNames();
@@ -34,6 +35,7 @@ bool IsSkyName(std::string_view name);
 bool SkyUsesMaps(std::string_view name);
 
 void ConfigureSkyShaders(const SkyOptions& options);
+void UpdateSkyShaderLook(const ShaderLook& look);
 void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
                        const VkPhysicalDeviceMemoryProperties& memory);
 void ForgetSkyDevice(VkDevice device);

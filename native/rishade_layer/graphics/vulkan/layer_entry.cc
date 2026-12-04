@@ -6,8 +6,12 @@
 #include "graphics/vulkan/vulkan_host_headers.h"
 
 #include <cstdlib>
+#include <chrono>
 #include <cstring>
+#include <fstream>
+#include <iterator>
 #include <mutex>
+#include <sstream>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -121,6 +125,9 @@ std::unordered_map<void*, PFN_vkGetInstanceProcAddr> g_gipa_by_instance;
 std::unordered_map<void*, PFN_vkDestroyInstance> g_destroy_instance;
 std::unordered_map<void*, PFN_vkGetPhysicalDeviceMemoryProperties> g_mem_props_by_phys;
 std::once_flag g_config_once;
+std::mutex g_live_config_mutex;
+std::chrono::steady_clock::time_point g_live_config_checked{};
+std::string g_live_config_contents;
 
 void* DispatchKey(void* handle) {
   return handle ? *reinterpret_cast<void**>(handle) : nullptr;
@@ -138,6 +145,7 @@ std::wstring ToWide(const char* text) {
 void ConfigureFromEnvOnce() {
   std::call_once(g_config_once, [] {
     SkyOptions options;
+    options.live_controls = std::getenv("VOIDSTRAP_RISHADE_LIVE_CONFIG") != nullptr;
     if (const char* sky = std::getenv("VOIDSTRAP_RISHADE_SKY")) {
       if (IsKnownSkyName(sky)) options.sky = sky;
     }
@@ -159,6 +167,39 @@ void ConfigureFromEnvOnce() {
     SetSkyInGame(false);
     ConfigureSkyShaders(options);
   });
+}
+
+void ReloadLiveLook() {
+  const char* path = std::getenv("VOIDSTRAP_RISHADE_LIVE_CONFIG");
+  if (!path || !*path) return;
+  const auto now = std::chrono::steady_clock::now();
+  std::lock_guard<std::mutex> guard(g_live_config_mutex);
+  if (g_live_config_checked.time_since_epoch().count() != 0 && now - g_live_config_checked < std::chrono::milliseconds(150)) return;
+  g_live_config_checked = now;
+  std::ifstream file(path, std::ios::binary);
+  if (!file) return;
+  std::string contents((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+  if (contents.empty() || contents == g_live_config_contents) return;
+  g_live_config_contents = contents;
+  std::istringstream lines(contents);
+  std::string line;
+  std::string spec;
+  while (std::getline(lines, line)) {
+    const std::size_t equal = line.find('=');
+    if (equal == std::string::npos) continue;
+    const std::string key = line.substr(0, equal);
+    const std::string value = line.substr(equal + 1);
+    if (value == "0") continue;
+    if (!spec.empty()) spec += ',';
+    spec += key + '=' + value;
+  }
+  ShaderStrengths strengths{};
+  if (spec.empty()) {
+    UpdateSkyShaderLook(ShaderLookFrom(strengths));
+    return;
+  }
+  if (!ParseShaderSpec(spec.c_str(), &strengths)) return;
+  UpdateSkyShaderLook(ShaderLookFrom(strengths));
 }
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerCreateImage(VkDevice device, const VkImageCreateInfo* pCreateInfo,
@@ -284,6 +325,7 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerResetCommandBuffer(VkCommandBuffer commandBu
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerQueueSubmit(VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits,
                                                 VkFence fence) {
+  ReloadLiveLook();
   SendSkyMaps(queue);
   if (pSubmits && SkySubmitsWatched()) {
     for (uint32_t i = 0; i < submitCount; ++i) {
@@ -295,6 +337,7 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerQueueSubmit(VkQueue queue, uint32_t submitCo
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerQueueSubmit2(VkQueue queue, uint32_t submitCount, const VkSubmitInfo2* pSubmits,
                                                  VkFence fence) {
+  ReloadLiveLook();
   SendSkyMaps(queue);
   if (pSubmits && SkySubmitsWatched()) {
     for (uint32_t i = 0; i < submitCount; ++i) {
@@ -307,6 +350,7 @@ VKAPI_ATTR VkResult VKAPI_CALL LayerQueueSubmit2(VkQueue queue, uint32_t submitC
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerQueueSubmit2KHR(VkQueue queue, uint32_t submitCount, const VkSubmitInfo2* pSubmits,
                                                     VkFence fence) {
+  ReloadLiveLook();
   SendSkyMaps(queue);
   if (pSubmits && SkySubmitsWatched()) {
     for (uint32_t i = 0; i < submitCount; ++i) {

@@ -48,6 +48,35 @@ namespace Voidstrap.Integrations.RiShade
             ("aurora", "Aurora"),
         ];
 
+        public static string LiveConfigPath => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "voidstrap", "runtime", "rishade-live.ini");
+
+        public static void WriteLiveSettings()
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(LiveConfigPath)!);
+                Models.Persistable.AppSettings s = App.Settings.Prop;
+                string content = string.Join("\n", new[]
+                {
+                    $"sharpen={s.RiShadeSharpen}", $"vibrance={s.RiShadeVibrance}", $"contrast={s.RiShadeContrast}",
+                    $"warmth={s.RiShadeWarmth}", $"vignette={s.RiShadeVignette}", $"bloom={s.RiShadeBloom}",
+                    $"motionblur={s.RiShadeMotionBlur}", $"ambientocclusion={s.RiShadeAmbientOcclusion}",
+                    $"reflections={s.RiShadeReflections}", $"globalillumination={s.RiShadeGlobalIllumination}",
+                    $"tonemapping={s.RiShadeTonemapping}", $"godrays={s.RiShadeGodrays}",
+                    $"contactshadows={s.RiShadeContactShadows}", $"depthoffield={s.RiShadeDepthOfField}",
+                    $"lensflare={s.RiShadeLensFlare}", $"fog={s.RiShadeFog}",
+                }) + "\n";
+                string temp = LiveConfigPath + ".tmp";
+                File.WriteAllText(temp, content);
+                File.Move(temp, LiveConfigPath, true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not write live RiShade settings: " + ex.Message);
+            }
+        }
+
         public static string BuildShaderSpec()
         {
             var s = App.Settings.Prop;
@@ -83,15 +112,15 @@ namespace Voidstrap.Integrations.RiShade
 
         public static bool HasAnyActiveEffect()
         {
-            if (!Voidstrap.Utility.Platform.UsesLinuxHost || !App.Settings.Prop.RiShadeEnabled)
-                return false;
-            return !string.IsNullOrWhiteSpace(BuildShaderSpec()) || !string.IsNullOrWhiteSpace(App.Settings.Prop.RiShadeSky);
+            return Voidstrap.Utility.Platform.UsesLinuxHost && App.Settings.Prop.RiShadeEnabled;
         }
 
         public static Dictionary<string, string>? BuildEnvironment(bool forMocktail)
         {
             if (!HasAnyActiveEffect())
                 return null;
+
+            WriteLiveSettings();
 
             string? layerDir = InstallLayer();
             if (string.IsNullOrWhiteSpace(layerDir))
@@ -107,6 +136,7 @@ namespace Voidstrap.Integrations.RiShade
                 ),
                 ["ENABLE_VKBASALT"] = "0",
                 ["DISABLE_VKBASALT"] = "1",
+                ["VOIDSTRAP_RISHADE_LIVE_CONFIG"] = LiveConfigPath,
             };
 
             string spec = BuildShaderSpec();
@@ -140,6 +170,8 @@ namespace Voidstrap.Integrations.RiShade
         public static IReadOnlyList<string> BuildFlatpakArguments(IReadOnlyDictionary<string, string> env)
         {
             List<string> args = [];
+            if (env.TryGetValue("VOIDSTRAP_RISHADE_LIVE_CONFIG", out string? liveConfig) && !string.IsNullOrWhiteSpace(liveConfig))
+                args.Add("--filesystem=" + Path.GetDirectoryName(liveConfig) + ":ro");
             if (env.TryGetValue("VK_ADD_LAYER_PATH", out string? layerDir) && !string.IsNullOrWhiteSpace(layerDir))
                 args.Add("--filesystem=" + layerDir + ":ro");
             if (env.TryGetValue("VOIDSTRAP_RISHADE_SHADER_PACK", out string? pack) && !string.IsNullOrWhiteSpace(pack))

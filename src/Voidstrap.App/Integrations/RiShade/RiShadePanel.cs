@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Windows;
 
 namespace Voidstrap.Integrations.RiShade
 {
@@ -7,10 +8,11 @@ namespace Voidstrap.Integrations.RiShade
     {
         private static bool _isOpen;
         private static long _lastToggleTick;
+        private static Window? _linuxPanel;
 
         public static IntPtr CurrentHwnd => IntPtr.Zero;
 
-        public static bool IsOpen => RiShadeManager.IsOverlayOpen;
+        public static bool IsOpen => _linuxPanel?.IsVisible == true || RiShadeManager.IsOverlayOpen;
 
         public static string? CurrentPresetPath => RiShadeManager.CurrentPresetPath;
 
@@ -37,14 +39,56 @@ namespace Voidstrap.Integrations.RiShade
                 return;
             }
 
+            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                ToggleLinuxPanel();
+                return;
+            }
+
             bool open = RiShadeManager.RequestOverlayToggle();
             App.Logger.WriteLine("RiShadePanel", RiShadeManager.HasRuntime
                 ? (open ? "ReShade overlay open requested" : "ReShade overlay close requested")
                 : "ReShade overlay requested, it opens as soon as Roblox is in the foreground and the ReShade runtime is ready");
         }
 
+        private static void ToggleLinuxPanel()
+        {
+            Application? app = Application.Current;
+            if (app == null || app.Dispatcher.HasShutdownStarted)
+                return;
+            if (!app.Dispatcher.CheckAccess())
+            {
+                app.Dispatcher.BeginInvoke(new Action(ToggleLinuxPanel));
+                return;
+            }
+            if (_linuxPanel?.IsVisible == true)
+            {
+                _linuxPanel.Close();
+                return;
+            }
+            _linuxPanel = new RiShadeQuickPanel();
+            _linuxPanel.Closed += (_, _) =>
+            {
+                _linuxPanel = null;
+                Voidstrap.UI.PortableOverlay.ReturnFocus();
+                NotifyOpenChanged(false);
+            };
+            Voidstrap.UI.PortableOverlay.Prepare(_linuxPanel, compositeIntoGame: true);
+            Voidstrap.Integrations.Overlays.RobloxWindowRect game = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Current;
+            if (game.Valid)
+            {
+                _linuxPanel.Left = game.Left + 24;
+                _linuxPanel.Top = game.Top + Math.Max(0, (game.Height - _linuxPanel.Height) / 2);
+            }
+            _linuxPanel.Show();
+            Voidstrap.UI.PortableOverlay.Focus(_linuxPanel);
+            NotifyOpenChanged(true);
+        }
+
         internal static void Close()
         {
+            _linuxPanel?.Close();
+            _linuxPanel = null;
             RiShadeManager.RequestOverlayClose();
             NotifyOpenChanged(false);
         }

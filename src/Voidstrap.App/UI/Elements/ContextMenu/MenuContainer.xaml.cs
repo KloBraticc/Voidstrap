@@ -80,6 +80,8 @@ public partial class MenuContainer : WpfUiWindow
     private bool _closed;
     private bool _sessionDockHotkeyRegistered;
     private bool _riShadeHotkeyRegistered;
+    private IDisposable? _portableRiShadeHome;
+    private IDisposable? _portableRiShadeInsert;
 
     private bool _riShadeRawInputActive;
 
@@ -248,7 +250,32 @@ public partial class MenuContainer : WpfUiWindow
 
     private void RefreshRiShadeHotkey()
     {
-        if (_closed || _handle == IntPtr.Zero)
+        if (_closed)
+            return;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            _portableRiShadeHome?.Dispose();
+            _portableRiShadeInsert?.Dispose();
+            _portableRiShadeHome = null;
+            _portableRiShadeInsert = null;
+            _riShadeHotkeyRegistered = false;
+            if (App.Settings.Prop.RiShadeEnabled && _activityWatcher != null && !_riShadeHotkeySuspended)
+            {
+                Action toggle = () =>
+                {
+                    if (!_closed && !Dispatcher.HasShutdownStarted)
+                        Dispatcher.BeginInvoke(new Action(() => Voidstrap.Integrations.RiShade.RiShadePanel.Toggle()));
+                };
+                _portableRiShadeHome = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x24, toggle);
+                _portableRiShadeInsert = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x2D, toggle);
+                _riShadeHotkeyRegistered = _portableRiShadeHome != null || _portableRiShadeInsert != null;
+                App.Logger.WriteLine("MenuContainer", _riShadeHotkeyRegistered
+                    ? "RiShade overlay listens for Home and Insert (Fn may be handled by the keyboard itself)"
+                    : "RiShade overlay Home/Insert shortcuts could not be registered");
+            }
+            return;
+        }
+        if (_handle == IntPtr.Zero)
             return;
         OverlayShortcut shortcut = App.Settings.Prop.RiShadeOverlayShortcut ??= new OverlayShortcut { Modifiers = 0, Key = VirtualKeyHome };
         bool enabled =
@@ -275,6 +302,10 @@ public partial class MenuContainer : WpfUiWindow
             App.Logger.WriteLine("MenuContainer", "RiShade overlay hotkey " + shortcut.Describe() + " is registered");
             return;
         }
+        _portableRiShadeHome?.Dispose();
+        _portableRiShadeHome = null;
+        _portableRiShadeInsert?.Dispose();
+        _portableRiShadeInsert = null;
         SetRiShadeRawInput(true);
         App.Logger.WriteLine(
             "MenuContainer",
@@ -2309,12 +2340,16 @@ public partial class MenuContainer : WpfUiWindow
         _crosshairHotkeyRegistered = false;
         _portableCrosshairHotkey?.Dispose();
         _portableCrosshairHotkey = null;
-        if (_riShadeHotkeyRegistered)
+        if (_riShadeHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
         {
             UnregisterHotKey(_handle, RiShadeHotkeyId);
         }
         SetRiShadeRawInput(false);
         _riShadeHotkeyRegistered = false;
+        _portableRiShadeHome?.Dispose();
+        _portableRiShadeHome = null;
+        _portableRiShadeInsert?.Dispose();
+        _portableRiShadeInsert = null;
         _clipperHotkeyRegistered = false;
         _portableHotkey?.Dispose();
         _portableHotkey = null;

@@ -129,6 +129,14 @@ const ShaderData& Data() {
 
 bool Contains(std::string_view text, std::string_view part) { return text.find(part) != std::string_view::npos; }
 
+bool SameAspectRatio(VkExtent2D a, VkExtent2D b) {
+  if (a.width == 0 || a.height == 0 || b.width == 0 || b.height == 0) return false;
+  const std::uint64_t left = static_cast<std::uint64_t>(a.width) * b.height;
+  const std::uint64_t right = static_cast<std::uint64_t>(a.height) * b.width;
+  const std::uint64_t difference = left > right ? left - right : right - left;
+  return difference * 1000 <= std::max(left, right) * 5;
+}
+
 template <std::size_t N>
 bool OneOf(std::string_view name, const std::string_view (&names)[N]) {
   return std::find(std::begin(names), std::end(names), name) != std::end(names);
@@ -468,6 +476,7 @@ struct Shaders {
   bool depth_wanted = false;
   bool fog_known = false;
   bool everywhere = false;
+  bool live_controls = false;
   SkyLight light_match;
   std::unordered_map<std::uint64_t, VkExtent2D> frame_extents;
   std::unordered_map<const unsigned char*, LitBlock> lit_blocks;
@@ -1419,10 +1428,10 @@ bool WeatherDrawLocked(Shaders& state, const Recording& recording, Twin* twin, P
       unread = "it is gone";
     } else if (!ReadableLayout(layout)) {
       unread = Format("Roblox leaves it in a state it cannot be read in (layout %d)", static_cast<int>(layout));
-    } else if (image->second.extent.width != pictures->pictures.extent.width ||
-               image->second.extent.height != pictures->pictures.extent.height) {
-      unread = Format("it has another size than the game's picture (%u x %u, not %u x %u)", image->second.extent.width,
-                      image->second.extent.height, pictures->pictures.extent.width, pictures->pictures.extent.height);
+    } else if (!SameAspectRatio(image->second.extent, pictures->pictures.extent)) {
+      unread = Format("its aspect ratio does not match the game's picture (%u x %u, not %u x %u)",
+                      image->second.extent.width, image->second.extent.height, pictures->pictures.extent.width,
+                      pictures->pictures.extent.height);
     } else if (twin->weather[image->second.samples > 1 ? 2 : 1] == VK_NULL_HANDLE) {
       unread = "the shader that reads it was not made";
     } else {
@@ -2723,6 +2732,7 @@ void ConfigureSkyShaders(const SkyOptions& options) {
   state.depth_wanted = false;
   state.fog_known = false;
   state.everywhere = options.everywhere;
+  state.live_controls = options.live_controls;
   state.light_match = SkyLight();
   state.lit_blocks.clear();
   state.own_images.clear();
@@ -2757,7 +2767,7 @@ void ConfigureSkyShaders(const SkyOptions& options) {
       Log("sky: \"%.40s\" is not a sky RiShade has; Roblox's own sky stays", options.sky.c_str());
     }
   }
-  const bool wanted = state.trace || state.hide_interface || !state.sky.empty() || state.look.Any();
+  const bool wanted = state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || state.live_controls;
   if (wanted) {
     std::size_t pos = 0;
     bool classic_vertex = false;
@@ -2864,8 +2874,24 @@ void ConfigureSkyShaders(const SkyOptions& options) {
   g_trace.store(state.trace, std::memory_order_release);
   g_join.store(state.look.Twinned() || rains, std::memory_order_release);
   g_clock_wanted.store(!state.sky.empty(), std::memory_order_release);
-  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any(),
+  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || state.live_controls,
                  std::memory_order_release);
+}
+
+void UpdateSkyShaderLook(const ShaderLook& look) {
+  Shaders& state = State();
+  std::lock_guard<std::mutex> lock(state.mutex);
+  state.look = look;
+  state.scene_on = state.weather != WeatherKind::kNone || look.Scene();
+  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || look.Depth());
+  const bool fog = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
+  state.fog_known = fog;
+  g_fog_wanted.store(fog, std::memory_order_release);
+  g_join.store(look.Twinned() || state.scene_on, std::memory_order_release);
+  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || look.Any() || state.live_controls,
+                 std::memory_order_release);
+  g_values.store(state.scene_on || state.light_match.on || fog, std::memory_order_release);
+  g_scene_watch.store(state.scene_on, std::memory_order_release);
 }
 
 void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
