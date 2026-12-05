@@ -19,8 +19,10 @@ namespace Voidstrap.Integrations.RiShade
     internal static class LinuxReShade
     {
         private const string LogIdent = "LinuxReShade";
-        private const string PackBaseUrl = "https://github.com/crosire/reshade-shaders/archive/refs/heads/";
-        private static readonly string[] PackBranches = ["slim", "legacy"];
+        // The same list ReShade's own installer offers: every effect package.
+        private const string PackageListUrl = "https://raw.githubusercontent.com/crosire/reshade-shaders/list/EffectPackages.ini";
+        private const string PackMarkerName = ".voidstrap-pack";
+        private const string PackVersion = "all-packages-1";
         private const string OverlayResource = "Voidstrap.Resources.Linux.libvoidstrap_reshade.so";
         private static readonly SemaphoreSlim DownloadGate = new(1, 1);
         private static readonly object OverlayGate = new();
@@ -69,7 +71,16 @@ namespace Voidstrap.Integrations.RiShade
 
         public static string TextureDirectory => Path.Combine(Root, "Textures");
 
-        public static bool ShadersInstalled => File.Exists(Path.Combine(ShaderDirectory, "ReShade.fxh"));
+        public static bool ShadersInstalled =>
+            File.Exists(Path.Combine(ShaderDirectory, "ReShade.fxh"))
+            && File.Exists(Path.Combine(Root, PackMarkerName))
+            && File.ReadAllText(Path.Combine(Root, PackMarkerName)).Trim() == PackVersion;
+
+        private static int _packagesDone;
+
+        public static int PackagesDone => Volatile.Read(ref _packagesDone);
+
+        public static int PackagesTotal { get; private set; }
 
         public static bool IsDownloading { get; private set; }
 
@@ -201,47 +212,84 @@ namespace Voidstrap.Integrations.RiShade
                 return true;
             await DownloadGate.WaitAsync(cancellationToken).ConfigureAwait(false);
             string staging = Root + ".download";
+            string archives = Root + ".archives";
             try
             {
                 if (ShadersInstalled && !force)
                     return true;
                 IsDownloading = true;
                 LastError = null;
+                Volatile.Write(ref _packagesDone, 0);
+                PackagesTotal = 0;
                 Changed?.Invoke(null, EventArgs.Empty);
-                if (Directory.Exists(staging))
-                    Directory.Delete(staging, true);
+                foreach (string directory in new[] { staging, archives })
+                {
+                    if (Directory.Exists(directory))
+                        Directory.Delete(directory, true);
+                    Directory.CreateDirectory(directory);
+                }
                 Directory.CreateDirectory(Path.Combine(staging, "Shaders"));
                 Directory.CreateDirectory(Path.Combine(staging, "Textures"));
-                using HttpClient http = new() { Timeout = TimeSpan.FromMinutes(5) };
+
+                using HttpClient http = new() { Timeout = TimeSpan.FromMinutes(10) };
                 http.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
-                foreach (string branch in PackBranches.Reverse())
+                List<EffectPackage> packages = ParsePackageList(await http.GetStringAsync(PackageListUrl, cancellationToken).ConfigureAwait(false));
+                if (packages.Count == 0)
+                    throw new InvalidDataException("ReShade's effect package list is empty");
+                PackagesTotal = packages.Count;
+                Changed?.Invoke(null, EventArgs.Empty);
+
+                // Download every package in parallel, then install them in reverse
+                // list order so the standard effects (and their ReShade.fxh) win
+                // when two packages ship the same file, like ReShade's installer.
+                string?[] downloaded = new string?[packages.Count];
+                using SemaphoreSlim parallel = new(4, 4);
+                await Task.WhenAll(packages.Select(async (package, index) =>
                 {
-                    using Stream download = await http.GetStreamAsync(PackBaseUrl + branch + ".zip", cancellationToken).ConfigureAwait(false);
-                    using MemoryStream buffer = new();
-                    await download.CopyToAsync(buffer, cancellationToken).ConfigureAwait(false);
-                    buffer.Position = 0;
-                    using ZipArchive archive = new(buffer, ZipArchiveMode.Read);
-                    foreach (ZipArchiveEntry entry in archive.Entries)
+                    await parallel.WaitAsync(cancellationToken).ConfigureAwait(false);
+                    try
                     {
-                        int slash = entry.FullName.IndexOf('/');
-                        if (slash < 0 || entry.FullName.EndsWith('/'))
-                            continue;
-                        string relative = entry.FullName[(slash + 1)..];
-                        if (!relative.StartsWith("Shaders/", StringComparison.Ordinal) && !relative.StartsWith("Textures/", StringComparison.Ordinal))
-                            continue;
-                        string target = Path.GetFullPath(Path.Combine(staging, relative));
-                        if (!target.StartsWith(staging + Path.DirectorySeparatorChar, StringComparison.Ordinal))
-                            continue;
-                        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                        entry.ExtractToFile(target, true);
+                        string file = Path.Combine(archives, index.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".zip");
+                        using (Stream download = await http.GetStreamAsync(package.DownloadUrl, cancellationToken).ConfigureAwait(false))
+                        using (FileStream output = File.Create(file))
+                            await download.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
+                        downloaded[index] = file;
+                    }
+                    catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+                    {
+                        App.Logger.WriteLine(LogIdent, "Skipped the ReShade package " + package.Name + ": " + ex.Message);
+                    }
+                    finally
+                    {
+                        parallel.Release();
+                        Interlocked.Increment(ref _packagesDone);
+                        Changed?.Invoke(null, EventArgs.Empty);
+                    }
+                })).ConfigureAwait(false);
+
+                int installed = 0;
+                for (int index = packages.Count - 1; index >= 0; index--)
+                {
+                    if (downloaded[index] is not string file)
+                        continue;
+                    try
+                    {
+                        using ZipArchive archive = ZipFile.OpenRead(file);
+                        ExtractPackage(archive, packages[index], staging);
+                        installed++;
+                    }
+                    catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+                    {
+                        App.Logger.WriteLine(LogIdent, "Could not install the ReShade package " + packages[index].Name + ": " + ex.Message);
                     }
                 }
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
-                    throw new InvalidDataException("The ReShade shader pack has no ReShade.fxh");
+                    throw new InvalidDataException("The standard ReShade effects could not be downloaded");
+                File.WriteAllText(Path.Combine(staging, PackMarkerName), PackVersion);
                 if (Directory.Exists(Root))
                     Directory.Delete(Root, true);
                 Directory.Move(staging, Root);
-                App.Logger.WriteLine(LogIdent, "Installed " + AvailableEffects().Count + " ReShade effects to " + Root);
+                App.Logger.WriteLine(LogIdent, "Installed " + installed + " of " + packages.Count + " ReShade packages, " + AvailableEffects().Count + " effects, to " + Root);
                 Voidstrap.Utility.LinuxEffectMapper.RefreshConfiguration();
                 return true;
             }
@@ -249,20 +297,114 @@ namespace Voidstrap.Integrations.RiShade
             {
                 LastError = ex.Message;
                 App.Logger.WriteLine(LogIdent, "The ReShade shaders could not be downloaded: " + ex.Message);
-                try
-                {
-                    if (Directory.Exists(staging))
-                        Directory.Delete(staging, true);
-                }
-                catch (IOException) { }
                 return false;
             }
             finally
             {
+                foreach (string directory in new[] { staging, archives })
+                {
+                    try
+                    {
+                        if (Directory.Exists(directory))
+                            Directory.Delete(directory, true);
+                    }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
                 IsDownloading = false;
                 DownloadGate.Release();
                 Changed?.Invoke(null, EventArgs.Empty);
             }
         }
+
+        private sealed record EffectPackage(string Name, string DownloadUrl, string InstallPath, string TextureInstallPath, HashSet<string> DeniedEffects);
+
+        private static List<EffectPackage> ParsePackageList(string text)
+        {
+            List<EffectPackage> packages = [];
+            Dictionary<string, string>? section = null;
+            void Flush()
+            {
+                if (section is null || !section.TryGetValue("DownloadUrl", out string? url) || !Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) || uri.Scheme != Uri.UriSchemeHttps)
+                    return;
+                packages.Add(new EffectPackage(
+                    section.GetValueOrDefault("PackageName") ?? url,
+                    url,
+                    RelativeInstallPath(section.GetValueOrDefault("InstallPath"), "Shaders"),
+                    RelativeInstallPath(section.GetValueOrDefault("TextureInstallPath"), "Textures"),
+                    new HashSet<string>((section.GetValueOrDefault("DenyEffectFiles") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), StringComparer.OrdinalIgnoreCase)));
+            }
+            foreach (string raw in text.Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.StartsWith('[') && line.EndsWith(']'))
+                {
+                    Flush();
+                    section = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                    continue;
+                }
+                int equals = line.IndexOf('=');
+                if (section is not null && equals > 0)
+                    section[line[..equals].Trim()] = line[(equals + 1)..].Trim();
+            }
+            Flush();
+            return packages;
+        }
+
+        // ".\reshade-shaders\Shaders\OtisFX" becomes "Shaders/OtisFX".
+        private static string RelativeInstallPath(string? installPath, string fallback)
+        {
+            string[] parts = (installPath ?? "").Replace('\\', '/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+            int start = Array.FindIndex(parts, part => part.Equals("Shaders", StringComparison.OrdinalIgnoreCase) || part.Equals("Textures", StringComparison.OrdinalIgnoreCase));
+            if (start < 0 || parts.Skip(start).Any(part => part is "." or ".."))
+                return fallback;
+            return string.Join('/', parts.Skip(start));
+        }
+
+        private static readonly string[] TextureExtensions = [".png", ".jpg", ".jpeg", ".dds", ".bmp", ".tga"];
+
+        private static void ExtractPackage(ZipArchive archive, EffectPackage package, string staging)
+        {
+            List<(ZipArchiveEntry Entry, string[] Parts)> files = archive.Entries
+                .Where(entry => !entry.FullName.EndsWith('/'))
+                .Select(entry => (entry, entry.FullName.Replace('\\', '/').Split('/', StringSplitOptions.RemoveEmptyEntries)))
+                .ToList();
+            bool hasShaderFolder = files.Any(file => Array.FindIndex(file.Parts, IsShaders) is int i && i >= 0 && i < file.Parts.Length - 1);
+            bool hasTextureFolder = files.Any(file => Array.FindIndex(file.Parts, IsTextures) is int i && i >= 0 && i < file.Parts.Length - 1);
+            // Packages without a Shaders folder keep their effects next to the
+            // shallowest folder that holds an .fx file.
+            int effectDepth = files.Where(file => IsEffectSource(file.Parts[^1])).Select(file => file.Parts.Length - 1).DefaultIfEmpty(-1).Min();
+            foreach ((ZipArchiveEntry entry, string[] parts) in files)
+            {
+                string name = parts[^1];
+                string? relative = null;
+                int shaders = Array.FindIndex(parts, IsShaders);
+                int textures = Array.FindIndex(parts, IsTextures);
+                if (hasShaderFolder && shaders >= 0 && shaders < parts.Length - 1)
+                    relative = package.InstallPath + "/" + string.Join('/', parts.Skip(shaders + 1));
+                else if (hasTextureFolder && textures >= 0 && textures < parts.Length - 1)
+                    relative = package.TextureInstallPath + "/" + string.Join('/', parts.Skip(textures + 1));
+                else if (!hasShaderFolder && IsEffectSource(name) && effectDepth >= 0 && parts.Length - 1 >= effectDepth)
+                    relative = package.InstallPath + "/" + string.Join('/', parts.Skip(effectDepth));
+                else if (!hasTextureFolder && TextureExtensions.Contains(Path.GetExtension(name).ToLowerInvariant()))
+                    relative = package.TextureInstallPath + "/" + name;
+                if (relative is null)
+                    continue;
+                if (name.EndsWith(".fx", StringComparison.OrdinalIgnoreCase) && package.DeniedEffects.Contains(name))
+                    continue;
+                string target = Path.GetFullPath(Path.Combine(staging, relative));
+                if (!target.StartsWith(staging + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                    continue;
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                entry.ExtractToFile(target, true);
+            }
+        }
+
+        private static bool IsShaders(string part) => part.Equals("Shaders", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsTextures(string part) => part.Equals("Textures", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsEffectSource(string name) =>
+            name.EndsWith(".fx", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".fxh", StringComparison.OrdinalIgnoreCase);
     }
 }

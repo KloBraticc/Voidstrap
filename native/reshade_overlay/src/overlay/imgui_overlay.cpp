@@ -127,9 +127,6 @@ namespace vkBasalt
         if (!iniContent.empty())
             ImGui::LoadIniSettingsFromDisk(iniPath.c_str());
 
-        // Only skip default layout if ini has actual docking data
-        if (iniContent.find("[Docking]") != std::string::npos)
-            dockLayoutInitialized = true;
 
         ImGui::StyleColorsDark();
 
@@ -495,69 +492,46 @@ namespace vkBasalt
         ImGui_ImplVulkan_NewFrame();
         ImGui::NewFrame();
 
-        // Create background dockspace (allows windows to dock with each other)
+        // One ReShade window with tabs, like ReShade's own menu. It opens at a
+        // usable size and can never be shrunk into an unreadable sliver.
         ImGuiViewport* viewport = ImGui::GetMainViewport();
-        ImGui::SetNextWindowPos(viewport->WorkPos);
-        ImGui::SetNextWindowSize(viewport->WorkSize);
-        ImGui::SetNextWindowViewport(viewport->ID);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
-
-        ImGuiWindowFlags dockspaceWindowFlags = ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoTitleBar |
-            ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-            ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNavFocus | ImGuiWindowFlags_NoBackground;
-
-        ImGui::Begin("DockSpaceWindow", nullptr, dockspaceWindowFlags);
-        ImGui::PopStyleVar(3);
-
-        ImGuiID dockspace_id = ImGui::GetID("VkBasaltDockSpace");
-        ImGui::DockSpace(dockspace_id, ImVec2(0.0f, 0.0f), ImGuiDockNodeFlags_PassthruCentralNode);
-
-        // Set up default dock layout on first run - floating tabbed window
-        if (!dockLayoutInitialized)
+        float defaultWidth = std::clamp(viewport->WorkSize.x * 0.42f, 520.0f, 900.0f);
+        float defaultHeight = std::clamp(viewport->WorkSize.y * 0.75f, 420.0f, 1000.0f);
+        ImGui::SetNextWindowPos(ImVec2(viewport->WorkPos.x + 40.0f, viewport->WorkPos.y + 40.0f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(ImVec2(defaultWidth, defaultHeight), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(460.0f, 360.0f), ImVec2(FLT_MAX, FLT_MAX));
+        if (ImGui::Begin("ReShade##voidstrap", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking))
         {
-            dockLayoutInitialized = true;
-
-            // Create a floating dock node for our windows
-            ImGuiID floatingNode = ImGui::DockBuilderAddNode(0, ImGuiDockNodeFlags_None);
-            ImGui::DockBuilderSetNodePos(floatingNode, ImVec2(50, 50));
-            ImGui::DockBuilderSetNodeSize(floatingNode, ImVec2(400, 500));
-
-            // Dock all windows into this floating node (they become tabs)
-            // Last one docked becomes the active tab
-            ImGui::DockBuilderDockWindow("Diagnostics", floatingNode);
-            ImGui::DockBuilderDockWindow("Settings", floatingNode);
-            ImGui::DockBuilderDockWindow("Shaders", floatingNode);
-            ImGui::DockBuilderDockWindow("Effects", floatingNode);
-
-            ImGui::DockBuilderFinish(floatingNode);
+            if (ImGui::BeginTabBar("ReShadeTabs"))
+            {
+                if (ImGui::BeginTabItem("Home"))
+                {
+                    if (inSelectionMode)
+                        renderAddEffectsView();
+                    else if (inConfigManageMode)
+                        renderConfigManagerView();
+                    else
+                        renderMainView(keyboard);
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("Shaders"))
+                {
+                    renderShaderManagerView();
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("Settings"))
+                {
+                    renderSettingsView(keyboard);
+                    ImGui::EndTabItem();
+                }
+                if (ImGui::BeginTabItem("Statistics"))
+                {
+                    renderDiagnosticsView();
+                    ImGui::EndTabItem();
+                }
+                ImGui::EndTabBar();
+            }
         }
-
-        ImGui::End();  // DockSpaceWindow
-
-        // Each panel is a separate dockable window (can be dragged out as tabs)
-        if (ImGui::Begin("Effects"))
-        {
-            if (inSelectionMode)
-                renderAddEffectsView();
-            else if (inConfigManageMode)
-                renderConfigManagerView();
-            else
-                renderMainView(keyboard);
-        }
-        ImGui::End();
-
-        if (ImGui::Begin("Shaders"))
-            renderShaderManagerView();
-        ImGui::End();
-
-        if (ImGui::Begin("Settings"))
-            renderSettingsView(keyboard);
-        ImGui::End();
-
-        if (ImGui::Begin("Diagnostics"))
-            renderDiagnosticsView();
         ImGui::End();
 
         // Debug window (separate, controlled by setting)

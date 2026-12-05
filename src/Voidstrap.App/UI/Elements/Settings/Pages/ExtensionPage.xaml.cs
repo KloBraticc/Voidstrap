@@ -708,6 +708,9 @@ public partial class ExtensionPage : UiPage
 
         string? status = Voidstrap.Integrations.RiShade.LinuxReShade.IsDownloading
             ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_Downloading
+                + (Voidstrap.Integrations.RiShade.LinuxReShade.PackagesTotal > 0
+                    ? " (" + Voidstrap.Integrations.RiShade.LinuxReShade.PackagesDone + "/" + Voidstrap.Integrations.RiShade.LinuxReShade.PackagesTotal + ")"
+                    : "")
             : Voidstrap.Integrations.RiShade.LinuxReShade.LastError is string error
                 ? string.Format(Voidstrap.Resources.Strings.Ui_ReShade_Linux_DownloadFailed, error)
                 : !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled
@@ -722,7 +725,7 @@ public partial class ExtensionPage : UiPage
         {
             CheckBox box = new()
             {
-                Content = System.IO.Path.GetFileNameWithoutExtension(effect),
+                Content = System.IO.Path.ChangeExtension(effect, null).Replace('\\', '/'),
                 IsChecked = enabled.Contains(effect),
                 Tag = effect,
                 MinWidth = 190,

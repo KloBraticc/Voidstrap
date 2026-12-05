@@ -224,7 +224,9 @@
                   <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Title}" />
                   <TextBlock Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Description}" />
                   <TextBlock x:Name="ReShadeLinuxStatus" Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
-                  <WrapPanel x:Name="ReShadeLinuxEffects" Margin="0,0,0,12" />
+                  <ScrollViewer Margin="0,0,0,12" MaxHeight="360" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <WrapPanel x:Name="ReShadeLinuxEffects" />
+                  </ScrollViewer>
                   <WrapPanel>
                     <ui:Button Margin="0,0,8,0" Icon="FolderOpen24" Content="{resources:Loc Ui_ReShade_Linux_OpenFolder}" Click="ReShadeLinuxOpenFolder_Click" />
                     <ui:Button Icon="ArrowDownload24" Content="{resources:Loc Ui_ReShade_Linux_Redownload}" Click="ReShadeLinuxRedownload_Click" />

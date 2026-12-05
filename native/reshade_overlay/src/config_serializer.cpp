@@ -371,10 +371,21 @@ namespace vkBasalt
                 if (!entry.is_directory())
                     continue;
 
-                std::string dirName = entry.path().filename().string();
-                if (equalsIgnoreCaseLocal(dirName, "Shaders"))
+                // Like ReShade's Shaders\** and Textures\** search paths,
+                // folders inside Shaders/ and Textures/ are searched too.
+                bool inShaders = false;
+                bool inTextures = false;
+                for (const auto& part : std::filesystem::relative(entry.path(), dir))
+                {
+                    std::string name = part.string();
+                    if (equalsIgnoreCaseLocal(name, "Shaders"))
+                        inShaders = true;
+                    else if (equalsIgnoreCaseLocal(name, "Textures"))
+                        inTextures = true;
+                }
+                if (inShaders)
                     shaderPaths.push_back(entry.path().string());
-                else if (equalsIgnoreCaseLocal(dirName, "Textures"))
+                else if (inTextures)
                     texturePaths.push_back(entry.path().string());
             }
         }
