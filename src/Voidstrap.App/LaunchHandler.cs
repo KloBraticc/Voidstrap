@@ -2411,7 +2411,7 @@ public static class LaunchHandler
                     + ", Sky=" + (App.Settings.Prop.RiShadeSky ?? "")
                     + ", Shaders=" + Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildShaderSpec()
             );
-            Dictionary<string, string>? elixirEnv = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildEnvironment(forMocktail);
+            Dictionary<string, string>? elixirEnv = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.BuildEnvironment(forMocktail, flatpak);
             if (!options.Enabled)
             {
                 if (forMocktail)

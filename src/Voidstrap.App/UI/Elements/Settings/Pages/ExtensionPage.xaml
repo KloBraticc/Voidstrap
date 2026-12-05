@@ -137,8 +137,9 @@
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
                       <StackPanel Grid.Column="0">
-                        <TextBlock Style="{StaticResource DetailLabel}" Text="RiShade Shaders (Sober &amp; Mocktail)" />
-                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Vulkan post processing, depth effects and sky/weather presets for Sober and Mocktail." />
+                        <TextBlock Style="{StaticResource DetailLabel}" Text="RiShade Shaders (Mocktail)" />
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Vulkan post processing, depth effects and sky/weather presets for Mocktail." />
+                        <TextBlock x:Name="RiShadeSoberUnsupported" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="Sober is not supported by the RiShade extension. Switch the player runtime to Mocktail to use RiShade shaders." />
                       </StackPanel>
                       <ui:Button Grid.Column="1" Height="32" VerticalAlignment="Center" Content="Reset all" Click="RiShadeResetAll_Click" />
                     </Grid>
