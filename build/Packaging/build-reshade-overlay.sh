@@ -76,3 +76,11 @@ printf '%s\n' "${CPP_FILES[@]}" "${C_FILES[@]}" | xargs -P "$JOBS" -I{} bash -c 
 "$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,--exclude-libs,ALL -o "$OUTPUT.tmp" "$OBJDIR"/*.o -lX11 -lXi -lpthread -lm || { echo "reshade_overlay: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
 mv -f "$OUTPUT.tmp" "$OUTPUT"
 echo "reshade_overlay: built $(basename "$OUTPUT") for $RID"
+
+# The effect checker Voidstrap runs after downloading shaders. It uses the same
+# FX compiler objects, so it agrees with the layer on what compiles.
+CHECKER="$(dirname "$OUTPUT")/voidstrap-fxcheck"
+"$CXX_COMPILER" $CXXFLAGS -c -o "$OBJDIR/fxcheck.o" "$RO/tools/fxcheck.cpp" || { echo "reshade_overlay: fxcheck.cpp failed"; exit 0; }
+"$CXX_COMPILER" -static-libstdc++ -static-libgcc -Wl,--build-id=none -o "$CHECKER.tmp" "$OBJDIR/fxcheck.o" "$OBJDIR"/reshade_effect_*.o -lm || { echo "reshade_overlay: fxcheck link failed"; rm -f "$CHECKER.tmp"; exit 0; }
+mv -f "$CHECKER.tmp" "$CHECKER"
+echo "reshade_overlay: built $(basename "$CHECKER") for $RID"

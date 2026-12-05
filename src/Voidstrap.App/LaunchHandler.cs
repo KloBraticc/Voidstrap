@@ -2404,7 +2404,8 @@ public static class LaunchHandler
         try
         {
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
-            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply && !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
+            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
+                && (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled || !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked))
                 await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync();
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
             if (App.Settings.Prop.LinuxReShadeEnabled)

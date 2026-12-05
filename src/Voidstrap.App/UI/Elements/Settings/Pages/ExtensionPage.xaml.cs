@@ -719,6 +719,12 @@ public partial class ExtensionPage : UiPage
         ReShadeLinuxStatus.Text = status ?? string.Empty;
         ReShadeLinuxStatus.Visibility = status != null ? Visibility.Visible : Visibility.Collapsed;
 
+        if (Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled
+            && !Voidstrap.Integrations.RiShade.LinuxReShade.IsChecking
+            && !Voidstrap.Integrations.RiShade.LinuxReShade.CheckFailed
+            && !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
+            _ = Voidstrap.Integrations.RiShade.LinuxReShade.EnsureCheckedAsync();
+
         // Hundreds of effects, so the list is virtualized and only rebuilt
         // when the installed effects change, not on every progress update.
         IReadOnlyList<string> available = Voidstrap.Integrations.RiShade.LinuxReShade.AvailableEffects();

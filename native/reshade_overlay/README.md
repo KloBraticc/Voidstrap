@@ -22,6 +22,11 @@ Voidstrap changes:
   creates several), keeps render passes from discarding it, and copies it
   into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth
   and flips it upright (`VOIDSTRAP_RESHADE_DEPTH_FLIP=0` turns the flip off).
+- `tools/fxcheck.cpp` builds `voidstrap-fxcheck`, which Voidstrap runs after
+  downloading shaders. It compiles every effect with this compiler (one child
+  process each) and writes the ones that cannot run to
+  `.voidstrap-unsupported`, which hides them from Voidstrap's list and the
+  in-game menu.
 - `VOIDSTRAP_RESHADE_DUMP_DIR`: creating a `request` file in that folder writes
   the next frame before and after effects, and the depth the effects read.
 

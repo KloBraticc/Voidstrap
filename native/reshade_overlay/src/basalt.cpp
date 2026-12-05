@@ -1,3 +1,4 @@
+#include <fstream>
 #include "debug_dump.hpp"
 #include "depth_resolve.hpp"
 #include <cmath>
@@ -410,6 +411,21 @@ namespace vkBasalt
             }
         }
 
+        // Effects Voidstrap's checker found the layer cannot run (compile errors,
+        // compute shaders). They stay off the in-game lists.
+        std::set<std::string> unsupportedEffects;
+        std::filesystem::path voidstrapShaders;
+        if (const char* voidstrapDir = std::getenv("VOIDSTRAP_RESHADE_DIR"))
+        {
+            voidstrapShaders = std::filesystem::path(voidstrapDir) / "Shaders";
+            std::ifstream list(std::filesystem::path(voidstrapDir) / ".voidstrap-unsupported");
+            for (std::string line; std::getline(list, line);)
+                if (!line.empty() && line[0] != '#')
+                    unsupportedEffects.insert(line);
+        }
+        if (!unsupportedEffects.empty())
+            Logger::info("hiding " + std::to_string(unsupportedEffects.size()) + " effects the layer cannot run");
+
         // Auto-discover .fx files in all shader manager discovered paths
         ShaderManagerConfig shaderMgrConfig = ConfigSerializer::loadShaderManagerConfig();
         for (const auto& shaderPath : shaderMgrConfig.discoveredShaderPaths)
@@ -424,6 +440,14 @@ namespace vkBasalt
                     std::string filename = entry.path().filename().string();
                     if (filename.size() < 4 || filename.substr(filename.size() - 3) != ".fx")
                         continue;
+
+                    if (!unsupportedEffects.empty())
+                    {
+                        std::error_code relativeError;
+                        std::string relative = std::filesystem::relative(entry.path(), voidstrapShaders, relativeError).generic_string();
+                        if (!relativeError && unsupportedEffects.count(relative))
+                            continue;
+                    }
 
                     // Effect name is filename without .fx extension
                     std::string effectName = filename.substr(0, filename.size() - 3);

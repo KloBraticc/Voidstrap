@@ -24,6 +24,14 @@ namespace Voidstrap.Integrations.RiShade
         private const string PackMarkerName = ".voidstrap-pack";
         private const string PackVersion = "all-packages-1";
         private const string OverlayResource = "Voidstrap.Resources.Linux.libvoidstrap_reshade.so";
+        private const string CheckerResource = "Voidstrap.Resources.Linux.voidstrap-fxcheck";
+        // Written by voidstrap-fxcheck: effects the layer cannot run. The layer
+        // reads the same file to hide them from its in-game menu.
+        private const string UnsupportedFileName = ".voidstrap-unsupported";
+        private const string CheckerHeader = "# voidstrap-fxcheck 1";
+        private static readonly SemaphoreSlim CheckGate = new(1, 1);
+        private static HashSet<string>? _unsupported;
+        private static DateTime _unsupportedStamp;
         private static readonly SemaphoreSlim DownloadGate = new(1, 1);
         private static readonly object OverlayGate = new();
         private static string? _overlayDirectory;
@@ -94,15 +102,70 @@ namespace Voidstrap.Integrations.RiShade
             App.Settings.Prop.RiShadeEnabled
             && Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
 
+        public static bool IsChecking { get; private set; }
+
+        // Set when a check fails, so the settings page does not keep retrying it
+        public static bool CheckFailed { get; private set; }
+
+        private static string UnsupportedFile => Path.Combine(Root, UnsupportedFileName);
+
+        // True once the installed pack was checked by this version of the checker.
+        public static bool CompatibilityChecked
+        {
+            get
+            {
+                try
+                {
+                    return File.Exists(UnsupportedFile)
+                        && File.ReadLines(UnsupportedFile).FirstOrDefault() == CheckerHeader
+                        && File.GetLastWriteTimeUtc(UnsupportedFile) >= File.GetLastWriteTimeUtc(Path.Combine(Root, PackMarkerName));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    return false;
+                }
+            }
+        }
+
+        private static HashSet<string> Unsupported()
+        {
+            try
+            {
+                if (!File.Exists(UnsupportedFile))
+                    return new HashSet<string>(StringComparer.Ordinal);
+                DateTime stamp = File.GetLastWriteTimeUtc(UnsupportedFile);
+                if (_unsupported is null || stamp != _unsupportedStamp)
+                {
+                    _unsupported = File.ReadLines(UnsupportedFile)
+                        .Where(line => line.Length > 0 && line[0] != '#')
+                        .Select(line => line.Trim())
+                        .ToHashSet(StringComparer.Ordinal);
+                    _unsupportedStamp = stamp;
+                }
+                return _unsupported;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return new HashSet<string>(StringComparer.Ordinal);
+            }
+        }
+
+        private static bool IsSupported(string relativePath, HashSet<string> unsupported) =>
+            !unsupported.Contains(relativePath.Replace(Path.DirectorySeparatorChar, '/'));
+
+        // Effects the layer can run. Ones that fail to compile or need compute
+        // shaders are left out once the pack has been checked.
         public static IReadOnlyList<string> AvailableEffects()
         {
             try
             {
                 if (!Directory.Exists(ShaderDirectory))
                     return Array.Empty<string>();
+                HashSet<string> unsupported = Unsupported();
                 return Directory
                     .EnumerateFiles(ShaderDirectory, "*.fx", SearchOption.AllDirectories)
                     .Select(path => Path.GetRelativePath(ShaderDirectory, path))
+                    .Where(name => IsSupported(name, unsupported))
                     .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                     .ToList();
             }
@@ -116,11 +179,87 @@ namespace Voidstrap.Integrations.RiShade
         {
             if (!ShadersInstalled)
                 return Array.Empty<string>();
+            HashSet<string> unsupported = Unsupported();
             return App.Settings.Prop.LinuxReShadeEffects
+                .Where(name => IsSupported(name, unsupported))
                 .Select(name => Path.GetFullPath(Path.Combine(ShaderDirectory, name)))
                 .Where(path => path.StartsWith(ShaderDirectory + Path.DirectorySeparatorChar, StringComparison.Ordinal) && File.Exists(path))
                 .Distinct(StringComparer.Ordinal)
                 .ToList();
+        }
+
+        // Compiles every installed effect with the layer's compiler (in a
+        // separate process, one child per effect) and records which cannot run.
+        public static async Task<bool> EnsureCheckedAsync(CancellationToken cancellationToken = default)
+        {
+            if (!ShadersInstalled || CompatibilityChecked)
+                return true;
+            await CheckGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+            try
+            {
+                if (CompatibilityChecked)
+                    return true;
+                using Stream? checker = typeof(LinuxReShade).Assembly.GetManifestResourceStream(CheckerResource);
+                if (checker == null)
+                {
+                    App.Logger.WriteLine(LogIdent, "This build has no effect checker, every effect is listed");
+                    CheckFailed = true;
+                    return false;
+                }
+                IsChecking = true;
+                Changed?.Invoke(null, EventArgs.Empty);
+                Directory.CreateDirectory(OverlayDirectory);
+                string checkerPath = Path.Combine(OverlayDirectory, "voidstrap-fxcheck");
+                string temporary = checkerPath + ".tmp";
+                using (FileStream output = File.Create(temporary))
+                    await checker.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
+                if (!OperatingSystem.IsWindows())
+                    File.SetUnixFileMode(temporary, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                File.Move(temporary, checkerPath, true);
+
+                System.Diagnostics.ProcessStartInfo info = new(checkerPath)
+                {
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                };
+                info.ArgumentList.Add(Root);
+                info.ArgumentList.Add(UnsupportedFile);
+                using System.Diagnostics.Process process = System.Diagnostics.Process.Start(info)
+                    ?? throw new IOException("The effect checker did not start");
+                Task<string> stdout = process.StandardOutput.ReadToEndAsync(cancellationToken);
+                Task<string> stderr = process.StandardError.ReadToEndAsync(cancellationToken);
+                using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                timeout.CancelAfter(TimeSpan.FromMinutes(10));
+                try
+                {
+                    await process.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    try { process.Kill(true); } catch (InvalidOperationException) { }
+                    throw;
+                }
+                string result = (await stdout.ConfigureAwait(false)).Trim();
+                if (process.ExitCode != 0)
+                    throw new IOException("The effect checker failed: " + (await stderr.ConfigureAwait(false)).Trim());
+                App.Logger.WriteLine(LogIdent, "Checked the ReShade effects: " + result);
+                CheckFailed = false;
+                Voidstrap.Utility.LinuxEffectMapper.RefreshConfiguration();
+                return true;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+            {
+                App.Logger.WriteLine(LogIdent, "The ReShade effects could not be checked: " + ex.Message);
+                CheckFailed = true;
+                return false;
+            }
+            finally
+            {
+                IsChecking = false;
+                CheckGate.Release();
+                Changed?.Invoke(null, EventArgs.Empty);
+            }
         }
 
         public static bool ShouldApply => App.Settings.Prop.LinuxReShadeEnabled && RuntimeSupported && !BlockedByRiShade;
@@ -209,7 +348,19 @@ namespace Voidstrap.Integrations.RiShade
         public static async Task<bool> EnsureShadersAsync(bool force = false, CancellationToken cancellationToken = default)
         {
             if (ShadersInstalled && !force)
+            {
+                // A failed check only means every effect stays listed
+                await EnsureCheckedAsync(cancellationToken).ConfigureAwait(false);
                 return true;
+            }
+            bool installed = await DownloadShadersAsync(force, cancellationToken).ConfigureAwait(false);
+            if (installed)
+                await EnsureCheckedAsync(cancellationToken).ConfigureAwait(false);
+            return installed;
+        }
+
+        private static async Task<bool> DownloadShadersAsync(bool force, CancellationToken cancellationToken)
+        {
             await DownloadGate.WaitAsync(cancellationToken).ConfigureAwait(false);
             string staging = Root + ".download";
             string archives = Root + ".archives";
