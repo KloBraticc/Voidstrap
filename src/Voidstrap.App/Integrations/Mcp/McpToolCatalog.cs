@@ -379,12 +379,15 @@ public static class McpToolCatalog
             ),
             T(
                 "manage_rishade",
-                "Read RiShade status and presets, turn RiShade on or off, or switch the active ReShade preset.",
+                "Read RiShade status, turn it on or off, and change its look. Windows: switch the active ReShade preset. Linux (Mocktail only, Sober is not supported): set the sky and the 16 Vulkan shader strengths, which a running game picks up live.",
                 Kind.Write,
                 new JsonObject
                 {
-                    ["action"] = P("string", "status (default), enable, disable, or select_preset."),
-                    ["preset"] = P("string", "Preset path relative to the RiShade folder, from status."),
+                    ["action"] = P("string", "status (default), enable or disable. Windows also: select_preset. Linux also: set, reset."),
+                    ["preset"] = P("string", "Windows: preset path relative to the RiShade folder, from status."),
+                    ["sky"] = P("string", "Linux set: off, clear, clouds, sunset, dusk, rain, storm, snow or aurora."),
+                    ["shaders"] = new JsonObject { ["type"] = "object", ["description"] = "Linux set: shader name to strength 0-100, for example {\"bloom\": 60, \"vibrance\": 30}. Names come from status." },
+                    ["reflectEverything"] = P("boolean", "Linux set: apply reflections to every surface."),
                 }
             ),
             T(

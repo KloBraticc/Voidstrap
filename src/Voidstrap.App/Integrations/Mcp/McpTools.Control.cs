@@ -130,8 +130,10 @@ public static partial class McpTools
 
     private static McpToolResult ManageRiShade(JsonObject args)
     {
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            return ManageLinuxRiShade(args);
         if (!Voidstrap.Utility.Platform.IsWindows)
-            return new McpToolResult("RiShade is only available on Windows.", true);
+            return new McpToolResult("RiShade is available on Windows and Linux.", true);
 
         string action = McpArgs.Trimmed(args, "action", "status").ToLowerInvariant();
         switch (action)
@@ -190,6 +192,118 @@ public static partial class McpTools
                 }
             default:
                 return new McpToolResult("Unknown action. Use status, enable, disable, or select_preset.", true);
+        }
+    }
+
+    private static string UnsupportedRiShadeRuntime() =>
+        Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober
+            ? LinuxRiShadeShaders.SoberUnsupportedMessage
+            : "RiShade on Linux only runs in Mocktail, the current player runtime is " + Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime + ". Switch the player runtime to Mocktail to use RiShade shaders.";
+
+    private static McpToolResult ManageLinuxRiShade(JsonObject args)
+    {
+        Voidstrap.Models.Persistable.AppSettings settings = App.Settings.Prop;
+        Dictionary<string, System.Reflection.PropertyInfo> shaders = LinuxRiShadeShaders.ShaderSliders
+            .Select(slider => typeof(Voidstrap.Models.Persistable.AppSettings).GetProperty(slider.Setting))
+            .Where(property => property != null)
+            .ToDictionary(property => property!.Name["RiShade".Length..].ToLowerInvariant(), property => property!, StringComparer.OrdinalIgnoreCase);
+        string[] skies = LinuxRiShadeShaders.SkyOptions.Select(option => option.Key).ToArray();
+
+        JsonObject Snapshot() => new()
+        {
+            ["enabled"] = settings.RiShadeEnabled,
+            ["playerRuntime"] = Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime,
+            ["runtimeSupported"] = LinuxRiShadeShaders.RuntimeSupported,
+            ["note"] = LinuxRiShadeShaders.RuntimeSupported ? null : UnsupportedRiShadeRuntime(),
+            ["sky"] = settings.RiShadeSky ?? string.Empty,
+            ["skies"] = new JsonArray(skies.Select(key => (JsonNode)(key.Length == 0 ? "off" : key)).ToArray()),
+            ["reflectEverything"] = settings.RiShadeReflectEverything,
+            ["shaders"] = new JsonObject(shaders.Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)(int)(pair.Value.GetValue(settings) ?? 0)))),
+        };
+
+        void Apply()
+        {
+            App.Settings.Save();
+            LinuxRiShadeShaders.WriteLiveSettings();
+            RefreshMainWindow();
+        }
+
+        string action = McpArgs.Trimmed(args, "action", "status").ToLowerInvariant();
+        switch (action)
+        {
+            case "status":
+                return new McpToolResult(Snapshot().ToJsonString(IndentedJson));
+            case "enable":
+            case "disable":
+                {
+                    bool enabled = action == "enable";
+                    bool before = settings.RiShadeEnabled;
+                    settings.RiShadeEnabled = enabled;
+                    Apply();
+                    PushUndo($"{action} RiShade", () => { settings.RiShadeEnabled = before; Apply(); });
+                    return new McpToolResult($"RiShade is now {(enabled ? "on" : "off")}."
+                        + (LinuxRiShadeShaders.RuntimeSupported ? " It applies the next time Mocktail starts." : " " + UnsupportedRiShadeRuntime()));
+                }
+            case "set":
+                {
+                    string? sky = McpArgs.String(args, "sky")?.Trim().ToLowerInvariant();
+                    if (sky == "off")
+                        sky = string.Empty;
+                    if (sky != null && !skies.Contains(sky))
+                        return new McpToolResult("Unknown sky. Use one of: off, " + string.Join(", ", skies.Where(key => key.Length > 0)) + ".", true);
+                    Dictionary<System.Reflection.PropertyInfo, int> changes = new();
+                    if (args["shaders"] is JsonObject requested)
+                    {
+                        foreach (KeyValuePair<string, JsonNode?> pair in requested)
+                        {
+                            if (!shaders.TryGetValue(pair.Key.Replace(" ", string.Empty).Replace("_", string.Empty), out System.Reflection.PropertyInfo? property))
+                                return new McpToolResult($"Unknown shader '{pair.Key}'. Use: {string.Join(", ", shaders.Keys)}.", true);
+                            if (pair.Value is not JsonValue value || !value.TryGetValue(out int strength))
+                                return new McpToolResult($"Shader '{pair.Key}' needs a number from 0 to 100.", true);
+                            changes[property] = Math.Clamp(strength, 0, 100);
+                        }
+                    }
+                    bool? reflectEverything = args["reflectEverything"] is JsonValue reflect && reflect.TryGetValue(out bool flag) ? flag : null;
+                    if (sky == null && changes.Count == 0 && reflectEverything == null)
+                        return new McpToolResult("Provide sky, shaders (name to 0-100) or reflectEverything.", true);
+                    JsonObject before = Snapshot();
+                    if (sky != null)
+                        settings.RiShadeSky = sky;
+                    foreach (KeyValuePair<System.Reflection.PropertyInfo, int> change in changes)
+                        change.Key.SetValue(settings, change.Value);
+                    if (reflectEverything is bool everything)
+                        settings.RiShadeReflectEverything = everything;
+                    Apply();
+                    PushUndo("change RiShade shaders", () =>
+                    {
+                        settings.RiShadeSky = before["sky"]!.GetValue<string>();
+                        settings.RiShadeReflectEverything = before["reflectEverything"]!.GetValue<bool>();
+                        foreach (KeyValuePair<string, JsonNode?> pair in before["shaders"]!.AsObject())
+                            shaders[pair.Key].SetValue(settings, pair.Value!.GetValue<int>());
+                        Apply();
+                    });
+                    return new McpToolResult("Updated RiShade. A running Mocktail game picks it up live." + Environment.NewLine + Snapshot().ToJsonString(IndentedJson));
+                }
+            case "reset":
+                {
+                    JsonObject before = Snapshot();
+                    settings.RiShadeSky = string.Empty;
+                    settings.RiShadeReflectEverything = false;
+                    foreach (System.Reflection.PropertyInfo property in shaders.Values)
+                        property.SetValue(settings, 0);
+                    Apply();
+                    PushUndo("reset RiShade shaders", () =>
+                    {
+                        settings.RiShadeSky = before["sky"]!.GetValue<string>();
+                        settings.RiShadeReflectEverything = before["reflectEverything"]!.GetValue<bool>();
+                        foreach (KeyValuePair<string, JsonNode?> pair in before["shaders"]!.AsObject())
+                            shaders[pair.Key].SetValue(settings, pair.Value!.GetValue<int>());
+                        Apply();
+                    });
+                    return new McpToolResult("Reset every RiShade shader to 0 and turned the sky off.");
+                }
+            default:
+                return new McpToolResult("Unknown action. On Linux use status, enable, disable, set or reset.", true);
         }
     }
 
@@ -314,6 +428,15 @@ public static partial class McpTools
             return ListVoidstrapFolder(root, root);
 
         string? full = McpArgs.ContainedPath(root, relative);
+        if (full != null && !File.Exists(full) && !Directory.Exists(full)
+            && !string.IsNullOrWhiteSpace(Paths.Config)
+            && !string.Equals(Path.GetFullPath(Paths.Config), Path.GetFullPath(root), StringComparison.Ordinal)
+            && McpArgs.ContainedPath(Paths.Config, relative) is string configFull
+            && (File.Exists(configFull) || Directory.Exists(configFull)))
+        {
+            root = Paths.Config;
+            full = configFull;
+        }
         if (full == null)
             return new McpToolResult("The path must be relative and stay inside the Voidstrap folder.", true);
         if (IsPrivatePath(full))
