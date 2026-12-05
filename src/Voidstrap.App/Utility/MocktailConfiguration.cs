@@ -451,13 +451,12 @@ internal static class MocktailConfiguration
 		if (managesTargetFps)
 			flags.Remove("DFIntTaskSchedulerTargetFps");
 
-		bool mtRendering = string.Equals(yaml?.Get("performance.multithreaded_rendering"), "true", StringComparison.OrdinalIgnoreCase);
 		string physicsMode = (yaml?.Get("performance.physics_worker_mode") ?? "throughput").Trim().ToLowerInvariant();
 		if (physicsMode == "latency")
 		{
 			flags.Remove("DFIntSimMidPhaseContactPipelineBatchSize");
 		}
-		else if (mtRendering || physicsMode == "throughput")
+		else
 		{
 			int stripped = 0;
 			foreach (string key in MocktailPerformancePolicyKeys)
