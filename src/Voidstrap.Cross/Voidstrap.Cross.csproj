@@ -384,6 +384,9 @@
 		<Resource Visible="false" Include="..\Voidstrap.App\Resources\Mods\Cursor\**\*.png">
 			<Link>Resources\Mods\Cursor\%(RecursiveDir)%(Filename)%(Extension)</Link>
 		</Resource>
+		<Resource Visible="false" Include="..\Voidstrap.App\Resources\MocktailConfig.example.yaml">
+			<Link>Resources\MocktailConfig.example.yaml</Link>
+		</Resource>
 		<Resource Visible="false" Include="..\Voidstrap.App\Resources\AppImages\*.png">
 			<Link>Resources\AppImages\%(Filename)%(Extension)</Link>
 		</Resource>

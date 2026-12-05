@@ -102,11 +102,27 @@ internal static class MocktailConfiguration
 	public static string ReadExampleConfiguration()
 	{
 		Uri uri = new("pack://application:,,,/Resources/MocktailConfig.example.yaml", UriKind.Absolute);
-		using Stream? stream = System.Windows.Application.GetResourceStream(uri)?.Stream;
+		Stream? stream;
+		try
+		{
+			stream = System.Windows.Application.GetResourceStream(uri)?.Stream;
+		}
+		catch (IOException)
+		{
+			stream = null;
+		}
+		stream ??= typeof(MocktailConfiguration).Assembly.GetManifestResourceNames()
+			.FirstOrDefault(name => name.EndsWith("MocktailConfig.example.yaml", StringComparison.OrdinalIgnoreCase)) is string manifestName
+			? typeof(MocktailConfiguration).Assembly.GetManifestResourceStream(manifestName)
+			: null;
 		if (stream is null)
+		{
+			App.Logger.WriteLine("MocktailConfiguration", "The example Mocktail configuration is missing from this build");
 			return string.Empty;
-		using StreamReader reader = new(stream, Encoding.UTF8, true);
-		return reader.ReadToEnd();
+		}
+		using (stream)
+		using (StreamReader reader = new(stream, Encoding.UTF8, true))
+			return reader.ReadToEnd();
 	}
 
 	public static async Task SaveConfigurationAsync(string path, string contents, CancellationToken cancellationToken = default)
