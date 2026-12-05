@@ -11239,4 +11239,14 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>ధ్రువ కాంతి</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade, Roblox షేడర్‌లను తాకకుండా Mocktail‌లో తన Vulkan షేడర్ పైప్‌లైన్‌ను ఉపయోగిస్తుంది. Sober‌కు మద్దతు లేదు.
+
+RiShade‌ను ప్రారంభించాలా?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade అధికారిక ReShade‌ను Roblox పైన ఓవర్‌లేగా నడుపుతుంది. ఇది Roblox క్లయింట్‌లోకి ఎప్పుడూ ఏదీ చొప్పించదు.
+
+RiShade‌ను ప్రారంభించాలా?</value>
+  </data>
 </root>

@@ -57,7 +57,7 @@ public static class ExtensionCatalog
                 Icon = RiShadeIcon,
                 CanOpen = App.RiShadeAvailable && !Voidstrap.Utility.Platform.UsesLinuxHost,
                 ComingSoon = !App.RiShadeAvailable,
-                SearchText = "RiShade RiShade shaders sky weather visuals effects depth Vulkan Sober Mocktail",
+                SearchText = "RiShade ReShade shaders sky weather visuals effects depth Vulkan Mocktail",
             },
             new ExtensionEntry("community", () => vm.communitycontentenabler, value => vm.communitycontentenabler = value)
             {

@@ -11240,4 +11240,14 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>ແສງເໜືອ</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade ໃຊ້ທໍ່ shader Vulkan ຂອງຕົນໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox. ບໍ່ຮອງຮັບ Sober.
+
+ເປີດໃຊ້ RiShade ບໍ?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ແລ່ນ ReShade ທາງການເປັນຊັ້ນຊ້ອນເທິງ Roblox. ມັນບໍ່ເຄີຍໃສ່ຫຍັງເຂົ້າໄປໃນໂປຣແກຣມ Roblox.
+
+ເປີດໃຊ້ RiShade ບໍ?</value>
+  </data>
 </root>

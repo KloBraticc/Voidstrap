@@ -11550,4 +11550,14 @@ Contoh:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade menggunakan pipeline shader Vulkan miliknya di Mocktail tanpa menyentuh shader Roblox. Sober tidak didukung.
+
+Aktifkan RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade menjalankan ReShade resmi sebagai overlay di atas Roblox. RiShade tidak pernah menyuntikkan apa pun ke klien Roblox.
+
+Aktifkan RiShade?</value>
+  </data>
 </root>

@@ -11239,4 +11239,14 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>துருவ ஒளி</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது. Sober ஆதரிக்கப்படவில்லை.
+
+RiShade-ஐ இயக்கவா?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade அதிகாரப்பூர்வ ReShade-ஐ Roblox-இன் மேல் மேலடுக்காக இயக்குகிறது. இது Roblox கிளையண்டில் எதையும் செலுத்துவதில்லை.
+
+RiShade-ஐ இயக்கவா?</value>
+  </data>
 </root>

@@ -11240,4 +11240,14 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>ಧ್ರುವ ಪ್ರಭೆ</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade, Roblox ಶೇಡರ್‌ಗಳನ್ನು ಮುಟ್ಟದೆ Mocktail ನಲ್ಲಿ ತನ್ನ Vulkan ಶೇಡರ್ ಪೈಪ್‌ಲೈನ್ ಬಳಸುತ್ತದೆ. Sober ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.
+
+RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ಅಧಿಕೃತ ReShade ಅನ್ನು Roblox ಮೇಲೆ ಓವರ್‌ಲೇ ಆಗಿ ಚಲಾಯಿಸುತ್ತದೆ. ಇದು Roblox ಕ್ಲೈಂಟ್‌ಗೆ ಎಂದಿಗೂ ಏನನ್ನೂ ಸೇರಿಸುವುದಿಲ್ಲ.
+
+RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
+  </data>
 </root>

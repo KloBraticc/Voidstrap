@@ -259,7 +259,7 @@ public partial class MenuContainer : WpfUiWindow
             _portableRiShadeHome = null;
             _portableRiShadeInsert = null;
             _riShadeHotkeyRegistered = false;
-            if (App.Settings.Prop.RiShadeEnabled && _activityWatcher != null && !_riShadeHotkeySuspended)
+            if (App.Settings.Prop.RiShadeEnabled && Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported && _activityWatcher != null && !_riShadeHotkeySuspended)
             {
                 Action toggle = () =>
                 {

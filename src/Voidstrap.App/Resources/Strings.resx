@@ -11241,4 +11241,14 @@ Example:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade uses its Vulkan shader pipeline on Mocktail without touching Roblox shaders. Sober is not supported.
+
+Enable RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade runs official ReShade as an overlay on top of Roblox. It never injects anything into the Roblox client.
+
+Enable RiShade?</value>
+  </data>
 </root>

@@ -11549,4 +11549,14 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Полярно сияние</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade използва своя Vulkan шейдърен конвейер в Mocktail, без да променя шейдърите на Roblox. Sober не се поддържа.
+
+Да се включи ли RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade изпълнява официалния ReShade като наслагване върху Roblox. Никога не инжектира нищо в клиента на Roblox.
+
+Да се включи ли RiShade?</value>
+  </data>
 </root>

@@ -11240,4 +11240,14 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>ധ്രുവദീപ്തി</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade, Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ അതിന്റെ Vulkan ഷേഡർ പൈപ്പ്‌ലൈൻ ഉപയോഗിക്കുന്നു. Sober പിന്തുണയ്ക്കുന്നില്ല.
+
+RiShade ഓണാക്കണോ?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ഔദ്യോഗിക ReShade-നെ Roblox-ന് മുകളിൽ ഓവർലേ ആയി പ്രവർത്തിപ്പിക്കുന്നു. ഇത് ഒരിക്കലും Roblox ക്ലയന്റിലേക്ക് ഒന്നും ചേർക്കുന്നില്ല.
+
+RiShade ഓണാക്കണോ?</value>
+  </data>
 </root>

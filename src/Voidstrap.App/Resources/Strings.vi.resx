@@ -11549,4 +11549,14 @@ Ví dụ:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Cực quang</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade dùng đường ống shader Vulkan của mình trên Mocktail mà không chạm vào shader của Roblox. Không hỗ trợ Sober.
+
+Bật RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade chạy ReShade chính thức dưới dạng lớp phủ bên trên Roblox. Nó không bao giờ chèn bất cứ thứ gì vào máy khách Roblox.
+
+Bật RiShade?</value>
+  </data>
 </root>

@@ -11239,4 +11239,14 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Σέλας</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>Το RiShade χρησιμοποιεί τη δική του διοχέτευση σκιαστών Vulkan στο Mocktail χωρίς να αγγίζει τους σκιαστές του Roblox. Το Sober δεν υποστηρίζεται.
+
+Ενεργοποίηση RiShade;</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>Το RiShade εκτελεί το επίσημο ReShade ως επικάλυψη πάνω από το Roblox. Δεν εισάγει ποτέ τίποτα στο πρόγραμμα-πελάτη του Roblox.
+
+Ενεργοποίηση RiShade;</value>
+  </data>
 </root>

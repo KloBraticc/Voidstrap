@@ -11239,4 +11239,14 @@ Adibidea:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade-k bere Vulkan itzalgailu-katea erabiltzen du Mocktail-en, Roblox-en itzalgailuak ukitu gabe. Sober ez da onartzen.
+
+RiShade gaitu?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade-k ReShade ofiziala exekutatzen du Roblox-en gaineko geruza gisa. Ez du inoiz ezer txertatzen Roblox bezeroan.
+
+RiShade gaitu?</value>
+  </data>
 </root>

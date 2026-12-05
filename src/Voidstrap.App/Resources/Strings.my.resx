@@ -11239,4 +11239,14 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>ဝင်ရိုးစွန်းအလင်း</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade သည် Roblox shader များကို မထိဘဲ Mocktail တွင် ၎င်း၏ Vulkan shader pipeline ကို အသုံးပြုသည်။ Sober ကို မပံ့ပိုးပါ။
+
+RiShade ကို ဖွင့်မလား?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade သည် တရားဝင် ReShade ကို Roblox အပေါ်တွင် overlay အဖြစ် လုပ်ဆောင်သည်။ Roblox client ထဲသို့ မည်သည့်အရာမျှ မထည့်သွင်းပါ။
+
+RiShade ကို ဖွင့်မလား?</value>
+  </data>
 </root>

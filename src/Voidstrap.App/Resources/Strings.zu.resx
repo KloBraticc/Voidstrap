@@ -11241,4 +11241,14 @@ Isibonelo:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox. I-Sober ayisekelwa.
+
+Vula i-RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>I-RiShade isebenzisa i-ReShade esemthethweni njengongqimba phezu kwe-Roblox. Ayikaze ifake lutho kuklayenti le-Roblox.
+
+Vula i-RiShade?</value>
+  </data>
 </root>

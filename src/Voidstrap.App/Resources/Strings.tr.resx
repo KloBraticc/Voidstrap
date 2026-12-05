@@ -11549,4 +11549,14 @@ Farklı bir klasör seçip tekrar deneyin.</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Kutup ışıkları</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade, Roblox gölgelendiricilerine dokunmadan Mocktail'de kendi Vulkan gölgelendirici hattını kullanır. Sober desteklenmez.
+
+RiShade etkinleştirilsin mi?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade resmi ReShade'i Roblox'un üzerinde bir katman olarak çalıştırır. Roblox istemcisine asla hiçbir şey enjekte etmez.
+
+RiShade etkinleştirilsin mi?</value>
+  </data>
 </root>

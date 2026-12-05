@@ -11241,4 +11241,14 @@ Apeere:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade ń lo ọ̀nà shader Vulkan rẹ̀ lórí Mocktail láìfọwọ́kan àwọn shader Roblox. A kò ṣe àtìlẹyìn fún Sober.
+
+Ṣé kí a mú RiShade ṣiṣẹ́?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ń ṣiṣẹ́ ReShade òṣìṣẹ́ gẹ́gẹ́ bí ìbòrí lórí Roblox. Kò fi ohunkóhun sínú oníbàárà Roblox rí.
+
+Ṣé kí a mú RiShade ṣiṣẹ́?</value>
+  </data>
 </root>

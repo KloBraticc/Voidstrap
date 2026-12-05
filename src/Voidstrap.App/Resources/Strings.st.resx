@@ -11241,4 +11241,14 @@ Mohlala:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade e sebelisa phaephe ea eona ea li-shader tsa Vulkan ho Mocktail ntle le ho ama li-shader tsa Roblox. Sober ha e tšehetsoe.
+
+Bulela RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade e tsamaisa ReShade ea semmuso joalo ka lera holim'a Roblox. Ha e kenye letho ho moreki oa Roblox.
+
+Bulela RiShade?</value>
+  </data>
 </root>

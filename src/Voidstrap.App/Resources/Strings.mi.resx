@@ -11240,4 +11240,14 @@ Tauira:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Tahu-nui-a-rangi</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>Ka whakamahi a RiShade i tana paipa atarangi Vulkan ki Mocktail me te kore e pā ki ngā atarangi a Roblox. Kāore a Sober e tautokona.
+
+Whakahohe i a RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>Ka whakahaere a RiShade i te ReShade ōkawa hei paparanga ki runga i a Roblox. Kāore rawa ia e kuhu i tētahi mea ki te kiritaki Roblox.
+
+Whakahohe i a RiShade?</value>
+  </data>
 </root>

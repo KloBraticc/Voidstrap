@@ -11242,4 +11242,14 @@ SteamVR азыр орнотулбу?</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Түндүк жаркылы</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade Roblox шейдерлерине тийбестен Mocktail'де өзүнүн Vulkan шейдер конвейерин колдонот. Sober колдоого алынбайт.
+
+RiShade күйгүзүлсүнбү?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade расмий ReShade'ди Roblox'тун үстүндө катмар катары иштетет. Ал Roblox кардарына эч качан эч нерсе киргизбейт.
+
+RiShade күйгүзүлсүнбү?</value>
+  </data>
 </root>

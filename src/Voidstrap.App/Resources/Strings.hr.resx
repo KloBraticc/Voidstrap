@@ -11550,4 +11550,14 @@ Primjer:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Polarna svjetlost</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade koristi svoj Vulkan cjevovod sjenčača u Mocktailu bez diranja Roblox sjenčača. Sober nije podržan.
+
+Omogućiti RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade pokreće službeni ReShade kao sloj iznad Robloxa. Nikada ništa ne ubacuje u Roblox klijent.
+
+Omogućiti RiShade?</value>
+  </data>
 </root>

@@ -689,9 +689,7 @@ public partial class ExtensionPage : UiPage
         try
         {
             var s = App.Settings.Prop;
-            RiShadeSoberUnsupported.Visibility = Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober
-                ? Visibility.Visible
-                : Visibility.Collapsed;
+            RiShadeSoberUnsupported.IsOpen = Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober;
             List<RiShadeSkyOption> skies = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.SkyOptions
                 .Select(pair => new RiShadeSkyOption(pair.Key, pair.Label))
                 .ToList();

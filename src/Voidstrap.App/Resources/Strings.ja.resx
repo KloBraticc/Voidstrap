@@ -11550,4 +11550,14 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>オーロラ</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade は Roblox のシェーダーに手を加えずに、Mocktail で独自の Vulkan シェーダーパイプラインを使用します。Sober には対応していません。
+
+RiShade を有効にしますか?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade は公式の ReShade を Roblox の上にオーバーレイとして実行します。Roblox クライアントには何も注入しません。
+
+RiShade を有効にしますか?</value>
+  </data>
 </root>

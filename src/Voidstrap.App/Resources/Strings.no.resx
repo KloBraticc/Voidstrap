@@ -11240,4 +11240,14 @@ Eksempel:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Nordlys</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade bruker sin Vulkan-shaderpipeline i Mocktail uten å røre Roblox-shaderne. Sober støttes ikke.
+
+Aktivere RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade kjører den offisielle ReShade som et overlegg oppå Roblox. Den injiserer aldri noe i Roblox-klienten.
+
+Aktivere RiShade?</value>
+  </data>
 </root>

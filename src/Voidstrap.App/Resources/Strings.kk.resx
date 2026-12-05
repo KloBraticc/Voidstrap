@@ -11242,4 +11242,14 @@ SteamVR қазір орнатыңыз ба?</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Солтүстік шұғыла</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade Roblox шейдерлеріне тимей, Mocktail-да өзінің Vulkan шейдер конвейерін пайдаланады. Sober қолдау көрсетілмейді.
+
+RiShade қосылсын ба?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ресми ReShade-ті Roblox үстінде қабаттама ретінде іске қосады. Ол Roblox клиентіне ешқашан ештеңе енгізбейді.
+
+RiShade қосылсын ба?</value>
+  </data>
 </root>

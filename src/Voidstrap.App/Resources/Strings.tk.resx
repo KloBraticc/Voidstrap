@@ -11239,4 +11239,14 @@ Mysal:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Demirgazyk şapagy</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade Roblox şeýderlerine degmezden Mocktail-de öz Vulkan şeýder liniýasyny ulanýar. Sober goldanmaýar.
+
+RiShade açylsynmy?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade resmi ReShade-i Roblox-yň üstünde örtük hökmünde işledýär. Ol Roblox müşderisine hiç haçan hiç zat goşmaýar.
+
+RiShade açylsynmy?</value>
+  </data>
 </root>

@@ -11239,4 +11239,14 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>አውሮራ</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade የRoblox ሼደሮችን ሳይነካ በMocktail ላይ የVulkan ሼደር ሂደቱን ይጠቀማል። Sober አይደገፍም።
+
+RiShade ይንቃ?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ይፋዊውን ReShade በRoblox ላይ እንደ ተደራቢ ያሂዳል። በRoblox ደንበኛ ውስጥ ምንም ነገር አያስገባም።
+
+RiShade ይንቃ?</value>
+  </data>
 </root>

@@ -11241,4 +11241,14 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Шафақи қутбӣ</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade бе дахл ба шейдерҳои Roblox дар Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад. Sober дастгирӣ намешавад.
+
+RiShade фаъол карда шавад?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ReShade-и расмиро ҳамчун қабат болои Roblox иҷро мекунад. Он ҳеҷ гоҳ чизе ба муштарии Roblox ворид намекунад.
+
+RiShade фаъол карда шавад?</value>
+  </data>
 </root>

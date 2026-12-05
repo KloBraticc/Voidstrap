@@ -132,6 +132,11 @@ namespace Voidstrap.Integrations.RiShade
             return string.Join(",", parts);
         }
 
+        // RiShade on Linux only runs inside Mocktail. On Sober (or any other
+        // runtime) nothing from RiShade is loaded, so it cannot crash Roblox.
+        public static bool RuntimeSupported =>
+            Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Mocktail;
+
         public static bool HasAnyActiveEffect()
         {
             return Voidstrap.Utility.Platform.UsesLinuxHost && App.Settings.Prop.RiShadeEnabled;

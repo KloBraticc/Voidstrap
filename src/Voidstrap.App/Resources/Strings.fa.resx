@@ -11549,4 +11549,14 @@ SteamVR را الان نصب کنم؟</value>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>شفق قطبی</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade از خط لوله سایه‌زن Vulkan خود در Mocktail بدون تغییر سایه‌زن‌های Roblox استفاده می‌کند. Sober پشتیبانی نمی‌شود.
+
+RiShade فعال شود؟</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade نسخه رسمی ReShade را به‌صورت لایه‌ای روی Roblox اجرا می‌کند. هرگز چیزی را به کلاینت Roblox تزریق نمی‌کند.
+
+RiShade فعال شود؟</value>
+  </data>
 </root>

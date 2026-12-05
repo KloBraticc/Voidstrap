@@ -11240,4 +11240,14 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>قطبي روشني</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade، Roblox شيڊرن کي ڇهڻ کان سواءِ Mocktail تي پنهنجي Vulkan شيڊر پائپ لائن استعمال ڪري ٿو. Sober سپورٽ ٿيل ناهي.
+
+RiShade فعال ڪجي؟</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade سرڪاري ReShade کي Roblox جي مٿان اوورلي طور هلائي ٿو. اهو ڪڏهن به Roblox ڪلائنٽ ۾ ڪجهه به داخل نٿو ڪري.
+
+RiShade فعال ڪجي؟</value>
+  </data>
 </root>

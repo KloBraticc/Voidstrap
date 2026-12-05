@@ -11240,4 +11240,14 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>អ័រូរ៉ា</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade ប្រើបំពង់ shader Vulkan របស់វានៅលើ Mocktail ដោយមិនប៉ះពាល់ shader របស់ Roblox។ Sober មិនត្រូវបានគាំទ្រទេ។
+
+បើក RiShade ឬ?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade ដំណើរការ ReShade ផ្លូវការជាស្រទាប់ពីលើ Roblox។ វាមិនដែលបញ្ចូលអ្វីទៅក្នុងកម្មវិធី Roblox ឡើយ។
+
+បើក RiShade ឬ?</value>
+  </data>
 </root>

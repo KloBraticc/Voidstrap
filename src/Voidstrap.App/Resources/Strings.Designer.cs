@@ -236,6 +236,8 @@ namespace Voidstrap.Resources {
         public static string Ui_RiShade_Linux_Sky_Rain => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Rain", resourceCulture);
         public static string Ui_RiShade_Linux_Sky_Storm => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Storm", resourceCulture);
         public static string Ui_RiShade_Linux_Sky_Aurora => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Aurora", resourceCulture);
+        public static string Ui_RiShade_Linux_EnablePrompt => ResourceManager.GetString("Ui.RiShade.Linux.EnablePrompt", resourceCulture);
+        public static string Ui_RiShade_EnablePrompt => ResourceManager.GetString("Ui.RiShade.EnablePrompt", resourceCulture);
         public static string Ui_RiShade_Preset_Title => ResourceManager.GetString("Ui.RiShade.Preset.Title", resourceCulture);
         public static string Ui_RiShade_Preset_None => ResourceManager.GetString("Ui.RiShade.Preset.None", resourceCulture);
         public static string Ui_RiShade_Preset_Applied => ResourceManager.GetString("Ui.RiShade.Preset.Applied", resourceCulture);

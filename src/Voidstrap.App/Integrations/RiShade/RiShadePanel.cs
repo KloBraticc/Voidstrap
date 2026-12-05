@@ -43,7 +43,7 @@ namespace Voidstrap.Integrations.RiShade
 
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
-                if (Voidstrap.Utility.LinuxRuntimeChoice.PlayerRuntime == Voidstrap.Utility.LinuxRuntimeChoice.Sober)
+                if (!LinuxRiShadeShaders.RuntimeSupported)
                 {
                     App.Logger.WriteLine("RiShadePanel", LinuxRiShadeShaders.SoberUnsupportedMessage);
                     return;

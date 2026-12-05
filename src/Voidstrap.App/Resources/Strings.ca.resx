@@ -11239,4 +11239,14 @@ Exemple:
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
     <value>Aurora</value>
   </data>
+  <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
+    <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Mocktail sense tocar els ombrejadors de Roblox. Sober no és compatible.
+
+Vols activar RiShade?</value>
+  </data>
+  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
+    <value>RiShade executa el ReShade oficial com a superposició damunt de Roblox. Mai no injecta res al client de Roblox.
+
+Vols activar RiShade?</value>
+  </data>
 </root>
