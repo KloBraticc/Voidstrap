@@ -797,7 +797,7 @@ public sealed partial class LinuxSecureStore : ISecureStore
 			secretTool,
 			["store", "--label=Voidstrap", "service", service, "key", key],
 			value);
-		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken);
+		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
 
 		if (!result.Succeeded || result.Value is null)
 		{
@@ -822,7 +822,7 @@ public sealed partial class LinuxSecureStore : ISecureStore
 		ProcessCommand command = new ProcessCommand(
 			secretTool,
 			["lookup", "service", service, "key", key]);
-		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken);
+		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
 
 		if (!result.Succeeded || result.Value is null)
 		{
@@ -857,7 +857,7 @@ public sealed partial class LinuxSecureStore : ISecureStore
 		ProcessCommand command = new ProcessCommand(
 			secretTool,
 			["clear", "service", service, "key", key]);
-		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken);
+		OperationResult<ProcessExecution> result = await _processes.ExecuteAsync(command, cancellationToken).ConfigureAwait(false);
 
 		if (!result.Succeeded || result.Value is null)
 		{

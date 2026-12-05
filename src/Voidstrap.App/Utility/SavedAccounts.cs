@@ -113,7 +113,13 @@ public static class SavedAccounts
         try
         {
             using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(2));
-            var result = host.SecureStore.GetAsync("space.bigrat.mocktail.Cookie", path, timeout.Token).GetAwaiter().GetResult();
+            var read = Task.Run(() => host.SecureStore.GetAsync("space.bigrat.mocktail.Cookie", path, timeout.Token));
+            if (!read.Wait(TimeSpan.FromSeconds(3)))
+            {
+                App.Logger?.WriteLine(LogIdent, "The Mocktail secure login did not answer in time, continuing without it");
+                return null;
+            }
+            var result = read.Result;
             if (result.Succeeded && result.Value != null && result.Value.Found && !string.IsNullOrEmpty(result.Value.Value))
                 _mocktailSecretCookie = RobloxCookie.ExtractCookieFromText(result.Value.Value);
         }
