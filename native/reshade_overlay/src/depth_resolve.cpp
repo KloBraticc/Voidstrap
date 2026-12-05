@@ -9,6 +9,7 @@
 #include "shader_sources.hpp"
 #include "util.hpp"
 
+#include <cstddef>
 #include <cstdlib>
 
 namespace vkBasalt
@@ -96,11 +97,33 @@ namespace vkBasalt
         createShaderModule(pLogicalDevice, full_screen_triangle_vert, &vertexModule);
         createShaderModule(pLogicalDevice, multisampled ? depth_resolve_ms_frag : depth_resolve_ss_frag, &fragmentModule);
 
-        // VOIDSTRAP_RESHADE_DEPTH_FLIP=0 turns the flip off for games that store depth upright
-        const char* flipSetting = std::getenv("VOIDSTRAP_RESHADE_DEPTH_FLIP");
-        VkBool32 flip = (flipSetting && flipSetting[0] == '0') ? VK_FALSE : VK_TRUE;
-        VkSpecializationMapEntry entry = {0, 0, sizeof(VkBool32)};
-        VkSpecializationInfo specialization = {1, &entry, sizeof(VkBool32), &flip};
+        // VOIDSTRAP_RESHADE_DEPTH_FLIP=0 turns the flip off for games that store
+        // depth upright, VOIDSTRAP_RESHADE_DEPTH_CONVERT=0 keeps the raw values,
+        // and VOIDSTRAP_RESHADE_DEPTH_NEAR sets the game's near plane.
+        struct Constants
+        {
+            VkBool32 flip;
+            VkBool32 convert;
+            float    nearPlane;
+            float    farPlane;
+        } constants = {VK_TRUE, VK_TRUE, 0.1f, 1000.0f};
+        if (const char* flipSetting = std::getenv("VOIDSTRAP_RESHADE_DEPTH_FLIP"); flipSetting && flipSetting[0] == '0')
+            constants.flip = VK_FALSE;
+        if (const char* convertSetting = std::getenv("VOIDSTRAP_RESHADE_DEPTH_CONVERT"); convertSetting && convertSetting[0] == '0')
+            constants.convert = VK_FALSE;
+        if (const char* nearSetting = std::getenv("VOIDSTRAP_RESHADE_DEPTH_NEAR"))
+        {
+            float value = std::strtof(nearSetting, nullptr);
+            if (value > 0.0f)
+                constants.nearPlane = value;
+        }
+        VkSpecializationMapEntry entries[4] = {
+            {0, offsetof(Constants, flip), sizeof(VkBool32)},
+            {1, offsetof(Constants, convert), sizeof(VkBool32)},
+            {2, offsetof(Constants, nearPlane), sizeof(float)},
+            {3, offsetof(Constants, farPlane), sizeof(float)},
+        };
+        VkSpecializationInfo specialization = {4, entries, sizeof(Constants), &constants};
         pipeline = createGraphicsPipeline(pLogicalDevice, vertexModule, nullptr, "main", fragmentModule, &specialization, "main", extent, renderPass, layout);
     }
 

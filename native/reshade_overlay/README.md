@@ -22,6 +22,11 @@ Voidstrap changes:
   creates several), keeps render passes from discarding it, and copies it
   into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth
   and flips it upright (`VOIDSTRAP_RESHADE_DEPTH_FLIP=0` turns the flip off).
+  Roblox uses an infinite reversed-Z projection, so the copy also rewrites
+  depth to what ReShade.fxh's linearization expects; otherwise effects like
+  SSR get wrong distances and slide as the camera tilts
+  (`VOIDSTRAP_RESHADE_DEPTH_CONVERT=0` keeps raw depth,
+  `VOIDSTRAP_RESHADE_DEPTH_NEAR` sets the near plane, 0.1 by default).
 - `tools/fxcheck.cpp` builds `voidstrap-fxcheck`, which Voidstrap runs after
   downloading shaders. It compiles every effect with this compiler (one child
   process each) and writes the ones that cannot run to
