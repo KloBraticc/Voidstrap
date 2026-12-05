@@ -69,6 +69,7 @@ FINISH_ARGS=(
   "--filesystem=xdg-data/applications:create"
   "--filesystem=xdg-config/user-dirs.dirs:ro"
   "--filesystem=~/.var/app/org.vinegarhq.Sober:create"
+  "--filesystem=~/.var/app/space.bigrat.mocktail:create"
   "--filesystem=~/.var/app/org.vinegarhq.Vinegar:create"
   "--filesystem=xdg-config/vinegar:create"
   "--filesystem=xdg-data/vinegar:create"
