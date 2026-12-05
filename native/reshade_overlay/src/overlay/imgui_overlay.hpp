@@ -109,6 +109,7 @@ namespace vkBasalt
         void renderShaderManagerView();
         void renderShaderTestSection();  // Shader test UI (part of shader manager)
         void renderMainView(const KeyboardState& keyboard);
+        void renderAllEffectsList(std::vector<std::string>& selectedEffects);
         void renderDiagnosticsView();
         void renderDebugWindow();  // Debug window with effect registry and log data
 
@@ -127,6 +128,7 @@ namespace vkBasalt
         bool inSelectionMode = false;
         int insertPosition = -1;  // Position to insert effects (-1 = append to end)
         char addEffectsSearch[64] = "";  // Search filter for add effects view
+        char homeEffectsSearch[64] = "";  // Search filter for the Home effect list
         bool inConfigManageMode = false;
         int currentTab = 0;  // 0=Effects, 1=Shaders, 2=Settings, 3=Diagnostics
         std::vector<std::string> configList;

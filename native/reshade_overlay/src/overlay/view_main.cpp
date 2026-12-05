@@ -6,6 +6,7 @@
 #include "logger.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstring>
 
@@ -41,6 +42,92 @@ namespace vkBasalt
         }
 
     } // anonymous namespace
+
+    // Every installed effect with a checkbox, like ReShade's Home tab. Ticking
+    // one adds it to the active effects below, unticking removes it.
+    void ImGuiOverlay::renderAllEffectsList(std::vector<std::string>& selectedEffects)
+    {
+        std::vector<std::string> allEffects = state.currentConfigEffects;
+        allEffects.insert(allEffects.end(), state.defaultConfigEffects.begin(), state.defaultConfigEffects.end());
+        std::sort(allEffects.begin(), allEffects.end(), [](const std::string& a, const std::string& b) {
+            return std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(),
+                [](char x, char y) { return std::tolower(static_cast<unsigned char>(x)) < std::tolower(static_cast<unsigned char>(y)); });
+        });
+
+        auto pathOf = [&](const std::string& name) -> std::string {
+            auto it = state.effectPaths.find(name);
+            return it != state.effectPaths.end() ? it->second : name;
+        };
+        std::vector<std::string> activePaths;
+        for (const auto& name : selectedEffects)
+            activePaths.push_back(pathOf(name));
+
+        std::string search = homeEffectsSearch;
+        std::transform(search.begin(), search.end(), search.begin(), ::tolower);
+        std::vector<std::string> shown;
+        for (const auto& name : allEffects)
+        {
+            // Voidstrap's own config entries (rs0_name) duplicate the file names
+            if (name.size() > 3 && name[0] == 'r' && name[1] == 's' && std::isdigit(static_cast<unsigned char>(name[2])))
+                continue;
+            std::string lower = name;
+            std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+            if (search.empty() || lower.find(search) != std::string::npos)
+                shown.push_back(name);
+        }
+
+        ImGui::SetNextItemWidth(-1);
+        ImGui::InputTextWithHint("##homesearch", "Search effects...", homeEffectsSearch, sizeof(homeEffectsSearch));
+
+        float listHeight = std::max(ImGui::GetContentRegionAvail().y * 0.45f, ImGui::GetFrameHeightWithSpacing() * 4);
+        ImGui::BeginChild("AllEffects", ImVec2(0, listHeight), true);
+        size_t limit = static_cast<size_t>(settingsManager.getMaxEffects());
+        ImGuiListClipper clipper;
+        clipper.Begin(static_cast<int>(shown.size()));
+        while (clipper.Step())
+        {
+            for (int row = clipper.DisplayStart; row < clipper.DisplayEnd; row++)
+            {
+                const std::string& name = shown[row];
+                std::string path = pathOf(name);
+                bool active = std::find(activePaths.begin(), activePaths.end(), path) != activePaths.end();
+                bool checked = active;
+                bool blocked = !active && selectedEffects.size() >= limit;
+                ImGui::PushID(name.c_str());
+                if (blocked)
+                    ImGui::BeginDisabled();
+                if (ImGui::Checkbox(name.c_str(), &checked))
+                {
+                    if (checked)
+                    {
+                        selectedEffects.push_back(name);
+                        pEffectRegistry->ensureEffect(name, name);
+                        pEffectRegistry->setEffectEnabled(name, true);
+                    }
+                    else
+                    {
+                        selectedEffects.erase(std::remove_if(selectedEffects.begin(), selectedEffects.end(),
+                            [&](const std::string& selected) { return pathOf(selected) == path; }), selectedEffects.end());
+                    }
+                    pEffectRegistry->setSelectedEffects(selectedEffects);
+                    applyRequested = true;
+                }
+                if (blocked)
+                    ImGui::EndDisabled();
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                {
+                    if (blocked)
+                        ImGui::SetTooltip("At most %zu effects can run at once, raise the limit in Settings", limit);
+                    else
+                        ImGui::SetTooltip("%s", path.c_str());
+                }
+                ImGui::PopID();
+            }
+        }
+        if (shown.empty())
+            ImGui::TextDisabled("No effects match");
+        ImGui::EndChild();
+    }
 
     void ImGuiOverlay::renderMainView(const KeyboardState& keyboard)
     {
@@ -106,6 +193,9 @@ namespace vkBasalt
             lastChangeTime = std::chrono::steady_clock::now();
         }
         ImGui::EndDisabled();
+        ImGui::Separator();
+
+        renderAllEffectsList(selectedEffects);
         ImGui::Separator();
 
         // Scrollable effect list (reserve space for footer controls)

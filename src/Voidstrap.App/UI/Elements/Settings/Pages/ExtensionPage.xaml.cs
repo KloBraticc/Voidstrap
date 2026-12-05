@@ -719,21 +719,45 @@ public partial class ExtensionPage : UiPage
         ReShadeLinuxStatus.Text = status ?? string.Empty;
         ReShadeLinuxStatus.Visibility = status != null ? Visibility.Visible : Visibility.Collapsed;
 
-        ReShadeLinuxEffects.Children.Clear();
-        HashSet<string> enabled = new(App.Settings.Prop.LinuxReShadeEffects, StringComparer.OrdinalIgnoreCase);
-        foreach (string effect in Voidstrap.Integrations.RiShade.LinuxReShade.AvailableEffects())
+        // Hundreds of effects, so the list is virtualized and only rebuilt
+        // when the installed effects change, not on every progress update.
+        IReadOnlyList<string> available = Voidstrap.Integrations.RiShade.LinuxReShade.AvailableEffects();
+        string signature = available.Count + "|" + string.Join("|", available.Take(3)) + "|" + available.LastOrDefault();
+        if (signature != _reShadeEffectsSignature)
         {
-            CheckBox box = new()
-            {
-                Content = System.IO.Path.ChangeExtension(effect, null).Replace('\\', '/'),
-                IsChecked = enabled.Contains(effect),
-                Tag = effect,
-                MinWidth = 190,
-                Margin = new Thickness(0, 0, 12, 6),
-            };
-            box.Click += (_, _) => Voidstrap.Integrations.RiShade.LinuxReShade.SetEffect((string)box.Tag, box.IsChecked == true);
-            ReShadeLinuxEffects.Children.Add(box);
+            _reShadeEffectsSignature = signature;
+            HashSet<string> enabled = new(App.Settings.Prop.LinuxReShadeEffects, StringComparer.OrdinalIgnoreCase);
+            _reShadeEffectItems = available
+                .Select(effect => new ReShadeEffectItem(effect, System.IO.Path.ChangeExtension(effect, null).Replace('\\', '/'), enabled.Contains(effect)))
+                .ToList();
+            ApplyReShadeEffectFilter();
         }
+    }
+
+    private sealed class ReShadeEffectItem(string path, string label, bool isChecked)
+    {
+        public string Path { get; } = path;
+        public string Label { get; } = label;
+        public bool IsChecked { get; set; } = isChecked;
+    }
+
+    private List<ReShadeEffectItem> _reShadeEffectItems = [];
+    private string? _reShadeEffectsSignature;
+
+    private void ApplyReShadeEffectFilter()
+    {
+        string query = ReShadeLinuxSearch.Text?.Trim() ?? string.Empty;
+        ReShadeLinuxEffects.ItemsSource = query.Length == 0
+            ? _reShadeEffectItems
+            : _reShadeEffectItems.Where(item => item.Label.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private void ReShadeLinuxSearch_TextChanged(object sender, TextChangedEventArgs e) => ApplyReShadeEffectFilter();
+
+    private void ReShadeLinuxEffect_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is CheckBox { DataContext: ReShadeEffectItem item } box)
+            Voidstrap.Integrations.RiShade.LinuxReShade.SetEffect(item.Path, box.IsChecked == true);
     }
 
     private void OnLinuxReShadeChanged(object? sender, EventArgs e) => RefreshReShadeLinux();

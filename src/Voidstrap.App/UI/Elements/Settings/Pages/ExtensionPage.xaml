@@ -224,9 +224,21 @@
                   <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Title}" />
                   <TextBlock Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Description}" />
                   <TextBlock x:Name="ReShadeLinuxStatus" Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
-                  <ScrollViewer Margin="0,0,0,12" MaxHeight="360" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <WrapPanel x:Name="ReShadeLinuxEffects" />
-                  </ScrollViewer>
+                  <ui:TextBox x:Name="ReShadeLinuxSearch" Margin="0,0,0,8" Icon="Search24" PlaceholderText="{resources:Loc Ui_Main_SearchPlaceholder}" TextChanged="ReShadeLinuxSearch_TextChanged" />
+                  <ListBox x:Name="ReShadeLinuxEffects" Height="360" Margin="0,0,0,12" Background="Transparent" BorderThickness="0"
+                           VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
+                           ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                      </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                      <DataTemplate>
+                        <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked, Mode=TwoWay}" ToolTip="{Binding Path}" Click="ReShadeLinuxEffect_Click" />
+                      </DataTemplate>
+                    </ListBox.ItemTemplate>
+                  </ListBox>
                   <WrapPanel>
                     <ui:Button Margin="0,0,8,0" Icon="FolderOpen24" Content="{resources:Loc Ui_ReShade_Linux_OpenFolder}" Click="ReShadeLinuxOpenFolder_Click" />
                     <ui:Button Icon="ArrowDownload24" Content="{resources:Loc Ui_ReShade_Linux_Redownload}" Click="ReShadeLinuxRedownload_Click" />
