@@ -7,6 +7,7 @@
 
 #include <cstdlib>
 #include <chrono>
+#include <cstdio>
 #include <cstring>
 #include <fstream>
 #include <iterator>
@@ -128,6 +129,17 @@ std::once_flag g_config_once;
 std::mutex g_live_config_mutex;
 std::chrono::steady_clock::time_point g_live_config_checked{};
 std::string g_live_config_contents;
+
+void Trace(const char* message) {
+  const char* enabled = std::getenv("VOIDSTRAP_RISHADE_TRACE");
+  if (!enabled || std::strcmp(enabled, "1") != 0) return;
+  std::fprintf(stderr, "[RiShadeTrace] %s\n", message);
+  std::fflush(stderr);
+  const char* path = std::getenv("VOIDSTRAP_RISHADE_TRACE_FILE");
+  if (!path || !*path) path = "/tmp/voidstrap-rishade-trace.log";
+  std::ofstream out(path, std::ios::app);
+  if (out) out << "[RiShadeTrace] " << message << std::endl;
+}
 
 void* DispatchKey(void* handle) {
   return handle ? *reinterpret_cast<void**>(handle) : nullptr;
@@ -374,21 +386,32 @@ VKAPI_ATTR void VKAPI_CALL LayerDestroyDevice(VkDevice device, const VkAllocatio
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerCreateInstance(const VkInstanceCreateInfo* pCreateInfo,
                                                    const VkAllocationCallbacks* pAllocator, VkInstance* pInstance) {
+  Trace("vkCreateInstance entered");
   auto* chain = const_cast<VkLayerInstanceCreateInfo*>(
       reinterpret_cast<const VkLayerInstanceCreateInfo*>(pCreateInfo->pNext));
   while (chain && !(chain->sType == VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO &&
                     chain->function == VK_LAYER_LINK_INFO)) {
     chain = const_cast<VkLayerInstanceCreateInfo*>(reinterpret_cast<const VkLayerInstanceCreateInfo*>(chain->pNext));
   }
-  if (!chain) return VK_ERROR_INITIALIZATION_FAILED;
+  if (!chain) {
+    Trace("vkCreateInstance has no loader link info");
+    return VK_ERROR_INITIALIZATION_FAILED;
+  }
+  Trace("vkCreateInstance found loader link info");
   PFN_vkGetInstanceProcAddr gipa = chain->u.pLayerInfo->pfnNextGetInstanceProcAddr;
   chain->u.pLayerInfo = chain->u.pLayerInfo->pNext;
   auto create = reinterpret_cast<PFN_vkCreateInstance>(gipa(VK_NULL_HANDLE, "vkCreateInstance"));
-  if (!create) return VK_ERROR_INITIALIZATION_FAILED;
+  if (!create) {
+    Trace("vkCreateInstance could not resolve the next layer");
+    return VK_ERROR_INITIALIZATION_FAILED;
+  }
   VkResult res = create(pCreateInfo, pAllocator, pInstance);
+  Trace(res == VK_SUCCESS ? "downstream vkCreateInstance succeeded" : "downstream vkCreateInstance failed");
   if (res != VK_SUCCESS) return res;
 
+  Trace("RiShade configuration entered");
   ConfigureFromEnvOnce();
+  Trace("RiShade configuration completed");
 
   std::lock_guard<std::mutex> lock(g_dispatch_mutex);
   void* key = DispatchKey(*pInstance);
@@ -421,19 +444,27 @@ VKAPI_ATTR void VKAPI_CALL LayerDestroyInstance(VkInstance instance, const VkAll
 
 VKAPI_ATTR VkResult VKAPI_CALL LayerCreateDevice(VkPhysicalDevice physicalDevice, const VkDeviceCreateInfo* pCreateInfo,
                                                  const VkAllocationCallbacks* pAllocator, VkDevice* pDevice) {
+  Trace("vkCreateDevice entered");
   auto* chain = const_cast<VkLayerDeviceCreateInfo*>(
       reinterpret_cast<const VkLayerDeviceCreateInfo*>(pCreateInfo->pNext));
   while (chain && !(chain->sType == VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO &&
                     chain->function == VK_LAYER_LINK_INFO)) {
     chain = const_cast<VkLayerDeviceCreateInfo*>(reinterpret_cast<const VkLayerDeviceCreateInfo*>(chain->pNext));
   }
-  if (!chain) return VK_ERROR_INITIALIZATION_FAILED;
+  if (!chain) {
+    Trace("vkCreateDevice has no loader link info");
+    return VK_ERROR_INITIALIZATION_FAILED;
+  }
   PFN_vkGetInstanceProcAddr gipa = chain->u.pLayerInfo->pfnNextGetInstanceProcAddr;
   PFN_vkGetDeviceProcAddr gdpa = chain->u.pLayerInfo->pfnNextGetDeviceProcAddr;
   chain->u.pLayerInfo = chain->u.pLayerInfo->pNext;
   auto create = reinterpret_cast<PFN_vkCreateDevice>(gipa(VK_NULL_HANDLE, "vkCreateDevice"));
-  if (!create) return VK_ERROR_INITIALIZATION_FAILED;
+  if (!create) {
+    Trace("vkCreateDevice could not resolve the next layer");
+    return VK_ERROR_INITIALIZATION_FAILED;
+  }
   VkResult res = create(physicalDevice, pCreateInfo, pAllocator, pDevice);
+  Trace(res == VK_SUCCESS ? "downstream vkCreateDevice succeeded" : "downstream vkCreateDevice failed");
   if (res != VK_SUCCESS) return res;
 
 #define LOAD_DEV(field, name) g_host.field = reinterpret_cast<decltype(g_host.field)>(gdpa(*pDevice, name))
@@ -623,12 +654,16 @@ EXPORT PFN_vkVoidFunction VKAPI_CALL voidstrap_rishade_GetInstanceProcAddr(VkIns
   if (!name) return nullptr;
   if (!std::strcmp(name, "vkGetInstanceProcAddr"))
     return reinterpret_cast<PFN_vkVoidFunction>(voidstrap_rishade_GetInstanceProcAddr);
-  if (!std::strcmp(name, "vkCreateInstance"))
+  if (!std::strcmp(name, "vkCreateInstance")) {
+    rishade::vulkan::Trace("GetInstanceProcAddr: vkCreateInstance");
     return reinterpret_cast<PFN_vkVoidFunction>(rishade::vulkan::LayerCreateInstance);
+  }
   if (!std::strcmp(name, "vkDestroyInstance"))
     return reinterpret_cast<PFN_vkVoidFunction>(rishade::vulkan::LayerDestroyInstance);
-  if (!std::strcmp(name, "vkCreateDevice"))
+  if (!std::strcmp(name, "vkCreateDevice")) {
+    rishade::vulkan::Trace("GetInstanceProcAddr: vkCreateDevice");
     return reinterpret_cast<PFN_vkVoidFunction>(rishade::vulkan::LayerCreateDevice);
+  }
   if (!std::strcmp(name, "vkGetDeviceProcAddr"))
     return reinterpret_cast<PFN_vkVoidFunction>(voidstrap_rishade_GetDeviceProcAddr);
   std::lock_guard<std::mutex> lock(rishade::vulkan::g_dispatch_mutex);
@@ -638,10 +673,12 @@ EXPORT PFN_vkVoidFunction VKAPI_CALL voidstrap_rishade_GetInstanceProcAddr(VkIns
 }
 
 EXPORT VkResult VKAPI_CALL voidstrap_rishade_NegotiateLoaderLayerInterfaceVersion(VkNegotiateLayerInterface* version) {
+  rishade::vulkan::Trace("NegotiateLoaderLayerInterfaceVersion entered");
   if (!version || version->sType != LAYER_NEGOTIATE_INTERFACE_STRUCT) return VK_ERROR_INITIALIZATION_FAILED;
   if (version->loaderLayerInterfaceVersion > 2) version->loaderLayerInterfaceVersion = 2;
   version->pfnGetInstanceProcAddr = voidstrap_rishade_GetInstanceProcAddr;
   version->pfnGetDeviceProcAddr = voidstrap_rishade_GetDeviceProcAddr;
+  rishade::vulkan::Trace("NegotiateLoaderLayerInterfaceVersion succeeded");
   return VK_SUCCESS;
 }
 

@@ -93,12 +93,13 @@ public sealed record LinuxSoberLauncher(IReadOnlyList<string> HostPrefix, IReadO
 		bool useLaunchUriFlag)
 	{
 		arguments.AddRange(FlatpakArguments);
+		bool hasExplicitCommand = arguments.Exists(static argument => argument.StartsWith("--command=", StringComparison.Ordinal));
 		if (disableEffects)
 			arguments.AddRange(["--env=ENABLE_VKBASALT=0", "--env=DISABLE_VKBASALT=1", "--env=ENABLE_LSFG=0", "--env=MANGOHUD=0", "--env=DISABLE_MANGOHUD=1"]);
-		else if (MangoHud)
+		else if (MangoHud && !hasExplicitCommand)
 			arguments.Add("--command=" + MangoHudCommand);
 		arguments.Add(reference);
-		if (MangoHud && !disableEffects)
+		if (MangoHud && !disableEffects && !hasExplicitCommand)
 			arguments.Add(string.IsNullOrWhiteSpace(flatpakBinary) ? "sober" : flatpakBinary);
 		if (!SoberLaunchLink.IsHomeLaunch(deeplink))
 		{

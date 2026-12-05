@@ -15,6 +15,11 @@ namespace Voidstrap.Integrations.RiShade
         private const string LayerLibraryResource = "Voidstrap.Resources.Linux.libvoidstrap_rishade.so";
         private const string LayerLibraryName = "libvoidstrap_rishade.so";
         private const string LayerManifestName = "VkLayer_VOIDSTRAP_rishade.json";
+        private const string LayerSourceKey = "VOIDSTRAP_RISHADE_LAYER_SOURCE";
+        private const string SoberWrapperKey = "VOIDSTRAP_RISHADE_SOBER_WRAPPER";
+        private const string SoberTrustedLayerDirectory = "/usr/lib/extensions/vulkan/VoidstrapRiShade";
+        private const string SoberWrapperName = "rishade-sober-launch.sh";
+        private const string MangoHudCommand = "/usr/lib/extensions/vulkan/MangoHud/bin/mangohud";
 
         private const string LayerManifest = """
             {
@@ -23,7 +28,7 @@ namespace Voidstrap.Integrations.RiShade
                     "name": "VK_LAYER_VOIDSTRAP_rishade",
                     "type": "GLOBAL",
                     "library_path": "./libvoidstrap_rishade.so",
-                    "api_version": "1.3.0",
+                    "api_version": "1.4.0",
                     "implementation_version": "1",
                     "description": "Voidstrap RiShade Vulkan shader and sky layer",
                     "functions": {
@@ -145,11 +150,23 @@ namespace Voidstrap.Integrations.RiShade
             }
             else
             {
-                env["VK_LAYER_PATH"] = PrependSearchPath(layerDir, Environment.GetEnvironmentVariable("VK_LAYER_PATH"));
-                // Sober's Android Vulkan startup crashes when layers are forced
-                // through VK_INSTANCE_LAYERS. Use the loader's supported enable
-                // variable instead, as Vinegar does for Sober's Vulkan layer.
+                // Sober's engine only dlopens Vulkan layers from trusted system
+                // paths. Pointing VK_ADD_LAYER_PATH at the user's home directory
+                // kills the engine during vkCreateInstance, so copy the layer into
+                // the writable Vulkan extension directory from a launch script and
+                // load it from there. VK_INSTANCE_LAYERS is not used because it
+                // crashes Sober's Android Vulkan startup.
+                env[LayerSourceKey] = layerDir;
+                env["VK_ADD_LAYER_PATH"] = SoberTrustedLayerDirectory;
                 env["VK_LOADER_LAYERS_ENABLE"] = LayerName;
+                string? wrapper = InstallSoberWrapper(layerDir);
+                if (!string.IsNullOrWhiteSpace(wrapper))
+                    env[SoberWrapperKey] = wrapper;
+                if (string.Equals(Environment.GetEnvironmentVariable("VOIDSTRAP_RISHADE_TRACE"), "1", StringComparison.Ordinal))
+                {
+                    env["VOIDSTRAP_RISHADE_TRACE"] = "1";
+                    env["VOIDSTRAP_RISHADE_TRACE_FILE"] = Path.Combine(Path.GetDirectoryName(LiveConfigPath)!, "rishade-trace.log");
+                }
             }
 
             string spec = BuildShaderSpec();
@@ -183,27 +200,43 @@ namespace Voidstrap.Integrations.RiShade
         public static IReadOnlyList<string> BuildFlatpakArguments(IReadOnlyDictionary<string, string> env)
         {
             List<string> args = [];
-            if (env.TryGetValue("VOIDSTRAP_RISHADE_LIVE_CONFIG", out string? liveConfig) && !string.IsNullOrWhiteSpace(liveConfig))
-                args.Add("--filesystem=" + Path.GetDirectoryName(liveConfig) + ":ro");
-            if (env.TryGetValue("VK_ADD_LAYER_PATH", out string? layerDir) && !string.IsNullOrWhiteSpace(layerDir))
-                args.Add("--filesystem=" + layerDir + ":ro");
-            else if (env.TryGetValue("VK_LAYER_PATH", out string? layerPaths) && !string.IsNullOrWhiteSpace(layerPaths))
+            HashSet<string> filesystems = new(StringComparer.Ordinal);
+
+            void AddFilesystem(string? path, string mode)
             {
-                string? layerDirectory = layerPaths.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).FirstOrDefault();
-                if (!string.IsNullOrWhiteSpace(layerDirectory))
-                    args.Add("--filesystem=" + layerDirectory + ":ro");
+                if (string.IsNullOrWhiteSpace(path))
+                    return;
+                string arg = "--filesystem=" + path + ":" + mode;
+                if (filesystems.Add(arg))
+                    args.Add(arg);
             }
+
+            if (env.TryGetValue("VOIDSTRAP_RISHADE_LIVE_CONFIG", out string? liveConfig) && !string.IsNullOrWhiteSpace(liveConfig))
+                AddFilesystem(Path.GetDirectoryName(liveConfig), "create");
+            if (env.TryGetValue("VOIDSTRAP_RISHADE_TRACE_FILE", out string? traceFile) && !string.IsNullOrWhiteSpace(traceFile))
+                AddFilesystem(Path.GetDirectoryName(traceFile), "create");
+            if (env.TryGetValue(LayerSourceKey, out string? layerSource) && !string.IsNullOrWhiteSpace(layerSource))
+                AddFilesystem(layerSource, "ro");
+            else if (env.TryGetValue("VK_ADD_LAYER_PATH", out string? layerDir) && !string.IsNullOrWhiteSpace(layerDir))
+                AddFilesystem(layerDir, "ro");
             if (env.TryGetValue("VOIDSTRAP_RISHADE_SHADER_PACK", out string? pack) && !string.IsNullOrWhiteSpace(pack))
             {
                 foreach (string onePack in pack.Split(':', StringSplitOptions.RemoveEmptyEntries))
                 {
-                    string? packDir = Path.GetDirectoryName(onePack);
-                    if (!string.IsNullOrWhiteSpace(packDir))
-                        args.Add("--filesystem=" + packDir + ":ro");
+                    AddFilesystem(Path.GetDirectoryName(onePack), "ro");
                 }
             }
+            if (env.TryGetValue(SoberWrapperKey, out string? wrapper) && !string.IsNullOrWhiteSpace(wrapper))
+            {
+                AddFilesystem(Path.GetDirectoryName(wrapper), "create");
+                args.Add("--command=" + wrapper);
+            }
             foreach (KeyValuePair<string, string> pair in env)
+            {
+                if (pair.Key is LayerSourceKey or SoberWrapperKey)
+                    continue;
                 args.Add("--env=" + pair.Key + "=" + pair.Value);
+            }
             return args;
         }
 
@@ -229,17 +262,6 @@ namespace Voidstrap.Integrations.RiShade
             {
                 return null;
             }
-        }
-
-        private static string PrependSearchPath(string first, string? existing)
-        {
-            if (string.IsNullOrWhiteSpace(existing))
-                return first;
-            return string.Join(
-                Path.PathSeparator,
-                new[] { first }.Concat(existing.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                    .Distinct(StringComparer.Ordinal)
-            );
         }
 
         private static string? ExtractSoberShaderPack(string root)
@@ -284,6 +306,57 @@ namespace Voidstrap.Integrations.RiShade
             return null;
         }
 
+        private static string? InstallSoberWrapper(string layerDir)
+        {
+            try
+            {
+                string runtimeDir = Path.GetDirectoryName(LiveConfigPath)!;
+                Directory.CreateDirectory(runtimeDir);
+                string path = Path.Combine(runtimeDir, SoberWrapperName);
+                string script = string.Join("\n", new[]
+                {
+                    "#!/bin/sh",
+                    "target=" + ShellQuote(SoberTrustedLayerDirectory),
+                    // The extension directory is only a writable tmpfs when Flatpak
+                    // mounts Vulkan layer extensions there. If the copy fails, start
+                    // Sober without RiShade instead of not starting it at all.
+                    "if ! { mkdir -p \"$target\""
+                        + " && cp -f " + ShellQuote(Path.Combine(layerDir, LayerLibraryName)) + " \"$target/" + LayerLibraryName + "\""
+                        + " && cp -f " + ShellQuote(Path.Combine(layerDir, LayerManifestName)) + " \"$target/" + LayerManifestName + "\"; }; then",
+                    "    echo \"Voidstrap: RiShade could not be copied to $target, starting Sober without it\" >&2",
+                    "    unset VK_LOADER_LAYERS_ENABLE",
+                    "fi",
+                    "if [ \"${MANGOHUD:-0}\" = \"1\" ] && [ -x " + MangoHudCommand + " ]; then",
+                    "    exec " + MangoHudCommand + " /app/bin/sober \"$@\"",
+                    "fi",
+                    "exec /app/bin/sober \"$@\"",
+                    "",
+                });
+                if (!File.Exists(path) || File.ReadAllText(path) != script)
+                    File.WriteAllText(path, script, new UTF8Encoding(false));
+                if (!OperatingSystem.IsWindows())
+                {
+                    File.SetUnixFileMode(
+                        path,
+                        UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
+                            | UnixFileMode.GroupRead | UnixFileMode.GroupExecute
+                            | UnixFileMode.OtherRead | UnixFileMode.OtherExecute
+                    );
+                }
+                return path;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException)
+            {
+                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not create the Sober RiShade launcher: " + ex.Message);
+                return null;
+            }
+        }
+
+        private static string ShellQuote(string value)
+        {
+            return "'" + value.Replace("'", "'\\''", StringComparison.Ordinal) + "'";
+        }
+
         private static string? InstallLayer()
         {
             try
@@ -310,8 +383,8 @@ namespace Voidstrap.Integrations.RiShade
                 if (!File.Exists(libPath) || new FileInfo(libPath).Length != bytes.Length)
                     File.WriteAllBytes(libPath, bytes);
                 string manifestPath = Path.Combine(dir, LayerManifestName);
-                if (!File.Exists(manifestPath))
-                    File.WriteAllText(manifestPath, LayerManifest, Encoding.UTF8);
+                if (!File.Exists(manifestPath) || File.ReadAllText(manifestPath) != LayerManifest)
+                    File.WriteAllText(manifestPath, LayerManifest, new UTF8Encoding(false));
                 return dir;
             }
             catch (Exception ex)
