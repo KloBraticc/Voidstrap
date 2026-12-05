@@ -11656,4 +11656,46 @@ Activezi RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Rulează shadere ReShade reale în Sober și Mocktail prin Vulkan, cu adâncimea din trecerile de randare ale Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade se conectează la trecerile de randare Vulkan ale Roblox și preia bufferul de adâncime împreună cu imaginile swapchain, astfel efectele de adâncime funcționează fără a modifica shaderele Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap descarcă pachetul oficial de shadere ReShade prima dată când îl pornești. Alege efectele mai jos, se aplică la următoarea pornire a Roblox. Apasă Scroll Lock în joc pentru a le comuta.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Captură de adâncime</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Capturează bufferul de adâncime al Roblox pentru efecte precum profunzimea de câmp și lumina ambientală.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efecte</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Efectele bifate rulează în ordinea alegerii la următoarea pornire a Sober sau Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Deschide folderul de shadere</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Descarcă din nou shaderele</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Se descarcă pachetul de shadere ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Shaderele ReShade nu au putut fi descărcate: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Pachetul de shadere ReShade nu este încă descărcat.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade rulează în Sober și Mocktail. Comută mediul de rulare al jucătorului la unul dintre ele.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Mocktail, deci ReShade este omis. Oprește RiShade sau folosește Sober.</value>
+  </data>
 </root>

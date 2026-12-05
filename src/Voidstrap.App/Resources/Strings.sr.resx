@@ -11348,4 +11348,46 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} ч</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Покреће праве ReShade шејдере у Sober-у и Mocktail-у кроз Vulkan, са дубином из Roblox пролаза исцртавања.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade се качи на Roblox Vulkan пролазе исцртавања и узима бафер дубине заједно са swapchain сликама, па ефекти дубине раде без мењања Roblox шејдера.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap преузима званични ReShade пакет шејдера када га први пут укључите. Изаберите ефекте испод, примениће се при следећем покретању Roblox-а. Притисните Scroll Lock у игри за укључивање или искључивање.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Хватање дубине</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Хвата Roblox бафер дубине за ефекте као што су дубина поља и амбијентално светло.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Ефекти</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Означени ефекти раде редоследом избора при следећем покретању Sober-а или Mocktail-а.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Отвори фасциклу шејдера</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Поново преузми шејдере</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Преузимање ReShade пакета шејдера...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade шејдери нису могли да се преузму: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade пакет шејдера још није преузет.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade ради у Sober-у и Mocktail-у. Пребаците окружење играча на једно од њих.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade је укључен, а RiShade и ReShade не могу радити заједно у Mocktail-у, па је ReShade прескочен. Искључите RiShade или користите Sober.</value>
+  </data>
 </root>

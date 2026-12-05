@@ -11346,4 +11346,46 @@ Whakahohe i a RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Ka whakahaere i ngā atarangi ReShade tūturu i Sober me Mocktail mā Vulkan, me te hōhonu mai i ngā tukanga whakaputa a Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>Ka hono a ReShade ki ngā tukanga whakaputa Vulkan a Roblox, ka tango i te pūrongo hōhonu me ngā atahanga swapchain, nō reira ka mahi ngā pānga hōhonu me te kore e pā ki ngā atarangi a Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Ka tikiake a Voidstrap i te pākete atarangi ReShade ōkawa i te wā tuatahi e whakakāngia ana. Kōwhiria ō pānga i raro, ka whai mana hei te tīmatanga e whai ake nei o Roblox. Pēhia a Scroll Lock i te kēmu hei huri.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Hopu hōhonu</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Ka hopu i te pūrongo hōhonu a Roblox mō ngā pānga pērā i te hōhonu āpure me te mārama taiao.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Ngā pānga</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Ka rere ngā pānga kua tohua i te raupapa i kōwhiria ai, hei te tīmatanga e whai ake nei o Sober, o Mocktail rānei.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Whakatuwheratia te kōpaki atarangi</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Tikiake anō ngā atarangi</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>E tikiake ana i te pākete atarangi ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Kāore i taea te tikiake i ngā atarangi ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Kāore anō kia tikiakehia te pākete atarangi ReShade.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>Ka rere a ReShade i Sober me Mocktail. Hurihia te taiao kaitākaro ki tētahi o ēnei.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Kua kā a RiShade, ā, e kore e taea e RiShade me ReShade te rere tahi i Mocktail, nō reira ka pekehia a ReShade. Wetohia a RiShade, whakamahia rānei a Sober.</value>
+  </data>
 </root>

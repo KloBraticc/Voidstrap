@@ -11655,4 +11655,46 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} sa</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober ve Mocktail'de Vulkan üzerinden gerçek ReShade gölgelendiricilerini çalıştırır, derinliği Roblox'un render geçişlerinden alır.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade, Roblox'un Vulkan render geçişlerine bağlanır ve derinlik arabelleğini swapchain görüntüleriyle birlikte alır; böylece derinlik efektleri Roblox'un gölgelendiricilerine dokunmadan çalışır.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap, ilk açtığınızda resmi ReShade gölgelendirici paketini indirir. Efektleri aşağıdan seçin, Roblox bir sonraki açılışta uygulanır. Oyunda açıp kapatmak için Scroll Lock'a basın.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Derinlik yakalama</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Alan derinliği ve ortam ışığı gibi efektler için Roblox'un derinlik arabelleğini yakalar.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efektler</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>İşaretli efektler, Sober veya Mocktail bir sonraki açıldığında seçilme sırasıyla çalışır.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Gölgelendirici klasörünü aç</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Gölgelendiricileri yeniden indir</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade gölgelendirici paketi indiriliyor...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade gölgelendiricileri indirilemedi: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade gölgelendirici paketi henüz indirilmedi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober ve Mocktail'de çalışır. Oyuncu çalışma ortamını bunlardan birine geçirin.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade açık ve RiShade ile ReShade Mocktail'de birlikte çalışamaz, bu yüzden ReShade atlanıyor. RiShade'i kapatın veya Sober kullanın.</value>
+  </data>
 </root>

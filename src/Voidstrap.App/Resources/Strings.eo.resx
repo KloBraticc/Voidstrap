@@ -11345,4 +11345,46 @@ Ekzemplo:
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Rulas verajn ReShade-ombrumilojn en Sober kaj Mocktail per Vulkan, kun profundo el la bildigaj paŝoj de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade hokas en la Vulkan-bildigajn paŝojn de Roblox kaj prenas la profundan bufron kun la swapchain-bildoj, do profundaj efikoj funkcias sen tuŝi la ombrumilojn de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap elŝutas la oficialan ReShade-ombrumilan pakon la unuan fojon kiam vi ŝaltas ĝin. Elektu efikojn sube, ili aplikiĝas je la sekva lanĉo de Roblox. Premu Scroll Lock en la ludo por baskuligi ilin.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Profunda kaptado</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Kaptas la profundan bufron de Roblox por efikoj kiel kampoprofundo kaj ĉirkaŭa lumo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efikoj</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Markitaj efikoj ruliĝas laŭ la elekta ordo je la sekva lanĉo de Sober aŭ Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Malfermi ombrumilan dosierujon</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Elŝuti ombrumilojn denove</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Elŝutante la ReShade-ombrumilan pakon...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>La ReShade-ombrumiloj ne povis esti elŝutitaj: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>La ReShade-ombrumila pako ankoraŭ ne estas elŝutita.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade funkcias en Sober kaj Mocktail. Ŝanĝu la ludantan rultempon al unu el ili.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade aŭ uzu Sober.</value>
+  </data>
 </root>

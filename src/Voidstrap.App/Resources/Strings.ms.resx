@@ -11656,4 +11656,46 @@ Dayakan RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}j</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Menjalankan shader ReShade sebenar dalam Sober dan Mocktail melalui Vulkan, dengan kedalaman daripada laluan render Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade bersambung ke laluan render Vulkan Roblox dan mengambil penimbal kedalaman bersama imej swapchain, jadi kesan kedalaman berfungsi tanpa menyentuh shader Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap memuat turun pek shader ReShade rasmi kali pertama anda menghidupkannya. Pilih kesan di bawah, ia digunakan apabila Roblox dimulakan seterusnya. Tekan Scroll Lock dalam permainan untuk menogol.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Tangkapan kedalaman</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Menangkap penimbal kedalaman Roblox untuk kesan seperti kedalaman medan dan cahaya ambien.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Kesan</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Kesan yang ditanda berjalan mengikut susunan dipilih apabila Sober atau Mocktail dimulakan seterusnya.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Buka folder shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Muat turun shader semula</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Memuat turun pek shader ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Shader ReShade tidak dapat dimuat turun: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Pek shader ReShade belum dimuat turun.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade berjalan dalam Sober dan Mocktail. Tukar masa jalan pemain kepada salah satunya.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade dihidupkan, dan RiShade serta ReShade tidak boleh berjalan bersama dalam Mocktail, jadi ReShade dilangkau. Matikan RiShade atau gunakan Sober.</value>
+  </data>
 </root>

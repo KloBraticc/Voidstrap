@@ -11345,4 +11345,46 @@ Kas lubada RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} t</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Käitab Soberis ja Mocktailis Vulkani kaudu päris ReShade'i varjutajaid, sügavus tuleb Robloxi renderduskäikudest.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade haakub Robloxi Vulkani renderduskäikudega ja võtab sügavuspuhvri koos swapchaini piltidega, nii töötavad sügavusefektid Robloxi varjutajaid muutmata.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap laadib esimesel sisselülitamisel alla ametliku ReShade'i varjutajapaki. Vali allpool efektid, need rakenduvad Robloxi järgmisel käivitusel. Mängus lülita neid Scroll Lockiga.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Sügavuse püüdmine</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Püüab Robloxi sügavuspuhvrit efektide jaoks nagu teravussügavus ja ümbritsev valgus.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efektid</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Märgitud efektid töötavad valimise järjekorras Soberi või Mocktaili järgmisel käivitusel.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Ava varjutajate kaust</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Laadi varjutajad uuesti alla</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade'i varjutajapaki allalaadimine...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade'i varjutajaid ei õnnestunud alla laadida: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade'i varjutajapakk pole veel alla laaditud.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade töötab Soberis ja Mocktailis. Lülita mängija käituskeskkond ühele neist.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade on sees ning RiShade ja ReShade ei saa Mocktailis koos töötada, seega jäetakse ReShade vahele. Lülita RiShade välja või kasuta Soberit.</value>
+  </data>
 </root>

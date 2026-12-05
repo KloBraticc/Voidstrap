@@ -11346,4 +11346,46 @@ RiShade فعال شي؟</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} س</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>په Sober او Mocktail کې د Vulkan له لارې اصلي ReShade شېډرونه چلوي، ژوروالی د Roblox د رنډر پړاوونو څخه اخلي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade د Roblox د Vulkan رنډر پړاوونو سره نښلي او د swapchain انځورونو سره د ژوروالي بفر اخلي، نو د ژوروالي اغېزې د Roblox شېډرونو ته له لاس وړلو پرته کار کوي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap د لومړي ځل فعالولو پر مهال د ReShade رسمي شېډر کڅوړه ښکته کوي. لاندې اغېزې غوره کړئ، د Roblox په راتلونکي پیل کې پلي کېږي. په لوبه کې د بدلولو لپاره Scroll Lock ووهئ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>د ژوروالي نیول</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>د Roblox د ژوروالي بفر د ساحې ژوروالي او چاپېریالي رڼا په څېر اغېزو لپاره نیسي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>اغېزې</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>ټاکل شوې اغېزې د Sober یا Mocktail په راتلونکي پیل کې د غوره کولو په ترتیب چلېږي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>د شېډر فولډر پرانیزئ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>شېډرونه بیا ښکته کړئ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>د ReShade شېډر کڅوړه ښکته کېږي...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>د ReShade شېډرونه ښکته نه شول: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>د ReShade شېډر کڅوړه لا ښکته شوې نه ده.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade په Sober او Mocktail کې چلېږي. د لوبغاړي چلولو چاپېریال یو یې ته بدل کړئ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade فعال دی، او RiShade او ReShade په Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ یا Sober وکاروئ.</value>
+  </data>
 </root>

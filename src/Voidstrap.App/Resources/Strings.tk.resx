@@ -11345,4 +11345,46 @@ RiShade açylsynmy?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} sag</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober we Mocktail-de Vulkan arkaly hakyky ReShade şeýderlerini işledýär, çuňlugy Roblox-yň render geçişlerinden alýar.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox-yň Vulkan render geçişlerine birigýär we çuňluk buferini swapchain suratlary bilen bile alýar, şonuň üçin çuňluk effektleri Roblox şeýderlerine degmezden işleýär.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Ilkinji gezek açanyňyzda Voidstrap resmi ReShade şeýder bukjasyny ýükleýär. Aşakda effektleri saýlaň, olar Roblox indiki gezek başlananda ulanylýar. Oýunda üýtgetmek üçin Scroll Lock basyň.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Çuňluk tutmak</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Meýdan çuňlugy we daşky gurşaw ýagtylygy ýaly effektler üçin Roblox-yň çuňluk buferini tutýar.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effektler</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Bellenen effektler Sober ýa-da Mocktail indiki gezek başlananda saýlanan tertipde işleýär.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Şeýder bukjasyny aç</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Şeýderleri täzeden ýükle</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade şeýder bukjasy ýüklenýär...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade şeýderlerini ýükläp bolmady: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade şeýder bukjasy entek ýüklenmedi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober we Mocktail-de işleýär. Oýunçynyň işleýiş gurşawyny olaryň birine geçiriň.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade açyk, RiShade bilen ReShade Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň ýa-da Sober ulanyň.</value>
+  </data>
 </root>

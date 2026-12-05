@@ -11345,4 +11345,46 @@ Galluogi RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}a</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Yn rhedeg arlliwwyr ReShade go iawn yn Sober a Mocktail drwy Vulkan, gyda dyfnder o basiau rendro Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>Mae ReShade yn bachu i basiau rendro Vulkan Roblox ac yn cymryd y byffer dyfnder gyda delweddau'r swapchain, felly mae effeithiau dyfnder yn gweithio heb newid arlliwwyr Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Mae Voidstrap yn lawrlwytho pecyn arlliwwyr swyddogol ReShade y tro cyntaf i chi ei droi ymlaen. Dewiswch effeithiau isod, maen nhw'n berthnasol y tro nesaf y bydd Roblox yn cychwyn. Pwyswch Scroll Lock yn y gêm i'w toglo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Dal dyfnder</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Yn dal byffer dyfnder Roblox ar gyfer effeithiau fel dyfnder maes a golau amgylchynol.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effeithiau</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Mae effeithiau wedi'u ticio yn rhedeg yn y drefn y'u dewiswyd y tro nesaf y bydd Sober neu Mocktail yn cychwyn.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Agor ffolder arlliwwyr</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Lawrlwytho arlliwwyr eto</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Yn lawrlwytho pecyn arlliwwyr ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Methwyd lawrlwytho arlliwwyr ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Nid yw pecyn arlliwwyr ReShade wedi'i lawrlwytho eto.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>Mae ReShade yn rhedeg yn Sober a Mocktail. Newidiwch amser rhedeg y chwaraewr i un ohonyn nhw.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade neu defnyddiwch Sober.</value>
+  </data>
 </root>

@@ -11346,4 +11346,46 @@ A kunna RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}a</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Yana gudanar da ainihin shaders na ReShade a Sober da Mocktail ta Vulkan, da zurfi daga matakan zana Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade yana haɗuwa da matakan zana Vulkan na Roblox kuma yana ɗaukar ma'ajiyar zurfi tare da hotunan swapchain, don haka tasirin zurfi yana aiki ba tare da taɓa shaders na Roblox ba.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap yana sauke fakitin shaders na ReShade na hukuma a karon farko da ka kunna shi. Zaɓi tasirinka a ƙasa, za su yi aiki idan Roblox ya sake farawa. Danna Scroll Lock a wasan don kunnawa ko kashewa.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Ɗaukar zurfi</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Yana ɗaukar ma'ajiyar zurfi ta Roblox don tasiri kamar zurfin fili da hasken muhalli.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Tasiri</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Tasirin da aka zaɓa suna aiki a tsarin da aka zaɓe su idan Sober ko Mocktail ya sake farawa.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Buɗe babban fayil na shaders</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Sake sauke shaders</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Ana sauke fakitin shaders na ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Ba a iya sauke shaders na ReShade ba: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Ba a sauke fakitin shaders na ReShade ba tukuna.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade yana aiki a Sober da Mocktail. Canja yanayin ɗan wasa zuwa ɗaya daga cikinsu.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Mocktail ba, don haka an tsallake ReShade. Kashe RiShade ko yi amfani da Sober.</value>
+  </data>
 </root>

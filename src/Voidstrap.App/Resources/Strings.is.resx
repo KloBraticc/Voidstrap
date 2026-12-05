@@ -11346,4 +11346,46 @@ Virkja RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} klst</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Keyrir alvöru ReShade-skyggja í Sober og Mocktail í gegnum Vulkan, með dýpt úr birtingarumferðum Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap sækir opinbera ReShade-skyggjapakkann í fyrsta sinn sem þú kveikir á því. Veldu áhrif hér að neðan, þau virka næst þegar Roblox ræsist. Ýttu á Scroll Lock í leiknum til að kveikja eða slökkva.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Dýptartaka</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Tekur dýptarbiðminni Roblox fyrir áhrif eins og dýptarskerpu og umhverfisljós.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Áhrif</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Valin áhrif keyra í valröð næst þegar Sober eða Mocktail ræsist.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Opna skyggjamöppu</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Sækja skyggja aftur</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Sæki ReShade-skyggjapakkann...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Ekki tókst að sækja ReShade-skyggjana: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade-skyggjapakkinn hefur ekki verið sóttur enn.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade keyrir í Sober og Mocktail. Skiptu keyrsluumhverfi spilarans yfir í annað þeirra.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Kveikt er á RiShade, og RiShade og ReShade geta ekki keyrt saman í Mocktail, svo ReShade er sleppt. Slökktu á RiShade eða notaðu Sober.</value>
+  </data>
 </root>

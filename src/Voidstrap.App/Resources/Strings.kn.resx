@@ -11346,4 +11346,46 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ಗಂ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober ಮತ್ತು Mocktail ನಲ್ಲಿ Vulkan ಮೂಲಕ ನಿಜವಾದ ReShade ಶೇಡರ್‌ಗಳನ್ನು ಚಲಾಯಿಸುತ್ತದೆ, Roblox ನ ರೆಂಡರ್ ಪಾಸ್‌ಗಳಿಂದ ಆಳ ಪಡೆದು.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox ನ Vulkan ರೆಂಡರ್ ಪಾಸ್‌ಗಳಿಗೆ ಜೋಡಿಸಿಕೊಂಡು swapchain ಚಿತ್ರಗಳೊಂದಿಗೆ ಡೆಪ್ತ್ ಬಫರ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ Roblox ಶೇಡರ್‌ಗಳನ್ನು ಮುಟ್ಟದೆ ಆಳದ ಪರಿಣಾಮಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ಮೊದಲ ಬಾರಿ ಆನ್ ಮಾಡಿದಾಗ Voidstrap ಅಧಿಕೃತ ReShade ಶೇಡರ್ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಕೆಳಗೆ ಪರಿಣಾಮಗಳನ್ನು ಆರಿಸಿ, Roblox ಮುಂದಿನ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಅನ್ವಯವಾಗುತ್ತವೆ. ಆಟದಲ್ಲಿ ಟಾಗಲ್ ಮಾಡಲು Scroll Lock ಒತ್ತಿ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>ಆಳ ಸೆರೆಹಿಡಿಯುವಿಕೆ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ಕ್ಷೇತ್ರದ ಆಳ ಮತ್ತು ಸುತ್ತಲಿನ ಬೆಳಕಿನಂತಹ ಪರಿಣಾಮಗಳಿಗಾಗಿ Roblox ನ ಡೆಪ್ತ್ ಬಫರ್ ಸೆರೆಹಿಡಿಯುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>ಪರಿಣಾಮಗಳು</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>ಆಯ್ದ ಪರಿಣಾಮಗಳು Sober ಅಥವಾ Mocktail ಮುಂದಿನ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಆಯ್ಕೆಯ ಕ್ರಮದಲ್ಲಿ ಚಲಿಸುತ್ತವೆ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>ಶೇಡರ್ ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ಶೇಡರ್‌ಗಳನ್ನು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade ಶೇಡರ್ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ಶೇಡರ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ಶೇಡರ್ ಪ್ಯಾಕ್ ಇನ್ನೂ ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober ಮತ್ತು Mocktail ನಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಪ್ಲೇಯರ್ ರನ್‌ಟೈಮ್ ಅನ್ನು ಅವುಗಳಲ್ಲಿ ಒಂದಕ್ಕೆ ಬದಲಾಯಿಸಿ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ಆನ್ ಆಗಿದೆ, ಮತ್ತು RiShade ಹಾಗೂ ReShade Mocktail ನಲ್ಲಿ ಒಟ್ಟಿಗೆ ಚಲಿಸಲಾರವು, ಆದ್ದರಿಂದ ReShade ಬಿಡಲಾಗಿದೆ. RiShade ಆಫ್ ಮಾಡಿ ಅಥವಾ Sober ಬಳಸಿ.</value>
+  </data>
 </root>

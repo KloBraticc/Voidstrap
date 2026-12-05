@@ -11655,4 +11655,46 @@
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} س</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>يشغّل مظللات ReShade الحقيقية في Sober وMocktail عبر Vulkan، مع التقاط العمق من مراحل عرض Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>يرتبط ReShade بمراحل عرض Vulkan في Roblox ويلتقط مخزن العمق مع صور سلسلة التبديل، فتعمل تأثيرات العمق دون المساس بمظللات Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ينزّل Voidstrap حزمة مظللات ReShade الرسمية عند تشغيله أول مرة. اختر تأثيراتك أدناه، وستُطبق عند تشغيل Roblox التالي. اضغط Scroll Lock داخل اللعبة لتبديلها.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>التقاط العمق</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>يلتقط مخزن عمق Roblox لتعمل تأثيرات العمق مثل عمق المجال والإضاءة المحيطة.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>التأثيرات</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>تعمل التأثيرات المحددة بترتيب اختيارها عند تشغيل Sober أو Mocktail التالي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>فتح مجلد المظللات</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>تنزيل المظللات مجددًا</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>جارٍ تنزيل حزمة مظللات ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>تعذّر تنزيل مظللات ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>لم يتم تنزيل حزمة مظللات ReShade بعد.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>يعمل ReShade في Sober وMocktail. بدّل بيئة تشغيل اللاعب إلى أحدهما لاستخدامه.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Mocktail، لذا تم تخطي ReShade. أوقف RiShade أو استخدم Sober.</value>
+  </data>
 </root>

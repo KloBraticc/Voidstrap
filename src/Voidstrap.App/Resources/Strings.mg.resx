@@ -11346,4 +11346,46 @@ Alefa ve ny RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}o</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Mampandeha shader ReShade tena izy ao amin'ny Sober sy Mocktail amin'ny Vulkan, miaraka amin'ny halalina avy amin'ny dingana fanaovana sary an'ny Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>Mifandray amin'ny dingana fanaovana sary Vulkan an'ny Roblox ny ReShade ary maka ny tahiry halalina miaraka amin'ny sary swapchain, ka mandeha ny vokatry ny halalina tsy mikitika ny shader an'ny Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Misintona ny fonosana shader ReShade ofisialy ny Voidstrap amin'ny fotoana voalohany ampandehananao azy. Fidio ny vokatra eto ambany, mihatra amin'ny fanombohana manaraka ny Roblox izy ireo. Tsindrio Scroll Lock ao amin'ny lalao hamadika azy.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Fakana halalina</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Maka ny tahiry halalin'ny Roblox ho an'ny vokatra toy ny halalin'ny saha sy ny hazavana manodidina.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Vokatra</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Mandeha araka ny filaharana nifidianana azy ny vokatra voamarika amin'ny fanombohana manaraka ny Sober na Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Sokafy ny lahatahiry shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Sintony indray ny shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Misintona ny fonosana shader ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Tsy afaka nosintonina ny shader ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Mbola tsy nosintonina ny fonosana shader ReShade.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>Mandeha amin'ny Sober sy Mocktail ny ReShade. Ovay ho iray amin'ireo ny tontolon'ny mpilalao.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade na ampiasao ny Sober.</value>
+  </data>
 </root>

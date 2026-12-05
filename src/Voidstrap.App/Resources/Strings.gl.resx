@@ -11346,4 +11346,46 @@ Activar RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Executa sombreadores reais de ReShade en Sober e Mocktail mediante Vulkan, coa profundidade dos pases de renderizado de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade engánchase aos pases de renderizado Vulkan de Roblox e colle o búfer de profundidade xunto ás imaxes da swapchain, así os efectos de profundidade funcionan sen tocar os sombreadores de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap descarga o paquete oficial de sombreadores de ReShade a primeira vez que o activas. Escolle os efectos abaixo, aplícanse no seguinte inicio de Roblox. Preme Scroll Lock no xogo para activalos ou desactivalos.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Captura de profundidade</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Captura o búfer de profundidade de Roblox para efectos como a profundidade de campo e a luz ambiental.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efectos</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Os efectos marcados execútanse na orde escollida no seguinte inicio de Sober ou Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Abrir cartafol de sombreadores</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Volver descargar os sombreadores</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Descargando o paquete de sombreadores de ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Non se puideron descargar os sombreadores de ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>O paquete de sombreadores de ReShade aínda non está descargado.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade funciona en Sober e Mocktail. Cambia o ambiente de execución do xogador a un deles.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade está activado, e RiShade e ReShade non poden funcionar xuntos en Mocktail, así que se omite ReShade. Desactiva RiShade ou usa Sober.</value>
+  </data>
 </root>

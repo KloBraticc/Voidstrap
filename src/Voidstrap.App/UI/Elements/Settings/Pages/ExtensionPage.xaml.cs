@@ -55,6 +55,8 @@ public partial class ExtensionPage : UiPage
         _vm.PropertyChanged += Vm_PropertyChanged;
         Voidstrap.Integrations.RiShade.RiShadePanel.OpenChanged -= RiShadePanel_OpenChanged;
         Voidstrap.Integrations.RiShade.RiShadePanel.OpenChanged += RiShadePanel_OpenChanged;
+        Voidstrap.Integrations.RiShade.LinuxReShade.Changed -= OnLinuxReShadeChanged;
+        Voidstrap.Integrations.RiShade.LinuxReShade.Changed += OnLinuxReShadeChanged;
         Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged -= RiShadeDepthModels_StateChanged;
         Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged += RiShadeDepthModels_StateChanged;
         ApplyRiShadeDepthModelState(Voidstrap.Integrations.RiShade.RiShadeDepthModels.State);
@@ -77,6 +79,7 @@ public partial class ExtensionPage : UiPage
     {
         _vm.PropertyChanged -= Vm_PropertyChanged;
         Voidstrap.Integrations.RiShade.RiShadePanel.OpenChanged -= RiShadePanel_OpenChanged;
+        Voidstrap.Integrations.RiShade.LinuxReShade.Changed -= OnLinuxReShadeChanged;
         Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged -= RiShadeDepthModels_StateChanged;
         StopRiShadeKeyRecording();
         if (_detailItem is ExtensionEntry asset)
@@ -276,6 +279,9 @@ public partial class ExtensionPage : UiPage
         DetailParagraphs.ItemsSource = asset.Description;
         RojoTools.Visibility = asset.HasTools ? Visibility.Visible : Visibility.Collapsed;
         RiShadeTools.Visibility = asset.Id == "rishade" ? Visibility.Visible : Visibility.Collapsed;
+        ReShadeLinuxTools.Visibility = asset.Id == "reshade" ? Visibility.Visible : Visibility.Collapsed;
+        if (asset.Id == "reshade")
+            RefreshReShadeLinux();
         if (asset.Id == "rishade")
         {
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -682,6 +688,64 @@ public partial class ExtensionPage : UiPage
     }
 
     private sealed record RiShadeSkyOption(string Key, string Label);
+
+    private void RefreshReShadeLinux()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(RefreshReShadeLinux));
+            return;
+        }
+        string? notice = !Voidstrap.Integrations.RiShade.LinuxReShade.RuntimeSupported
+            ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_Unsupported
+            : Voidstrap.Integrations.RiShade.LinuxReShade.BlockedByRiShade
+                ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_RiShadeConflict
+                : null;
+        ReShadeLinuxNotice.Message = notice ?? string.Empty;
+        ReShadeLinuxNotice.IsOpen = notice != null;
+        ReShadeLinuxNotice.Visibility = notice != null ? Visibility.Visible : Visibility.Collapsed;
+        ReShadeLinuxDepthToggle.IsChecked = App.Settings.Prop.LinuxReShadeDepth;
+
+        string? status = Voidstrap.Integrations.RiShade.LinuxReShade.IsDownloading
+            ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_Downloading
+            : Voidstrap.Integrations.RiShade.LinuxReShade.LastError is string error
+                ? string.Format(Voidstrap.Resources.Strings.Ui_ReShade_Linux_DownloadFailed, error)
+                : !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled
+                    ? Voidstrap.Resources.Strings.Ui_ReShade_Linux_NotDownloaded
+                    : null;
+        ReShadeLinuxStatus.Text = status ?? string.Empty;
+        ReShadeLinuxStatus.Visibility = status != null ? Visibility.Visible : Visibility.Collapsed;
+
+        ReShadeLinuxEffects.Children.Clear();
+        HashSet<string> enabled = new(App.Settings.Prop.LinuxReShadeEffects, StringComparer.OrdinalIgnoreCase);
+        foreach (string effect in Voidstrap.Integrations.RiShade.LinuxReShade.AvailableEffects())
+        {
+            CheckBox box = new()
+            {
+                Content = System.IO.Path.GetFileNameWithoutExtension(effect),
+                IsChecked = enabled.Contains(effect),
+                Tag = effect,
+                MinWidth = 190,
+                Margin = new Thickness(0, 0, 12, 6),
+            };
+            box.Click += (_, _) => Voidstrap.Integrations.RiShade.LinuxReShade.SetEffect((string)box.Tag, box.IsChecked == true);
+            ReShadeLinuxEffects.Children.Add(box);
+        }
+    }
+
+    private void OnLinuxReShadeChanged(object? sender, EventArgs e) => RefreshReShadeLinux();
+
+    private void ReShadeLinuxDepth_Click(object sender, RoutedEventArgs e) =>
+        Voidstrap.Integrations.RiShade.LinuxReShade.SetDepth(ReShadeLinuxDepthToggle.IsChecked == true);
+
+    private void ReShadeLinuxOpenFolder_Click(object sender, RoutedEventArgs e)
+    {
+        System.IO.Directory.CreateDirectory(Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory);
+        Voidstrap.Utility.PlatformShell.TryOpenFolder(Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory);
+    }
+
+    private void ReShadeLinuxRedownload_Click(object sender, RoutedEventArgs e) =>
+        _ = Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(force: true);
 
     private void RefreshRiShadeControls()
     {

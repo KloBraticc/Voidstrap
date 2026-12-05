@@ -11345,4 +11345,46 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ω</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Εκτελεί πραγματικούς σκιαστές ReShade στο Sober και στο Mocktail μέσω Vulkan, με βάθος από τα περάσματα απόδοσης του Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>Το ReShade συνδέεται στα περάσματα απόδοσης Vulkan του Roblox και παίρνει το buffer βάθους μαζί με τις εικόνες του swapchain, ώστε τα εφέ βάθους να λειτουργούν χωρίς αλλαγή στους σκιαστές του Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Το Voidstrap κατεβάζει το επίσημο πακέτο σκιαστών ReShade την πρώτη φορά που το ενεργοποιείτε. Επιλέξτε εφέ παρακάτω, εφαρμόζονται στην επόμενη εκκίνηση του Roblox. Πατήστε Scroll Lock στο παιχνίδι για εναλλαγή.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Λήψη βάθους</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Καταγράφει το buffer βάθους του Roblox για εφέ όπως βάθος πεδίου και περιβαλλοντικό φως.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Εφέ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Τα επιλεγμένα εφέ εκτελούνται με τη σειρά επιλογής στην επόμενη εκκίνηση του Sober ή του Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Άνοιγμα φακέλου σκιαστών</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Νέα λήψη σκιαστών</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Λήψη πακέτου σκιαστών ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λήψη των σκιαστών ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Το πακέτο σκιαστών ReShade δεν έχει ληφθεί ακόμα.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>Το ReShade λειτουργεί σε Sober και Mocktail. Αλλάξτε το περιβάλλον εκτέλεσης του παίκτη σε ένα από αυτά.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Το RiShade είναι ενεργό και τα RiShade και ReShade δεν μπορούν να τρέξουν μαζί στο Mocktail, οπότε το ReShade παραλείπεται. Απενεργοποιήστε το RiShade ή χρησιμοποιήστε το Sober.</value>
+  </data>
 </root>

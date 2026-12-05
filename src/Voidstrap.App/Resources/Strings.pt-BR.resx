@@ -11656,4 +11656,46 @@ Ativar o RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Executa shaders ReShade de verdade no Sober e no Mocktail via Vulkan, com profundidade dos passes de renderização do Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>O ReShade se conecta aos passes de renderização Vulkan do Roblox e pega o buffer de profundidade junto com as imagens da swapchain, então os efeitos de profundidade funcionam sem mexer nos shaders do Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>O Voidstrap baixa o pacote oficial de shaders do ReShade na primeira vez que você o ativa. Escolha seus efeitos abaixo, eles valem na próxima vez que o Roblox abrir. Pressione Scroll Lock no jogo para ligá-los ou desligá-los.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Captura de profundidade</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Captura o buffer de profundidade do Roblox para efeitos como profundidade de campo e luz ambiente.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efeitos</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Os efeitos marcados rodam na ordem escolhida na próxima vez que o Sober ou o Mocktail abrir.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Abrir pasta de shaders</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Baixar shaders novamente</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Baixando o pacote de shaders do ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Não foi possível baixar os shaders do ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>O pacote de shaders do ReShade ainda não foi baixado.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>O ReShade funciona no Sober e no Mocktail. Mude o ambiente de execução do jogador para um deles.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>O RiShade está ativado, e o RiShade e o ReShade não funcionam juntos no Mocktail, então o ReShade é ignorado. Desative o RiShade ou use o Sober.</value>
+  </data>
 </root>

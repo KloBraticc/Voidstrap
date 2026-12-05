@@ -11345,4 +11345,46 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ம</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox இன் ரெண்டர் பாஸ்களிலிருந்து ஆழத்தை எடுத்து Vulkan வழியாக Sober மற்றும் Mocktail இல் உண்மையான ReShade ஷேடர்களை இயக்குகிறது.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade, Roblox இன் Vulkan ரெண்டர் பாஸ்களுடன் இணைந்து swapchain படங்களுடன் ஆழ இடையகத்தைப் பெறுகிறது, எனவே Roblox ஷேடர்களைத் தொடாமல் ஆழ விளைவுகள் இயங்குகின்றன.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>முதல் முறை இயக்கும்போது Voidstrap அதிகாரப்பூர்வ ReShade ஷேடர் தொகுப்பைப் பதிவிறக்குகிறது. கீழே விளைவுகளைத் தேர்வுசெய்யவும், Roblox அடுத்து தொடங்கும்போது பொருந்தும். விளையாட்டில் மாற்ற Scroll Lock அழுத்தவும்.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>ஆழப் பிடிப்பு</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>புல ஆழம், சுற்றுப்புற ஒளி போன்ற விளைவுகளுக்கு Roblox இன் ஆழ இடையகத்தைப் பிடிக்கிறது.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>விளைவுகள்</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>தேர்ந்தெடுத்த விளைவுகள் Sober அல்லது Mocktail அடுத்து தொடங்கும்போது தேர்வு வரிசையில் இயங்கும்.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>ஷேடர் கோப்புறையைத் திற</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ஷேடர்களை மீண்டும் பதிவிறக்கு</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade ஷேடர் தொகுப்பு பதிவிறக்கப்படுகிறது...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ஷேடர்களைப் பதிவிறக்க முடியவில்லை: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ஷேடர் தொகுப்பு இன்னும் பதிவிறக்கப்படவில்லை.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade, Sober மற்றும் Mocktail இல் இயங்கும். பிளேயர் இயக்கச்சூழலை அவற்றில் ஒன்றுக்கு மாற்றவும்.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும் அல்லது Sober ஐப் பயன்படுத்தவும்.</value>
+  </data>
 </root>

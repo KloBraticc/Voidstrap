@@ -11346,4 +11346,46 @@ RiShade فعال ڪجي؟</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} ڪ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober ۽ Mocktail ۾ Vulkan ذريعي اصلي ReShade شيڊر هلائي ٿو، گهرائي Roblox جي رينڊر پاسن مان وٺي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox جي Vulkan رينڊر پاسن سان ڳنڍجي swapchain تصويرن سان گڏ ڊيپٿ بفر وٺي ٿو، تنهنڪري گهرائي جا اثر Roblox شيڊرن کي ڇهڻ کان سواءِ ڪم ڪن ٿا.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>پهريون ڀيرو آن ڪرڻ تي Voidstrap سرڪاري ReShade شيڊر پيڪ ڊائونلوڊ ڪري ٿو. هيٺ اثر چونڊيو، Roblox ايندڙ ڀيري شروع ٿيڻ تي لاڳو ٿيندا. راند ۾ ٽوگل ڪرڻ لاءِ Scroll Lock دٻايو.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>گهرائي ڪيپچر</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ميدان جي گهرائي ۽ ماحولياتي روشني جهڙن اثرن لاءِ Roblox جو ڊيپٿ بفر ڪيپچر ڪري ٿو.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>اثر</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>چونڊيل اثر Sober يا Mocktail ايندڙ ڀيري شروع ٿيڻ تي چونڊ جي ترتيب ۾ هلن ٿا.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>شيڊر فولڊر کوليو</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>شيڊر ٻيهر ڊائونلوڊ ڪريو</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade شيڊر پيڪ ڊائونلوڊ ٿي رهيو آهي...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade شيڊر ڊائونلوڊ نه ٿي سگهيا: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade شيڊر پيڪ اڃا ڊائونلوڊ نه ٿيو آهي.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober ۽ Mocktail ۾ هلي ٿو. پليئر رن ٽائم انهن مان ڪنهن هڪ تي بدلايو.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade آن آهي، ۽ RiShade ۽ ReShade Mocktail ۾ گڏ نٿا هلي سگهن، تنهنڪري ReShade ڇڏيو ويو. RiShade بند ڪريو يا Sober استعمال ڪريو.</value>
+  </data>
 </root>

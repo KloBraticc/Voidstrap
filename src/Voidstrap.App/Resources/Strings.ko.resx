@@ -11656,4 +11656,46 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}시간</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox 렌더 패스에서 깊이를 가져와 Vulkan으로 Sober와 Mocktail에서 실제 ReShade 셰이더를 실행합니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade는 Roblox의 Vulkan 렌더 패스에 연결해 스왑체인 이미지와 함께 깊이 버퍼를 가져오므로, Roblox 셰이더를 건드리지 않고 깊이 효과가 작동합니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>처음 켜면 Voidstrap이 공식 ReShade 셰이더 팩을 다운로드합니다. 아래에서 효과를 고르면 다음 Roblox 실행부터 적용됩니다. 게임 중 Scroll Lock으로 켜고 끌 수 있습니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>깊이 캡처</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>피사계 심도와 주변광 같은 효과를 위해 Roblox의 깊이 버퍼를 캡처합니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>효과</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>선택한 효과는 다음 Sober 또는 Mocktail 실행 시 선택한 순서대로 실행됩니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>셰이더 폴더 열기</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>셰이더 다시 다운로드</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade 셰이더 팩 다운로드 중...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade 셰이더를 다운로드할 수 없습니다: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade 셰이더 팩을 아직 다운로드하지 않았습니다.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade는 Sober와 Mocktail에서 실행됩니다. 플레이어 런타임을 둘 중 하나로 바꾸세요.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade가 켜져 있고 Mocktail에서는 RiShade와 ReShade를 함께 쓸 수 없어 ReShade를 건너뜁니다. RiShade를 끄거나 Sober를 사용하세요.</value>
+  </data>
 </root>

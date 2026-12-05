@@ -369,6 +369,18 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
         }
 
+        public bool linuxreshadeenabler
+        {
+            get => App.Settings.Prop.LinuxReShadeEnabled;
+            set
+            {
+                if (App.Settings.Prop.LinuxReShadeEnabled == value)
+                    return;
+                Voidstrap.Integrations.RiShade.LinuxReShade.SetEnabled(value);
+                OnPropertyChanged();
+            }
+        }
+
         public bool studioreshadeenabler
         {
             get => App.Settings.Prop.StudioReShadeEnabled;

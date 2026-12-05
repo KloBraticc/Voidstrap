@@ -11346,4 +11346,46 @@ RiShade सक्षम गर्ने?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}घ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober र Mocktail मा Vulkan मार्फत वास्तविक ReShade शेडर चलाउँछ, Roblox का रेन्डर पासबाट गहिराइ लिएर।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox का Vulkan रेन्डर पासमा जोडिन्छ र swapchain छविसँगै डेप्थ बफर लिन्छ, त्यसैले Roblox शेडर नछोई गहिराइ प्रभावहरू काम गर्छन्।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>पहिलो पटक सक्रिय गर्दा Voidstrap ले आधिकारिक ReShade शेडर प्याक डाउनलोड गर्छ। तल प्रभावहरू छान्नुहोस्, Roblox अर्को पटक सुरु हुँदा लागू हुन्छन्। खेलमा टगल गर्न Scroll Lock थिच्नुहोस्।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>गहिराइ क्याप्चर</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>डेप्थ अफ फिल्ड र परिवेशीय प्रकाश जस्ता प्रभावका लागि Roblox को डेप्थ बफर क्याप्चर गर्छ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>प्रभावहरू</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>छानिएका प्रभावहरू Sober वा Mocktail अर्को पटक सुरु हुँदा छनोटको क्रममा चल्छन्।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>शेडर फोल्डर खोल्नुहोस्</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>शेडर फेरि डाउनलोड गर्नुहोस्</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade शेडर प्याक डाउनलोड हुँदैछ...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade शेडर डाउनलोड गर्न सकिएन: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade शेडर प्याक अझै डाउनलोड भएको छैन।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober र Mocktail मा चल्छ। प्लेयर रनटाइम ती मध्ये एकमा बदल्नुहोस्।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade सक्रिय छ, र RiShade र ReShade Mocktail मा सँगै चल्न सक्दैनन्, त्यसैले ReShade छोडियो। RiShade बन्द गर्नुहोस् वा Sober प्रयोग गर्नुहोस्।</value>
+  </data>
 </root>

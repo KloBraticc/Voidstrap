@@ -11347,4 +11347,46 @@ RiShade yoqilsinmi?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} s</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober va Mocktail'da Vulkan orqali haqiqiy ReShade sheyderlarini ishga tushiradi, chuqurlikni Roblox render bosqichlaridan oladi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox'ning Vulkan render bosqichlariga ulanib, chuqurlik buferini swapchain tasvirlari bilan birga oladi, shuning uchun chuqurlik effektlari Roblox sheyderlariga tegmasdan ishlaydi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Birinchi yoqqaningizda Voidstrap rasmiy ReShade sheyder to'plamini yuklab oladi. Quyida effektlarni tanlang, ular Roblox keyingi safar ishga tushganda qo'llanadi. O'yinda almashtirish uchun Scroll Lock bosing.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Chuqurlikni olish</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Maydon chuqurligi va atrof yorug'ligi kabi effektlar uchun Roblox chuqurlik buferini oladi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effektlar</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Belgilangan effektlar Sober yoki Mocktail keyingi safar ishga tushganda tanlangan tartibda ishlaydi.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Sheyder papkasini ochish</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Sheyderlarni qayta yuklab olish</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade sheyder to'plami yuklab olinmoqda...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade sheyderlarini yuklab bo'lmadi: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade sheyder to'plami hali yuklab olinmagan.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober va Mocktail'da ishlaydi. O'yinchi ish muhitini ulardan biriga almashtiring.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade yoqilgan, RiShade va ReShade esa Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring yoki Sober'dan foydalaning.</value>
+  </data>
 </root>

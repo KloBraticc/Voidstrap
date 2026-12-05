@@ -11347,4 +11347,46 @@ RiShade aktiv edilsin?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}s</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober və Mocktail-də Vulkan vasitəsilə əsl ReShade şeyderlərini işlədir, dərinliyi Roblox-un render keçidlərindən götürür.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox-un Vulkan render keçidlərinə qoşulur və dərinlik buferini swapchain şəkilləri ilə birlikdə götürür, beləliklə dərinlik effektləri Roblox şeyderlərinə toxunmadan işləyir.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap ilk dəfə aktiv etdikdə rəsmi ReShade şeyder paketini endirir. Effektləri aşağıda seçin, Roblox növbəti dəfə başlayanda tətbiq olunur. Oyunda dəyişmək üçün Scroll Lock basın.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Dərinlik tutma</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Sahə dərinliyi və ətraf işıq kimi effektlər üçün Roblox-un dərinlik buferini tutur.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effektlər</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Seçilmiş effektlər seçildiyi ardıcıllıqla Sober və ya Mocktail növbəti dəfə başlayanda işləyir.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Şeyder qovluğunu aç</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Şeyderləri yenidən endir</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade şeyder paketi endirilir...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade şeyderləri endirilə bilmədi: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade şeyder paketi hələ endirilməyib.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober və Mocktail-də işləyir. İstifadə üçün oyunçu iş mühitini onlardan birinə dəyişin.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade aktivdir, RiShade və ReShade Mocktail-də birlikdə işləyə bilməz, ona görə ReShade ötürülür. RiShade-i söndürün və ya Sober istifadə edin.</value>
+  </data>
 </root>

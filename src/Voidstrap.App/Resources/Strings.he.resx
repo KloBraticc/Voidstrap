@@ -11346,4 +11346,46 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} ש׳</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>מריץ שיידרים אמיתיים של ReShade ב-Sober וב-Mocktail דרך Vulkan, עם עומק ממעברי הרינדור של Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade מתחבר למעברי הרינדור של Vulkan ב-Roblox ולוקח את מאגר העומק יחד עם תמונות ה-swapchain, כך שאפקטי עומק עובדים בלי לגעת בשיידרים של Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap מוריד את חבילת השיידרים הרשמית של ReShade בפעם הראשונה שמפעילים אותו. בחר אפקטים למטה, הם יחולו בהפעלה הבאה של Roblox. לחץ Scroll Lock במשחק כדי להפעיל או לכבות.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>לכידת עומק</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>לוכד את מאגר העומק של Roblox לאפקטים כמו עומק שדה ותאורה סביבתית.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>אפקטים</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>אפקטים מסומנים פועלים לפי סדר הבחירה בהפעלה הבאה של Sober או Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>פתח את תיקיית השיידרים</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>הורד שיידרים שוב</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>מוריד את חבילת השיידרים של ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>לא ניתן להוריד את השיידרים של ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>חבילת השיידרים של ReShade עדיין לא הורדה.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade פועל ב-Sober וב-Mocktail. החלף את סביבת הריצה של השחקן לאחד מהם.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Mocktail, לכן ReShade מדולג. כבה את RiShade או השתמש ב-Sober.</value>
+  </data>
 </root>

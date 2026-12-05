@@ -11348,4 +11348,46 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} ц</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober болон Mocktail дээр Vulkan-аар жинхэнэ ReShade шэйдер ажиллуулж, гүнийг Roblox-ийн рендер дамжлагаас авна.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade нь Roblox-ийн Vulkan рендер дамжлагад холбогдож, swapchain зурагтай хамт гүний буферийг авдаг тул гүний эффектүүд Roblox-ийн шэйдерт хүрэлгүй ажиллана.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Анх асаахад Voidstrap албан ёсны ReShade шэйдер багцыг татна. Доор эффектээ сонгоорой, Roblox дараа эхлэхэд хэрэгжинэ. Тоглоомд Scroll Lock дарж асааж унтраана.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Гүн бичих</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Талбайн гүн, орчны гэрэл зэрэг эффектэд зориулан Roblox-ийн гүний буферийг бичнэ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Эффектүүд</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Сонгосон эффектүүд Sober эсвэл Mocktail дараа эхлэхэд сонгосон дарааллаар ажиллана.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Шэйдерийн хавтас нээх</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Шэйдерийг дахин татах</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade шэйдер багцыг татаж байна...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade шэйдерийг татаж чадсангүй: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade шэйдер багц хараахан татагдаагүй байна.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade нь Sober болон Mocktail дээр ажиллана. Тоглогчийн ажиллах орчныг аль нэгэнд нь сольно уу.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade асаалттай бөгөөд RiShade, ReShade хоёр Mocktail дээр хамт ажиллах боломжгүй тул ReShade-ийг алгаслаа. RiShade-ийг унтраах эсвэл Sober ашиглана уу.</value>
+  </data>
 </root>

@@ -11655,4 +11655,46 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}时</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>通过 Vulkan 在 Sober 和 Mocktail 中运行真正的 ReShade 着色器，并从 Roblox 的渲染通道获取深度。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade 挂接 Roblox 的 Vulkan 渲染通道，与交换链图像一起获取深度缓冲，因此深度效果无需改动 Roblox 的着色器即可运行。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>首次开启时，Voidstrap 会下载官方 ReShade 着色器包。在下方选择效果，将在 Roblox 下次启动时生效。游戏中按 Scroll Lock 切换。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>深度捕获</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>捕获 Roblox 的深度缓冲，用于景深和环境光等效果。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>效果</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>勾选的效果会在 Sober 或 Mocktail 下次启动时按选择顺序运行。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>打开着色器文件夹</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>重新下载着色器</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>正在下载 ReShade 着色器包...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>无法下载 ReShade 着色器：{0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>尚未下载 ReShade 着色器包。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade 可在 Sober 和 Mocktail 中运行。请将玩家运行时切换为其中之一。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade 已开启，而 RiShade 与 ReShade 不能在 Mocktail 中同时运行，因此跳过 ReShade。请关闭 RiShade 或使用 Sober。</value>
+  </data>
 </root>

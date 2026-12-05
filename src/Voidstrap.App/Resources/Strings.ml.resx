@@ -11346,4 +11346,46 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}മ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober-ലും Mocktail-ലും Vulkan വഴി യഥാർത്ഥ ReShade ഷേഡറുകൾ പ്രവർത്തിപ്പിക്കുന്നു, Roblox-ന്റെ റെൻഡർ പാസുകളിൽ നിന്ന് ആഴം എടുത്ത്.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox-ന്റെ Vulkan റെൻഡർ പാസുകളിൽ ബന്ധിച്ച് swapchain ചിത്രങ്ങളോടൊപ്പം ഡെപ്ത് ബഫർ എടുക്കുന്നു, അതിനാൽ Roblox ഷേഡറുകളിൽ തൊടാതെ ആഴ ഇഫക്റ്റുകൾ പ്രവർത്തിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ആദ്യമായി ഓണാക്കുമ്പോൾ Voidstrap ഔദ്യോഗിക ReShade ഷേഡർ പാക്ക് ഡൗൺലോഡ് ചെയ്യുന്നു. താഴെ ഇഫക്റ്റുകൾ തിരഞ്ഞെടുക്കുക, Roblox അടുത്ത തവണ തുടങ്ങുമ്പോൾ ബാധകമാകും. ഗെയിമിൽ മാറ്റാൻ Scroll Lock അമർത്തുക.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>ആഴം പിടിച്ചെടുക്കൽ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ഡെപ്ത് ഓഫ് ഫീൽഡ്, ആംബിയന്റ് ലൈറ്റ് പോലുള്ള ഇഫക്റ്റുകൾക്കായി Roblox-ന്റെ ഡെപ്ത് ബഫർ പിടിച്ചെടുക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>ഇഫക്റ്റുകൾ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഇഫക്റ്റുകൾ Sober അല്ലെങ്കിൽ Mocktail അടുത്ത തവണ തുടങ്ങുമ്പോൾ തിരഞ്ഞെടുത്ത ക്രമത്തിൽ പ്രവർത്തിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>ഷേഡർ ഫോൾഡർ തുറക്കുക</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ഷേഡറുകൾ വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade ഷേഡർ പാക്ക് ഡൗൺലോഡ് ചെയ്യുന്നു...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ഷേഡറുകൾ ഡൗൺലോഡ് ചെയ്യാനായില്ല: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ഷേഡർ പാക്ക് ഇതുവരെ ഡൗൺലോഡ് ചെയ്തിട്ടില്ല.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober-ലും Mocktail-ലും പ്രവർത്തിക്കുന്നു. പ്ലേയർ റൺടൈം അവയിലൊന്നിലേക്ക് മാറ്റുക.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക അല്ലെങ്കിൽ Sober ഉപയോഗിക്കുക.</value>
+  </data>
 </root>

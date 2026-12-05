@@ -11346,4 +11346,46 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}e</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Na-agba ezigbo ihe nkwụnye ReShade na Sober na Mocktail site na Vulkan, ya na omimi sitere na usoro nsere Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade na-ejikọ na usoro nsere Vulkan nke Roblox ma were ebe nchekwa omimi ya na onyonyo swapchain, ka mmetụta omimi rụọ ọrụ na-emetụghị ihe nkwụnye Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap na-ebudata ngwugwu ihe nkwụnye ReShade gọọmentị oge mbụ ị gbanyere ya. Họrọ mmetụta n'okpuru, ha ga-arụ ọrụ mgbe Roblox malitere ọzọ. Pịa Scroll Lock n'egwuregwu iji gbanye ma ọ bụ gbanyụọ ha.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Njide omimi</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Na-ejide ebe nchekwa omimi Roblox maka mmetụta dị ka omimi mpaghara na ìhè gburugburu.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Mmetụta</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Mmetụta akara na-agba n'usoro a họọrọ ha mgbe Sober ma ọ bụ Mocktail malitere ọzọ.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Mepee nchekwa ihe nkwụnye</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Budata ihe nkwụnye ọzọ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Na-ebudata ngwugwu ihe nkwụnye ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Enweghị ike ibudata ihe nkwụnye ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Ebudatabeghị ngwugwu ihe nkwụnye ReShade.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade na-arụ ọrụ na Sober na Mocktail. Gbanwee gburugburu ọrụ onye egwuregwu gaa n'otu n'ime ha.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade ma ọ bụ jiri Sober.</value>
+  </data>
 </root>

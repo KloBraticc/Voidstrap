@@ -11347,4 +11347,46 @@ Enable RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Runs real ReShade shaders in Sober and Mocktail through Vulkan, with depth captured from Roblox's render passes.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade hooks into Roblox's Vulkan render passes and grabs the depth buffer alongside the swapchain images, so depth aware ReShade effects run without touching Roblox's own shaders.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap downloads the official ReShade shader pack the first time you turn it on. Pick your effects below, they apply the next time Roblox starts. Press Scroll Lock in game to toggle them.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Depth capture</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Captures Roblox's depth buffer so depth effects like depth of field and ambient light work.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Checked effects run in the order they were picked, the next time Sober or Mocktail starts.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Open shaders folder</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Download shaders again</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Downloading the ReShade shader pack...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>The ReShade shaders could not be downloaded: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>The ReShade shader pack is not downloaded yet.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade runs in Sober and Mocktail. Switch the player runtime to one of them to use it.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade is on, and RiShade and ReShade cannot run together in Mocktail, so ReShade is skipped. Turn RiShade off or use Sober to run ReShade.</value>
+  </data>
 </root>

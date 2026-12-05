@@ -11655,4 +11655,46 @@ Bật RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} giờ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Chạy shader ReShade thật trong Sober và Mocktail qua Vulkan, với độ sâu lấy từ các render pass của Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade móc vào các render pass Vulkan của Roblox và lấy bộ đệm độ sâu cùng ảnh swapchain, nên hiệu ứng độ sâu hoạt động mà không chạm vào shader của Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap tải gói shader ReShade chính thức vào lần đầu bạn bật. Chọn hiệu ứng bên dưới, chúng áp dụng vào lần khởi động Roblox tiếp theo. Nhấn Scroll Lock trong game để bật tắt.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Thu độ sâu</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Thu bộ đệm độ sâu của Roblox cho các hiệu ứng như độ sâu trường ảnh và ánh sáng môi trường.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Hiệu ứng</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Các hiệu ứng được chọn chạy theo thứ tự chọn vào lần khởi động Sober hoặc Mocktail tiếp theo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Mở thư mục shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Tải lại shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Đang tải gói shader ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Không thể tải shader ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Gói shader ReShade chưa được tải.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade chạy trong Sober và Mocktail. Hãy chuyển môi trường chạy của người chơi sang một trong hai.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade đang bật, và RiShade với ReShade không thể chạy cùng nhau trong Mocktail, nên ReShade bị bỏ qua. Tắt RiShade hoặc dùng Sober.</value>
+  </data>
 </root>

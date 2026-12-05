@@ -11345,4 +11345,46 @@ RiShade ይንቃ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ሰ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>እውነተኛ የReShade ሼደሮችን በSober እና Mocktail በVulkan ያሂዳል፣ ጥልቀትን ከRoblox የማሳያ ደረጃዎች ይወስዳል።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade ወደ Roblox የVulkan ማሳያ ደረጃዎች ይገባና የጥልቀት ቋትን ከswapchain ምስሎች ጋር ይወስዳል፣ ስለዚህ የጥልቀት ውጤቶች የRoblox ሼደሮችን ሳይነኩ ይሰራሉ።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap ለመጀመሪያ ጊዜ ሲያበሩት ይፋዊውን የReShade ሼደር ጥቅል ያወርዳል። ውጤቶችዎን ከታች ይምረጡ፤ Roblox በሚቀጥለው ሲጀምር ይተገበራሉ። በጨዋታ ውስጥ ለማብራት/ለማጥፋት Scroll Lockን ይጫኑ።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>የጥልቀት ቀረጻ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>እንደ የመስክ ጥልቀት እና የአካባቢ ብርሃን ያሉ ውጤቶች እንዲሰሩ የRoblox የጥልቀት ቋትን ይቀርጻል።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>ውጤቶች</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>የተመረጡ ውጤቶች በተመረጡበት ቅደም ተከተል Sober ወይም Mocktail በሚቀጥለው ሲጀምር ይሰራሉ።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>የሼደር አቃፊን ክፈት</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ሼደሮችን እንደገና አውርድ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>የReShade ሼደር ጥቅል በመውረድ ላይ...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>የReShade ሼደሮች ሊወርዱ አልቻሉም፦ {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>የReShade ሼደር ጥቅል ገና አልወረደም።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade በSober እና Mocktail ይሰራል። ለመጠቀም የተጫዋች አሂድ አካባቢን ወደ አንዱ ይቀይሩ።</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade በርቷል፣ RiShade እና ReShade በMocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ ወይም Soberን ይጠቀሙ።</value>
+  </data>
 </root>

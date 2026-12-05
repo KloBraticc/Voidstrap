@@ -11346,4 +11346,46 @@ Aktivere RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} t</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Kjører ekte ReShade-shadere i Sober og Mocktail via Vulkan, med dybde fra Roblox' renderpass.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade kobler seg på Roblox' Vulkan-renderpass og henter dybdebufferen sammen med swapchain-bildene, så dybdeeffekter virker uten å røre Roblox-shaderne.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap laster ned den offisielle ReShade-shaderpakken første gang du slår det på. Velg effekter nedenfor, de brukes neste gang Roblox starter. Trykk Scroll Lock i spillet for å slå dem av og på.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Dybdefangst</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Fanger Roblox' dybdebuffer for effekter som dybdeskarphet og omgivelseslys.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effekter</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Avkryssede effekter kjører i valgt rekkefølge neste gang Sober eller Mocktail starter.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Åpne shadermappe</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Last ned shadere på nytt</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Laster ned ReShade-shaderpakken...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade-shaderne kunne ikke lastes ned: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade-shaderpakken er ikke lastet ned ennå.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade kjører i Sober og Mocktail. Bytt spillerens kjøremiljø til ett av dem.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade er på, og RiShade og ReShade kan ikke kjøre sammen i Mocktail, så ReShade hoppes over. Slå av RiShade eller bruk Sober.</value>
+  </data>
 </root>

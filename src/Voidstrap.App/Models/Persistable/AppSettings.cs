@@ -52,6 +52,12 @@ namespace Voidstrap.Models.Persistable
         public int RiShadeLensFlare { get; set; } = 0;
         public int RiShadeFog { get; set; } = 0;
         public bool StudioReShadeEnabled { get; set; } = false;
+
+        public bool LinuxReShadeEnabled { get; set; } = false;
+
+        public List<string> LinuxReShadeEffects { get; set; } = new() { "Colourfulness.fx", "LevelsPlus.fx", "MagicBloom.fx" };
+
+        public bool LinuxReShadeDepth { get; set; } = true;
         public int AntiAliasingMethodIndex { get; set; } = 0;
         public int MotionBlurStrengthIndex { get; set; } = 0;
         public int MotionBlurCustomAmount { get; set; } = 100;

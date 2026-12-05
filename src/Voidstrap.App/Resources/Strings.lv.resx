@@ -11346,4 +11346,46 @@ Iespējot RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Palaiž īstus ReShade ēnotājus Sober un Mocktail ar Vulkan, dziļumu ņemot no Roblox renderēšanas posmiem.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade pieslēdzas Roblox Vulkan renderēšanas posmiem un paņem dziļuma buferi kopā ar swapchain attēliem, tāpēc dziļuma efekti darbojas, nemainot Roblox ēnotājus.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Pirmo reizi ieslēdzot, Voidstrap lejupielādē oficiālo ReShade ēnotāju pakotni. Izvēlieties efektus zemāk, tie tiks lietoti nākamajā Roblox palaišanā. Spēlē pārslēdziet tos ar Scroll Lock.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Dziļuma uztveršana</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Uztver Roblox dziļuma buferi efektiem, piemēram, lauka dziļumam un apkārtējai gaismai.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efekti</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Atzīmētie efekti darbojas izvēles secībā nākamajā Sober vai Mocktail palaišanā.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Atvērt ēnotāju mapi</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Lejupielādēt ēnotājus vēlreiz</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Lejupielādē ReShade ēnotāju pakotni...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ēnotājus neizdevās lejupielādēt: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ēnotāju pakotne vēl nav lejupielādēta.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade darbojas Sober un Mocktail. Pārslēdziet spēlētāja izpildlaiku uz vienu no tiem.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade vai izmantojiet Sober.</value>
+  </data>
 </root>

@@ -11346,4 +11346,46 @@ Zapnúť RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Spúšťa skutočné shadery ReShade v Soberi a Mocktaile cez Vulkan s hĺbkou z vykresľovacích prechodov Robloxu.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade sa napojí na vykresľovacie prechody Vulkan v Robloxe a berie hĺbkový buffer spolu s obrázkami swapchainu, takže hĺbkové efekty fungujú bez zásahu do shaderov Robloxu.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap pri prvom zapnutí stiahne oficiálny balík shaderov ReShade. Vyberte efekty nižšie, použijú sa pri ďalšom spustení Robloxu. V hre ich prepnete klávesom Scroll Lock.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Zachytenie hĺbky</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Zachytáva hĺbkový buffer Robloxu pre efekty ako hĺbka ostrosti a okolité svetlo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efekty</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Zaškrtnuté efekty bežia v poradí výberu pri ďalšom spustení Soberu alebo Mocktailu.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Otvoriť priečinok shaderov</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Znova stiahnuť shadery</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Sťahuje sa balík shaderov ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Shadery ReShade sa nepodarilo stiahnuť: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Balík shaderov ReShade ešte nie je stiahnutý.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade beží v Soberi a Mocktaile. Prepnite behové prostredie hráča na jedno z nich.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade alebo použite Sober.</value>
+  </data>
 </root>

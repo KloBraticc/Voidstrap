@@ -11347,4 +11347,46 @@ Apeere:
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}w</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Ó ń ṣiṣẹ́ àwọn shader ReShade gidi nínú Sober àti Mocktail nípasẹ̀ Vulkan, pẹ̀lú ìjìnlẹ̀ láti àwọn ìpele àwòrán Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade ń so mọ́ àwọn ìpele àwòrán Vulkan ti Roblox, ó sì ń mú buffer ìjìnlẹ̀ pẹ̀lú àwọn àwòrán swapchain, nítorí náà àwọn ipa ìjìnlẹ̀ ń ṣiṣẹ́ láìfọwọ́kan àwọn shader Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap ń ṣe ìgbàsílẹ̀ àpò shader ReShade òṣìṣẹ́ nígbà àkọ́kọ́ tí o bá tàn án. Yan àwọn ipa ní ìsàlẹ̀, wọ́n á ṣiṣẹ́ nígbà tí Roblox bá tún bẹ̀rẹ̀. Tẹ Scroll Lock nínú eré láti tan tàbí pa wọ́n.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Gbígbà ìjìnlẹ̀</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Ó ń gba buffer ìjìnlẹ̀ Roblox fún àwọn ipa bí ìjìnlẹ̀ pápá àti ìmọ́lẹ̀ àyíká.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Àwọn ipa</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Àwọn ipa tí a yàn ń ṣiṣẹ́ ní ìtẹ̀léra tí a yàn wọ́n nígbà tí Sober tàbí Mocktail bá tún bẹ̀rẹ̀.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Ṣí fódà shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Tún ṣe ìgbàsílẹ̀ shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Ń ṣe ìgbàsílẹ̀ àpò shader ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Kò ṣeé ṣe láti gba àwọn shader ReShade sílẹ̀: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>A kò tíì ṣe ìgbàsílẹ̀ àpò shader ReShade.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade ń ṣiṣẹ́ nínú Sober àti Mocktail. Yí àyíká olùṣeré padà sí ọ̀kan nínú wọn.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Mocktail, nítorí náà a fo ReShade. Pa RiShade tàbí lo Sober.</value>
+  </data>
 </root>

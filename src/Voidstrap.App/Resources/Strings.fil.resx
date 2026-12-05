@@ -11654,4 +11654,46 @@ I-enable ang RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}o</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Pinapatakbo ang totoong ReShade shader sa Sober at Mocktail gamit ang Vulkan, na may depth mula sa render pass ng Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>Kumakabit ang ReShade sa Vulkan render pass ng Roblox at kinukuha ang depth buffer kasama ng swapchain image, kaya gumagana ang depth effect nang hindi ginagalaw ang shader ng Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Dina-download ng Voidstrap ang opisyal na ReShade shader pack sa unang pag-on mo. Piliin ang effect sa ibaba, magagamit ito sa susunod na pagbukas ng Roblox. Pindutin ang Scroll Lock sa laro para i-toggle.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Pagkuha ng depth</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Kinukuha ang depth buffer ng Roblox para sa effect gaya ng depth of field at ambient light.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Mga effect</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Tumatakbo ang mga naka-check na effect ayon sa pagkakapili sa susunod na pagbukas ng Sober o Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Buksan ang shader folder</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>I-download muli ang shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Dina-download ang ReShade shader pack...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Hindi ma-download ang ReShade shader: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Hindi pa na-download ang ReShade shader pack.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>Gumagana ang ReShade sa Sober at Mocktail. Ilipat ang player runtime sa isa sa mga ito.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade o gamitin ang Sober.</value>
+  </data>
 </root>

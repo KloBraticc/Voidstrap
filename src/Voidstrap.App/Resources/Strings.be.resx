@@ -11345,4 +11345,46 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} г</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Запускае сапраўдныя шэйдары ReShade у Sober і Mocktail праз Vulkan з глыбінёй з праходаў рэндэрынгу Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade падключаецца да праходаў рэндэрынгу Vulkan у Roblox і бярэ буфер глыбіні разам з выявамі swapchain, таму эфекты глыбіні працуюць без змены шэйдараў Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap спампоўвае афіцыйны пакет шэйдараў ReShade пры першым уключэнні. Выберыце эфекты ніжэй, яны прымяняцца пры наступным запуску Roblox. Націсніце Scroll Lock у гульні, каб пераключыць іх.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Захоп глыбіні</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Захоплівае буфер глыбіні Roblox для эфектаў накшталт глыбіні рэзкасці і навакольнага святла.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Эфекты</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Адзначаныя эфекты працуюць у парадку выбару пры наступным запуску Sober або Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Адкрыць папку шэйдараў</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Спампаваць шэйдары зноў</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Спампоўваецца пакет шэйдараў ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Не ўдалося спампаваць шэйдары ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Пакет шэйдараў ReShade яшчэ не спампаваны.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade працуе ў Sober і Mocktail. Пераключыце асяроддзе гульца на адно з іх.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade уключаны, а RiShade і ReShade не могуць працаваць разам у Mocktail, таму ReShade прапушчаны. Выключыце RiShade або выкарыстоўвайце Sober.</value>
+  </data>
 </root>

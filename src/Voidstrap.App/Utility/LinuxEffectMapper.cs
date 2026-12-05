@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Voidstrap.Integrations.AntiAliasing;
@@ -34,8 +35,12 @@ internal static class LinuxEffectMapper
         LinuxHomepageShader.HomepageMedia? homepageMedia = LinuxHomepageShader.ResolveMedia();
         string? homepageShader = LinuxHomepageShader.Build(homepageMedia);
 
+        IReadOnlyList<string> reshadeEffects = Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
+            ? Voidstrap.Integrations.RiShade.LinuxReShade.EnabledEffectPaths()
+            : Array.Empty<string>();
+
         return new LinuxEffectOptions(
-            Enabled: soberSharpen || MapAntiAliasing() is not null || MapFrameGenMultiplier() > 1 || homepageShader is not null,
+            Enabled: soberSharpen || MapAntiAliasing() is not null || MapFrameGenMultiplier() > 1 || homepageShader is not null || reshadeEffects.Count > 0,
             AntiAliasing: MapAntiAliasing(),
             AntiAliasingUltra: AntiAliasingSettings.MethodIndex is 2 or 4,
             Sharpening: soberSharpen,
@@ -43,7 +48,11 @@ internal static class LinuxEffectMapper
             GradingShader: null,
             HomepageShader: homepageShader,
             HomepageMediaPath: homepageMedia?.Path,
-            FrameGenMultiplier: MapFrameGenMultiplier());
+            FrameGenMultiplier: MapFrameGenMultiplier(),
+            ReShadeEffects: reshadeEffects,
+            ReShadeShaderPath: Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory,
+            ReShadeTexturePath: Voidstrap.Integrations.RiShade.LinuxReShade.TextureDirectory,
+            DepthCapture: App.Settings.Prop.LinuxReShadeDepth);
     }
 
     public static string? MapAntiAliasing()

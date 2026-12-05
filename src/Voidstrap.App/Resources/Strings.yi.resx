@@ -11345,4 +11345,46 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} ש</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>לויפֿט אמתע ReShade שיידערס אין Sober און Mocktail דורך Vulkan, מיט טיפֿקייט פֿון Roblox׳ רענדער־פּאַסן.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade כאַפּט זיך צו צו Roblox׳ Vulkan רענדער־פּאַסן און נעמט דעם טיפֿקייט־באַפֿער צוזאַמען מיט די swapchain בילדער, אַזוי אַז טיפֿקייט־עפֿעקטן אַרבעטן אָן אָנרירן Roblox׳ שיידערס.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap לאָדט אַראָפּ דעם אָפֿיציעלן ReShade שיידער־פּאַק דאָס ערשטע מאָל ווען דו צינדסט עס אָן. קלײַב די עפֿעקטן אונטן, זיי גילטן ביים קומענדיקן Roblox אָנהייב. דריק Scroll Lock אין שפּיל צו זיי איבערבײַטן.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>טיפֿקייט־כאַפּן</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>כאַפּט Roblox׳ טיפֿקייט־באַפֿער פֿאַר עפֿעקטן ווי פֿעלד־טיפֿקייט און אַרומיקע ליכט.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>עפֿעקטן</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>אויסגעקליבענע עפֿעקטן לויפֿן אין דער אויסקלײַב־סדר ביים קומענדיקן אָנהייב פֿון Sober אָדער Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>עפֿן שיידער־טעקע</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>לאָד אַראָפּ שיידערס ווידער</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>מען לאָדט אַראָפּ דעם ReShade שיידער־פּאַק...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>די ReShade שיידערס האָבן נישט געקענט אַראָפּגעלאָדן ווערן: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>דער ReShade שיידער־פּאַק איז נאָך נישט אַראָפּגעלאָדן.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade לויפֿט אין Sober און Mocktail. בײַט די שפּילער לויפֿצײַט צו איינעם פֿון זיי.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade אָדער נוץ Sober.</value>
+  </data>
 </root>

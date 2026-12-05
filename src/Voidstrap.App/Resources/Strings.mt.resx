@@ -11346,4 +11346,46 @@ Tixgħel RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} s</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Iħaddem shaders veri ta' ReShade f'Sober u Mocktail permezz ta' Vulkan, bil-fond mill-passaġġi tar-rendering ta' Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade jaqbad mal-passaġġi tar-rendering Vulkan ta' Roblox u jieħu l-buffer tal-fond flimkien mal-immaġni tas-swapchain, għalhekk l-effetti tal-fond jaħdmu mingħajr ma jmissu x-shaders ta' Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap iniżżel il-pakkett uffiċjali tax-shaders ta' ReShade l-ewwel darba li tixgħelu. Agħżel l-effetti hawn taħt, japplikaw id-darba li jmiss li jibda Roblox. Agħfas Scroll Lock fil-logħba biex taqlibhom.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Qbid tal-fond</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Jaqbad il-buffer tal-fond ta' Roblox għal effetti bħall-fond tal-qasam u d-dawl ambjentali.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Effetti</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>L-effetti mmarkati jaħdmu fl-ordni li ntgħażlu d-darba li jmiss li jibda Sober jew Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Iftaħ il-folder tax-shaders</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Erġa' niżżel ix-shaders</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Qed jitniżżel il-pakkett tax-shaders ta' ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Ix-shaders ta' ReShade ma setgħux jitniżżlu: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Il-pakkett tax-shaders ta' ReShade għadu ma tniżżilx.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade jaħdem f'Sober u Mocktail. Aqleb l-ambjent tal-plejer għal wieħed minnhom.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade mixgħul, u RiShade u ReShade ma jistgħux jaħdmu flimkien f'Mocktail, għalhekk ReShade jinqabeż. Itfi RiShade jew uża Sober.</value>
+  </data>
 </root>

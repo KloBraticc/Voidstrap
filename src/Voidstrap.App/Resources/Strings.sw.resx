@@ -11347,4 +11347,46 @@ Washa RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}s</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Huendesha shader halisi za ReShade katika Sober na Mocktail kupitia Vulkan, kwa kina kutoka kwa hatua za uchoraji za Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade hujiunga na hatua za uchoraji za Vulkan za Roblox na huchukua bafa ya kina pamoja na picha za swapchain, hivyo athari za kina hufanya kazi bila kugusa shader za Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap hupakua kifurushi rasmi cha shader za ReShade mara ya kwanza unapokiwasha. Chagua athari hapa chini, zitatumika Roblox itakapoanza tena. Bonyeza Scroll Lock ndani ya mchezo kuziwasha au kuzima.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Kunasa kina</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Hunasa bafa ya kina ya Roblox kwa athari kama kina cha uga na mwanga wa mazingira.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Athari</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Athari zilizochaguliwa huendeshwa kwa mpangilio zilivyochaguliwa Sober au Mocktail itakapoanza tena.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Fungua folda ya shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Pakua shader tena</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Inapakua kifurushi cha shader za ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Shader za ReShade hazikuweza kupakuliwa: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Kifurushi cha shader za ReShade bado hakijapakuliwa.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade hufanya kazi katika Sober na Mocktail. Badilisha mazingira ya mchezaji kuwa mojawapo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Mocktail, hivyo ReShade imerukwa. Zima RiShade au tumia Sober.</value>
+  </data>
 </root>

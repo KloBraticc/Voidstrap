@@ -11656,4 +11656,46 @@ RiShade を有効にしますか?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}時間</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox のレンダーパスから深度を取得し、Vulkan 経由で Sober と Mocktail に本物の ReShade シェーダーを適用します。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade は Roblox の Vulkan レンダーパスにフックし、スワップチェーン画像と一緒に深度バッファを取得するため、Roblox のシェーダーに手を加えずに深度エフェクトが動作します。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>初めて有効にすると、Voidstrap が公式 ReShade シェーダーパックをダウンロードします。下でエフェクトを選ぶと、次回 Roblox の起動時に適用されます。ゲーム中は Scroll Lock で切り替えられます。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>深度キャプチャ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>被写界深度や環境光などのエフェクトのために Roblox の深度バッファを取得します。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>エフェクト</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>チェックしたエフェクトは、次回 Sober または Mocktail の起動時に選んだ順で実行されます。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>シェーダーフォルダーを開く</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>シェーダーを再ダウンロード</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade シェーダーパックをダウンロード中...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade シェーダーをダウンロードできませんでした: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade シェーダーパックはまだダウンロードされていません。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade は Sober と Mocktail で動作します。プレイヤーのランタイムをどちらかに切り替えてください。</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade が有効で、Mocktail では RiShade と ReShade を同時に使えないため、ReShade はスキップされます。RiShade をオフにするか Sober を使ってください。</value>
+  </data>
 </root>

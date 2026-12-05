@@ -11346,4 +11346,46 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ଘ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober ଓ Mocktail ରେ Vulkan ମାଧ୍ୟମରେ ପ୍ରକୃତ ReShade ଶେଡର ଚଲାଏ, Roblox ର ରେଣ୍ଡର ପାସରୁ ଗଭୀରତା ନେଇ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox ର Vulkan ରେଣ୍ଡର ପାସରେ ଯୋଡ଼ି swapchain ଛବି ସହ ଡେପ୍ଥ ବଫର ନିଏ, ତେଣୁ Roblox ଶେଡରକୁ ନଛୁଇଁ ଗଭୀରତା ପ୍ରଭାବ କାମ କରେ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ପ୍ରଥମ ଥର ଅନ କଲେ Voidstrap ଅଫିସିଆଲ ReShade ଶେଡର ପ୍ୟାକ ଡାଉନଲୋଡ କରେ। ତଳେ ପ୍ରଭାବ ବାଛନ୍ତୁ, Roblox ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ଲାଗୁ ହେବ। ଖେଳରେ ଟଗଲ କରିବାକୁ Scroll Lock ଦବାନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>ଗଭୀରତା କ୍ୟାପଚର</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ଡେପ୍ଥ ଅଫ ଫିଲ୍ଡ ଓ ପରିବେଶ ଆଲୋକ ଭଳି ପ୍ରଭାବ ପାଇଁ Roblox ର ଡେପ୍ଥ ବଫର କ୍ୟାପଚର କରେ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>ପ୍ରଭାବ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>ବଛାଯାଇଥିବା ପ୍ରଭାବ Sober କିମ୍ବା Mocktail ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ବଛାଯାଇଥିବା କ୍ରମରେ ଚାଲେ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>ଶେଡର ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ଶେଡର ପୁଣି ଡାଉନଲୋଡ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade ଶେଡର ପ୍ୟାକ ଡାଉନଲୋଡ ହେଉଛି...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ଶେଡର ଡାଉନଲୋଡ ହୋଇପାରିଲା ନାହିଁ: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ଶେଡର ପ୍ୟାକ ଏପର୍ଯ୍ୟନ୍ତ ଡାଉନଲୋଡ ହୋଇନାହିଁ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober ଓ Mocktail ରେ ଚାଲେ। ପ୍ଲେୟାର ରନଟାଇମକୁ ସେଥିରୁ ଗୋଟିଏକୁ ବଦଳାନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ଅନ ଅଛି, ଏବଂ RiShade ଓ ReShade Mocktail ରେ ଏକାଠି ଚାଲିପାରିବେ ନାହିଁ, ତେଣୁ ReShade ଛାଡ଼ି ଦିଆଗଲା। RiShade ବନ୍ଦ କରନ୍ତୁ କିମ୍ବା Sober ବ୍ୟବହାର କରନ୍ତୁ।</value>
+  </data>
 </root>

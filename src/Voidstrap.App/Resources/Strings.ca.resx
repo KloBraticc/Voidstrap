@@ -11345,4 +11345,46 @@ Vols activar RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Executa ombrejadors reals de ReShade a Sober i Mocktail amb Vulkan, amb la profunditat dels passos de renderitzat de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade s'enganxa als passos de renderitzat Vulkan de Roblox i agafa el buffer de profunditat amb les imatges de la swapchain, així els efectes de profunditat funcionen sense tocar els ombrejadors de Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap baixa el paquet oficial d'ombrejadors de ReShade el primer cop que l'actives. Tria els efectes a sota, s'apliquen el proper cop que s'iniciï Roblox. Prem Scroll Lock al joc per activar-los o desactivar-los.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Captura de profunditat</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Captura el buffer de profunditat de Roblox per a efectes com la profunditat de camp i la llum ambiental.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Efectes</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Els efectes marcats s'executen en l'ordre triat el proper cop que s'iniciï Sober o Mocktail.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Obre la carpeta d'ombrejadors</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Torna a baixar els ombrejadors</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>S'està baixant el paquet d'ombrejadors de ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>No s'han pogut baixar els ombrejadors de ReShade: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>El paquet d'ombrejadors de ReShade encara no s'ha baixat.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade funciona a Sober i Mocktail. Canvia l'entorn del jugador a un d'ells per fer-lo servir.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade està activat, i RiShade i ReShade no poden funcionar junts a Mocktail, així que ReShade s'omet. Desactiva RiShade o fes servir Sober.</value>
+  </data>
 </root>

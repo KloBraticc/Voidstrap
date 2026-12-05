@@ -11348,4 +11348,46 @@ Ma la shidaa RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}s</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Wuxuu ku shaqeeyaa shaders-ka dhabta ah ee ReShade gudaha Sober iyo Mocktail iyadoo loo marayo Vulkan, isagoo qoto-dheerida ka qaadaya marxaladaha sawir-samaynta Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade wuxuu ku xirmaa marxaladaha sawir-samaynta Vulkan ee Roblox oo wuxuu qaataa kaydka qoto-dheerida iyo sawirada swapchain, sidaas darteed saamaynta qoto-dheerida waxay shaqeysaa iyadoon la taaban shaders-ka Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap wuxuu soo dejiyaa xirmada rasmiga ah ee shaders-ka ReShade marka ugu horreysa ee aad shido. Ka dooro saamaynta hoose, waxay dhaqan galaan marka xigta ee Roblox bilaabmo. Ciyaarta dhexdeeda riix Scroll Lock si aad u beddesho.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Qabashada qoto-dheerida</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Wuxuu qabtaa kaydka qoto-dheerida Roblox saamaynta sida qoto-dheerida goobta iyo iftiinka deegaanka.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Saamaynta</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Saamaynta la calaamadeeyay waxay u shaqeeyaan sida loo doortay marka xigta ee Sober ama Mocktail bilaabmo.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Fur galka shaders-ka</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Mar kale soo deji shaders-ka</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Waxaa la soo dejinayaa xirmada shaders-ka ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Shaders-ka ReShade lama soo dejin karin: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Xirmada shaders-ka ReShade weli lama soo dejin.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade wuxuu ku shaqeeyaa Sober iyo Mocktail. U beddel deegaanka ciyaaryahanka mid ka mid ah.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade ama isticmaal Sober.</value>
+  </data>
 </root>

@@ -212,6 +212,25 @@
                   </StackPanel>
                 </StackPanel>
               </Border>
+              <Border x:Name="ReShadeLinuxTools" Visibility="Collapsed" Margin="0,0,0,16" Padding="16" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1">
+                <StackPanel>
+                  <ui:InfoBar x:Name="ReShadeLinuxNotice" Margin="0,0,0,14" Padding="8" HorizontalAlignment="Stretch" IsClosable="False" IsOpen="False" Visibility="Collapsed" Severity="Warning" />
+                  <CheckBox x:Name="ReShadeLinuxDepthToggle" Margin="0,0,0,14" VerticalContentAlignment="Top" Click="ReShadeLinuxDepth_Click">
+                    <StackPanel>
+                      <TextBlock Style="{StaticResource DetailLabel}" Margin="0" Text="{resources:Loc Ui_ReShade_Linux_Depth_Title}" />
+                      <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ReShade_Linux_Depth_Description}" />
+                    </StackPanel>
+                  </CheckBox>
+                  <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Title}" />
+                  <TextBlock Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ReShade_Linux_Effects_Description}" />
+                  <TextBlock x:Name="ReShadeLinuxStatus" Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
+                  <WrapPanel x:Name="ReShadeLinuxEffects" Margin="0,0,0,12" />
+                  <WrapPanel>
+                    <ui:Button Margin="0,0,8,0" Icon="FolderOpen24" Content="{resources:Loc Ui_ReShade_Linux_OpenFolder}" Click="ReShadeLinuxOpenFolder_Click" />
+                    <ui:Button Icon="ArrowDownload24" Content="{resources:Loc Ui_ReShade_Linux_Redownload}" Click="ReShadeLinuxRedownload_Click" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
               <Border x:Name="RojoTools" Visibility="Collapsed" Margin="0,0,0,16" Padding="16" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1">
                 <StackPanel>
                   <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_Pages_ProjectTools}" />

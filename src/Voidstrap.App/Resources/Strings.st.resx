@@ -11347,4 +11347,46 @@ Bulela RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>E tsamaisa li-shader tsa 'nete tsa ReShade ho Sober le Mocktail ka Vulkan, ka botebo bo tsoang mehatong ea ho taka ea Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade e ikopanya le mehato ea ho taka ea Vulkan ea Roblox 'me e nka buffer ea botebo hammoho le litšoantšo tsa swapchain, kahoo litlamorao tsa botebo li sebetsa ntle le ho ama li-shader tsa Roblox.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap e jarolla sephutheloana sa semmuso sa li-shader tsa ReShade ha u e bulela ka lekhetlo la pele. Khetha litlamorao ka tlase, li tla sebetsa ha Roblox e qala hape. Tobetsa Scroll Lock papading ho li bulela kapa ho li tima.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Ho nka botebo</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>E nka buffer ea botebo ea Roblox bakeng sa litlamorao tse kang botebo ba lebala le leseli la tikoloho.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Litlamorao</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Litlamorao tse khethiloeng li sebetsa ka tatellano eo li khethiloeng ka eona ha Sober kapa Mocktail e qala hape.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Bula foldara ea li-shader</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Jarolla li-shader hape</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>E jarolla sephutheloana sa li-shader tsa ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Li-shader tsa ReShade ha lia ka tsa jarolloa: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Sephutheloana sa li-shader tsa ReShade ha se e-so jarolloe.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade e sebetsa ho Sober le Mocktail. Fetolela tikoloho ea sebapali ho e 'ngoe ea tsona.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade e butsoe, 'me RiShade le ReShade li ke ke tsa sebetsa hammoho ho Mocktail, kahoo ReShade e tlōloa. Tima RiShade kapa u sebelise Sober.</value>
+  </data>
 </root>

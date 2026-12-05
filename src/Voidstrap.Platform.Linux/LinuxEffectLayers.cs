@@ -20,7 +20,19 @@ public sealed record LinuxEffectOptions(
 	string? GradingShader = null,
 	string? HomepageShader = null,
 	string? HomepageMediaPath = null,
-	int FrameGenMultiplier = 0);
+	int FrameGenMultiplier = 0,
+	IReadOnlyList<string>? ReShadeEffects = null,
+	string? ReShadeShaderPath = null,
+	string? ReShadeTexturePath = null,
+	bool DepthCapture = false)
+{
+	public bool WantsShaders =>
+		!string.IsNullOrWhiteSpace(AntiAliasing)
+		|| Sharpening
+		|| !string.IsNullOrWhiteSpace(GradingShader)
+		|| !string.IsNullOrWhiteSpace(HomepageShader)
+		|| ReShadeEffects is { Count: > 0 };
+}
 
 public sealed record LinuxEffectLayerState(bool ShaderLayerInstalled, bool FrameGenLayerInstalled);
 
@@ -378,13 +390,26 @@ public static class LinuxEffectLayers
 			if (options.Sharpening)
 				effects.Add("cas");
 
+			List<(string Key, string Path)> reshade = [];
+			foreach (string effect in options.ReShadeEffects ?? [])
+			{
+				if (!File.Exists(effect))
+					continue;
+				string key = ReShadeEffectKey(effect, reshade.Count);
+				reshade.Add((key, effect));
+				effects.Add(key);
+			}
+			bool usesReShade = reshade.Count > 0 && !string.IsNullOrWhiteSpace(options.ReShadeShaderPath);
+
 			StringBuilder builder = new();
 			builder.AppendLine("effects = " + (effects.Count == 0 ? "" : string.Join(":", effects)));
 			builder.AppendLine("enableOnLaunch = True");
-			builder.AppendLine("depthCapture = off");
+			builder.AppendLine("depthCapture = " + (usesReShade && options.DepthCapture ? "on" : "off"));
 			builder.AppendLine("toggleKey = Scroll_Lock");
-			builder.AppendLine("reshadeIncludePath = " + ConfigDirectory);
-			builder.AppendLine("reshadeTexturePath = " + ConfigDirectory);
+			builder.AppendLine("reshadeIncludePath = " + (usesReShade ? options.ReShadeShaderPath : ConfigDirectory));
+			builder.AppendLine("reshadeTexturePath = " + (usesReShade && !string.IsNullOrWhiteSpace(options.ReShadeTexturePath) ? options.ReShadeTexturePath : ConfigDirectory));
+			foreach ((string key, string path) in reshade)
+				builder.AppendLine(key + " = " + path);
 			builder.AppendLine("casSharpness = " + options.SharpnessAmount.ToString("0.00", CultureInfo.InvariantCulture));
 			if (string.Equals(options.AntiAliasing, "smaa", StringComparison.Ordinal))
 			{
@@ -414,6 +439,14 @@ public static class LinuxEffectLayers
 		}
 	}
 
+	private static string ReShadeEffectKey(string path, int index)
+	{
+		StringBuilder key = new("rs" + index.ToString(CultureInfo.InvariantCulture) + "_");
+		foreach (char character in Path.GetFileNameWithoutExtension(path))
+			key.Append(char.IsAsciiLetterOrDigit(character) ? char.ToLowerInvariant(character) : '_');
+		return key.ToString();
+	}
+
 	public static IReadOnlyList<string> BuildLaunchArguments(LinuxEffectOptions options)
 	{
 		return BuildLaunchArguments(options, null);
@@ -425,12 +458,7 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return arguments;
 
-		bool wantsShaders = !string.IsNullOrWhiteSpace(options.AntiAliasing)
-			|| options.Sharpening
-			|| !string.IsNullOrWhiteSpace(options.GradingShader)
-			|| !string.IsNullOrWhiteSpace(options.HomepageShader);
-
-		if (wantsShaders && IsInstalled(ShaderLayerId, flatpakAppId))
+		if (options.WantsShaders && IsInstalled(ShaderLayerId, flatpakAppId))
 		{
 			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
 			arguments.Add("--env=ENABLE_VKBASALT=1");
@@ -452,12 +480,7 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return environment;
 
-		bool wantsShaders = !string.IsNullOrWhiteSpace(options.AntiAliasing)
-			|| options.Sharpening
-			|| !string.IsNullOrWhiteSpace(options.GradingShader)
-			|| !string.IsNullOrWhiteSpace(options.HomepageShader);
-
-		if (wantsShaders && IsHostVulkanLayerInstalled(ShaderLayerId))
+		if (options.WantsShaders && IsHostVulkanLayerInstalled(ShaderLayerId))
 		{
 			environment["ENABLE_VKBASALT"] = "1";
 			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;

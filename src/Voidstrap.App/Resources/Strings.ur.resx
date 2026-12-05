@@ -11345,4 +11345,46 @@ RiShade فعال کریں؟</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} گ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober اور Mocktail میں Vulkan کے ذریعے اصلی ReShade شیڈرز چلاتا ہے، گہرائی Roblox کے رینڈر پاسز سے لے کر۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade، Roblox کے Vulkan رینڈر پاسز سے جڑ کر swapchain تصاویر کے ساتھ ڈیپتھ بفر لیتا ہے، اس لیے Roblox شیڈرز کو چھوئے بغیر گہرائی کے اثرات کام کرتے ہیں۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>پہلی بار آن کرنے پر Voidstrap آفیشل ReShade شیڈر پیک ڈاؤن لوڈ کرتا ہے۔ نیچے اثرات منتخب کریں، Roblox اگلی بار شروع ہونے پر لاگو ہوں گے۔ گیم میں ٹوگل کرنے کے لیے Scroll Lock دبائیں۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>گہرائی کیپچر</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ڈیپتھ آف فیلڈ اور ماحولیاتی روشنی جیسے اثرات کے لیے Roblox کا ڈیپتھ بفر کیپچر کرتا ہے۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>اثرات</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>منتخب اثرات Sober یا Mocktail کے اگلی بار شروع ہونے پر انتخاب کی ترتیب میں چلتے ہیں۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>شیڈر فولڈر کھولیں</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>شیڈرز دوبارہ ڈاؤن لوڈ کریں</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade شیڈر پیک ڈاؤن لوڈ ہو رہا ہے...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade شیڈرز ڈاؤن لوڈ نہیں ہو سکے: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade شیڈر پیک ابھی ڈاؤن لوڈ نہیں ہوا۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade، Sober اور Mocktail میں چلتا ہے۔ پلیئر رن ٹائم ان میں سے کسی ایک پر بدلیں۔</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade آن ہے، اور RiShade و ReShade، Mocktail میں ایک ساتھ نہیں چل سکتے، اس لیے ReShade چھوڑ دیا گیا۔ RiShade بند کریں یا Sober استعمال کریں۔</value>
+  </data>
 </root>

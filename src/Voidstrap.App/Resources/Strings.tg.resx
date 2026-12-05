@@ -11347,4 +11347,46 @@ RiShade фаъол карда шавад?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} с</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Дар Sober ва Mocktail тавассути Vulkan шейдерҳои ҳақиқии ReShade-ро иҷро мекунад ва амиқиро аз гузаришҳои рендери Roblox мегирад.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade ба гузаришҳои рендери Vulkan-и Roblox пайваст шуда, буфери амиқиро бо тасвирҳои swapchain мегирад, бинобар ин эффектҳои амиқӣ бе дахл ба шейдерҳои Roblox кор мекунанд.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap бори аввал фаъол кардан бастаи расмии шейдерҳои ReShade-ро зеркашӣ мекунад. Эффектҳоро дар поён интихоб кунед, онҳо дар оғози навбатии Roblox татбиқ мешаванд. Дар бозӣ Scroll Lock-ро пахш кунед.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Гирифтани амиқӣ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Буфери амиқии Roblox-ро барои эффектҳо монанди амиқии майдон ва нури муҳит мегирад.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Эффектҳо</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Эффектҳои қайдшуда дар оғози навбатии Sober ё Mocktail бо тартиби интихоб кор мекунанд.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Кушодани ҷузвдони шейдерҳо</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Шейдерҳоро аз нав зеркашӣ кунед</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Бастаи шейдерҳои ReShade зеркашӣ мешавад...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Шейдерҳои ReShade зеркашӣ нашуданд: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Бастаи шейдерҳои ReShade ҳанӯз зеркашӣ нашудааст.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade дар Sober ва Mocktail кор мекунад. Муҳити иҷрои бозингарро ба яке аз онҳо иваз кунед.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade фаъол аст ва RiShade бо ReShade дар Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед ё Sober-ро истифода баред.</value>
+  </data>
 </root>

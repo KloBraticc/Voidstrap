@@ -22,6 +22,7 @@ public static class ExtensionCatalog
     private static readonly string[] DisplayOrder =
     {
         "rishade",
+        "reshade",
         "swifttunnel",
         "studioreshade",
         "rojo",
@@ -164,7 +165,29 @@ public static class ExtensionCatalog
                 }
             );
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            return entries.Where(entry => entry.Id == "rishade").ToList();
+        {
+            entries.Add(
+                new ExtensionEntry("reshade", () => vm.linuxreshadeenabler, value => vm.linuxreshadeenabler = value)
+                {
+                    Name = "ReShade",
+                    Author = "crosire",
+                    AuthorIcon = ReShadeIcon,
+                    Type = ExtensionViewModel.TypeExtensions,
+                    WorksWith = ["Sober", "Mocktail"],
+                    Tags = ["Shaders", "Visuals", "Depth"],
+                    Summary = Voidstrap.Resources.Strings.Ui_ReShade_Linux_Summary,
+                    Description = [Voidstrap.Resources.Strings.Ui_ReShade_Linux_Description, Voidstrap.Resources.Strings.Ui_ReShade_Linux_Usage],
+                    Icon = ReShadeIcon,
+                    CanOpen = false,
+                    Source = "https://github.com/crosire/reshade-shaders",
+                    SearchText = "ReShade shaders effects depth vkBasalt Vulkan Sober Mocktail visuals presets",
+                }
+            );
+            return entries
+                .Where(entry => entry.Id is "rishade" or "reshade")
+                .OrderBy(entry => Array.IndexOf(DisplayOrder, entry.Id))
+                .ToList();
+        }
         return entries.OrderBy(entry => Array.IndexOf(DisplayOrder, entry.Id) is int index && index >= 0 ? index : int.MaxValue).ToList();
     }
 }

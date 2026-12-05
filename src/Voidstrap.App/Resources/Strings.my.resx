@@ -11345,4 +11345,46 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}န</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox ၏ render pass များမှ အနက်ကိုယူပြီး Vulkan မှတစ်ဆင့် Sober နှင့် Mocktail တွင် ReShade shader အစစ်များကို လုပ်ဆောင်သည်။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade သည် Roblox ၏ Vulkan render pass များနှင့်ချိတ်ဆက်ပြီး swapchain ပုံများနှင့်အတူ depth buffer ကိုယူသဖြင့် Roblox shader များကို မထိဘဲ အနက်အကျိုးသက်ရောက်မှုများ အလုပ်လုပ်သည်။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ပထမဆုံးဖွင့်သည့်အခါ Voidstrap သည် တရားဝင် ReShade shader pack ကို ဒေါင်းလုဒ်လုပ်သည်။ အောက်တွင် အကျိုးသက်ရောက်မှုများရွေးပါ၊ Roblox နောက်တစ်ကြိမ်စတင်သည့်အခါ အသက်ဝင်မည်။ ဂိမ်းထဲတွင် ဖွင့်/ပိတ်ရန် Scroll Lock နှိပ်ပါ။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>အနက်ဖမ်းယူခြင်း</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>နယ်ပယ်အနက်နှင့် ပတ်ဝန်းကျင်အလင်းကဲ့သို့ အကျိုးသက်ရောက်မှုများအတွက် Roblox ၏ depth buffer ကိုဖမ်းယူသည်။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>အကျိုးသက်ရောက်မှုများ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>အမှန်ခြစ်ထားသော အကျိုးသက်ရောက်မှုများသည် Sober သို့မဟုတ် Mocktail နောက်တစ်ကြိမ်စတင်သည့်အခါ ရွေးချယ်သည့်အစီအစဉ်အတိုင်း လုပ်ဆောင်သည်။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>shader ဖိုင်တွဲကိုဖွင့်ပါ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>shader များကို ထပ်မံဒေါင်းလုဒ်လုပ်ပါ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade shader pack ကို ဒေါင်းလုဒ်လုပ်နေသည်...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade shader များကို ဒေါင်းလုဒ်မလုပ်နိုင်ပါ- {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade shader pack ကို မဒေါင်းလုဒ်ရသေးပါ။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade သည် Sober နှင့် Mocktail တွင် အလုပ်လုပ်သည်။ ကစားသူ runtime ကို ၎င်းတို့ထဲမှ တစ်ခုသို့ ပြောင်းပါ။</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ သို့မဟုတ် Sober ကိုသုံးပါ။</value>
+  </data>
 </root>

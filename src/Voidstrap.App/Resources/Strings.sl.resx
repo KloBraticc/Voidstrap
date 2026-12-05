@@ -11346,4 +11346,46 @@ Omogočim RiShade?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} h</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Zažene prave senčilnike ReShade v Soberju in Mocktailu prek Vulkana, z globino iz upodabljalnih prehodov Robloxa.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade se priklopi na upodabljalne prehode Vulkan v Robloxu in vzame medpomnilnik globine skupaj s slikami swapchain, zato učinki globine delujejo brez spreminjanja senčilnikov Robloxa.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>Voidstrap ob prvem vklopu prenese uradni paket senčilnikov ReShade. Izberite učinke spodaj, veljali bodo ob naslednjem zagonu Robloxa. V igri jih preklopite s tipko Scroll Lock.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>Zajem globine</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>Zajame medpomnilnik globine Robloxa za učinke, kot sta globinska ostrina in okoliška svetloba.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>Učinki</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>Označeni učinki tečejo v izbranem vrstnem redu ob naslednjem zagonu Soberja ali Mocktaila.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>Odpri mapo senčilnikov</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>Znova prenesi senčilnike</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>Prenašanje paketa senčilnikov ReShade...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>Senčilnikov ReShade ni bilo mogoče prenesti: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>Paket senčilnikov ReShade še ni prenesen.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade deluje v Soberju in Mocktailu. Preklopite izvajalno okolje igralca na enega od njiju.</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade je vklopljen, RiShade in ReShade pa v Mocktailu ne moreta delovati skupaj, zato je ReShade izpuščen. Izklopite RiShade ali uporabite Sober.</value>
+  </data>
 </root>

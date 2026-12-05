@@ -2404,7 +2404,16 @@ public static class LaunchHandler
         try
         {
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
+            if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply && !Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
+                await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync();
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
+            if (App.Settings.Prop.LinuxReShadeEnabled)
+                App.Logger.WriteLine(
+                    "LaunchHandler::PrepareLinuxEffectLayers",
+                    Voidstrap.Integrations.RiShade.LinuxReShade.BlockedByRiShade
+                        ? "ReShade is skipped because RiShade is on, they cannot share Mocktail"
+                        : "ReShade effects: " + (options.ReShadeEffects?.Count ?? 0) + ", depth capture " + (App.Settings.Prop.LinuxReShadeDepth ? "on" : "off")
+                );
             App.Logger.WriteLine(
                 "LaunchHandler::PrepareLinuxEffectLayers",
                 "RiShade state: RiShadeEnabled=" + App.Settings.Prop.RiShadeEnabled
@@ -2626,14 +2635,8 @@ public static class LaunchHandler
             return;
         }
 
-        bool wantsShaders =
-            !string.IsNullOrWhiteSpace(options.AntiAliasing)
-            || options.Sharpening
-            || !string.IsNullOrWhiteSpace(options.GradingShader)
-            || !string.IsNullOrWhiteSpace(options.HomepageShader);
-
         if (
-            wantsShaders
+            options.WantsShaders
             && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId)
         )
         {

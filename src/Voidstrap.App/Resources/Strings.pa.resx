@@ -11346,4 +11346,46 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}ਘੰ</value>
   </data>
+  <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
+    <value>Sober ਅਤੇ Mocktail ਵਿੱਚ Vulkan ਰਾਹੀਂ ਅਸਲ ReShade ਸ਼ੇਡਰ ਚਲਾਉਂਦਾ ਹੈ, Roblox ਦੇ ਰੈਂਡਰ ਪਾਸਾਂ ਤੋਂ ਡੂੰਘਾਈ ਲੈ ਕੇ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Description" xml:space="preserve">
+    <value>ReShade Roblox ਦੇ Vulkan ਰੈਂਡਰ ਪਾਸਾਂ ਨਾਲ ਜੁੜਦਾ ਹੈ ਅਤੇ swapchain ਤਸਵੀਰਾਂ ਨਾਲ ਡੈਪਥ ਬਫ਼ਰ ਲੈਂਦਾ ਹੈ, ਇਸ ਲਈ Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਕੰਮ ਕਰਦੇ ਹਨ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
+    <value>ਪਹਿਲੀ ਵਾਰ ਚਾਲੂ ਕਰਨ 'ਤੇ Voidstrap ਅਧਿਕਾਰਤ ReShade ਸ਼ੇਡਰ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਹੇਠਾਂ ਪ੍ਰਭਾਵ ਚੁਣੋ, Roblox ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਲਾਗੂ ਹੋਣਗੇ। ਗੇਮ ਵਿੱਚ ਟੌਗਲ ਕਰਨ ਲਈ Scroll Lock ਦਬਾਓ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
+    <value>ਡੂੰਘਾਈ ਕੈਪਚਰ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Depth.Description" xml:space="preserve">
+    <value>ਡੈਪਥ ਆਫ਼ ਫੀਲਡ ਅਤੇ ਆਲੇ-ਦੁਆਲੇ ਦੀ ਰੋਸ਼ਨੀ ਵਰਗੇ ਪ੍ਰਭਾਵਾਂ ਲਈ Roblox ਦਾ ਡੈਪਥ ਬਫ਼ਰ ਕੈਪਚਰ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Title" xml:space="preserve">
+    <value>ਪ੍ਰਭਾਵ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Effects.Description" xml:space="preserve">
+    <value>ਚੁਣੇ ਪ੍ਰਭਾਵ Sober ਜਾਂ Mocktail ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਚੁਣਨ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਚੱਲਦੇ ਹਨ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.OpenFolder" xml:space="preserve">
+    <value>ਸ਼ੇਡਰ ਫੋਲਡਰ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Redownload" xml:space="preserve">
+    <value>ਸ਼ੇਡਰ ਮੁੜ ਡਾਊਨਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Downloading" xml:space="preserve">
+    <value>ReShade ਸ਼ੇਡਰ ਪੈਕ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...</value>
+  </data>
+  <data name="Ui.ReShade.Linux.DownloadFailed" xml:space="preserve">
+    <value>ReShade ਸ਼ੇਡਰ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ: {0}</value>
+  </data>
+  <data name="Ui.ReShade.Linux.NotDownloaded" xml:space="preserve">
+    <value>ReShade ਸ਼ੇਡਰ ਪੈਕ ਅਜੇ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਇਆ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.Unsupported" xml:space="preserve">
+    <value>ReShade Sober ਅਤੇ Mocktail ਵਿੱਚ ਚੱਲਦਾ ਹੈ। ਪਲੇਅਰ ਰਨਟਾਈਮ ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ 'ਤੇ ਬਦਲੋ।</value>
+  </data>
+  <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
+    <value>RiShade ਚਾਲੂ ਹੈ, ਅਤੇ RiShade ਤੇ ReShade Mocktail ਵਿੱਚ ਇਕੱਠੇ ਨਹੀਂ ਚੱਲ ਸਕਦੇ, ਇਸ ਲਈ ReShade ਛੱਡਿਆ ਗਿਆ। RiShade ਬੰਦ ਕਰੋ ਜਾਂ Sober ਵਰਤੋ।</value>
+  </data>
 </root>
