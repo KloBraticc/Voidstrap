@@ -130,7 +130,6 @@ namespace Voidstrap.Integrations.RiShade
 
             Dictionary<string, string> env = new(StringComparer.Ordinal)
             {
-                ["VK_INSTANCE_LAYERS"] = LayerName,
                 ["VK_LOADER_LAYERS_DISABLE"] = AddVulkanLayerDisableFilter(
                     Environment.GetEnvironmentVariable("VK_LOADER_LAYERS_DISABLE"),
                     "VK_LAYER_VKBASALT_post_processing"
@@ -140,9 +139,18 @@ namespace Voidstrap.Integrations.RiShade
                 ["VOIDSTRAP_RISHADE_LIVE_CONFIG"] = LiveConfigPath,
             };
             if (forMocktail)
+            {
                 env["VK_ADD_LAYER_PATH"] = layerDir;
+                env["VK_INSTANCE_LAYERS"] = LayerName;
+            }
             else
+            {
                 env["VK_LAYER_PATH"] = PrependSearchPath(layerDir, Environment.GetEnvironmentVariable("VK_LAYER_PATH"));
+                // Sober's Android Vulkan startup crashes when layers are forced
+                // through VK_INSTANCE_LAYERS. Use the loader's supported enable
+                // variable instead, as Vinegar does for Sober's Vulkan layer.
+                env["VK_LOADER_LAYERS_ENABLE"] = LayerName;
+            }
 
             string spec = BuildShaderSpec();
             if (!string.IsNullOrWhiteSpace(spec))
