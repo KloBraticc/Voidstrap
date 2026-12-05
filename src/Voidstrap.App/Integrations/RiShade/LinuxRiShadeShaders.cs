@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -129,7 +130,6 @@ namespace Voidstrap.Integrations.RiShade
 
             Dictionary<string, string> env = new(StringComparer.Ordinal)
             {
-                ["VK_ADD_LAYER_PATH"] = layerDir,
                 ["VK_INSTANCE_LAYERS"] = LayerName,
                 ["VK_LOADER_LAYERS_DISABLE"] = AddVulkanLayerDisableFilter(
                     Environment.GetEnvironmentVariable("VK_LOADER_LAYERS_DISABLE"),
@@ -139,6 +139,10 @@ namespace Voidstrap.Integrations.RiShade
                 ["DISABLE_VKBASALT"] = "1",
                 ["VOIDSTRAP_RISHADE_LIVE_CONFIG"] = LiveConfigPath,
             };
+            if (forMocktail)
+                env["VK_ADD_LAYER_PATH"] = layerDir;
+            else
+                env["VK_LAYER_PATH"] = PrependSearchPath(layerDir, Environment.GetEnvironmentVariable("VK_LAYER_PATH"));
 
             string spec = BuildShaderSpec();
             if (!string.IsNullOrWhiteSpace(spec))
@@ -175,6 +179,12 @@ namespace Voidstrap.Integrations.RiShade
                 args.Add("--filesystem=" + Path.GetDirectoryName(liveConfig) + ":ro");
             if (env.TryGetValue("VK_ADD_LAYER_PATH", out string? layerDir) && !string.IsNullOrWhiteSpace(layerDir))
                 args.Add("--filesystem=" + layerDir + ":ro");
+            else if (env.TryGetValue("VK_LAYER_PATH", out string? layerPaths) && !string.IsNullOrWhiteSpace(layerPaths))
+            {
+                string? layerDirectory = layerPaths.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).FirstOrDefault();
+                if (!string.IsNullOrWhiteSpace(layerDirectory))
+                    args.Add("--filesystem=" + layerDirectory + ":ro");
+            }
             if (env.TryGetValue("VOIDSTRAP_RISHADE_SHADER_PACK", out string? pack) && !string.IsNullOrWhiteSpace(pack))
             {
                 foreach (string onePack in pack.Split(':', StringSplitOptions.RemoveEmptyEntries))
@@ -203,12 +213,67 @@ namespace Voidstrap.Integrations.RiShade
                     .EnumerateFiles(root, "shaders_vulkan_mobile.pack", SearchOption.AllDirectories)
                     .OrderByDescending(File.GetLastWriteTimeUtc)
                     .ToList();
-                return packs.Count == 0 ? null : string.Join(":", packs);
+                if (packs.Count > 0)
+                    return string.Join(Path.PathSeparator, packs);
+                return forMocktail ? null : ExtractSoberShaderPack(root);
             }
             catch (Exception)
             {
                 return null;
             }
+        }
+
+        private static string PrependSearchPath(string first, string? existing)
+        {
+            if (string.IsNullOrWhiteSpace(existing))
+                return first;
+            return string.Join(
+                Path.PathSeparator,
+                new[] { first }.Concat(existing.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                    .Distinct(StringComparer.Ordinal)
+            );
+        }
+
+        private static string? ExtractSoberShaderPack(string root)
+        {
+            try
+            {
+                string packages = Path.Combine(root, "packages");
+                if (!Directory.Exists(packages))
+                    return null;
+                foreach (string apk in Directory.EnumerateFiles(packages, "base.apk", SearchOption.AllDirectories)
+                    .OrderByDescending(File.GetLastWriteTimeUtc))
+                {
+                    FileInfo apkInfo = new(apk);
+                    using FileStream package = new(apk, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                    using ZipArchive archive = new(package, ZipArchiveMode.Read);
+                    ZipArchiveEntry? entry = archive.GetEntry("assets/shaders/shaders_vulkan_mobile.pack");
+                    if (entry is null || entry.Length <= 0)
+                        continue;
+                    string stamp = apkInfo.LastWriteTimeUtc.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture)
+                        + "-" + entry.Length.ToString(CultureInfo.InvariantCulture);
+                    string directory = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                        "voidstrap", "runtime", "shaderpacks", "sober", stamp);
+                    Directory.CreateDirectory(directory);
+                    string output = Path.Combine(directory, "shaders_vulkan_mobile.pack");
+                    if (!File.Exists(output) || new FileInfo(output).Length != entry.Length)
+                    {
+                        string temporary = output + ".tmp";
+                        using (Stream source = entry.Open())
+                        using (FileStream destination = new(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
+                            source.CopyTo(destination);
+                        File.Move(temporary, output, true);
+                    }
+                    App.Logger.WriteLine("LinuxRiShadeShaders", "Extracted Sober's Vulkan shader pack for RiShade");
+                    return output;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine("LinuxRiShadeShaders", "Could not extract Sober's Vulkan shader pack: " + ex.Message);
+            }
+            return null;
         }
 
         private static string? InstallLayer()

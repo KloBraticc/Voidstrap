@@ -68,11 +68,11 @@ namespace Voidstrap.Integrations.RiShade
                 _linuxPanel.Close();
                 return;
             }
-            _linuxPanel = new RiShadeQuickPanel();
+            RiShadeQuickPanel panel = new();
+            _linuxPanel = panel;
             _returnFocusOnClose = true;
             _linuxTrackerLease = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Acquire();
-            Voidstrap.Integrations.Overlays.RobloxWindowTracker.Changed += OnLinuxGameWindowChanged;
-            _linuxPanel.Closed += (_, _) =>
+            panel.Closed += (_, _) =>
             {
                 Voidstrap.Integrations.Overlays.RobloxWindowTracker.Changed -= OnLinuxGameWindowChanged;
                 _linuxTrackerLease?.Dispose();
@@ -84,15 +84,17 @@ namespace Voidstrap.Integrations.RiShade
                     Voidstrap.UI.PortableOverlay.ReturnFocus();
                 NotifyOpenChanged(false);
             };
-            Voidstrap.UI.PortableOverlay.Prepare(_linuxPanel, compositeIntoGame: true);
+            Voidstrap.UI.PortableOverlay.Prepare(panel, compositeIntoGame: true);
             Voidstrap.Integrations.Overlays.RobloxWindowRect game = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Current;
             if (game.Valid)
             {
-                _linuxPanel.Left = game.Left + 24;
-                _linuxPanel.Top = game.Top + Math.Max(0, (game.Height - _linuxPanel.Height) / 2);
+                panel.Left = game.Left + 24;
+                panel.Top = game.Top + Math.Max(0, (game.Height - panel.Height) / 2);
             }
-            _linuxPanel.Show();
-            Voidstrap.UI.PortableOverlay.Focus(_linuxPanel);
+            panel.Show();
+            Voidstrap.UI.PortableOverlay.Handle(panel);
+            Voidstrap.UI.PortableOverlay.Focus(panel);
+            Voidstrap.Integrations.Overlays.RobloxWindowTracker.Changed += OnLinuxGameWindowChanged;
             NotifyOpenChanged(true);
         }
 
