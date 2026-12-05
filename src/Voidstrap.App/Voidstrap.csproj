@@ -120,8 +120,6 @@
 		<Resource Include="Resources\MocktailConfig.example.yaml" />
 		<Resource Include="Resources\ReShadeIcon.png" />
 		<EmbeddedResource Include="Resources\ReShadeIcon.png" LogicalName="Voidstrap.Resources.ReShadeIcon.png" />
-		<Resource Include="Resources\RiShadeIcon.png" />
-		<EmbeddedResource Include="Resources\RiShadeIcon.png" LogicalName="Voidstrap.Resources.RiShadeIcon.png" />
 		<Resource Include="Resources\RiShadeV2Banner.jpg" />
 		<Resource Include="Resources\Fonts\NotoSansThai-VariableFont_wdth,wght.ttf" />
 		<Resource Include="Resources\Fonts\Rubik-VariableFont_wght.ttf" />

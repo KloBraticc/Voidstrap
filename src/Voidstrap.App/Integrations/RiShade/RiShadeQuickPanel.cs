@@ -1,6 +1,4 @@
 using System;
-using System.IO;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -34,20 +32,13 @@ internal sealed class RiShadeQuickPanel : Window
         closeTop.Click += (_, _) => Close();
         DockPanel.SetDock(closeTop, Dock.Right);
         header.Children.Add(closeTop);
-        StackPanel title = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        Image logo = new() { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), Stretch = Stretch.Uniform };
-        Assembly assembly = typeof(RiShadeQuickPanel).Assembly;
-        using (Stream? iconStream = assembly.GetManifestResourceStream("Voidstrap.Resources.RiShadeIcon.png"))
-            logo.Source = Voidstrap.Utility.SafeImaging.FromStream(iconStream, decodeWidth: 56);
-        logo.Source ??= CreateFallbackIcon();
-        title.Children.Add(logo);
-        title.Children.Add(new TextBlock
+        TextBlock title = new()
         {
             Text = "RiShade",
             FontSize = 24,
             FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
-        });
+        };
         title.MouseLeftButtonDown += (_, e) =>
         {
             if (e.ButtonState == MouseButtonState.Pressed)
@@ -156,10 +147,4 @@ internal sealed class RiShadeQuickPanel : Window
         parent.Children.Add(row);
     }
 
-    private static ImageSource CreateFallbackIcon()
-    {
-        LinearGradientBrush colors = new(Colors.Magenta, Colors.Cyan, 35);
-        GeometryDrawing ring = new(Brushes.Transparent, new Pen(colors, 5), new EllipseGeometry(new Rect(3, 3, 22, 22)));
-        return new DrawingImage(ring);
-    }
 }
