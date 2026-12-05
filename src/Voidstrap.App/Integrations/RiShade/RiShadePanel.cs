@@ -9,6 +9,8 @@ namespace Voidstrap.Integrations.RiShade
         private static bool _isOpen;
         private static long _lastToggleTick;
         private static Window? _linuxPanel;
+        private static IDisposable? _linuxTrackerLease;
+        private static bool _returnFocusOnClose;
 
         public static IntPtr CurrentHwnd => IntPtr.Zero;
 
@@ -61,16 +63,25 @@ namespace Voidstrap.Integrations.RiShade
                 app.Dispatcher.BeginInvoke(new Action(ToggleLinuxPanel));
                 return;
             }
-            if (_linuxPanel?.IsVisible == true)
+            if (_linuxPanel != null)
             {
                 _linuxPanel.Close();
                 return;
             }
             _linuxPanel = new RiShadeQuickPanel();
+            _returnFocusOnClose = true;
+            _linuxTrackerLease = Voidstrap.Integrations.Overlays.RobloxWindowTracker.Acquire();
+            Voidstrap.Integrations.Overlays.RobloxWindowTracker.Changed += OnLinuxGameWindowChanged;
             _linuxPanel.Closed += (_, _) =>
             {
+                Voidstrap.Integrations.Overlays.RobloxWindowTracker.Changed -= OnLinuxGameWindowChanged;
+                _linuxTrackerLease?.Dispose();
+                _linuxTrackerLease = null;
+                bool returnFocus = _returnFocusOnClose;
+                _returnFocusOnClose = false;
                 _linuxPanel = null;
-                Voidstrap.UI.PortableOverlay.ReturnFocus();
+                if (returnFocus)
+                    Voidstrap.UI.PortableOverlay.ReturnFocus();
                 NotifyOpenChanged(false);
             };
             Voidstrap.UI.PortableOverlay.Prepare(_linuxPanel, compositeIntoGame: true);
@@ -83,6 +94,22 @@ namespace Voidstrap.Integrations.RiShade
             _linuxPanel.Show();
             Voidstrap.UI.PortableOverlay.Focus(_linuxPanel);
             NotifyOpenChanged(true);
+        }
+
+        private static void OnLinuxGameWindowChanged(object? sender, Voidstrap.Integrations.Overlays.RobloxWindowRect rect)
+        {
+            if (rect.Valid && rect.Foreground)
+                return;
+            Application? app = Application.Current;
+            if (app == null || app.Dispatcher.HasShutdownStarted)
+                return;
+            app.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_linuxPanel == null)
+                    return;
+                _returnFocusOnClose = false;
+                _linuxPanel.Close();
+            }));
         }
 
         internal static void Close()

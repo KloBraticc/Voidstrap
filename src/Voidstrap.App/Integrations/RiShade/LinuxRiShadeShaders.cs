@@ -59,6 +59,7 @@ namespace Voidstrap.Integrations.RiShade
                 Models.Persistable.AppSettings s = App.Settings.Prop;
                 string content = string.Join("\n", new[]
                 {
+                    $"sky={s.RiShadeSky ?? string.Empty}",
                     $"sharpen={s.RiShadeSharpen}", $"vibrance={s.RiShadeVibrance}", $"contrast={s.RiShadeContrast}",
                     $"warmth={s.RiShadeWarmth}", $"vignette={s.RiShadeVignette}", $"bloom={s.RiShadeBloom}",
                     $"motionblur={s.RiShadeMotionBlur}", $"ambientocclusion={s.RiShadeAmbientOcclusion}",

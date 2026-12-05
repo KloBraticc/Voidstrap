@@ -184,15 +184,21 @@ void ReloadLiveLook() {
   std::istringstream lines(contents);
   std::string line;
   std::string spec;
+  std::string sky;
   while (std::getline(lines, line)) {
     const std::size_t equal = line.find('=');
     if (equal == std::string::npos) continue;
     const std::string key = line.substr(0, equal);
     const std::string value = line.substr(equal + 1);
+    if (key == "sky") {
+      sky = value;
+      continue;
+    }
     if (value == "0") continue;
     if (!spec.empty()) spec += ',';
     spec += key + '=' + value;
   }
+  UpdateSkyShaderSky(sky);
   ShaderStrengths strengths{};
   if (spec.empty()) {
     UpdateSkyShaderLook(ShaderLookFrom(strengths));

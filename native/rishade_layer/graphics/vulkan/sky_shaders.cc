@@ -2894,6 +2894,36 @@ void UpdateSkyShaderLook(const ShaderLook& look) {
   g_scene_watch.store(state.scene_on, std::memory_order_release);
 }
 
+void UpdateSkyShaderSky(std::string_view sky) {
+  if (!sky.empty() && !IsSkyName(sky)) return;
+  Shaders& state = State();
+  std::lock_guard<std::mutex> lock(state.mutex);
+  if (state.sky == sky) return;
+  state.sky.assign(sky);
+  state.weather = state.names.empty() ? WeatherKind::kNone : WeatherKindFor(state.sky);
+  state.scene_on = state.weather != WeatherKind::kNone || state.look.Scene();
+  state.depth_wanted = state.weather_depth && (state.weather != WeatherKind::kNone || state.look.Depth());
+  state.fog_known = !state.sky.empty() && SkyUsesMaps(state.sky) && SkyFogColour(state.sky, state.fog);
+  state.light_match = SkyLight();
+  if (!state.sky.empty() && SkyUsesMaps(state.sky)) {
+    const std::uint32_t size = state.map_size;
+    state.maps = std::async(std::launch::async, [size] {
+                   return std::make_shared<const SkyMaps>(GenerateSkyMaps(size));
+                 }).share();
+  } else {
+    state.maps = std::shared_future<std::shared_ptr<const SkyMaps>>();
+  }
+  const bool values = state.scene_on || state.fog_known;
+  g_fog_wanted.store(state.fog_known, std::memory_order_release);
+  g_weather.store(state.scene_on, std::memory_order_release);
+  g_scene_watch.store(state.scene_on, std::memory_order_release);
+  g_values.store(values, std::memory_order_release);
+  g_join.store(state.look.Twinned() || state.scene_on, std::memory_order_release);
+  g_clock_wanted.store(!state.sky.empty(), std::memory_order_release);
+  g_active.store(state.trace || state.hide_interface || !state.sky.empty() || state.look.Any() || state.live_controls,
+                 std::memory_order_release);
+}
+
 void RememberSkyDevice(VkDevice device, VkPhysicalDevice physical_device,
                        const VkPhysicalDeviceMemoryProperties& memory) {
   if (!g_active.load(std::memory_order_acquire) || device == VK_NULL_HANDLE) return;
