@@ -11149,4 +11149,94 @@ Adibidea:
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>Desgaitu konposatzailea erreproduzitzen ari zaren bitartean</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>RiShade-ren Vulkan post-prozesatze itzalgailuak, sakonera-efektuak eta zeru/eguraldi aurrezarpenak exekutatzen ditu Mocktail-en, Roblox-en itzalgailuak ukitu gabe.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade itzalgailuak (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Vulkan post-prozesatzea, sakonera-efektuak eta zeru/eguraldi aurrezarpenak Mocktail-entzat.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade luzapenak ez du Sober onartzen. Aldatu jokalariaren exekuzio-ingurunea Mocktail-era RiShade itzalgailuak erabiltzeko.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>Zerua eta eguraldia</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox-en zeru-kutxa eta argiztapen atmosferikoa ordezkatzen ditu.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>Islatu dena (aplikatu islak gainazal guztietan)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Doitu zure itxura Roblox exekutatzen ari den bitartean</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>{0} ixteko</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>Zorroztu</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>Bizitasuna</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>Bineta</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>Distira</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>Ingurune-oklusioa</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>Islak</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>Argiztapen globala</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>Tonu-mapaketa</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>Argi-izpiak</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>Kontaktu-itzalak</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>Eremu-sakonera</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>Lente-distira</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>Lainoa</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>Desaktibatuta</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>Garbia</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>Hodeiak</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>Ilunabarra</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>Ilunsentia</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>Euria</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>Ekaitza</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
 </root>

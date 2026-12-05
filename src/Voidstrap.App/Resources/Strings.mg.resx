@@ -11150,4 +11150,94 @@ Ohatra:
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>Atsaharo ny compositor rehefa milalao</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Mampandeha ny shader fanodinana farany Vulkan an'ny RiShade, ny vokatry ny halalina ary ny fikirakira mialoha ny lanitra/toetrandro ao amin'ny Mocktail nefa tsy mikitika ny shader an'ny Roblox.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>Shader RiShade (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Fanodinana farany Vulkan, vokatry ny halalina ary fikirakira mialoha ny lanitra/toetrandro ho an'ny Mocktail.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>Tsy tohanan'ny fanitarana RiShade ny Sober. Ovay ho Mocktail ny tontolon'ny mpilalao mba hampiasana ny shader RiShade.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>Lanitra sy toetrandro</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Manolo ny boatin'ny lanitra Roblox sy ny jiro atmosfera.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>Taratry ny zava-drehetra (ampiharo amin'ny tany rehetra ny taratra)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Amboary ny endrikao raha mandeha ny Roblox</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>{0} hanakatonana</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>Hamafiso</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>Fahavelomana</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>Aloka sisiny</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>Famirapiratana</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>Aloka manodidina</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>Taratra</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>Hazavana manerantany</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>Fandrafetana loko</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>Tara-pahazavana</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>Aloka mifanohina</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>Halalin'ny saha</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>Famirapiratry ny family</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>Zavona</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>Maty</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>Mazava</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>Rahona</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>Filentehan'ny masoandro</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>Hariva</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>Orana</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>Tafio-drivotra</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
 </root>

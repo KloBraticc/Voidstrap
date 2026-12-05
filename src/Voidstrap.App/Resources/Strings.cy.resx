@@ -11149,4 +11149,94 @@ Enghraifft:
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>Analluogi'r cyfansoddwr wrth chwarae</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Yn rhedeg arlliwwyr ôl-brosesu Vulkan RiShade, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar Mocktail heb gyffwrdd ag arlliwwyr Roblox.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>Arlliwwyr RiShade (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Ôl-brosesu Vulkan, effeithiau dyfnder a rhagosodiadau awyr/tywydd ar gyfer Mocktail.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>Nid yw estyniad RiShade yn cefnogi Sober. Newidiwch amser rhedeg y chwaraewr i Mocktail i ddefnyddio arlliwwyr RiShade.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>Awyr a thywydd</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Yn disodli blwch awyr Roblox a'r goleuo atmosfferig.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>Adlewyrchu popeth (rhoi adlewyrchiadau ar bob arwyneb)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Addaswch eich golwg tra bo Roblox yn rhedeg</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>{0} i gau</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>Miniogi</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>Bywiogrwydd</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>Fignet</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>Llewyrch</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>Cuddiad amgylchynol</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>Adlewyrchiadau</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>Goleuo byd-eang</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>Mapio tôn</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>Pelydrau golau</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>Cysgodion cyffwrdd</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>Dyfnder maes</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>Fflach lens</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>Niwl</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>I ffwrdd</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>Clir</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>Cymylau</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>Machlud</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>Cyfnos</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>Glaw</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>Storm</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>Gwawl</value>
+  </data>
 </root>

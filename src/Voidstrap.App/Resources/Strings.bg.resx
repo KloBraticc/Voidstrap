@@ -11459,4 +11459,94 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>Деактивирайте композитора по време на игра</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Изпълнява шейдъри за последваща обработка RiShade Vulkan, ефекти на дълбочината и предварителни настройки за небе/време в Mocktail, без да променя шейдърите на Roblox.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>Шейдъри RiShade (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Последваща обработка с Vulkan, ефекти на дълбочината и предварителни настройки за небе/време за Mocktail.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>Sober не се поддържа от разширението RiShade. Превключете средата за изпълнение на играча на Mocktail, за да използвате шейдърите на RiShade.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>Небе и време</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Заменя небесния куб на Roblox и атмосферното осветление.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>Отразявай всичко (прилагай отражения върху всяка повърхност)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Настройвайте облика си, докато Roblox работи</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>{0} за затваряне</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>Изостряне</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>Наситеност</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>Винетка</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>Сияние</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>Околно затъмняване</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>Отражения</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>Глобално осветление</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>Тонално картографиране</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>Божествени лъчи</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>Контактни сенки</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>Дълбочина на рязкост</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>Отблясък от обектива</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>Мъгла</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>Изкл.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>Ясно</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>Облаци</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>Залез</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>Здрач</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>Дъжд</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>Буря</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>Полярно сияние</value>
+  </data>
 </root>

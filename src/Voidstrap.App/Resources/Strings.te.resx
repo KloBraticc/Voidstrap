@@ -11149,4 +11149,94 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>ఆడుతున్నప్పుడు కంపోజిటర్‌ని నిలిపివేయండి</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox షేడర్‌లను తాకకుండా Mocktail‌లో RiShade Vulkan పోస్ట్ ప్రాసెసింగ్ షేడర్‌లు, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లను నడుపుతుంది.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade షేడర్‌లు (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Mocktail కోసం Vulkan పోస్ట్ ప్రాసెసింగ్, లోతు ప్రభావాలు మరియు ఆకాశం/వాతావరణ ప్రీసెట్‌లు.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade ఎక్స్‌టెన్షన్ Sober‌కు మద్దతు ఇవ్వదు. RiShade షేడర్‌లను ఉపయోగించడానికి ప్లేయర్ రన్‌టైమ్‌ను Mocktail‌కు మార్చండి.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ఆకాశం &amp; వాతావరణం</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox స్కైబాక్స్ మరియు వాతావరణ కాంతిని భర్తీ చేస్తుంది.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>అన్నింటినీ ప్రతిబింబించు (ప్రతి ఉపరితలంపై ప్రతిబింబాలు వర్తింపజేయి)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Roblox నడుస్తున్నప్పుడు మీ రూపాన్ని సర్దుబాటు చేయండి</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>మూసివేయడానికి {0}</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>పదును</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>చైతన్యం</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>విగ్నెట్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>బ్లూమ్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>యాంబియంట్ అక్లూజన్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>ప్రతిబింబాలు</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>గ్లోబల్ ఇల్యూమినేషన్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>టోన్ మ్యాపింగ్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>కాంతి కిరణాలు</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>స్పర్శ నీడలు</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>డెప్త్ ఆఫ్ ఫీల్డ్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>లెన్స్ ఫ్లేర్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>పొగమంచు</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>ఆఫ్</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>స్పష్టం</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>మేఘాలు</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>సూర్యాస్తమయం</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>సంధ్య</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>వర్షం</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>తుఫాను</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>ధ్రువ కాంతి</value>
+  </data>
 </root>

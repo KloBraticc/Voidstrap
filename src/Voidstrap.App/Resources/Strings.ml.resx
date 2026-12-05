@@ -11150,4 +11150,94 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>പ്ലേ ചെയ്യുമ്പോൾ കമ്പോസിറ്റർ പ്രവർത്തനരഹിതമാക്കുക</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox ഷേഡറുകളിൽ മാറ്റം വരുത്താതെ Mocktail-ൽ RiShade Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ് ഷേഡറുകൾ, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ എന്നിവ പ്രവർത്തിപ്പിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade ഷേഡറുകൾ (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Mocktail-നായുള്ള Vulkan പോസ്റ്റ് പ്രോസസ്സിംഗ്, ഡെപ്ത് ഇഫക്റ്റുകൾ, ആകാശം/കാലാവസ്ഥ പ്രീസെറ്റുകൾ.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade എക്സ്റ്റൻഷൻ Sober പിന്തുണയ്ക്കുന്നില്ല. RiShade ഷേഡറുകൾ ഉപയോഗിക്കാൻ പ്ലേയർ റൺടൈം Mocktail ആയി മാറ്റുക.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ആകാശവും കാലാവസ്ഥയും</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox സ്കൈബോക്സും അന്തരീക്ഷ പ്രകാശവും മാറ്റിസ്ഥാപിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>എല്ലാം പ്രതിഫലിപ്പിക്കുക (എല്ലാ പ്രതലങ്ങളിലും പ്രതിഫലനം പ്രയോഗിക്കുക)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Roblox പ്രവർത്തിക്കുമ്പോൾ നിങ്ങളുടെ രൂപം ക്രമീകരിക്കുക</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>അടയ്ക്കാൻ {0}</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>മൂർച്ച കൂട്ടുക</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>ചടുലത</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>വിഗ്നെറ്റ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>ബ്ലൂം</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>ആംബിയന്റ് ഒക്ലൂഷൻ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>പ്രതിഫലനങ്ങൾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>ഗ്ലോബൽ ഇല്യൂമിനേഷൻ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>ടോൺ മാപ്പിംഗ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>പ്രകാശരശ്മികൾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>കോൺടാക്റ്റ് നിഴലുകൾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>ഡെപ്ത് ഓഫ് ഫീൽഡ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>ലെൻസ് ഫ്ലെയർ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>മൂടൽമഞ്ഞ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>തെളിഞ്ഞ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>മേഘങ്ങൾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>സൂര്യാസ്തമയം</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>സന്ധ്യ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>മഴ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>കൊടുങ്കാറ്റ്</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>ധ്രുവദീപ്തി</value>
+  </data>
 </root>

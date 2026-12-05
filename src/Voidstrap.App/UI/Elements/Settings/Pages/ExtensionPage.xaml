@@ -137,11 +137,11 @@
                         <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
                       <StackPanel Grid.Column="0">
-                        <TextBlock Style="{StaticResource DetailLabel}" Text="RiShade Shaders (Mocktail)" />
-                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Vulkan post processing, depth effects and sky/weather presets for Mocktail." />
-                        <TextBlock x:Name="RiShadeSoberUnsupported" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="Sober is not supported by the RiShade extension. Switch the player runtime to Mocktail to use RiShade shaders." />
+                        <TextBlock Style="{StaticResource DetailLabel}" Text="{resources:Loc Ui_RiShade_Linux_Shaders_Title}" />
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_RiShade_Linux_Shaders_Description}" />
+                        <TextBlock x:Name="RiShadeSoberUnsupported" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{resources:Loc Ui_RiShade_Linux_SoberUnsupported}" />
                       </StackPanel>
-                      <ui:Button Grid.Column="1" Height="32" VerticalAlignment="Center" Content="Reset all" Click="RiShadeResetAll_Click" />
+                      <ui:Button Grid.Column="1" Height="32" VerticalAlignment="Center" Content="{resources:Loc Ui_OverlayStudio_ResetAll}" Click="RiShadeResetAll_Click" />
                     </Grid>
                     <Grid Margin="0,0,0,12">
                       <Grid.ColumnDefinitions>
@@ -149,12 +149,12 @@
                         <ColumnDefinition Width="180" />
                       </Grid.ColumnDefinitions>
                       <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
-                        <TextBlock Style="{StaticResource DetailLabel}" Margin="0" Text="Sky &amp; Weather" />
-                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Replaces the Roblox skybox and atmospheric lighting." />
+                        <TextBlock Style="{StaticResource DetailLabel}" Margin="0" Text="{resources:Loc Ui_RiShade_Linux_Sky_Title}" />
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_RiShade_Linux_Sky_Description}" />
                       </StackPanel>
                       <ComboBox x:Name="RiShadeSkyPicker" Grid.Column="1" Height="34" VerticalContentAlignment="Center" DisplayMemberPath="Label" SelectionChanged="RiShadeSkyPicker_SelectionChanged" />
                     </Grid>
-                    <CheckBox x:Name="RiShadeReflectEverythingToggle" Margin="0,0,0,12" Content="Reflect everything (apply reflections on every surface)" Click="RiShadeReflectEverything_Click" />
+                    <CheckBox x:Name="RiShadeReflectEverythingToggle" Margin="0,0,0,12" Content="{resources:Loc Ui_RiShade_Linux_ReflectEverything}" Click="RiShadeReflectEverything_Click" />
                     <ItemsControl x:Name="RiShadeShaderSliders">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>

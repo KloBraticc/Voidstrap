@@ -11150,4 +11150,94 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>ਚਲਾਉਣ ਵੇਲੇ ਕੰਪੋਜ਼ਿਟਰ ਨੂੰ ਅਯੋਗ ਕਰੋ</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ Mocktail 'ਤੇ RiShade Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ ਸ਼ੇਡਰ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ ਚਲਾਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade ਸ਼ੇਡਰ (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Mocktail ਲਈ Vulkan ਪੋਸਟ ਪ੍ਰੋਸੈਸਿੰਗ, ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਅਤੇ ਅਸਮਾਨ/ਮੌਸਮ ਪ੍ਰੀਸੈੱਟ।</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade ਐਕਸਟੈਂਸ਼ਨ Sober ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੀ। RiShade ਸ਼ੇਡਰ ਵਰਤਣ ਲਈ ਪਲੇਅਰ ਰਨਟਾਈਮ ਨੂੰ Mocktail 'ਤੇ ਬਦਲੋ।</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ਅਸਮਾਨ ਅਤੇ ਮੌਸਮ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox ਸਕਾਈਬਾਕਸ ਅਤੇ ਵਾਯੂਮੰਡਲੀ ਰੋਸ਼ਨੀ ਨੂੰ ਬਦਲਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>ਸਭ ਕੁਝ ਪ੍ਰਤੀਬਿੰਬਤ ਕਰੋ (ਹਰ ਸਤ੍ਹਾ 'ਤੇ ਪ੍ਰਤੀਬਿੰਬ ਲਾਗੂ ਕਰੋ)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Roblox ਚੱਲਦੇ ਸਮੇਂ ਆਪਣੀ ਦਿੱਖ ਵਿਵਸਥਿਤ ਕਰੋ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>ਬੰਦ ਕਰਨ ਲਈ {0}</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>ਤਿੱਖਾ ਕਰੋ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>ਜੀਵੰਤਤਾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>ਵਿਗਨੈੱਟ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>ਬਲੂਮ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>ਐਂਬੀਐਂਟ ਔਕਲੂਜ਼ਨ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>ਪ੍ਰਤੀਬਿੰਬ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>ਗਲੋਬਲ ਇਲੂਮੀਨੇਸ਼ਨ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>ਟੋਨ ਮੈਪਿੰਗ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>ਰੋਸ਼ਨੀ ਦੀਆਂ ਕਿਰਨਾਂ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>ਸੰਪਰਕ ਪਰਛਾਵੇਂ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>ਡੈਪਥ ਆਫ਼ ਫੀਲਡ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>ਲੈਂਜ਼ ਫਲੇਅਰ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>ਧੁੰਦ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>ਬੰਦ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>ਸਾਫ਼</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>ਬੱਦਲ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>ਸੂਰਜ ਡੁੱਬਣਾ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>ਸ਼ਾਮ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>ਮੀਂਹ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>ਤੂਫ਼ਾਨ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>ਧਰੁਵੀ ਜੋਤ</value>
+  </data>
 </root>

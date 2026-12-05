@@ -11149,4 +11149,94 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>ကစားနေစဉ် တေးစုကို ပိတ်ပါ။</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox shader များကို မထိဘဲ Mocktail တွင် RiShade Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက် shader များ၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များကို လုပ်ဆောင်သည်။</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade Shader များ (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Mocktail အတွက် Vulkan နောက်ဆက်တွဲ လုပ်ဆောင်ချက်၊ အနက်အကျိုးသက်ရောက်မှုများနှင့် ကောင်းကင်/ရာသီဥတု ကြိုတင်သတ်မှတ်ချက်များ။</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade extension သည် Sober ကို မပံ့ပိုးပါ။ RiShade shader များကို အသုံးပြုရန် ကစားသူ runtime ကို Mocktail သို့ ပြောင်းပါ။</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ကောင်းကင်နှင့် ရာသီဥတု</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox ကောင်းကင်သေတ္တာနှင့် လေထုအလင်းကို အစားထိုးသည်။</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>အားလုံးကို ရောင်ပြန်ဟပ်ပါ (မျက်နှာပြင်တိုင်းတွင် ရောင်ပြန်ဟပ်မှု အသုံးပြုပါ)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Roblox လည်ပတ်နေစဉ် သင့်အသွင်ကို ချိန်ညှိပါ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>ပိတ်ရန် {0}</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>ချွန်ထက်စေ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>တောက်ပမှု</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>အနားမှောင်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>ဖြာထွက်အလင်း</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>ပတ်ဝန်းကျင်အရိပ်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>ရောင်ပြန်ဟပ်မှုများ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>ကမ္ဘာလုံးဆိုင်ရာအလင်း</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>အရောင်ချိန်ညှိခြင်း</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>အလင်းတန်းများ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>ထိတွေ့အရိပ်များ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>နယ်ပယ်အနက်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>မှန်ဘီလူးအလင်းပြန်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>မြူ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>ပိတ်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>ကြည်လင်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>တိမ်များ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>နေဝင်ချိန်</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>ညနေစောင်း</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>မိုး</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>မုန်တိုင်း</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>ဝင်ရိုးစွန်းအလင်း</value>
+  </data>
 </root>

@@ -36,17 +36,37 @@ namespace Voidstrap.Integrations.RiShade
 
             """;
 
-        public static readonly (string Key, string Label)[] SkyOptions =
+        public static (string Key, string Label)[] SkyOptions =>
         [
-            ("", "Off"),
-            ("clear", "Clear"),
-            ("clouds", "Clouds"),
-            ("sunset", "Sunset"),
-            ("dusk", "Dusk"),
-            ("rain", "Rain"),
-            ("storm", "Storm"),
-            ("snow", "Snow"),
-            ("aurora", "Aurora"),
+            ("", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Off),
+            ("clear", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Clear),
+            ("clouds", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Clouds),
+            ("sunset", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Sunset),
+            ("dusk", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Dusk),
+            ("rain", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Rain),
+            ("storm", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Storm),
+            ("snow", Voidstrap.Resources.Strings.Ui_Appearance_Snow),
+            ("aurora", Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Aurora),
+        ];
+
+        public static (string Label, string Setting)[] ShaderSliders =>
+        [
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Sharpen, nameof(Models.Persistable.AppSettings.RiShadeSharpen)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Vibrance, nameof(Models.Persistable.AppSettings.RiShadeVibrance)),
+            (Voidstrap.Resources.Strings.Ui_Mods_Contrast, nameof(Models.Persistable.AppSettings.RiShadeContrast)),
+            (Voidstrap.Resources.Strings.Ui_Mods_Warmth, nameof(Models.Persistable.AppSettings.RiShadeWarmth)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Vignette, nameof(Models.Persistable.AppSettings.RiShadeVignette)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Bloom, nameof(Models.Persistable.AppSettings.RiShadeBloom)),
+            (Voidstrap.Resources.Strings.Ui_Mods_MotionBlur, nameof(Models.Persistable.AppSettings.RiShadeMotionBlur)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_AmbientOcclusion, nameof(Models.Persistable.AppSettings.RiShadeAmbientOcclusion)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Reflections, nameof(Models.Persistable.AppSettings.RiShadeReflections)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_GlobalIllumination, nameof(Models.Persistable.AppSettings.RiShadeGlobalIllumination)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_ToneMapping, nameof(Models.Persistable.AppSettings.RiShadeTonemapping)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_GodRays, nameof(Models.Persistable.AppSettings.RiShadeGodrays)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_ContactShadows, nameof(Models.Persistable.AppSettings.RiShadeContactShadows)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_DepthOfField, nameof(Models.Persistable.AppSettings.RiShadeDepthOfField)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_LensFlare, nameof(Models.Persistable.AppSettings.RiShadeLensFlare)),
+            (Voidstrap.Resources.Strings.Ui_RiShade_Linux_Shader_Fog, nameof(Models.Persistable.AppSettings.RiShadeFog)),
         ];
 
         public static string LiveConfigPath => Path.Combine(

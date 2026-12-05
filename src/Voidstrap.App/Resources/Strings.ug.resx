@@ -11149,4 +11149,94 @@ Uptime: {1}
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>ئويناۋاتقاندا كومپوزىتورنى چەكلەڭ</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>Roblox سايىلىغۇچلىرىغا تەگمەي Mocktail دا RiShade Vulkan كېيىنكى بىر تەرەپ قىلىش سايىلىغۇچلىرى، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرىنى ئىجرا قىلىدۇ.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>RiShade سايىلىغۇچلىرى (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>Mocktail ئۈچۈن Vulkan كېيىنكى بىر تەرەپ قىلىش، چوڭقۇرلۇق ئۈنۈملىرى ۋە ئاسمان/ھاۋارايى ئالدىن بەلگىلىمىلىرى.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>RiShade كېڭەيتمىسى Sober نى قوللىمايدۇ. RiShade سايىلىغۇچلىرىنى ئىشلىتىش ئۈچۈن ئويۇنچى ئىجرا مۇھىتىنى Mocktail غا ئالماشتۇرۇڭ.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ئاسمان ۋە ھاۋارايى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>Roblox ئاسمان قۇتىسى ۋە ئاتموسفېرا يورۇتۇشىنى ئالماشتۇرىدۇ.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>ھەممىنى ئەكس ئەتتۈر (ھەر بىر يۈزگە ئەكس ئېتىش قوللان)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>Roblox ئىجرا بولۇۋاتقاندا كۆرۈنۈشىڭىزنى تەڭشەڭ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>تاقاش ئۈچۈن {0}</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>ئۆتكۈرلەشتۈرۈش</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>جانلىقلىق</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>گىرۋەك قاراڭغۇلۇقى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>پارقىراش</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>مۇھىت سايىسى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>ئەكس ئېتىشلەر</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>ئومۇمىي يورۇتۇش</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>رەڭ تونى خەرىتىسى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>نۇر تالالىرى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>ئۇچرىشىش سايىلىرى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>مەيدان چوڭقۇرلۇقى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>لىنزا چاقنىشى</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>تۇمان</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>تاقاق</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>سۈزۈك</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>بۇلۇتلار</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>كۈن پېتىش</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>گۇگۇم</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>يامغۇر</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>بوران</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>قۇتۇپ نۇرى</value>
+  </data>
 </root>

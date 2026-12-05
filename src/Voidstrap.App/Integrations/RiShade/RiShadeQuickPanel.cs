@@ -50,11 +50,11 @@ internal sealed class RiShadeQuickPanel : Window
         StackPanel intro = new() { Margin = new Thickness(0, 0, 0, 8) };
         intro.Children.Add(new TextBlock
         {
-            Text = "Adjust your look while Roblox is running",
+            Text = Voidstrap.Resources.Strings.Ui_RiShade_Linux_Panel_Subtitle,
             Foreground = new SolidColorBrush(Color.FromRgb(175, 175, 182)),
             Margin = new Thickness(0, 0, 0, 8),
         });
-        intro.Children.Add(new TextBlock { Text = "Weather", Margin = new Thickness(0, 0, 0, 4) });
+        intro.Children.Add(new TextBlock { Text = Voidstrap.Resources.Strings.Ui_RiShade_Linux_Sky_Title, Margin = new Thickness(0, 0, 0, 4) });
         ComboBox weather = new() { Height = 32, VerticalContentAlignment = VerticalAlignment.Center };
         foreach ((string key, string label) in LinuxRiShadeShaders.SkyOptions)
             weather.Items.Add(new ComboBoxItem { Content = label, Tag = key });
@@ -80,29 +80,15 @@ internal sealed class RiShadeQuickPanel : Window
             ClipToBounds = true,
         };
         StackPanel controls = new();
-        AddSlider(controls, "Sharpen", "RiShadeSharpen");
-        AddSlider(controls, "Vibrance", "RiShadeVibrance");
-        AddSlider(controls, "Contrast", "RiShadeContrast");
-        AddSlider(controls, "Warmth", "RiShadeWarmth");
-        AddSlider(controls, "Vignette", "RiShadeVignette");
-        AddSlider(controls, "Bloom", "RiShadeBloom");
-        AddSlider(controls, "Motion blur", "RiShadeMotionBlur");
-        AddSlider(controls, "Ambient occlusion", "RiShadeAmbientOcclusion");
-        AddSlider(controls, "Reflections", "RiShadeReflections");
-        AddSlider(controls, "Global illumination", "RiShadeGlobalIllumination");
-        AddSlider(controls, "Tone mapping", "RiShadeTonemapping");
-        AddSlider(controls, "God rays", "RiShadeGodrays");
-        AddSlider(controls, "Contact shadows", "RiShadeContactShadows");
-        AddSlider(controls, "Depth of field", "RiShadeDepthOfField");
-        AddSlider(controls, "Lens flare", "RiShadeLensFlare");
-        AddSlider(controls, "Fog", "RiShadeFog");
+        foreach ((string label, string setting) in LinuxRiShadeShaders.ShaderSliders)
+            AddSlider(controls, label, setting);
         scroll.Content = controls;
         Grid.SetRow(scroll, 2);
         root.Children.Add(scroll);
 
         Button close = new()
         {
-            Content = "Home / Insert to close",
+            Content = string.Format(Voidstrap.Resources.Strings.Ui_RiShade_Linux_Panel_CloseHint, "Home / Insert"),
             Margin = new Thickness(0, 14, 0, 0),
             Padding = new Thickness(12, 8, 12, 8),
             HorizontalAlignment = HorizontalAlignment.Stretch,

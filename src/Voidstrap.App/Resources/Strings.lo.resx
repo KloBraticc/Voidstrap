@@ -11150,4 +11150,94 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Integrations.X11Compositor.DisableWhilePlaying" xml:space="preserve">
     <value>ປິດການໃຊ້ງານຕົວປະກອບໃນຂະນະທີ່ກຳລັງຫຼິ້ນ</value>
   </data>
+  <data name="Ui.RiShade.Linux.Summary" xml:space="preserve">
+    <value>ແລ່ນ shader ປະມວນຜົນຫຼັງ RiShade Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດໃນ Mocktail ໂດຍບໍ່ແຕະຕ້ອງ shader ຂອງ Roblox.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Title" xml:space="preserve">
+    <value>Shader RiShade (Mocktail)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shaders.Description" xml:space="preserve">
+    <value>ການປະມວນຜົນຫຼັງ Vulkan, ເອັບເຟັກຄວາມເລິກ ແລະ ການຕັ້ງຄ່າລ່ວງໜ້າທ້ອງຟ້າ/ສະພາບອາກາດສຳລັບ Mocktail.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.SoberUnsupported" xml:space="preserve">
+    <value>ສ່ວນຂະຫຍາຍ RiShade ບໍ່ຮອງຮັບ Sober. ປ່ຽນສະພາບແວດລ້ອມການແລ່ນຂອງຜູ້ຫຼິ້ນເປັນ Mocktail ເພື່ອໃຊ້ shader RiShade.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Title" xml:space="preserve">
+    <value>ທ້ອງຟ້າ ແລະ ສະພາບອາກາດ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Description" xml:space="preserve">
+    <value>ແທນທີ່ກ່ອງທ້ອງຟ້າ Roblox ແລະ ແສງບັນຍາກາດ.</value>
+  </data>
+  <data name="Ui.RiShade.Linux.ReflectEverything" xml:space="preserve">
+    <value>ສະທ້ອນທຸກຢ່າງ (ໃຊ້ການສະທ້ອນໃນທຸກພື້ນຜິວ)</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.Subtitle" xml:space="preserve">
+    <value>ປັບແຕ່ງລັກສະນະຂອງທ່ານໃນຂະນະທີ່ Roblox ກຳລັງແລ່ນ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Panel.CloseHint" xml:space="preserve">
+    <value>{0} ເພື່ອປິດ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Sharpen" xml:space="preserve">
+    <value>ເພີ່ມຄວາມຄົມ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vibrance" xml:space="preserve">
+    <value>ຄວາມສົດໃສ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Vignette" xml:space="preserve">
+    <value>ຂອບມືດ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
+    <value>ແສງເຫຼື້ອມ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
+    <value>ເງົາແວດລ້ອມ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Reflections" xml:space="preserve">
+    <value>ການສະທ້ອນ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
+    <value>ແສງສະຫວ່າງທົ່ວໄປ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
+    <value>ການປັບໂທນສີ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.GodRays" xml:space="preserve">
+    <value>ລຳແສງ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.ContactShadows" xml:space="preserve">
+    <value>ເງົາສຳຜັດ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.DepthOfField" xml:space="preserve">
+    <value>ຄວາມເລິກຂອງພາບ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.LensFlare" xml:space="preserve">
+    <value>ແສງແຟຣ໌ເລນ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Shader.Fog" xml:space="preserve">
+    <value>ໝອກ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Off" xml:space="preserve">
+    <value>ປິດ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clear" xml:space="preserve">
+    <value>ແຈ່ມໃສ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Clouds" xml:space="preserve">
+    <value>ເມກ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Sunset" xml:space="preserve">
+    <value>ຕາເວັນຕົກ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Dusk" xml:space="preserve">
+    <value>ແລງ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Rain" xml:space="preserve">
+    <value>ຝົນ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Storm" xml:space="preserve">
+    <value>ພາຍຸ</value>
+  </data>
+  <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
+    <value>ແສງເໜືອ</value>
+  </data>
 </root>

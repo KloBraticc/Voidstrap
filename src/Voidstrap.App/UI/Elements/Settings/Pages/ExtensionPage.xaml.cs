@@ -643,6 +643,16 @@ public partial class ExtensionPage : UiPage
         private readonly Func<int> _getter;
         private readonly Action<int> _setter;
 
+        public static RiShadeShaderItem ForSetting(string label, string settingName)
+        {
+            System.Reflection.PropertyInfo property = typeof(Voidstrap.Models.Persistable.AppSettings).GetProperty(settingName)
+                ?? throw new ArgumentException("Unknown RiShade setting " + settingName, nameof(settingName));
+            return new RiShadeShaderItem(
+                label,
+                () => (int)(property.GetValue(App.Settings.Prop) ?? 0),
+                value => property.SetValue(App.Settings.Prop, value));
+        }
+
         public RiShadeShaderItem(string label, Func<int> getter, Action<int> setter)
         {
             Label = label;
@@ -690,25 +700,9 @@ public partial class ExtensionPage : UiPage
                 string.Equals(item.Key, s.RiShadeSky ?? string.Empty, StringComparison.OrdinalIgnoreCase)
             ) ?? skies[0];
             RiShadeReflectEverythingToggle.IsChecked = s.RiShadeReflectEverything;
-            RiShadeShaderSliders.ItemsSource = new List<RiShadeShaderItem>
-            {
-                new("Sharpen", () => s.RiShadeSharpen, v => s.RiShadeSharpen = v),
-                new("Vibrance", () => s.RiShadeVibrance, v => s.RiShadeVibrance = v),
-                new("Contrast", () => s.RiShadeContrast, v => s.RiShadeContrast = v),
-                new("Warmth", () => s.RiShadeWarmth, v => s.RiShadeWarmth = v),
-                new("Vignette", () => s.RiShadeVignette, v => s.RiShadeVignette = v),
-                new("Bloom", () => s.RiShadeBloom, v => s.RiShadeBloom = v),
-                new("Motion Blur", () => s.RiShadeMotionBlur, v => s.RiShadeMotionBlur = v),
-                new("Ambient Occlusion", () => s.RiShadeAmbientOcclusion, v => s.RiShadeAmbientOcclusion = v),
-                new("Reflections", () => s.RiShadeReflections, v => s.RiShadeReflections = v),
-                new("Global Illumination", () => s.RiShadeGlobalIllumination, v => s.RiShadeGlobalIllumination = v),
-                new("Tone Mapping", () => s.RiShadeTonemapping, v => s.RiShadeTonemapping = v),
-                new("God Rays", () => s.RiShadeGodrays, v => s.RiShadeGodrays = v),
-                new("Contact Shadows", () => s.RiShadeContactShadows, v => s.RiShadeContactShadows = v),
-                new("Depth of Field", () => s.RiShadeDepthOfField, v => s.RiShadeDepthOfField = v),
-                new("Lens Flare", () => s.RiShadeLensFlare, v => s.RiShadeLensFlare = v),
-                new("Fog", () => s.RiShadeFog, v => s.RiShadeFog = v),
-            };
+            RiShadeShaderSliders.ItemsSource = Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.ShaderSliders
+                .Select(slider => RiShadeShaderItem.ForSetting(slider.Label, slider.Setting))
+                .ToList();
         }
         finally
         {
