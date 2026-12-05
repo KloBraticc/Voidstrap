@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace Voidstrap.Integrations.RiShade;
 
@@ -31,7 +30,10 @@ internal sealed class RiShadeQuickPanel : Window
         header.Children.Add(closeTop);
         StackPanel title = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         Image logo = new() { Width = 28, Height = 28, Margin = new Thickness(0, 0, 10, 0), Stretch = Stretch.Uniform };
-        logo.Source = new BitmapImage(new Uri("pack://application:,,,/Resources/ReShadeIcon.png", UriKind.Absolute));
+        logo.Source = Voidstrap.Utility.SafeImaging.FromUri(
+            new Uri("pack://application:,,,/Resources/ReShadeIcon.png", UriKind.Absolute),
+            decodeWidth: 56
+        );
         title.Children.Add(logo);
         title.Children.Add(new TextBlock
         {
