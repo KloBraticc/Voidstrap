@@ -40,18 +40,26 @@ public static class McpConnectInfo
         return Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, Voidstrap.Utility.Platform.IsWindows ? "Voidstrap.exe" : "Voidstrap");
     }
 
+    public static (string Command, string[] Args) LaunchCommand()
+    {
+        string? flatpakId = Environment.GetEnvironmentVariable("FLATPAK_ID");
+        if (McpHostFiles.Sandboxed && !string.IsNullOrWhiteSpace(flatpakId))
+            return ("flatpak", ["run", flatpakId, McpStdioServer.CommandArg, McpStdioServer.StdioArg]);
+        return (ExecutablePath(), [McpStdioServer.CommandArg, McpStdioServer.StdioArg]);
+    }
+
+    private static JsonArray LaunchArgs() => new(Array.ConvertAll(LaunchCommand().Args, arg => (JsonNode?)arg));
+
     public static string ConfigJson()
     {
-        string exe = ExecutablePath();
-
         var config = new JsonObject
         {
             ["mcpServers"] = new JsonObject
             {
                 ["voidstrap"] = new JsonObject
                 {
-                    ["command"] = exe,
-                    ["args"] = new JsonArray(McpStdioServer.CommandArg, McpStdioServer.StdioArg),
+                    ["command"] = LaunchCommand().Command,
+                    ["args"] = LaunchArgs(),
                 },
             },
         };
@@ -96,7 +104,7 @@ public static class McpConnectInfo
     {
         try
         {
-            string exe = ExecutablePath();
+            string exe = LaunchCommand().Command;
             WriteStandardMcpServerJson(GetDesktopConfigPath(), exe, includeTypeAndEnv: false);
             WriteStandardMcpServerJson(GetDesktopDotConfigPath(), exe, includeTypeAndEnv: true);
 
@@ -118,10 +126,10 @@ public static class McpConnectInfo
         try
         {
             string tomlPath = GetCliConfigPath();
-            if (!File.Exists(tomlPath))
+            if (!McpHostFiles.Exists(tomlPath))
                 return false;
 
-            string[] lines = File.ReadAllLines(tomlPath);
+            string[] lines = McpHostFiles.ReadText(tomlPath).Replace("\r\n", "\n").Split('\n');
             bool inSection = false;
             foreach (string rawLine in lines)
             {
@@ -153,19 +161,21 @@ public static class McpConnectInfo
             string tomlPath = GetCliConfigPath();
             string? dir = Path.GetDirectoryName(tomlPath);
             if (!string.IsNullOrEmpty(dir))
-                Directory.CreateDirectory(dir);
+                McpHostFiles.CreateDirectory(dir);
 
-            string escapedExe = ExecutablePath().Replace("\\", "\\\\").Replace("\"", "\\\"");
+            static string Toml(string value) => "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+            (string command, string[] launchArgs) = LaunchCommand();
+            string escapedExe = Toml(command)[1..^1];
             string sectionBlock =
-                $"[mcp_servers.voidstrap]{Environment.NewLine}command = \"{escapedExe}\"{Environment.NewLine}args = [\"{McpStdioServer.CommandArg}\", \"{McpStdioServer.StdioArg}\"]";
+                $"[mcp_servers.voidstrap]{Environment.NewLine}command = {Toml(command)}{Environment.NewLine}args = [{string.Join(", ", Array.ConvertAll(launchArgs, Toml))}]";
 
-            if (!File.Exists(tomlPath))
+            if (!McpHostFiles.Exists(tomlPath))
             {
-                File.WriteAllText(tomlPath, sectionBlock + Environment.NewLine, Utf8NoBom);
+                McpHostFiles.WriteSafely(tomlPath, sectionBlock + Environment.NewLine);
                 return true;
             }
 
-            string existing = File.ReadAllText(tomlPath);
+            string existing = McpHostFiles.ReadText(tomlPath);
             if (
                 existing.Contains("command = \"" + escapedExe + "\"", StringComparison.OrdinalIgnoreCase)
                 && existing.Contains("\"" + McpStdioServer.StdioArg + "\"]", StringComparison.Ordinal)
@@ -252,7 +262,7 @@ public static class McpConnectInfo
     {
         try
         {
-            string exe = ExecutablePath();
+            string exe = LaunchCommand().Command;
             string[] paths = GetOpenCodeConfigPaths(existingOnly: true);
             if (paths.Length == 0)
                 paths = GetOpenCodeConfigPaths(existingOnly: false);
@@ -316,7 +326,7 @@ public static class McpConnectInfo
     {
         string appData = Voidstrap.Utility.Platform.IsMacOS
             ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Application Support")
-            : Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            : McpHostFiles.ConfigHome();
         return Path.Combine(appData, DesktopConfigFolderName, DesktopConfigFileName);
     }
 
@@ -355,15 +365,15 @@ public static class McpConnectInfo
     private static string[] GetOpenCodeConfigPaths(bool existingOnly)
     {
         string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        string dir = Path.Combine(profile, ".config", "opencode");
+        string dir = Path.Combine(Voidstrap.Utility.Platform.IsWindows ? Path.Combine(profile, ".config") : McpHostFiles.ConfigHome(), "opencode");
         string jsonc = Path.Combine(dir, "opencode.jsonc");
         string json = Path.Combine(dir, "opencode.json");
 
         if (!existingOnly)
             return new[] { json };
 
-        bool hasJsonc = File.Exists(jsonc);
-        bool hasJson = File.Exists(json);
+        bool hasJsonc = McpHostFiles.Exists(jsonc);
+        bool hasJson = McpHostFiles.Exists(json);
         if (hasJsonc && hasJson)
             return new[] { jsonc, json };
         if (hasJsonc)
@@ -375,10 +385,10 @@ public static class McpConnectInfo
 
     private static bool HasJsonMcpServer(string path, string rootProperty)
     {
-        if (!File.Exists(path))
+        if (!McpHostFiles.Exists(path))
             return false;
 
-        string content = File.ReadAllText(path);
+        string content = McpHostFiles.ReadText(path);
         if (string.IsNullOrWhiteSpace(content))
             return false;
 
@@ -391,10 +401,10 @@ public static class McpConnectInfo
 
     private static bool HasOpenCodeMcpServer(string path)
     {
-        if (!File.Exists(path))
+        if (!McpHostFiles.Exists(path))
             return false;
 
-        string content = File.ReadAllText(path);
+        string content = McpHostFiles.ReadText(path);
         if (string.IsNullOrWhiteSpace(content))
             return false;
 
@@ -409,7 +419,7 @@ public static class McpConnectInfo
     {
         string? dir = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(dir))
-            Directory.CreateDirectory(dir);
+            McpHostFiles.CreateDirectory(dir);
 
         JsonObject root = ReadOrCreateJsonObject(path);
         if (root["mcpServers"] is not JsonObject servers)
@@ -422,7 +432,7 @@ public static class McpConnectInfo
         if (includeTypeAndEnv)
             entry["type"] = "stdio";
         entry["command"] = exe;
-        entry["args"] = new JsonArray(McpStdioServer.CommandArg, McpStdioServer.StdioArg);
+        entry["args"] = LaunchArgs();
         if (includeTypeAndEnv)
             entry["env"] = new JsonObject();
 
@@ -437,7 +447,7 @@ public static class McpConnectInfo
     {
         string? dir = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(dir))
-            Directory.CreateDirectory(dir);
+            McpHostFiles.CreateDirectory(dir);
 
         JsonObject root = ReadOrCreateJsonObject(path);
         if (root["$schema"] == null)
@@ -452,7 +462,7 @@ public static class McpConnectInfo
         var desired = new JsonObject
         {
             ["type"] = "local",
-            ["command"] = new JsonArray(exe, McpStdioServer.CommandArg, McpStdioServer.StdioArg),
+            ["command"] = new JsonArray([(JsonNode?)exe, .. Array.ConvertAll(LaunchCommand().Args, arg => (JsonNode?)arg)]),
             ["enabled"] = true,
         };
 
@@ -465,10 +475,10 @@ public static class McpConnectInfo
 
     private static JsonObject ReadOrCreateJsonObject(string path)
     {
-        if (!File.Exists(path))
+        if (!McpHostFiles.Exists(path))
             return new JsonObject();
 
-        string text = File.ReadAllText(path);
+        string text = McpHostFiles.ReadText(path);
         if (string.IsNullOrWhiteSpace(text))
             return new JsonObject();
 
@@ -484,22 +494,5 @@ public static class McpConnectInfo
         );
     }
 
-    private static void WriteConfigSafely(string path, string text)
-    {
-        string backup = path + ".backup";
-        if (File.Exists(path) && !File.Exists(backup))
-            File.Copy(path, backup);
-
-        string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try
-        {
-            File.WriteAllText(temporary, text, Utf8NoBom);
-            File.Move(temporary, path, overwrite: true);
-        }
-        finally
-        {
-            if (File.Exists(temporary))
-                File.Delete(temporary);
-        }
-    }
+    private static void WriteConfigSafely(string path, string text) => McpHostFiles.WriteSafely(path, text);
 }

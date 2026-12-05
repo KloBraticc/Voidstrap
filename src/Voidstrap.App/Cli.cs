@@ -618,9 +618,9 @@ internal static partial class Cli
             Voidstrap.Integrations.Mcp.McpConnectInfo.RefreshConnectedClients();
             Console.WriteLine(
                 "Voidstrap MCP Command: "
-                    + Voidstrap.Integrations.Mcp.McpConnectInfo.ExecutablePath()
+                    + Voidstrap.Integrations.Mcp.McpConnectInfo.LaunchCommand().Command
                     + " "
-                    + Voidstrap.Integrations.Mcp.McpStdioServer.CommandArg
+                    + string.Join(" ", Voidstrap.Integrations.Mcp.McpConnectInfo.LaunchCommand().Args)
             );
             Console.WriteLine(
                 dLabel + ": " + (Voidstrap.Integrations.Mcp.McpConnectInfo.IsDesktopClientConnected() ? "connected" : "not connected")
