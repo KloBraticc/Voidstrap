@@ -1,3 +1,4 @@
+#include "reshade_parser.hpp"
 #include "effect_reshade.hpp"
 
 #include <cstring>
@@ -242,14 +243,47 @@ namespace vkBasalt
 
                 // Search for texture in discovered paths from shader manager
                 std::string textureName = source->value.string_data;
+                std::replace(textureName.begin(), textureName.end(), '\\', '/');
                 std::string filePath;
                 FILE* file = nullptr;
+
+                // Texture names are written for Windows, so match them without
+                // caring about upper or lower case.
+                auto openIgnoringCase = [](const std::string& directory, const std::string& relative) -> FILE* {
+                    std::filesystem::path resolved = directory;
+                    std::error_code ec;
+                    for (const auto& part : std::filesystem::path(relative))
+                    {
+                        std::filesystem::path next = resolved / part;
+                        if (!std::filesystem::exists(next, ec))
+                        {
+                            std::string wanted = part.string();
+                            std::transform(wanted.begin(), wanted.end(), wanted.begin(), ::tolower);
+                            bool found = false;
+                            for (std::filesystem::directory_iterator it(resolved, ec), end; !ec && it != end; it.increment(ec))
+                            {
+                                std::string candidate = it->path().filename().string();
+                                std::transform(candidate.begin(), candidate.end(), candidate.begin(), ::tolower);
+                                if (candidate == wanted)
+                                {
+                                    next = it->path();
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            if (!found)
+                                return nullptr;
+                        }
+                        resolved = next;
+                    }
+                    return fopen(resolved.c_str(), "rb");
+                };
 
                 ShaderManagerConfig shaderMgrConfig = ConfigSerializer::loadShaderManagerConfig();
                 for (const auto& texPath : shaderMgrConfig.discoveredTexturePaths)
                 {
                     filePath = texPath + "/" + textureName;
-                    file = fopen(filePath.c_str(), "rb");
+                    file = openIgnoringCase(texPath, textureName);
                     if (file != nullptr)
                         break;
                 }
@@ -319,7 +353,7 @@ namespace vkBasalt
 
         for (size_t i = 0; i < module.samplers.size(); i++)
         {
-            reshadefx::sampler_info info = module.samplers[i];
+            reshadefx::sampler info = module.samplers[i];
 
             VkSampler sampler = createReshadeSampler(pLogicalDevice, info);
 
@@ -451,14 +485,15 @@ namespace vkBasalt
                 attachmentReferences.push_back(attachmentReference);
 
                 VkPipelineColorBlendAttachmentState colorBlendAttachment;
-                colorBlendAttachment.blendEnable         = pass.blend_enable;
-                colorBlendAttachment.srcColorBlendFactor = convertReshadeBlendFactor(pass.src_blend);
-                colorBlendAttachment.dstColorBlendFactor = convertReshadeBlendFactor(pass.dest_blend);
-                colorBlendAttachment.colorBlendOp        = convertReshadeBlendOp(pass.blend_op);
-                colorBlendAttachment.srcAlphaBlendFactor = convertReshadeBlendFactor(pass.src_blend_alpha);
-                colorBlendAttachment.dstAlphaBlendFactor = convertReshadeBlendFactor(pass.dest_blend_alpha);
-                colorBlendAttachment.alphaBlendOp        = convertReshadeBlendOp(pass.blend_op_alpha);
-                colorBlendAttachment.colorWriteMask      = pass.color_write_mask;
+                const size_t rt = std::min<size_t>(i, 7);
+                colorBlendAttachment.blendEnable         = pass.blend_enable[rt];
+                colorBlendAttachment.srcColorBlendFactor = convertReshadeBlendFactor(pass.source_color_blend_factor[rt]);
+                colorBlendAttachment.dstColorBlendFactor = convertReshadeBlendFactor(pass.dest_color_blend_factor[rt]);
+                colorBlendAttachment.colorBlendOp        = convertReshadeBlendOp(pass.color_blend_op[rt]);
+                colorBlendAttachment.srcAlphaBlendFactor = convertReshadeBlendFactor(pass.source_alpha_blend_factor[rt]);
+                colorBlendAttachment.dstAlphaBlendFactor = convertReshadeBlendFactor(pass.dest_alpha_blend_factor[rt]);
+                colorBlendAttachment.alphaBlendOp        = convertReshadeBlendOp(pass.alpha_blend_op[rt]);
+                colorBlendAttachment.colorWriteMask      = pass.render_target_write_mask[rt];
 
                 attachmentBlendStates.push_back(colorBlendAttachment);
 
@@ -724,7 +759,7 @@ namespace vkBasalt
             shaderStageCreateInfoVert.pNext               = nullptr;
             shaderStageCreateInfoVert.flags               = 0;
             shaderStageCreateInfoVert.stage               = VK_SHADER_STAGE_VERTEX_BIT;
-            shaderStageCreateInfoVert.module              = shaderModule;
+            shaderStageCreateInfoVert.module              = shaderModules[pass.vs_entry_point];
             shaderStageCreateInfoVert.pName               = pass.vs_entry_point.c_str();
             shaderStageCreateInfoVert.pSpecializationInfo = (specMapEntrys.size() > 0) ? &specializationInfo : nullptr;
 
@@ -733,7 +768,7 @@ namespace vkBasalt
             shaderStageCreateInfoFrag.pNext               = nullptr;
             shaderStageCreateInfoFrag.flags               = 0;
             shaderStageCreateInfoFrag.stage               = VK_SHADER_STAGE_FRAGMENT_BIT;
-            shaderStageCreateInfoFrag.module              = shaderModule;
+            shaderStageCreateInfoFrag.module              = shaderModules[pass.ps_entry_point];
             shaderStageCreateInfoFrag.pName               = pass.ps_entry_point.c_str();
             shaderStageCreateInfoFrag.pSpecializationInfo = (specMapEntrys.size() > 0) ? &specializationInfo : nullptr;
 
@@ -831,9 +866,9 @@ namespace vkBasalt
             depthStencilStateCreateInfo.depthCompareOp        = VK_COMPARE_OP_ALWAYS;
             depthStencilStateCreateInfo.depthBoundsTestEnable = VK_FALSE;
             depthStencilStateCreateInfo.stencilTestEnable     = pass.stencil_enable;
-            depthStencilStateCreateInfo.front.failOp          = convertReshadeStencilOp(pass.stencil_op_fail);
-            depthStencilStateCreateInfo.front.passOp          = convertReshadeStencilOp(pass.stencil_op_pass);
-            depthStencilStateCreateInfo.front.depthFailOp     = convertReshadeStencilOp(pass.stencil_op_depth_fail);
+            depthStencilStateCreateInfo.front.failOp          = convertReshadeStencilOp(pass.stencil_fail_op);
+            depthStencilStateCreateInfo.front.passOp          = convertReshadeStencilOp(pass.stencil_pass_op);
+            depthStencilStateCreateInfo.front.depthFailOp     = convertReshadeStencilOp(pass.stencil_depth_fail_op);
             depthStencilStateCreateInfo.front.compareOp       = convertReshadeCompareOp(pass.stencil_comparison_func);
             depthStencilStateCreateInfo.front.compareMask     = pass.stencil_read_mask;
             depthStencilStateCreateInfo.front.writeMask       = pass.stencil_write_mask;
@@ -904,7 +939,7 @@ namespace vkBasalt
 
         for (size_t i = 0; i < module.samplers.size(); i++)
         {
-            reshadefx::sampler_info info = module.samplers[i];
+            reshadefx::sampler info = module.samplers[i];
             for (auto& name : depthTextureNames)
             {
                 if (info.texture_name == name)
@@ -1269,7 +1304,9 @@ namespace vkBasalt
         pLogicalDevice->vkd.DestroyDescriptorSetLayout(pLogicalDevice->device, imageSamplerDescriptorSetLayout, nullptr);
         pLogicalDevice->vkd.DestroyDescriptorSetLayout(pLogicalDevice->device, uniformDescriptorSetLayout, nullptr);
 
-        pLogicalDevice->vkd.DestroyShaderModule(pLogicalDevice->device, shaderModule, nullptr);
+        for (auto& [entryPoint, shaderModule] : shaderModules)
+            pLogicalDevice->vkd.DestroyShaderModule(pLogicalDevice->device, shaderModule, nullptr);
+        shaderModules.clear();
 
         pLogicalDevice->vkd.DestroyDescriptorPool(pLogicalDevice->device, descriptorPool, nullptr);
         for (auto& imageView : outputImageViewsSRGB)
@@ -1368,16 +1405,8 @@ namespace vkBasalt
         std::string tempFile2 = "/tmp/vkBasalt.spv";
 
         reshadefx::preprocessor preprocessor;
-        preprocessor.add_macro_definition("__RESHADE__", std::to_string(INT_MAX));
-        preprocessor.add_macro_definition("__RESHADE_PERFORMANCE_MODE__", "1");
-        preprocessor.add_macro_definition("__RENDERER__", "0x20000");
-        // TODO add more macros
-
-        preprocessor.add_macro_definition("BUFFER_WIDTH", std::to_string(imageExtent.width));
-        preprocessor.add_macro_definition("BUFFER_HEIGHT", std::to_string(imageExtent.height));
-        preprocessor.add_macro_definition("BUFFER_RCP_WIDTH", "(1.0 / BUFFER_WIDTH)");
-        preprocessor.add_macro_definition("BUFFER_RCP_HEIGHT", "(1.0 / BUFFER_HEIGHT)");
-        preprocessor.add_macro_definition("BUFFER_COLOR_DEPTH", (inputOutputFormatUNORM == VK_FORMAT_A2R10G10B10_UNORM_PACK32) ? "10" : "8");
+        addReshadeMacros(preprocessor, imageExtent.width, imageExtent.height,
+                         (inputOutputFormatUNORM == VK_FORMAT_A2R10G10B10_UNORM_PACK32) ? 10 : 8);
 
         // Add custom preprocessor definitions (user-configurable macros)
         for (const auto& def : customPreprocessorDefs)
@@ -1390,6 +1419,7 @@ namespace vkBasalt
         ShaderManagerConfig shaderMgrConfig = ConfigSerializer::loadShaderManagerConfig();
         for (const auto& path : shaderMgrConfig.discoveredShaderPaths)
             preprocessor.add_include_path(path);
+        addReshadeCompatibilityMacros(preprocessor);
 
         // Use provided effectPath, or try to find it in discovered shader paths
         std::string shaderPath = this->effectPath;
@@ -1432,25 +1462,44 @@ namespace vkBasalt
         }
 
         std::unique_ptr<reshadefx::codegen> codegen(reshadefx::create_codegen_spirv(
-            true /* vulkan semantics */, true /* debug info */, true /* uniforms to spec constants */, true /*flip vertex shader*/));
-        parser.parse(std::move(preprocessor.output()), codegen.get());
+            true /* vulkan semantics */, true /* debug info */, true /* uniforms to spec constants */, false /* 16 bit types */, true /*flip vertex shader*/));
+        bool parsed = parser.parse(std::move(preprocessor.output()), codegen.get());
 
         errors = parser.errors();
         if (errors != "")
         {
             Logger::err(errors);
         }
-        codegen->write_result(module);
+        if (!parsed)
+            throw std::runtime_error("the effect failed to compile: " + errors);
+        module = codegen->module();
+        std::string unsupported = unsupportedFeature(module);
+        if (!unsupported.empty())
+            throw std::runtime_error(unsupported);
 
-        VkShaderModuleCreateInfo shaderCreateInfo;
-        shaderCreateInfo.sType    = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-        shaderCreateInfo.pNext    = nullptr;
-        shaderCreateInfo.flags    = 0;
-        shaderCreateInfo.codeSize = module.spirv.size() * sizeof(uint32_t);
-        shaderCreateInfo.pCode    = module.spirv.data();
+        // ReShade's compiler emits SPIR-V per entry point, so every vertex and
+        // pixel shader gets its own module.
+        for (const auto& [entryPoint, shaderType] : module.entry_points)
+        {
+            std::string code, unused1, unused2;
+            if (!codegen->assemble_code_for_entry_point(entryPoint, code, unused1, unused2) || code.size() < sizeof(uint32_t))
+                throw std::runtime_error("could not generate SPIR-V for " + entryPoint);
+            std::vector<uint32_t> words(code.size() / sizeof(uint32_t));
+            std::memcpy(words.data(), code.data(), words.size() * sizeof(uint32_t));
 
-        VkResult result = pLogicalDevice->vkd.CreateShaderModule(pLogicalDevice->device, &shaderCreateInfo, nullptr, &shaderModule);
-        ASSERT_VULKAN(result);
+            VkShaderModuleCreateInfo shaderCreateInfo;
+            shaderCreateInfo.sType    = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
+            shaderCreateInfo.pNext    = nullptr;
+            shaderCreateInfo.flags    = 0;
+            shaderCreateInfo.codeSize = words.size() * sizeof(uint32_t);
+            shaderCreateInfo.pCode    = words.data();
+
+            VkShaderModule shaderModule = VK_NULL_HANDLE;
+            VkResult result = pLogicalDevice->vkd.CreateShaderModule(pLogicalDevice->device, &shaderCreateInfo, nullptr, &shaderModule);
+            if (result != VK_SUCCESS)
+                throw std::runtime_error("could not create the shader module for " + entryPoint);
+            shaderModules[entryPoint] = shaderModule;
+        }
 
         Logger::debug("created reshade shaderModule");
     }
@@ -1471,69 +1520,75 @@ namespace vkBasalt
             case reshadefx::texture_format::rgba16f: return VK_FORMAT_R16G16B16A16_SFLOAT;
             case reshadefx::texture_format::rgba32f: return VK_FORMAT_R32G32B32A32_SFLOAT;
             case reshadefx::texture_format::rgb10a2: return VK_FORMAT_A2R10G10B10_UNORM_PACK32;
+            case reshadefx::texture_format::r16: return VK_FORMAT_R16_UNORM;
+            case reshadefx::texture_format::r32u: return VK_FORMAT_R32_UINT;
+            case reshadefx::texture_format::r32i: return VK_FORMAT_R32_SINT;
+            case reshadefx::texture_format::rgba32u: return VK_FORMAT_R32G32B32A32_UINT;
+            case reshadefx::texture_format::rgba32i: return VK_FORMAT_R32G32B32A32_SINT;
+            case reshadefx::texture_format::rg11b10f: return VK_FORMAT_B10G11R11_UFLOAT_PACK32;
             default: return VK_FORMAT_UNDEFINED;
         }
     }
 
-    VkCompareOp ReshadeEffect::convertReshadeCompareOp(reshadefx::pass_stencil_func compareOp)
+    VkCompareOp ReshadeEffect::convertReshadeCompareOp(reshadefx::stencil_func compareOp)
     {
         switch (compareOp)
         {
-            case reshadefx::pass_stencil_func::never: return VK_COMPARE_OP_NEVER;
-            case reshadefx::pass_stencil_func::less: return VK_COMPARE_OP_LESS;
-            case reshadefx::pass_stencil_func::equal: return VK_COMPARE_OP_EQUAL;
-            case reshadefx::pass_stencil_func::less_equal: return VK_COMPARE_OP_LESS_OR_EQUAL;
-            case reshadefx::pass_stencil_func::greater: return VK_COMPARE_OP_GREATER;
-            case reshadefx::pass_stencil_func::not_equal: return VK_COMPARE_OP_NOT_EQUAL;
-            case reshadefx::pass_stencil_func::greater_equal: return VK_COMPARE_OP_GREATER_OR_EQUAL;
-            case reshadefx::pass_stencil_func::always: return VK_COMPARE_OP_ALWAYS;
+            case reshadefx::stencil_func::never: return VK_COMPARE_OP_NEVER;
+            case reshadefx::stencil_func::less: return VK_COMPARE_OP_LESS;
+            case reshadefx::stencil_func::equal: return VK_COMPARE_OP_EQUAL;
+            case reshadefx::stencil_func::less_equal: return VK_COMPARE_OP_LESS_OR_EQUAL;
+            case reshadefx::stencil_func::greater: return VK_COMPARE_OP_GREATER;
+            case reshadefx::stencil_func::not_equal: return VK_COMPARE_OP_NOT_EQUAL;
+            case reshadefx::stencil_func::greater_equal: return VK_COMPARE_OP_GREATER_OR_EQUAL;
+            case reshadefx::stencil_func::always: return VK_COMPARE_OP_ALWAYS;
             default: return VK_COMPARE_OP_ALWAYS;
         }
     }
 
-    VkStencilOp ReshadeEffect::convertReshadeStencilOp(reshadefx::pass_stencil_op stencilOp)
+    VkStencilOp ReshadeEffect::convertReshadeStencilOp(reshadefx::stencil_op stencilOp)
     {
         switch (stencilOp)
         {
-            case reshadefx::pass_stencil_op::zero: return VK_STENCIL_OP_ZERO;
-            case reshadefx::pass_stencil_op::keep: return VK_STENCIL_OP_KEEP;
-            case reshadefx::pass_stencil_op::replace: return VK_STENCIL_OP_REPLACE;
-            case reshadefx::pass_stencil_op::incr_sat: return VK_STENCIL_OP_INCREMENT_AND_CLAMP;
-            case reshadefx::pass_stencil_op::decr_sat: return VK_STENCIL_OP_DECREMENT_AND_CLAMP;
-            case reshadefx::pass_stencil_op::invert: return VK_STENCIL_OP_INVERT;
-            case reshadefx::pass_stencil_op::incr: return VK_STENCIL_OP_INCREMENT_AND_WRAP;
-            case reshadefx::pass_stencil_op::decr: return VK_STENCIL_OP_DECREMENT_AND_WRAP;
+            case reshadefx::stencil_op::zero: return VK_STENCIL_OP_ZERO;
+            case reshadefx::stencil_op::keep: return VK_STENCIL_OP_KEEP;
+            case reshadefx::stencil_op::replace: return VK_STENCIL_OP_REPLACE;
+            case reshadefx::stencil_op::increment_saturate: return VK_STENCIL_OP_INCREMENT_AND_CLAMP;
+            case reshadefx::stencil_op::decrement_saturate: return VK_STENCIL_OP_DECREMENT_AND_CLAMP;
+            case reshadefx::stencil_op::invert: return VK_STENCIL_OP_INVERT;
+            case reshadefx::stencil_op::increment: return VK_STENCIL_OP_INCREMENT_AND_WRAP;
+            case reshadefx::stencil_op::decrement: return VK_STENCIL_OP_DECREMENT_AND_WRAP;
             default: return VK_STENCIL_OP_KEEP;
         }
     }
 
-    VkBlendOp ReshadeEffect::convertReshadeBlendOp(reshadefx::pass_blend_op blendOp)
+    VkBlendOp ReshadeEffect::convertReshadeBlendOp(reshadefx::blend_op blendOp)
     {
         switch (blendOp)
         {
-            case reshadefx::pass_blend_op::add: return VK_BLEND_OP_ADD;
-            case reshadefx::pass_blend_op::subtract: return VK_BLEND_OP_SUBTRACT;
-            case reshadefx::pass_blend_op::rev_subtract: return VK_BLEND_OP_REVERSE_SUBTRACT;
-            case reshadefx::pass_blend_op::min: return VK_BLEND_OP_MIN;
-            case reshadefx::pass_blend_op::max: return VK_BLEND_OP_MAX;
+            case reshadefx::blend_op::add: return VK_BLEND_OP_ADD;
+            case reshadefx::blend_op::subtract: return VK_BLEND_OP_SUBTRACT;
+            case reshadefx::blend_op::reverse_subtract: return VK_BLEND_OP_REVERSE_SUBTRACT;
+            case reshadefx::blend_op::min: return VK_BLEND_OP_MIN;
+            case reshadefx::blend_op::max: return VK_BLEND_OP_MAX;
             default: return VK_BLEND_OP_ADD;
         }
     }
 
-    VkBlendFactor ReshadeEffect::convertReshadeBlendFactor(reshadefx::pass_blend_func blendFactor)
+    VkBlendFactor ReshadeEffect::convertReshadeBlendFactor(reshadefx::blend_factor blendFactor)
     {
         switch (blendFactor)
         {
-            case reshadefx::pass_blend_func::zero: return VK_BLEND_FACTOR_ZERO;
-            case reshadefx::pass_blend_func::one: return VK_BLEND_FACTOR_ONE;
-            case reshadefx::pass_blend_func::src_color: return VK_BLEND_FACTOR_SRC_COLOR;
-            case reshadefx::pass_blend_func::src_alpha: return VK_BLEND_FACTOR_SRC_ALPHA;
-            case reshadefx::pass_blend_func::inv_src_color: return VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR;
-            case reshadefx::pass_blend_func::inv_src_alpha: return VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
-            case reshadefx::pass_blend_func::dst_alpha: return VK_BLEND_FACTOR_DST_ALPHA;
-            case reshadefx::pass_blend_func::inv_dst_alpha: return VK_BLEND_FACTOR_ONE_MINUS_DST_ALPHA;
-            case reshadefx::pass_blend_func::dst_color: return VK_BLEND_FACTOR_DST_COLOR;
-            case reshadefx::pass_blend_func::inv_dst_color: return VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR;
+            case reshadefx::blend_factor::zero: return VK_BLEND_FACTOR_ZERO;
+            case reshadefx::blend_factor::one: return VK_BLEND_FACTOR_ONE;
+            case reshadefx::blend_factor::source_color: return VK_BLEND_FACTOR_SRC_COLOR;
+            case reshadefx::blend_factor::source_alpha: return VK_BLEND_FACTOR_SRC_ALPHA;
+            case reshadefx::blend_factor::one_minus_source_color: return VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR;
+            case reshadefx::blend_factor::one_minus_source_alpha: return VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+            case reshadefx::blend_factor::dest_alpha: return VK_BLEND_FACTOR_DST_ALPHA;
+            case reshadefx::blend_factor::one_minus_dest_alpha: return VK_BLEND_FACTOR_ONE_MINUS_DST_ALPHA;
+            case reshadefx::blend_factor::dest_color: return VK_BLEND_FACTOR_DST_COLOR;
+            case reshadefx::blend_factor::one_minus_dest_color: return VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR;
             default: return VK_BLEND_FACTOR_ZERO;
         }
     }

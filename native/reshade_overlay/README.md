@@ -13,6 +13,17 @@ Voidstrap changes:
 - `VOIDSTRAP_RESHADE_DIR` adds Voidstrap's shader pack to the shader search paths.
 - Home opens the menu, Scroll Lock toggles effects, depth capture is on by default.
 - A missing or broken texture is replaced by a blank one instead of crashing.
+- The FX compiler in `src/reshade` is ReShade's own (crosire/reshade `e613e4d`,
+  6.8), with two Voidstrap patches: Windows style include paths (backslashes,
+  wrong case) resolve on Linux, and SPIR-V keeps module wide sampler bindings.
+  Effects get the same built-in macros as ReShade 6.8. Effects that need
+  compute shaders are reported as unsupported instead of loading.
+- Depth: the layer picks the depth buffer that matches the screen (Roblox
+  creates several), keeps render passes from discarding it, and copies it
+  into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth
+  and flips it upright (`VOIDSTRAP_RESHADE_DEPTH_FLIP=0` turns the flip off).
+- `VOIDSTRAP_RESHADE_DUMP_DIR`: creating a `request` file in that folder writes
+  the next frame before and after effects, and the depth the effects read.
 
 `generated/` holds the compiled built-in shaders, so the build needs no
 glslang. Build with `build/Packaging/build-reshade-overlay.sh`.

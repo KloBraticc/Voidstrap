@@ -17,6 +17,14 @@ namespace vkBasalt
 #include "dls.frag.h"
     };
 
+    const std::vector<uint32_t> depth_resolve_ms_frag = {
+#include "depth_resolve_ms.frag.h"
+    };
+
+    const std::vector<uint32_t> depth_resolve_ss_frag = {
+#include "depth_resolve_ss.frag.h"
+    };
+
     const std::vector<uint32_t> full_screen_triangle_vert = {
 #include "full_screen_triangle.vert.h"
     };

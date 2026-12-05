@@ -42,8 +42,8 @@ CXXFLAGS="-std=c++20 -fvisibility-inlines-hidden -Wno-unknown-pragmas $COMMON $I
 CFLAGS="-std=c11 $COMMON $INCLUDES"
 
 CPP_FILES=(
-  reshade/effect_codegen_spirv.cpp reshade/effect_expression.cpp reshade/effect_lexer.cpp
-  reshade/effect_parser.cpp reshade/effect_preprocessor.cpp reshade/effect_symbol_table.cpp
+  reshade/effect_codegen_spirv.cpp reshade/effect_expression.cpp reshade/effect_lexer.cpp reshade/effect_parser_exp.cpp reshade/effect_parser_stmt.cpp
+  reshade/effect_preprocessor.cpp reshade/effect_symbol_table.cpp
   imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp imgui/imgui_widgets.cpp imgui/backends/imgui_impl_vulkan.cpp
   overlay/imgui_overlay.cpp overlay/view_add_effects.cpp overlay/view_configs.cpp overlay/view_debug.cpp
   overlay/view_diagnostics.cpp overlay/view_settings.cpp overlay/view_shader_manager.cpp overlay/view_shader_test.cpp
@@ -57,7 +57,7 @@ CPP_FILES=(
   effects/builtin/effect_lut.cpp effects/builtin/effect_smaa.cpp reshade_parser.cpp fake_swapchain.cpp format.cpp
   framebuffer.cpp graphics_pipeline.cpp image.cpp image_view.cpp keyboard_input.cpp logger.cpp logical_swapchain.cpp
   lut_cube.cpp memory.cpp renderpass.cpp reshade_uniforms.cpp sampler.cpp shader.cpp util.cpp vkdispatch.cpp
-  keyboard_input_x11.cpp mouse_input.cpp input_blocker.cpp
+  keyboard_input_x11.cpp mouse_input.cpp input_blocker.cpp debug_dump.cpp depth_resolve.cpp
 )
 C_FILES=(stb_image.c stb_image_resize.c)
 

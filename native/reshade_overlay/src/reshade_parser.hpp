@@ -8,10 +8,16 @@
 #include "effects/effect_config.hpp"
 #include "effects/params/effect_param.hpp"
 #include "config.hpp"
+#include "reshade/effect_preprocessor.hpp"
+#include "reshade/effect_module.hpp"
 
 namespace vkBasalt
 {
     // Result of testing a shader for compilation errors
+    void addReshadeMacros(reshadefx::preprocessor& pp, uint32_t width, uint32_t height, int colorBits);
+    void addReshadeCompatibilityMacros(reshadefx::preprocessor& pp);
+    std::string unsupportedFeature(const reshadefx::effect_module& module);
+
     struct ShaderTestResult
     {
         std::string effectName;     // Effect name (filename without extension)

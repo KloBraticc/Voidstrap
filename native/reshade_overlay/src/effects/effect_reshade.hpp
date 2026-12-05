@@ -1,5 +1,6 @@
 #ifndef EFFECT_RESHADE_HPP_INCLUDED
 #define EFFECT_RESHADE_HPP_INCLUDED
+#include <map>
 #include <vector>
 #include <fstream>
 #include <string>
@@ -70,7 +71,7 @@ namespace vkBasalt
 
         VkDescriptorSetLayout                 uniformDescriptorSetLayout;
         VkDescriptorSetLayout                 imageSamplerDescriptorSetLayout;
-        VkShaderModule                        shaderModule;
+        std::map<std::string, VkShaderModule> shaderModules; // One module per entry point
         VkDescriptorPool                      descriptorPool;
         std::vector<VkRenderPass>             renderPasses;
         std::vector<std::vector<std::string>> renderTargets;
@@ -84,7 +85,7 @@ namespace vkBasalt
         std::string                           effectName;
         std::string                           effectPath;  // Path to .fx file (may differ from effectName)
         std::vector<PreprocessorDefinition>   customPreprocessorDefs;  // User-defined macros
-        reshadefx::module                     module;
+        reshadefx::effect_module                     module;
         std::vector<VkDeviceMemory>           textureMemory;
 
         VkFormat    inputOutputFormatUNORM;
@@ -107,10 +108,10 @@ namespace vkBasalt
 
         void          createReshadeModule();
         VkFormat      convertReshadeFormat(reshadefx::texture_format texFormat);
-        VkCompareOp   convertReshadeCompareOp(reshadefx::pass_stencil_func compareOp);
-        VkStencilOp   convertReshadeStencilOp(reshadefx::pass_stencil_op stencilOp);
-        VkBlendOp     convertReshadeBlendOp(reshadefx::pass_blend_op blendOp);
-        VkBlendFactor convertReshadeBlendFactor(reshadefx::pass_blend_func blendFactor);
+        VkCompareOp   convertReshadeCompareOp(reshadefx::stencil_func compareOp);
+        VkStencilOp   convertReshadeStencilOp(reshadefx::stencil_op stencilOp);
+        VkBlendOp     convertReshadeBlendOp(reshadefx::blend_op blendOp);
+        VkBlendFactor convertReshadeBlendFactor(reshadefx::blend_factor blendFactor);
     };
 } // namespace vkBasalt
 

@@ -23,6 +23,7 @@
     FORVKFUNC(CmdBlitImage) \
     FORVKFUNC(CmdCopyBufferToImage) \
     FORVKFUNC(CmdCopyImage) \
+    FORVKFUNC(CmdCopyImageToBuffer) \
     FORVKFUNC(CmdDraw) \
     FORVKFUNC(CmdDrawIndexed) \
     FORVKFUNC(CmdEndRenderPass) \
@@ -41,6 +42,10 @@
     FORVKFUNC(CreateImageView) \
     FORVKFUNC(CreatePipelineLayout) \
     FORVKFUNC(CreateRenderPass) \
+    FORVKFUNC(CreateRenderPass2) \
+    FORVKFUNC(CreateRenderPass2KHR) \
+    FORVKFUNC(CmdBeginRendering) \
+    FORVKFUNC(CmdBeginRenderingKHR) \
     FORVKFUNC(CreateSampler) \
     FORVKFUNC(CreateSemaphore) \
     FORVKFUNC(CreateShaderModule) \
@@ -76,6 +81,7 @@
     FORVKFUNC(QueuePresentKHR) \
     FORVKFUNC(QueueSubmit) \
     FORVKFUNC(QueueWaitIdle) \
+    FORVKFUNC(DeviceWaitIdle) \
     FORVKFUNC(ResetCommandPool) \
     FORVKFUNC(ResetFences) \
     FORVKFUNC(UnmapMemory) \

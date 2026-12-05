@@ -1,3 +1,4 @@
+#include "depth_resolve.hpp"
 #include "command_buffer.hpp"
 
 #include "format.hpp"
@@ -31,7 +32,9 @@ namespace vkBasalt
                              VkImage                                        depthImage,
                              VkImageView                                    depthImageView,
                              VkFormat                                       depthFormat,
-                             std::vector<VkCommandBuffer>                   commandBuffers)
+                             std::vector<VkCommandBuffer>                   commandBuffers,
+                             DepthResolver*                                 depthResolver,
+                             VkImageLayout                                  depthLayout)
     {
         VkCommandBufferBeginInfo beginInfo = {};
 
@@ -42,7 +45,7 @@ namespace vkBasalt
 
         for (auto& effect : effects)
         {
-            effect->useDepthImage(depthImageView);
+            effect->useDepthImage(depthResolver ? depthResolver->resolvedView() : depthImageView);
         }
 
         for (uint32_t i = 0; i < commandBuffers.size(); i++)
@@ -55,9 +58,9 @@ namespace vkBasalt
             memoryBarrier.sType               = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
             memoryBarrier.pNext               = nullptr;
             memoryBarrier.image               = depthImage;
-            memoryBarrier.oldLayout           = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
+            memoryBarrier.oldLayout           = depthLayout;
             memoryBarrier.newLayout           = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-            memoryBarrier.srcAccessMask       = 0;
+            memoryBarrier.srcAccessMask       = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
             memoryBarrier.dstAccessMask       = VK_ACCESS_SHADER_READ_BIT;
             memoryBarrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
             memoryBarrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
@@ -82,6 +85,9 @@ namespace vkBasalt
                                                        &memoryBarrier);
             }
 
+            if (depthImageView && depthResolver)
+                depthResolver->record(commandBuffers[i]);
+
             for (uint32_t j = 0; j < effects.size(); j++)
             {
                 Logger::debug("before applying effect " + convertToString(effects[j]));
@@ -89,7 +95,7 @@ namespace vkBasalt
             }
 
             memoryBarrier.oldLayout     = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-            memoryBarrier.newLayout     = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
+            memoryBarrier.newLayout     = depthLayout;
             memoryBarrier.dstAccessMask = 0;
             if (depthImageView)
             {

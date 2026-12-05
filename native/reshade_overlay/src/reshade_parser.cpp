@@ -71,19 +71,13 @@ namespace vkBasalt
 
         void setupPreprocessor(reshadefx::preprocessor& pp)
         {
-            pp.add_macro_definition("__RESHADE__", std::to_string(INT_MAX));
-            pp.add_macro_definition("__RESHADE_PERFORMANCE_MODE__", "1");
-            pp.add_macro_definition("__RENDERER__", "0x20000");
-            pp.add_macro_definition("BUFFER_WIDTH", "1920");
-            pp.add_macro_definition("BUFFER_HEIGHT", "1080");
-            pp.add_macro_definition("BUFFER_RCP_WIDTH", "(1.0 / BUFFER_WIDTH)");
-            pp.add_macro_definition("BUFFER_RCP_HEIGHT", "(1.0 / BUFFER_HEIGHT)");
-            pp.add_macro_definition("BUFFER_COLOR_DEPTH", "8");
+            addReshadeMacros(pp, 1920, 1080, 8);
 
             // Add all discovered shader paths from shader manager
             ShaderManagerConfig shaderMgrConfig = ConfigSerializer::loadShaderManagerConfig();
             for (const auto& path : shaderMgrConfig.discoveredShaderPaths)
                 pp.add_include_path(path);
+            addReshadeCompatibilityMacros(pp);
         }
 
         void applyFloatRange(FloatParam& p, const auto& annotations)
@@ -109,7 +103,7 @@ namespace vkBasalt
         }
 
         std::unique_ptr<EffectParam> convertSpecConstant(
-            const reshadefx::uniform_info& spec,
+            const reshadefx::uniform& spec,
             const std::string& effectName,
             Config* pConfig)
         {
@@ -311,7 +305,7 @@ namespace vkBasalt
             return nullptr;
         }
 
-        bool shouldSkipSpecConstant(const reshadefx::uniform_info& spec)
+        bool shouldSkipSpecConstant(const reshadefx::uniform& spec)
         {
             if (spec.name.empty())
                 return true;
@@ -320,6 +314,52 @@ namespace vkBasalt
             return false;
         }
     } // anonymous namespace
+
+    // The same built-in macros ReShade 6.8 defines for every effect.
+    void addReshadeMacros(reshadefx::preprocessor& pp, uint32_t width, uint32_t height, int colorBits)
+    {
+        pp.add_macro_definition("__RESHADE__", "60800");
+        pp.add_macro_definition("__RESHADE_PERMUTATION__", "0");
+        pp.add_macro_definition("__RESHADE_PERFORMANCE_MODE__", "1");
+        pp.add_macro_definition("__VENDOR__", "0");
+        pp.add_macro_definition("__DEVICE__", "0");
+        pp.add_macro_definition("__RENDERER__", "0x20000");
+        pp.add_macro_definition("__APPLICATION__", "0");
+        pp.add_macro_definition("BUFFER_WIDTH", std::to_string(width));
+        pp.add_macro_definition("BUFFER_HEIGHT", std::to_string(height));
+        pp.add_macro_definition("BUFFER_RCP_WIDTH", "(1.0 / BUFFER_WIDTH)");
+        pp.add_macro_definition("BUFFER_RCP_HEIGHT", "(1.0 / BUFFER_HEIGHT)");
+        pp.add_macro_definition("BUFFER_COLOR_SPACE", "1");
+        pp.add_macro_definition("BUFFER_COLOR_FORMAT", colorBits == 10 ? "24" : "28");
+        pp.add_macro_definition("BUFFER_COLOR_BIT_DEPTH", std::to_string(colorBits));
+        pp.add_macro_definition("BUFFER_COLOR_DEPTH", std::to_string(colorBits));
+    }
+
+    // Conversion macros ReShade adds for effects written for older versions.
+    void addReshadeCompatibilityMacros(reshadefx::preprocessor& pp)
+    {
+        pp.append_string(
+            "#define tex2Doffset(s, coords, offset) tex2D(s, coords, offset)\n"
+            "#define tex2Dlodoffset(s, coords, offset) tex2Dlod(s, coords, offset)\n"
+            "#define tex2Dgather(s, t, c) tex2Dgather##c(s, t)\n"
+            "#define tex2Dgatheroffset(s, t, o, c) tex2Dgather##c(s, t, o)\n"
+            "#define tex2Dgather0 tex2DgatherR\n"
+            "#define tex2Dgather1 tex2DgatherG\n"
+            "#define tex2Dgather2 tex2DgatherB\n"
+            "#define tex2Dgather3 tex2DgatherA\n");
+    }
+
+    // Compute passes and storage textures are not implemented by this layer.
+    std::string unsupportedFeature(const reshadefx::effect_module& module)
+    {
+        if (!module.storages.empty())
+            return "This effect needs compute shaders, which ReShade on Linux does not support yet";
+        for (const auto& technique : module.techniques)
+            for (const auto& pass : technique.passes)
+                if (!pass.cs_entry_point.empty())
+                    return "This effect needs compute shaders, which ReShade on Linux does not support yet";
+        return "";
+    }
 
     std::vector<std::unique_ptr<EffectParam>> parseReshadeEffect(
         const std::string& effectName,
@@ -345,7 +385,7 @@ namespace vkBasalt
         // Parse
         reshadefx::parser parser;
         auto codegen = std::unique_ptr<reshadefx::codegen>(
-            reshadefx::create_codegen_spirv(true, true, true, true));
+            reshadefx::create_codegen_spirv(true, true, true, false, true));
 
         if (!parser.parse(std::move(preprocessor.output()), codegen.get()))
         {
@@ -360,8 +400,7 @@ namespace vkBasalt
             Logger::err("reshade_parser parse errors: " + errors);
 
         // Extract module and convert uniforms to parameters
-        reshadefx::module module;
-        codegen->write_result(module);
+        const reshadefx::effect_module& module = codegen->module();
 
         // Process spec_constants
         // Note: float2/float3/float4 are split into multiple scalar spec_constants with the same name
@@ -539,12 +578,26 @@ namespace vkBasalt
             // Try to parse the shader
             reshadefx::parser parser;
             auto codegen = std::unique_ptr<reshadefx::codegen>(
-                reshadefx::create_codegen_spirv(true, true, true, true));
+                reshadefx::create_codegen_spirv(true, true, true, false, true));
 
             if (!parser.parse(std::move(preprocessor.output()), codegen.get()))
             {
                 result.success = false;
                 result.errorMessage = "Parse errors: " + parser.errors();
+                return result;
+            }
+
+            std::string unsupported = unsupportedFeature(codegen->module());
+            if (!unsupported.empty())
+            {
+                result.success = false;
+                result.errorMessage = unsupported;
+                return result;
+            }
+            if (codegen->module().techniques.empty())
+            {
+                result.success = false;
+                result.errorMessage = "This effect has no techniques";
                 return result;
             }
 
@@ -557,10 +610,6 @@ namespace vkBasalt
                 result.errorMessage = "Warnings: " + parseErrors;
                 return result;
             }
-
-            // Try to generate code
-            reshadefx::module module;
-            codegen->write_result(module);
 
             result.success = true;
         }
