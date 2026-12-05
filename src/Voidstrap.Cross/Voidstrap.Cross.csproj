@@ -119,7 +119,12 @@
 	<PropertyGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == 'linux-arm64'">
 		<VoidLayerLibrary>$(BaseIntermediateOutputPath)voidlayer/$(RuntimeIdentifier)/libvoidstrap_overlay.so</VoidLayerLibrary>
 		<RiShadeLayerLibrary>$(BaseIntermediateOutputPath)rishade_layer/$(RuntimeIdentifier)/libvoidstrap_rishade.so</RiShadeLayerLibrary>
+		<ReShadeOverlayLibrary>$(BaseIntermediateOutputPath)reshade_overlay/$(RuntimeIdentifier)/libvoidstrap_reshade.so</ReShadeOverlayLibrary>
 	</PropertyGroup>
+
+	<ItemGroup Condition="'$(ReShadeOverlayLibrary)' != ''">
+		<ReShadeOverlaySources Include="$(MSBuildProjectDirectory)/../../native/reshade_overlay/src/**/*.cpp;$(MSBuildProjectDirectory)/../../native/reshade_overlay/src/**/*.hpp;$(MSBuildProjectDirectory)/../../native/reshade_overlay/src/**/*.h;$(MSBuildProjectDirectory)/../../native/reshade_overlay/src/**/*.c;$(MSBuildProjectDirectory)/../../build/Packaging/build-reshade-overlay.sh" />
+	</ItemGroup>
 
 	<Target Name="BuildVoidLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="$(MSBuildProjectDirectory)/../../native/voidlayer/voidstrap_overlay.c;$(MSBuildProjectDirectory)/../../native/voidlayer/shaders.h;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidlayer.sh" Outputs="$(VoidLayerLibrary)">
 		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-voidlayer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(VoidLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
@@ -129,10 +134,15 @@
 		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-rishade-layer.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(RiShadeLayerLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
 	</Target>
 
-	<Target Name="IncludeVoidLayer" DependsOnTargets="BuildVoidLayer;BuildRiShadeLayer" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != ''">
+	<Target Name="BuildReShadeOverlay" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(ReShadeOverlayLibrary)' != '' And '$(DesignTimeBuild)' != 'true' And !$([MSBuild]::IsOSPlatform('Windows'))" Inputs="@(ReShadeOverlaySources)" Outputs="$(ReShadeOverlayLibrary)">
+		<Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../build/Packaging/build-reshade-overlay.sh&quot; &quot;$(RuntimeIdentifier)&quot; &quot;$(ReShadeOverlayLibrary)&quot;" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" />
+	</Target>
+
+	<Target Name="IncludeVoidLayer" DependsOnTargets="BuildVoidLayer;BuildRiShadeLayer;BuildReShadeOverlay" BeforeTargets="AssignTargetPaths;PrepareResources" Condition="'$(VoidLayerLibrary)' != ''">
 		<ItemGroup>
 			<EmbeddedResource Condition="Exists('$(VoidLayerLibrary)')" Include="$(VoidLayerLibrary)" LogicalName="Voidstrap.Resources.Linux.libvoidstrap_overlay.so" />
 			<EmbeddedResource Condition="Exists('$(RiShadeLayerLibrary)')" Include="$(RiShadeLayerLibrary)" LogicalName="Voidstrap.Resources.Linux.libvoidstrap_rishade.so" />
+			<EmbeddedResource Condition="Exists('$(ReShadeOverlayLibrary)')" Include="$(ReShadeOverlayLibrary)" LogicalName="Voidstrap.Resources.Linux.libvoidstrap_reshade.so" />
 		</ItemGroup>
 	</Target>
 

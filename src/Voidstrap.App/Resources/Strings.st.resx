@@ -11354,7 +11354,7 @@ Bulela RiShade?</value>
     <value>ReShade e ikopanya le mehato ea ho taka ea Vulkan ea Roblox 'me e nka buffer ea botebo hammoho le litšoantšo tsa swapchain, kahoo litlamorao tsa botebo li sebetsa ntle le ho ama li-shader tsa Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap e jarolla sephutheloana sa semmuso sa li-shader tsa ReShade ha u e bulela ka lekhetlo la pele. Khetha litlamorao ka tlase, li tla sebetsa ha Roblox e qala hape. Tobetsa Scroll Lock papading ho li bulela kapa ho li tima.</value>
+    <value>Voidstrap e jarolla sephutheloana sa semmuso sa li-shader tsa ReShade ha u e bulela ka lekhetlo la pele. Khetha litlamorao ka tlase, li tla sebetsa ha Roblox e qala hape. Papading, tobetsa Home ho bula lenane la ReShade le Scroll Lock ho bulela kapa ho tima diphello.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Ho nka botebo</value>

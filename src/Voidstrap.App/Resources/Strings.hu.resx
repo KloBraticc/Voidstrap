@@ -11663,7 +11663,7 @@ Bekapcsolod a RiShade-et?</value>
     <value>A ReShade rákapcsolódik a Roblox Vulkan renderelési lépéseire, és a swapchain képek mellett a mélységpuffert is átveszi, így a mélységeffektusok a Roblox shadereinek módosítása nélkül működnek.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>A Voidstrap az első bekapcsoláskor letölti a hivatalos ReShade shadercsomagot. Válaszd ki lent az effektusokat, a Roblox következő indításakor lépnek életbe. Játékban a Scroll Lock gombbal kapcsolhatod őket.</value>
+    <value>A Voidstrap az első bekapcsoláskor letölti a hivatalos ReShade shadercsomagot. Válaszd ki lent az effektusokat, a Roblox következő indításakor lépnek életbe. Játékban a Home gombbal nyithatod meg a ReShade menüt, a Scroll Lockkal pedig ki-be kapcsolhatod az effekteket.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Mélységrögzítés</value>

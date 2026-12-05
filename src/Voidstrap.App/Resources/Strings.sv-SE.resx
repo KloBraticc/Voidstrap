@@ -11661,7 +11661,7 @@ Aktivera RiShade?</value>
     <value>ReShade kopplar in sig i Roblox Vulkan-renderpass och hämtar djupbufferten tillsammans med swapchain-bilderna, så djupeffekter fungerar utan att röra Roblox shaders.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap laddar ner det officiella ReShade-shaderpaketet första gången du slår på det. Välj effekter nedan, de gäller nästa gång Roblox startar. Tryck Scroll Lock i spelet för att växla dem.</value>
+    <value>Voidstrap laddar ner det officiella ReShade-shaderpaketet första gången du slår på det. Välj effekter nedan, de gäller nästa gång Roblox startar. Tryck Home i spelet för att öppna ReShade-menyn och Scroll Lock för att slå på eller av effekterna.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Djupinfångning</value>

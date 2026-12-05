@@ -11353,7 +11353,7 @@ Zapnúť RiShade?</value>
     <value>ReShade sa napojí na vykresľovacie prechody Vulkan v Robloxe a berie hĺbkový buffer spolu s obrázkami swapchainu, takže hĺbkové efekty fungujú bez zásahu do shaderov Robloxu.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap pri prvom zapnutí stiahne oficiálny balík shaderov ReShade. Vyberte efekty nižšie, použijú sa pri ďalšom spustení Robloxu. V hre ich prepnete klávesom Scroll Lock.</value>
+    <value>Voidstrap pri prvom zapnutí stiahne oficiálny balík shaderov ReShade. Vyberte efekty nižšie, použijú sa pri ďalšom spustení Robloxu. V hre otvoríte ponuku ReShade klávesom Home a efekty prepnete klávesom Scroll Lock.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Zachytenie hĺbky</value>

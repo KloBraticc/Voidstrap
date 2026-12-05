@@ -11355,7 +11355,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>ReShade нь Roblox-ийн Vulkan рендер дамжлагад холбогдож, swapchain зурагтай хамт гүний буферийг авдаг тул гүний эффектүүд Roblox-ийн шэйдерт хүрэлгүй ажиллана.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Анх асаахад Voidstrap албан ёсны ReShade шэйдер багцыг татна. Доор эффектээ сонгоорой, Roblox дараа эхлэхэд хэрэгжинэ. Тоглоомд Scroll Lock дарж асааж унтраана.</value>
+    <value>Анх асаахад Voidstrap албан ёсны ReShade шэйдер багцыг татна. Доор эффектээ сонгоорой, Roblox дараа эхлэхэд хэрэгжинэ. Тоглоомд ReShade цэсийг нээхийн тулд Home, эффектүүдийг асааж унтраахын тулд Scroll Lock дарна уу.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Гүн бичих</value>

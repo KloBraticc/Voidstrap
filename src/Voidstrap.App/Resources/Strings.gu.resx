@@ -11353,7 +11353,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>ReShade Roblox ના Vulkan રેન્ડર પાસમાં જોડાય છે અને swapchain છબીઓ સાથે ડેપ્થ બફર લે છે, તેથી Roblox ના શેડર્સને સ્પર્શ્યા વિના ઊંડાઈ અસરો કામ કરે છે.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>પહેલી વાર ચાલુ કરો ત્યારે Voidstrap સત્તાવાર ReShade શેડર પૅક ડાઉનલોડ કરે છે. નીચે અસરો પસંદ કરો, Roblox આગલી વાર શરૂ થાય ત્યારે લાગુ થશે. રમતમાં ટૉગલ કરવા Scroll Lock દબાવો.</value>
+    <value>પહેલી વાર ચાલુ કરો ત્યારે Voidstrap સત્તાવાર ReShade શેડર પૅક ડાઉનલોડ કરે છે. નીચે અસરો પસંદ કરો, Roblox આગલી વાર શરૂ થાય ત્યારે લાગુ થશે. રમતમાં ReShade મેનૂ ખોલવા Home અને ઇફેક્ટ ચાલુ કે બંધ કરવા Scroll Lock દબાવો.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ઊંડાઈ કૅપ્ચર</value>

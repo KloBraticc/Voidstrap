@@ -11355,7 +11355,7 @@ RiShade қосылсын ба?</value>
     <value>ReShade Roblox-тың Vulkan рендер өтулеріне қосылып, тереңдік буферін swapchain суреттерімен бірге алады, сондықтан тереңдік әсерлері Roblox шейдерлеріне тимей жұмыс істейді.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap алғаш қосқанда ресми ReShade шейдер бумасын жүктейді. Төменде әсерлерді таңдаңыз, олар Roblox келесі іске қосылғанда қолданылады. Ойында ауыстыру үшін Scroll Lock басыңыз.</value>
+    <value>Voidstrap алғаш қосқанда ресми ReShade шейдер бумасын жүктейді. Төменде әсерлерді таңдаңыз, олар Roblox келесі іске қосылғанда қолданылады. Ойында ReShade мәзірін ашу үшін Home, эффектілерді қосу не өшіру үшін Scroll Lock басыңыз.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Тереңдікті түсіру</value>

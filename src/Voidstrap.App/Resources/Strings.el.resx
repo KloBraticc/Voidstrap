@@ -11352,7 +11352,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Το ReShade συνδέεται στα περάσματα απόδοσης Vulkan του Roblox και παίρνει το buffer βάθους μαζί με τις εικόνες του swapchain, ώστε τα εφέ βάθους να λειτουργούν χωρίς αλλαγή στους σκιαστές του Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Το Voidstrap κατεβάζει το επίσημο πακέτο σκιαστών ReShade την πρώτη φορά που το ενεργοποιείτε. Επιλέξτε εφέ παρακάτω, εφαρμόζονται στην επόμενη εκκίνηση του Roblox. Πατήστε Scroll Lock στο παιχνίδι για εναλλαγή.</value>
+    <value>Το Voidstrap κατεβάζει το επίσημο πακέτο σκιαστών ReShade την πρώτη φορά που το ενεργοποιείτε. Επιλέξτε εφέ παρακάτω, εφαρμόζονται στην επόμενη εκκίνηση του Roblox. Στο παιχνίδι πατήστε Home για να ανοίξετε το μενού του ReShade και Scroll Lock για να ενεργοποιήσετε ή να απενεργοποιήσετε τα εφέ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Λήψη βάθους</value>

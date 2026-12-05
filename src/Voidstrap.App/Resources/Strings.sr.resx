@@ -11355,7 +11355,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>ReShade се качи на Roblox Vulkan пролазе исцртавања и узима бафер дубине заједно са swapchain сликама, па ефекти дубине раде без мењања Roblox шејдера.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap преузима званични ReShade пакет шејдера када га први пут укључите. Изаберите ефекте испод, примениће се при следећем покретању Roblox-а. Притисните Scroll Lock у игри за укључивање или искључивање.</value>
+    <value>Voidstrap преузима званични ReShade пакет шејдера када га први пут укључите. Изаберите ефекте испод, примениће се при следећем покретању Roblox-а. У игри притисните Home да отворите ReShade мени и Scroll Lock да укључите или искључите ефекте.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Хватање дубине</value>

@@ -11352,7 +11352,7 @@ Kas lubada RiShade?</value>
     <value>ReShade haakub Robloxi Vulkani renderduskäikudega ja võtab sügavuspuhvri koos swapchaini piltidega, nii töötavad sügavusefektid Robloxi varjutajaid muutmata.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap laadib esimesel sisselülitamisel alla ametliku ReShade'i varjutajapaki. Vali allpool efektid, need rakenduvad Robloxi järgmisel käivitusel. Mängus lülita neid Scroll Lockiga.</value>
+    <value>Voidstrap laadib esimesel sisselülitamisel alla ametliku ReShade'i varjutajapaki. Vali allpool efektid, need rakenduvad Robloxi järgmisel käivitusel. Mängus ava ReShade'i menüü klahviga Home ja lülita efekte Scroll Lockiga.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Sügavuse püüdmine</value>

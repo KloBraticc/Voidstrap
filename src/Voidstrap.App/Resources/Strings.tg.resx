@@ -11354,7 +11354,7 @@ RiShade фаъол карда шавад?</value>
     <value>ReShade ба гузаришҳои рендери Vulkan-и Roblox пайваст шуда, буфери амиқиро бо тасвирҳои swapchain мегирад, бинобар ин эффектҳои амиқӣ бе дахл ба шейдерҳои Roblox кор мекунанд.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap бори аввал фаъол кардан бастаи расмии шейдерҳои ReShade-ро зеркашӣ мекунад. Эффектҳоро дар поён интихоб кунед, онҳо дар оғози навбатии Roblox татбиқ мешаванд. Дар бозӣ Scroll Lock-ро пахш кунед.</value>
+    <value>Voidstrap бори аввал фаъол кардан бастаи расмии шейдерҳои ReShade-ро зеркашӣ мекунад. Эффектҳоро дар поён интихоб кунед, онҳо дар оғози навбатии Roblox татбиқ мешаванд. Дар бозӣ барои кушодани менюи ReShade Home ва барои фаъол ё хомӯш кардани эффектҳо Scroll Lock-ро пахш кунед.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Гирифтани амиқӣ</value>

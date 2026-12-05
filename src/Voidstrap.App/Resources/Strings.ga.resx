@@ -11353,7 +11353,7 @@ Cumasaigh RiShade?</value>
     <value>Ceanglaíonn ReShade le pasanna rindreála Vulkan Roblox agus faigheann sé an maolán doimhneachta in éineacht le híomhánna an swapchain, ionas go n-oibríonn maisíochtaí doimhneachta gan scáthóirí Roblox a athrú.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Íoslódálann Voidstrap pacáiste oifigiúil scáthóirí ReShade an chéad uair a chasann tú air é. Roghnaigh maisíochtaí thíos, cuirtear i bhfeidhm iad an chéad uair eile a thosaíonn Roblox. Brúigh Scroll Lock sa chluiche chun iad a scoránú.</value>
+    <value>Íoslódálann Voidstrap pacáiste oifigiúil scáthóirí ReShade an chéad uair a chasann tú air é. Roghnaigh maisíochtaí thíos, cuirtear i bhfeidhm iad an chéad uair eile a thosaíonn Roblox. Sa chluiche, brúigh Home chun roghchlár ReShade a oscailt agus Scroll Lock chun na héifeachtaí a chasadh air nó as.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Gabháil doimhneachta</value>

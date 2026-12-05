@@ -11353,7 +11353,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
     <value>ReShade Roblox ਦੇ Vulkan ਰੈਂਡਰ ਪਾਸਾਂ ਨਾਲ ਜੁੜਦਾ ਹੈ ਅਤੇ swapchain ਤਸਵੀਰਾਂ ਨਾਲ ਡੈਪਥ ਬਫ਼ਰ ਲੈਂਦਾ ਹੈ, ਇਸ ਲਈ Roblox ਸ਼ੇਡਰਾਂ ਨੂੰ ਛੂਹੇ ਬਿਨਾਂ ਡੂੰਘਾਈ ਪ੍ਰਭਾਵ ਕੰਮ ਕਰਦੇ ਹਨ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>ਪਹਿਲੀ ਵਾਰ ਚਾਲੂ ਕਰਨ 'ਤੇ Voidstrap ਅਧਿਕਾਰਤ ReShade ਸ਼ੇਡਰ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਹੇਠਾਂ ਪ੍ਰਭਾਵ ਚੁਣੋ, Roblox ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਲਾਗੂ ਹੋਣਗੇ। ਗੇਮ ਵਿੱਚ ਟੌਗਲ ਕਰਨ ਲਈ Scroll Lock ਦਬਾਓ।</value>
+    <value>ਪਹਿਲੀ ਵਾਰ ਚਾਲੂ ਕਰਨ 'ਤੇ Voidstrap ਅਧਿਕਾਰਤ ReShade ਸ਼ੇਡਰ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਹੇਠਾਂ ਪ੍ਰਭਾਵ ਚੁਣੋ, Roblox ਅਗਲੀ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਲਾਗੂ ਹੋਣਗੇ। ਗੇਮ ਵਿੱਚ ReShade ਮੀਨੂ ਖੋਲ੍ਹਣ ਲਈ Home ਅਤੇ ਇਫੈਕਟ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰਨ ਲਈ Scroll Lock ਦਬਾਓ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ਡੂੰਘਾਈ ਕੈਪਚਰ</value>

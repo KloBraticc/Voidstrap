@@ -11352,7 +11352,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>ReShade падключаецца да праходаў рэндэрынгу Vulkan у Roblox і бярэ буфер глыбіні разам з выявамі swapchain, таму эфекты глыбіні працуюць без змены шэйдараў Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap спампоўвае афіцыйны пакет шэйдараў ReShade пры першым уключэнні. Выберыце эфекты ніжэй, яны прымяняцца пры наступным запуску Roblox. Націсніце Scroll Lock у гульні, каб пераключыць іх.</value>
+    <value>Voidstrap спампоўвае афіцыйны пакет шэйдараў ReShade пры першым уключэнні. Выберыце эфекты ніжэй, яны прымяняцца пры наступным запуску Roblox. У гульні націсніце Home, каб адкрыць меню ReShade, і Scroll Lock, каб уключыць або выключыць эфекты.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Захоп глыбіні</value>

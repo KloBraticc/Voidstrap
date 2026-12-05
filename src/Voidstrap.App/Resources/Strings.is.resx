@@ -11353,7 +11353,7 @@ Virkja RiShade?</value>
     <value>ReShade tengist Vulkan-birtingarumferðum Roblox og tekur dýptarbiðminnið ásamt swapchain-myndunum, svo dýptaráhrif virka án þess að snerta skyggja Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap sækir opinbera ReShade-skyggjapakkann í fyrsta sinn sem þú kveikir á því. Veldu áhrif hér að neðan, þau virka næst þegar Roblox ræsist. Ýttu á Scroll Lock í leiknum til að kveikja eða slökkva.</value>
+    <value>Voidstrap sækir opinbera ReShade-skyggjapakkann í fyrsta sinn sem þú kveikir á því. Veldu áhrif hér að neðan, þau virka næst þegar Roblox ræsist. Í leiknum ýtirðu á Home til að opna ReShade-valmyndina og Scroll Lock til að kveikja eða slökkva á áhrifunum.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Dýptartaka</value>

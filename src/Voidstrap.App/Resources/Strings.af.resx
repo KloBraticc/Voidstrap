@@ -11352,7 +11352,7 @@ Aktiveer RiShade?</value>
     <value>ReShade haak in Roblox se Vulkan-weergawegange en vang die dieptebuffer saam met die ruilkettingbeelde, sodat diepte-effekte werk sonder om Roblox se skakeerders aan te raak.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap laai die amptelike ReShade-skakeerderpak af die eerste keer wat jy dit aanskakel. Kies jou effekte hieronder; hulle geld die volgende keer wat Roblox begin. Druk Scroll Lock in die speletjie om hulle aan of af te skakel.</value>
+    <value>Voidstrap laai die amptelike ReShade-skakeerderpak af die eerste keer wat jy dit aanskakel. Kies jou effekte hieronder; hulle geld die volgende keer wat Roblox begin. Druk Home in die speletjie om die ReShade-kieslys oop te maak en Scroll Lock om die effekte aan of af te skakel.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Dieptevaslegging</value>

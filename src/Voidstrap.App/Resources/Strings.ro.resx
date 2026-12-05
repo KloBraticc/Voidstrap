@@ -11663,7 +11663,7 @@ Activezi RiShade?</value>
     <value>ReShade se conectează la trecerile de randare Vulkan ale Roblox și preia bufferul de adâncime împreună cu imaginile swapchain, astfel efectele de adâncime funcționează fără a modifica shaderele Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap descarcă pachetul oficial de shadere ReShade prima dată când îl pornești. Alege efectele mai jos, se aplică la următoarea pornire a Roblox. Apasă Scroll Lock în joc pentru a le comuta.</value>
+    <value>Voidstrap descarcă pachetul oficial de shadere ReShade prima dată când îl pornești. Alege efectele mai jos, se aplică la următoarea pornire a Roblox. În joc, apasă Home pentru a deschide meniul ReShade și Scroll Lock pentru a porni sau opri efectele.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Captură de adâncime</value>

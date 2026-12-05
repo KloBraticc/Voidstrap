@@ -11352,7 +11352,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>ReShade, Roblox యొక్క Vulkan రెండర్ పాస్‌లకు అనుసంధానమై swapchain చిత్రాలతో పాటు డెప్త్ బఫర్ తీసుకుంటుంది, కాబట్టి Roblox షేడర్‌లను తాకకుండా లోతు ప్రభావాలు పనిచేస్తాయి.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>మొదటిసారి ఆన్ చేసినప్పుడు Voidstrap అధికారిక ReShade షేడర్ ప్యాక్‌ను డౌన్‌లోడ్ చేస్తుంది. కింద ప్రభావాలు ఎంచుకోండి, Roblox తర్వాతి సారి మొదలైనప్పుడు వర్తిస్తాయి. ఆటలో టోగుల్ చేయడానికి Scroll Lock నొక్కండి.</value>
+    <value>మొదటిసారి ఆన్ చేసినప్పుడు Voidstrap అధికారిక ReShade షేడర్ ప్యాక్‌ను డౌన్‌లోడ్ చేస్తుంది. కింద ప్రభావాలు ఎంచుకోండి, Roblox తర్వాతి సారి మొదలైనప్పుడు వర్తిస్తాయి. ఆటలో ReShade మెనూ తెరవడానికి Home, ఎఫెక్ట్‌లను ఆన్ లేదా ఆఫ్ చేయడానికి Scroll Lock నొక్కండి.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>లోతు సంగ్రహణ</value>

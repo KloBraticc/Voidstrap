@@ -11354,7 +11354,7 @@ RiShade yoqilsinmi?</value>
     <value>ReShade Roblox'ning Vulkan render bosqichlariga ulanib, chuqurlik buferini swapchain tasvirlari bilan birga oladi, shuning uchun chuqurlik effektlari Roblox sheyderlariga tegmasdan ishlaydi.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Birinchi yoqqaningizda Voidstrap rasmiy ReShade sheyder to'plamini yuklab oladi. Quyida effektlarni tanlang, ular Roblox keyingi safar ishga tushganda qo'llanadi. O'yinda almashtirish uchun Scroll Lock bosing.</value>
+    <value>Birinchi yoqqaningizda Voidstrap rasmiy ReShade sheyder to'plamini yuklab oladi. Quyida effektlarni tanlang, ular Roblox keyingi safar ishga tushganda qo'llanadi. O'yinda ReShade menyusini ochish uchun Home, effektlarni yoqish yoki o'chirish uchun Scroll Lock bosing.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Chuqurlikni olish</value>

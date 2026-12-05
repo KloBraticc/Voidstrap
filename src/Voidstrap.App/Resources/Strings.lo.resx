@@ -11353,7 +11353,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ReShade ເຊື່ອມເຂົ້າກັບ render pass Vulkan ຂອງ Roblox ແລະເອົາ depth buffer ພ້ອມກັບຮູບ swapchain ເຮັດໃຫ້ເອັບເຟັກຄວາມເລິກເຮັດວຽກໂດຍບໍ່ແຕະ shader ຂອງ Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ດາວໂຫຼດຊຸດ shader ReShade ທາງການເມື່ອເປີດຄັ້ງທຳອິດ. ເລືອກເອັບເຟັກຂ້າງລຸ່ມ ມັນຈະໃຊ້ເມື່ອ Roblox ເລີ່ມຄັ້ງຕໍ່ໄປ. ກົດ Scroll Lock ໃນເກມເພື່ອເປີດ/ປິດ.</value>
+    <value>Voidstrap ດາວໂຫຼດຊຸດ shader ReShade ທາງການເມື່ອເປີດຄັ້ງທຳອິດ. ເລືອກເອັບເຟັກຂ້າງລຸ່ມ ມັນຈະໃຊ້ເມື່ອ Roblox ເລີ່ມຄັ້ງຕໍ່ໄປ. ໃນເກມ ກົດ Home ເພື່ອເປີດເມນູ ReShade ແລະ Scroll Lock ເພື່ອເປີດ/ປິດເອັບເຟັກ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ການຈັບຄວາມເລິກ</value>

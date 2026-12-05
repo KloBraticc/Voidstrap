@@ -52,7 +52,8 @@ internal static class LinuxEffectMapper
             ReShadeEffects: reshadeEffects,
             ReShadeShaderPath: Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory,
             ReShadeTexturePath: Voidstrap.Integrations.RiShade.LinuxReShade.TextureDirectory,
-            DepthCapture: App.Settings.Prop.LinuxReShadeDepth);
+            DepthCapture: App.Settings.Prop.LinuxReShadeDepth,
+            OverlayLayerDirectory: reshadeEffects.Count > 0 ? Voidstrap.Integrations.RiShade.LinuxReShade.InstallOverlay() : null);
     }
 
     public static string? MapAntiAliasing()

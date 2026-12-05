@@ -11353,7 +11353,7 @@ RiShade فعال شي؟</value>
     <value>ReShade د Roblox د Vulkan رنډر پړاوونو سره نښلي او د swapchain انځورونو سره د ژوروالي بفر اخلي، نو د ژوروالي اغېزې د Roblox شېډرونو ته له لاس وړلو پرته کار کوي.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap د لومړي ځل فعالولو پر مهال د ReShade رسمي شېډر کڅوړه ښکته کوي. لاندې اغېزې غوره کړئ، د Roblox په راتلونکي پیل کې پلي کېږي. په لوبه کې د بدلولو لپاره Scroll Lock ووهئ.</value>
+    <value>Voidstrap د لومړي ځل فعالولو پر مهال د ReShade رسمي شېډر کڅوړه ښکته کوي. لاندې اغېزې غوره کړئ، د Roblox په راتلونکي پیل کې پلي کېږي. په لوبه کې د ReShade مینو پرانیستلو لپاره Home او د اغېزو د چالانولو یا بندولو لپاره Scroll Lock ووهئ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>د ژوروالي نیول</value>

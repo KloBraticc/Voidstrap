@@ -11353,7 +11353,7 @@ RiShade सुरू करायचे?</value>
     <value>ReShade Roblox च्या Vulkan रेंडर पासना जोडते आणि swapchain प्रतिमांसोबत डेप्थ बफर घेते, त्यामुळे Roblox शेडरना स्पर्श न करता खोली प्रभाव काम करतात.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>पहिल्यांदा सुरू केल्यावर Voidstrap अधिकृत ReShade शेडर पॅक डाउनलोड करते. खाली प्रभाव निवडा, Roblox पुढच्या वेळी सुरू झाल्यावर लागू होतील. गेममध्ये टॉगल करण्यासाठी Scroll Lock दाबा.</value>
+    <value>पहिल्यांदा सुरू केल्यावर Voidstrap अधिकृत ReShade शेडर पॅक डाउनलोड करते. खाली प्रभाव निवडा, Roblox पुढच्या वेळी सुरू झाल्यावर लागू होतील. गेममध्ये ReShade मेनू उघडण्यासाठी Home आणि इफेक्ट चालू किंवा बंद करण्यासाठी Scroll Lock दाबा.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>खोली कॅप्चर</value>

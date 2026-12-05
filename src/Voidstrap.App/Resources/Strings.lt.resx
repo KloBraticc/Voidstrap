@@ -11663,7 +11663,7 @@ Pavyzdys:
     <value>ReShade prisijungia prie Roblox Vulkan atvaizdavimo etapų ir paima gylio buferį kartu su swapchain vaizdais, todėl gylio efektai veikia nekeičiant Roblox šešėliuoklių.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Pirmą kartą įjungus Voidstrap atsisiunčia oficialų ReShade šešėliuoklių paketą. Pasirinkite efektus žemiau, jie bus pritaikyti kitą kartą paleidus Roblox. Žaidime perjunkite juos Scroll Lock klavišu.</value>
+    <value>Pirmą kartą įjungus Voidstrap atsisiunčia oficialų ReShade šešėliuoklių paketą. Pasirinkite efektus žemiau, jie bus pritaikyti kitą kartą paleidus Roblox. Žaidime paspauskite Home, kad atidarytumėte ReShade meniu, ir Scroll Lock, kad įjungtumėte ar išjungtumėte efektus.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Gylio fiksavimas</value>

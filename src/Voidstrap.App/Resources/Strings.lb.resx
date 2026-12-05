@@ -11353,7 +11353,7 @@ RiShade aktivéieren?</value>
     <value>ReShade hänkt sech an d'Vulkan-Renderduerchgäng vu Roblox a gräift den Déiftebuffer zesumme mat de Swapchain-Biller of, sou datt Déifteffekter funktionéieren ouni d'Roblox-Shader ze beréieren.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap luet den offiziellen ReShade-Shaderpak erof, wann Dir et fir d'éischt uschalt. Wielt ënnen Är Effekter, si gëllen um nächste Roblox-Start. Dréckt am Spill Scroll Lock fir se ëmzeschalten.</value>
+    <value>Voidstrap luet den offiziellen ReShade-Shaderpak erof, wann Dir et fir d'éischt uschalt. Wielt ënnen Är Effekter, si gëllen um nächste Roblox-Start. Dréckt am Spill Home fir de ReShade-Menü opzemaachen a Scroll Lock fir d'Effekter un- an auszeschalten.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Déiftopnam</value>

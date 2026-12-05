@@ -11353,7 +11353,7 @@ Gufungura RiShade?</value>
     <value>ReShade yifatanya n'intambwe zo gushushanya za Vulkan za Roblox ikafata ububiko bw'ubujyakuzimu hamwe n'amashusho ya swapchain, bityo ingaruka z'ubujyakuzimu zigakora nta gukora ku ma shaders ya Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ikuramo paki ya shaders ya ReShade yemewe ubwa mbere uyifunguye. Hitamo ingaruka hepfo, zizakora ubutaha Roblox itangiye. Kanda Scroll Lock mu mukino kugira ngo uzifungure cyangwa uzizimye.</value>
+    <value>Voidstrap ikuramo paki ya shaders ya ReShade yemewe ubwa mbere uyifunguye. Hitamo ingaruka hepfo, zizakora ubutaha Roblox itangiye. Mu mukino, kanda Home kugira ngo ufungure menu ya ReShade na Scroll Lock kugira ngo ufungure cyangwa uzimye ingaruka.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Gufata ubujyakuzimu</value>

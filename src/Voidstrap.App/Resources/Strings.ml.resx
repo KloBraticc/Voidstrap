@@ -11353,7 +11353,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>ReShade Roblox-ന്റെ Vulkan റെൻഡർ പാസുകളിൽ ബന്ധിച്ച് swapchain ചിത്രങ്ങളോടൊപ്പം ഡെപ്ത് ബഫർ എടുക്കുന്നു, അതിനാൽ Roblox ഷേഡറുകളിൽ തൊടാതെ ആഴ ഇഫക്റ്റുകൾ പ്രവർത്തിക്കുന്നു.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>ആദ്യമായി ഓണാക്കുമ്പോൾ Voidstrap ഔദ്യോഗിക ReShade ഷേഡർ പാക്ക് ഡൗൺലോഡ് ചെയ്യുന്നു. താഴെ ഇഫക്റ്റുകൾ തിരഞ്ഞെടുക്കുക, Roblox അടുത്ത തവണ തുടങ്ങുമ്പോൾ ബാധകമാകും. ഗെയിമിൽ മാറ്റാൻ Scroll Lock അമർത്തുക.</value>
+    <value>ആദ്യമായി ഓണാക്കുമ്പോൾ Voidstrap ഔദ്യോഗിക ReShade ഷേഡർ പാക്ക് ഡൗൺലോഡ് ചെയ്യുന്നു. താഴെ ഇഫക്റ്റുകൾ തിരഞ്ഞെടുക്കുക, Roblox അടുത്ത തവണ തുടങ്ങുമ്പോൾ ബാധകമാകും. ഗെയിമിൽ ReShade മെനു തുറക്കാൻ Home, ഇഫക്റ്റുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യാൻ Scroll Lock അമർത്തുക.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ആഴം പിടിച്ചെടുക്കൽ</value>

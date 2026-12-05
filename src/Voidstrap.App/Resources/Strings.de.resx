@@ -11661,7 +11661,7 @@ RiShade aktivieren?</value>
     <value>ReShade hängt sich in die Vulkan-Renderdurchläufe von Roblox und greift den Tiefenpuffer zusammen mit den Swapchain-Bildern ab, sodass Tiefeneffekte laufen, ohne die Shader von Roblox zu verändern.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap lädt beim ersten Einschalten das offizielle ReShade-Shaderpaket herunter. Wähle unten deine Effekte, sie gelten ab dem nächsten Roblox-Start. Drücke im Spiel Scroll Lock, um sie umzuschalten.</value>
+    <value>Voidstrap lädt beim ersten Einschalten das offizielle ReShade-Shaderpaket herunter. Wähle unten deine Effekte, sie gelten ab dem nächsten Roblox-Start. Drücke im Spiel Pos1 (Home), um das ReShade-Menü zu öffnen, und Scroll Lock, um die Effekte umzuschalten.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Tiefenerfassung</value>

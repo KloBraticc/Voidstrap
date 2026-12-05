@@ -11352,7 +11352,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ReShade כאַפּט זיך צו צו Roblox׳ Vulkan רענדער־פּאַסן און נעמט דעם טיפֿקייט־באַפֿער צוזאַמען מיט די swapchain בילדער, אַזוי אַז טיפֿקייט־עפֿעקטן אַרבעטן אָן אָנרירן Roblox׳ שיידערס.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap לאָדט אַראָפּ דעם אָפֿיציעלן ReShade שיידער־פּאַק דאָס ערשטע מאָל ווען דו צינדסט עס אָן. קלײַב די עפֿעקטן אונטן, זיי גילטן ביים קומענדיקן Roblox אָנהייב. דריק Scroll Lock אין שפּיל צו זיי איבערבײַטן.</value>
+    <value>Voidstrap לאָדט אַראָפּ דעם אָפֿיציעלן ReShade שיידער־פּאַק דאָס ערשטע מאָל ווען דו צינדסט עס אָן. קלײַב די עפֿעקטן אונטן, זיי גילטן ביים קומענדיקן Roblox אָנהייב. אין שפּיל, דריק Home צו עפֿענען דעם ReShade־מעניו און Scroll Lock צו אײַן־ און אויסשאַלטן די עפֿעקטן.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>טיפֿקייט־כאַפּן</value>

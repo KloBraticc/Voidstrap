@@ -11353,7 +11353,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
     <value>ReShade Roblox ನ Vulkan ರೆಂಡರ್ ಪಾಸ್‌ಗಳಿಗೆ ಜೋಡಿಸಿಕೊಂಡು swapchain ಚಿತ್ರಗಳೊಂದಿಗೆ ಡೆಪ್ತ್ ಬಫರ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ Roblox ಶೇಡರ್‌ಗಳನ್ನು ಮುಟ್ಟದೆ ಆಳದ ಪರಿಣಾಮಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>ಮೊದಲ ಬಾರಿ ಆನ್ ಮಾಡಿದಾಗ Voidstrap ಅಧಿಕೃತ ReShade ಶೇಡರ್ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಕೆಳಗೆ ಪರಿಣಾಮಗಳನ್ನು ಆರಿಸಿ, Roblox ಮುಂದಿನ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಅನ್ವಯವಾಗುತ್ತವೆ. ಆಟದಲ್ಲಿ ಟಾಗಲ್ ಮಾಡಲು Scroll Lock ಒತ್ತಿ.</value>
+    <value>ಮೊದಲ ಬಾರಿ ಆನ್ ಮಾಡಿದಾಗ Voidstrap ಅಧಿಕೃತ ReShade ಶೇಡರ್ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಕೆಳಗೆ ಪರಿಣಾಮಗಳನ್ನು ಆರಿಸಿ, Roblox ಮುಂದಿನ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಅನ್ವಯವಾಗುತ್ತವೆ. ಆಟದಲ್ಲಿ ReShade ಮೆನು ತೆರೆಯಲು Home ಮತ್ತು ಪರಿಣಾಮಗಳನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಲು Scroll Lock ಒತ್ತಿ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ಆಳ ಸೆರೆಹಿಡಿಯುವಿಕೆ</value>

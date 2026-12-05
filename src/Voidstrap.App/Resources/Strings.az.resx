@@ -11354,7 +11354,7 @@ RiShade aktiv edilsin?</value>
     <value>ReShade Roblox-un Vulkan render keçidlərinə qoşulur və dərinlik buferini swapchain şəkilləri ilə birlikdə götürür, beləliklə dərinlik effektləri Roblox şeyderlərinə toxunmadan işləyir.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ilk dəfə aktiv etdikdə rəsmi ReShade şeyder paketini endirir. Effektləri aşağıda seçin, Roblox növbəti dəfə başlayanda tətbiq olunur. Oyunda dəyişmək üçün Scroll Lock basın.</value>
+    <value>Voidstrap ilk dəfə aktiv etdikdə rəsmi ReShade şeyder paketini endirir. Effektləri aşağıda seçin, Roblox növbəti dəfə başlayanda tətbiq olunur. Oyunda ReShade menyusunu açmaq üçün Home, effektləri açıb-bağlamaq üçün Scroll Lock basın.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Dərinlik tutma</value>

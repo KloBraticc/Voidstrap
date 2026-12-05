@@ -11661,7 +11661,7 @@ I-enable ang RiShade?</value>
     <value>Kumakabit ang ReShade sa Vulkan render pass ng Roblox at kinukuha ang depth buffer kasama ng swapchain image, kaya gumagana ang depth effect nang hindi ginagalaw ang shader ng Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Dina-download ng Voidstrap ang opisyal na ReShade shader pack sa unang pag-on mo. Piliin ang effect sa ibaba, magagamit ito sa susunod na pagbukas ng Roblox. Pindutin ang Scroll Lock sa laro para i-toggle.</value>
+    <value>Dina-download ng Voidstrap ang opisyal na ReShade shader pack sa unang pag-on mo. Piliin ang effect sa ibaba, magagamit ito sa susunod na pagbukas ng Roblox. Sa laro, pindutin ang Home para buksan ang ReShade menu at ang Scroll Lock para i-on o i-off ang mga effect.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Pagkuha ng depth</value>

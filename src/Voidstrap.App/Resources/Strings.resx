@@ -11354,7 +11354,7 @@ Enable RiShade?</value>
     <value>ReShade hooks into Roblox's Vulkan render passes and grabs the depth buffer alongside the swapchain images, so depth aware ReShade effects run without touching Roblox's own shaders.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap downloads the official ReShade shader pack the first time you turn it on. Pick your effects below, they apply the next time Roblox starts. Press Scroll Lock in game to toggle them.</value>
+    <value>Voidstrap downloads the official ReShade shader pack the first time you turn it on. Pick your effects below, they apply the next time Roblox starts. In game, press Home to open the ReShade menu and Scroll Lock to turn the effects on or off.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Depth capture</value>

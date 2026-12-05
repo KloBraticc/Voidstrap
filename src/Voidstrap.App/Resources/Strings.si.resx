@@ -11353,7 +11353,7 @@ RiShade සබල කරන්නද?</value>
     <value>ReShade, Roblox හි Vulkan render pass වලට සම්බන්ධ වී swapchain රූප සමඟ depth buffer ලබා ගනී, එබැවින් Roblox shader ස්පර්ශ නොකර ගැඹුරු බලපෑම් ක්‍රියා කරයි.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>පළමු වරට සක්‍රිය කළ විට Voidstrap නිල ReShade shader පැකේජය බාගනී. පහතින් බලපෑම් තෝරන්න, Roblox ඊළඟ වරට ආරම්භ වන විට යෙදේ. ක්‍රීඩාවේදී ටොගල් කිරීමට Scroll Lock ඔබන්න.</value>
+    <value>පළමු වරට සක්‍රිය කළ විට Voidstrap නිල ReShade shader පැකේජය බාගනී. පහතින් බලපෑම් තෝරන්න, Roblox ඊළඟ වරට ආරම්භ වන විට යෙදේ. ක්‍රීඩාවේදී ReShade මෙනුව විවෘත කිරීමට Home සහ ප්‍රයෝග ක්‍රියාත්මක හෝ අක්‍රිය කිරීමට Scroll Lock ඔබන්න.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ගැඹුර ග්‍රහණය</value>

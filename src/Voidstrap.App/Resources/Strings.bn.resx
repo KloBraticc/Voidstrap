@@ -11352,7 +11352,7 @@ RiShade চালু করবেন?</value>
     <value>ReShade Roblox-এর Vulkan রেন্ডার পাসে যুক্ত হয় এবং swapchain ছবির সাথে ডেপথ বাফার নেয়, তাই Roblox-এর শেডার না ছুঁয়েই গভীরতা ইফেক্ট কাজ করে।</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>প্রথমবার চালু করলে Voidstrap অফিসিয়াল ReShade শেডার প্যাক ডাউনলোড করে। নিচে ইফেক্ট বাছুন, Roblox পরের বার শুরু হলে প্রয়োগ হবে। গেমে টগল করতে Scroll Lock চাপুন।</value>
+    <value>প্রথমবার চালু করলে Voidstrap অফিসিয়াল ReShade শেডার প্যাক ডাউনলোড করে। নিচে ইফেক্ট বাছুন, Roblox পরের বার শুরু হলে প্রয়োগ হবে। গেমে ReShade মেনু খুলতে Home এবং ইফেক্ট চালু বা বন্ধ করতে Scroll Lock চাপুন।</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>গভীরতা ক্যাপচার</value>

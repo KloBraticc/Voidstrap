@@ -11662,7 +11662,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
     <value>ReShade เชื่อมเข้ากับ render pass Vulkan ของ Roblox และดึง depth buffer มาพร้อมภาพ swapchain เอฟเฟกต์ความลึกจึงทำงานได้โดยไม่แตะ shader ของ Roblox</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ดาวน์โหลดแพ็ก shader ReShade อย่างเป็นทางการเมื่อเปิดใช้ครั้งแรก เลือกเอฟเฟกต์ด้านล่าง จะมีผลเมื่อ Roblox เริ่มครั้งถัดไป กด Scroll Lock ในเกมเพื่อเปิดหรือปิด</value>
+    <value>Voidstrap ดาวน์โหลดแพ็ก shader ReShade อย่างเป็นทางการเมื่อเปิดใช้ครั้งแรก เลือกเอฟเฟกต์ด้านล่าง จะมีผลเมื่อ Roblox เริ่มครั้งถัดไป ในเกม กด Home เพื่อเปิดเมนู ReShade และกด Scroll Lock เพื่อเปิดหรือปิดเอฟเฟกต์</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>การจับความลึก</value>

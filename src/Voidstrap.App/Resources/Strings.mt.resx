@@ -11353,7 +11353,7 @@ Tixgħel RiShade?</value>
     <value>ReShade jaqbad mal-passaġġi tar-rendering Vulkan ta' Roblox u jieħu l-buffer tal-fond flimkien mal-immaġni tas-swapchain, għalhekk l-effetti tal-fond jaħdmu mingħajr ma jmissu x-shaders ta' Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap iniżżel il-pakkett uffiċjali tax-shaders ta' ReShade l-ewwel darba li tixgħelu. Agħżel l-effetti hawn taħt, japplikaw id-darba li jmiss li jibda Roblox. Agħfas Scroll Lock fil-logħba biex taqlibhom.</value>
+    <value>Voidstrap iniżżel il-pakkett uffiċjali tax-shaders ta' ReShade l-ewwel darba li tixgħelu. Agħżel l-effetti hawn taħt, japplikaw id-darba li jmiss li jibda Roblox. Fil-logħba, agħfas Home biex tiftaħ il-menu ta' ReShade u Scroll Lock biex tixgħel jew titfi l-effetti.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Qbid tal-fond</value>

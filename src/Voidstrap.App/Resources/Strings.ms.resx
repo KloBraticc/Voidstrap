@@ -11663,7 +11663,7 @@ Dayakan RiShade?</value>
     <value>ReShade bersambung ke laluan render Vulkan Roblox dan mengambil penimbal kedalaman bersama imej swapchain, jadi kesan kedalaman berfungsi tanpa menyentuh shader Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap memuat turun pek shader ReShade rasmi kali pertama anda menghidupkannya. Pilih kesan di bawah, ia digunakan apabila Roblox dimulakan seterusnya. Tekan Scroll Lock dalam permainan untuk menogol.</value>
+    <value>Voidstrap memuat turun pek shader ReShade rasmi kali pertama anda menghidupkannya. Pilih kesan di bawah, ia digunakan apabila Roblox dimulakan seterusnya. Dalam permainan, tekan Home untuk membuka menu ReShade dan Scroll Lock untuk menghidupkan atau mematikan kesan.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Tangkapan kedalaman</value>

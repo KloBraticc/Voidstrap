@@ -11353,7 +11353,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>ReShade се закачува на Vulkan рендер поминувањата на Roblox и го зема баферот за длабочина заедно со swapchain сликите, па ефектите на длабочина работат без менување на шејдерите на Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap го презема официјалниот пакет шејдери на ReShade кога првпат ќе го вклучите. Изберете ефекти подолу, ќе се применат при следното стартување на Roblox. Притиснете Scroll Lock во играта за префрлање.</value>
+    <value>Voidstrap го презема официјалниот пакет шејдери на ReShade кога првпат ќе го вклучите. Изберете ефекти подолу, ќе се применат при следното стартување на Roblox. Во играта притиснете Home за да го отворите менито на ReShade и Scroll Lock за вклучување или исклучување на ефектите.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Фаќање длабочина</value>

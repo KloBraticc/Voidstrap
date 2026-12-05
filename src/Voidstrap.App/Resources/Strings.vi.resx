@@ -11662,7 +11662,7 @@ Bật RiShade?</value>
     <value>ReShade móc vào các render pass Vulkan của Roblox và lấy bộ đệm độ sâu cùng ảnh swapchain, nên hiệu ứng độ sâu hoạt động mà không chạm vào shader của Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap tải gói shader ReShade chính thức vào lần đầu bạn bật. Chọn hiệu ứng bên dưới, chúng áp dụng vào lần khởi động Roblox tiếp theo. Nhấn Scroll Lock trong game để bật tắt.</value>
+    <value>Voidstrap tải gói shader ReShade chính thức vào lần đầu bạn bật. Chọn hiệu ứng bên dưới, chúng áp dụng vào lần khởi động Roblox tiếp theo. Trong game, nhấn Home để mở menu ReShade và Scroll Lock để bật hoặc tắt hiệu ứng.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Thu độ sâu</value>

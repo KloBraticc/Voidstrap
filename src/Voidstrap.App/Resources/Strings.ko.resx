@@ -11663,7 +11663,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>ReShade는 Roblox의 Vulkan 렌더 패스에 연결해 스왑체인 이미지와 함께 깊이 버퍼를 가져오므로, Roblox 셰이더를 건드리지 않고 깊이 효과가 작동합니다.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>처음 켜면 Voidstrap이 공식 ReShade 셰이더 팩을 다운로드합니다. 아래에서 효과를 고르면 다음 Roblox 실행부터 적용됩니다. 게임 중 Scroll Lock으로 켜고 끌 수 있습니다.</value>
+    <value>처음 켜면 Voidstrap이 공식 ReShade 셰이더 팩을 다운로드합니다. 아래에서 효과를 고르면 다음 Roblox 실행부터 적용됩니다. 게임 중 Home으로 ReShade 메뉴를 열고 Scroll Lock으로 효과를 켜고 끌 수 있습니다.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>깊이 캡처</value>

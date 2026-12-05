@@ -11354,7 +11354,7 @@ Washa RiShade?</value>
     <value>ReShade hujiunga na hatua za uchoraji za Vulkan za Roblox na huchukua bafa ya kina pamoja na picha za swapchain, hivyo athari za kina hufanya kazi bila kugusa shader za Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap hupakua kifurushi rasmi cha shader za ReShade mara ya kwanza unapokiwasha. Chagua athari hapa chini, zitatumika Roblox itakapoanza tena. Bonyeza Scroll Lock ndani ya mchezo kuziwasha au kuzima.</value>
+    <value>Voidstrap hupakua kifurushi rasmi cha shader za ReShade mara ya kwanza unapokiwasha. Chagua athari hapa chini, zitatumika Roblox itakapoanza tena. Ndani ya mchezo, bonyeza Home kufungua menyu ya ReShade na Scroll Lock kuwasha au kuzima athari.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Kunasa kina</value>

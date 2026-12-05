@@ -11352,7 +11352,7 @@ Vols activar RiShade?</value>
     <value>ReShade s'enganxa als passos de renderitzat Vulkan de Roblox i agafa el buffer de profunditat amb les imatges de la swapchain, així els efectes de profunditat funcionen sense tocar els ombrejadors de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap baixa el paquet oficial d'ombrejadors de ReShade el primer cop que l'actives. Tria els efectes a sota, s'apliquen el proper cop que s'iniciï Roblox. Prem Scroll Lock al joc per activar-los o desactivar-los.</value>
+    <value>Voidstrap baixa el paquet oficial d'ombrejadors de ReShade el primer cop que l'actives. Tria els efectes a sota, s'apliquen el proper cop que s'iniciï Roblox. Al joc, prem Inici (Home) per obrir el menú de ReShade i Scroll Lock per activar o desactivar els efectes.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Captura de profunditat</value>

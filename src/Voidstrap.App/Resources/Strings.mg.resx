@@ -11353,7 +11353,7 @@ Alefa ve ny RiShade?</value>
     <value>Mifandray amin'ny dingana fanaovana sary Vulkan an'ny Roblox ny ReShade ary maka ny tahiry halalina miaraka amin'ny sary swapchain, ka mandeha ny vokatry ny halalina tsy mikitika ny shader an'ny Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Misintona ny fonosana shader ReShade ofisialy ny Voidstrap amin'ny fotoana voalohany ampandehananao azy. Fidio ny vokatra eto ambany, mihatra amin'ny fanombohana manaraka ny Roblox izy ireo. Tsindrio Scroll Lock ao amin'ny lalao hamadika azy.</value>
+    <value>Misintona ny fonosana shader ReShade ofisialy ny Voidstrap amin'ny fotoana voalohany ampandehananao azy. Fidio ny vokatra eto ambany, mihatra amin'ny fanombohana manaraka ny Roblox izy ireo. Ao amin'ny lalao, tsindrio Home hanokafana ny menio ReShade ary Scroll Lock hamelomana na hamonoana ireo effet.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Fakana halalina</value>

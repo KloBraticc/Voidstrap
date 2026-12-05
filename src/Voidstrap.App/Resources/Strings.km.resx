@@ -11353,7 +11353,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>ReShade ភ្ជាប់ទៅ render pass Vulkan របស់ Roblox ហើយយក depth buffer ជាមួយរូបភាព swapchain ដូច្នេះប្រសិទ្ធភាពជម្រៅដំណើរការដោយមិនប៉ះ shader របស់ Roblox។</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ទាញយកកញ្ចប់ shader ReShade ផ្លូវការនៅពេលបើកលើកដំបូង។ ជ្រើសប្រសិទ្ធភាពខាងក្រោម វានឹងអនុវត្តនៅពេល Roblox ចាប់ផ្ដើមលើកក្រោយ។ ចុច Scroll Lock ក្នុងហ្គេមដើម្បីបិទបើក។</value>
+    <value>Voidstrap ទាញយកកញ្ចប់ shader ReShade ផ្លូវការនៅពេលបើកលើកដំបូង។ ជ្រើសប្រសិទ្ធភាពខាងក្រោម វានឹងអនុវត្តនៅពេល Roblox ចាប់ផ្ដើមលើកក្រោយ។ ក្នុងហ្គេម ចុច Home ដើម្បីបើកម៉ឺនុយ ReShade និង Scroll Lock ដើម្បីបិទបើកប្រសិទ្ធភាព។</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ការចាប់យកជម្រៅ</value>

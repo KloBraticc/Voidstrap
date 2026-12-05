@@ -11353,7 +11353,7 @@ Uptime: {1}
     <value>ReShade უერთდება Roblox-ის Vulkan რენდერის გავლებს და იღებს სიღრმის ბუფერს swapchain სურათებთან ერთად, ასე რომ სიღრმის ეფექტები მუშაობს Roblox-ის შეიდერების შეცვლის გარეშე.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap პირველი ჩართვისას ჩამოტვირთავს ReShade-ის ოფიციალურ შეიდერების პაკეტს. აირჩიეთ ეფექტები ქვემოთ, ისინი Roblox-ის შემდეგ გაშვებაზე ამოქმედდება. თამაშში გადასართავად დააჭირეთ Scroll Lock-ს.</value>
+    <value>Voidstrap პირველი ჩართვისას ჩამოტვირთავს ReShade-ის ოფიციალურ შეიდერების პაკეტს. აირჩიეთ ეფექტები ქვემოთ, ისინი Roblox-ის შემდეგ გაშვებაზე ამოქმედდება. თამაშში დააჭირეთ Home-ს ReShade-ის მენიუს გასახსნელად და Scroll Lock-ს ეფექტების ჩასართავად ან გამოსართავად.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>სიღრმის ჩაწერა</value>

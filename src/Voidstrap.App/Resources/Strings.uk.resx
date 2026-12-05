@@ -11662,7 +11662,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
     <value>ReShade підключається до проходів рендерингу Vulkan у Roblox і бере буфер глибини разом із зображеннями swapchain, тож ефекти глибини працюють без змін у шейдерах Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Під час першого ввімкнення Voidstrap завантажує офіційний пакет шейдерів ReShade. Виберіть ефекти нижче, вони застосуються під час наступного запуску Roblox. У грі перемикайте їх клавішею Scroll Lock.</value>
+    <value>Під час першого ввімкнення Voidstrap завантажує офіційний пакет шейдерів ReShade. Виберіть ефекти нижче, вони застосуються під час наступного запуску Roblox. У грі натисніть Home, щоб відкрити меню ReShade, і Scroll Lock, щоб увімкнути або вимкнути ефекти.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Захоплення глибини</value>

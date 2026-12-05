@@ -11662,7 +11662,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>ReShade kytkeytyy Robloxin Vulkan-renderöintivaiheisiin ja ottaa syvyyspuskurin swapchain-kuvien rinnalla, joten syvyystehosteet toimivat koskematta Robloxin varjostimiin.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap lataa virallisen ReShade-varjostinpaketin, kun otat sen ensimmäisen kerran käyttöön. Valitse tehosteet alta, ne tulevat käyttöön Robloxin seuraavalla käynnistyksellä. Paina pelissä Scroll Lock vaihtaaksesi niitä.</value>
+    <value>Voidstrap lataa virallisen ReShade-varjostinpaketin, kun otat sen ensimmäisen kerran käyttöön. Valitse tehosteet alta, ne tulevat käyttöön Robloxin seuraavalla käynnistyksellä. Paina pelissä Home avataksesi ReShade-valikon ja Scroll Lock kytkeäksesi efektit päälle tai pois.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Syvyyden kaappaus</value>

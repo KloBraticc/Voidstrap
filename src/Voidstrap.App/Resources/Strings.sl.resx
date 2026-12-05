@@ -11353,7 +11353,7 @@ Omogočim RiShade?</value>
     <value>ReShade se priklopi na upodabljalne prehode Vulkan v Robloxu in vzame medpomnilnik globine skupaj s slikami swapchain, zato učinki globine delujejo brez spreminjanja senčilnikov Robloxa.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ob prvem vklopu prenese uradni paket senčilnikov ReShade. Izberite učinke spodaj, veljali bodo ob naslednjem zagonu Robloxa. V igri jih preklopite s tipko Scroll Lock.</value>
+    <value>Voidstrap ob prvem vklopu prenese uradni paket senčilnikov ReShade. Izberite učinke spodaj, veljali bodo ob naslednjem zagonu Robloxa. V igri pritisnite Home, da odprete meni ReShade, in Scroll Lock, da vklopite ali izklopite učinke.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Zajem globine</value>

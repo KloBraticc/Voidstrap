@@ -11353,7 +11353,7 @@ Mee ka RiShade rụọ ọrụ?</value>
     <value>ReShade na-ejikọ na usoro nsere Vulkan nke Roblox ma were ebe nchekwa omimi ya na onyonyo swapchain, ka mmetụta omimi rụọ ọrụ na-emetụghị ihe nkwụnye Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap na-ebudata ngwugwu ihe nkwụnye ReShade gọọmentị oge mbụ ị gbanyere ya. Họrọ mmetụta n'okpuru, ha ga-arụ ọrụ mgbe Roblox malitere ọzọ. Pịa Scroll Lock n'egwuregwu iji gbanye ma ọ bụ gbanyụọ ha.</value>
+    <value>Voidstrap na-ebudata ngwugwu ihe nkwụnye ReShade gọọmentị oge mbụ ị gbanyere ya. Họrọ mmetụta n'okpuru, ha ga-arụ ọrụ mgbe Roblox malitere ọzọ. N'egwuregwu, pịa Home iji mepee menu ReShade na Scroll Lock iji gbanye ma ọ bụ gbanyụọ mmetụta ndị ahụ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Njide omimi</value>

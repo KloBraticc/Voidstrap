@@ -11353,7 +11353,7 @@ RiShade सक्षम गर्ने?</value>
     <value>ReShade Roblox का Vulkan रेन्डर पासमा जोडिन्छ र swapchain छविसँगै डेप्थ बफर लिन्छ, त्यसैले Roblox शेडर नछोई गहिराइ प्रभावहरू काम गर्छन्।</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>पहिलो पटक सक्रिय गर्दा Voidstrap ले आधिकारिक ReShade शेडर प्याक डाउनलोड गर्छ। तल प्रभावहरू छान्नुहोस्, Roblox अर्को पटक सुरु हुँदा लागू हुन्छन्। खेलमा टगल गर्न Scroll Lock थिच्नुहोस्।</value>
+    <value>पहिलो पटक सक्रिय गर्दा Voidstrap ले आधिकारिक ReShade शेडर प्याक डाउनलोड गर्छ। तल प्रभावहरू छान्नुहोस्, Roblox अर्को पटक सुरु हुँदा लागू हुन्छन्। खेलमा ReShade मेनु खोल्न Home र इफेक्ट अन वा अफ गर्न Scroll Lock थिच्नुहोस्।</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>गहिराइ क्याप्चर</value>

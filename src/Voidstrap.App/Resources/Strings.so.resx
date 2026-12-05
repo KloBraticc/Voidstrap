@@ -11355,7 +11355,7 @@ Ma la shidaa RiShade?</value>
     <value>ReShade wuxuu ku xirmaa marxaladaha sawir-samaynta Vulkan ee Roblox oo wuxuu qaataa kaydka qoto-dheerida iyo sawirada swapchain, sidaas darteed saamaynta qoto-dheerida waxay shaqeysaa iyadoon la taaban shaders-ka Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap wuxuu soo dejiyaa xirmada rasmiga ah ee shaders-ka ReShade marka ugu horreysa ee aad shido. Ka dooro saamaynta hoose, waxay dhaqan galaan marka xigta ee Roblox bilaabmo. Ciyaarta dhexdeeda riix Scroll Lock si aad u beddesho.</value>
+    <value>Voidstrap wuxuu soo dejiyaa xirmada rasmiga ah ee shaders-ka ReShade marka ugu horreysa ee aad shido. Ka dooro saamaynta hoose, waxay dhaqan galaan marka xigta ee Roblox bilaabmo. Ciyaarta dhexdeeda, riix Home si aad u furto menu-ga ReShade iyo Scroll Lock si aad u shido ama u damiso saameynaha.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Qabashada qoto-dheerida</value>

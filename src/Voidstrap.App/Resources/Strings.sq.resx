@@ -11353,7 +11353,7 @@ Të aktivizohet RiShade?</value>
     <value>ReShade lidhet me kalimet e renderimit Vulkan të Roblox dhe merr buferin e thellësisë bashkë me imazhet e swapchain, kështu efektet e thellësisë punojnë pa prekur shaderat e Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap shkarkon paketën zyrtare të shaderave ReShade herën e parë që e aktivizon. Zgjidh efektet më poshtë, zbatohen në nisjen e ardhshme të Roblox. Shtyp Scroll Lock në lojë për t'i ndezur ose fikur.</value>
+    <value>Voidstrap shkarkon paketën zyrtare të shaderave ReShade herën e parë që e aktivizon. Zgjidh efektet më poshtë, zbatohen në nisjen e ardhshme të Roblox. Në lojë, shtyp Home për të hapur menynë e ReShade dhe Scroll Lock për t'i ndezur ose fikur efektet.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Kapja e thellësisë</value>

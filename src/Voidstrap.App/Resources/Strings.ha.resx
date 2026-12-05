@@ -11353,7 +11353,7 @@ A kunna RiShade?</value>
     <value>ReShade yana haɗuwa da matakan zana Vulkan na Roblox kuma yana ɗaukar ma'ajiyar zurfi tare da hotunan swapchain, don haka tasirin zurfi yana aiki ba tare da taɓa shaders na Roblox ba.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap yana sauke fakitin shaders na ReShade na hukuma a karon farko da ka kunna shi. Zaɓi tasirinka a ƙasa, za su yi aiki idan Roblox ya sake farawa. Danna Scroll Lock a wasan don kunnawa ko kashewa.</value>
+    <value>Voidstrap yana sauke fakitin shaders na ReShade na hukuma a karon farko da ka kunna shi. Zaɓi tasirinka a ƙasa, za su yi aiki idan Roblox ya sake farawa. A cikin wasa, danna Home don buɗe menu na ReShade da Scroll Lock don kunna ko kashe tasirin.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Ɗaukar zurfi</value>

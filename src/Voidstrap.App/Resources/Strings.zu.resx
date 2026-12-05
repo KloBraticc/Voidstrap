@@ -11354,7 +11354,7 @@ Vula i-RiShade?</value>
     <value>I-ReShade ixhuma ezigabeni zokudweba ze-Vulkan ze-Roblox futhi ithathe i-buffer yokujula kanye nezithombe ze-swapchain, ngakho imiphumela yokujula isebenza ngaphandle kokuthinta ama-shader e-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>I-Voidstrap ilanda iphakethe elisemthethweni lama-shader e-ReShade okokuqala uma uyivula. Khetha imiphumela ngezansi, izosebenza uma i-Roblox iqala futhi. Cindezela i-Scroll Lock emdlalweni ukuyivula noma ukuyicisha.</value>
+    <value>I-Voidstrap ilanda iphakethe elisemthethweni lama-shader e-ReShade okokuqala uma uyivula. Khetha imiphumela ngezansi, izosebenza uma i-Roblox iqala futhi. Emdlalweni, cindezela i-Home ukuze uvule imenyu ye-ReShade ne-Scroll Lock ukuze uvule noma ucishe imiphumela.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Ukuthwebula ukujula</value>

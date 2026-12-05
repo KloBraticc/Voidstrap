@@ -11663,7 +11663,7 @@ RiShade inschakelen?</value>
     <value>ReShade haakt in op de Vulkan-renderpasses van Roblox en pakt de dieptebuffer samen met de swapchain-afbeeldingen, zodat diepte-effecten werken zonder de shaders van Roblox aan te raken.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap downloadt het officiële ReShade-shaderpakket de eerste keer dat je het inschakelt. Kies hieronder je effecten, ze gelden vanaf de volgende start van Roblox. Druk in het spel op Scroll Lock om ze aan of uit te zetten.</value>
+    <value>Voidstrap downloadt het officiële ReShade-shaderpakket de eerste keer dat je het inschakelt. Kies hieronder je effecten, ze gelden vanaf de volgende start van Roblox. Druk in het spel op Home om het ReShade-menu te openen en op Scroll Lock om de effecten aan of uit te zetten.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Diepte vastleggen</value>

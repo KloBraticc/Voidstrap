@@ -2413,6 +2413,7 @@ public static class LaunchHandler
                     Voidstrap.Integrations.RiShade.LinuxReShade.BlockedByRiShade
                         ? "ReShade is skipped because RiShade is on, they cannot share Mocktail"
                         : "ReShade effects: " + (options.ReShadeEffects?.Count ?? 0) + ", depth capture " + (App.Settings.Prop.LinuxReShadeDepth ? "on" : "off")
+                            + ", in-game menu " + (string.IsNullOrWhiteSpace(options.OverlayLayerDirectory) ? "unavailable" : "on Home")
                 );
             App.Logger.WriteLine(
                 "LaunchHandler::PrepareLinuxEffectLayers",
@@ -2485,7 +2486,7 @@ public static class LaunchHandler
                 Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.NativeEffectEnvironment = nativeEnv;
                 Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(
                     !string.IsNullOrWhiteSpace(options.HomepageShader)
-                        && nativeEnv.ContainsKey("ENABLE_VKBASALT")
+                        && (nativeEnv.ContainsKey("ENABLE_VKBASALT") || nativeEnv.ContainsKey("VK_LOADER_LAYERS_ENABLE"))
                         && !nativeEnv.ContainsKey("DISABLE_VKBASALT")
                 );
                 if (forMocktail && nativeEnv.ContainsKey("DISABLE_VKBASALT"))
@@ -2515,7 +2516,7 @@ public static class LaunchHandler
             }
             Voidstrap.Integrations.Overlays.OverlayHub.SetLinuxHomepageNativeShaderActive(
                 !string.IsNullOrWhiteSpace(options.HomepageShader)
-                    && arguments.Any(argument => argument.Contains("ENABLE_VKBASALT=1", StringComparison.Ordinal))
+                    && Voidstrap.Platform.Linux.LinuxEffectLayers.UsesShaderLayer(arguments)
                     && !arguments.Any(argument => argument.Contains("DISABLE_VKBASALT=1", StringComparison.Ordinal))
             );
             if (forMocktail && elixirEnv?.ContainsKey("DISABLE_VKBASALT") == true)
@@ -2637,6 +2638,7 @@ public static class LaunchHandler
 
         if (
             options.WantsShaders
+            && string.IsNullOrWhiteSpace(options.OverlayLayerDirectory)
             && !Voidstrap.Platform.Linux.LinuxEffectLayers.IsInstalled(Voidstrap.Platform.Linux.LinuxEffectLayers.ShaderLayerId, flatpakAppId)
         )
         {

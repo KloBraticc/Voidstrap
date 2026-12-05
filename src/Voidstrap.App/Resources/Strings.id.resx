@@ -11663,7 +11663,7 @@ Aktifkan RiShade?</value>
     <value>ReShade terhubung ke render pass Vulkan Roblox dan mengambil depth buffer bersama gambar swapchain, jadi efek kedalaman berjalan tanpa menyentuh shader Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap mengunduh paket shader resmi ReShade saat pertama kali diaktifkan. Pilih efek di bawah, berlaku saat Roblox dimulai berikutnya. Tekan Scroll Lock di dalam game untuk menyalakan atau mematikannya.</value>
+    <value>Voidstrap mengunduh paket shader resmi ReShade saat pertama kali diaktifkan. Pilih efek di bawah, berlaku saat Roblox dimulai berikutnya. Di dalam game, tekan Home untuk membuka menu ReShade dan Scroll Lock untuk menyalakan atau mematikan efek.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Tangkapan kedalaman</value>

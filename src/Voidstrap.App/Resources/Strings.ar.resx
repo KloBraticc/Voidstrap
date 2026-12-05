@@ -11662,7 +11662,7 @@
     <value>يرتبط ReShade بمراحل عرض Vulkan في Roblox ويلتقط مخزن العمق مع صور سلسلة التبديل، فتعمل تأثيرات العمق دون المساس بمظللات Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>ينزّل Voidstrap حزمة مظللات ReShade الرسمية عند تشغيله أول مرة. اختر تأثيراتك أدناه، وستُطبق عند تشغيل Roblox التالي. اضغط Scroll Lock داخل اللعبة لتبديلها.</value>
+    <value>ينزّل Voidstrap حزمة مظللات ReShade الرسمية عند تشغيله أول مرة. اختر تأثيراتك أدناه، وستُطبق عند تشغيل Roblox التالي. اضغط Home داخل اللعبة لفتح قائمة ReShade وScroll Lock لتشغيل التأثيرات أو إيقافها.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>التقاط العمق</value>

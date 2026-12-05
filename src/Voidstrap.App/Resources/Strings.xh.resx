@@ -11354,7 +11354,7 @@ Vula i-RiShade?</value>
     <value>I-ReShade iqhagamshela kumanyathelo okuzoba e-Vulkan e-Roblox kwaye ithathe i-buffer yobunzulu kunye nemifanekiso ye-swapchain, ngoko iziphumo zobunzulu zisebenza ngaphandle kokuchukumisa ii-shader ze-Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>I-Voidstrap ikhuphela ipakethe esemthethweni ye-shader ye-ReShade okokuqala xa uyivula. Khetha iziphumo ngezantsi, ziya kusebenza xa i-Roblox iqala kwakhona. Cofa i-Scroll Lock emdlalweni ukuzivula okanye ukuzicima.</value>
+    <value>I-Voidstrap ikhuphela ipakethe esemthethweni ye-shader ye-ReShade okokuqala xa uyivula. Khetha iziphumo ngezantsi, ziya kusebenza xa i-Roblox iqala kwakhona. Emdlalweni, cofa i-Home ukuvula imenyu ye-ReShade kunye ne-Scroll Lock ukuvula okanye ukucima iziphumo.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Ukubamba ubunzulu</value>

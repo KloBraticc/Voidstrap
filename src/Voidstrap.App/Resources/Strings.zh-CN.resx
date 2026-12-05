@@ -11662,7 +11662,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>ReShade 挂接 Roblox 的 Vulkan 渲染通道，与交换链图像一起获取深度缓冲，因此深度效果无需改动 Roblox 的着色器即可运行。</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>首次开启时，Voidstrap 会下载官方 ReShade 着色器包。在下方选择效果，将在 Roblox 下次启动时生效。游戏中按 Scroll Lock 切换。</value>
+    <value>首次开启时，Voidstrap 会下载官方 ReShade 着色器包。在下方选择效果，将在 Roblox 下次启动时生效。游戏中按 Home 打开 ReShade 菜单，按 Scroll Lock 开关效果。</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>深度捕获</value>

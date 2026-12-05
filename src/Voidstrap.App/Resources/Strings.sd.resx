@@ -11353,7 +11353,7 @@ RiShade فعال ڪجي؟</value>
     <value>ReShade Roblox جي Vulkan رينڊر پاسن سان ڳنڍجي swapchain تصويرن سان گڏ ڊيپٿ بفر وٺي ٿو، تنهنڪري گهرائي جا اثر Roblox شيڊرن کي ڇهڻ کان سواءِ ڪم ڪن ٿا.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>پهريون ڀيرو آن ڪرڻ تي Voidstrap سرڪاري ReShade شيڊر پيڪ ڊائونلوڊ ڪري ٿو. هيٺ اثر چونڊيو، Roblox ايندڙ ڀيري شروع ٿيڻ تي لاڳو ٿيندا. راند ۾ ٽوگل ڪرڻ لاءِ Scroll Lock دٻايو.</value>
+    <value>پهريون ڀيرو آن ڪرڻ تي Voidstrap سرڪاري ReShade شيڊر پيڪ ڊائونلوڊ ڪري ٿو. هيٺ اثر چونڊيو، Roblox ايندڙ ڀيري شروع ٿيڻ تي لاڳو ٿيندا. راند ۾ ReShade مينيو کولڻ لاءِ Home ۽ اثر چالو يا بند ڪرڻ لاءِ Scroll Lock دٻايو.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>گهرائي ڪيپچر</value>

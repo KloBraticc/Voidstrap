@@ -11353,7 +11353,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>ReShade Roblox ର Vulkan ରେଣ୍ଡର ପାସରେ ଯୋଡ଼ି swapchain ଛବି ସହ ଡେପ୍ଥ ବଫର ନିଏ, ତେଣୁ Roblox ଶେଡରକୁ ନଛୁଇଁ ଗଭୀରତା ପ୍ରଭାବ କାମ କରେ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>ପ୍ରଥମ ଥର ଅନ କଲେ Voidstrap ଅଫିସିଆଲ ReShade ଶେଡର ପ୍ୟାକ ଡାଉନଲୋଡ କରେ। ତଳେ ପ୍ରଭାବ ବାଛନ୍ତୁ, Roblox ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ଲାଗୁ ହେବ। ଖେଳରେ ଟଗଲ କରିବାକୁ Scroll Lock ଦବାନ୍ତୁ।</value>
+    <value>ପ୍ରଥମ ଥର ଅନ କଲେ Voidstrap ଅଫିସିଆଲ ReShade ଶେଡର ପ୍ୟାକ ଡାଉନଲୋଡ କରେ। ତଳେ ପ୍ରଭାବ ବାଛନ୍ତୁ, Roblox ପରବର୍ତ୍ତୀ ଥର ଆରମ୍ଭ ହେଲେ ଲାଗୁ ହେବ। ଖେଳରେ ReShade ମେନୁ ଖୋଲିବାକୁ Home ଏବଂ ଇଫେକ୍ଟ ଚାଲୁ ବା ବନ୍ଦ କରିବାକୁ Scroll Lock ଦବାନ୍ତୁ।</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ଗଭୀରତା କ୍ୟାପଚର</value>

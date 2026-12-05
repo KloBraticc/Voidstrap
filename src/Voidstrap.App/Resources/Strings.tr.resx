@@ -11662,7 +11662,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>ReShade, Roblox'un Vulkan render geçişlerine bağlanır ve derinlik arabelleğini swapchain görüntüleriyle birlikte alır; böylece derinlik efektleri Roblox'un gölgelendiricilerine dokunmadan çalışır.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap, ilk açtığınızda resmi ReShade gölgelendirici paketini indirir. Efektleri aşağıdan seçin, Roblox bir sonraki açılışta uygulanır. Oyunda açıp kapatmak için Scroll Lock'a basın.</value>
+    <value>Voidstrap, ilk açtığınızda resmi ReShade gölgelendirici paketini indirir. Efektleri aşağıdan seçin, Roblox bir sonraki açılışta uygulanır. Oyunda ReShade menüsünü açmak için Home'a, efektleri açıp kapatmak için Scroll Lock'a basın.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Derinlik yakalama</value>

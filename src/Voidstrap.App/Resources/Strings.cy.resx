@@ -11352,7 +11352,7 @@ Galluogi RiShade?</value>
     <value>Mae ReShade yn bachu i basiau rendro Vulkan Roblox ac yn cymryd y byffer dyfnder gyda delweddau'r swapchain, felly mae effeithiau dyfnder yn gweithio heb newid arlliwwyr Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Mae Voidstrap yn lawrlwytho pecyn arlliwwyr swyddogol ReShade y tro cyntaf i chi ei droi ymlaen. Dewiswch effeithiau isod, maen nhw'n berthnasol y tro nesaf y bydd Roblox yn cychwyn. Pwyswch Scroll Lock yn y gêm i'w toglo.</value>
+    <value>Mae Voidstrap yn lawrlwytho pecyn arlliwwyr swyddogol ReShade y tro cyntaf i chi ei droi ymlaen. Dewiswch effeithiau isod, maen nhw'n berthnasol y tro nesaf y bydd Roblox yn cychwyn. Yn y gêm, pwyswch Home i agor dewislen ReShade a Scroll Lock i droi'r effeithiau ymlaen neu i ffwrdd.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Dal dyfnder</value>

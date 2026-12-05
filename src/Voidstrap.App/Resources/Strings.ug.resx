@@ -11352,7 +11352,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>ReShade Roblox نىڭ Vulkan رەسىم سىزىش باسقۇچلىرىغا ئۇلىنىپ swapchain رەسىملىرى بىلەن بىللە چوڭقۇرلۇق بۇففېرىنى ئالىدۇ، شۇڭا چوڭقۇرلۇق ئۈنۈملىرى Roblox سايىلىغۇچلىرىغا تەگمەي ئىشلەيدۇ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>تۇنجى قېتىم ئاچقاندا Voidstrap رەسمىي ReShade سايىلىغۇچ بوغچىسىنى چۈشۈرىدۇ. تۆۋەندە ئۈنۈملەرنى تاللاڭ، Roblox كېيىنكى قېتىم قوزغالغاندا كۈچكە ئىگە بولىدۇ. ئويۇندا ئالماشتۇرۇش ئۈچۈن Scroll Lock نى بېسىڭ.</value>
+    <value>تۇنجى قېتىم ئاچقاندا Voidstrap رەسمىي ReShade سايىلىغۇچ بوغچىسىنى چۈشۈرىدۇ. تۆۋەندە ئۈنۈملەرنى تاللاڭ، Roblox كېيىنكى قېتىم قوزغالغاندا كۈچكە ئىگە بولىدۇ. ئويۇندا ReShade تىزىملىكىنى ئېچىش ئۈچۈن Home نى، ئۈنۈملەرنى ئېچىش ياكى تاقاش ئۈچۈن Scroll Lock نى بېسىڭ.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>چوڭقۇرلۇق تۇتۇش</value>

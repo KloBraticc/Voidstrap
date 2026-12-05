@@ -11352,7 +11352,7 @@ RiShade ይንቃ?</value>
     <value>ReShade ወደ Roblox የVulkan ማሳያ ደረጃዎች ይገባና የጥልቀት ቋትን ከswapchain ምስሎች ጋር ይወስዳል፣ ስለዚህ የጥልቀት ውጤቶች የRoblox ሼደሮችን ሳይነኩ ይሰራሉ።</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ለመጀመሪያ ጊዜ ሲያበሩት ይፋዊውን የReShade ሼደር ጥቅል ያወርዳል። ውጤቶችዎን ከታች ይምረጡ፤ Roblox በሚቀጥለው ሲጀምር ይተገበራሉ። በጨዋታ ውስጥ ለማብራት/ለማጥፋት Scroll Lockን ይጫኑ።</value>
+    <value>Voidstrap ለመጀመሪያ ጊዜ ሲያበሩት ይፋዊውን የReShade ሼደር ጥቅል ያወርዳል። ውጤቶችዎን ከታች ይምረጡ፤ Roblox በሚቀጥለው ሲጀምር ይተገበራሉ። በጨዋታ ውስጥ የReShade ምናሌን ለመክፈት Home ን፣ ውጤቶቹን ለማብራት/ለማጥፋት Scroll Lockን ይጫኑ።</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>የጥልቀት ቀረጻ</value>

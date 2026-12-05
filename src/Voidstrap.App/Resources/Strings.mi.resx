@@ -11353,7 +11353,7 @@ Whakahohe i a RiShade?</value>
     <value>Ka hono a ReShade ki ngā tukanga whakaputa Vulkan a Roblox, ka tango i te pūrongo hōhonu me ngā atahanga swapchain, nō reira ka mahi ngā pānga hōhonu me te kore e pā ki ngā atarangi a Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Ka tikiake a Voidstrap i te pākete atarangi ReShade ōkawa i te wā tuatahi e whakakāngia ana. Kōwhiria ō pānga i raro, ka whai mana hei te tīmatanga e whai ake nei o Roblox. Pēhia a Scroll Lock i te kēmu hei huri.</value>
+    <value>Ka tikiake a Voidstrap i te pākete atarangi ReShade ōkawa i te wā tuatahi e whakakāngia ana. Kōwhiria ō pānga i raro, ka whai mana hei te tīmatanga e whai ake nei o Roblox. I te kēmu, pēhia a Home hei whakatuwhera i te tahua ReShade, ā, ko Scroll Lock hei huri i ngā pānga.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Hopu hōhonu</value>

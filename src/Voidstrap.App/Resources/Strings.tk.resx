@@ -11352,7 +11352,7 @@ RiShade açylsynmy?</value>
     <value>ReShade Roblox-yň Vulkan render geçişlerine birigýär we çuňluk buferini swapchain suratlary bilen bile alýar, şonuň üçin çuňluk effektleri Roblox şeýderlerine degmezden işleýär.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Ilkinji gezek açanyňyzda Voidstrap resmi ReShade şeýder bukjasyny ýükleýär. Aşakda effektleri saýlaň, olar Roblox indiki gezek başlananda ulanylýar. Oýunda üýtgetmek üçin Scroll Lock basyň.</value>
+    <value>Ilkinji gezek açanyňyzda Voidstrap resmi ReShade şeýder bukjasyny ýükleýär. Aşakda effektleri saýlaň, olar Roblox indiki gezek başlananda ulanylýar. Oýunda ReShade menýusyny açmak üçin Home, effektleri açmak ýa-da öçürmek üçin Scroll Lock basyň.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Çuňluk tutmak</value>

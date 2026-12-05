@@ -11663,7 +11663,7 @@ Włączyć RiShade?</value>
     <value>ReShade podpina się pod przebiegi renderowania Vulkan w Roblox i pobiera bufor głębi razem z obrazami swapchain, więc efekty głębi działają bez ingerencji w shadery Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap pobiera oficjalną paczkę shaderów ReShade przy pierwszym włączeniu. Wybierz efekty poniżej, zadziałają przy następnym uruchomieniu Roblox. W grze przełączaj je klawiszem Scroll Lock.</value>
+    <value>Voidstrap pobiera oficjalną paczkę shaderów ReShade przy pierwszym włączeniu. Wybierz efekty poniżej, zadziałają przy następnym uruchomieniu Roblox. W grze naciśnij Home, aby otworzyć menu ReShade, i Scroll Lock, aby włączyć lub wyłączyć efekty.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Przechwytywanie głębi</value>

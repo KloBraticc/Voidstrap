@@ -11352,7 +11352,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>ReShade, Roblox இன் Vulkan ரெண்டர் பாஸ்களுடன் இணைந்து swapchain படங்களுடன் ஆழ இடையகத்தைப் பெறுகிறது, எனவே Roblox ஷேடர்களைத் தொடாமல் ஆழ விளைவுகள் இயங்குகின்றன.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>முதல் முறை இயக்கும்போது Voidstrap அதிகாரப்பூர்வ ReShade ஷேடர் தொகுப்பைப் பதிவிறக்குகிறது. கீழே விளைவுகளைத் தேர்வுசெய்யவும், Roblox அடுத்து தொடங்கும்போது பொருந்தும். விளையாட்டில் மாற்ற Scroll Lock அழுத்தவும்.</value>
+    <value>முதல் முறை இயக்கும்போது Voidstrap அதிகாரப்பூர்வ ReShade ஷேடர் தொகுப்பைப் பதிவிறக்குகிறது. கீழே விளைவுகளைத் தேர்வுசெய்யவும், Roblox அடுத்து தொடங்கும்போது பொருந்தும். விளையாட்டில் ReShade மெனுவைத் திறக்க Home, விளைவுகளை இயக்க அல்லது அணைக்க Scroll Lock அழுத்தவும்.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ஆழப் பிடிப்பு</value>

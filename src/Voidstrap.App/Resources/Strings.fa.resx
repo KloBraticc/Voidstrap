@@ -11662,7 +11662,7 @@ RiShade فعال شود؟</value>
     <value>ReShade به گذرهای رندر Vulkan در Roblox متصل می‌شود و بافر عمق را همراه تصاویر swapchain می‌گیرد، تا جلوه‌های عمق بدون تغییر سایه‌زن‌های Roblox کار کنند.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap بسته رسمی سایه‌زن‌های ReShade را بار اولی که روشنش می‌کنید دانلود می‌کند. جلوه‌ها را در پایین انتخاب کنید؛ در اجرای بعدی Roblox اعمال می‌شوند. در بازی برای روشن/خاموش کردن Scroll Lock را بزنید.</value>
+    <value>Voidstrap بسته رسمی سایه‌زن‌های ReShade را بار اولی که روشنش می‌کنید دانلود می‌کند. جلوه‌ها را در پایین انتخاب کنید؛ در اجرای بعدی Roblox اعمال می‌شوند. در بازی Home را برای باز کردن منوی ReShade و Scroll Lock را برای روشن یا خاموش کردن افکت‌ها بزنید.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>ثبت عمق</value>

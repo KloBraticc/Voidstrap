@@ -11663,7 +11663,7 @@ Ativar o RiShade?</value>
     <value>O ReShade se conecta aos passes de renderização Vulkan do Roblox e pega o buffer de profundidade junto com as imagens da swapchain, então os efeitos de profundidade funcionam sem mexer nos shaders do Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>O Voidstrap baixa o pacote oficial de shaders do ReShade na primeira vez que você o ativa. Escolha seus efeitos abaixo, eles valem na próxima vez que o Roblox abrir. Pressione Scroll Lock no jogo para ligá-los ou desligá-los.</value>
+    <value>O Voidstrap baixa o pacote oficial de shaders do ReShade na primeira vez que você o ativa. Escolha seus efeitos abaixo, eles valem na próxima vez que o Roblox abrir. No jogo, pressione Home para abrir o menu do ReShade e Scroll Lock para ligar ou desligar os efeitos.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Captura de profundidade</value>

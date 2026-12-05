@@ -11352,7 +11352,7 @@ RiShade gaitu?</value>
     <value>ReShade Roblox-en Vulkan errendatze-pausoetara lotzen da eta sakonera-bufferra swapchain irudiekin batera hartzen du, beraz sakonera-efektuek Roblox-en itzalgailuak ukitu gabe funtzionatzen dute.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap-ek ReShade itzalgailu-pakete ofiziala deskargatzen du lehen aldiz aktibatzean. Aukeratu efektuak behean, Roblox hurrengoan abiaraztean aplikatuko dira. Sakatu Scroll Lock jokoan aktibatu edo desaktibatzeko.</value>
+    <value>Voidstrap-ek ReShade itzalgailu-pakete ofiziala deskargatzen du lehen aldiz aktibatzean. Aukeratu efektuak behean, Roblox hurrengoan abiaraztean aplikatuko dira. Jokoan, sakatu Home ReShade menua irekitzeko eta Scroll Lock efektuak aktibatu edo desaktibatzeko.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Sakonera-kaptura</value>

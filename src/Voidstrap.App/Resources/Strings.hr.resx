@@ -11663,7 +11663,7 @@ Omogućiti RiShade?</value>
     <value>ReShade se kači na Roblox Vulkan prolaze iscrtavanja i uzima međuspremnik dubine zajedno sa swapchain slikama, pa efekti dubine rade bez diranja Roblox sjenčača.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap preuzima službeni ReShade paket sjenčača kad ga prvi put uključite. Odaberite efekte ispod, primijenit će se pri sljedećem pokretanju Robloxa. Pritisnite Scroll Lock u igri za uključivanje ili isključivanje.</value>
+    <value>Voidstrap preuzima službeni ReShade paket sjenčača kad ga prvi put uključite. Odaberite efekte ispod, primijenit će se pri sljedećem pokretanju Robloxa. U igri pritisnite Home za otvaranje ReShade izbornika i Scroll Lock za uključivanje ili isključivanje efekata.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Hvatanje dubine</value>

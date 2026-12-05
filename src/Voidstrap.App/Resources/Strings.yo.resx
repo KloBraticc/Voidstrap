@@ -11354,7 +11354,7 @@ Apeere:
     <value>ReShade ń so mọ́ àwọn ìpele àwòrán Vulkan ti Roblox, ó sì ń mú buffer ìjìnlẹ̀ pẹ̀lú àwọn àwòrán swapchain, nítorí náà àwọn ipa ìjìnlẹ̀ ń ṣiṣẹ́ láìfọwọ́kan àwọn shader Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap ń ṣe ìgbàsílẹ̀ àpò shader ReShade òṣìṣẹ́ nígbà àkọ́kọ́ tí o bá tàn án. Yan àwọn ipa ní ìsàlẹ̀, wọ́n á ṣiṣẹ́ nígbà tí Roblox bá tún bẹ̀rẹ̀. Tẹ Scroll Lock nínú eré láti tan tàbí pa wọ́n.</value>
+    <value>Voidstrap ń ṣe ìgbàsílẹ̀ àpò shader ReShade òṣìṣẹ́ nígbà àkọ́kọ́ tí o bá tàn án. Yan àwọn ipa ní ìsàlẹ̀, wọ́n á ṣiṣẹ́ nígbà tí Roblox bá tún bẹ̀rẹ̀. Nínú eré, tẹ Home láti ṣí àkójọ ReShade àti Scroll Lock láti tan tàbí pa àwọn ipa náà.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Gbígbà ìjìnlẹ̀</value>

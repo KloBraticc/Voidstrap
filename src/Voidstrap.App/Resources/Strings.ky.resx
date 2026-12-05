@@ -11355,7 +11355,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>ReShade Roblox'тун Vulkan рендер өтүүлөрүнө туташып, тереңдик буферин swapchain сүрөттөрү менен кошо алат, ошондуктан тереңдик эффекттери Roblox шейдерлерине тийбей иштейт.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap биринчи күйгүзгөндө расмий ReShade шейдер топтомун жүктөйт. Төмөндө эффекттерди тандаңыз, алар Roblox кийинки жолу башталганда колдонулат. Оюнда которуу үчүн Scroll Lock басыңыз.</value>
+    <value>Voidstrap биринчи күйгүзгөндө расмий ReShade шейдер топтомун жүктөйт. Төмөндө эффекттерди тандаңыз, алар Roblox кийинки жолу башталганда колдонулат. Оюнда ReShade менюсун ачуу үчүн Home, эффекттерди күйгүзүү же өчүрүү үчүн Scroll Lock басыңыз.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Тереңдикти тартуу</value>

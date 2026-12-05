@@ -24,7 +24,8 @@ public sealed record LinuxEffectOptions(
 	IReadOnlyList<string>? ReShadeEffects = null,
 	string? ReShadeShaderPath = null,
 	string? ReShadeTexturePath = null,
-	bool DepthCapture = false)
+	bool DepthCapture = false,
+	string? OverlayLayerDirectory = null)
 {
 	public bool WantsShaders =>
 		!string.IsNullOrWhiteSpace(AntiAliasing)
@@ -45,6 +46,20 @@ public static class LinuxEffectLayers
 	public const string MangoHudLayerId = "org.freedesktop.Platform.VulkanLayer.MangoHud";
 
 	public const string DefaultLayerBranch = "25.08";
+
+	public const string OverlayLayerName = "VK_LAYER_VOIDSTRAP_reshade";
+
+	public const string OverlayLibraryName = "libvoidstrap_reshade.so";
+
+	public const string OverlayManifestName = "voidstrap_reshade.json";
+
+	public const string OverlaySoberWrapperName = "reshade-sober-launch.sh";
+
+	// Sober only loads Vulkan layers from trusted system paths and is killed in
+	// vkCreateInstance when a layer comes from the home directory. The Vulkan
+	// extension directory is a writable tmpfs inside its sandbox, so a launch
+	// script copies the layer there first.
+	public const string OverlaySoberLayerDirectory = "/usr/lib/extensions/vulkan/VoidstrapReShade";
 
 	private const string VulkanLayerExtension = "org.freedesktop.Platform.VulkanLayer";
 
@@ -439,6 +454,29 @@ public static class LinuxEffectLayers
 		}
 	}
 
+	public static bool UsesShaderLayer(IEnumerable<string> arguments)
+	{
+		foreach (string argument in arguments)
+		{
+			if (argument.Contains("ENABLE_VKBASALT=1", StringComparison.Ordinal)
+				|| argument.Contains("VK_LOADER_LAYERS_ENABLE=" + OverlayLayerName, StringComparison.Ordinal))
+				return true;
+		}
+		return false;
+	}
+
+	private static string? ReShadeRoot(LinuxEffectOptions options)
+	{
+		return string.IsNullOrWhiteSpace(options.ReShadeShaderPath) ? null : Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(options.ReShadeShaderPath));
+	}
+
+	private static bool IsInside(string path, string directory)
+	{
+		string full = Path.GetFullPath(path);
+		string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+		return string.Equals(full, root, StringComparison.Ordinal) || full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal);
+	}
+
 	private static string ReShadeEffectKey(string path, int index)
 	{
 		StringBuilder key = new("rs" + index.ToString(CultureInfo.InvariantCulture) + "_");
@@ -458,7 +496,34 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return arguments;
 
-		if (options.WantsShaders && IsInstalled(ShaderLayerId, flatpakAppId))
+		if (options.WantsShaders && !string.IsNullOrWhiteSpace(options.OverlayLayerDirectory))
+		{
+			// The ReShade overlay replaces vkBasalt and reads the same config. Its
+			// in-game menu reads input through X11, so the game runs on XWayland.
+			string overlay = options.OverlayLayerDirectory;
+			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
+			if (!IsInside(overlay, ConfigDirectory))
+				arguments.Add("--filesystem=" + overlay + ":ro");
+			arguments.Add("--nosocket=wayland");
+			arguments.Add("--socket=x11");
+			arguments.Add("--env=SDL_VIDEODRIVER=x11");
+			arguments.Add("--env=VK_LOADER_LAYERS_ENABLE=" + OverlayLayerName);
+			arguments.Add("--env=VKBASALT_CONFIG_FILE=" + ConfigFile);
+			string? reshadeRoot = ReShadeRoot(options);
+			if (reshadeRoot is not null)
+				arguments.Add("--env=VOIDSTRAP_RESHADE_DIR=" + reshadeRoot);
+			if (string.IsNullOrWhiteSpace(flatpakAppId))
+			{
+				arguments.Add("--env=VK_ADD_LAYER_PATH=" + OverlaySoberLayerDirectory);
+				arguments.Add("--env=VOIDSTRAP_RESHADE_LAYER_SOURCE=" + overlay);
+				arguments.Add("--command=" + Path.Combine(overlay, OverlaySoberWrapperName));
+			}
+			else
+			{
+				arguments.Add("--env=VK_ADD_LAYER_PATH=" + overlay);
+			}
+		}
+		else if (options.WantsShaders && IsInstalled(ShaderLayerId, flatpakAppId))
 		{
 			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
 			arguments.Add("--env=ENABLE_VKBASALT=1");
@@ -480,7 +545,17 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return environment;
 
-		if (options.WantsShaders && IsHostVulkanLayerInstalled(ShaderLayerId))
+		if (options.WantsShaders && !string.IsNullOrWhiteSpace(options.OverlayLayerDirectory))
+		{
+			environment["VK_ADD_LAYER_PATH"] = options.OverlayLayerDirectory;
+			environment["VK_LOADER_LAYERS_ENABLE"] = OverlayLayerName;
+			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;
+			environment["SDL_VIDEODRIVER"] = "x11";
+			string? reshadeRoot = ReShadeRoot(options);
+			if (reshadeRoot is not null)
+				environment["VOIDSTRAP_RESHADE_DIR"] = reshadeRoot;
+		}
+		else if (options.WantsShaders && IsHostVulkanLayerInstalled(ShaderLayerId))
 		{
 			environment["ENABLE_VKBASALT"] = "1";
 			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;

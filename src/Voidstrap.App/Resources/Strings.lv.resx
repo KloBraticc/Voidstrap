@@ -11353,7 +11353,7 @@ Iespējot RiShade?</value>
     <value>ReShade pieslēdzas Roblox Vulkan renderēšanas posmiem un paņem dziļuma buferi kopā ar swapchain attēliem, tāpēc dziļuma efekti darbojas, nemainot Roblox ēnotājus.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Pirmo reizi ieslēdzot, Voidstrap lejupielādē oficiālo ReShade ēnotāju pakotni. Izvēlieties efektus zemāk, tie tiks lietoti nākamajā Roblox palaišanā. Spēlē pārslēdziet tos ar Scroll Lock.</value>
+    <value>Pirmo reizi ieslēdzot, Voidstrap lejupielādē oficiālo ReShade ēnotāju pakotni. Izvēlieties efektus zemāk, tie tiks lietoti nākamajā Roblox palaišanā. Spēlē nospiediet Home, lai atvērtu ReShade izvēlni, un Scroll Lock, lai ieslēgtu vai izslēgtu efektus.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Dziļuma uztveršana</value>

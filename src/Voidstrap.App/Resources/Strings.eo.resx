@@ -11352,7 +11352,7 @@ Ekzemplo:
     <value>ReShade hokas en la Vulkan-bildigajn paŝojn de Roblox kaj prenas la profundan bufron kun la swapchain-bildoj, do profundaj efikoj funkcias sen tuŝi la ombrumilojn de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap elŝutas la oficialan ReShade-ombrumilan pakon la unuan fojon kiam vi ŝaltas ĝin. Elektu efikojn sube, ili aplikiĝas je la sekva lanĉo de Roblox. Premu Scroll Lock en la ludo por baskuligi ilin.</value>
+    <value>Voidstrap elŝutas la oficialan ReShade-ombrumilan pakon la unuan fojon kiam vi ŝaltas ĝin. Elektu efikojn sube, ili aplikiĝas je la sekva lanĉo de Roblox. En la ludo premu Home por malfermi la menuon de ReShade kaj Scroll Lock por ŝalti aŭ malŝalti la efektojn.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Profunda kaptado</value>

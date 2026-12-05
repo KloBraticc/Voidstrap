@@ -11352,7 +11352,7 @@ RiShade فعال کریں؟</value>
     <value>ReShade، Roblox کے Vulkan رینڈر پاسز سے جڑ کر swapchain تصاویر کے ساتھ ڈیپتھ بفر لیتا ہے، اس لیے Roblox شیڈرز کو چھوئے بغیر گہرائی کے اثرات کام کرتے ہیں۔</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>پہلی بار آن کرنے پر Voidstrap آفیشل ReShade شیڈر پیک ڈاؤن لوڈ کرتا ہے۔ نیچے اثرات منتخب کریں، Roblox اگلی بار شروع ہونے پر لاگو ہوں گے۔ گیم میں ٹوگل کرنے کے لیے Scroll Lock دبائیں۔</value>
+    <value>پہلی بار آن کرنے پر Voidstrap آفیشل ReShade شیڈر پیک ڈاؤن لوڈ کرتا ہے۔ نیچے اثرات منتخب کریں، Roblox اگلی بار شروع ہونے پر لاگو ہوں گے۔ گیم میں ReShade مینو کھولنے کے لیے Home اور اثرات آن یا آف کرنے کے لیے Scroll Lock دبائیں۔</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>گہرائی کیپچر</value>

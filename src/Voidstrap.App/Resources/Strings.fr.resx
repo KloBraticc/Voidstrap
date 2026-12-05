@@ -11661,7 +11661,7 @@ Activer RiShade ?</value>
     <value>ReShade s'accroche aux passes de rendu Vulkan de Roblox et récupère le tampon de profondeur avec les images de la swapchain, donc les effets de profondeur fonctionnent sans toucher aux shaders de Roblox.</value>
   </data>
   <data name="Ui.ReShade.Linux.Usage" xml:space="preserve">
-    <value>Voidstrap télécharge le pack officiel de shaders ReShade la première fois que vous l'activez. Choisissez vos effets ci-dessous, ils s'appliquent au prochain lancement de Roblox. Appuyez sur Arrêt défil (Scroll Lock) en jeu pour les activer ou désactiver.</value>
+    <value>Voidstrap télécharge le pack officiel de shaders ReShade la première fois que vous l'activez. Choisissez vos effets ci-dessous, ils s'appliquent au prochain lancement de Roblox. En jeu, appuyez sur Origine (Home) pour ouvrir le menu ReShade et sur Arrêt défil (Scroll Lock) pour activer ou désactiver les effets.</value>
   </data>
   <data name="Ui.ReShade.Linux.Depth.Title" xml:space="preserve">
     <value>Capture de profondeur</value>
