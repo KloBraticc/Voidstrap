@@ -22,7 +22,7 @@ public sealed partial class LinuxSoberInstaller
 	private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(500);
 	private const string RemoteName = "flathub";
 	private const string RemoteUrl = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-	private const string ReferenceUrl = "https://sober.vinegarhq.org/sober.flatpakref";
+	private const string ReferenceUrl = "https://dl.flathub.org/repo/appstream/org.vinegarhq.Sober.flatpakref";
 	private const string FlatpakMissingMessage = "Flatpak is not installed. Installing Sober will set it up automatically.";
 
 	private readonly IProcessService _processes;
