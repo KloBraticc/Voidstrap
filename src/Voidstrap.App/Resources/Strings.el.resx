@@ -11249,4 +11249,100 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
 
 Ενεργοποίηση RiShade;</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Στατιστικά</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Δείτε πώς, πότε και πόσο παίζετε σε αυτόν τον λογαριασμό.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Πώς, πότε και πόσο παίζετε.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Δεν έχει καταγραφεί χρόνος παιχνιδιού ακόμα. Ξεκινήστε ένα παιχνίδι και επιστρέψτε!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Συνολικός χρόνος παιχνιδιού</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>σε {0} συνεδρίες</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Συνεδρίες</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Μ.Ο. / συνεδρία</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Μεγαλύτερη συνεδρία</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Σερί ημερών</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Καλύτερο σερί</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Ημέρες παιχνιδιού</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ημ</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Ημερήσιος χρόνος παιχνιδιού</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Νωρίτερα</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Αργότερα</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2Ε</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1Μ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3Μ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Συνήθειες παιχνιδιού</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Πότε παίζετε, αθροιστικά</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Ώρα</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Ημέρα</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Μήνας</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Διάρκεια συνεδρίας</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} συνεδρίες ομαδοποιημένες κατά διάρκεια</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Παιχνίδια</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} παιχνίδια · {1} συνδέσεις</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} συνδέσεις</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}λ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}ω {1}λ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}ω</value>
+  </data>
 </root>

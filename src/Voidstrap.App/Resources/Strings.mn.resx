@@ -11252,4 +11252,100 @@ RiShade-ийг идэвхжүүлэх үү?</value>
 
 RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Статистик</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Энэ бүртгэлээр хэрхэн, хэзээ, хэр их тоглодгоо хараарай.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Хэрхэн, хэзээ, хэр их тоглодог.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Тоглосон хугацаа одоогоор бүртгэгдээгүй. Тоглоом эхлүүлээд эргэж ирээрэй!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Нийт тоглосон хугацаа</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} сешнээр</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Сешн</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Дундаж / сешн</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Хамгийн урт сешн</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Өдрийн дараалал</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Шилдэг дараалал</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Тоглосон өдөр</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} өд</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Өдрийн тоглосон хугацаа</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Өмнөх</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Дараах</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2д</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1с</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3с</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Тоглох зуршил</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Хэзээ тоглодог, нийлбэр</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Цаг</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Өдөр</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Сар</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Сешний урт</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Уртаар бүлэглэсэн {0} сешн</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Тоглоомууд</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} тоглоом · {1} нэгдэлт</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} нэгдэлт</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} ц {1} мин</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} ц</value>
+  </data>
 </root>

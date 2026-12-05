@@ -11558,4 +11558,100 @@ I-enable ang RiShade?</value>
 
 I-enable ang RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Istatistika</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Tingnan kung paano, kailan at gaano ka katagal maglaro sa account na ito.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Paano, kailan at gaano ka katagal maglaro.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Wala pang naitalang oras ng paglalaro. Maglunsad ng laro at bumalik!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Kabuuang oras ng paglalaro</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>sa {0} session</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Mga session</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Avg / session</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Pinakamahabang session</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Sunod-sunod na araw</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Pinakamahabang sunod-sunod</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Mga araw na naglaro</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}a</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Araw-araw na oras ng paglalaro</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Mas maaga</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Mas huli</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2L</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1B</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3B</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Mga pattern ng paglalaro</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Kailan ka naglalaro, pinagsama</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Oras</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Araw</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Buwan</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Haba ng session</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} session ayon sa haba</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Mga laro</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} laro · {1} pagsali</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} pagsali</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}o {1}m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}o</value>
+  </data>
 </root>

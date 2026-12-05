@@ -11560,4 +11560,100 @@ RiShade inschakelen?</value>
 
 RiShade inschakelen?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistieken</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Bekijk hoe, wanneer en hoeveel je met dit account speelt.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Hoe, wanneer en hoeveel je speelt.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Nog geen speeltijd vastgelegd. Start een game en kom terug!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Totale speeltijd</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>over {0} sessies</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Sessies</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Gem. / sessie</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Langste sessie</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Dagenreeks</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Beste reeks</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Gespeelde dagen</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Dagelijkse speeltijd</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Eerder</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2W</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Speelpatronen</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Wanneer je speelt, opgeteld</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Uur</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Maand</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Sessieduur</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} sessies gegroepeerd op duur</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} games · {1} keer meegedaan</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} keer meegedaan</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} u {1} m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} u</value>
+  </data>
 </root>

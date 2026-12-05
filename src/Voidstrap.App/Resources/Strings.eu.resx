@@ -11249,4 +11249,100 @@ RiShade gaitu?</value>
 
 RiShade gaitu?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Estatistikak</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Ikusi nola, noiz eta zenbat jokatzen duzun kontu honekin.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Nola, noiz eta zenbat jokatzen duzun.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Oraindik ez da jolas-denborarik erregistratu. Abiarazi joko bat eta itzuli!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Jolas-denbora guztira</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} saiotan</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Saioak</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Batez bestekoa / saioa</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Saiorik luzeena</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Egun-segida</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Segidarik onena</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Jokatutako egunak</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} e</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Eguneko jolas-denbora</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Lehenago</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Geroago</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2A</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1H</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3H</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Jolas-ohiturak</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Noiz jokatzen duzun, batuta</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Ordua</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Eguna</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Hilabetea</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Saioaren iraupena</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} saio iraupenaren arabera taldekatuta</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Jokoak</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} joko · {1} sarrera</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} sarrera</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
 </root>

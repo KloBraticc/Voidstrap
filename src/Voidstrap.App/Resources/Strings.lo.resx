@@ -11250,4 +11250,100 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
 
 ເປີດໃຊ້ RiShade ບໍ?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>ສະຖິຕິ</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>ເບິ່ງວ່າທ່ານຫຼິ້ນໃນບັນຊີນີ້ແນວໃດ, ເມື່ອໃດ ແລະ ຫຼາຍປານໃດ.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>ທ່ານຫຼິ້ນແນວໃດ, ເມື່ອໃດ ແລະ ຫຼາຍປານໃດ.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>ຍັງບໍ່ມີເວລາຫຼິ້ນທີ່ບັນທຶກໄວ້. ເປີດເກມແລ້ວກັບມາ!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>ເວລາຫຼິ້ນທັງໝົດ</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>ໃນ {0} ເຊສຊັນ</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>ເຊສຊັນ</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>ສະເລ່ຍ / ເຊສຊັນ</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>ເຊສຊັນທີ່ຍາວທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>ມື້ຕິດຕໍ່ກັນ</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>ຕິດຕໍ່ກັນດີທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>ມື້ທີ່ຫຼິ້ນ</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ມື້</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>ເວລາຫຼິ້ນປະຈຳວັນ</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>ກ່ອນໜ້າ</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>ຖັດໄປ</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2ອ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1ດ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3ດ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>ນິໄສການຫຼິ້ນ</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>ເວລາທີ່ທ່ານຫຼິ້ນ, ລວມກັນ</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>ຊົ່ວໂມງ</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>ມື້</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>ເດືອນ</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>ຄວາມຍາວເຊສຊັນ</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} ເຊສຊັນ ຕາມຄວາມຍາວ</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>ເກມ</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ເກມ · ເຂົ້າຮ່ວມ {1} ຄັ້ງ</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມ {0} ຄັ້ງ</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}ນ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}ຊມ {1}ນ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}ຊມ</value>
+  </data>
 </root>

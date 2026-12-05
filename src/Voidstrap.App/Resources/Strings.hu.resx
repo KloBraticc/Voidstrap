@@ -11560,4 +11560,100 @@ Bekapcsolod a RiShade-et?</value>
 
 Bekapcsolod a RiShade-et?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statisztika</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Nézd meg, hogyan, mikor és mennyit játszol ezzel a fiókkal.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Hogyan, mikor és mennyit játszol.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Még nincs rögzített játékidő. Indíts el egy játékot, és gyere vissza!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Teljes játékidő</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} munkamenet alatt</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Munkamenetek</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Átlag / munkamenet</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Leghosszabb munkamenet</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Napi sorozat</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Legjobb sorozat</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Játszott napok</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} n</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Napi játékidő</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Korábban</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Később</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2H</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1H</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3H</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Játékszokások</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Mikor játszol, összesítve</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Óra</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Nap</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Hónap</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Munkamenet hossza</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} munkamenet hossz szerint csoportosítva</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Játékok</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} játék · {1} csatlakozás</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} csatlakozás</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} p</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} ó {1} p</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} ó</value>
+  </data>
 </root>

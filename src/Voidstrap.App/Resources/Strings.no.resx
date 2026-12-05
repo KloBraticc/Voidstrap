@@ -11250,4 +11250,100 @@ Aktivere RiShade?</value>
 
 Aktivere RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistikk</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Se hvordan, når og hvor mye du spiller på denne kontoen.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Hvordan, når og hvor mye du spiller.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Ingen spilletid registrert ennå. Start et spill og kom tilbake!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Total spilletid</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>over {0} økter</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Økter</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Snitt / økt</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Lengste økt</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Dagsrekke</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Beste rekke</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Spilte dager</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Daglig spilletid</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Tidligere</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Senere</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2U</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Spillemønstre</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Når du spiller, lagt sammen</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Måned</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Øktlengde</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} økter gruppert etter lengde</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} spill · {1} tilkoblinger</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} tilkoblinger</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} t {1} m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} t</value>
+  </data>
 </root>

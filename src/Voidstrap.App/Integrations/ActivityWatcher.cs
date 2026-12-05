@@ -1217,6 +1217,7 @@ public partial class ActivityWatcher : IDisposable
     {
         ActivityData session = Data;
         session.TimeLeft = DateTime.Now;
+        PlaySessionLog.Record(session);
         lock (History)
         {
             History.Insert(0, session);

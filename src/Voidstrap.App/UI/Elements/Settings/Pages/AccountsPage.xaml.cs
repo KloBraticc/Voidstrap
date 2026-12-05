@@ -52,6 +52,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 NavigationService?.Navigate(new AvatarPage(row.Model));
         }
 
+        private void OpenStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel.SelectedAccount is AccountRow row && row.Model.UserId > 0)
+                NavigationService?.Navigate(new StatisticsPage(row.Model));
+        }
+
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             AddMenu.PlacementTarget = AddButton;

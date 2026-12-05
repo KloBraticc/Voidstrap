@@ -11250,4 +11250,100 @@ Alefa ve ny RiShade?</value>
 
 Alefa ve ny RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Antontan'isa</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Jereo ny fomba, ny fotoana ary ny habetsahan'ny filalaovanao amin'ity kaonty ity.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Ny fomba, ny fotoana ary ny habetsahan'ny filalaovanao.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Tsy mbola misy fotoana filalaovana voarakitra. Alefaso ny lalao dia miverena!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Fotoana filalaovana rehetra</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>nandritra ny fotoana {0}</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Fotoana</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Salan'isa / fotoana</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Fotoana lava indrindra</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Andro nifanesy</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Fifanesena tsara indrindra</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Andro nilalaovana</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}a</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Fotoana filalaovana isan'andro</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Teo aloha</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Taty aoriana</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2H</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1V</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3V</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Fahazarana filalaovana</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Rehefa milalao ianao, atambatra</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Andro</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Volana</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Halavan'ny fotoana</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Fotoana {0} voasokajy araka ny halavany</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Lalao</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>Lalao {0} · fidirana {1}</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>fidirana {0}</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}o {1}m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}o</value>
+  </data>
 </root>

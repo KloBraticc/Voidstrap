@@ -11250,4 +11250,100 @@ Zapnúť RiShade?</value>
 
 Zapnúť RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Štatistiky</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Pozrite sa, ako, kedy a koľko hráte na tomto účte.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Ako, kedy a koľko hráte.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Zatiaľ nebol zaznamenaný žiadny herný čas. Spustite hru a vráťte sa!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Celkový herný čas</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>za {0} relácií</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Relácie</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Priemer / relácia</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Najdlhšia relácia</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Séria dní</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Najlepšia séria</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Odohraných dní</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Denný herný čas</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Skôr</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Neskôr</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2T</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Herné návyky</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Kedy hráte, spolu</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Hodina</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Deň</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Mesiac</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Dĺžka relácie</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} relácií zoskupených podľa dĺžky</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Hry</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} hier · {1} pripojení</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} pripojení</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
 </root>

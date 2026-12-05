@@ -11250,4 +11250,100 @@ Të aktivizohet RiShade?</value>
 
 Të aktivizohet RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Shiko si, kur dhe sa luan në këtë llogari.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Si, kur dhe sa luan.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Ende nuk është regjistruar kohë loje. Nis një lojë dhe kthehu!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Koha totale e lojës</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>në {0} seanca</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Seanca</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Mesatarja / seancë</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Seanca më e gjatë</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Seri ditësh</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Seria më e mirë</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Ditë të luajtura</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Koha ditore e lojës</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Më herët</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Më vonë</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2J</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Zakonet e lojës</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Kur luan, të mbledhura</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Dita</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Muaji</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Gjatësia e seancës</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} seanca të grupuara sipas gjatësisë</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Lojëra</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} lojëra · {1} hyrje</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} hyrje</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} o {1} min</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} o</value>
+  </data>
 </root>

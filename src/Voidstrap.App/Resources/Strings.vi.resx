@@ -11559,4 +11559,100 @@ Bật RiShade?</value>
 
 Bật RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Thống kê</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Xem bạn chơi bằng tài khoản này như thế nào, khi nào và bao nhiêu.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Bạn chơi như thế nào, khi nào và bao nhiêu.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Chưa ghi nhận thời gian chơi. Hãy mở một trò chơi rồi quay lại!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Tổng thời gian chơi</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>qua {0} phiên</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Phiên</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>TB / phiên</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Phiên dài nhất</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Chuỗi ngày</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Chuỗi dài nhất</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Số ngày đã chơi</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ngày</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Thời gian chơi hằng ngày</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Sau</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2T</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1Th</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3Th</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Thói quen chơi</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Thời điểm bạn chơi, cộng dồn</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Giờ</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Tháng</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Độ dài phiên</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} phiên theo độ dài</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Trò chơi</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} trò chơi · {1} lượt vào</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} lượt vào</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} giờ {1} phút</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} giờ</value>
+  </data>
 </root>

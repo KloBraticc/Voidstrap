@@ -11559,4 +11559,100 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
 
 啟用 RiShade？</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>查看你在此帳號上如何、何時以及玩了多久。</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>你如何、何時以及玩了多久。</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>尚未記錄任何遊戲時間。啟動一個遊戲後再回來看看吧！</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>總遊戲時間</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>共 {0} 次工作階段</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>工作階段</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>平均 / 階段</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>最長階段</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>連續天數</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>最長連續</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>遊戲天數</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>每日遊戲時間</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>更早</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>更晚</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2週</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1月</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3月</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>遊戲習慣</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>你玩遊戲的時間，累計</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>小時</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>星期</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>月份</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>階段長度</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} 次工作階段依長度分組</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>遊戲</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} 個遊戲 · {1} 次加入</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} 次加入</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}時{1}分</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}時</value>
+  </data>
 </root>

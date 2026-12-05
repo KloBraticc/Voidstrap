@@ -11252,4 +11252,100 @@ Voidstrap блокира програме, друге фасцикле и ваш
 
 Омогућити RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Погледајте како, када и колико играте на овом налогу.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Како, када и колико играте.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Још није забележено време играња. Покрените игру и вратите се!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Укупно време играња</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>кроз {0} сесија</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Сесије</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Просек / сесија</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Најдужа сесија</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Низ дана</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Најбољи низ</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Дана играно</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} д</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Дневно време играња</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Раније</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Касније</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2Н</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1М</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3М</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Навике играња</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Када играте, сабрано</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Сат</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Дан</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Месец</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Дужина сесије</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} сесија груписано по дужини</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Игре</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} игара · {1} придруживања</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} придруживања</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
 </root>

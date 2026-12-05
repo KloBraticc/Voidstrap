@@ -11559,4 +11559,100 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
 
 Увімкнути RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Дізнайтеся, як, коли та скільки ви граєте на цьому акаунті.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Як, коли та скільки ви граєте.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Ігровий час ще не записано. Запустіть гру та повертайтеся!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Загальний ігровий час</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>за {0} сеансів</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Сеанси</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Середнє / сеанс</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Найдовший сеанс</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Серія днів</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Найкраща серія</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Днів у грі</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} д</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Щоденний ігровий час</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Раніше</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Пізніше</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2Т</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1М</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3М</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Ігрові звички</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Коли ви граєте, разом</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Година</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Місяць</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Тривалість сеансу</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} сеансів за тривалістю</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Ігри</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ігор · {1} входів</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} входів</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} хв</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} год {1} хв</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} год</value>
+  </data>
 </root>

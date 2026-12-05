@@ -11251,4 +11251,100 @@ RiShade yoqilsinmi?</value>
 
 RiShade yoqilsinmi?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Ushbu hisobda qanday, qachon va qancha o'ynashingizni ko'ring.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Qanday, qachon va qancha o'ynaysiz.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Hali o'yin vaqti qayd etilmagan. O'yinni ishga tushiring va qayting!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Umumiy o'yin vaqti</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} seansda</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Seanslar</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>O'rtacha / seans</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Eng uzun seans</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Kunlar seriyasi</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Eng yaxshi seriya</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>O'ynalgan kunlar</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} k</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Kunlik o'yin vaqti</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Oldinroq</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Keyinroq</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2H</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1O</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3O</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>O'yin odatlari</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Qachon o'ynaysiz, jami</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Soat</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Kun</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Oy</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Seans uzunligi</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Uzunligi bo'yicha {0} seans</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>O'yinlar</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} o'yin · {1} qo'shilish</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} qo'shilish</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} daq</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} s {1} daq</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
 </root>

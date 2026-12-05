@@ -11559,4 +11559,100 @@ Otetaanko RiShade käyttöön?</value>
 
 Otetaanko RiShade käyttöön?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Tilastot</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Katso, miten, milloin ja kuinka paljon pelaat tällä tilillä.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Miten, milloin ja kuinka paljon pelaat.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Peliaikaa ei ole vielä tallennettu. Käynnistä peli ja palaa!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Peliaika yhteensä</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} istunnossa</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Istunnot</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Keskim. / istunto</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Pisin istunto</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Päiväputki</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Paras putki</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Pelattuja päiviä</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} pv</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Päivittäinen peliaika</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Aiemmin</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Myöhemmin</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2V</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1K</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3K</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Pelitottumukset</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Milloin pelaat, yhteensä</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Tunti</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Päivä</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Kuukausi</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Istunnon pituus</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} istuntoa pituuden mukaan</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Pelit</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} peliä · {1} liittymistä</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} liittymistä</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} t {1} min</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} t</value>
+  </data>
 </root>

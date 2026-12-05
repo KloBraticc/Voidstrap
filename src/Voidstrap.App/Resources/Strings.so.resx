@@ -11252,4 +11252,100 @@ Ma la shidaa RiShade?</value>
 
 Ma la shidaa RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Tirakoob</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Eeg sida, goorta iyo inta aad ku ciyaarto akoonkan.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Sida, goorta iyo inta aad ciyaarto.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Weli wax waqti ciyaar ah lama diiwaangelin. Bilow ciyaar oo soo noqo!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Wadarta waqtiga ciyaarta</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} fadhi gudahood</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Fadhiyo</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Celcelis / fadhi</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Fadhiga ugu dheer</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Maalmo isku xiga</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Isku xigta ugu fiican</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Maalmaha la ciyaaray</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Waqtiga ciyaarta maalinlaha</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Hore</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Dambe</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2T</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1B</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3B</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Caadooyinka ciyaarta</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Goorta aad ciyaarto, la isku daray</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Saac</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Maalin</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Bil</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Dhererka fadhiga</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} fadhi oo dherer loo kooxeeyay</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Ciyaaraha</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ciyaarood · {1} ku biirid</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} ku biirid</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}d</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}s {1}d</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
 </root>

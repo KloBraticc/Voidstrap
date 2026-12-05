@@ -11251,4 +11251,100 @@ Bulela RiShade?</value>
 
 Bulela RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Lipalo</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Bona hore na o bapala joang, neng le hakae akhaontong ena.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Hore na o bapala joang, neng le hakae.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Ha ho nako ea ho bapala e ngotsoeng hajoale. Qala papali ebe o khutla!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Kakaretso ea nako ea ho bapala</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>ka linako tse {0}</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Linako</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Karolelano / nako</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Nako e telele ka ho fetisisa</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Letoto la matsatsi</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Letoto le letle ka ho fetisisa</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Matsatsi a bapetsoeng</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}l</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Nako ea ho bapala ea letsatsi le letsatsi</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Pejana</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Hamorao</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2B</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1K</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3K</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Mekhoa ea ho bapala</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Ha o bapala, e kopantsoe</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Letsatsi</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Khoeli</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Bolelele ba nako</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Linako tse {0} tse arotsoeng ka bolelele</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Lipapali</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>Lipapali tse {0} · ho kena ha {1}</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>ho kena ha {0}</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}h</value>
+  </data>
 </root>

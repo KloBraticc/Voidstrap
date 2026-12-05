@@ -11560,4 +11560,100 @@ RiShade를 사용하시겠습니까?</value>
 
 RiShade를 사용하시겠습니까?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>통계</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>이 계정으로 어떻게, 언제, 얼마나 플레이하는지 확인하세요.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>어떻게, 언제, 얼마나 플레이하는지.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>아직 기록된 플레이 시간이 없습니다. 게임을 실행한 뒤 다시 오세요!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>총 플레이 시간</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0}개 세션</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>세션</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>평균 / 세션</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>가장 긴 세션</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>연속 일수</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>최고 연속</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>플레이한 날</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}일</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>일별 플레이 시간</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2주</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1개월</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3개월</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>플레이 패턴</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>플레이한 시간대 합계</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>요일</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>월</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>세션 길이</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>길이별 세션 {0}개</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>게임 {0}개 · 참가 {1}회</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>참가 {0}회</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}시간 {1}분</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
 </root>

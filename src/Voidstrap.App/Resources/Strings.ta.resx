@@ -11249,4 +11249,100 @@ RiShade-ஐ இயக்கவா?</value>
 
 RiShade-ஐ இயக்கவா?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>புள்ளிவிவரங்கள்</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>இந்தக் கணக்கில் நீங்கள் எப்படி, எப்போது, எவ்வளவு விளையாடுகிறீர்கள் என்பதைப் பாருங்கள்.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>நீங்கள் எப்படி, எப்போது, எவ்வளவு விளையாடுகிறீர்கள்.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>இதுவரை விளையாட்டு நேரம் பதிவாகவில்லை. ஒரு கேமைத் தொடங்கி திரும்பி வாருங்கள்!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>மொத்த விளையாட்டு நேரம்</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} அமர்வுகளில்</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>அமர்வுகள்</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>சராசரி / அமர்வு</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>நீண்ட அமர்வு</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>நாள் தொடர்</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>சிறந்த தொடர்</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>விளையாடிய நாட்கள்</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} நா</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>தினசரி விளையாட்டு நேரம்</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>முந்தைய</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>பிந்தைய</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2வா</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1மா</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3மா</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>விளையாட்டுப் பழக்கங்கள்</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>நீங்கள் விளையாடும் நேரம், மொத்தம்</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>மணி</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>நாள்</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>மாதம்</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>அமர்வு நீளம்</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>நீளப்படி {0} அமர்வுகள்</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>கேம்கள்</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} கேம்கள் · {1} இணைவுகள்</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} இணைவுகள்</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}நி</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}ம {1}நி</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}ம</value>
+  </data>
 </root>

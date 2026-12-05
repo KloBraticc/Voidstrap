@@ -11250,4 +11250,100 @@ Virkja RiShade?</value>
 
 Virkja RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Tölfræði</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Sjáðu hvernig, hvenær og hversu mikið þú spilar á þessum reikningi.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Hvernig, hvenær og hversu mikið þú spilar.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Enginn spilatími skráður enn. Ræstu leik og komdu aftur!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Heildarspilatími</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>í {0} lotum</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Lotur</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Meðaltal / lota</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Lengsta lota</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Dagaröð</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Besta röð</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Spilaðir dagar</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Daglegur spilatími</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Fyrr</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Síðar</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2V</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Spilavenjur</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Hvenær þú spilar, samanlagt</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Klukkustund</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Dagur</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Mánuður</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Lengd lotu</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} lotur flokkaðar eftir lengd</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Leikir</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} leikir · {1} tengingar</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} tengingar</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} mín</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} klst {1} mín</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} klst</value>
+  </data>
 </root>

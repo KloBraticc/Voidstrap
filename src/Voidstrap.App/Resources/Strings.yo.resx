@@ -11251,4 +11251,100 @@ Apeere:
 
 Ṣé kí a mú RiShade ṣiṣẹ́?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Àwọn ìṣirò</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Wo bí, ìgbà àti iye tí o ń ṣeré lórí àkọọ́lẹ̀ yìí.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Bí, ìgbà àti iye tí o ń ṣeré.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Kò sí àkókò eré tí a gbà sílẹ̀ síbẹ̀. Ṣí eré kan kí o sì padà wá!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Àpapọ̀ àkókò eré</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>nínú ìgbà {0}</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Àwọn ìgbà</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Àròpín / ìgbà</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Ìgbà tó gùn jùlọ</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Ọjọ́ tí ó tẹ̀lé ara</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Èyí tó dára jùlọ</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Ọjọ́ tí o ṣeré</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}ọ</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Àkókò eré ojoojúmọ́</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Ṣáájú</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Lẹ́yìn</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2Ọ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1O</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3O</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Àṣà eré</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Ìgbà tí o ń ṣeré, àpapọ̀</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Wákàtí</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Ọjọ́</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Oṣù</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Gígùn ìgbà</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Ìgbà {0} tí a pín nípa gígùn</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Àwọn eré</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>Eré {0} · ìdarapọ̀ {1}</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>ìdarapọ̀ {0}</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}ì</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}w {1}ì</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}w</value>
+  </data>
 </root>

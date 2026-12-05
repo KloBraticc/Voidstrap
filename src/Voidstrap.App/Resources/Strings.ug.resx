@@ -11249,4 +11249,100 @@ RiShade نى قوزغىتامسىز؟</value>
 
 RiShade نى قوزغىتامسىز؟</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>ستاتىستىكا</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>بۇ ھېساباتتا قانداق، قاچان ۋە قانچىلىك ئوينايدىغانلىقىڭىزنى كۆرۈڭ.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>قانداق، قاچان ۋە قانچىلىك ئوينايسىز.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>تېخى ئويۇن ۋاقتى خاتىرىلەنمىدى. ئويۇن قوزغىتىپ قايتىپ كېلىڭ!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>ئومۇمىي ئويۇن ۋاقتى</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} قېتىملىق سۆھبەتتە</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>سۆھبەتلەر</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>ئوتتۇرىچە / سۆھبەت</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>ئەڭ ئۇزۇن سۆھبەت</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>كۈن قاتارى</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>ئەڭ ياخشى قاتار</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>ئوينىغان كۈنلەر</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ك</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>كۈندىلىك ئويۇن ۋاقتى</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>ئىلگىرى</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>كېيىن</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2ھ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1ئ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3ئ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>ئويناش ئادىتى</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>قاچان ئوينايسىز، يىغىندا</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>سائەت</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>كۈن</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>ئاي</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>سۆھبەت ئۇزۇنلۇقى</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>ئۇزۇنلۇق بويىچە {0} سۆھبەت</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>ئويۇنلار</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ئويۇن · {1} قېتىم قاتنىشىش</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} قېتىم قاتنىشىش</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} م</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} س {1} م</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} س</value>
+  </data>
 </root>

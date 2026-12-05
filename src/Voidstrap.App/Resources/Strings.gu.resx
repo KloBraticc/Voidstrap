@@ -11250,4 +11250,100 @@ RiShade ચાલુ કરીએ?</value>
 
 RiShade ચાલુ કરીએ?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>આંકડા</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>આ એકાઉન્ટ પર તમે કેવી રીતે, ક્યારે અને કેટલું રમો છો તે જુઓ.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>તમે કેવી રીતે, ક્યારે અને કેટલું રમો છો.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>હજી કોઈ રમવાનો સમય નોંધાયો નથી. ગેમ શરૂ કરો અને પાછા આવો!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>કુલ રમવાનો સમય</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} સત્રોમાં</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>સત્રો</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>સરેરાશ / સત્ર</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>સૌથી લાંબું સત્ર</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>દિવસની શ્રેણી</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>શ્રેષ્ઠ શ્રેણી</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>રમેલા દિવસો</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} દિ</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>દૈનિક રમવાનો સમય</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>પહેલાં</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>પછી</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2અ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1મ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3મ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>રમવાની ટેવો</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>તમે ક્યારે રમો છો, સરવાળો</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>કલાક</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>દિવસ</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>મહિનો</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>સત્રની લંબાઈ</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>લંબાઈ મુજબ {0} સત્રો</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>ગેમ્સ</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ગેમ્સ · {1} જોડાણ</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} જોડાણ</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}મિ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}ક {1}મિ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}ક</value>
+  </data>
 </root>

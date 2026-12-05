@@ -11559,4 +11559,100 @@
 
 هل تريد تفعيل RiShade؟</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>الإحصائيات</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>اعرف كيف ومتى وكم تلعب على هذا الحساب.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>كيف ومتى وكم تلعب.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>لم يُسجَّل وقت لعب بعد. شغّل لعبة ثم عد!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>إجمالي وقت اللعب</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>خلال {0} جلسات</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>المتوسط / جلسة</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>أطول جلسة</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>سلسلة الأيام</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>أفضل سلسلة</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>أيام اللعب</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ي</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>وقت اللعب اليومي</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>أقدم</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>أحدث</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>أسبوعان</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>شهر</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3 أشهر</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>أنماط اللعب</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>متى تلعب، مجمّعًا</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>الساعة</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>طول الجلسة</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} جلسات مجمّعة حسب الطول</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>الألعاب</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ألعاب · {1} انضمامات</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} انضمامات</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} د</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} س {1} د</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} س</value>
+  </data>
 </root>

@@ -11560,4 +11560,100 @@ Voidstrap блокирует программы, другие папки и Ва
 
 Включить RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Узнайте, как, когда и сколько вы играете на этом аккаунте.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Как, когда и сколько вы играете.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Игровое время пока не записано. Запустите игру и возвращайтесь!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Общее игровое время</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>за {0} сеансов</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Сеансы</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Среднее / сеанс</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Самый долгий сеанс</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Серия дней</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Лучшая серия</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Дней в игре</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} д</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Ежедневное игровое время</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Раньше</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2Н</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1М</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3М</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Игровые привычки</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Когда вы играете, в сумме</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Месяц</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Длительность сеанса</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} сеансов по длительности</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} игр · {1} входов</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} входов</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
 </root>

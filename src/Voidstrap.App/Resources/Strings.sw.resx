@@ -11251,4 +11251,100 @@ Washa RiShade?</value>
 
 Washa RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Takwimu</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Angalia jinsi, lini na kiasi gani unacheza kwenye akaunti hii.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Jinsi, lini na kiasi gani unacheza.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Bado hakuna muda wa kucheza uliorekodiwa. Zindua mchezo kisha urudi!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Jumla ya muda wa kucheza</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>katika vipindi {0}</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Vipindi</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Wastani / kipindi</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Kipindi kirefu zaidi</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Mfululizo wa siku</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Mfululizo bora</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Siku ulizocheza</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Muda wa kucheza kila siku</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Awali</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Baadaye</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2W</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Mazoea ya kucheza</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Unapocheza, jumla</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Saa</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Siku</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Mwezi</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Urefu wa kipindi</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Vipindi {0} vilivyopangwa kwa urefu</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Michezo</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>Michezo {0} · kujiunga {1}</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>kujiunga {0}</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}d</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}s {1}d</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
 </root>

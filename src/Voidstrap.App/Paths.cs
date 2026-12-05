@@ -910,6 +910,7 @@ internal static class Paths
             "RobloxState.json",
             "ServerHistory.json",
             "PlayTimeStore.json",
+            "PlaySessions.json",
             "BackgroundSettings.json",
             "ModManifest.txt",
         ];

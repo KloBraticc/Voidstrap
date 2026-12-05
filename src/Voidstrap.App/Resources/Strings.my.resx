@@ -11249,4 +11249,100 @@ RiShade ကို ဖွင့်မလား?</value>
 
 RiShade ကို ဖွင့်မလား?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>စာရင်းအင်း</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>ဤအကောင့်တွင် သင်မည်သို့၊ မည်သည့်အချိန်နှင့် မည်မျှ ကစားသည်ကို ကြည့်ပါ။</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>သင်မည်သို့၊ မည်သည့်အချိန်နှင့် မည်မျှ ကစားသည်။</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>ကစားချိန် မှတ်တမ်း မရှိသေးပါ။ ဂိမ်းတစ်ခု ဖွင့်ပြီး ပြန်လာပါ။</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>စုစုပေါင်း ကစားချိန်</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>ဆက်ရှင် {0} ခုတွင်</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>ဆက်ရှင်များ</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>ပျမ်းမျှ / ဆက်ရှင်</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>အရှည်ဆုံး ဆက်ရှင်</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>ဆက်တိုက်ရက်</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>အကောင်းဆုံး ဆက်တိုက်</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>ကစားခဲ့သည့်ရက်</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ရက်</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>နေ့စဉ် ကစားချိန်</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>အရင်</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>နောက်</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>၂ပတ်</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>၁လ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>၃လ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>ကစားပုံ</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>ကစားချိန်များ ပေါင်းထားသည်</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>နာရီ</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>နေ့</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>လ</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>ဆက်ရှင် အရှည်</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>အရှည်အလိုက် ဆက်ရှင် {0} ခု</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>ဂိမ်းများ</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>ဂိမ်း {0} ခု · ဝင်ရောက်မှု {1} ကြိမ်</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>ဝင်ရောက်မှု {0} ကြိမ်</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}မ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}န {1}မ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}န</value>
+  </data>
 </root>

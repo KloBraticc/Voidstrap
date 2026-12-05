@@ -11251,4 +11251,100 @@ RiShade aktiv edilsin?</value>
 
 RiShade aktiv edilsin?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Bu hesabda necə, nə vaxt və nə qədər oynadığınıza baxın.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Necə, nə vaxt və nə qədər oynayırsınız.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Hələ oyun vaxtı qeydə alınmayıb. Oyun başladın və qayıdın!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Ümumi oyun vaxtı</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} sessiya ərzində</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Sessiyalar</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Orta / sessiya</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Ən uzun sessiya</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Gün seriyası</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Ən yaxşı seriya</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Oynanılan günlər</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}g</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Gündəlik oyun vaxtı</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Əvvəl</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2H</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1A</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3A</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Oyun vərdişləri</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Nə vaxt oynadığınız, cəmlənmiş</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Ay</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Sessiya uzunluğu</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>Uzunluğa görə qruplaşdırılmış {0} sessiya</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Oyunlar</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} oyun · {1} qoşulma</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} qoşulma</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}d</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}s {1}d</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
 </root>

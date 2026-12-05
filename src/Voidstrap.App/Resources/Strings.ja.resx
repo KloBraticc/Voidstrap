@@ -11560,4 +11560,100 @@ RiShade を有効にしますか?</value>
 
 RiShade を有効にしますか?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>このアカウントでのプレイ方法、時間帯、プレイ量を確認できます。</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>いつ、どのように、どれだけプレイしたか。</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>まだプレイ時間が記録されていません。ゲームを起動してから戻ってきてください！</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>総プレイ時間</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} セッション</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>セッション数</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>平均 / セッション</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>最長セッション</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>連続日数</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>最長連続</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>プレイ日数</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}日</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>1日のプレイ時間</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2週</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1か月</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3か月</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>プレイ傾向</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>プレイした時間帯の合計</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>曜日</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>セッションの長さ</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} セッションを長さ別に集計</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} ゲーム · {1} 回参加</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} 回参加</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}時間{1}分</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}時間</value>
+  </data>
 </root>

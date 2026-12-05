@@ -11250,4 +11250,100 @@ Cumasaigh RiShade?</value>
 
 Cumasaigh RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Staitisticí</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Féach conas, cathain agus cé mhéad a imríonn tú ar an gcuntas seo.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Conas, cathain agus cé mhéad a imríonn tú.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Níl aon am imeartha taifeadta fós. Seol cluiche agus fill ar ais!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Am imeartha iomlán</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>thar {0} seisiún</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Seisiúin</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Meán / seisiún</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Seisiún is faide</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Sraith laethanta</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Sraith is fearr</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Laethanta imeartha</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0}l</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Am imeartha laethúil</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Níos luaithe</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Níos déanaí</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2S</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1M</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3M</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Patrúin imeartha</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Nuair a imríonn tú, curtha le chéile</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Uair</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Lá</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Mí</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Fad seisiúin</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} seisiún grúpáilte de réir faid</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Cluichí</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} cluiche · {1} ceangal</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} ceangal</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}n</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}u {1}n</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}u</value>
+  </data>
 </root>

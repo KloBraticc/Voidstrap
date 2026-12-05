@@ -11560,4 +11560,100 @@ Aktifkan RiShade?</value>
 
 Aktifkan RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>Statistik</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>Lihat bagaimana, kapan, dan seberapa banyak kamu bermain di akun ini.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>Bagaimana, kapan, dan seberapa banyak kamu bermain.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>Belum ada waktu bermain yang tercatat. Jalankan game lalu kembali!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>Total waktu bermain</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>dalam {0} sesi</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>Rata-rata / sesi</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>Sesi terlama</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>Hari beruntun</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>Rekor beruntun</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>Hari bermain</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>Waktu bermain harian</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2M</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1B</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3B</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>Pola bermain</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>Kapan kamu bermain, dijumlahkan</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>Jam</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>Hari</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>Bulan</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>Durasi sesi</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} sesi dikelompokkan menurut durasi</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} game · {1} kali bergabung</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} kali bergabung</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0}j {1}m</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0}j</value>
+  </data>
 </root>

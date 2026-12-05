@@ -11559,4 +11559,100 @@ RiShade فعال شود؟</value>
 
 RiShade فعال شود؟</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>آمار</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>ببینید با این حساب چگونه، کی و چقدر بازی می‌کنید.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>چگونه، کی و چقدر بازی می‌کنید.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>هنوز زمان بازی ثبت نشده است. یک بازی اجرا کنید و برگردید!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>کل زمان بازی</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>در {0} جلسه</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>جلسه‌ها</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>میانگین / جلسه</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>طولانی‌ترین جلسه</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>روزهای پیاپی</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>بهترین رکورد پیاپی</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>روزهای بازی</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ر</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>زمان بازی روزانه</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>قبل‌تر</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>بعدتر</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>۲ه</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>۱م</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>۳م</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>الگوهای بازی</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>زمان‌های بازی شما، جمع‌شده</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>ساعت</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>روز</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>ماه</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>طول جلسه</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} جلسه بر اساس طول</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>بازی‌ها</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} بازی · {1} ورود</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} ورود</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} د</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} س {1} د</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} س</value>
+  </data>
 </root>

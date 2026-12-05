@@ -11249,4 +11249,100 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
 
 אַקטיווירן RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>סטאַטיסטיק</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>זע ווי, ווען און וויפֿל דו שפּילסט אויף דעם חשבון.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>ווי, ווען און וויפֿל דו שפּילסט.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>נאָך קיין שפּילצײַט נישט רעקאָרדירט. לאָז אַ שפּיל און קום צוריק!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>גאַנצע שפּילצײַט</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>איבער {0} סעסיעס</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>סעסיעס</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>דורכשניט / סעסיע</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>לענגסטע סעסיע</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>טעג־רייע</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>בעסטע רייע</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>געשפּילטע טעג</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} ט</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>טעגלעכע שפּילצײַט</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>פֿריִער</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>שפּעטער</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2װ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1ח</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3ח</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>שפּיל־געוווינהייטן</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>ווען דו שפּילסט, צוזאַמענגערעכנט</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>שעה</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>טאָג</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>חודש</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>סעסיע לענג</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} סעסיעס לויט לענג</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>שפּילן</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} שפּילן · {1} אַרײַנגאַנגען</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} אַרײַנגאַנגען</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} מ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} ש {1} מ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} ש</value>
+  </data>
 </root>

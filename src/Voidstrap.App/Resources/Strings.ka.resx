@@ -11250,4 +11250,100 @@ Uptime: {1}
 
 ჩაირთოს RiShade?</value>
   </data>
+  <data name="Stats.Title" xml:space="preserve">
+    <value>სტატისტიკა</value>
+  </data>
+  <data name="Stats.Card.Description" xml:space="preserve">
+    <value>ნახეთ, როგორ, როდის და რამდენს თამაშობთ ამ ანგარიშით.</value>
+  </data>
+  <data name="Stats.Subtitle" xml:space="preserve">
+    <value>როგორ, როდის და რამდენს თამაშობთ.</value>
+  </data>
+  <data name="Stats.Empty" xml:space="preserve">
+    <value>თამაშის დრო ჯერ არ ჩაწერილა. გაუშვით თამაში და დაბრუნდით!</value>
+  </data>
+  <data name="Stats.TotalPlaytime" xml:space="preserve">
+    <value>თამაშის საერთო დრო</value>
+  </data>
+  <data name="Stats.OverSessions" xml:space="preserve">
+    <value>{0} სესიაში</value>
+  </data>
+  <data name="Stats.Sessions" xml:space="preserve">
+    <value>სესიები</value>
+  </data>
+  <data name="Stats.AvgSession" xml:space="preserve">
+    <value>საშუალო / სესია</value>
+  </data>
+  <data name="Stats.LongestSession" xml:space="preserve">
+    <value>ყველაზე გრძელი სესია</value>
+  </data>
+  <data name="Stats.DayStreak" xml:space="preserve">
+    <value>დღეების სერია</value>
+  </data>
+  <data name="Stats.BestStreak" xml:space="preserve">
+    <value>საუკეთესო სერია</value>
+  </data>
+  <data name="Stats.DaysPlayed" xml:space="preserve">
+    <value>ნათამაშები დღეები</value>
+  </data>
+  <data name="Stats.Days" xml:space="preserve">
+    <value>{0} დ</value>
+  </data>
+  <data name="Stats.DailyPlaytime" xml:space="preserve">
+    <value>დღიური თამაშის დრო</value>
+  </data>
+  <data name="Stats.Earlier" xml:space="preserve">
+    <value>ადრე</value>
+  </data>
+  <data name="Stats.Later" xml:space="preserve">
+    <value>გვიან</value>
+  </data>
+  <data name="Stats.Range.TwoWeeks" xml:space="preserve">
+    <value>2კ</value>
+  </data>
+  <data name="Stats.Range.Month" xml:space="preserve">
+    <value>1თ</value>
+  </data>
+  <data name="Stats.Range.ThreeMonths" xml:space="preserve">
+    <value>3თ</value>
+  </data>
+  <data name="Stats.Patterns" xml:space="preserve">
+    <value>თამაშის ჩვევები</value>
+  </data>
+  <data name="Stats.Patterns.Description" xml:space="preserve">
+    <value>როდის თამაშობთ, ჯამში</value>
+  </data>
+  <data name="Stats.Hour" xml:space="preserve">
+    <value>საათი</value>
+  </data>
+  <data name="Stats.Day" xml:space="preserve">
+    <value>დღე</value>
+  </data>
+  <data name="Stats.Month" xml:space="preserve">
+    <value>თვე</value>
+  </data>
+  <data name="Stats.SessionLength" xml:space="preserve">
+    <value>სესიის ხანგრძლივობა</value>
+  </data>
+  <data name="Stats.SessionLength.Description" xml:space="preserve">
+    <value>{0} სესია ხანგრძლივობის მიხედვით</value>
+  </data>
+  <data name="Stats.Games" xml:space="preserve">
+    <value>თამაშები</value>
+  </data>
+  <data name="Stats.Games.Description" xml:space="preserve">
+    <value>{0} თამაში · {1} შესვლა</value>
+  </data>
+  <data name="Stats.Joins" xml:space="preserve">
+    <value>{0} შესვლა</value>
+  </data>
+  <data name="Stats.Duration.Minutes" xml:space="preserve">
+    <value>{0} წთ</value>
+  </data>
+  <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
+    <value>{0} სთ {1} წთ</value>
+  </data>
+  <data name="Stats.Duration.Hours" xml:space="preserve">
+    <value>{0} სთ</value>
+  </data>
 </root>
