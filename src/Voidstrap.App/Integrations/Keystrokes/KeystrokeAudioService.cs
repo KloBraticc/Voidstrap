@@ -44,14 +44,14 @@ public static class KeystrokeAudioService
                 CacheDockSamples(DockCloseCue);
                 try
                 {
-                    _mixer = new MixingSampleProvider(MixFormat) { ReadFully = true };
+                    _mixer = new MixingSampleProvider(MixFormat);
                     var waveOut = new WaveOut
                     {
                         BufferMilliseconds = 40,
                         NumberOfBuffers = 2
                     };
                     waveOut.Init(_mixer);
-                    waveOut.Play();
+                    waveOut.PlaybackStopped += OnPlaybackStopped;
                     _wavePlayer = waveOut;
                 }
                 catch (Exception ex)
@@ -183,6 +183,7 @@ public static class KeystrokeAudioService
                     bool stereo = string.Equals(packName, DockOpenCue, StringComparison.OrdinalIgnoreCase)
                         || string.Equals(packName, DockCloseCue, StringComparison.OrdinalIgnoreCase);
                     mixer.AddMixerInput(new StereoCachedSampleProvider(samples, (float)volume, stereo ? 2 : 1));
+                    StartPlayback();
                 }
                 catch
                 {
@@ -192,6 +193,24 @@ public static class KeystrokeAudioService
         else if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             PlayPortable(packName, customPath);
+        }
+    }
+
+    private static void StartPlayback()
+    {
+        lock (Gate)
+        {
+            if (_wavePlayer is { PlaybackState: not PlaybackState.Playing } player)
+                player.Play();
+        }
+    }
+
+    private static void OnPlaybackStopped(object? sender, StoppedEventArgs e)
+    {
+        lock (Gate)
+        {
+            if (ReferenceEquals(sender, _wavePlayer) && _mixer is { } mixer && mixer.MixerInputs.Any())
+                _wavePlayer?.Play();
         }
     }
 
@@ -580,6 +599,8 @@ public static class KeystrokeAudioService
 
             try
             {
+                if (_wavePlayer != null)
+                    _wavePlayer.PlaybackStopped -= OnPlaybackStopped;
                 _wavePlayer?.Stop();
                 _wavePlayer?.Dispose();
                 _wavePlayer = null;
