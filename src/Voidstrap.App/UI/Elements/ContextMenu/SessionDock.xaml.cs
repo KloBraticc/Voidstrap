@@ -99,6 +99,8 @@ public partial class SessionDock : Window
     private bool _prewarmLogged;
     private int _prewarmIndex;
     private DispatcherTimer? _prewarmTimer;
+    private static readonly TimeSpan PrewarmStartDelay = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan PrewarmSpacing = TimeSpan.FromMilliseconds(500);
 
     private bool _fitAnchorPending;
     public static SessionDock? ActiveInstance { get; private set; }
@@ -1535,7 +1537,7 @@ public partial class SessionDock : Window
             return;
         if (_prewarmTimer == null)
         {
-            _prewarmTimer = new DispatcherTimer(DispatcherPriority.ApplicationIdle) { Interval = TimeSpan.FromMilliseconds(500) };
+            _prewarmTimer = new DispatcherTimer(DispatcherPriority.ApplicationIdle) { Interval = PrewarmStartDelay };
             _prewarmTimer.Tick += OnPrewarmTick;
         }
         _prewarmTimer.Start();
@@ -1548,6 +1550,8 @@ public partial class SessionDock : Window
             _prewarmTimer?.Stop();
             return;
         }
+        if (_prewarmTimer != null)
+            _prewarmTimer.Interval = PrewarmSpacing;
         if (NotificationWindow.AnyPresenting)
             return;
         while (_prewarmIndex < PrewarmActions.Length)
