@@ -97,17 +97,51 @@ public sealed class SpotifyEngine
               progress: this.fraction('[data-testid="playback-progressbar"] input[type="range"]'),
               volume: this.fraction('[data-testid="volume-bar"] input[type="range"]'),
               shuffle: /^Disable/.test((this.shuffleButton() || { getAttribute: function () { return ''; } }).getAttribute('aria-label') || ''),
-              repeat: this.checked('control-button-repeat') || 'false',
+              repeat: this.repeatState(),
               liked: this.isLiked(this.likeButton())
             };
           },
           isLiked: function (b) { return !!b && (b.getAttribute('aria-checked') === 'true' || /^Add to playlist/.test(b.getAttribute('aria-label') || '')); },
+          playerArea: function () {
+            return document.querySelector('[data-testid="player-controls"]') || document.querySelector('[data-testid="now-playing-bar"]') || document.querySelector('footer') || document;
+          },
+          labeled: function (scope, pattern) {
+            var buttons = scope.querySelectorAll('button[aria-label]');
+            for (var i = 0; i < buttons.length; i++) {
+              if (pattern.test(buttons[i].getAttribute('aria-label') || '')) return buttons[i];
+            }
+            return null;
+          },
           shuffleButton: function () {
-            return document.querySelector('[data-testid="control-button-shuffle"]') || document.querySelector('[data-testid="general-controls"] button');
+            return document.querySelector('[data-testid="control-button-shuffle"]') || this.labeled(this.playerArea(), /shuffle/i) || document.querySelector('[data-testid="general-controls"] button');
+          },
+          controlButton: function (id) {
+            var b = document.querySelector('[data-testid="' + id + '"]');
+            if (b) return b;
+            var area = this.playerArea();
+            if (id === 'control-button-playpause') return this.labeled(area, /^(play|pause)$/i);
+            if (id === 'control-button-repeat') return this.labeled(area, /repeat/i);
+            if (id === 'control-button-skip-back') return this.labeled(area, /^previous/i);
+            if (id === 'control-button-skip-forward') return this.labeled(area, /^next/i);
+            return null;
+          },
+          repeatState: function () {
+            var b = this.controlButton('control-button-repeat');
+            if (!b) return 'false';
+            var checked = b.getAttribute('aria-checked');
+            if (checked) return checked;
+            var label = b.getAttribute('aria-label') || '';
+            if (/^disable/i.test(label)) return 'mixed';
+            return /repeat one/i.test(label) ? 'true' : 'false';
           },
           likeButton: function () {
-            var bar = document.querySelector('[data-testid="now-playing-bar"]');
-            return bar ? bar.querySelector('[data-testid="add-button"],button[aria-label*="Liked Songs"],button[aria-label*="Add to"]') : null;
+            var scopes = [document.querySelector('[data-testid="now-playing-widget"]'), document.querySelector('[data-testid="now-playing-bar"]')];
+            for (var i = 0; i < scopes.length; i++) {
+              if (!scopes[i]) continue;
+              var b = scopes[i].querySelector('[data-testid="add-button"]') || this.labeled(scopes[i], /liked songs|^add to|^save to|^remove from/i);
+              if (b) return b;
+            }
+            return null;
           },
           press: function (b) {
             if (!b) return false;
@@ -120,15 +154,18 @@ public sealed class SpotifyEngine
             return true;
           },
           shuffle: function () { return this.spot(this.shuffleButton()); },
-          control: function (id) { return this.spot(document.querySelector('[data-testid="' + id + '"]')); },
+          control: function (id) { return this.spot(this.controlButton(id)); },
           spot: function (b) {
             if (!b) return null;
             var r = b.getBoundingClientRect();
-            return r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
-          },
-          checked: function (id) {
-            var b = document.querySelector('[data-testid="' + id + '"]');
-            return b ? b.getAttribute('aria-checked') : null;
+            if (r.bottom > innerHeight || r.top < 0 || r.right > innerWidth || r.left < 0) {
+              b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+              r = b.getBoundingClientRect();
+            }
+            var x = r.left + r.width / 2, y = r.top + r.height / 2;
+            var hit = r.width > 0 && x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
+            if (hit && (hit === b || b.contains(hit))) return { x: x, y: y };
+            return { pressed: this.press(b) };
           },
           fraction: function (selector) {
             var r = document.querySelector(selector);
@@ -807,8 +844,10 @@ public sealed class SpotifyEngine
             App.Logger.WriteLine(LOG_IDENT, "A player button was not found: " + target);
             return;
         }
-        double x = spot.RootElement.GetProperty("x").GetDouble();
-        double y = spot.RootElement.GetProperty("y").GetDouble();
+        if (!spot.RootElement.TryGetProperty("x", out JsonElement xValue) || !spot.RootElement.TryGetProperty("y", out JsonElement yValue))
+            return;
+        double x = xValue.GetDouble();
+        double y = yValue.GetDouble();
         foreach (string type in new[] { "mouseMoved", "mousePressed", "mouseReleased" })
         {
             string parameters = JsonSerializer.Serialize(new { type, x, y, button = type == "mouseMoved" ? "none" : "left", clickCount = type == "mouseMoved" ? 0 : 1 });
