@@ -910,12 +910,8 @@ public partial class App : Application
 
     internal static void StartJitProfile(string[] args)
     {
-        if (
-            args.Any(arg =>
-                string.Equals(arg, "-uninstall", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(arg, "-deferredcleanup", StringComparison.OrdinalIgnoreCase)
-            )
-        )
+        string? profile = JitProfileName(args);
+        if (profile == null)
             return;
         try
         {
@@ -925,10 +921,37 @@ public partial class App : Application
                 "JitProfile"
             );
             System.IO.Directory.CreateDirectory(root);
+            DeleteLegacyJitProfile(root);
             System.Runtime.ProfileOptimization.SetProfileRoot(root);
-            System.Runtime.ProfileOptimization.StartProfile("Startup.jitprofile");
+            System.Runtime.ProfileOptimization.StartProfile(profile + ".jitprofile");
         }
         catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { }
+    }
+
+    private static void DeleteLegacyJitProfile(string root)
+    {
+        try
+        {
+            System.IO.File.Delete(System.IO.Path.Combine(root, "Startup.jitprofile"));
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { }
+    }
+
+    private static string? JitProfileName(string[] args)
+    {
+        string[] flags = args
+            .Where(static arg => arg.Length > 1 && arg[0] == '-')
+            .Select(static arg => arg[1..].ToLowerInvariant())
+            .ToArray();
+        if (flags.Contains("watcher"))
+            return "Watcher";
+        if (flags.Contains("studio") || args.Any(static arg => arg.StartsWith("roblox-studio", StringComparison.OrdinalIgnoreCase)))
+            return "Studio";
+        if (flags.Contains("player") || args.Any(static arg => arg.StartsWith("roblox", StringComparison.OrdinalIgnoreCase)))
+            return "Player";
+        if (flags.Length == 0 || flags.Any(static flag => flag is "menu" or "settings" or "preferences"))
+            return "Menu";
+        return null;
     }
 
     protected override async void OnStartup(StartupEventArgs e)
