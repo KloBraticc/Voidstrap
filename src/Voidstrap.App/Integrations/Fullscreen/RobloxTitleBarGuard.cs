@@ -17,6 +17,8 @@ namespace Voidstrap.Integrations.Fullscreen
 
         private const uint WM_QUIT = 0x0012;
 
+        private const uint PM_NOREMOVE = 0x0000;
+
         private const uint LLMHF_INJECTED = 0x00000001;
 
         private static readonly nint PerMonitorAwareV2 = -4;
@@ -68,11 +70,6 @@ namespace Voidstrap.Integrations.Fullscreen
             _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = CheckInterval };
             _timer.Tick += OnTick;
             _timer.Start();
-            lock (_sync)
-            {
-                _hookThread = new Thread(RunHook) { IsBackground = true, Name = "RobloxTitleBarGuard", Priority = ThreadPriority.AboveNormal };
-                _hookThread.Start();
-            }
             Refresh();
             App.Logger.WriteLine(LOG_IDENT, "Keeping the cursor out of the Roblox fullscreen title bar");
         }
@@ -96,6 +93,22 @@ namespace Voidstrap.Integrations.Fullscreen
             _trackerLease?.Dispose();
             _trackerLease = null;
             Volatile.Write(ref _guardHwnd, 0);
+            StopHook();
+        }
+
+        private static void StartHook()
+        {
+            lock (_sync)
+            {
+                if (_hookThread != null)
+                    return;
+                _hookThread = new Thread(RunHook) { IsBackground = true, Name = "RobloxTitleBarGuard", Priority = ThreadPriority.AboveNormal };
+                _hookThread.Start();
+            }
+        }
+
+        private static void StopHook()
+        {
             lock (_sync)
             {
                 if (_hookThreadId != 0)
@@ -136,7 +149,7 @@ namespace Voidstrap.Integrations.Fullscreen
             bool fullscreen;
             try
             {
-                fullscreen = hwnd != IntPtr.Zero && IsWindow(hwnd) && !IsIconic(hwnd) && TryGetFullscreenMonitor(hwnd, out monitor);
+                fullscreen = hwnd != IntPtr.Zero && IsWindow(hwnd) && !IsIconic(hwnd) && GetForegroundWindow() == hwnd && TryGetFullscreenMonitor(hwnd, out monitor);
             }
             finally
             {
@@ -146,12 +159,14 @@ namespace Voidstrap.Integrations.Fullscreen
             if (!fullscreen)
             {
                 Volatile.Write(ref _guardHwnd, 0);
+                StopHook();
                 return;
             }
             _left = monitor.Left;
             _right = monitor.Right;
             _limit = monitor.Top + GuardPixels;
             Volatile.Write(ref _guardHwnd, hwnd);
+            StartHook();
             if (!_loggedBlock)
             {
                 _loggedBlock = true;
@@ -162,6 +177,7 @@ namespace Voidstrap.Integrations.Fullscreen
         private static void RunHook()
         {
             const string LOG_IDENT = "RobloxTitleBarGuard::RunHook";
+            _ = PeekMessageW(out Msg _, 0, 0, 0, PM_NOREMOVE);
             lock (_sync)
             {
                 if (!ReferenceEquals(_hookThread, Thread.CurrentThread))
@@ -270,6 +286,9 @@ namespace Voidstrap.Integrations.Fullscreen
 
         [LibraryImport("user32.dll", EntryPoint = "GetMessageW")]
         private static partial int GetMessageW(out Msg msg, nint hwnd, uint filterMin, uint filterMax);
+
+        [LibraryImport("user32.dll", EntryPoint = "PeekMessageW")]
+        private static partial int PeekMessageW(out Msg msg, nint hwnd, uint filterMin, uint filterMax, uint remove);
 
         [LibraryImport("user32.dll", EntryPoint = "PostThreadMessageW")]
         private static partial int PostThreadMessageW(uint threadId, uint message, nuint wParam, nint lParam);
