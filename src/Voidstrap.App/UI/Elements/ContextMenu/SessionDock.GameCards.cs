@@ -290,6 +290,8 @@ public partial class SessionDock
         Border artwork = new() { CornerRadius = radius, ClipToBounds = true, Child = artworkImage };
         artwork.SizeChanged += (_, e) => UpdateArtworkImage(artwork, e.NewSize);
         Grid content = new();
+        if (Voidstrap.Utility.Platform.IsWindows)
+            content.SizeChanged += ExperienceCardContent_SizeChanged;
         content.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(26, 31, 44)), CornerRadius = radius });
         content.Children.Add(artwork);
         content.Children.Add(new Border { Background = (Brush)FindResource("GameCardShade"), CornerRadius = radius });
@@ -435,6 +437,17 @@ public partial class SessionDock
             VerticalAlignment = VerticalAlignment.Top,
             IsHitTestVisible = false,
         };
+    }
+
+    private static void ExperienceCardContent_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not Grid content || e.NewSize.Width <= 2 || e.NewSize.Height <= 2)
+            return;
+        content.Clip = new RectangleGeometry(
+            new Rect(1, 1, e.NewSize.Width - 2, e.NewSize.Height - 2),
+            ExperienceCardRadius - 1,
+            ExperienceCardRadius - 1
+        );
     }
 
     private static void UpdateArtworkImage(Border artwork, Size size)
