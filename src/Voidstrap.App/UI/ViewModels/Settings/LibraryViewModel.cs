@@ -2538,9 +2538,12 @@ public class LibraryViewModel : INotifyPropertyChanged
     }
 
     public static System.Collections.IComparer SidebarGroupOrder { get; } =
-        Comparer<object>.Create(
-            static (left, right) => (left as LibrarySidebarGroup)?.Order.CompareTo((right as LibrarySidebarGroup)?.Order ?? int.MaxValue) ?? 1
-        );
+        Comparer<object>.Create(static (left, right) => SidebarGroupRank(left).CompareTo(SidebarGroupRank(right)));
+
+    private static int SidebarGroupRank(object? value) =>
+        (value is System.Windows.Data.CollectionViewGroup group ? group.Name : value) is LibrarySidebarGroup sidebar
+            ? sidebar.Order
+            : int.MaxValue;
 
     public bool IsInLibrary(LibraryGameEntry game)
     {
