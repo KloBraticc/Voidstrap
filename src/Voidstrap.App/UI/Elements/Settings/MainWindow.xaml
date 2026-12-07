@@ -386,12 +386,12 @@
     </ui:Snackbar>
     <ui:Snackbar Name="SettingsSavedSnackbar" Title="{resources:Loc Menu_SettingsSaved_Title}" Grid.RowSpan="10" Margin="200,0,200,20" Panel.ZIndex="9" Icon="CheckboxChecked24" Message="{resources:Loc Menu_SettingsSaved_Message}" Timeout="2100">
       <Control.Background>
-        <SolidColorBrush Color="#FF34373F" />
+        <SolidColorBrush Color="#FF2A2A2A" />
       </Control.Background>
     </ui:Snackbar>
     <ui:Snackbar Name="SettingsSavedLaunchSnackbar" Title="{resources:Loc Ui_Main_SavedAndLaunched}" Grid.RowSpan="10" Margin="150,0,150,20" Panel.ZIndex="10" Icon="CheckboxChecked24" Message="{resources:Loc Ui_Main_ChangesSaved}" Timeout="2000">
       <Control.Background>
-        <SolidColorBrush Color="#FF34373F" />
+        <SolidColorBrush Color="#FF2A2A2A" />
       </Control.Background>
     </ui:Snackbar>
     <ui:Snackbar Name="SettingFailureSnackbar" Title="{resources:Loc Ui_Main_SettingNotChanged}" Grid.RowSpan="10" Margin="180,0,180,20" Panel.ZIndex="11" Icon="ErrorCircle24" Timeout="5000" />
