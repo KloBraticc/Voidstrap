@@ -1143,6 +1143,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         if (content is not LibraryPage)
             SetGameBackdrop(null);
+        if (content is not DownloadsPage)
+            SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
         bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or ThemeEditorPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);

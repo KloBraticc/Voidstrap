@@ -80,4 +80,45 @@ public partial class MainWindow
         _gameBackdropCts?.Dispose();
         _gameBackdropCts = null;
     }
+
+    private bool _clientBackdropOn;
+
+    internal void SetClientBackdrop(System.Windows.Media.ImageSource? image)
+    {
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        if (image == null)
+        {
+            if (!_clientBackdropOn)
+                return;
+            _clientBackdropOn = false;
+            DoubleAnimation fadeOut = new DoubleAnimation(0.0, TimeSpan.FromMilliseconds(260)) { EasingFunction = ease };
+            fadeOut.Completed += ClientBackdropFadeOut_Completed;
+            ClientBackdropLayer.BeginAnimation(OpacityProperty, fadeOut);
+            return;
+        }
+        bool fresh = !_clientBackdropOn;
+        _clientBackdropOn = true;
+        ClientBackdropImage.Source = image;
+        ClientBackdropLayer.Visibility = Visibility.Visible;
+        if (fresh)
+            ClientBackdropLayer.BeginAnimation(OpacityProperty, new DoubleAnimation(0.0, 1.0, TimeSpan.FromMilliseconds(420)) { EasingFunction = ease });
+    }
+
+    internal void ShiftClientBackdrop(double x, double y, int ms)
+    {
+        QuadraticEase ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        TimeSpan duration = TimeSpan.FromMilliseconds(ms);
+        ClientBackdropShift.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, new DoubleAnimation(x, duration) { EasingFunction = ease });
+        ClientBackdropShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, new DoubleAnimation(y, duration) { EasingFunction = ease });
+    }
+
+    private void ClientBackdropFadeOut_Completed(object? sender, EventArgs e)
+    {
+        if (_clientBackdropOn)
+            return;
+        ClientBackdropLayer.Visibility = Visibility.Collapsed;
+        ClientBackdropImage.Source = null;
+    }
 }

@@ -119,6 +119,8 @@ public partial class DownloadsPage : UiPage
         ApplyFilters();
         if (_viewModel.SelectedItem == null && _viewModel.Items.Count > 0)
             _viewModel.SelectedItem = _viewModel.Items[0];
+        _viewModel.PropertyChanged += ViewModel_PropertyChanged;
+        UpdateClientBackdrop();
     }
 
     private void Addon_Click(object sender, RoutedEventArgs e)
@@ -159,7 +161,7 @@ public partial class DownloadsPage : UiPage
     private void SnapTo(bool versions)
     {
         _onVersions = versions;
-        double target = versions ? Hero.ActualHeight + Hero.Margin.Top + Hero.Margin.Bottom : 0.0;
+        double target = versions ? Hero.ActualHeight : 0.0;
         CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseInOut };
         ease.Freeze();
         BeginAnimation(PageOffsetProperty, new DoubleAnimation(PageScroll.VerticalOffset, target, System.TimeSpan.FromMilliseconds(520)) { EasingFunction = ease });
@@ -201,24 +203,36 @@ public partial class DownloadsPage : UiPage
 
     private void Hero_MouseLeave(object sender, MouseEventArgs e) => ShiftHero(0.0, 0.0, 900);
 
-    private void ShiftHero(double x, double y, int ms)
-    {
-        QuadraticEase ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
-        ease.Freeze();
-        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(ms);
-        HeroShift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(x, duration) { EasingFunction = ease });
-        HeroShift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(y, duration) { EasingFunction = ease });
-    }
+    private void ShiftHero(double x, double y, int ms) => (Window.GetWindow(this) as MainWindow)?.ShiftClientBackdrop(x, y, ms);
 
     private void Hero_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        Hero.Clip = new RectangleGeometry(new Rect(e.NewSize), 12, 12);
         if (_onVersions)
-            PageScroll.ScrollToVerticalOffset(Hero.ActualHeight + Hero.Margin.Top + Hero.Margin.Bottom);
+            PageScroll.ScrollToVerticalOffset(Hero.ActualHeight);
+    }
+
+    private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DownloadsViewModel.SelectedItem))
+            UpdateClientBackdrop();
+    }
+
+    private void UpdateClientBackdrop()
+    {
+        ImageSource? image = _viewModel.SelectedItem switch
+        {
+            DownloadsViewModel.DownloadItem d => d.IconImage,
+            DownloadsViewModel.ClientItem c => c.IconImage,
+            DownloadsViewModel.VrItem v => v.IconImage,
+            _ => null,
+        };
+        (Window.GetWindow(this) as MainWindow)?.SetClientBackdrop(image);
     }
 
     private void DownloadsPage_Unloaded(object sender, RoutedEventArgs e)
     {
+        _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
+        (Window.GetWindow(this) as MainWindow)?.SetClientBackdrop(null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.Items), null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.ClientItems), null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.VrItems), null);

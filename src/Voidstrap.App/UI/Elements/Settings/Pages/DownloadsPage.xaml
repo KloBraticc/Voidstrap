@@ -180,40 +180,15 @@
 
     <ui:DynamicScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" PreviewMouseWheel="PageScroll_PreviewMouseWheel">
       <StackPanel>
-        <Grid x:Name="Hero" Height="{Binding ViewportHeight, ElementName=PageScroll}" Margin="0,4,14,14" DataContext="{Binding SelectedItem}" MouseMove="Hero_MouseMove" MouseLeave="Hero_MouseLeave" SizeChanged="Hero_SizeChanged">
-            <Image x:Name="HeroImage" Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
-                <Image.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform ScaleX="1.08" ScaleY="1.08" />
-                        <TranslateTransform x:Name="HeroShift" />
-                    </TransformGroup>
-                </Image.RenderTransform>
-            </Image>
-            <Border>
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Offset="0" Color="#33000000" />
-                        <GradientStop Offset="0.45" Color="#40000000" />
-                        <GradientStop Offset="1" Color="#E0000000" />
-                    </LinearGradientBrush>
-                </Border.Background>
-            </Border>
-            <Border>
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Offset="0" Color="#99000000" />
-                        <GradientStop Offset="0.55" Color="#00000000" />
-                    </LinearGradientBrush>
-                </Border.Background>
-            </Border>
-            <StackPanel Margin="40,0,40,200" VerticalAlignment="Center">
+        <Grid x:Name="Hero" Height="{Binding ViewportHeight, ElementName=PageScroll}" Margin="0,0,14,0" Background="Transparent" DataContext="{Binding SelectedItem}" MouseMove="Hero_MouseMove" MouseLeave="Hero_MouseLeave" SizeChanged="Hero_SizeChanged">
+            <StackPanel Margin="24,0,40,200" VerticalAlignment="Center">
                 <TextBlock Text="{Binding Title}" FontSize="52" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
                 <TextBlock Margin="2,4,0,0" Text="{Binding Subtitle}" FontSize="14" FontWeight="SemiBold" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" />
                 <ui:Button Margin="0,16,0,0" Height="40" Padding="22,0" HorizontalAlignment="Left" Appearance="Primary" Icon="{Binding PrimaryIcon}" FontSize="14" FontWeight="SemiBold" IsEnabled="{Binding CanPrimary}" Command="{Binding InstallCommand}">
                     <TextBlock Text="{Binding PrimaryButtonText}" />
                 </ui:Button>
             </StackPanel>
-            <Grid Margin="28,0,28,28" VerticalAlignment="Bottom">
+            <Grid Margin="12,0,12,20" VerticalAlignment="Bottom">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
