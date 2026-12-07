@@ -67,9 +67,15 @@ public partial class DownloadsPage : UiPage
         ApplyFilters();
     }
 
-    private void FilterCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    private int _filter;
+
+    private void FilterTab_Checked(object sender, RoutedEventArgs e)
     {
-        ApplyFilters();
+        if (sender is FrameworkElement { Tag: string tag } && int.TryParse(tag, out int filter))
+        {
+            _filter = filter;
+            ApplyFilters();
+        }
     }
 
     private bool MatchesSearch(object item)
@@ -90,7 +96,7 @@ public partial class DownloadsPage : UiPage
     {
         if (RobloxItems == null || ClassicItems == null)
             return;
-        int filter = FilterCombo?.SelectedIndex ?? 0;
+        int filter = _filter;
         RobloxSection.Visibility = filter == 0 || filter == 1 ? Visibility.Visible : Visibility.Collapsed;
         ClassicSection.Visibility = filter == 0 || filter == 2 ? Visibility.Visible : Visibility.Collapsed;
         VrSection.Visibility = _viewModel.HasVr && (filter == 0 || filter == 3) ? Visibility.Visible : Visibility.Collapsed;

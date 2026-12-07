@@ -63,9 +63,36 @@
                 </Setter>
             </Style>
 
+            <Style x:Key="ManagerFilterTabStyle" TargetType="RadioButton">
+                <Setter Property="Margin" Value="0,0,22,0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <StackPanel Background="Transparent">
+                                <ContentPresenter Margin="2,4,2,6" />
+                                <Rectangle x:Name="Bar" Width="14" Height="2.5" RadiusX="1.25" RadiusY="1.25" HorizontalAlignment="Center" Fill="{DynamicResource TextFillColorPrimaryBrush}" Opacity="0" />
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter TargetName="Bar" Property="Opacity" Value="1" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="PosterFrameStyle" TargetType="{x:Type Border}">
-                <Setter Property="Height" Value="236" />
-                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Height" Value="140" />
+                <Setter Property="CornerRadius" Value="12" />
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
@@ -81,11 +108,11 @@
             </Style>
 
             <Style x:Key="PosterArtStyle" TargetType="{x:Type Grid}">
-                <Setter Property="util:RoundedClip.Radius" Value="8" />
+                <Setter Property="util:RoundedClip.Radius" Value="10" />
             </Style>
 
             <DataTemplate x:Key="PosterCardTemplate">
-                <StackPanel Margin="0,0,14,18">
+                <StackPanel Margin="0,0,12,12">
                     <Border Style="{StaticResource PosterFrameStyle}">
                         <Border.InputBindings>
                             <MouseBinding MouseAction="LeftClick" Command="{Binding SelectCommand}" />
@@ -109,17 +136,21 @@
                             <Border Margin="8" Padding="6,3" CornerRadius="8" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{DynamicResource ApplicationBackgroundBrush}" Visibility="{Binding UpdateAvailable, Converter={StaticResource BooleanToVisibilityConverter}}" ToolTip="{resources:Loc Ui_Pages_Update}">
                                 <ui:SymbolIcon Symbol="ArrowSync16" FontSize="13" Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
                             </Border>
+                            <Border>
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0.3" Color="#00000000" />
+                                        <GradientStop Offset="1" Color="#D0000000" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <StackPanel Margin="14,0,14,12" VerticalAlignment="Bottom">
+                                <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Margin="0,2,0,0" Text="{Binding Subtitle}" FontSize="11.5" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
                             <ProgressBar Height="4" Margin="8" VerticalAlignment="Bottom" Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </Grid>
                     </Border>
-                    <Grid Margin="2,10,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
-                        <ui:Button Grid.Column="1" Style="{StaticResource PosterActionStyle}" Icon="ArrowDownload24" ToolTip="{Binding PrimaryButtonText}" IsEnabled="{Binding CanPrimary}" Command="{Binding InstallCommand}" />
-                    </Grid>
                 </StackPanel>
                 <DataTemplate.Triggers>
                     <DataTrigger Binding="{Binding HasPoster}" Value="True">
@@ -230,24 +261,24 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Grid Grid.Row="0" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <controls:SearchFilterBox Grid.Column="0" Grid.ColumnSpan="2" x:Name="SearchBox" TextChanged="SearchBox_TextChanged" PlaceholderText="{resources:Loc Ui_Pages_SearchYourInstalls}">
-                  <controls:SearchFilterBox.Filter>
-                    <ComboBox x:Name="FilterCombo" MinWidth="140" Style="{StaticResource SearchPillComboBox}" SelectedIndex="0" SelectionChanged="FilterCombo_SelectionChanged">
-                    <ComboBoxItem Content="{resources:Loc Ui_Downloads_Filter_Everything}" />
-                    <ComboBoxItem Content="Roblox" />
-                    <ComboBoxItem Content="{resources:Loc Ui_Downloads_Filter_Classic}" />
-                    <ComboBoxItem Content="VR" />
-                    </ComboBox>
-                  </controls:SearchFilterBox.Filter>
-                </controls:SearchFilterBox>
-                <ui:Button Grid.Column="2" Height="36" Margin="10,0,0,0" Padding="14,0" Icon="FolderOpen24" Content="{resources:Loc Ui_Pages_InstallFolder}" Appearance="Secondary" Command="{Binding OpenRootCommand}" />
-            </Grid>
+            <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                <TextBlock Text="{resources:Loc Ui_Nav_Manager}" FontSize="30" FontWeight="Bold" />
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <RadioButton GroupName="ManagerFilter" Tag="0" Style="{StaticResource ManagerFilterTabStyle}" Content="{resources:Loc Ui_Downloads_Filter_Everything}" Checked="FilterTab_Checked" IsChecked="True" />
+                        <RadioButton GroupName="ManagerFilter" Tag="1" Style="{StaticResource ManagerFilterTabStyle}" Content="Roblox" Checked="FilterTab_Checked" />
+                        <RadioButton GroupName="ManagerFilter" Tag="2" Style="{StaticResource ManagerFilterTabStyle}" Content="{resources:Loc Ui_Downloads_Filter_Classic}" Checked="FilterTab_Checked" />
+                        <RadioButton GroupName="ManagerFilter" Tag="3" Style="{StaticResource ManagerFilterTabStyle}" Content="VR" Checked="FilterTab_Checked" Visibility="{Binding HasVr, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
+                    <controls:SearchFilterBox Grid.Column="1" Width="260" x:Name="SearchBox" TextChanged="SearchBox_TextChanged" PlaceholderText="{resources:Loc Ui_Pages_SearchYourInstalls}" />
+                    <ui:Button Grid.Column="2" Height="36" Margin="10,0,0,0" Padding="14,0" Icon="FolderOpen24" Content="{resources:Loc Ui_Pages_InstallFolder}" Appearance="Secondary" Command="{Binding OpenRootCommand}" />
+                </Grid>
+            </StackPanel>
 
             <ui:DynamicScrollViewer x:Name="ListScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0" PreviewMouseWheel="ListScroll_PreviewMouseWheel">
                 <StackPanel>
