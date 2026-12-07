@@ -138,12 +138,6 @@ public partial class Bootstrapper
                 await WarmRobloxSettingsDnsAsync(ct);
             App.Logger.WriteLine(LOG_IDENT, "Process preparation completed in " + startTimer.ElapsedMilliseconds + " ms");
             ProcessStartInfo startInfo = BuildStartInfo();
-            if (_launchMode == LaunchMode.Studio)
-                await Voidstrap.Integrations.RiShade.StudioReShade.PrepareLaunchAsync(
-                    AppData.Directory,
-                    startInfo,
-                    App.Settings.Prop.StudioReShadeEnabled && !_safeMode
-                );
             if (_launchMode == LaunchMode.StudioAuth)
             {
                 using Process? studioAuthProcess = Process.Start(startInfo);

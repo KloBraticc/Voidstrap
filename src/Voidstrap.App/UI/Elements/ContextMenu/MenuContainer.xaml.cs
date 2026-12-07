@@ -37,11 +37,9 @@ namespace Voidstrap.UI.Elements.ContextMenu;
 public partial class MenuContainer : WpfUiWindow
 {
     private const int SessionDockHotkeyId = 0x564C;
-    private const int RiShadeHotkeyId = 0x564E;
     private const int ClipperHotkeyId = 0x564F;
 
     private const int CrosshairHotkeyId = 0x5651;
-    private const uint VirtualKeyHome = 0x24;
     private static MenuContainer? _currentInstance;
     private readonly Watcher _watcher;
     private readonly ActivityWatcher? _activityWatcher;
@@ -83,12 +81,7 @@ public partial class MenuContainer : WpfUiWindow
     private IDisposable? _portableRiShadeHome;
     private IDisposable? _portableRiShadeInsert;
 
-    private bool _riShadeRawInputActive;
 
-    private uint _riShadeRawKeyDown;
-    private bool _riShadeHotkeySuspended;
-    private uint _riShadeRegisteredKey;
-    private uint _riShadeRegisteredModifiers;
     private bool _clipperHotkeyRegistered;
     private OverlayShortcut? _registeredShortcut;
     private OverlayShortcut? _registeredClipperShortcut;
@@ -252,185 +245,27 @@ public partial class MenuContainer : WpfUiWindow
     {
         if (_closed)
             return;
-        if (Voidstrap.Utility.Platform.UsesLinuxHost)
-        {
-            _portableRiShadeHome?.Dispose();
-            _portableRiShadeInsert?.Dispose();
-            _portableRiShadeHome = null;
-            _portableRiShadeInsert = null;
-            _riShadeHotkeyRegistered = false;
-            if (App.Settings.Prop.RiShadeEnabled && Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported && _activityWatcher != null && !_riShadeHotkeySuspended)
-            {
-                Action toggle = () =>
-                {
-                    if (!_closed && !Dispatcher.HasShutdownStarted)
-                        Dispatcher.BeginInvoke(new Action(() => Voidstrap.Integrations.RiShade.RiShadePanel.Toggle()));
-                };
-                _portableRiShadeHome = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x24, toggle);
-                _portableRiShadeInsert = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x2D, toggle);
-                _riShadeHotkeyRegistered = _portableRiShadeHome != null || _portableRiShadeInsert != null;
-                App.Logger.WriteLine("MenuContainer", _riShadeHotkeyRegistered
-                    ? "RiShade overlay listens for Home and Insert (Fn may be handled by the keyboard itself)"
-                    : "RiShade overlay Home/Insert shortcuts could not be registered");
-            }
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             return;
-        }
-        if (_handle == IntPtr.Zero)
-            return;
-        OverlayShortcut shortcut = App.Settings.Prop.RiShadeOverlayShortcut ??= new OverlayShortcut { Modifiers = 0, Key = VirtualKeyHome };
-        bool enabled =
-            Voidstrap.Utility.Platform.SupportsOverlays
-            && App.Settings.Prop.RiShadeEnabled
-            && _activityWatcher != null
-            && !_riShadeHotkeySuspended
-            && shortcut.Key != 0;
-        bool unchanged = shortcut.Key == _riShadeRegisteredKey && shortcut.Modifiers == _riShadeRegisteredModifiers;
-        if (enabled == _riShadeHotkeyRegistered && (!enabled || unchanged))
-            return;
-        UnregisterHotKey(_handle, RiShadeHotkeyId);
-        SetRiShadeRawInput(false);
-        _riShadeHotkeyRegistered = false;
-        _riShadeRegisteredKey = 0;
-        _riShadeRegisteredModifiers = 0;
-        if (!enabled)
-            return;
-        _riShadeHotkeyRegistered = RegisterHotKey(_handle, RiShadeHotkeyId, shortcut.Modifiers | 0x4000, shortcut.Key);
-        _riShadeRegisteredKey = shortcut.Key;
-        _riShadeRegisteredModifiers = shortcut.Modifiers;
-        if (_riShadeHotkeyRegistered)
-        {
-            App.Logger.WriteLine("MenuContainer", "RiShade overlay hotkey " + shortcut.Describe() + " is registered");
-            return;
-        }
         _portableRiShadeHome?.Dispose();
-        _portableRiShadeHome = null;
         _portableRiShadeInsert?.Dispose();
+        _portableRiShadeHome = null;
         _portableRiShadeInsert = null;
-        SetRiShadeRawInput(true);
-        App.Logger.WriteLine(
-            "MenuContainer",
-            _riShadeRawInputActive
-                ? "Another program owns " + shortcut.Describe() + ", RiShade now reads the key directly from the keyboard instead"
-                : shortcut.Describe()
-                    + " could not be registered and keyboard input could not be read, open the RiShade panel from Voidstrap settings instead"
-        );
-    }
-
-    private void SetRiShadeRawInput(bool active)
-    {
-        if (active == _riShadeRawInputActive || _handle == IntPtr.Zero)
-            return;
-        RawInputDevice[] devices =
+        _riShadeHotkeyRegistered = false;
+        if (App.Settings.Prop.RiShadeEnabled && Voidstrap.Integrations.RiShade.LinuxRiShadeShaders.RuntimeSupported && _activityWatcher != null)
         {
-            new RawInputDevice
+            Action toggle = () =>
             {
-                UsagePage = 0x01,
-                Usage = 0x06,
-                Flags = active ? 0x100u : 0x1u,
-                Target = active ? _handle : IntPtr.Zero,
-            },
-        };
-        if (RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RawInputDevice>()))
-            _riShadeRawInputActive = active;
-        else if (active)
-            App.Logger.WriteLine(
-                "MenuContainer",
-                "Keyboard input for the RiShade key could not be registered, error " + Marshal.GetLastPInvokeError()
-            );
-        else
-            _riShadeRawInputActive = false;
-        _riShadeRawKeyDown = 0;
-    }
-
-    private unsafe void HandleRiShadeRawInput(IntPtr rawInput)
-    {
-        uint size = 0;
-        uint headerSize = (uint)sizeof(RawInputHeader);
-        if (GetRawInputData(rawInput, 0x10000003, null, ref size, headerSize) != 0 || size < headerSize + (uint)sizeof(RawKeyboard))
-            return;
-        byte* buffer = stackalloc byte[(int)size];
-        if (GetRawInputData(rawInput, 0x10000003, buffer, ref size, headerSize) != size)
-            return;
-        RawInputHeader* header = (RawInputHeader*)buffer;
-        if (header->Type != 1)
-            return;
-        RawKeyboard* keyboard = (RawKeyboard*)(buffer + headerSize);
-        uint key = keyboard->VKey;
-        bool down = keyboard->Message is 0x0100 or 0x0104;
-        bool up = keyboard->Message is 0x0101 or 0x0105;
-        if (up)
-        {
-            if (key == _riShadeRawKeyDown)
-                _riShadeRawKeyDown = 0;
-            return;
+                if (!_closed && !Dispatcher.HasShutdownStarted)
+                    Dispatcher.BeginInvoke(new Action(() => Voidstrap.Integrations.RiShade.RiShadePanel.Toggle()));
+            };
+            _portableRiShadeHome = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x24, toggle);
+            _portableRiShadeInsert = Voidstrap.Platform.Linux.LinuxGlobalHotkey.Register(0, 0x2D, toggle);
+            _riShadeHotkeyRegistered = _portableRiShadeHome != null || _portableRiShadeInsert != null;
+            App.Logger.WriteLine("MenuContainer", _riShadeHotkeyRegistered
+                ? "RiShade overlay listens for Home and Insert (Fn may be handled by the keyboard itself)"
+                : "RiShade overlay Home/Insert shortcuts could not be registered");
         }
-        if (!down || key == _riShadeRawKeyDown)
-            return;
-        uint modifiers = 0;
-        if (GetAsyncKeyState(0x11) < 0)
-            modifiers |= OverlayShortcut.Control;
-        if (GetAsyncKeyState(0x10) < 0)
-            modifiers |= OverlayShortcut.Shift;
-        if (GetAsyncKeyState(0x12) < 0)
-            modifiers |= OverlayShortcut.Alt;
-        if (_riShadeHotkeyRegistered || key != _riShadeRegisteredKey || modifiers != _riShadeRegisteredModifiers)
-            return;
-        _riShadeRawKeyDown = key;
-        Voidstrap.Integrations.RiShade.RiShadePanel.Toggle();
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct RawInputDevice
-    {
-        public ushort UsagePage;
-        public ushort Usage;
-        public uint Flags;
-        public IntPtr Target;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct RawInputHeader
-    {
-        public uint Type;
-        public uint Size;
-        public IntPtr Device;
-        public IntPtr WParam;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct RawKeyboard
-    {
-        public ushort MakeCode;
-        public ushort Flags;
-        public ushort Reserved;
-        public ushort VKey;
-        public uint Message;
-        public uint ExtraInformation;
-    }
-
-    [LibraryImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static partial bool RegisterRawInputDevices([In] RawInputDevice[] devices, uint count, uint size);
-
-    [LibraryImport("user32.dll")]
-    private static unsafe partial uint GetRawInputData(IntPtr rawInput, uint command, void* data, ref uint size, uint headerSize);
-
-    [LibraryImport("user32.dll")]
-    private static partial short GetAsyncKeyState(int key);
-
-    // Lets the settings record a new shortcut without the current one firing while it is pressed
-    public static void SuspendRiShadeHotkey(bool suspend)
-    {
-        MenuContainer? instance = _currentInstance;
-        if (instance == null || instance._closed)
-            return;
-        instance.Dispatcher.BeginInvoke(
-            new Action(() =>
-            {
-                instance._riShadeHotkeySuspended = suspend;
-                instance.RefreshRiShadeHotkey();
-            })
-        );
     }
 
     public static void SuspendSessionDockHotkey(bool suspend)
@@ -457,7 +292,6 @@ public partial class MenuContainer : WpfUiWindow
             shortcut.SameAs(instance._registeredShortcut)
             || shortcut.SameAs(instance._registeredClipperShortcut)
             || shortcut.SameAs(instance._registeredCrosshairShortcut)
-            || (shortcut.Key == instance._riShadeRegisteredKey && shortcut.Modifiers == instance._riShadeRegisteredModifiers)
         )
             return true;
         if (Voidstrap.UI.PortableOverlay.Active)
@@ -785,31 +619,6 @@ public partial class MenuContainer : WpfUiWindow
 
     private IntPtr WindowMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
-        if (message == 0x00FF && _riShadeRawInputActive)
-        {
-            try
-            {
-                HandleRiShadeRawInput(lParam);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("MenuContainer::RiShadeRawInput", ex);
-            }
-            return IntPtr.Zero;
-        }
-        if (message == 0x0312 && wParam.ToInt32() == RiShadeHotkeyId)
-        {
-            handled = true;
-            try
-            {
-                Voidstrap.Integrations.RiShade.RiShadePanel.Toggle();
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("MenuContainer::RiShadeHotkey", ex);
-            }
-            return IntPtr.Zero;
-        }
         if (message == 0x0312 && wParam.ToInt32() == CrosshairHotkeyId)
         {
             handled = true;
@@ -2340,11 +2149,6 @@ public partial class MenuContainer : WpfUiWindow
         _crosshairHotkeyRegistered = false;
         _portableCrosshairHotkey?.Dispose();
         _portableCrosshairHotkey = null;
-        if (_riShadeHotkeyRegistered && Voidstrap.Utility.Platform.IsWindows)
-        {
-            UnregisterHotKey(_handle, RiShadeHotkeyId);
-        }
-        SetRiShadeRawInput(false);
         _riShadeHotkeyRegistered = false;
         _portableRiShadeHome?.Dispose();
         _portableRiShadeHome = null;

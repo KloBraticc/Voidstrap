@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Windows;
 
 namespace Voidstrap.Integrations.RiShade
@@ -14,17 +13,7 @@ namespace Voidstrap.Integrations.RiShade
 
         public static IntPtr CurrentHwnd => IntPtr.Zero;
 
-        public static bool IsOpen => _linuxPanel?.IsVisible == true || RiShadeManager.IsOverlayOpen;
-
-        public static string? CurrentPresetPath => RiShadeManager.CurrentPresetPath;
-
-        public static string? PreferredPresetPath => RiShadeManager.PreferredPresetPath;
-
-        public static bool HasRuntime => RiShadeManager.HasRuntime;
-
-        public static IReadOnlyList<string> AvailablePresets => RiShadeManager.GetAvailablePresets();
-
-        public static bool SelectPreset(string presetPath) => RiShadeManager.SelectPreset(presetPath);
+        public static bool IsOpen => _linuxPanel?.IsVisible == true;
 
         public static event Action<bool>? OpenChanged;
 
@@ -41,21 +30,12 @@ namespace Voidstrap.Integrations.RiShade
                 return;
             }
 
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (!LinuxRiShadeShaders.RuntimeSupported)
             {
-                if (!LinuxRiShadeShaders.RuntimeSupported)
-                {
-                    App.Logger.WriteLine("RiShadePanel", LinuxRiShadeShaders.SoberUnsupportedMessage);
-                    return;
-                }
-                ToggleLinuxPanel();
+                App.Logger.WriteLine("RiShadePanel", LinuxRiShadeShaders.SoberUnsupportedMessage);
                 return;
             }
-
-            bool open = RiShadeManager.RequestOverlayToggle();
-            App.Logger.WriteLine("RiShadePanel", RiShadeManager.HasRuntime
-                ? (open ? "ReShade overlay open requested" : "ReShade overlay close requested")
-                : "ReShade overlay requested, it opens as soon as Roblox is in the foreground and the ReShade runtime is ready");
+            ToggleLinuxPanel();
         }
 
         private static void ToggleLinuxPanel()
@@ -123,7 +103,6 @@ namespace Voidstrap.Integrations.RiShade
         {
             _linuxPanel?.Close();
             _linuxPanel = null;
-            RiShadeManager.RequestOverlayClose();
             NotifyOpenChanged(false);
         }
 

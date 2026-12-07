@@ -277,7 +277,6 @@ internal static class Paths
 
     public static string EditorTheme { get; private set; } = "";
 
-    public static string RiShade { get; private set; } = "";
 
     public static string Fleasion { get; private set; } = "";
 
@@ -413,7 +412,6 @@ internal static class Paths
         CustomCursors = Path.Combine(Themes, "Cursors");
         CustomThemeXaml = Path.Combine(Themes, "Custom.xaml");
         EditorTheme = Path.Combine(Themes, "Editor-Theme-Custom.xshd");
-        RiShade = Path.Combine(Extensions, "RiShade");
         Fleasion = Path.Combine(Extensions, "Fleasion");
         Rojo = Path.Combine(Extensions, "Rojo");
         ServerFetch = Path.Combine(Data, "ServerFetch");
@@ -523,7 +521,6 @@ internal static class Paths
         EnsureDirectoryExists(SavedBackups);
         EnsureDirectoryExists(CustomThemes);
         EnsureDirectoryExists(CustomKeystrokeThemes);
-        EnsureDirectoryExists(RiShade);
     }
 
     private const string DataFormatVersion = "1.1.0.6";

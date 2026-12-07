@@ -96,10 +96,6 @@ Google Play libraries keep their publisher terms. They are not licensed under Vo
   Terms: Unicode data license
   Source: https://raw.githubusercontent.com/unicode-org/unicodetools/main/LICENSE
 
-- Unishade depth estimation bundled (source)
-  Terms: MIT
-  Source: https://github.com/OMouta/Unishade
-
 - virtualdisplay bundled (asset)
   Terms: MPL-2.0
   Source: https://github.com/KloBraticc/virtualdisplay

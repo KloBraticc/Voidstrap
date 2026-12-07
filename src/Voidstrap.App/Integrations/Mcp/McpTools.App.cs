@@ -83,7 +83,7 @@ public static partial class McpTools
             $"  Keystrokes Overlay: {s.KeystrokesOverlayEnabled} | Theme: {s.KeystrokesThemeName} | Scale: {s.KeystrokesScalePreset}"
         );
         sb.AppendLine(
-            $"  RiShade: {s.RiShadeEnabled} | DepthModel: {s.RiShadeDepthModel} | AntiAliasing: {s.AntiAliasingMethodIndex} | MotionBlur: {s.MotionBlurStrengthIndex}"
+            $"  RiShade: {s.RiShadeEnabled} | AntiAliasing: {s.AntiAliasingMethodIndex} | MotionBlur: {s.MotionBlurStrengthIndex}"
         );
         sb.AppendLine($"  FrameGen Mode: {s.FrameGenModeIndex} | TargetFps: {s.FrameGenTargetFps} | FpsUnlocker: {s.FpsUnlockerEnabled}");
         sb.AppendLine($"  SnapTap: {s.SnapTapEnabled} ({s.SnapTapKeys}) | DoubleMovement: {s.DoubleMovementEnabled}");

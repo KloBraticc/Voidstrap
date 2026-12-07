@@ -27,8 +27,6 @@ public partial class ExtensionPage : UiPage
     private object? _detailItem;
 
     private bool _compactDetail;
-    private bool _refreshingRiShadePresets;
-
     public ExtensionPage()
     {
         _vm = new ExtensionViewModel();
@@ -57,9 +55,6 @@ public partial class ExtensionPage : UiPage
         Voidstrap.Integrations.RiShade.RiShadePanel.OpenChanged += RiShadePanel_OpenChanged;
         Voidstrap.Integrations.RiShade.LinuxReShade.Changed -= OnLinuxReShadeChanged;
         Voidstrap.Integrations.RiShade.LinuxReShade.Changed += OnLinuxReShadeChanged;
-        Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged -= RiShadeDepthModels_StateChanged;
-        Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged += RiShadeDepthModels_StateChanged;
-        ApplyRiShadeDepthModelState(Voidstrap.Integrations.RiShade.RiShadeDepthModels.State);
         _vm.RiShadeOpenLabel = Voidstrap.Integrations.RiShade.RiShadePanel.IsOpen ? "Close" : "Open";
         DynamicRenderSystem.Prefetch(_assets.Select(a => a.Icon).Where(i => i.Length > 0), 128);
         foreach (ExtensionEntry asset in _assets)
@@ -80,106 +75,9 @@ public partial class ExtensionPage : UiPage
         _vm.PropertyChanged -= Vm_PropertyChanged;
         Voidstrap.Integrations.RiShade.RiShadePanel.OpenChanged -= RiShadePanel_OpenChanged;
         Voidstrap.Integrations.RiShade.LinuxReShade.Changed -= OnLinuxReShadeChanged;
-        Voidstrap.Integrations.RiShade.RiShadeDepthModels.StateChanged -= RiShadeDepthModels_StateChanged;
-        StopRiShadeKeyRecording();
         if (_detailItem is ExtensionEntry asset)
             asset.PropertyChanged -= Asset_PropertyChanged;
         Voidstrap.Integrations.VoidstrapPresence.Clear(nameof(ExtensionPage));
-    }
-
-    private bool _recordingRiShadeKey;
-
-    private void ShowRiShadeKey(string? status)
-    {
-        Voidstrap.Models.Persistable.OverlayShortcut shortcut = App.Settings.Prop.RiShadeOverlayShortcut ??=
-            new Voidstrap.Models.Persistable.OverlayShortcut { Modifiers = 0, Key = 0x24 };
-        RiShadeKeyText.Text = shortcut.Describe();
-        RiShadeKeyBox.SetResourceReference(Border.BorderBrushProperty, "ControlStrokeColorDefaultBrush");
-        RiShadeKeyStatus.Text = status ?? string.Empty;
-        RiShadeKeyStatus.Visibility = string.IsNullOrEmpty(status) ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private void RiShadeKeyBox_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
-    {
-        if (_recordingRiShadeKey)
-            return;
-        _recordingRiShadeKey = true;
-        Voidstrap.UI.Elements.ContextMenu.MenuContainer.SuspendRiShadeHotkey(true);
-        RiShadeKeyText.Text = Voidstrap.Resources.Strings.Ui_RiShade_OverlayKey_Press;
-        RiShadeKeyBox.SetResourceReference(Border.BorderBrushProperty, "AccentFillColorDefaultBrush");
-        RiShadeKeyBox.Focus();
-        System.Windows.Input.Keyboard.Focus(RiShadeKeyBox);
-    }
-
-    private void RiShadeKeyBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
-    {
-        if (!_recordingRiShadeKey)
-            return;
-        e.Handled = true;
-        System.Windows.Input.Key key = e.Key switch
-        {
-            System.Windows.Input.Key.System => e.SystemKey,
-            System.Windows.Input.Key.ImeProcessed => e.ImeProcessedKey,
-            _ => e.Key,
-        };
-        if (key == System.Windows.Input.Key.Escape)
-        {
-            StopRiShadeKeyRecording();
-            return;
-        }
-        if (
-            key
-            is System.Windows.Input.Key.LeftCtrl
-                or System.Windows.Input.Key.RightCtrl
-                or System.Windows.Input.Key.LeftAlt
-                or System.Windows.Input.Key.RightAlt
-                or System.Windows.Input.Key.LeftShift
-                or System.Windows.Input.Key.RightShift
-                or System.Windows.Input.Key.LWin
-                or System.Windows.Input.Key.RWin
-        )
-            return;
-        System.Windows.Input.ModifierKeys held = System.Windows.Input.Keyboard.Modifiers;
-        uint modifiers = 0;
-        if (held.HasFlag(System.Windows.Input.ModifierKeys.Control))
-            modifiers |= Voidstrap.Models.Persistable.OverlayShortcut.Control;
-        if (held.HasFlag(System.Windows.Input.ModifierKeys.Alt))
-            modifiers |= Voidstrap.Models.Persistable.OverlayShortcut.Alt;
-        if (held.HasFlag(System.Windows.Input.ModifierKeys.Shift))
-            modifiers |= Voidstrap.Models.Persistable.OverlayShortcut.Shift;
-        uint virtualKey = (uint)System.Windows.Input.KeyInterop.VirtualKeyFromKey(key);
-        if (virtualKey == 0)
-            return;
-        Voidstrap.Models.Persistable.OverlayShortcut candidate = new() { Modifiers = modifiers, Key = virtualKey };
-        if (!Voidstrap.UI.Elements.ContextMenu.MenuContainer.TryShortcut(candidate))
-        {
-            RiShadeKeyStatus.Text = string.Format(Voidstrap.Resources.Strings.Ui_RiShade_OverlayKey_InUse, candidate.Describe());
-            RiShadeKeyStatus.Visibility = Visibility.Visible;
-            return;
-        }
-        _recordingRiShadeKey = false;
-        Voidstrap.Integrations.RiShade.RiShadeManager.SetOverlayShortcut(candidate);
-        Voidstrap.UI.Elements.ContextMenu.MenuContainer.SuspendRiShadeHotkey(false);
-        ShowRiShadeKey(string.Format(Voidstrap.Resources.Strings.Ui_RiShade_OverlayKey_Saved, candidate.Describe()));
-    }
-
-    private void RiShadeKeyBox_LostFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e) => StopRiShadeKeyRecording();
-
-    private void StopRiShadeKeyRecording()
-    {
-        if (!_recordingRiShadeKey)
-            return;
-        _recordingRiShadeKey = false;
-        Voidstrap.UI.Elements.ContextMenu.MenuContainer.SuspendRiShadeHotkey(false);
-        ShowRiShadeKey(null);
-    }
-
-    private void RiShadeKeyReset_Click(object sender, RoutedEventArgs e)
-    {
-        StopRiShadeKeyRecording();
-        Voidstrap.Models.Persistable.OverlayShortcut home = new() { Modifiers = 0, Key = 0x24 };
-        Voidstrap.Integrations.RiShade.RiShadeManager.SetOverlayShortcut(home);
-        ShowRiShadeKey(string.Format(Voidstrap.Resources.Strings.Ui_RiShade_OverlayKey_Saved, home.Describe()));
     }
 
     private void DetailRoot_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -282,16 +180,8 @@ public partial class ExtensionPage : UiPage
         ReShadeLinuxTools.Visibility = asset.Id == "reshade" ? Visibility.Visible : Visibility.Collapsed;
         if (asset.Id == "reshade")
             RefreshReShadeLinux();
-        if (asset.Id == "rishade")
-        {
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-                RefreshRiShadeControls();
-            else
-                RefreshRiShadePresets();
-            RefreshRiShadeDepthModel();
-            RefreshRiShadeDlss();
-            ShowRiShadeKey(null);
-        }
+        if (asset.Id == "rishade" && Voidstrap.Utility.Platform.UsesLinuxHost)
+            RefreshRiShadeControls();
         _ = LoadReleasesAsync(asset);
         DetailVersion.Text = asset.Version;
         asset.PropertyChanged -= Asset_PropertyChanged;
@@ -513,126 +403,6 @@ public partial class ExtensionPage : UiPage
     {
         if (_detailItem is ExtensionEntry { HasSource: true } asset)
             Utilities.OpenWebLink(asset.Source);
-    }
-
-    private void RefreshRiShadePresets()
-    {
-        string? selectedPath = Voidstrap.Integrations.RiShade.RiShadePanel.PreferredPresetPath;
-        var presets = Voidstrap.Integrations.RiShade.RiShadePanel.AvailablePresets.Select(path => new RiShadePresetEntry(path)).ToList();
-        _refreshingRiShadePresets = true;
-        try
-        {
-            RiShadePresetPicker.ItemsSource = presets;
-            RiShadePresetPicker.SelectedItem = presets.FirstOrDefault(preset =>
-                string.Equals(preset.Path, selectedPath, StringComparison.OrdinalIgnoreCase)
-            );
-        }
-        finally
-        {
-            _refreshingRiShadePresets = false;
-        }
-        ShowRiShadePresetStatus(presets.Count == 0 ? Voidstrap.Resources.Strings.Ui_RiShade_Preset_None : null);
-    }
-
-    private void ShowRiShadePresetStatus(string? text)
-    {
-        RiShadePresetStatus.Text = text ?? string.Empty;
-        RiShadePresetStatus.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private void RiShadePreset_Refresh_Click(object sender, RoutedEventArgs e) => RefreshRiShadePresets();
-
-    private void RefreshRiShadeDepthModel()
-    {
-        bool available = Voidstrap.Utility.Platform.IsWindows && Voidstrap.Integrations.RiShade.RiShadeManager.DepthBridgeAvailable;
-        RiShadeDepthModel.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
-        if (!available)
-            return;
-        ApplyRiShadeDepthModelState(Voidstrap.Integrations.RiShade.RiShadeDepthModels.State);
-    }
-
-    private void RiShadeDepthModels_StateChanged(object? sender, Voidstrap.Integrations.RiShade.RiShadeDepthModelState state)
-    {
-        Dispatcher.BeginInvoke(new Action(() => ApplyRiShadeDepthModelState(state)));
-    }
-
-    private void ApplyRiShadeDepthModelState(Voidstrap.Integrations.RiShade.RiShadeDepthModelState state)
-    {
-        RiShadeDepthModelToggle.IsChecked = state.Enabled;
-        if (state.Error != null)
-            ShowRiShadeDepthModelStatus(string.Format(Voidstrap.Resources.Strings.Ui_RiShade_DepthModel_Failed, state.Error));
-        else if (state.Busy)
-            ShowRiShadeDepthModelStatus(string.Format(Voidstrap.Resources.Strings.Ui_RiShade_DepthModel_Downloading, state.Percent));
-        else
-            ShowRiShadeDepthModelStatus(null);
-    }
-
-    private void ShowRiShadeDepthModelStatus(string? text)
-    {
-        RiShadeDepthModelStatus.Text = text ?? "";
-        RiShadeDepthModelStatus.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private void RiShadeDepthModel_Click(object sender, RoutedEventArgs e)
-    {
-        bool enabled = RiShadeDepthModelToggle.IsChecked == true;
-        if (enabled != Voidstrap.Integrations.RiShade.RiShadeDepthModels.Enabled)
-            _ = Voidstrap.Integrations.RiShade.RiShadeDepthModels.SetEnabledAsync(enabled);
-    }
-
-    private void RefreshRiShadeDlss()
-    {
-        if (!Voidstrap.Utility.Platform.IsWindows)
-        {
-            RiShadeDlss.Visibility = Visibility.Collapsed;
-            RiShadeDlssStatus.Visibility = Visibility.Collapsed;
-            return;
-        }
-        bool installed = Voidstrap.Integrations.RiShade.RiShadeManager.DlssInstalled;
-        bool rtx = Voidstrap.Integrations.RiShade.RiShadeManager.HasRtxGpu;
-        RiShadeDlss.Visibility = Visibility.Visible;
-        RiShadeDlssToggle.IsChecked = installed;
-        RiShadeDlssToggle.IsEnabled = rtx || installed;
-        ShowRiShadeDlssStatus(rtx ? null : Voidstrap.Resources.Strings.Ui_RiShade_Dlss_NeedsRtx);
-    }
-
-    private void ShowRiShadeDlssStatus(string? text)
-    {
-        RiShadeDlssStatus.Text = text ?? "";
-        RiShadeDlssStatus.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    private async void RiShadeDlss_Click(object sender, RoutedEventArgs e)
-    {
-        bool enable = RiShadeDlssToggle.IsChecked == true;
-        RiShadeDlssToggle.IsEnabled = false;
-        ShowRiShadeDlssStatus(enable ? Voidstrap.Resources.Strings.Ui_RiShade_Dlss_Downloading : null);
-        (bool success, string message) = await Voidstrap.Integrations.RiShade.RiShadeManager.SetDlssAsync(enable);
-        RefreshRiShadeDlss();
-        if (!success)
-            ShowRiShadeDlssStatus(string.Format(Voidstrap.Resources.Strings.Ui_RiShade_Dlss_Failed, message));
-        else
-            ShowRiShadeDlssStatus(
-                enable ? Voidstrap.Resources.Strings.Ui_RiShade_Dlss_Ready : Voidstrap.Resources.Strings.Ui_RiShade_Dlss_Removed
-            );
-    }
-
-    private void RiShadePreset_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (!IsLoaded || _refreshingRiShadePresets || RiShadePresetPicker.SelectedItem is not RiShadePresetEntry preset)
-            return;
-        bool live = Voidstrap.Integrations.RiShade.RiShadePanel.HasRuntime;
-        if (Voidstrap.Integrations.RiShade.RiShadePanel.SelectPreset(preset.Path))
-            ShowRiShadePresetStatus(
-                live ? Voidstrap.Resources.Strings.Ui_RiShade_Preset_Applied : Voidstrap.Resources.Strings.Ui_RiShade_Preset_Saved
-            );
-        else
-            ShowRiShadePresetStatus(Voidstrap.Resources.Strings.Ui_RiShade_Preset_Failed);
-    }
-
-    private sealed record RiShadePresetEntry(string Path)
-    {
-        public string Name => System.IO.Path.GetFileNameWithoutExtension(Path);
     }
 
     private void ShowExtension(string id)

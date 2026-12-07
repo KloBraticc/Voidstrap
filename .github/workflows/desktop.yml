@@ -87,15 +87,11 @@ jobs:
             src/Voidstrap.App/obj/voidrpc/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidlog/x86_64-pc-windows-msvc/release
             src/Voidstrap.App/obj/voidstate/x86_64-pc-windows-msvc/release
-            src/Voidstrap.App/obj/rishade/x86_64-pc-windows-msvc/release
-            src/Voidstrap.App/obj/rishade/depth
-          key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml', 'native/rishade-depth/CMakeLists.txt') }}-${{ hashFiles('native/**/*.rs', 'native/**/*.cpp', 'native/**/*.h') }}
-          restore-keys: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml', 'native/rishade-depth/CMakeLists.txt') }}-
+          key: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-${{ hashFiles('native/**/*.rs', 'native/**/*.cpp', 'native/**/*.h') }}
+          restore-keys: native-${{ runner.os }}-${{ hashFiles('native/**/Cargo.lock', 'native/**/Cargo.toml') }}-
       - name: Test native archive extraction
         run: |
           cargo test --manifest-path native/voidpkg/Cargo.toml --locked --target x86_64-pc-windows-msvc --target-dir "$env:RUNNER_TEMP/native-tests/voidpkg"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cargo test --manifest-path native/rishade/Cargo.toml --workspace --locked --target x86_64-pc-windows-msvc --target-dir "$env:RUNNER_TEMP/native-tests/rishade"
           exit $LASTEXITCODE
       - run: dotnet build Voidstrap.sln -c Debug -warnaserror
       - run: dotnet publish src/Voidstrap.App/Voidstrap.csproj -c Release -r win-x64 --self-contained false -o artifacts/windows
@@ -973,7 +969,6 @@ jobs:
       - name: Test native archive extraction
         run: |
           cargo test --manifest-path native/voidpkg/Cargo.toml --locked --target-dir "$RUNNER_TEMP/native-tests/voidpkg"
-          cargo test --manifest-path native/rishade/Cargo.toml --workspace --locked --target-dir "$RUNNER_TEMP/native-tests/rishade"
       - run: dotnet build src/Voidstrap.Cross/Voidstrap.Cross.csproj -c Debug -warnaserror -p:BaseIntermediateOutputPath=obj-linux-ci-cross/
       - run: dotnet build src/Voidstrap.Desktop.Linux/Voidstrap.Desktop.Linux.csproj -c Debug -warnaserror -p:BaseIntermediateOutputPath=obj-linux-ci-experimental/
 

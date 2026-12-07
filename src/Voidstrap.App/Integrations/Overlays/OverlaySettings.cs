@@ -1,7 +1,6 @@
 using Voidstrap.Integrations.AntiAliasing;
 using Voidstrap.Integrations.FrameGeneration;
 using Voidstrap.Integrations.MotionBlur;
-using Voidstrap.Integrations.RiShade;
 
 namespace Voidstrap.Integrations.Overlays
 {
@@ -10,11 +9,7 @@ namespace Voidstrap.Integrations.Overlays
         public static bool GameEffectsEnabled =>
             AntiAliasingSettings.MethodIndex > 0
             || MotionBlurSettings.StrengthIndex > 0
-            || FrameGenSettings.ModeIndex > 0
-            || (Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.RiShadeEnabled);
-
-        public static bool RiShadeClientActive =>
-            Voidstrap.Utility.Platform.IsWindows && OverlayHub.RobloxProcessRunning && App.Settings.Prop.RiShadeEnabled;
+            || FrameGenSettings.ModeIndex > 0;
 
         public static bool HomepageBackgroundEnabled
         {
@@ -64,7 +59,7 @@ namespace Voidstrap.Integrations.Overlays
             }
         }
 
-        public static bool AnyEnabled => RiShadeClientActive || (OverlayHub.InGame ? GameEffectsEnabled : HomepageBackgroundEnabled);
+        public static bool AnyEnabled => OverlayHub.InGame ? GameEffectsEnabled : HomepageBackgroundEnabled;
 
         public static bool RequiresLinuxX11Session =>
             Voidstrap.Utility.Platform.UsesLinuxHost

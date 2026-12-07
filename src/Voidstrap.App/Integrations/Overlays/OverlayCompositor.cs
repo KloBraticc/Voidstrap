@@ -143,22 +143,6 @@ namespace Voidstrap.Integrations.Overlays
         private ID3D11Texture2D? _rawTex;
         private ID3D11ShaderResourceView? _rawSrv;
         private ID3D11RenderTargetView? _rawRtv;
-        private IntPtr _riRuntime;
-        private bool _riDepthBridge;
-        private bool _riDepthBridgeInitialized;
-        private bool _riPresentFailureLogged;
-        private long _riRuntimeRetryAt;
-        private int _riDepthStartPresents = -1;
-        private RiShadeDlssDiagnostics? _dlssDiagnostics;
-        private const int WrappedPresentsBeforeDepth = 3;
-        private bool _riShadeInteractive;
-        private bool _riMissingRuntimeLogged;
-        private long _riDepthStamp;
-        private bool _riLowEnd;
-        private double _riDepthNextMs;
-        private int _riDepthModelVersion;
-        private const double LowEndDepthIntervalMs = 50.0;
-        private const ulong LowEndDedicatedMemory = 2UL * 1024 * 1024 * 1024;
         private readonly ID3D11Texture2D?[] _stageTex = new ID3D11Texture2D?[2];
         private readonly ID3D11ShaderResourceView?[] _stageSrv = new ID3D11ShaderResourceView?[2];
         private readonly ID3D11RenderTargetView?[] _stageRtv = new ID3D11RenderTargetView?[2];
@@ -363,66 +347,6 @@ namespace Voidstrap.Integrations.Overlays
         [LibraryImport("user32.dll")]
         private static partial uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
 
-        [LibraryImport("gdi32.dll")]
-        private static partial int D3DKMTSetProcessSchedulingPriorityClass(IntPtr process, int priority);
-
-        private const int GpuPriorityBelowNormal = 1;
-        private const int GpuPriorityNormal = 2;
-        private const int GpuPriorityAboveNormal = 3;
-        private const int GpuPriorityHigh = 4;
-
-        private bool _depthGpuPriority;
-        private uint _depthGpuPriorityPid;
-
-        private void ApplyDepthGpuPriority(bool depthActive)
-        {
-            uint pid = 0;
-            if (depthActive && _robloxHwnd != IntPtr.Zero)
-                GetWindowThreadProcessId(_robloxHwnd, out pid);
-            bool wanted = depthActive && pid != 0;
-            if (wanted == _depthGpuPriority && (!wanted || pid == _depthGpuPriorityPid))
-                return;
-            if (_depthGpuPriority)
-            {
-                SetGpuPriority(_depthGpuPriorityPid, GpuPriorityNormal);
-                SetGpuPriority((uint)Environment.ProcessId, GpuPriorityNormal);
-                _depthGpuPriority = false;
-                _depthGpuPriorityPid = 0;
-                App.Logger.WriteLine(LOG_IDENT, "GPU scheduling back to normal for Roblox and Voidstrap");
-            }
-            if (!wanted)
-                return;
-            bool roblox = SetGpuPriority(pid, GpuPriorityBelowNormal);
-            bool self =
-                SetGpuPriority((uint)Environment.ProcessId, GpuPriorityHigh)
-                || SetGpuPriority((uint)Environment.ProcessId, GpuPriorityAboveNormal);
-            _depthGpuPriority = true;
-            _depthGpuPriorityPid = pid;
-            App.Logger.WriteLine(
-                LOG_IDENT,
-                $"RiShade is drawing over Roblox, GPU scheduling lowered for Roblox ({(roblox ? "applied" : "refused")}) and raised for Voidstrap ({(self ? "applied" : "refused")}) so the overlay keeps up"
-            );
-        }
-
-        private static bool SetGpuPriority(uint pid, int priority)
-        {
-            try
-            {
-                using Process process = Process.GetProcessById((int)pid);
-                return D3DKMTSetProcessSchedulingPriorityClass(process.Handle, priority) == 0;
-            }
-            catch (Exception ex)
-                when (ex
-                        is ArgumentException
-                            or InvalidOperationException
-                            or System.ComponentModel.Win32Exception
-                            or EntryPointNotFoundException
-                )
-            {
-                return false;
-            }
-        }
-
         private static ProcessPriorityClass ReadRobloxPriority()
         {
             try
@@ -494,10 +418,9 @@ namespace Voidstrap.Integrations.Overlays
                 CreatePipeline();
                 SyncFrameGenRuntimeServices();
 
-                string riState = !App.Settings.Prop.RiShadeEnabled ? "off" : "on";
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Compositor started. RiShade {riState}, Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Frame Generation {FrameGenSettings.ModeNames[FrameGenSettings.ModeIndex]}, display {_refreshHz:0}Hz, Roblox FPS cap {RobloxFpsCap.Describe()}"
+                    $"Compositor started. Anti Aliasing {AntiAliasingSettings.MethodNames[AntiAliasingSettings.MethodIndex]}, Frame Generation {FrameGenSettings.ModeNames[FrameGenSettings.ModeIndex]}, display {_refreshHz:0}Hz, Roblox FPS cap {RobloxFpsCap.Describe()}"
                 );
                 OverlayHub.SetCompositorLive(true);
                 if (!_presentTraceHeld)
@@ -542,7 +465,6 @@ namespace Voidstrap.Integrations.Overlays
                         break;
                     }
 
-                    SyncRiShadeRuntime();
                     if (!UpdateVisibility(token))
                         continue;
 
@@ -634,123 +556,10 @@ namespace Voidstrap.Integrations.Overlays
 
         private static readonly FeatureLevel[] _featureLevels = new[] { FeatureLevel.Level_11_1, FeatureLevel.Level_11_0 };
 
-        private bool _riWrapped;
-        private IntPtr _riAttachedHwnd;
-        private static bool s_reshadeLoadedUnwrapped;
-        private static IntPtr _reshadeCreateFactory;
-        private static IntPtr _reshadeCreateDevice;
-        private bool _riWaitingLogged;
-
-        private bool LoadReShadeForWrapping()
-        {
-            if (_reshadeCreateDevice != IntPtr.Zero)
-                return true;
-            if (!App.Settings.Prop.RiShadeEnabled || !RiShadeManager.DlssInstalled || !File.Exists(RiShadeManager.DxgiDllPath))
-                return false;
-            if (!Voidstrap.Utility.RenderAcceleration.DlssWrapsGraphics)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "DLSS was turned on after Voidstrap started, restart Voidstrap for DLSS");
-                return false;
-            }
-            RiShadeDepthModels.ProbeHardware();
-            try
-            {
-                if (s_reshadeLoadedUnwrapped)
-                {
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "ReShade was already loaded without its graphics wrapper in this Voidstrap session, restart Voidstrap for DLSS"
-                    );
-                    return false;
-                }
-                Environment.SetEnvironmentVariable("RESHADE_DISABLE_GRAPHICS_HOOK", null);
-                Environment.SetEnvironmentVariable("RESHADE_DISABLE_LOGGING", null);
-                Environment.SetEnvironmentVariable("RESHADE_BASE_PATH_OVERRIDE", RiShadeManager.RiShadeDir);
-                if (!RiShadeInterop.PrepareConfig(RiShadeManager.RiShadeDir))
-                    return false;
-                NativeLibrary.Load(Path.Combine(Environment.SystemDirectory, "d3d11.dll"));
-                if (!RiShadeInterop.RuntimeLoad(RiShadeManager.DxgiDllPath))
-                    return false;
-                IntPtr module = NativeLibrary.Load(RiShadeManager.DxgiDllPath);
-                if (
-                    !NativeLibrary.TryGetExport(module, "CreateDXGIFactory2", out _reshadeCreateFactory)
-                    || !NativeLibrary.TryGetExport(module, "D3D11CreateDevice", out _reshadeCreateDevice)
-                )
-                {
-                    _reshadeCreateFactory = IntPtr.Zero;
-                    _reshadeCreateDevice = IntPtr.Zero;
-                    return false;
-                }
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "DLSS is on, the compositor device and swapchain go through ReShade, its log is ReShade.log in the RiShade folder"
-                );
-                return true;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::LoadReShadeForWrapping", ex);
-                return false;
-            }
-        }
-
-        private unsafe IDXGIFactory2 CreateWrappedFactory()
-        {
-            Guid iid = typeof(IDXGIFactory2).GUID;
-            IntPtr factory = IntPtr.Zero;
-            int hr = ((delegate* unmanaged[Stdcall]<uint, Guid*, IntPtr*, int>)_reshadeCreateFactory)(0, &iid, &factory);
-            Marshal.ThrowExceptionForHR(hr);
-            return new IDXGIFactory2(factory);
-        }
-
-        private unsafe SharpGen.Runtime.Result CreateWrappedDevice(IDXGIAdapter? adapter, DriverType driverType, DeviceCreationFlags flags)
-        {
-            IntPtr device = IntPtr.Zero;
-            IntPtr context = IntPtr.Zero;
-            FeatureLevel level;
-            int hr;
-            fixed (FeatureLevel* levels = _featureLevels)
-            {
-                hr = (
-                    (delegate* unmanaged[Stdcall]<
-                        IntPtr,
-                        int,
-                        IntPtr,
-                        uint,
-                        FeatureLevel*,
-                        uint,
-                        uint,
-                        IntPtr*,
-                        FeatureLevel*,
-                        IntPtr*,
-                        int>)_reshadeCreateDevice
-                )(
-                    adapter?.NativePointer ?? IntPtr.Zero,
-                    (int)driverType,
-                    IntPtr.Zero,
-                    (uint)flags,
-                    levels,
-                    (uint)_featureLevels.Length,
-                    7,
-                    &device,
-                    &level,
-                    &context
-                );
-            }
-            if (hr >= 0)
-            {
-                _device = new ID3D11Device(device);
-                _context = new ID3D11DeviceContext(context);
-            }
-            return new SharpGen.Runtime.Result(hr);
-        }
 
         private void CreateDevice()
         {
-            _riWrapped = LoadReShadeForWrapping();
-            if (_riWrapped && _dlssDiagnostics == null)
-                _dlssDiagnostics = RiShadeDlssDiagnostics.Start(RiShadeManager.RiShadeDir);
-            _factory = _riWrapped ? CreateWrappedFactory() : DXGI.CreateDXGIFactory2<IDXGIFactory2>(false);
+            _factory = DXGI.CreateDXGIFactory2<IDXGIFactory2>(false);
 
             IDXGIAdapter1? chosen = FindRobloxRenderAdapter();
             try
@@ -920,18 +729,6 @@ namespace Voidstrap.Integrations.Overlays
 
         private SharpGen.Runtime.Result CreateD3DDevice(IDXGIAdapter? adapter, DriverType driverType)
         {
-            if (_riWrapped)
-            {
-                lock (RiShadeInterop.GraphicsSetupLock)
-                {
-                    SharpGen.Runtime.Result wrapped = CreateWrappedDevice(
-                        adapter,
-                        driverType,
-                        DeviceCreationFlags.BgraSupport | DeviceCreationFlags.VideoSupport
-                    );
-                    return wrapped.Success ? wrapped : CreateWrappedDevice(adapter, driverType, DeviceCreationFlags.BgraSupport);
-                }
-            }
             SharpGen.Runtime.Result result = D3D11.D3D11CreateDevice(
                 adapter,
                 driverType,
@@ -1059,313 +856,6 @@ namespace Voidstrap.Integrations.Overlays
             _dcompTarget!.SetRoot(_dcompVisual);
             _dcompDevice.Commit();
             App.Logger.WriteLine(LOG_IDENT, "DirectComposition swapchain attached to the compositor window");
-        }
-
-        private void TryCreateRiShadeRuntime()
-        {
-            if (!App.Settings.Prop.RiShadeEnabled || _riRuntime != IntPtr.Zero || Environment.TickCount64 < _riRuntimeRetryAt)
-                return;
-
-            _riRuntimeRetryAt = Environment.TickCount64 + 5000;
-            try
-            {
-                if (!File.Exists(RiShadeManager.DxgiDllPath))
-                {
-                    if (!_riMissingRuntimeLogged)
-                    {
-                        _riMissingRuntimeLogged = true;
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            "RiShade is waiting for the ReShade runtime to finish installing, frames remain unmodified"
-                        );
-                    }
-                    return;
-                }
-
-                if (_riWrapped)
-                {
-                    _riRuntime = RiShadeInterop.ActiveRuntime();
-                    if (_riRuntime == IntPtr.Zero)
-                    {
-                        _riRuntimeRetryAt = Environment.TickCount64 + 500;
-                        if (!_riWaitingLogged)
-                        {
-                            _riWaitingLogged = true;
-                            App.Logger.WriteLine(
-                                LOG_IDENT,
-                                "Waiting for ReShade to create its runtime on the wrapped compositor swapchain"
-                            );
-                        }
-                        return;
-                    }
-                    _riWaitingLogged = false;
-                    AttachWrappedRuntimeWindow();
-                    RiShadeManager.SetRuntime(_riRuntime);
-                    _riRuntimeRetryAt = 0;
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Using ReShade's own runtime on the wrapped compositor swapchain, depth starts after the first frames so DLSS finishes its setup alone"
-                    );
-                    _riDepthStartPresents = WrappedPresentsBeforeDepth;
-                    return;
-                }
-
-                Environment.SetEnvironmentVariable("RESHADE_DISABLE_LOGGING", "1");
-                Environment.SetEnvironmentVariable("RESHADE_DISABLE_GRAPHICS_HOOK", "1");
-                if (!RiShadeInterop.PrepareConfig(RiShadeManager.RiShadeDir))
-                {
-                    App.Logger.WriteLine(LOG_IDENT, "RiShade could not prepare ReShade configuration, frames remain unmodified");
-                    return;
-                }
-
-                if (!RiShadeInterop.RuntimeLoad(RiShadeManager.DxgiDllPath))
-                {
-                    if (!_riMissingRuntimeLogged)
-                    {
-                        _riMissingRuntimeLogged = true;
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            "The ReShade runtime in the RiShade folder could not be loaded, frames remain unmodified"
-                        );
-                    }
-                    return;
-                }
-                s_reshadeLoadedUnwrapped = true;
-                _riMissingRuntimeLogged = false;
-
-                _riLowEnd = ClassifyGpu();
-                RiShadeManager.OfferPerformanceMode();
-                StartRiShadeDepth();
-
-                string configPath = Path.Combine(RiShadeManager.RiShadeDir, "ReShade.ini");
-                IntPtr targetHwnd = _hwnd != IntPtr.Zero ? _hwnd : _robloxHwnd;
-                _riRuntime = RiShadeInterop.RuntimeCreate(
-                    _device!.NativePointer,
-                    _context!.NativePointer,
-                    _swapChain!.NativePointer,
-                    targetHwnd,
-                    configPath
-                );
-                RiShadeManager.SetRuntime(_riRuntime);
-                if (_riRuntime != IntPtr.Zero)
-                    _riRuntimeRetryAt = 0;
-                if (_riRuntime != IntPtr.Zero && _riDepthBridge)
-                    RiShadeInterop.DepthBridgeAttachRuntime(_riRuntime);
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    _riRuntime != IntPtr.Zero
-                        ? "ReShade runtime created for the in-process compositor swapchain"
-                        : "ReShade could not create a runtime for the compositor swapchain, frames remain unmodified"
-                );
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::CreateRiShadeRuntime", ex);
-            }
-        }
-
-        private void StartRiShadeDepth()
-        {
-            if (!RiShadeManager.DepthBridgeAvailable)
-                return;
-            try
-            {
-                if (_riDepthBridgeInitialized)
-                    _riDepthBridge = RiShadeInterop.DepthBridgeSetDevice(_device!.NativePointer, _context!.NativePointer);
-                else
-                {
-                    _riDepthModelVersion = RiShadeDepthModels.Version;
-                    string? modelFile = RiShadeDepthModels.ActiveModelFile;
-                    RiShadeInterop.ConnectDepthLog();
-                    RiShadeInterop.DepthBridgeSetFastModel(string.Empty);
-                    RiShadeInterop.DepthBridgeSetExact(RiShadeDepthModels.ExactDepth);
-                    RiShadeInterop.DepthBridgeSetModel(modelFile ?? string.Empty);
-                    lock (RiShadeInterop.GraphicsSetupLock)
-                        _riDepthBridgeInitialized = _riDepthBridge = RiShadeInterop.DepthBridgeInitialize(
-                            _device!.NativePointer,
-                            _context!.NativePointer,
-                            RiShadeManager.RiShadeDir
-                        );
-                    if (_riDepthBridge)
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            RiShadeInterop.DepthBridgeUsingModel()
-                                ? "RiShade depth uses the AI model " + modelFile
-                                : "RiShade depth uses scene estimation"
-                        );
-                }
-                if (!_riDepthBridge)
-                    App.Logger.WriteLine(LOG_IDENT, "RiShade depth estimation could not start, color effects remain available");
-                else if (_riRuntime != IntPtr.Zero && !RiShadeInterop.DepthBridgeAttachRuntime(_riRuntime))
-                    App.Logger.WriteLine(LOG_IDENT, "RiShade depth could not attach to the ReShade runtime");
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::CreateRiShadeDepth", ex);
-            }
-        }
-
-        private void AttachWrappedRuntimeWindow()
-        {
-            IntPtr targetHwnd = _hwnd != IntPtr.Zero ? _hwnd : _robloxHwnd;
-            if (targetHwnd == IntPtr.Zero || targetHwnd == _riAttachedHwnd)
-                return;
-
-            if (!RiShadeInterop.RuntimeAttachWindow(_riRuntime, targetHwnd))
-            {
-                App.Logger.WriteLine(
-                    LOG_IDENT,
-                    "ReShade input could not be attached to the compositor window, the overlay will not take clicks"
-                );
-                return;
-            }
-
-            _riAttachedHwnd = targetHwnd;
-            _backBufferRtv?.Dispose();
-            _backBufferRtv = null;
-            _backBufferTex?.Dispose();
-            _backBufferTex = null;
-            _swapChain!.ResizeBuffers(4, (uint)_width, (uint)_height, Format.B8G8R8A8_UNorm, _swapChainFlags);
-            CreateBackBufferRtv();
-            IntPtr runtime = RiShadeInterop.ActiveRuntime();
-            if (runtime != IntPtr.Zero)
-                _riRuntime = runtime;
-            App.Logger.WriteLine(LOG_IDENT, "ReShade input attached to the compositor window");
-        }
-
-        private void SyncRiShadeRuntime()
-        {
-            if (App.Settings.Prop.RiShadeEnabled)
-            {
-                TryCreateRiShadeRuntime();
-                if (_riRuntime != IntPtr.Zero)
-                {
-                    RiShadeManager.ApplyPendingOverlay();
-                    RiShadeManager.RefreshPresetState();
-                }
-                bool overlayOpen = _riRuntime != IntPtr.Zero && RiShadeManager.IsOverlayOpen;
-                if (overlayOpen != _riShadeInteractive && _hwnd != IntPtr.Zero)
-                {
-                    _riShadeInteractive = overlayOpen;
-                    RiShadePanel.NotifyOpenChanged(overlayOpen);
-                    nint exStyle = Interop.GetWindowLongPtrW(_hwnd, Interop.GWL_EXSTYLE);
-                    if (overlayOpen)
-                    {
-                        exStyle &= ~(Interop.WS_EX_TRANSPARENT | Interop.WS_EX_NOACTIVATE);
-                        Interop.SetWindowLongPtrW(_hwnd, Interop.GWL_EXSTYLE, exStyle);
-                        Interop.SetWindowPos(
-                            _hwnd,
-                            IntPtr.Zero,
-                            0,
-                            0,
-                            0,
-                            0,
-                            Interop.SWP_NOMOVE | Interop.SWP_NOSIZE | Interop.SWP_NOZORDER | Interop.SWP_FRAMECHANGED
-                        );
-                        if (_hiddenByFocus)
-                            Interop.ShowWindow(_hwnd, Interop.SW_SHOWNOACTIVATE);
-                        Interop.SetForegroundWindow(_hwnd);
-                        Interop.SetCursor(Interop.LoadCursorW(IntPtr.Zero, (IntPtr)32512));
-                    }
-                    else
-                    {
-                        exStyle |= (Interop.WS_EX_TRANSPARENT | Interop.WS_EX_NOACTIVATE);
-                        Interop.SetWindowLongPtrW(_hwnd, Interop.GWL_EXSTYLE, exStyle);
-                        Interop.SetWindowPos(
-                            _hwnd,
-                            IntPtr.Zero,
-                            0,
-                            0,
-                            0,
-                            0,
-                            Interop.SWP_NOMOVE | Interop.SWP_NOSIZE | Interop.SWP_NOZORDER | Interop.SWP_FRAMECHANGED
-                        );
-                        if (_robloxHwnd != IntPtr.Zero)
-                            Interop.SetForegroundWindow(_robloxHwnd);
-                    }
-                }
-            }
-            else
-            {
-                DestroyRiShadeRuntime();
-            }
-        }
-
-        private bool ClassifyGpu()
-        {
-            if (_device == null)
-                return false;
-            try
-            {
-                bool unified = _device
-                    .CheckFeatureSupport<FeatureDataD3D11Options2>(Vortice.Direct3D11.Feature.D3D11Options2)
-                    .UnifiedMemoryArchitecture;
-                using IDXGIDevice dxgi = _device.QueryInterface<IDXGIDevice>();
-                using IDXGIAdapter adapter = dxgi.GetAdapter();
-                AdapterDescription description = adapter.Description;
-                ulong dedicated = (ulong)description.DedicatedVideoMemory;
-                bool software = description.VendorId == 0x1414;
-                bool weak = software || unified || dedicated < LowEndDedicatedMemory;
-                RiShadeDepthModels.ReportGpu(
-                    weak,
-                    description.Description
-                        + ", vendor 0x"
-                        + description.VendorId.ToString("X4")
-                        + ", "
-                        + (dedicated / 1048576)
-                        + " MB dedicated memory, "
-                        + (unified ? "integrated" : "discrete")
-                        + (software ? ", software renderer" : "")
-                );
-                return weak;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::ClassifyGpu", ex);
-                return false;
-            }
-        }
-
-        private void DestroyRiShadeRuntime()
-        {
-            if (_riDepthBridge)
-                RiShadeInterop.DepthBridgeReleaseDevice();
-            if (_riShadeInteractive && _hwnd != IntPtr.Zero)
-            {
-                nint exStyle = Interop.GetWindowLongPtrW(_hwnd, Interop.GWL_EXSTYLE);
-                exStyle |= (Interop.WS_EX_TRANSPARENT | Interop.WS_EX_NOACTIVATE);
-                Interop.SetWindowLongPtrW(_hwnd, Interop.GWL_EXSTYLE, exStyle);
-                Interop.SetWindowPos(
-                    _hwnd,
-                    IntPtr.Zero,
-                    0,
-                    0,
-                    0,
-                    0,
-                    Interop.SWP_NOMOVE | Interop.SWP_NOSIZE | Interop.SWP_NOZORDER | Interop.SWP_FRAMECHANGED
-                );
-            }
-            _riShadeInteractive = false;
-            _riRuntimeRetryAt = 0;
-            if (_riRuntime == IntPtr.Zero)
-                return;
-
-            RiShadeManager.SetRuntime(IntPtr.Zero);
-            _riPresentFailureLogged = false;
-            if (_riWrapped)
-            {
-                _riRuntime = IntPtr.Zero;
-                return;
-            }
-            try
-            {
-                RiShadeInterop.RuntimeDestroy(_riRuntime);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("OverlayCompositor::DestroyRiShadeRuntime", ex);
-            }
-            _riRuntime = IntPtr.Zero;
         }
 
         private void RaiseFrameLatencyLimit(int frames)
@@ -1779,8 +1269,6 @@ namespace Voidstrap.Integrations.Overlays
             bool robloxActive =
                 _robloxHwnd != IntPtr.Zero && fg == _robloxHwnd
                 || (_hwnd != IntPtr.Zero && fg == _hwnd)
-                || _riShadeInteractive
-                || (_riRuntime != IntPtr.Zero && RiShadeManager.IsOverlayOpen)
                 || OverlayDiagnostics.IsOverlayHandle(fg)
                 || RobloxWindowTracker.IsRobloxForeground()
                 || RobloxWindowTracker.IsHiddenShellForeground(fg, _robloxHwnd)
@@ -1879,7 +1367,6 @@ namespace Voidstrap.Integrations.Overlays
             if (sizeChanged)
             {
                 App.Logger.WriteLine(LOG_IDENT, $"Roblox window resized, rebuilding targets at {_width}x{_height}");
-                DestroyRiShadeRuntime();
                 _backBufferRtv?.Dispose();
                 _backBufferRtv = null;
                 _backBufferTex?.Dispose();
@@ -1887,7 +1374,6 @@ namespace Voidstrap.Integrations.Overlays
                 _swapChain!.ResizeBuffers(4, (uint)_width, (uint)_height, Format.B8G8R8A8_UNorm, _swapChainFlags);
                 CreateBackBufferRtv();
                 CreateSizedResources();
-                TryCreateRiShadeRuntime();
                 _refreshHz = QueryRefreshHz();
                 if (_wgc == null)
                     CreateDuplicationForRect(_rectLeft, _rectTop);
@@ -2735,90 +2221,7 @@ namespace Voidstrap.Integrations.Overlays
                 );
             }
 
-            bool depthActive =
-                App.Settings.Prop.RiShadeEnabled
-                && _riRuntime != IntPtr.Zero
-                && _riDepthBridge
-                && _rawSrv != null
-                && RiShadeManager.PresetNeedsDepth;
-            ApplyDepthGpuPriority(App.Settings.Prop.RiShadeEnabled && _riRuntime != IntPtr.Zero && RiShadeManager.HasLoadablePreset);
-            if (depthActive)
-            {
-                try
-                {
-                    int modelVersion = RiShadeDepthModels.Version;
-                    if (modelVersion != _riDepthModelVersion)
-                    {
-                        _riDepthModelVersion = modelVersion;
-                        string? modelFile = RiShadeDepthModels.ActiveModelFile;
-                        RiShadeInterop.DepthBridgeSetFastModel(string.Empty);
-                        RiShadeInterop.DepthBridgeSetExact(RiShadeDepthModels.ExactDepth);
-                        lock (RiShadeInterop.GraphicsSetupLock)
-                            _riDepthBridge = RiShadeInterop.DepthBridgeReload(modelFile ?? string.Empty);
-                        App.Logger.WriteLine(
-                            LOG_IDENT,
-                            _riDepthBridge && RiShadeInterop.DepthBridgeUsingModel()
-                                ? "RiShade depth switched live to the AI model " + modelFile
-                                : "RiShade depth switched live to scene estimation"
-                        );
-                    }
-                    if (_riDepthBridge && (!_riLowEnd || _freshCaptureMs >= _riDepthNextMs))
-                    {
-                        _riDepthNextMs = _freshCaptureMs + LowEndDepthIntervalMs;
-                        _ = RiShadeInterop.DepthBridgeUpdate(_rawSrv!.NativePointer, ++_riDepthStamp);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::RiShadeDepthStage", ex);
-                    _riDepthBridge = false;
-                }
-            }
-
-            if (RiShadeManager.TakePerformanceModeRequest())
-            {
-                if (_riRuntime != IntPtr.Zero && !_riWrapped)
-                {
-                    DestroyRiShadeRuntime();
-                    RiShadeManager.WritePerformanceMode();
-                }
-                else
-                {
-                    RiShadeManager.WritePerformanceMode();
-                }
-            }
-
-            bool riRendered = false;
             ID3D11ShaderResourceView composited = _rawSrv!;
-            if (
-                !_riWrapped
-                && App.Settings.Prop.RiShadeEnabled
-                && _riRuntime != IntPtr.Zero
-                && RiShadeManager.HasLoadablePreset
-                && _stageRtv[0] != null
-                && _stageSrv[0] != null
-            )
-            {
-                try
-                {
-                    if (_rawTex != null && _stageTex[0] != null)
-                        _context!.CopyResource(_stageTex[0]!, _rawTex!);
-
-                    riRendered = RiShadeInterop.RenderEffects(
-                        _riRuntime,
-                        _stageRtv[0]!.NativePointer,
-                        _stageRtvSrgb?.NativePointer ?? IntPtr.Zero
-                    );
-                    if (riRendered)
-                        composited = _stageSrv[0]!;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::RiShadeStage", ex);
-                    DestroyRiShadeRuntime();
-                    _riRuntimeRetryAt = Environment.TickCount64 + 5000;
-                }
-            }
             if (aaOn && _aaAttached)
             {
                 try
@@ -2861,7 +2264,7 @@ namespace Voidstrap.Integrations.Overlays
                 }
             }
 
-            LogChain(riRendered, aaOn && _aaAttached, mbOn && _mbAttached, fgOn && _fgAttached);
+            LogChain(aaOn && _aaAttached, mbOn && _mbAttached, fgOn && _fgAttached);
 
             if (!(fgOn && _fgAttached))
             {
@@ -2923,7 +2326,7 @@ namespace Voidstrap.Integrations.Overlays
             long now = Environment.TickCount64;
             if (_lastFreshTick == 0)
                 _lastFreshTick = now;
-            if (_wgc == null || _hiddenByFocus || _riShadeInteractive || now - _lastFreshTick < 1500)
+            if (_wgc == null || _hiddenByFocus || now - _lastFreshTick < 1500)
                 return _stallHidden;
             if (!_stallHidden)
             {
@@ -3618,13 +3021,12 @@ namespace Voidstrap.Integrations.Overlays
             _frucLive = false;
         }
 
-        private void LogChain(bool ri, bool aa, bool mb, bool fg)
+        private void LogChain(bool aa, bool mb, bool fg)
         {
             string chain = string.Join(
                 "+",
                 new[]
                 {
-                    ri ? "RiShade" : "",
                     aa ? "AA" : "",
                     mb ? "MotionBlur " + MotionBlurSettings.Describe() : "",
                     fg ? "FrameGen" : "",
@@ -4033,39 +3435,11 @@ namespace Voidstrap.Integrations.Overlays
             if (FrameGenSettings.ModeIndex > 0)
                 DrawFrameGenStatus();
             DrawCrosshair();
-            if (!_riWrapped && App.Settings.Prop.RiShadeEnabled && _riRuntime != IntPtr.Zero)
-            {
-                try
-                {
-                    if (_backBufferRtv != null)
-                        _context!.OMSetRenderTargets(_backBufferRtv);
-                    _context!.RSSetViewport(new Viewport(0, 0, _width, _height, 0, 1));
-                    if (!RiShadeInterop.RuntimePresent(_riRuntime))
-                    {
-                        if (!_riPresentFailureLogged)
-                        {
-                            _riPresentFailureLogged = true;
-                            App.Logger.WriteLine(LOG_IDENT, "ReShade could not draw its overlay onto the final compositor frame");
-                        }
-                    }
-                    else
-                        _riPresentFailureLogged = false;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException("OverlayCompositor::RiShadePresent", ex);
-                }
-            }
             double before = _clock.Elapsed.TotalMilliseconds;
             var flags = syncInterval > 0 ? PresentFlags.None : _presentFlags;
             var presentResult = _swapChain!.Present((uint)syncInterval, flags);
             _presentWaitMs += _clock.Elapsed.TotalMilliseconds - before;
             _presentWaitCount++;
-            if (_riDepthStartPresents > 0 && --_riDepthStartPresents == 0)
-            {
-                _riDepthStartPresents = -1;
-                StartRiShadeDepth();
-            }
             if (presentResult == Vortice.DXGI.ResultCode.DeviceRemoved || presentResult == Vortice.DXGI.ResultCode.DeviceReset)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Graphics device was lost, the session will restart");
@@ -4338,18 +3712,8 @@ namespace Voidstrap.Integrations.Overlays
 
         private void Cleanup()
         {
-            ApplyDepthGpuPriority(false);
             try
             {
-                _dlssDiagnostics?.Dispose();
-                _dlssDiagnostics = null;
-                DestroyRiShadeRuntime();
-                if (_riDepthBridgeInitialized)
-                {
-                    RiShadeInterop.DepthBridgeShutdown();
-                    _riDepthBridge = false;
-                    _riDepthBridgeInitialized = false;
-                }
                 if (_timerRaised)
                     _ = Interop.timeEndPeriod(1);
                 if (_aaAttached)
@@ -4398,11 +3762,6 @@ namespace Voidstrap.Integrations.Overlays
                     _paceTimer = IntPtr.Zero;
                 }
                 _swapChain2?.Dispose();
-                if (_riAttachedHwnd != IntPtr.Zero)
-                {
-                    RiShadeInterop.RuntimeDetachWindow();
-                    _riAttachedHwnd = IntPtr.Zero;
-                }
                 _swapChain?.Dispose();
                 _factory?.Dispose();
                 _context?.Dispose();
@@ -4420,7 +3779,6 @@ namespace Voidstrap.Integrations.Overlays
                     Interop.UnregisterClassW(new IntPtr(_classAtom), _hInstance);
             }
             catch { }
-            _riShadeInteractive = false;
             _hwnd = IntPtr.Zero;
             OverlayHub.SetCompositorWindow(IntPtr.Zero);
             _classAtom = 0;

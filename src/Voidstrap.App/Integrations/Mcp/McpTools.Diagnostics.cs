@@ -176,21 +176,6 @@ public static partial class McpTools
             issues.Add(new AppIssue("mod_library_unreadable", "warning", "The mods library could not be scanned: " + ex.Message, null));
         }
 
-        if (
-            Voidstrap.Utility.Platform.IsWindows
-            && settings.RiShadeEnabled
-            && RiShadeManager.IsRuntimePopulated
-            && !RiShadeManager.HasLoadablePreset
-        )
-            issues.Add(
-                new AppIssue(
-                    "rishade_no_preset",
-                    "info",
-                    "RiShade is on but no loadable preset is selected, so frames stay unchanged.",
-                    "disable_rishade"
-                )
-            );
-
         return issues;
     }
 

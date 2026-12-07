@@ -45,32 +45,7 @@ namespace Voidstrap.Utility
             }
         }
 
-        private static bool? _dlssWrapsGraphics;
-
-        public static bool DlssWrapsGraphics
-        {
-            get
-            {
-                if (_dlssWrapsGraphics is bool known)
-                    return known;
-                bool wraps = false;
-                try
-                {
-                    wraps =
-                        Platform.IsWindows
-                        && App.Settings?.Prop?.RiShadeEnabled == true
-                        && Voidstrap.Integrations.RiShade.RiShadeManager.DlssInstalled;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger?.WriteException("RenderAcceleration::DlssWrapsGraphics", ex);
-                }
-                _dlssWrapsGraphics = wraps;
-                return wraps;
-            }
-        }
-
-        private static bool WindowsSoftwareOnly => SoftwareOnly || DlssWrapsGraphics;
+        private static bool WindowsSoftwareOnly => SoftwareOnly;
 
         public static bool RendersInSoftware => Platform.IsWindows && WindowsSoftwareOnly;
 
@@ -82,11 +57,6 @@ namespace Voidstrap.Utility
             TripSentinel();
             InstallWindowHandler();
             RenderMode mode = WindowsSoftwareOnly ? RenderMode.SoftwareOnly : RenderMode.Default;
-            if (DlssWrapsGraphics && !SoftwareOnly)
-                App.Logger?.WriteLine(
-                    "RenderAcceleration::ApplyProcess",
-                    "RiShade DLSS is on, Voidstrap windows render in software so ReShade only wraps the game compositor"
-                );
             lock (Sync)
             {
                 if (_appliedProcessMode == mode)

@@ -150,7 +150,7 @@ namespace Voidstrap.Integrations.Overlays
         public static bool Refresh()
         {
             RefreshCrosshair();
-            if (OverlaySettings.AnyEnabled && (!_gameTransition || OverlaySettings.RiShadeClientActive))
+            if (OverlaySettings.AnyEnabled && !_gameTransition)
                 return Start();
             Stop();
             return true;
@@ -169,8 +169,8 @@ namespace Voidstrap.Integrations.Overlays
             App.Logger.WriteLine(
                 "Overlays",
                 running
-                    ? "Roblox client process started, enabling the process-scoped RiShade compositor"
-                    : "Roblox client process exited, stopping the process-scoped RiShade compositor"
+                    ? "Roblox client process started"
+                    : "Roblox client process exited"
             );
             Refresh();
         }
@@ -225,10 +225,7 @@ namespace Voidstrap.Integrations.Overlays
             _gameTransition = true;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 SetLinuxGameplayLease(true);
-            if (OverlaySettings.RiShadeClientActive)
-                Refresh();
-            else
-                Stop();
+            Stop();
         }
 
         public static void OnGameTransitionCompleted()

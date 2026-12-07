@@ -198,13 +198,13 @@ public partial class Watcher : IDisposable
             _robloxClientProcess = Process.GetProcessById(_watcherData.ProcessId);
             _robloxClientProcess.EnableRaisingEvents = true;
             _robloxClientProcess.Exited += OnRobloxClientExited;
-            Voidstrap.Integrations.RiShade.RiShadeManager.OnRobloxProcessStarted();
+            Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(true);
             if (_robloxClientProcess.HasExited)
-                Voidstrap.Integrations.RiShade.RiShadeManager.OnRobloxProcessStopped();
+                Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            App.Logger.WriteLine("Watcher", "Could not monitor Roblox process lifetime for RiShade: " + ex.Message);
+            App.Logger.WriteLine("Watcher", "Could not monitor the Roblox process lifetime: " + ex.Message);
         }
     }
 
@@ -212,7 +212,7 @@ public partial class Watcher : IDisposable
     {
         try
         {
-            Voidstrap.Integrations.RiShade.RiShadeManager.OnRobloxProcessStopped();
+            Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
         }
         catch (Exception ex)
         {
@@ -507,7 +507,7 @@ public partial class Watcher : IDisposable
     }
 
     internal static bool NeedsInGameHotkeys =>
-        Voidstrap.Utility.Platform.IsWindows && (App.Settings.Prop.RiShadeEnabled || App.Settings.Prop.CrosshairShortcutEnabled);
+        Voidstrap.Utility.Platform.IsWindows && App.Settings.Prop.CrosshairShortcutEnabled;
 
     internal static bool OverlaysNeedGameState()
     {
@@ -1401,7 +1401,7 @@ public partial class Watcher : IDisposable
         }
         _disposed = true;
         if (Voidstrap.Utility.Platform.IsWindows)
-            Voidstrap.Integrations.RiShade.RiShadeManager.OnRobloxProcessStopped();
+            Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
         if (_robloxClientProcess != null)
         {
             _robloxClientProcess.Exited -= OnRobloxClientExited;

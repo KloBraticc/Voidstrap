@@ -79,11 +79,10 @@ Android app, from the `android` folder (on Windows, use `.\gradlew.bat`):
 ./gradlew assemble lintPlayRelease lintDirectRelease
 ```
 
-For native archive or RiShade changes, also run the affected Cargo tests. On Windows, use the MSVC target:
+For native archive changes, also run the affected Cargo tests. On Windows, use the MSVC target:
 
 ```powershell
 cargo test --manifest-path native/voidpkg/Cargo.toml --locked --target x86_64-pc-windows-msvc --target-dir "$env:TEMP\VoidstrapTests\voidpkg"
-cargo test --manifest-path native/rishade/Cargo.toml --workspace --locked --target x86_64-pc-windows-msvc --target-dir "$env:TEMP\VoidstrapTests\rishade"
 ```
 
 On Linux, omit the Windows target and place `--target-dir` outside the checkout.

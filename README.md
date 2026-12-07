@@ -568,7 +568,6 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 
 ### RiShade
 
-- **[Unishade](https://github.com/OMouta/Unishade)** by OMouta, the base of RiShade's in-process ReShade architecture (huge credit to him for his work in C++).
 - **[ReShade](https://github.com/crosire/reshade)** by crosire, the shader runtime RiShade runs.
 - **[Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)**, the model RiDepth is fine tuned from.
 - **[RenoDX](https://github.com/clshortfuse/renodx)**, whose add-on powers NVIDIA DLSS in RiShade.
@@ -644,7 +643,6 @@ The build manifests are the source of truth for dependency versions. Use the fil
 | .NET SDK and cross platform SDK | [global.json](global.json) |
 | Android libraries and build tools | [Version catalog](android/gradle/libs.versions.toml), [Gradle wrapper](android/gradle/wrapper/gradle-wrapper.properties), and [app build](android/app/build.gradle.kts) |
 | Native package extraction | [Manifest](native/voidpkg/Cargo.toml) and [lockfile](native/voidpkg/Cargo.lock) |
-| RiShade and its add-on | [Workspace manifest](native/rishade/Cargo.toml) and [lockfile](native/rishade/Cargo.lock) |
 | Other native desktop libraries | Manifests and lockfiles under [native](native) |
 | Android native helper | [Manifest](android/rust/Cargo.toml) and [lockfile](android/rust/Cargo.lock) |
 | macOS virtual display helper | [Manifest](src/VirtualDisplay/Cargo.toml) and [lockfile](src/VirtualDisplay/Cargo.lock) |

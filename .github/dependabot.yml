@@ -20,6 +20,5 @@ updates:
   - package-ecosystem: "cargo"
     directories:
       - "/native/voidpkg"
-      - "/native/rishade"
     schedule:
       interval: "weekly"

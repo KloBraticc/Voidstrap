@@ -132,67 +132,7 @@ public static partial class McpTools
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
             return ManageLinuxRiShade(args);
-        if (!Voidstrap.Utility.Platform.IsWindows)
-            return new McpToolResult("RiShade is available on Windows and Linux.", true);
-
-        string action = McpArgs.Trimmed(args, "action", "status").ToLowerInvariant();
-        switch (action)
-        {
-            case "status":
-                {
-                    IReadOnlyList<string> presets = RiShadeManager.GetAvailablePresets();
-                    return new McpToolResult(
-                        new JsonObject
-                        {
-                            ["enabled"] = App.Settings.Prop.RiShadeEnabled,
-                            ["runtimeInstalled"] = RiShadeManager.IsRuntimePopulated,
-                            ["currentPreset"] = RiShadeManager.PreferredPresetPath,
-                            ["presetLoadable"] = RiShadeManager.HasLoadablePreset,
-                            ["presetUsesDepth"] = RiShadeManager.PresetNeedsDepth,
-                            ["depthModel"] = App.Settings.Prop.RiShadeDepthModel,
-                            ["weakGpuPath"] = RiShadeDepthModels.LowEndHardware,
-                            ["presets"] = new JsonArray(
-                                presets.Select(path => (JsonNode)Path.GetRelativePath(RiShadeManager.RiShadeDir, path)).ToArray()
-                            ),
-                        }.ToJsonString(IndentedJson)
-                    );
-                }
-            case "enable":
-            case "disable":
-                {
-                    bool enabled = action == "enable";
-                    bool before = App.Settings.Prop.RiShadeEnabled;
-                    RiShadeManager.SetEnabled(enabled);
-                    PushUndo($"{action} RiShade", () => RiShadeManager.SetEnabled(before));
-                    RefreshMainWindow();
-                    return new McpToolResult($"RiShade is now {(enabled ? "on" : "off")}.");
-                }
-            case "select_preset":
-                {
-                    string preset = McpArgs.Trimmed(args, "preset");
-                    if (preset.Length == 0)
-                        return new McpToolResult("Provide the 'preset' path relative to the RiShade folder, from action status.", true);
-                    string? full = Path.IsPathRooted(preset) ? preset : McpArgs.ContainedPath(RiShadeManager.RiShadeDir, preset);
-                    string? match =
-                        full == null
-                            ? null
-                            : RiShadeManager
-                                .GetAvailablePresets()
-                                .FirstOrDefault(path =>
-                                    string.Equals(Path.GetFullPath(path), Path.GetFullPath(full), StringComparison.OrdinalIgnoreCase)
-                                );
-                    if (match == null)
-                        return new McpToolResult("That preset was not found. Call manage_rishade with action status to list presets.", true);
-                    string? before = RiShadeManager.PreferredPresetPath;
-                    if (!RiShadeManager.SelectPreset(match))
-                        return new McpToolResult("RiShade could not switch to that preset.", true);
-                    if (before != null)
-                        PushUndo("select RiShade preset", () => RiShadeManager.SelectPreset(before));
-                    return new McpToolResult($"Selected the RiShade preset {Path.GetFileName(match)}.");
-                }
-            default:
-                return new McpToolResult("Unknown action. Use status, enable, disable, or select_preset.", true);
-        }
+        return new McpToolResult("RiShade is only available on Linux right now.", true);
     }
 
     private static string UnsupportedRiShadeRuntime() =>

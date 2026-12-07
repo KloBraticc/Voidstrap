@@ -30,9 +30,6 @@ namespace Voidstrap.Models.Persistable
             get => App.RiShadeAvailable && _riShadeEnabled;
             set => _riShadeEnabled = App.RiShadeAvailable && value;
         }
-        public string RiShadeDepthModel { get; set; } = "RiDepth";
-        public bool RiShadePerformancePromptShown { get; set; }
-        public OverlayShortcut RiShadeOverlayShortcut { get; set; } = new() { Modifiers = 0, Key = 0x24 };
         public string RiShadeSky { get; set; } = string.Empty;
         public bool RiShadeReflectEverything { get; set; } = false;
         public int RiShadeSharpen { get; set; } = 0;
@@ -51,7 +48,6 @@ namespace Voidstrap.Models.Persistable
         public int RiShadeDepthOfField { get; set; } = 0;
         public int RiShadeLensFlare { get; set; } = 0;
         public int RiShadeFog { get; set; } = 0;
-        public bool StudioReShadeEnabled { get; set; } = false;
 
         public bool LinuxReShadeEnabled { get; set; } = false;
 

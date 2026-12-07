@@ -24,7 +24,6 @@ public static class ExtensionCatalog
         "rishade",
         "reshade",
         "swifttunnel",
-        "studioreshade",
         "rojo",
         "studioplugin",
         "community",
@@ -46,19 +45,12 @@ public static class ExtensionCatalog
                 Tags = ["Shaders", "Visuals", "Screenshots"],
                 Summary = Voidstrap.Utility.Platform.UsesLinuxHost
                     ? Voidstrap.Resources.Strings.Ui_RiShade_Linux_Summary
-                    : "Runs ReShade shaders and presets on Roblox without touching the game. Press Home in game to open the ReShade menu.",
-                Description = Voidstrap.Utility.Platform.UsesLinuxHost
-                    ? []
-                    : [
-                        "RiShade runs the official ReShade runtime inside Voidstrap instead of inside Roblox. It captures the Roblox window, applies your ReShade effects to each frame and draws the result in an overlay on top of the game, so nothing is injected into the Roblox client.",
-                        "Use any ReShade preset and shader pack. Press Home in game to open the ReShade menu, or pick a preset from this page.",
-                        "Roblox does not share its depth buffer, so RiShade works out depth on your GPU. Pick an AI depth model (Depth Anything V2) for the sharpest depth, or keep the built in estimate, which needs no download.",
-                        "Shaders cost frames, so it is best used for screenshots and videos rather than competitive play.",
-                    ],
+                    : "Shaders and visual effects for Roblox.",
+                Description = [],
                 Icon = RiShadeIcon,
                 CanOpen = App.RiShadeAvailable && !Voidstrap.Utility.Platform.UsesLinuxHost,
                 ComingSoon = !App.RiShadeAvailable,
-                SearchText = "RiShade ReShade shaders sky weather visuals effects depth Vulkan Mocktail",
+                SearchText = "RiShade shaders sky weather visuals effects depth Vulkan Mocktail",
             },
             new ExtensionEntry("community", () => vm.communitycontentenabler, value => vm.communitycontentenabler = value)
             {
@@ -117,29 +109,6 @@ public static class ExtensionCatalog
                 SearchText = "Voidstrap Studio plugin panel Discord rich presence rpc place script",
             },
         };
-        if (Voidstrap.Utility.Platform.IsWindows)
-            entries.Add(
-                new ExtensionEntry("studioreshade", () => vm.studioreshadeenabler, value => vm.studioreshadeenabler = value)
-                {
-                    Name = "ReShade for Roblox Studio",
-                    Author = "crosire",
-                    AuthorIcon = ReShadeIcon,
-                    Type = ExtensionViewModel.TypeStudio,
-                    WorksWith = ["Roblox Studio"],
-                    Tags = ["Shaders", "Visuals", "Studio"],
-                    Summary =
-                        "Runs ReShade inside Roblox Studio with the same shaders and presets as RiShade. Press Home in Studio to open it.",
-                    Description =
-                    [
-                        "Voidstrap places the official ReShade runtime next to Roblox Studio every time you open Studio through Voidstrap, so shaders keep working after Studio updates.",
-                        "Studio gives ReShade its real depth buffer, so depth effects like reflections and ambient occlusion are sharper than in the player.",
-                        "Your shaders and presets are shared with RiShade. If Studio already has its own ReShade, Voidstrap leaves it alone, and turning this off removes only the copy Voidstrap added.",
-                    ],
-                    Icon = ReShadeIcon,
-                    CanOpen = false,
-                    SearchText = "ReShade Roblox Studio shaders Bloxshade visuals effects presets depth",
-                }
-            );
         if (Voidstrap.Utility.Platform.IsWindows)
             entries.Insert(
                 1,
