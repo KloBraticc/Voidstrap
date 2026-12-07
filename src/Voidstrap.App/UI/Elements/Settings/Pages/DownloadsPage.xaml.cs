@@ -121,6 +121,28 @@ public partial class DownloadsPage : UiPage
             _viewModel.SelectedItem = _viewModel.Items[0];
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         UpdateClientBackdrop();
+        PlayIntro();
+    }
+
+    private void PlayIntro()
+    {
+        if (_onVersions)
+            return;
+        RiseIn(HeroText, 0, 28.0);
+        RiseIn(HeroCards, 140, 40.0);
+    }
+
+    private static void RiseIn(FrameworkElement element, int delayMs, double distance)
+    {
+        TranslateTransform shift = new TranslateTransform(0, distance);
+        element.RenderTransform = shift;
+        element.Opacity = 0;
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        System.TimeSpan delay = System.TimeSpan.FromMilliseconds(delayMs);
+        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(620);
+        shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(distance, 0.0, duration) { BeginTime = delay, EasingFunction = ease });
+        element.BeginAnimation(OpacityProperty, new DoubleAnimation(0.0, 1.0, duration) { BeginTime = delay, EasingFunction = ease });
     }
 
     private void Addon_Click(object sender, RoutedEventArgs e)

@@ -181,14 +181,14 @@
     <ui:DynamicScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" PreviewMouseWheel="PageScroll_PreviewMouseWheel">
       <StackPanel>
         <Grid x:Name="Hero" Height="{Binding ViewportHeight, ElementName=PageScroll}" Margin="0,0,14,0" Background="Transparent" DataContext="{Binding SelectedItem}" MouseMove="Hero_MouseMove" MouseLeave="Hero_MouseLeave" SizeChanged="Hero_SizeChanged">
-            <StackPanel Margin="24,0,40,200" VerticalAlignment="Center">
+            <StackPanel x:Name="HeroText" Margin="24,0,40,200" VerticalAlignment="Center">
                 <TextBlock Text="{Binding Title}" FontSize="52" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
                 <TextBlock Margin="2,4,0,0" Text="{Binding Subtitle}" FontSize="14" FontWeight="SemiBold" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" />
                 <ui:Button Margin="0,16,0,0" Height="40" Padding="22,0" HorizontalAlignment="Left" Appearance="Primary" Icon="{Binding PrimaryIcon}" FontSize="14" FontWeight="SemiBold" IsEnabled="{Binding CanPrimary}" Command="{Binding InstallCommand}">
                     <TextBlock Text="{Binding PrimaryButtonText}" />
                 </ui:Button>
             </StackPanel>
-            <Grid Margin="12,0,12,20" VerticalAlignment="Bottom">
+            <Grid x:Name="HeroCards" Margin="12,0,12,20" VerticalAlignment="Bottom">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -206,7 +206,7 @@
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="Bd" CornerRadius="12" Background="#59FFFFFF">
-                                <ui:SymbolIcon Symbol="GridDots24" FontSize="30" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <ui:SymbolIcon Symbol="GridDots24" FontSize="46" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
