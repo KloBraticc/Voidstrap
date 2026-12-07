@@ -161,6 +161,7 @@ public partial class LibraryPage : UiPage
         Voidstrap.UI.Elements.Controls.LibraryGamesControl.Prefetch();
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         SavedAccounts.Changed += LibraryAccountChanged;
+        UpdateGameBackdrop();
         try
         {
             _viewModel.SetSubplaceViewActive(true);
@@ -169,6 +170,7 @@ public partial class LibraryPage : UiPage
                 await _viewModel.LoadAsync();
             else
                 await _viewModel.RefreshSessionCountsAsync();
+            UpdateGameBackdrop();
         }
         catch (OperationCanceledException)
         {
@@ -228,6 +230,14 @@ public partial class LibraryPage : UiPage
             return;
         _shownGame = _viewModel.SelectedGame;
         DetailScroll.ScrollToTop();
+        UpdateGameBackdrop();
+    }
+
+    private void UpdateGameBackdrop()
+    {
+        LibraryGameEntry? game = MyLibraryTab?.IsSelected == true && IsLoaded ? _viewModel.SelectedGame : null;
+        string? url = game == null ? null : !string.IsNullOrEmpty(game.ThumbnailUrl) ? game.ThumbnailUrl : game.IconUrl;
+        (Window.GetWindow(this) as MainWindow)?.SetGameBackdrop(url);
     }
 
     private async Task LoadLibraryTabIconAsync()
@@ -265,7 +275,10 @@ public partial class LibraryPage : UiPage
         if (e.OriginalSource == RootTabs && CommunityView != null && CommunityTab != null)
             CommunityView.SetActive(CommunityTab.IsSelected);
         if (e.OriginalSource == RootTabs)
+        {
             PublishPresence();
+            UpdateGameBackdrop();
+        }
     }
 
     private void PublishPresence()
@@ -291,6 +304,7 @@ public partial class LibraryPage : UiPage
         CommunityView.SetActive(false);
         _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
         SavedAccounts.Changed -= LibraryAccountChanged;
+        (Window.GetWindow(this) as MainWindow)?.SetGameBackdrop(null);
         _viewModel.InvalidateSessionCounts();
         _viewModel.SetSubplaceViewActive(false);
         _viewModel.Servers.SetViewActive(false);

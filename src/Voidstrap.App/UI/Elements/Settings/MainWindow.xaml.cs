@@ -5489,6 +5489,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Voidstrap.Utility.SavedAccounts.Changed -= OnSavedAccountsChanged;
         _settingsIconMotion?.Dispose();
         StopTitlePillTimer();
+        DisposeGameBackdrop();
         _settingsIconMotion = null;
         _accountsPage?.Release();
     }
