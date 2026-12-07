@@ -6247,7 +6247,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private const double SidebarMaxWidth = 320.0;
 
-    private const double SidebarDefaultWidth = 225.0;
+    private const double SidebarDefaultWidth = 245.0;
 
     private const double SidebarIconThreshold = 150.0;
 
@@ -6696,7 +6696,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void LoadSidebarWidth()
     {
-        ApplySidebarWidth(App.Settings.Prop.SidebarWidth);
+        double saved = App.Settings.Prop.SidebarWidth;
+        ApplySidebarWidth(Math.Abs(saved - 225.0) < 0.5 ? SidebarDefaultWidth : saved);
     }
 
     private static double ClampSidebarWidth(double w)

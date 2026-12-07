@@ -542,7 +542,7 @@
           <RowDefinition Height="*" />
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <ui:NavigationFluent Name="RootNavigation" ClipToBounds="True" Width="225" SelectedPageIndex="1" TransitionType="FadeInWithSlideLeft" TransitionDuration="380" Frame="{Binding ElementName=RootFrame}">
+        <ui:NavigationFluent Name="RootNavigation" ClipToBounds="True" Width="245" SelectedPageIndex="1" TransitionType="FadeInWithSlideLeft" TransitionDuration="380" Frame="{Binding ElementName=RootFrame}">
           <ui:NavigationFluent.Resources>
             <Style TargetType="{x:Type ui:NavigationItem}">
               <Setter Property="Cache" Value="False" />
@@ -584,7 +584,7 @@
                             <SolidColorBrush Color="{DynamicResource SystemAccentColorSecondary}" />
                           </Rectangle.Fill>
                         </Rectangle>
-                        <Grid x:Name="InnerGrid" Margin="16,8" HorizontalAlignment="Left">
+                        <Grid x:Name="InnerGrid" Margin="16,10" HorizontalAlignment="Left">
                           <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />

@@ -592,7 +592,7 @@ namespace Voidstrap.Models.Persistable
         public bool StudioRpcShowPlace { get; set; } = true;
         public bool StudioRpcShowScript { get; set; } = true;
         public bool StudioRpcShowState { get; set; } = true;
-        public double SidebarWidth { get; set; } = 225;
+        public double SidebarWidth { get; set; } = 245;
         public Dictionary<string, string> SidebarNames { get; set; } = [];
         public Dictionary<string, string> SidebarIcons { get; set; } = [];
         public Dictionary<string, string> SidebarIconImages { get; set; } = [];
