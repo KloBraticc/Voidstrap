@@ -6733,6 +6733,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             UpdateSidebarToggleIcon();
             ApplyIconModeLayout(RootNavigation.Items, iconsOnly);
             ApplyIconModeLayout(RootNavigation.Footer, iconsOnly);
+            MoveBottomBar(!iconsOnly && _rootNavigationShown != false, IsLoaded);
         }
     }
 
@@ -6801,7 +6802,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         SidebarHost.BeginAnimation(WidthProperty, null);
         RootNavigation.BeginAnimation(OpacityProperty, null);
         _navigationSlide.BeginAnimation(TranslateTransform.XProperty, null);
-        MoveBottomBar(shown, !firstApply && IsLoaded);
+        MoveBottomBar(shown && _sidebarIconMode != true, !firstApply && IsLoaded);
         ReleasePinnedPage();
         if (firstApply || !IsLoaded)
         {
@@ -7016,6 +7017,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 PinPageForSidebarShift(to - from, ease, 260);
             _sidebarToggleTarget = to;
             UpdateSidebarToggleIcon();
+            MoveBottomBar(to >= SidebarIconThreshold && _rootNavigationShown != false, true);
             RootNavigation.Tag = "full";
             RootNavigation.BeginAnimation(WidthProperty, slide);
         }
