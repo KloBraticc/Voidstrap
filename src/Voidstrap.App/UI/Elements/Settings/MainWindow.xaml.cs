@@ -7774,11 +7774,55 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void OnRequestSaveNotice(object? sender, EventArgs e)
     {
         SettingsSavedSnackbar.Show();
+        AnimateSnackbarCheck(SettingsSavedSnackbar);
     }
 
     private void OnRequestSaveLaunchNotice(object? sender, EventArgs e)
     {
         SettingsSavedLaunchSnackbar.Show();
+        AnimateSnackbarCheck(SettingsSavedLaunchSnackbar);
+    }
+
+    private void AnimateSnackbarCheck(Snackbar snackbar)
+    {
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+        {
+            SymbolIcon? icon = FindSnackbarIcon(snackbar);
+            if (icon == null)
+                return;
+            ScaleTransform scale = new(0.3, 0.3);
+            RotateTransform rotate = new(-25);
+            TransformGroup group = new();
+            group.Children.Add(scale);
+            group.Children.Add(rotate);
+            icon.RenderTransformOrigin = new Point(0.5, 0.5);
+            icon.RenderTransform = group;
+            Duration duration = new(TimeSpan.FromMilliseconds(420));
+            TimeSpan delay = TimeSpan.FromMilliseconds(120);
+            BackEase ease = new() { EasingMode = EasingMode.EaseOut, Amplitude = 0.55 };
+            DoubleAnimation grow = new(0.3, 1, duration) { EasingFunction = ease, BeginTime = delay };
+            DoubleAnimation turn = new(-25, 0, duration) { EasingFunction = ease, BeginTime = delay };
+            DoubleAnimation fade = new(0, 1, new Duration(TimeSpan.FromMilliseconds(220))) { BeginTime = delay };
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
+            rotate.BeginAnimation(RotateTransform.AngleProperty, turn);
+            icon.BeginAnimation(OpacityProperty, fade);
+        }));
+    }
+
+    private static SymbolIcon? FindSnackbarIcon(DependencyObject parent)
+    {
+        int count = VisualTreeHelper.GetChildrenCount(parent);
+        for (int i = 0; i < count; i++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, i);
+            if (child is SymbolIcon icon)
+                return icon;
+            SymbolIcon? found = FindSnackbarIcon(child);
+            if (found != null)
+                return found;
+        }
+        return null;
     }
 
     private void OnSettingChangeFailed(object? sender, SettingChangeFailedEventArgs e)
