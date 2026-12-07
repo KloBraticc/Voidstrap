@@ -138,7 +138,8 @@ internal static class LibraryCollectionStore
             LibraryGameCollection? existing = collections.FirstOrDefault(entry => entry.Name.Equals(clean, StringComparison.CurrentCultureIgnoreCase));
             if (existing == null)
             {
-                existing = new LibraryGameCollection { Id = Guid.NewGuid().ToString("N"), Name = clean };
+                int last = collections.Count == 0 ? 0 : collections.Max(entry => entry.Position);
+                existing = new LibraryGameCollection { Id = Guid.NewGuid().ToString("N"), Name = clean, Position = last > 0 ? last + 1 : 0 };
                 collections.Add(existing);
             }
             if (!existing.UniverseIds.Contains(universeId))
@@ -174,6 +175,25 @@ internal static class LibraryCollectionStore
         }
     }
 
+    public static void Move(string collectionId, string targetCollectionId, bool after)
+    {
+        if (collectionId == targetCollectionId)
+            return;
+        lock (Sync)
+        {
+            List<LibraryGameCollection> ordered = Ordered(Collections()).ToList();
+            LibraryGameCollection? moving = ordered.FirstOrDefault(entry => entry.Id == collectionId);
+            if (moving == null || !ordered.Any(entry => entry.Id == targetCollectionId))
+                return;
+            ordered.Remove(moving);
+            int index = ordered.FindIndex(entry => entry.Id == targetCollectionId) + (after ? 1 : 0);
+            ordered.Insert(index, moving);
+            for (int i = 0; i < ordered.Count; i++)
+                ordered[i].Position = i + 1;
+            Write();
+        }
+    }
+
     public static void Delete(string collectionId)
     {
         lock (Sync)
@@ -191,12 +211,12 @@ internal static class LibraryCollectionStore
 
     private static IEnumerable<LibraryGameCollection> Ordered(IEnumerable<LibraryGameCollection> collections)
     {
-        return collections.OrderBy(collection => collection.Name, StringComparer.CurrentCultureIgnoreCase);
+        return collections.OrderBy(collection => collection.Position).ThenBy(collection => collection.Name, StringComparer.CurrentCultureIgnoreCase);
     }
 
     private static LibraryGameCollection Copy(LibraryGameCollection source)
     {
-        return new LibraryGameCollection { Id = source.Id, Name = source.Name, UniverseIds = new List<long>(source.UniverseIds) };
+        return new LibraryGameCollection { Id = source.Id, Name = source.Name, Position = source.Position, UniverseIds = new List<long>(source.UniverseIds) };
     }
 
     private static List<LibraryGameCollection> Collections()
@@ -215,6 +235,7 @@ internal static class LibraryCollectionStore
                     {
                         Id = collection.Id,
                         Name = CleanName(collection.Name),
+                        Position = Math.Max(0, collection.Position),
                         UniverseIds = (collection.UniverseIds ?? []).Where(id => id > 0).Distinct().ToList(),
                     })
                     .Where(collection => collection.Name.Length > 0 && collection.UniverseIds.Count > 0)

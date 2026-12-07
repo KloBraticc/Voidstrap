@@ -126,6 +126,49 @@ public partial class LibraryPage : UiPage
             e.Handled = true;
     }
 
+    private const string CollectionDragFormat = "VoidstrapLibraryCollection";
+
+    private Point? _groupDragStart;
+
+    private static LibrarySidebarGroup? CollectionGroupOf(object sender) =>
+        (sender as FrameworkElement)?.DataContext is System.Windows.Data.CollectionViewGroup { Name: LibrarySidebarGroup { CollectionId: not null } group }
+            ? group
+            : null;
+
+    private void GroupToggle_PreviewMouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        _groupDragStart = CollectionGroupOf(sender) != null ? e.GetPosition(null) : null;
+    }
+
+    private void GroupToggle_PreviewMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (_groupDragStart is not Point start || e.LeftButton != System.Windows.Input.MouseButtonState.Pressed)
+            return;
+        Vector moved = e.GetPosition(null) - start;
+        if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance)
+            return;
+        _groupDragStart = null;
+        if (sender is not DependencyObject source || CollectionGroupOf(sender) is not LibrarySidebarGroup group)
+            return;
+        DragDrop.DoDragDrop(source, new DataObject(CollectionDragFormat, group), DragDropEffects.Move);
+    }
+
+    private void GroupToggle_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent(CollectionDragFormat) && CollectionGroupOf(sender) != null ? DragDropEffects.Move : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void GroupToggle_Drop(object sender, DragEventArgs e)
+    {
+        e.Handled = true;
+        if (e.Data.GetData(CollectionDragFormat) is not LibrarySidebarGroup moving || CollectionGroupOf(sender) is not LibrarySidebarGroup target)
+            return;
+        FrameworkElement element = (FrameworkElement)sender;
+        bool after = e.GetPosition(element).Y > element.ActualHeight / 2;
+        _viewModel.MoveCollection(moving, target, after);
+    }
+
     private void RenameCollection_Click(object sender, RoutedEventArgs e)
     {
         if (GroupFromMenuItem(sender) is LibrarySidebarGroup group)

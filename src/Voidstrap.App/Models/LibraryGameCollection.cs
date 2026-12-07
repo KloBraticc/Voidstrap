@@ -6,5 +6,7 @@ public sealed class LibraryGameCollection
 
     public string Name { get; set; } = "";
 
+    public int Position { get; set; }
+
     public List<long> UniverseIds { get; set; } = new();
 }

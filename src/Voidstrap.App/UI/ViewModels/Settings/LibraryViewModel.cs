@@ -2581,6 +2581,14 @@ public class LibraryViewModel : INotifyPropertyChanged
         RebuildSidebar();
     }
 
+    public void MoveCollection(LibrarySidebarGroup group, LibrarySidebarGroup target, bool after)
+    {
+        if (group.CollectionId == null || target.CollectionId == null)
+            return;
+        Integrations.LibraryCollectionStore.Move(group.CollectionId, target.CollectionId, after);
+        RebuildSidebar();
+    }
+
     public void DeleteCollection(LibrarySidebarGroup group)
     {
         if (group.CollectionId == null)
