@@ -1700,6 +1700,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             if (_selectedCustomKeystrokeThemeIndex == value)
                 return;
             _selectedCustomKeystrokeThemeIndex = value;
+            _selectedCustomKeystrokeThemeName = SelectedCustomKeystrokeTheme ?? string.Empty;
             OnPropertyChanged();
             OnPropertyChanged(nameof(SelectedCustomKeystrokeTheme));
             OnPropertyChanged(nameof(SelectedCustomKeystrokeThemeName));
@@ -1715,7 +1716,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     private string _selectedCustomKeystrokeThemeName = string.Empty;
     public string SelectedCustomKeystrokeThemeName
     {
-        get => SelectedCustomKeystrokeTheme ?? _selectedCustomKeystrokeThemeName;
+        get => _selectedCustomKeystrokeThemeName;
         set
         {
             _selectedCustomKeystrokeThemeName = value;
