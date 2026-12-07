@@ -262,7 +262,7 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0" Margin="0,0,0,14">
-                <TextBlock Text="{resources:Loc Ui_Nav_Manager}" FontSize="30" FontWeight="Bold" />
+                <TextBlock Text="{resources:Loc Ui_Pages_Versions}" FontSize="30" FontWeight="Bold" />
                 <Grid Margin="0,14,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
