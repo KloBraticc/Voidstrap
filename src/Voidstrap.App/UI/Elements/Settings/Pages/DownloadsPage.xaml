@@ -73,7 +73,7 @@
                         <ControlTemplate TargetType="RadioButton">
                             <StackPanel Background="Transparent">
                                 <ContentPresenter Margin="2,4,2,6" />
-                                <Rectangle x:Name="Bar" Width="14" Height="2.5" RadiusX="1.25" RadiusY="1.25" HorizontalAlignment="Center" Fill="{DynamicResource TextFillColorPrimaryBrush}" Opacity="0" />
+                                <Rectangle x:Name="Bar" Width="14" Height="2.5" RadiusX="1.25" RadiusY="1.25" HorizontalAlignment="Center" Fill="{DynamicResource AccentFillColorDefaultBrush}" Opacity="0" />
                             </StackPanel>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
