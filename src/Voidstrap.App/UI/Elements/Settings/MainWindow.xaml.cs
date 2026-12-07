@@ -6896,6 +6896,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (!ReferenceEquals(target.Child, SidebarBottomBar))
             target.Child = SidebarBottomBar;
         SidebarBarHost.Visibility = ReferenceEquals(target, SidebarBarHost) ? Visibility.Visible : Visibility.Collapsed;
+        AccountButton.Height = ReferenceEquals(target, SidebarBarHost) ? 46 : 33;
     }
 
     private void RootNavigationSlide_Completed(object? sender, EventArgs e)
