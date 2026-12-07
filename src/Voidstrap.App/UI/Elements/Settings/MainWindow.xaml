@@ -1053,11 +1053,11 @@
                             Background="{DynamicResource AccentFillColorPrimaryBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                             AutomationProperties.Name="{Binding Text, ElementName=LaunchActionText}"
                             Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}">
-              <TextBlock x:Name="LaunchActionText" Text="{resources:Loc Installer_Install_Title}" />
+              <TextBlock x:Name="LaunchActionText" Margin="7,0" Text="{resources:Loc Installer_Install_Title}" />
             </ui:SplitButton>
           </StatusBarItem>
           <StatusBarItem Grid.Column="3" Padding="0,0,8,0">
-            <ui:Button x:Name="FooterSaveButton" MinWidth="58" Height="33" Padding="12,0" FontSize="14" Appearance="Secondary" Content="{resources:Loc Menu_Save}" Command="{Binding SaveSettingsCommand, Mode=OneWay}" Click="Button_Click_1" />
+            <ui:Button x:Name="FooterSaveButton" MinWidth="58" Height="35" Padding="12,0" FontSize="14" Appearance="Secondary" Content="{resources:Loc Menu_Save}" Command="{Binding SaveSettingsCommand, Mode=OneWay}" Click="Button_Click_1" />
           </StatusBarItem>
           <StatusBarItem Grid.Column="4" Padding="0">
             <ui:Button x:Name="FooterCloseButton" MinWidth="58" Padding="12,0" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center" Appearance="Secondary" Content="{resources:Loc Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneTime}" Click="Button_Click_2" />
