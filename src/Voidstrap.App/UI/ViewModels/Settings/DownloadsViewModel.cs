@@ -43,6 +43,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string Subtitle { get; private set; }
             public bool CanChangeLocation => !Voidstrap.Utility.Platform.UsesLinuxHost;
             public ImageSource? IconImage { get; }
+            public ImageSource? ListIconImage { get; }
             public LaunchMode LaunchMode => _launchMode;
             public string RuntimeKey => _processName;
             public bool IsRosemary => string.Equals(_processName, Voidstrap.Utility.LinuxRuntimeChoice.Rosemary, StringComparison.Ordinal);
@@ -148,6 +149,12 @@ namespace Voidstrap.UI.ViewModels.Settings
                 Subtitle = subtitle;
                 HasPoster = iconSource is App.ManagerPlayerPosterUri or App.ManagerStudioPosterUri;
                 IconImage = LoadIcon(iconSource);
+                ListIconImage = iconSource switch
+                {
+                    App.ManagerPlayerPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxPlayerIcon.png"),
+                    App.ManagerStudioPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxStudioIcon.png"),
+                    _ => IconImage,
+                };
                 ShowFleasionAddon = showFleasionAddon;
                 _binaryType = binaryType;
                 _launchMode = launchMode;

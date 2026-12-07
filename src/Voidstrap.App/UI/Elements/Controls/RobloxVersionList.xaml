@@ -70,7 +70,13 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <Border Width="44" Height="44" VerticalAlignment="Center" CornerRadius="6" SnapsToDevicePixels="True">
-            <Image Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+              <Image.Source>
+                <PriorityBinding>
+                  <Binding Path="ListIconImage" />
+                  <Binding Path="IconImage" />
+                </PriorityBinding>
+              </Image.Source>
               <Image.Clip>
                 <RectangleGeometry Rect="0,0,44,44" RadiusX="6" RadiusY="6" />
               </Image.Clip>
