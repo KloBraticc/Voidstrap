@@ -1141,6 +1141,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             BreadcrumbPanel.Visibility = Visibility.Visible;
         }
+        if (content is not LibraryPage)
+            SetGameBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
         bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or ThemeEditorPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
