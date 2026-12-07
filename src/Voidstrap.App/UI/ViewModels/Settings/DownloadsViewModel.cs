@@ -57,7 +57,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             public bool ShowFleasion => ShowFleasionAddon;
             public bool ShowSwiftTunnel => Voidstrap.Utility.Platform.IsWindows && ShowFleasionAddon;
             public bool ShowCommunityContent => false;
-            public bool HasPoster => false;
+            public bool HasPoster { get; }
             public ImageSource? LogoImage => null;
 
             public bool IsVng => _appData is RobloxPlayerData { UseVng: true };
@@ -146,6 +146,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _appData = appData;
                 Title = title;
                 Subtitle = subtitle;
+                HasPoster = iconSource is App.ManagerPlayerPosterUri or App.ManagerStudioPosterUri;
                 IconImage = LoadIcon(iconSource);
                 ShowFleasionAddon = showFleasionAddon;
                 _binaryType = binaryType;
@@ -2065,7 +2066,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         new RobloxPlayerData(false),
                         "Roblox Player",
                         "The Roblox client for playing experiences",
-                        "pack://application:,,,/Resources/RobloxPlayerIcon.png",
+                        App.ManagerPlayerPosterUri,
                         "WindowsPlayer",
                         LaunchMode.Player,
                         "RobloxPlayerBeta",
@@ -2078,7 +2079,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         new RobloxStudioData(),
                         "Roblox Studio",
                         "Create and edit experiences",
-                        "pack://application:,,,/Resources/RobloxStudioIcon.png",
+                        App.ManagerStudioPosterUri,
                         "WindowsStudio64",
                         LaunchMode.Studio,
                         "RobloxStudioBeta",

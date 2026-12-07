@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -36,6 +36,10 @@ public partial class App : Application
     public const string ProjectName = "Voidstrap";
 
     public const string SteamVrLaunchClientCode = "steamvr";
+
+    internal const string ManagerPlayerPosterUri = "pack://application:,,,/Resources/ManagerPlayerPoster.jpg";
+
+    internal const string ManagerStudioPosterUri = "pack://application:,,,/Resources/ManagerStudioPoster.jpg";
 
     public static readonly bool RiShadeAvailable = Voidstrap.Utility.Platform.UsesLinuxHost;
 

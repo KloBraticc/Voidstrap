@@ -110,6 +110,8 @@
 		<Resource Include="Resources\DotNetLogo.png" />
 		<Resource Include="Resources\RobloxFace.png" />
 		<Resource Include="Resources\RobloxPlayerIcon.png" />
+		<Resource Include="Resources\ManagerPlayerPoster.jpg" />
+		<Resource Include="Resources\ManagerStudioPoster.jpg" />
 		<Resource Include="Resources\SteamVRIcon.png" />
 		<Resource Include="Resources\RobloxVngIcon.png" />
 		<Resource Include="Resources\RobloxStudioIcon.png" />

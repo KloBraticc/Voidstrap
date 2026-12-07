@@ -124,7 +124,7 @@
                                     <BlurEffect Radius="24" KernelType="Gaussian" RenderingBias="Performance" />
                                 </Image.Effect>
                             </Image>
-                            <Image x:Name="PosterArt" Source="{Binding IconImage}" Stretch="Uniform" Width="96" Height="96" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
+                            <Image x:Name="PosterArt" Source="{Binding IconImage}" Stretch="Uniform" Width="96" Height="96" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Fant" />
                             <Image Source="{Binding LogoImage}" Stretch="Uniform" MaxWidth="64" MaxHeight="64" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
                                 <Image.Effect>
                                     <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.7" RenderingBias="Performance" />
@@ -162,7 +162,7 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
             <DataTemplate x:Key="HeroCardTemplate">
-                <Border x:Name="Card" Width="250" Height="150" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
+                <Border x:Name="Card" Width="250" Height="150" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
                     <Border.RenderTransform>
                         <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
                     </Border.RenderTransform>
