@@ -91,6 +91,7 @@ public class UniverseDetails
             {
                 throw;
             }
+            catch (Http.RateLimitedException) when (attempt < 3) { }
             catch (Exception ex) when (attempt < 3)
             {
                 App.Logger.WriteLine("UniverseDetails::FetchBulk(Games)", "Attempt " + attempt + " failed, retrying: " + ex.Message);

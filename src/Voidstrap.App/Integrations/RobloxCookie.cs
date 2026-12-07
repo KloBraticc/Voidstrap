@@ -277,6 +277,10 @@ public static partial class RobloxCookie
                 .Http.ReadStringBoundedAsync(res.Content, MaxApiResponseBytes, ct)
                 .ConfigureAwait(continueOnCapturedContext: false);
         }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            return null;
+        }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException)
         {
             App.Logger?.WriteLine("RobloxCookie", "Authenticated GET failed: " + ex.Message);

@@ -46,7 +46,7 @@ internal static class Http
 
     public static async Task<string> GetString(string url, CancellationToken token = default(CancellationToken))
     {
-        ThrowIfRateLimited(url);
+        await WaitForRateLimitAsync(url, token).ConfigureAwait(false);
         return await WithRetryAsync(
                 async delegate (CancellationToken ct)
                 {
@@ -71,7 +71,7 @@ internal static class Http
         CancellationToken token = default
     )
     {
-        ThrowIfRateLimited(url);
+        await WaitForRateLimitAsync(url, token).ConfigureAwait(false);
         using HttpResponseMessage response = await client
             .GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token)
             .ConfigureAwait(false);
@@ -199,15 +199,17 @@ internal static class Http
         return uri.Host + string.Join('/', segments).TrimEnd('/');
     }
 
-    private static void ThrowIfRateLimited(string url)
+    internal static async Task WaitForRateLimitAsync(string url, CancellationToken token)
     {
         if (
             Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
             && RateLimitedUntil.TryGetValue(RateLimitKey(uri), out long until)
-            && Environment.TickCount64 < until
         )
         {
-            throw new RateLimitedException();
+            long remaining = until - Environment.TickCount64;
+            if (remaining > 0)
+                await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(remaining, MaxRateLimitCooldown.TotalMilliseconds)), token)
+                    .ConfigureAwait(false);
         }
     }
 
