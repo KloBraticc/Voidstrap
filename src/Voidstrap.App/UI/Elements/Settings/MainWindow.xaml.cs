@@ -3047,9 +3047,58 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return true;
     }
 
-    private void TitlePillButton_MouseEnter(object sender, MouseEventArgs e) => AnimateTitlePillLabel(sender, true);
+    private DispatcherTimer? _titlePillTimer;
 
-    private void TitlePillButton_MouseLeave(object sender, MouseEventArgs e) => AnimateTitlePillLabel(sender, false);
+    private FrameworkElement? _titlePillTarget;
+
+    private FrameworkElement? _titlePillOpen;
+
+    private void TitlePillButton_MouseEnter(object sender, MouseEventArgs e)
+    {
+        _titlePillTarget = sender as FrameworkElement;
+        RestartTitlePillTimer();
+    }
+
+    private void TitlePillButton_MouseLeave(object sender, MouseEventArgs e)
+    {
+        if (ReferenceEquals(_titlePillTarget, sender))
+            _titlePillTarget = null;
+        RestartTitlePillTimer();
+    }
+
+    private void RestartTitlePillTimer()
+    {
+        if (_titlePillTimer == null)
+        {
+            _titlePillTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(140) };
+            _titlePillTimer.Tick += TitlePillTimer_Tick;
+        }
+        _titlePillTimer.Stop();
+        _titlePillTimer.Start();
+    }
+
+    private void TitlePillTimer_Tick(object? sender, EventArgs e)
+    {
+        _titlePillTimer?.Stop();
+        if (_titlePillTarget != null && !_titlePillTarget.IsMouseOver)
+            _titlePillTarget = null;
+        if (ReferenceEquals(_titlePillOpen, _titlePillTarget))
+            return;
+        if (_titlePillOpen != null)
+            AnimateTitlePillLabel(_titlePillOpen, false);
+        _titlePillOpen = _titlePillTarget;
+        if (_titlePillOpen != null)
+            AnimateTitlePillLabel(_titlePillOpen, true);
+    }
+
+    private void StopTitlePillTimer()
+    {
+        if (_titlePillTimer == null)
+            return;
+        _titlePillTimer.Stop();
+        _titlePillTimer.Tick -= TitlePillTimer_Tick;
+        _titlePillTimer = null;
+    }
 
     private void AnimateTitlePillLabel(object sender, bool open)
     {
@@ -5439,6 +5488,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Closed -= MainWindow_ClosedRpc;
         Voidstrap.Utility.SavedAccounts.Changed -= OnSavedAccountsChanged;
         _settingsIconMotion?.Dispose();
+        StopTitlePillTimer();
         _settingsIconMotion = null;
         _accountsPage?.Release();
     }

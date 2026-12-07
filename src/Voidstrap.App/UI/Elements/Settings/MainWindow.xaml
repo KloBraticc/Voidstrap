@@ -839,7 +839,7 @@
             <ui:NavigationItem Name="AboutNavItem" Content="{resources:Loc Menu_About_Title}" Icon="QuestionCircle32" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
           </ui:NavigationBase.Footer>
         </ui:NavigationFluent>
-        <Border x:Name="SidebarBarHost" Grid.Row="1" Width="{Binding Width, ElementName=RootNavigation}" HorizontalAlignment="Left" Margin="0,4,0,8" Padding="4,8,6,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+        <Border x:Name="SidebarBarHost" Grid.Row="1" Width="{Binding Width, ElementName=RootNavigation}" HorizontalAlignment="Left" Margin="0,4,0,8" Padding="4,12,6,6" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
           <Grid x:Name="SidebarBottomBar">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
@@ -856,7 +856,7 @@
                   </StackPanel>
                 </Border>
               </vscontrols:AnimatedPopup>
-              <Button x:Name="AccountButton" Height="40" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
+              <Button x:Name="AccountButton" Height="46" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
                 <StackPanel Orientation="Horizontal">
                 <Border x:Name="AccountMenuChevron" Background="Transparent" Margin="-6,-8,6,-8" Padding="8,8,4,8">
                   <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5">
