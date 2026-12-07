@@ -989,7 +989,7 @@
         <ui:Button Height="30" Margin="10,0,0,0" Padding="12,0" Content="{resources:Loc Common_Reset}" Click="ZoomReset_Click" />
       </StackPanel>
     </Border>
-    <Border x:Name="StatusBarHost" Grid.Row="2" VerticalAlignment="Bottom" MinHeight="55" CornerRadius="0" Padding="0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{ui:ThemeResource ControlFillColorDefaultBrush}">
+    <Border x:Name="StatusBarHost" Grid.Row="2" VerticalAlignment="Bottom" MinHeight="62" CornerRadius="0" Padding="0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{ui:ThemeResource ControlFillColorDefaultBrush}">
       <Grid>
         <StatusBar Name="RootStatusBar" Padding="15,10" BorderThickness="0" Background="Transparent">
           <ItemsControl.ItemsPanel>
