@@ -554,6 +554,7 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 - **[Fishstrap](https://github.com/fishstrap/fishstrap)**, the inspiration for many features and ideas, and the creator of the dock overlay.
 - **[Chevstrap](https://github.com/FrosSky/Chevstrap)**, the inspiration for the Android app, with attributed Android adaptations.
 - **[Funkstrap](https://github.com/DawndreamerStudios/funkstrap)**, the inspiration for window control, letting games move, resize, retitle and fade the Roblox window.
+- **[OneClient](https://github.com/Polyfrost/OneLauncher)** by Polyfrost, the inspiration for the Manager page.
 - **[Helium](https://github.com/imputnet/helium)**, the inspiration for the title bar UI.
 - **[Claude Code](https://claude.com/claude-code)** by Anthropic, the inspiration for the title bar UI.
 - **[Codex](https://github.com/openai/codex)** by OpenAI, the inspiration for the title bar UI.
