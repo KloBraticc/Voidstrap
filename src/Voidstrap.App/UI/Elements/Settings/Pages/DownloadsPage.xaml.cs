@@ -127,18 +127,44 @@ public partial class DownloadsPage : UiPage
             _viewModel.SelectedItem = _viewModel.Items[0];
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         UpdateClientBackdrop();
-        PlayIntro();
+        Dispatcher.BeginInvoke(new System.Action(PlayIntro), System.Windows.Threading.DispatcherPriority.Loaded);
     }
+
+    private const int IntroCardMs = 460;
+
+    private const int IntroStaggerMs = 85;
+
+    private const double IntroCardRise = 48.0;
+
+    private const int IntroStaggerSlots = 6;
 
     private void PlayIntro()
     {
         if (_onVersions)
             return;
-        RiseIn(HeroText, 0, 28.0);
-        RiseIn(HeroCards, 140, 40.0);
+        RiseIn(HeroText, 0, 22.0, 430);
+        HeroCards.Opacity = 1;
+        int count = HeroCardList.Items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            if (HeroCardList.ItemContainerGenerator.ContainerFromIndex(i) is FrameworkElement card)
+                RiseIn(card, System.Math.Min(i, IntroStaggerSlots - 1) * IntroStaggerMs, IntroCardRise, IntroCardMs);
+        }
+        RiseIn(HeroMoreTile, System.Math.Min(count, IntroStaggerSlots - 1) * IntroStaggerMs, IntroCardRise, IntroCardMs);
     }
 
-    private static void RiseIn(FrameworkElement element, int delayMs, double distance)
+    private void SlideDetailIn()
+    {
+        TranslateTransform shift = new TranslateTransform(-48.0, 0);
+        DetailPanel.RenderTransform = shift;
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(440);
+        shift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-48.0, 0.0, duration) { EasingFunction = ease });
+        DetailPanel.BeginAnimation(OpacityProperty, new DoubleAnimation(0.0, 1.0, duration) { EasingFunction = ease });
+    }
+
+    private static void RiseIn(FrameworkElement element, int delayMs, double distance, int durationMs)
     {
         TranslateTransform shift = new TranslateTransform(0, distance);
         element.RenderTransform = shift;
@@ -146,7 +172,7 @@ public partial class DownloadsPage : UiPage
         CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
         ease.Freeze();
         System.TimeSpan delay = System.TimeSpan.FromMilliseconds(delayMs);
-        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(620);
+        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(durationMs);
         shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(distance, 0.0, duration) { BeginTime = delay, EasingFunction = ease });
         element.BeginAnimation(OpacityProperty, new DoubleAnimation(0.0, 1.0, duration) { BeginTime = delay, EasingFunction = ease });
     }
@@ -242,8 +268,11 @@ public partial class DownloadsPage : UiPage
 
     private void ViewModel_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(DownloadsViewModel.SelectedItem))
-            UpdateClientBackdrop();
+        if (e.PropertyName != nameof(DownloadsViewModel.SelectedItem))
+            return;
+        UpdateClientBackdrop();
+        if (_onVersions)
+            SlideDetailIn();
     }
 
     private void UpdateClientBackdrop()

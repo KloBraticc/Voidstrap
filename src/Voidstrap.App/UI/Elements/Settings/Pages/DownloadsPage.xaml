@@ -225,7 +225,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
-                    <ItemsControl ItemsSource="{Binding DataContext.Items, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" ItemTemplate="{StaticResource HeroCardTemplate}" Padding="4">
+                    <ItemsControl x:Name="HeroCardList" ItemsSource="{Binding DataContext.Items, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" ItemTemplate="{StaticResource HeroCardTemplate}" Padding="4">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Orientation="Horizontal" />
@@ -233,7 +233,7 @@
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
                 </ScrollViewer>
-                <Button Grid.Column="1" Width="86" Height="150" Margin="4,0,4,0" Cursor="Hand" Click="HeroMore_Click" AutomationProperties.Name="{resources:Loc Ui_Nav_Manager}">
+                <Button x:Name="HeroMoreTile" Grid.Column="1" Width="86" Height="150" Margin="4,0,4,0" Cursor="Hand" Click="HeroMore_Click" AutomationProperties.Name="{resources:Loc Ui_Nav_Manager}">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="Bd" CornerRadius="12" Background="#59FFFFFF">
