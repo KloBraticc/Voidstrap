@@ -6734,6 +6734,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         SidebarHost.BeginAnimation(WidthProperty, null);
         RootNavigation.BeginAnimation(OpacityProperty, null);
         _navigationSlide.BeginAnimation(TranslateTransform.XProperty, null);
+        MoveBottomBar(shown, !firstApply && IsLoaded);
         ReleasePinnedPage();
         if (firstApply || !IsLoaded)
         {
@@ -6777,6 +6778,56 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _navigationSlide.BeginAnimation(TranslateTransform.XProperty, move);
         RootNavigation.BeginAnimation(OpacityProperty, fade);
         SidebarHost.BeginAnimation(WidthProperty, slide);
+    }
+
+    private readonly TranslateTransform _bottomBarSlide = new TranslateTransform();
+
+    private Border? _pendingBottomBarHost;
+
+    private void MoveBottomBar(bool toSidebar, bool animate)
+    {
+        Border target = toSidebar ? SidebarBarHost : StatusBarBarHost;
+        _pendingBottomBarHost = target;
+        if (ReferenceEquals(target.Child, SidebarBottomBar))
+        {
+            SidebarBottomBar.BeginAnimation(OpacityProperty, null);
+            return;
+        }
+        if (!animate)
+        {
+            ReparentBottomBar(target);
+            return;
+        }
+        DoubleAnimation fadeOut = new DoubleAnimation(SidebarBottomBar.Opacity, 0.0, TimeSpan.FromMilliseconds(110))
+        {
+            FillBehavior = FillBehavior.HoldEnd,
+        };
+        fadeOut.Completed += BottomBarFadeOut_Completed;
+        SidebarBottomBar.BeginAnimation(OpacityProperty, fadeOut);
+    }
+
+    private void BottomBarFadeOut_Completed(object? sender, EventArgs e)
+    {
+        if (_pendingBottomBarHost == null)
+            return;
+        ReparentBottomBar(_pendingBottomBarHost);
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        if (!ReferenceEquals(SidebarBottomBar.RenderTransform, _bottomBarSlide))
+            SidebarBottomBar.RenderTransform = _bottomBarSlide;
+        DoubleAnimation fadeIn = new DoubleAnimation(0.0, 1.0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease };
+        DoubleAnimation slideIn = new DoubleAnimation(10.0, 0.0, TimeSpan.FromMilliseconds(240)) { EasingFunction = ease };
+        _bottomBarSlide.BeginAnimation(TranslateTransform.YProperty, slideIn);
+        SidebarBottomBar.BeginAnimation(OpacityProperty, fadeIn);
+    }
+
+    private void ReparentBottomBar(Border target)
+    {
+        if (SidebarBottomBar.Parent is Border current && !ReferenceEquals(current, target))
+            current.Child = null;
+        if (!ReferenceEquals(target.Child, SidebarBottomBar))
+            target.Child = SidebarBottomBar;
+        SidebarBarHost.Visibility = ReferenceEquals(target, SidebarBarHost) ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void RootNavigationSlide_Completed(object? sender, EventArgs e)

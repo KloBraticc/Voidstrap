@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -14,6 +14,7 @@ public partial class MainWindow
     {
         Right,
         Below,
+        Above,
     }
 
     private const int HoverTagShowDelayMs = 350;
@@ -197,6 +198,11 @@ public partial class MainWindow
             side = HoverTagSide.Right;
             return true;
         }
+        if (ReferenceEquals(element, SidebarBarHost) || ReferenceEquals(element, StatusBarBarHost))
+        {
+            side = HoverTagSide.Above;
+            return true;
+        }
         return ReferenceEquals(element, RootTitleBar) || ReferenceEquals(element, TopNavPanel);
     }
 
@@ -349,7 +355,7 @@ public partial class MainWindow
         else
         {
             x = bounds.Left + (bounds.Width - size.Width) / 2.0;
-            y = bounds.Bottom + HoverTagBelowGap;
+            y = side == HoverTagSide.Above ? bounds.Top - HoverTagBelowGap - size.Height : bounds.Bottom + HoverTagBelowGap;
         }
         x = Math.Round(Math.Clamp(x, HoverTagEdge, Math.Max(HoverTagEdge, HoverTagLayer.ActualWidth - size.Width - HoverTagEdge)));
         y = Math.Round(Math.Clamp(y, HoverTagEdge, Math.Max(HoverTagEdge, HoverTagLayer.ActualHeight - size.Height - HoverTagEdge)));
@@ -372,7 +378,7 @@ public partial class MainWindow
         else
         {
             SetHoverTagValue(HoverTagShift, TranslateTransform.XProperty, x);
-            AnimateHoverTag(HoverTagShift, TranslateTransform.YProperty, y, HoverTagGlideDuration, y - 4.0);
+            AnimateHoverTag(HoverTagShift, TranslateTransform.YProperty, y, HoverTagGlideDuration, side == HoverTagSide.Above ? y + 4.0 : y - 4.0);
         }
         HoverTag.Visibility = Visibility.Visible;
         AnimateHoverTag(HoverTag, OpacityProperty, 1.0, HoverTagFadeInDuration, 0.0);

@@ -829,8 +829,8 @@
             <ui:NavigationItem Name="AboutNavItem" Content="{resources:Loc Menu_About_Title}" Icon="QuestionCircle32" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
           </ui:NavigationBase.Footer>
         </ui:NavigationFluent>
-        <Border Grid.Row="1" Width="{Binding Width, ElementName=RootNavigation}" HorizontalAlignment="Left" Margin="0,4,0,8" Padding="4,8,6,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
-          <Grid>
+        <Border x:Name="SidebarBarHost" Grid.Row="1" Width="{Binding Width, ElementName=RootNavigation}" HorizontalAlignment="Left" Margin="0,4,0,8" Padding="4,8,6,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+          <Grid x:Name="SidebarBottomBar">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
@@ -846,7 +846,7 @@
                   </StackPanel>
                 </Border>
               </vscontrols:AnimatedPopup>
-              <Button x:Name="AccountButton" Height="33" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
+              <Button x:Name="AccountButton" Height="40" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
                 <StackPanel Orientation="Horizontal">
                 <Border x:Name="AccountMenuChevron" Background="Transparent" Margin="-6,-8,6,-8" Padding="8,8,4,8">
                   <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5">
@@ -862,7 +862,10 @@
                       <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12" /></Image.Clip>
                     </Image>
                   </Grid>
-                  <TextBlock x:Name="AccountButtonName" Margin="8,0,0,0" MaxWidth="96" VerticalAlignment="Center" FontSize="14" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Accounts_NotSignedIn}" />
+                  <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="AccountButtonName" MaxWidth="96" FontSize="13.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Accounts_NotSignedIn}" />
+                    <TextBlock MaxWidth="96" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding AppVersion, Mode=OneTime}" />
+                  </StackPanel>
                 </StackPanel>
               </Button>
             <Button x:Name="SidebarMoreButton" Grid.Column="1" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="SidebarMoreButton_Click">
@@ -941,7 +944,6 @@
           <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
             <ui:TextBox Name="GlobalSearchBox" Width="240" Height="36" Margin="0,0,8,0" VerticalContentAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed" PlaceholderText="{resources:Loc Ui_Main_SearchPlaceholder}" ClearButtonEnabled="True" Icon="Search24" TextChanged="GlobalSearchBox_TextChanged" PreviewKeyDown="GlobalSearchBox_PreviewKeyDown" />
           </StackPanel>
-          <ui:InfoBar Margin="0,0,28,0" Grid.Column="2" Height="36" VerticalAlignment="Center" HorizontalAlignment="Right" Padding="3" IsClosable="True" IsOpen="True" Message="{Binding AppVersion}" appUi:LinuxTextGuard.PreserveCompactLayout="True" />
         </Grid>
         <Border Name="PageSurface" Grid.Row="1" Margin="0" Padding="12,10,2,0" CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1,1,0,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
           <Grid>
@@ -994,6 +996,9 @@
               </Grid>
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
+          <StatusBarItem Grid.Column="0" Padding="0">
+            <Border x:Name="StatusBarBarHost" />
+          </StatusBarItem>
           <StatusBarItem Grid.Column="2" Padding="0,0,8,0">
             <ui:SplitButton Name="InstallLaunchButton" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center"
                             Background="{DynamicResource AccentFillColorPrimaryBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
