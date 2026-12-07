@@ -183,6 +183,7 @@ public partial class DownloadsPage : UiPage
     private void SnapTo(bool versions)
     {
         _onVersions = versions;
+        UpdateClientBackdrop();
         double target = versions ? Hero.ActualHeight : 0.0;
         CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseInOut };
         ease.Freeze();
@@ -241,7 +242,7 @@ public partial class DownloadsPage : UiPage
 
     private void UpdateClientBackdrop()
     {
-        ImageSource? image = _viewModel.SelectedItem switch
+        ImageSource? image = _onVersions ? null : _viewModel.SelectedItem switch
         {
             DownloadsViewModel.DownloadItem d => d.IconImage,
             DownloadsViewModel.ClientItem c => c.IconImage,
