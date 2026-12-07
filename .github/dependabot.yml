@@ -9,6 +9,13 @@ updates:
         versions: [">= 1.25.0"]
       - dependency-name: "Microsoft.ML.OnnxRuntime"
         versions: [">= 1.25.0"]
+      - dependency-name: "Azure.Core"
+      - dependency-name: "Azure.Identity"
+      - dependency-name: "System.ClientModel"
+      - dependency-name: "System.Memory.Data"
+      - dependency-name: "Microsoft.Identity.Client"
+      - dependency-name: "Microsoft.Identity.Client.Extensions.Msal"
+      - dependency-name: "Microsoft.IdentityModel.Abstractions"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
