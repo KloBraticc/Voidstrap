@@ -155,7 +155,9 @@ impl<T> SendCom<T> {
 }
 
 unsafe impl Send for SendCom<Direct3D11CaptureFramePool> {}
+unsafe impl Sync for SendCom<Direct3D11CaptureFramePool> {}
 unsafe impl Send for SendCom<IDirect3DDevice> {}
+unsafe impl Sync for SendCom<IDirect3DDevice> {}
 unsafe impl Send for SendCom<ID3D11Device> {}
 
 impl Drop for WinRtApartment {
@@ -469,7 +471,7 @@ fn setup_capture(
     if target_fps > 0 {
         let fps = target_fps.clamp(30, 500);
         let _ = session.SetMinUpdateInterval(TimeSpan {
-            Duration: (10_000_000 / fps as i64).max(1),
+            duration: (10_000_000 / fps as i64).max(1),
         });
     }
 
@@ -495,7 +497,7 @@ fn setup_capture(
                 let surface = frame.Surface()?;
                 let access: IDirect3DDxgiInterfaceAccess = surface.cast()?;
                 let texture: ID3D11Texture2D = unsafe { access.GetInterface()? };
-                let timestamp = frame.SystemRelativeTime()?.Duration;
+                let timestamp = frame.SystemRelativeTime()?.duration;
 
                 let mut known_size = dimensions_for_frames
                     .lock()

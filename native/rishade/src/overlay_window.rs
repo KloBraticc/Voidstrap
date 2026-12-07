@@ -20,7 +20,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     ShowWindow, WS_EX_NOACTIVATE, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
     WS_EX_TRANSPARENT, WS_POPUP,
 };
-use windows::core::{HRESULT, Interface};
+use windows::core::Interface;
 use windows::core::w;
 
 pub struct RiShadeOverlayWindow {
@@ -47,7 +47,7 @@ impl RiShadeOverlayWindow {
         module: *mut c_void,
     ) -> windows::core::Result<Self> {
         if !unsafe { IsWindow(Some(target)).as_bool() } {
-            return Err(HRESULT::from_win32(ERROR_INVALID_WINDOW_HANDLE.0).into());
+            return Err(ERROR_INVALID_WINDOW_HANDLE.into());
         }
         let composition: IDCompositionDevice = unsafe { DCompositionCreateDevice(device)? };
         let instance = windows::Win32::Foundation::HINSTANCE(module);
@@ -152,7 +152,7 @@ impl RiShadeOverlayWindow {
 
     pub fn sync_to_target(&mut self, keep_visible: bool) -> windows::core::Result<bool> {
         if !unsafe { IsWindow(Some(self.target)).as_bool() } {
-            return Err(HRESULT::from_win32(ERROR_INVALID_WINDOW_HANDLE.0).into());
+            return Err(ERROR_INVALID_WINDOW_HANDLE.into());
         }
         let mut cloaked = 0u32;
         let is_cloaked = unsafe {
