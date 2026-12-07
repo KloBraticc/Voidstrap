@@ -30,6 +30,7 @@ namespace Voidstrap.Models.Persistable
             get => App.RiShadeAvailable && _riShadeEnabled;
             set => _riShadeEnabled = App.RiShadeAvailable && value;
         }
+        public bool StudioReShadeEnabled { get; set; } = false;
         public string RiShadeSky { get; set; } = string.Empty;
         public bool RiShadeReflectEverything { get; set; } = false;
         public int RiShadeSharpen { get; set; } = 0;

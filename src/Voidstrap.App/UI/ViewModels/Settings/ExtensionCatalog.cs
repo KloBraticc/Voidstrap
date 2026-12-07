@@ -24,6 +24,7 @@ public static class ExtensionCatalog
         "rishade",
         "reshade",
         "swifttunnel",
+        "studioreshade",
         "rojo",
         "studioplugin",
         "community",
@@ -109,6 +110,29 @@ public static class ExtensionCatalog
                 SearchText = "Voidstrap Studio plugin panel Discord rich presence rpc place script",
             },
         };
+        if (Voidstrap.Utility.Platform.IsWindows)
+            entries.Add(
+                new ExtensionEntry("studioreshade", () => vm.studioreshadeenabler, value => vm.studioreshadeenabler = value)
+                {
+                    Name = "ReShade for Roblox Studio",
+                    Author = "crosire",
+                    AuthorIcon = ReShadeIcon,
+                    Type = ExtensionViewModel.TypeStudio,
+                    WorksWith = ["Roblox Studio"],
+                    Tags = ["Shaders", "Visuals", "Studio"],
+                    Summary =
+                        "Runs ReShade inside Roblox Studio. Press Home in Studio to open it.",
+                    Description =
+                    [
+                        "Voidstrap places the official ReShade runtime next to Roblox Studio every time you open Studio through Voidstrap, so shaders keep working after Studio updates.",
+                        "Studio gives ReShade its real depth buffer, so depth effects like reflections and ambient occlusion are sharper than in the player.",
+                        "If Studio already has its own ReShade, Voidstrap leaves it alone, and turning this off removes only the copy Voidstrap added.",
+                    ],
+                    Icon = ReShadeIcon,
+                    CanOpen = false,
+                    SearchText = "ReShade Roblox Studio shaders Bloxshade visuals effects presets depth",
+                }
+            );
         if (Voidstrap.Utility.Platform.IsWindows)
             entries.Insert(
                 1,
