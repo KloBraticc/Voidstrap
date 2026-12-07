@@ -7788,26 +7788,66 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
         {
             SymbolIcon? icon = FindSnackbarIcon(snackbar);
-            if (icon == null)
+            if (icon == null || VisualTreeHelper.GetParent(icon) is not Grid host)
                 return;
-            ScaleTransform scale = new(0.3, 0.3);
-            RotateTransform rotate = new(-25);
-            TransformGroup group = new();
-            group.Children.Add(scale);
-            group.Children.Add(rotate);
-            icon.RenderTransformOrigin = new Point(0.5, 0.5);
-            icon.RenderTransform = group;
-            Duration duration = new(TimeSpan.FromMilliseconds(420));
-            TimeSpan delay = TimeSpan.FromMilliseconds(120);
-            BackEase ease = new() { EasingMode = EasingMode.EaseOut, Amplitude = 0.55 };
-            DoubleAnimation grow = new(0.3, 1, duration) { EasingFunction = ease, BeginTime = delay };
-            DoubleAnimation turn = new(-25, 0, duration) { EasingFunction = ease, BeginTime = delay };
-            DoubleAnimation fade = new(0, 1, new Duration(TimeSpan.FromMilliseconds(220))) { BeginTime = delay };
-            scale.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
-            scale.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
-            rotate.BeginAnimation(RotateTransform.AngleProperty, turn);
-            icon.BeginAnimation(OpacityProperty, fade);
+            System.Windows.Shapes.Path? check = host.Children.OfType<Viewbox>().FirstOrDefault(v => Equals(v.Tag, "vs-check"))?.Child is Canvas existing
+                ? existing.Children.OfType<System.Windows.Shapes.Path>().LastOrDefault()
+                : CreateSnackbarCheck(host, icon);
+            if (check == null)
+                return;
+            icon.Opacity = 0;
+            DoubleAnimation draw = new(9, 0, new Duration(TimeSpan.FromMilliseconds(360)))
+            {
+                BeginTime = TimeSpan.FromMilliseconds(180),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            check.BeginAnimation(System.Windows.Shapes.Shape.StrokeDashOffsetProperty, draw);
         }));
+    }
+
+    private static System.Windows.Shapes.Path CreateSnackbarCheck(Grid host, SymbolIcon icon)
+    {
+        Brush brush = icon.Foreground;
+        System.Windows.Shapes.Rectangle box = new()
+        {
+            Width = 17.5,
+            Height = 17.5,
+            RadiusX = 3,
+            RadiusY = 3,
+            Stroke = brush,
+            StrokeThickness = 1.5
+        };
+        Canvas.SetLeft(box, 3.25);
+        Canvas.SetTop(box, 3.25);
+        System.Windows.Shapes.Path check = new()
+        {
+            Data = Geometry.Parse("M7.5,12.25 L10.5,15.25 L16.75,9"),
+            Stroke = brush,
+            StrokeThickness = 1.5,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            StrokeDashCap = PenLineCap.Round,
+            StrokeDashArray = new DoubleCollection { 9, 9 },
+            StrokeDashOffset = 9
+        };
+        Canvas canvas = new() { Width = 24, Height = 24 };
+        canvas.Children.Add(box);
+        canvas.Children.Add(check);
+        Viewbox view = new()
+        {
+            Tag = "vs-check",
+            Width = 26,
+            Height = 26,
+            Margin = icon.Margin,
+            VerticalAlignment = VerticalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            IsHitTestVisible = false,
+            Child = canvas
+        };
+        Grid.SetColumn(view, Grid.GetColumn(icon));
+        host.Children.Add(view);
+        return check;
     }
 
     private static SymbolIcon? FindSnackbarIcon(DependencyObject parent)
