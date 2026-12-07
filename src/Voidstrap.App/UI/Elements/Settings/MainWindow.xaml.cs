@@ -7773,14 +7773,18 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void OnRequestSaveNotice(object? sender, EventArgs e)
     {
+        bool wasShown = SettingsSavedSnackbar.IsShown;
         SettingsSavedSnackbar.Show();
-        AnimateSnackbarCheck(SettingsSavedSnackbar);
+        if (!wasShown)
+            AnimateSnackbarCheck(SettingsSavedSnackbar);
     }
 
     private void OnRequestSaveLaunchNotice(object? sender, EventArgs e)
     {
+        bool wasShown = SettingsSavedLaunchSnackbar.IsShown;
         SettingsSavedLaunchSnackbar.Show();
-        AnimateSnackbarCheck(SettingsSavedLaunchSnackbar);
+        if (!wasShown)
+            AnimateSnackbarCheck(SettingsSavedLaunchSnackbar);
     }
 
     private void AnimateSnackbarCheck(Snackbar snackbar)
@@ -7796,7 +7800,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             if (check == null)
                 return;
             icon.Opacity = 0;
-            DoubleAnimation draw = new(9, 0, new Duration(TimeSpan.FromMilliseconds(360)))
+            DoubleAnimation draw = new(-9, 0, new Duration(TimeSpan.FromMilliseconds(360)))
             {
                 BeginTime = TimeSpan.FromMilliseconds(180),
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
@@ -7829,7 +7833,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             StrokeLineJoin = PenLineJoin.Round,
             StrokeDashCap = PenLineCap.Round,
             StrokeDashArray = new DoubleCollection { 9, 9 },
-            StrokeDashOffset = 9
+            StrokeDashOffset = -9
         };
         Canvas canvas = new() { Width = 24, Height = 24 };
         canvas.Children.Add(box);
