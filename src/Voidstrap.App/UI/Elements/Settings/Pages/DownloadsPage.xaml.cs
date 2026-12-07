@@ -1,4 +1,7 @@
-using System.Windows;
+﻿using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Voidstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
@@ -130,6 +133,88 @@ public partial class DownloadsPage : UiPage
             }
         }
         catch { }
+    }
+
+    public static readonly DependencyProperty PageOffsetProperty = DependencyProperty.Register(
+        nameof(PageOffset),
+        typeof(double),
+        typeof(DownloadsPage),
+        new PropertyMetadata(0.0, OnPageOffsetChanged)
+    );
+
+    public double PageOffset
+    {
+        get => (double)GetValue(PageOffsetProperty);
+        set => SetValue(PageOffsetProperty, value);
+    }
+
+    private static void OnPageOffsetChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is DownloadsPage page)
+            page.PageScroll.ScrollToVerticalOffset((double)e.NewValue);
+    }
+
+    private bool _onVersions;
+
+    private void SnapTo(bool versions)
+    {
+        _onVersions = versions;
+        double target = versions ? Hero.ActualHeight + Hero.Margin.Top + Hero.Margin.Bottom : 0.0;
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseInOut };
+        ease.Freeze();
+        BeginAnimation(PageOffsetProperty, new DoubleAnimation(PageScroll.VerticalOffset, target, System.TimeSpan.FromMilliseconds(520)) { EasingFunction = ease });
+    }
+
+    private void PageScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (_onVersions && ListScroll.IsMouseOver)
+            return;
+        e.Handled = true;
+        if (e.Delta < 0 && !_onVersions)
+            SnapTo(true);
+        else if (e.Delta > 0 && _onVersions)
+            SnapTo(false);
+    }
+
+    private void ListScroll_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (e.Delta > 0 && ListScroll.VerticalOffset <= 0.0)
+        {
+            e.Handled = true;
+            SnapTo(false);
+        }
+    }
+
+    private void HeroMore_Click(object sender, RoutedEventArgs e) => SnapTo(true);
+
+    private const double HeroShiftRange = 18.0;
+
+    private void Hero_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (Hero.ActualWidth <= 0 || Hero.ActualHeight <= 0)
+            return;
+        Point p = e.GetPosition(Hero);
+        double x = (0.5 - p.X / Hero.ActualWidth) * 2.0 * HeroShiftRange;
+        double y = (0.5 - p.Y / Hero.ActualHeight) * 2.0 * HeroShiftRange;
+        ShiftHero(x, y, 600);
+    }
+
+    private void Hero_MouseLeave(object sender, MouseEventArgs e) => ShiftHero(0.0, 0.0, 900);
+
+    private void ShiftHero(double x, double y, int ms)
+    {
+        QuadraticEase ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        System.TimeSpan duration = System.TimeSpan.FromMilliseconds(ms);
+        HeroShift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(x, duration) { EasingFunction = ease });
+        HeroShift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(y, duration) { EasingFunction = ease });
+    }
+
+    private void Hero_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        Hero.Clip = new RectangleGeometry(new Rect(e.NewSize), 12, 12);
+        if (_onVersions)
+            PageScroll.ScrollToVerticalOffset(Hero.ActualHeight + Hero.Margin.Top + Hero.Margin.Bottom);
     }
 
     private void DownloadsPage_Unloaded(object sender, RoutedEventArgs e)

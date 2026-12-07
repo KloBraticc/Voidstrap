@@ -1,4 +1,4 @@
-<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.DownloadsPage" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
+﻿<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.DownloadsPage" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls"
            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
            xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -130,10 +130,120 @@
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>
+            <DataTemplate x:Key="HeroCardTemplate">
+                <Border x:Name="Card" Width="250" Height="150" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
+                    </Border.RenderTransform>
+                    <Border.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding SelectCommand}" />
+                    </Border.InputBindings>
+                    <Border.Background>
+                        <ImageBrush ImageSource="{Binding IconImage}" Stretch="UniformToFill" />
+                    </Border.Background>
+                    <Border CornerRadius="10">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0.35" Color="#00000000" />
+                                <GradientStop Offset="1" Color="#C8000000" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Margin="18,0,18,16" VerticalAlignment="Bottom" Text="{Binding Title}" FontSize="22" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                    </Border>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                        <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    </DataTrigger>
+                    <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+                        <Trigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1.03" Duration="0:0:0.18" />
+                                    <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1.03" Duration="0:0:0.18" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.EnterActions>
+                        <Trigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18" />
+                                    <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.ExitActions>
+                    </Trigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
         </ResourceDictionary>
     </FrameworkElement.Resources>
 
-    <Grid Margin="0,4,0,12" SizeChanged="Root_SizeChanged">
+    <ui:DynamicScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" PreviewMouseWheel="PageScroll_PreviewMouseWheel">
+      <StackPanel>
+        <Grid x:Name="Hero" Height="{Binding ViewportHeight, ElementName=PageScroll}" Margin="0,4,14,14" DataContext="{Binding SelectedItem}" MouseMove="Hero_MouseMove" MouseLeave="Hero_MouseLeave" SizeChanged="Hero_SizeChanged">
+            <Image x:Name="HeroImage" Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+                        <TranslateTransform x:Name="HeroShift" />
+                    </TransformGroup>
+                </Image.RenderTransform>
+            </Image>
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#33000000" />
+                        <GradientStop Offset="0.45" Color="#40000000" />
+                        <GradientStop Offset="1" Color="#E0000000" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#99000000" />
+                        <GradientStop Offset="0.55" Color="#00000000" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <StackPanel Margin="40,0,40,200" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontSize="52" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                <TextBlock Margin="2,4,0,0" Text="{Binding Subtitle}" FontSize="14" FontWeight="SemiBold" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" />
+                <ui:Button Margin="0,16,0,0" Height="40" Padding="22,0" HorizontalAlignment="Left" Appearance="Primary" Icon="{Binding PrimaryIcon}" FontSize="14" FontWeight="SemiBold" IsEnabled="{Binding CanPrimary}" Command="{Binding InstallCommand}">
+                    <TextBlock Text="{Binding PrimaryButtonText}" />
+                </ui:Button>
+            </StackPanel>
+            <Grid Margin="28,0,28,28" VerticalAlignment="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
+                    <ItemsControl ItemsSource="{Binding DataContext.Items, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" ItemTemplate="{StaticResource HeroCardTemplate}" Padding="4">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </ScrollViewer>
+                <Button Grid.Column="1" Width="86" Height="150" Margin="4,0,4,0" Cursor="Hand" Click="HeroMore_Click" AutomationProperties.Name="{resources:Loc Ui_Nav_Manager}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" CornerRadius="12" Background="#59FFFFFF">
+                                <ui:SymbolIcon Symbol="GridDots24" FontSize="30" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#80FFFFFF" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Grid>
+    <Grid x:Name="VersionsRoot" Height="{Binding ViewportHeight, ElementName=PageScroll}" Margin="0,4,0,12" SizeChanged="Root_SizeChanged">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition x:Name="DetailColumn" Width="0" />
@@ -164,7 +274,7 @@
                 <ui:Button Grid.Column="2" Height="36" Margin="10,0,0,0" Padding="14,0" Icon="FolderOpen24" Content="{resources:Loc Ui_Pages_InstallFolder}" Appearance="Secondary" Command="{Binding OpenRootCommand}" />
             </Grid>
 
-            <ui:DynamicScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <ui:DynamicScrollViewer x:Name="ListScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0" PreviewMouseWheel="ListScroll_PreviewMouseWheel">
                 <StackPanel>
                     <StackPanel x:Name="RobloxSection">
                         <TextBlock Text="Roblox" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
@@ -416,4 +526,6 @@
             </Grid>
         </Border>
     </Grid>
+      </StackPanel>
+    </ui:DynamicScrollViewer>
 </ui:UiPage>
