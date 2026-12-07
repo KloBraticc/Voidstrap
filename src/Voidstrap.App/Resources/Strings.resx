@@ -3027,7 +3027,7 @@ What would you like to do?</value>
     <value>Application</value>
   </data>
   <data name="Ui.Appearance.Subtitle" xml:space="preserve">
-    <value>Customize background ui and options</value>
+    <value>Customize the background and UI options.</value>
   </data>
   <data name="Ui.Appearance.Color" xml:space="preserve">
     <value>Color</value>
