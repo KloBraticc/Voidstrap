@@ -6,6 +6,8 @@ use std::time::{Duration, Instant};
 
 pub const PORT_FILE: &str = "/data/local/tmp/voidstrap_helper_port";
 pub const FLAGS_PATH: &str = "/data/local/tmp/ClientAppSettings.json";
+pub const FLAG_SESSION: &str = "/data/local/tmp/voidstrap_flag_session";
+pub const FLAG_WATCH: &str = "/data/local/tmp/voidstrap_flag_watch.sh";
 pub const GAME_FPS_CAP: &str = "debug.graphics.game_default_frame_rate.disabled";
 const NONCE_BYTES: usize = 16;
 const PROOF_BYTES: usize = 32;
@@ -346,13 +348,20 @@ pub fn remove_script(pkgs: &str, restore_refresh: &str) -> String {
     for pkg in pkgs.split_whitespace().filter(|p| p.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.')) {
         stop.push_str(&format!("p=$(pidof {pkg})\nif [ -n \"$p\" ]; then am force-stop {pkg}; fi\n"));
     }
-    format!("rm -f {FLAGS_PATH} {FLAGS_PATH}.new\n[ -e {FLAGS_PATH} ] && exit 2\n{restore_refresh}setprop {GAME_FPS_CAP} false 2>/dev/null || true\n{stop}exit 0\n")
+    format!("rm -f {FLAGS_PATH} {FLAGS_PATH}.new {FLAG_SESSION} {FLAG_WATCH}\n[ -e {FLAGS_PATH} ] && exit 2\n{restore_refresh}setprop {GAME_FPS_CAP} false 2>/dev/null || true\n{stop}exit 0\n")
 }
 
 pub fn launch_sync_script(json: &str, unlocked: bool, pkg: &str, restore_refresh: &str) -> String {
     let body = if json == "{}" { format!("if [ -e {FLAGS_PATH} ]; then rm -f {FLAGS_PATH} 2>/dev/null; c=1; fi\n") } else { write_script(json) };
+    let watch = if json == "{}" && !unlocked { format!("rm -f {FLAG_SESSION} {FLAG_WATCH}\n") } else { session_watch_script(pkg, restore_refresh) };
     format!(
-        "c=0\no=$(getprop {GAME_FPS_CAP})\n{body}{restore_refresh}setprop {GAME_FPS_CAP} {unlocked} 2>/dev/null || true\n[ \"${{o:-false}}\" = {unlocked} ] || c=1\np=$(pidof {pkg})\np=${{p%% *}}\nif [ -n \"$p\" ] && {{ [ $c = 1 ] || [ {FLAGS_PATH} -nt /proc/$p ]; }}; then am force-stop {pkg}; fi\nexit 0\n"
+        "c=0\no=$(getprop {GAME_FPS_CAP})\n{body}{restore_refresh}setprop {GAME_FPS_CAP} {unlocked} 2>/dev/null || true\n[ \"${{o:-false}}\" = {unlocked} ] || c=1\np=$(pidof {pkg})\np=${{p%% *}}\nif [ -n \"$p\" ] && {{ [ $c = 1 ] || [ {FLAGS_PATH} -nt /proc/$p ]; }}; then am force-stop {pkg}; fi\n{watch}exit 0\n"
+    )
+}
+
+fn session_watch_script(pkg: &str, restore_refresh: &str) -> String {
+    format!(
+        "t=$(cat /proc/sys/kernel/random/uuid 2>/dev/null || date +%s)\necho \"$t\" > {FLAG_SESSION}\ncat > {FLAG_WATCH} <<'VOIDSTRAP_WATCH_END'\ni=0\nwhile [ $i -lt 120 ] && [ -z \"$(pidof {pkg})\" ]; do sleep 1; i=$((i+1)); done\ngone=0\nwhile [ $gone -lt 3 ]; do\nif [ -n \"$(pidof {pkg})\" ]; then gone=0; else gone=$((gone+1)); fi\nsleep 3\ndone\n[ \"$(cat {FLAG_SESSION} 2>/dev/null)\" = \"$1\" ] || exit 0\nrm -f {FLAGS_PATH} {FLAGS_PATH}.new {FLAG_SESSION}\n{restore_refresh}setprop {GAME_FPS_CAP} false 2>/dev/null || true\nrm -f {FLAG_WATCH}\nVOIDSTRAP_WATCH_END\nchmod 0700 {FLAG_WATCH}\nRUN=nohup\ncommand -v setsid >/dev/null 2>&1 && RUN=setsid\n$RUN sh {FLAG_WATCH} \"$t\" </dev/null >/dev/null 2>&1 &\n"
     )
 }
 
