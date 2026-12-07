@@ -340,7 +340,7 @@ namespace Voidstrap.UI.ViewModels.Installer
         public static ImageSource? TargetIcon(object? target)
         {
             if (target is DownloadsViewModel.DownloadItem download)
-                return download.IconImage ?? (download.IsMocktail ? MocktailIconSource.Value : null);
+                return download.ListIconImage ?? (download.IsMocktail ? MocktailIconSource.Value : null);
 
             return target switch
             {
