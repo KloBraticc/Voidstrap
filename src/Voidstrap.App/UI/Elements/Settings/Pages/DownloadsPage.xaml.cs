@@ -295,4 +295,18 @@ public partial class DownloadsPage : UiPage
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.ClientItems), null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.VrItems), null);
     }
+    private const double HeroCardStep = 264;
+
+    private void HeroCardScroll_ScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
+    {
+        HeroScrollLeft.Visibility = HeroCardScroll.HorizontalOffset > 1 ? Visibility.Visible : Visibility.Collapsed;
+        HeroScrollRight.Visibility = HeroCardScroll.HorizontalOffset < HeroCardScroll.ScrollableWidth - 1 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void HeroScrollLeft_Click(object sender, RoutedEventArgs e) =>
+        HeroCardScroll.ScrollToHorizontalOffset(System.Math.Max(0, HeroCardScroll.HorizontalOffset - HeroCardStep));
+
+    private void HeroScrollRight_Click(object sender, RoutedEventArgs e) =>
+        HeroCardScroll.ScrollToHorizontalOffset(System.Math.Min(HeroCardScroll.ScrollableWidth, HeroCardScroll.HorizontalOffset + HeroCardStep));
+
 }
