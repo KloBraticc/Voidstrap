@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -86,8 +87,8 @@ internal sealed class SettingsIconMotion : IDisposable
         for (int i = 0; i < count; i++)
         {
             DependencyObject child = VisualTreeHelper.GetChild(parent, i);
-            if (child is Wpf.Ui.Controls.SymbolIcon icon)
-                return icon;
+            if (child is Wpf.Ui.Controls.SymbolIcon or Viewbox)
+                return (FrameworkElement)child;
             FrameworkElement? found = FindIcon(child);
             if (found != null)
                 return found;

@@ -5259,7 +5259,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Closed += MainWindow_ClosedRpc;
         PageBreadcrumb.RootItemChanged += PageBreadcrumb_RootItemChanged;
         Voidstrap.Utility.SavedAccounts.Changed += OnSavedAccountsChanged;
-        _settingsIconMotion = new Voidstrap.UI.SettingsIconMotion(SettingsNavItem);
+        _settingsIconMotion = new Voidstrap.UI.SettingsIconMotion(SidebarSettingsButton);
         _ = RefreshAccountButtonAsync();
         Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.AnyProgressChanged += OnExtensionProgressChanged;
         _ = FetchRpcAvatarAsync();
