@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -3045,6 +3045,47 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             navigatedIntegrationsPage.SelectRuntimeTab(useRosemary);
         }
         return true;
+    }
+
+    private void SidebarMoreButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (SidebarMoreMenuPopup.IsOpen && !SidebarMoreMenuPopup.IsClosing)
+        {
+            SidebarMoreMenuPopup.IsOpen = false;
+            return;
+        }
+        CloseOverlayPopups();
+        SidebarMoreMenuPopup.IsOpen = true;
+    }
+
+    private void SidebarMoreItem_Click(object sender, RoutedEventArgs e)
+    {
+        SidebarMoreMenuPopup.IsOpen = false;
+        switch ((sender as FrameworkElement)?.Tag as string)
+        {
+            case "Extensions":
+                RootNavigation.Navigate(typeof(ExtensionPage));
+                break;
+            case "Manager":
+                RootNavigation.Navigate(typeof(DownloadsPage));
+                break;
+            case "Global":
+                RootNavigation.Navigate(typeof(GBSEditorPage));
+                break;
+            case "Shortcuts":
+                RootNavigation.Navigate(typeof(ShortcutsPage));
+                break;
+            case "About":
+                if (DataContext is MainWindowViewModel vm)
+                    vm.OpenAboutCommand.Execute(null);
+                break;
+        }
+    }
+
+    private void SidebarSettingsButton_Click(object sender, RoutedEventArgs e)
+    {
+        CloseOverlayPopups();
+        RootNavigation.Navigate(typeof(ChannelPage));
     }
 
     private void TopNavManager_Click(object sender, RoutedEventArgs e)

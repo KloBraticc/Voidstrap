@@ -395,25 +395,12 @@
               <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M4 11.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z M21 21L16.8 16.8" /></Canvas></Viewbox>
             </Button>
           </Grid>
-          <Grid Margin="0,0,4,0">
+          <Grid Margin="0,0,12,0">
             <Button x:Name="FriendsButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Friends_Tooltip}" Click="FriendsButton_Click">
               <Grid Width="28" Height="28" ClipToBounds="False">
                 <Viewbox Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M16 21v-2a4 4 0 0 0 -4 -4H6a4 4 0 0 0 -4 4v2 M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M22 21v-2a4 4 0 0 0 -3 -3.87 M16 3.13a4 4 0 0 1 0 7.75" /></Canvas></Viewbox>
                 <Border x:Name="FriendsBadge" MinWidth="18" Height="18" Padding="3,0" CornerRadius="9" Background="#FFFF4D4F" BorderBrush="#FF0E0E0E" BorderThickness="1" UseLayoutRounding="True" SnapsToDevicePixels="True" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-4,0" Panel.ZIndex="2" Visibility="Collapsed" appUi:LinuxTextGuard.PreserveCompactLayout="True">
                   <TextBlock x:Name="FriendsBadgeText" Text="0" Foreground="White" FontSize="10" FontWeight="Bold" MinHeight="14" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Border>
-              </Grid>
-            </Button>
-          </Grid>
-          <Grid Margin="0,0,12,0">
-            <Button x:Name="NotificationsButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Notifications_Title}" Click="NotificationsButton_Click">
-              <Grid Width="28" Height="28" ClipToBounds="False">
-                <Viewbox Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M10.268 21a2 2 0 0 0 3.464 0 M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 0.74 -1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499 -1.411 5.956 -2.738 7.326"><Path.RenderTransform><TranslateTransform Y="0.5" /></Path.RenderTransform></Path></Canvas></Viewbox>
-                <Border x:Name="NotificationsBadge" MinWidth="18" Height="18" Padding="3,0" CornerRadius="9" Background="#FFFF4D4F" BorderBrush="#FF0E0E0E" BorderThickness="1" UseLayoutRounding="True" SnapsToDevicePixels="True" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-4,0" Panel.ZIndex="2" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed" appUi:LinuxTextGuard.PreserveCompactLayout="True">
-                  <Border.RenderTransform>
-                    <ScaleTransform x:Name="NotificationsBadgeScale" ScaleX="1" ScaleY="1" />
-                  </Border.RenderTransform>
-                  <TextBlock x:Name="NotificationsBadgeText" Text="0" Foreground="White" FontSize="10" FontWeight="Bold" MinHeight="14" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
               </Grid>
             </Button>
@@ -541,6 +528,10 @@
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
       <Grid Name="SidebarHost" Row="1" Column="0" Margin="0,0,5,0" Panel.ZIndex="60">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
         <ui:NavigationFluent Name="RootNavigation" ClipToBounds="True" Width="225" SelectedPageIndex="1" TransitionType="FadeInWithSlideLeft" TransitionDuration="380" Frame="{Binding ElementName=RootFrame}">
           <ui:NavigationFluent.Resources>
             <Style TargetType="{x:Type ui:NavigationItem}">
@@ -814,15 +805,6 @@
                     </ItemsControl.ItemsPanel>
                   </ItemsControl>
                 </ScrollViewer>
-                <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="0,4,0,0">
-                  <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Footer}" KeyboardNavigation.DirectionalNavigation="Contained" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <StackPanel Margin="0" IsItemsHost="True" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                  </ItemsControl>
-                </Border>
               </Grid>
             </ControlTemplate>
           </ui:NavigationFluent.Template>
@@ -847,7 +829,76 @@
             <ui:NavigationItem Name="AboutNavItem" Content="{resources:Loc Menu_About_Title}" Icon="QuestionCircle32" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
           </ui:NavigationBase.Footer>
         </ui:NavigationFluent>
-        <Border Name="SidebarResizer" Width="8" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" ToolTip="{resources:Loc Ui_Main_ResizeSidebar}" MouseLeftButtonDown="SidebarResizer_MouseLeftButtonDown" MouseMove="SidebarResizer_MouseMove" MouseLeftButtonUp="SidebarResizer_MouseLeftButtonUp" />
+        <Border Grid.Row="1" Width="{Binding Width, ElementName=RootNavigation}" HorizontalAlignment="Left" Margin="0,4,0,8" Padding="4,8,6,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <vscontrols:AnimatedPopup x:Name="AccountMenuPopup" PlacementTarget="{Binding ElementName=AccountButton}" Placement="Top" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="-12" VerticalOffset="-4" Opened="AccountMenuPopup_Opened" Closed="AccountMenuPopup_Closed">
+                <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
+                  <StackPanel>
+                    <MenuItem x:Name="TestModeMenuItem" Header="{resources:Loc Menu_TestMode}" Style="{StaticResource TopBarMenuItemStyle}" Click="TestModeMenuItem_Click">
+                      <MenuItem.Icon><ui:SymbolIcon Symbol="Beaker24" FontSize="16" /></MenuItem.Icon>
+                    </MenuItem>
+                  </StackPanel>
+                </Border>
+              </vscontrols:AnimatedPopup>
+              <Button x:Name="AccountButton" Height="33" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
+                <StackPanel Orientation="Horizontal">
+                <Border x:Name="AccountMenuChevron" Background="Transparent" Margin="-6,-8,6,-8" Padding="8,8,4,8">
+                  <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5">
+                  <Viewbox.RenderTransform>
+                    <RotateTransform x:Name="AccountMenuChevronRotation" Angle="0" />
+                  </Viewbox.RenderTransform>
+                  <Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarArrowIcon}" Data="M6 9l6 6l6 -6" /></Canvas>
+                </Viewbox>
+                </Border>
+                  <Grid Width="24" Height="24">
+                    <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                    <Image x:Name="AccountButtonAvatar" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+                      <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12" /></Image.Clip>
+                    </Image>
+                  </Grid>
+                  <TextBlock x:Name="AccountButtonName" Margin="8,0,0,0" MaxWidth="96" VerticalAlignment="Center" FontSize="14" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Accounts_NotSignedIn}" />
+                </StackPanel>
+              </Button>
+            <Button x:Name="SidebarMoreButton" Grid.Column="1" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="SidebarMoreButton_Click">
+              <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z M8 8h8 M8 12h8 M8 16h8" /></Canvas></Viewbox>
+            </Button>
+            <vscontrols:AnimatedPopup x:Name="SidebarMoreMenuPopup" PlacementTarget="{Binding ElementName=SidebarMoreButton}" Placement="Top" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="-12" VerticalOffset="-4">
+              <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
+                <StackPanel>
+                  <MenuItem Header="{resources:Loc Ui_Nav_Extensions}" Tag="Extensions" Style="{StaticResource TopBarMenuItemStyle}" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsAndLinuxIntegration}" Click="SidebarMoreItem_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="CubeAdd20" FontSize="16" /></MenuItem.Icon></MenuItem>
+                  <MenuItem Header="{resources:Loc Ui_Nav_Manager}" Tag="Manager" Style="{StaticResource TopBarMenuItemStyle}" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}" Click="SidebarMoreItem_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="ArrowDownload24" FontSize="16" /></MenuItem.Icon></MenuItem>
+                  <MenuItem Header="{resources:Loc Ui_Nav_Global}" Tag="Global" Style="{StaticResource TopBarMenuItemStyle}" Click="SidebarMoreItem_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="GlobeLocation20" FontSize="16" /></MenuItem.Icon></MenuItem>
+                  <MenuItem Header="{resources:Loc Common_Shortcuts}" Tag="Shortcuts" Style="{StaticResource TopBarMenuItemStyle}" Click="SidebarMoreItem_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="Apps24" FontSize="16" /></MenuItem.Icon></MenuItem>
+                  <Rectangle Height="1" Margin="10,4" Fill="{StaticResource LauncherMenuBorderBrush}" />
+                  <MenuItem Header="{resources:Loc Menu_About_Title}" Tag="About" Style="{StaticResource TopBarMenuItemStyle}" Click="SidebarMoreItem_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="QuestionCircle24" FontSize="16" /></MenuItem.Icon></MenuItem>
+                </StackPanel>
+              </Border>
+            </vscontrols:AnimatedPopup>
+          <Grid Grid.Column="2" Margin="2,0,0,0">
+            <Button x:Name="NotificationsButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Notifications_Title}" Click="NotificationsButton_Click">
+              <Grid Width="28" Height="28" ClipToBounds="False">
+                <Viewbox Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M10.268 21a2 2 0 0 0 3.464 0 M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 0.74 -1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499 -1.411 5.956 -2.738 7.326"><Path.RenderTransform><TranslateTransform Y="0.5" /></Path.RenderTransform></Path></Canvas></Viewbox>
+                <Border x:Name="NotificationsBadge" MinWidth="18" Height="18" Padding="3,0" CornerRadius="9" Background="#FFFF4D4F" BorderBrush="#FF0E0E0E" BorderThickness="1" UseLayoutRounding="True" SnapsToDevicePixels="True" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-4,0" Panel.ZIndex="2" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed" appUi:LinuxTextGuard.PreserveCompactLayout="True">
+                  <Border.RenderTransform>
+                    <ScaleTransform x:Name="NotificationsBadgeScale" ScaleX="1" ScaleY="1" />
+                  </Border.RenderTransform>
+                  <TextBlock x:Name="NotificationsBadgeText" Text="0" Foreground="White" FontSize="10" FontWeight="Bold" MinHeight="14" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+              </Grid>
+            </Button>
+          </Grid>
+            <Button x:Name="SidebarSettingsButton" Grid.Column="3" Margin="2,0,0,0" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_Settings}" AutomationProperties.Name="{resources:Loc Ui_Nav_Settings}" Click="SidebarSettingsButton_Click">
+              <ui:SymbolIcon Symbol="Settings24" FontSize="17" />
+            </Button>
+          </Grid>
+        </Border>
+        <Border Name="SidebarResizer" Grid.RowSpan="2" Width="8" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" ToolTip="{resources:Loc Ui_Main_ResizeSidebar}" MouseLeftButtonDown="SidebarResizer_MouseLeftButtonDown" MouseMove="SidebarResizer_MouseMove" MouseLeftButtonUp="SidebarResizer_MouseLeftButtonUp" />
       </Grid>
       <Grid Row="0" RowSpan="3" Column="1">
         <Grid.RowDefinitions>
@@ -943,38 +994,6 @@
               </Grid>
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
-          <StatusBarItem Grid.Column="0" Margin="0,0,4,0">
-            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-              <vscontrols:AnimatedPopup x:Name="AccountMenuPopup" PlacementTarget="{Binding ElementName=AccountButton}" Placement="Top" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="-8" VerticalOffset="4" Opened="AccountMenuPopup_Opened" Closed="AccountMenuPopup_Closed">
-                <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
-                  <StackPanel>
-                    <MenuItem x:Name="TestModeMenuItem" Header="{resources:Loc Menu_TestMode}" Style="{StaticResource TopBarMenuItemStyle}" Click="TestModeMenuItem_Click">
-                      <MenuItem.Icon><ui:SymbolIcon Symbol="Beaker24" FontSize="16" /></MenuItem.Icon>
-                    </MenuItem>
-                  </StackPanel>
-                </Border>
-              </vscontrols:AnimatedPopup>
-              <Button x:Name="AccountButton" Height="33" VerticalAlignment="Center" Margin="0,0,14,0" Padding="6,0,12,0" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
-                <StackPanel Orientation="Horizontal">
-                <Border x:Name="AccountMenuChevron" Background="Transparent" Margin="-6,-8,6,-8" Padding="8,8,4,8">
-                  <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5">
-                  <Viewbox.RenderTransform>
-                    <RotateTransform x:Name="AccountMenuChevronRotation" Angle="0" />
-                  </Viewbox.RenderTransform>
-                  <Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarArrowIcon}" Data="M6 9l6 6l6 -6" /></Canvas>
-                </Viewbox>
-                </Border>
-                  <Grid Width="24" Height="24">
-                    <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                    <Image x:Name="AccountButtonAvatar" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
-                      <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12" /></Image.Clip>
-                    </Image>
-                  </Grid>
-                  <TextBlock x:Name="AccountButtonName" Margin="8,0,0,0" MaxWidth="160" VerticalAlignment="Center" FontSize="14" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Accounts_NotSignedIn}" />
-                </StackPanel>
-              </Button>
-            </StackPanel>
-          </StatusBarItem>
           <StatusBarItem Grid.Column="2" Padding="0,0,8,0">
             <ui:SplitButton Name="InstallLaunchButton" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center"
                             Background="{DynamicResource AccentFillColorPrimaryBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
