@@ -3047,6 +3047,23 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return true;
     }
 
+    private void TitlePillButton_MouseEnter(object sender, MouseEventArgs e) => AnimateTitlePillLabel(sender, true);
+
+    private void TitlePillButton_MouseLeave(object sender, MouseEventArgs e) => AnimateTitlePillLabel(sender, false);
+
+    private void AnimateTitlePillLabel(object sender, bool open)
+    {
+        Border? label = ReferenceEquals(sender, ExtensionsTitleButton) ? ExtensionsTitleLabel : ReferenceEquals(sender, ModPacksTitleButton) ? ModPacksTitleLabel : null;
+        if (label?.Child is not FrameworkElement text)
+            return;
+        text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        CubicEase ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        ease.Freeze();
+        Duration duration = new Duration(TimeSpan.FromMilliseconds(open ? 240 : 180));
+        label.BeginAnimation(WidthProperty, new DoubleAnimation(open ? Math.Ceiling(text.DesiredSize.Width) : 0.0, duration) { EasingFunction = ease });
+        label.BeginAnimation(OpacityProperty, new DoubleAnimation(open ? 1.0 : 0.0, duration) { EasingFunction = ease });
+    }
+
     private void SidebarMoreButton_Click(object sender, RoutedEventArgs e)
     {
         if (SidebarMoreMenuPopup.IsOpen && !SidebarMoreMenuPopup.IsClosing)
