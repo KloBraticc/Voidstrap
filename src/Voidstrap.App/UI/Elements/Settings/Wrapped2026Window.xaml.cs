@@ -2845,7 +2845,16 @@ public partial class Wrapped2026Window : Window
             return;
 
         string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}";
-        Utilities.OpenWebLink(url);
+        try
+        {
+            System.Windows.Clipboard.SetText(url);
+        }
+        catch
+        {
+        }
+
+        BeginClose();
+        Frontend.ShowMessageBox("Copied to clipboard.", MessageBoxImage.Information);
     }
 
     private static Border BuildSummaryTile(string label, string value, string detail, Thickness margin)
