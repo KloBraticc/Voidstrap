@@ -11387,4 +11387,64 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade இயக்கத்தில் உள்ளது, RiShade மற்றும் ReShade Mocktail இல் ஒன்றாக இயங்க முடியாது, எனவே ReShade தவிர்க்கப்பட்டது. RiShade ஐ அணைக்கவும் அல்லது Sober ஐப் பயன்படுத்தவும்.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>உத்வேகம் மற்றும் வரவுகள்</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>கீழே உள்ள திட்டங்கள் மற்றும் நபர்கள் இல்லாமல் Voidstrap இருக்காது. அனைவருக்கும் நன்றி.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>உத்வேகம்</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>கட்டப்பட்டது</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>தளங்கள் மற்றும் அம்சங்கள்</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>தலைப்புப் பட்டி மற்றும் பல UI கூறுகள், மோட் ஜெனரேட்டர், விர்ச்சுவல் டிஸ்ப்ளே மற்றும் எங்கள் தனிப்பயன் கர்சர் அம்சங்கள் சிலவற்றிற்கான உத்வேகம்.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>பல அம்சங்கள் மற்றும் யோசனைகளுக்கான உத்வேகம் மற்றும் கப்பல்துறை மேலடுக்கை உருவாக்கியவர்.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android பயன்பாட்டிற்கான உத்வேகம், காரணம் Android தழுவல்கள்.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>சாளரக் கட்டுப்பாட்டிற்கான உத்வேகம், Roblox சாளரத்தை நகர்த்துவதற்கும், அளவை மாற்றுவதற்கும், மறுபெயரிடுவதற்கும் மற்றும் மங்குவதற்கும் கேம்களை அனுமதிக்கிறது.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>மூலம் Polyfrost, மேலாளர் பக்கத்திற்கான உத்வேகம்.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>தலைப்புப் பட்டி UIக்கான உத்வேகம்.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit மற்றும் ரெக்கார்டர் யோசனைக்கான உத்வேகம்.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>திட்டம் Voidstrap ஒரு முட்கரண்டி, முதலில் pizzaboxer வெளியிடப்பட்டது.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt மூலம், யாருடைய உரிமம் பாதுகாக்கப்படுகிறது.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco மூலம், ஒவ்வொரு Voidstrap சாளரத்தின் பின்னும் உள்ள UI நூலகம், எங்கள் சொந்த ஃபோர்க் மூலம் பயன்படுத்தப்படுகிறது.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire மூலம், ஷேடர் இயக்க நேரம் RiShade இயங்குகிறது.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>மாதிரி RiDepth இருந்து நன்றாக டியூன் செய்யப்பட்டுள்ளது.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>அதன் ஆட் ஆன் பவர்ஸ் NVIDIA DLSS இல் RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ மூலம், இது Roblox மற்றும் Roblox Studio Linux இல் இயங்குகிறது.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>மூலம் ful1e5, தனிப்பயன் கர்சர்களுக்குப் பயன்படுத்தப்பட்டது.</value>
+  </data>
 </root>

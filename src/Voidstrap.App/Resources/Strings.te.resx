@@ -11387,4 +11387,64 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ఆన్‌లో ఉంది, RiShade మరియు ReShade Mocktail లో కలిసి నడవలేవు, కాబట్టి ReShade దాటవేయబడింది. RiShade ఆఫ్ చేయండి లేదా Sober ఉపయోగించండి.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ప్రేరణ మరియు క్రెడిట్స్</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>దిగువన ఉన్న ప్రాజెక్ట్‌లు మరియు వ్యక్తులు లేకుండా Voidstrap ఉనికిలో ఉండదు. అందరికీ ధన్యవాదాలు.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ప్రేరణ</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>నిర్మించబడింది</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>ప్లాట్‌ఫారమ్‌లు మరియు లక్షణాలు</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>టైటిల్ బార్ మరియు అనేక UI ఎలిమెంట్స్, మోడ్ జనరేటర్, వర్చువల్ డిస్‌ప్లే మరియు మా అనుకూల కర్సర్ ఫీచర్‌లలో కొన్నింటికి ప్రేరణ.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>అనేక ఫీచర్లు మరియు ఆలోచనలకు ప్రేరణ మరియు డాక్ ఓవర్‌లే సృష్టికర్త.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ఆపాదించబడిన Android అనుసరణలతో Android యాప్‌కు ప్రేరణ.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>విండో నియంత్రణకు ప్రేరణ, Roblox విండోను తరలించడానికి, పరిమాణాన్ని మార్చడానికి, రీటైటిల్ చేయడానికి మరియు ఫేడ్ చేయడానికి ఆటలను అనుమతిస్తుంది.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost ద్వారా, మేనేజర్ పేజీకి ప్రేరణ.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>టైటిల్ బార్ UI కోసం ప్రేరణ.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit మరియు రికార్డర్ యొక్క ఆలోచనకు ప్రేరణ.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>ప్రాజెక్ట్ Voidstrap ఒక ఫోర్క్, వాస్తవానికి pizzaboxer ద్వారా విడుదల చేయబడింది.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt ద్వారా, దీని లైసెన్స్ భద్రపరచబడింది.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco ద్వారా, ప్రతి Voidstrap విండో వెనుక ఉన్న UI లైబ్రరీ, మా స్వంత ఫోర్క్ ద్వారా ఉపయోగించబడుతుంది.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire నాటికి, షేడర్ రన్‌టైమ్ RiShade నడుస్తుంది.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>మోడల్ RiDepth నుండి చక్కగా ట్యూన్ చేయబడింది.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>దీని యాడ్ ఆన్ పవర్స్ NVIDIA DLSS RiShadeలో.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ ద్వారా, ఇది Roblox మరియు Roblox Studio Linuxలో నడుస్తుంది.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 ద్వారా, అనుకూల కర్సర్‌ల కోసం ఉపయోగించబడుతుంది.</value>
+  </data>
 </root>

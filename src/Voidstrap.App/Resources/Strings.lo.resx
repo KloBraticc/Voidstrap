@@ -11388,4 +11388,64 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ເປີດຢູ່ ແລະ RiShade ກັບ ReShade ບໍ່ສາມາດແລ່ນນຳກັນໃນ Mocktail ຈຶ່ງຂ້າມ ReShade. ປິດ RiShade ຫຼືໃຊ້ Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ແຮງບັນດານໃຈ ແລະສິນເຊື່ອ</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ຈະບໍ່ມີຢູ່ໂດຍບໍ່ມີໂຄງການແລະຄົນຂ້າງລຸ່ມນີ້. ຂອບໃຈທຸກທ່ານ.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ແຮງບັນດານໃຈ</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>ສ້າງຂຶ້ນໃນ</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>ເວທີແລະຄຸນສົມບັດ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ແຮງບັນດານໃຈສໍາລັບແຖບຫົວຂໍ້ແລະອົງປະກອບ UI ຫຼາຍຢ່າງ, ເຄື່ອງກໍາເນີດ mod, ການສະແດງ virtual, ແລະບາງລັກສະນະຂອງຕົວກະພິບທີ່ກໍາຫນົດເອງຂອງພວກເຮົາ.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>ການດົນໃຈສໍາລັບລັກສະນະແລະແນວຄວາມຄິດຫຼາຍ, ແລະຜູ້ສ້າງຂອງ dock overlay.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ແຮງບັນດານໃຈສຳລັບແອັບ Android, ດ້ວຍການປັບຕົວເປັນ Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ການດົນໃຈສໍາລັບການຄວບຄຸມປ່ອງຢ້ຽມ, ປ່ອຍໃຫ້ເກມຍ້າຍ, ປັບຂະຫນາດ, retitle ແລະມະລາຍຫາຍໄປປ່ອງຢ້ຽມ Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>ໂດຍ Polyfrost, ການດົນໃຈສໍາລັບຫນ້າຜູ້ຈັດການ.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ແຮງບັນດານໃຈສໍາລັບແຖບຫົວຂໍ້ UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>ການດົນໃຈສໍາລັບແນວຄວາມຄິດຂອງ Void Edit ແລະຜູ້ບັນທຶກ.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>ໂຄງການ Voidstrap ແມ່ນສ້ອມຂອງ, ປ່ອຍອອກມາເມື່ອໃນເບື້ອງຕົ້ນໂດຍ pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>ໂດຍ returnrqt, ໃບອະນຸຍາດຂອງມັນຖືກເກັບຮັກສາໄວ້.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>ໂດຍ lepoco, ຫ້ອງສະໝຸດ UI ຢູ່ເບື້ອງຫຼັງທຸກໆ Voidstrap ປ່ອງຢ້ຽມ, ໃຊ້ຜ່ານທາງສ້ອມຂອງພວກເຮົາເອງ.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>ໂດຍ crosire, shader runtime RiShade ແລ່ນ.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>ຮູບແບບ RiDepth ໄດ້ຖືກປັບດີຈາກ.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>ມັນເພີ່ມພະລັງງານ NVIDIA DLSS ໃນ RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>ໂດຍ VinegarHQ, ເຊິ່ງດໍາເນີນການ Roblox ແລະ Roblox Studio ສຸດ Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ໂດຍ ful1e5, ໃຊ້ສຳລັບເຄີເຊີແບບກຳນົດເອງ.</value>
+  </data>
 </root>

@@ -11389,4 +11389,64 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade yoqilgan, RiShade va ReShade esa Mocktail'da birga ishlay olmaydi, shuning uchun ReShade o'tkazib yuboriladi. RiShade'ni o'chiring yoki Sober'dan foydalaning.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ilhom va kreditlar</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap quyidagi loyihalar va odamlarsiz mavjud bo'lmaydi. Barchangizga rahmat.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ilhom</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>O'rnatilgan</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformalar va xususiyatlar</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Sarlavha satri va ko'plab UI elementlari, mod generatori, virtual displey va ba'zi maxsus kursor xususiyatlarimiz uchun ilhom.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ko'p xususiyatlar va g'oyalar uchun ilhom va dock qoplamasining yaratuvchisi.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android moslashuvlari bilan Android ilovasi uchun ilhom.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Oynani boshqarish uchun ilhom, oʻyinlarni harakatga keltirish, oʻlchamini oʻzgartirish, Roblox oynasini oʻzgartirish va oʻchirish imkonini beradi.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost tomonidan, Menejer sahifasi uchun ilhom.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Sarlavha paneli UI uchun ilhom.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit gʻoyasi uchun ilhom va Yozuvchi.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap loyihasi dastlab pizzaboxer tomonidan chiqarilgan vilkadir.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Litsenziyasi saqlanib qolgan returnrqt tomonidan.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco tomonidan, har bir Voidstrap oyna orqasidagi UI kutubxonasi oʻz vilkamiz orqali ishlatiladi.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire tomonidan shaderning ishlash vaqti RiShade ishlaydi.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth dan yaxshi sozlangan.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Uning qo'shimcha kuchlari NVIDIA DLSS RiShade da.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Linux da Roblox va Roblox Studio ishlayotgan VinegarHQ tomonidan.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 tomonidan, maxsus kursorlar uchun ishlatiladi.</value>
+  </data>
 </root>

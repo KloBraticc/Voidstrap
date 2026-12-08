@@ -11387,4 +11387,64 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ئوچۇق، RiShade بىلەن ReShade Mocktail دا بىللە ئىشلىيەلمەيدۇ، شۇڭا ReShade ئاتلاپ ئۆتۈلدى. RiShade نى ئېتىڭ ياكى Sober نى ئىشلىتىڭ.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ئىلھام ۋە ئىشەنچ</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap تۆۋەندىكى تۈرلەر ۋە كىشىلەر بولمىسا بولمايدۇ. ھەممىڭلارغا رەھمەت.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ئىلھام</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>ئۈستىگە قۇرۇلدى</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>سۇپا ۋە ئىقتىدارلار</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>تېما بالدىقى ۋە نۇرغۇن UI ئېلېمېنتلىرىنىڭ ئىلھامى ، مودېل گېنېراتورى ، مەۋھۇم ئېكران ۋە بىزنىڭ بىر قىسىم خاس نۇر بەلگە ئىقتىدارلىرى.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>نۇرغۇن ئىقتىدار ۋە ئىدىيىلەرنىڭ ئىلھامى ، شۇنداقلا پورتنى ياراتقۇچى.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android ئەپنىڭ ئىلھامى ، Android ماسلاشتۇرۇلغان.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>كۆزنەكنى كونترول قىلىشنىڭ ئىلھامى ، ئويۇنلارنى ھەرىكەتلەندۈرۈش ، چوڭ-كىچىكلىكىنى ئۆزگەرتىش ، ئۆزگەرتىش ۋە Roblox كۆزنەكنى سۇسلاشتۇرۇش.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost ئارقىلىق ، باشقۇرغۇچى بېتىنىڭ ئىلھامى.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>تېما بالدىقى UI نىڭ ئىلھامى.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit ۋە خاتىرىلىگۈچى ئىدىيىسىنىڭ ئىلھامى.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>بۇ تۈر Voidstrap بىر چاتقال بولۇپ ، ئەسلىدە pizzaboxer تەرىپىدىن تارقىتىلغان.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>كىنىشكىسى ساقلانغان returnrqt ئارقىلىق.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco ئارقىلىق ، ھەر بىر Voidstrap كۆزنەكنىڭ كەينىدىكى UI كۇتۇپخانىسى ، ئۆزىمىزنىڭ چاتقۇچ ئارقىلىق ئىشلىتىلىدۇ.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire ئارقىلىق ، سايە ئىجرا قىلىش ۋاقتى RiShade ئىجرا بولىدۇ.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>مودېل RiDepth ياخشى تەڭشەلدى.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>ئۇنىڭ RiShade دىكى NVIDIA DLSS غا كۈچ قوشۇشى.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ ئارقىلىق ، Roblox ۋە Roblox Studio Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 ئارقىلىق ، خاس نۇر بەلگە ئىشلىتىلگەن.</value>
+  </data>
 </root>

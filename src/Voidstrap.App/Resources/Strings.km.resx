@@ -11388,4 +11388,64 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade កំពុងបើក ហើយ RiShade និង ReShade មិនអាចដំណើរការជាមួយគ្នាក្នុង Mocktail ទេ ដូច្នេះ ReShade ត្រូវបានរំលង។ បិទ RiShade ឬប្រើ Sober។</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ការលើកទឹកចិត្ត និងក្រេឌីត</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap នឹងមិនមានទេបើគ្មានគម្រោង និងមនុស្សខាងក្រោម។ អរគុណអ្នកទាំងអស់គ្នា។</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ការបំផុសគំនិត</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>បានសាងសង់នៅលើ</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>វេទិកានិងលក្ខណៈពិសេស</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់របារចំណងជើង និងធាតុ UI ជាច្រើន ម៉ាស៊ីនភ្លើង mod ការបង្ហាញនិម្មិត និងលក្ខណៈពិសេសមួយចំនួននៃទស្សន៍ទ្រនិចផ្ទាល់ខ្លួនរបស់យើង។</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់លក្ខណៈពិសេស និងគំនិតជាច្រើន និងអ្នកបង្កើតការជាន់លើចត។</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់កម្មវិធី Android ជាមួយនឹងការសម្របសម្រួល Android ។</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់ការគ្រប់គ្រងបង្អួច អនុញ្ញាតឱ្យហ្គេមផ្លាស់ទី ផ្លាស់ប្តូរទំហំ ចំណងជើងឡើងវិញ និងបន្ថយបង្អួច Roblox ។</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>ដោយ Polyfrost ការបំផុសគំនិតសម្រាប់ទំព័រអ្នកគ្រប់គ្រង។</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់របារចំណងជើង UI ។</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>ការបំផុសគំនិតសម្រាប់គំនិតនៃ Void Edit និងអ្នកកត់ត្រា។</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>គម្រោង Voidstrap គឺជាផ្លូវបំបែកមួយ ដែលចេញដំបូងដោយ pizzaboxer ។</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>ដោយ returnrqt អាជ្ញាប័ណ្ណរបស់វាត្រូវបានរក្សា។</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>ដោយ lepoco បណ្ណាល័យ UI នៅពីក្រោយរាល់ Voidstrap បង្អួចដែលប្រើតាមរយៈសមរបស់យើងផ្ទាល់។</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>ដោយ crosire ពេលវេលាដំណើរការ shader RiShade ដំណើរការ។</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>ម៉ូដែល RiDepth ត្រូវបានកែសម្រួលយ៉ាងល្អពី។</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>វាបន្ថែមលើថាមពល NVIDIA DLSS នៅក្នុង RiShade ។</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>ដោយ VinegarHQ ដែលដំណើរការ Roblox និង Roblox Studio នៅលើ Linux ។</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ដោយ ful1e5 ប្រើសម្រាប់ទស្សន៍ទ្រនិចផ្ទាល់ខ្លួន។</value>
+  </data>
 </root>

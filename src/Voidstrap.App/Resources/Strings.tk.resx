@@ -11387,4 +11387,64 @@ RiShade açylsynmy?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade açyk, RiShade bilen ReShade Mocktail-de bile işläp bilmeýär, şonuň üçin ReShade geçilýär. RiShade-i öçüriň ýa-da Sober ulanyň.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ylham we karzlar</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap aşakdaky taslamalar we adamlar bolmasa bolmazdy. Hemmäňize sag boluň.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ylham</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Gurlan</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformalar we aýratynlyklar</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Adyň çyzgysy we köp UI elementleri, mod generatory, wirtual displeý we käbir kursor aýratynlyklarymyz üçin ylham.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Köp aýratynlyklar we pikirler üçin ylham, dokuň üstüni örtýän.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android uýgunlaşmalary bilen Android programmasy üçin ylham.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Roblox penjiräni dolandyrmak, oýunlary herekete getirmek, ölçegini üýtgetmek, üýtgetmek we öçürmek üçin ylham.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost bilen, Dolandyryjy sahypasy üçin ylham.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>UI sözbaşy üçin ylham.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit we Diktofon ideýasynyň ylhamy.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Taslama Voidstrap ilkibaşda pizzaboxer tarapyndan çykarylan çatryk.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Ygtyýarnamasy saklanan returnrqt tarapyndan.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco bilen, öz çeňňegimiz arkaly ulanylýan her Voidstrap penjiräniň aňyrsynda UI kitaphanasy.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire bilen, kölegäniň iş wagty RiShade işleýär.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth gowy düzüldi.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>RiShade -de NVIDIA DLSS güýç goşýar.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Linux-da Roblox we Roblox studiýasyny işleýän VinegarHQ tarapyndan.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Customörite kursorlar üçin ulanylýan ful1e5.</value>
+  </data>
 </root>

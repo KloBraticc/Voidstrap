@@ -11387,4 +11387,64 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade איז אָן, און RiShade און ReShade קענען נישט לויפֿן צוזאַמען אין Mocktail, דערפֿאַר ווערט ReShade איבערגעשפּרונגען. לעש אויס RiShade אָדער נוץ Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ינספּיראַציע און קרעדיץ</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap וואָלט נישט עקסיסטירן אָן די פּראַדזשעקס און מענטשן אונטן. דאנק איר אַלע.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ינספּיראַציע</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>געבויט אויף</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>פּלאַטפאָרמס און פֿעיִקייטן</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר די טיטל באַר און פילע וי עלעמענטן, די מאָד גענעראַטאָר, די ווירטואַל אַרויסווייַזן און עטלעכע פון אונדזער מנהג לויפֿער פֿעיִקייטן.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר פילע פֿעיִקייטן און יידיאַז, און דער באשעפער פון די דאָק אָוווערליי.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר די Android אַפּ, מיט אַטריביאַטאַד Android אַדאַפּטיישאַנז.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר פֿענצטער קאָנטראָל, לאָזן שפּילערייַ מאַך, רעסיזע, רעטיטל און וועלקן די Roblox פֿענצטער.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>דורך Polyfrost, די ינספּיראַציע פֿאַר די מאַנאַגער בלאַט.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר די טיטל באַר UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>די ינספּיראַציע פֿאַר די געדאַנק פון Void Edit און די רעקאָרדער.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>די פּרויעקט Voidstrap איז אַ גאָפּל פון, ערידזשנאַלי באפרייט דורך pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>דורך returnrqt, וועמענס דערלויבעניש איז אפגעהיט.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>דורך lepoco, די וי ביבליאָטעק הינטער יעדער Voidstrap פֿענצטער, געוויינט דורך אונדזער אייגענע גאָפּל.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>דורך crosire, די שאַדער רונטימע RiShade לויפט.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>דער מאָדעל RiDepth איז פיין טונד פֿון.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>זיין לייגן אויף כוחות NVIDIA DLSS אין RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>דורך VinegarHQ, וואָס לויפן Roblox און Roblox Studio אויף Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>דורך ful1e5, געוויינט פֿאַר מנהג קורסאָרס.</value>
+  </data>
 </root>

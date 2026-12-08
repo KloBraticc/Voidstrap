@@ -11388,4 +11388,64 @@ Zapnúť RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade je zapnutý a RiShade s ReShade nemôžu v Mocktaile bežať spolu, preto sa ReShade vynecháva. Vypnite RiShade alebo použite Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inšpirácia a kredity</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap by neexistovalo bez nižšie uvedených projektov a ľudí. dakujem vsetkym.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inšpirácia</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Postavený na</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformy a funkcie</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inšpirácia pre titulný riadok a mnoho prvkov používateľského rozhrania, generátor modov, virtuálny displej a niektoré z našich vlastných funkcií kurzora.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Inšpirácia pre mnohé funkcie a nápady a tvorca prekrytia doku.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inšpirácia pre aplikáciu Android s priradenými úpravami Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Inšpirácia pre ovládanie okien, umožnenie pohybu hier, zmenu veľkosti, premenovanie a vyblednutie okna Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Autor: Polyfrost, inšpirácia pre stránku manažéra.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inšpirácia pre používateľské rozhranie záhlavia.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inšpirácia pre myšlienku Void Edit a rekordéra.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekt Voidstrap je fork, pôvodne vydaný pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Autor returnrqt, ktorého licencia je zachovaná.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Od lepoco, knižnica používateľského rozhrania za každým oknom Voidstrap, používaná prostredníctvom našej vlastnej vidlice.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Do crosire sa spustí runtime shadera RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth je jemne vyladený.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Jeho súčet mocnin NVIDIA DLSS v RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Od VinegarHQ, ktoré bežia Roblox a Roblox Studio na Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Podľa ful1e5, používa sa pre vlastné kurzory.</value>
+  </data>
 </root>

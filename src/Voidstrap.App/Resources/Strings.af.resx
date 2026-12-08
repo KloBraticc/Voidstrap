@@ -11387,4 +11387,64 @@ Aktiveer RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade is aan, en RiShade en ReShade kan nie saam in Mocktail loop nie, so ReShade word oorgeslaan. Skakel RiShade af of gebruik Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirasie en krediete</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap sou nie bestaan sonder die projekte en mense hieronder nie. Dankie almal.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspirasie</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Gebou op</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforms en kenmerke</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Die inspirasie vir die titelbalk en baie UI-elemente, die mod-generator, die virtuele vertoning en sommige van ons pasgemaakte wyserkenmerke.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Die inspirasie vir baie kenmerke en idees, en die skepper van die beskuldigdebank.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Die inspirasie vir die Android-toepassing, met toegeskryfde Android aanpassings.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Die inspirasie vir vensterbeheer, om speletjies te laat beweeg, die grootte te verander, die Roblox-venster te herbenoem en te vervaag.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Deur Polyfrost, die inspirasie vir die Bestuurder-bladsy.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Die inspirasie vir die titelbalk-UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Die inspirasie vir die idee van Void Edit en die Blokfluit.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Die projek Voidstrap is 'n vurk van, oorspronklik vrygestel deur pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Deur returnrqt, wie se lisensie behoue bly.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Teen lepoco, die UI-biblioteek agter elke Voidstrap venster, wat deur ons eie vurk gebruik word.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Teen crosire loop die shader-looptyd RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Die model RiDepth is fyn ingestel vanaf.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Sy byvoegingskragte NVIDIA DLSS in RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Deur VinegarHQ, wat Roblox en Roblox Studio op Linux loop.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Deur ful1e5, gebruik vir pasgemaakte wysers.</value>
+  </data>
 </root>

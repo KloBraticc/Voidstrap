@@ -11388,4 +11388,64 @@ Gufungura RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade irafunguye, kandi RiShade na ReShade ntibishobora gukorera hamwe muri Mocktail, bityo ReShade irasimbukwa. Zimya RiShade cyangwa ukoreshe Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Guhumeka no gutanga inguzanyo</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ntibyari kubaho hatabayeho imishinga nabantu hepfo. Murakoze mwese.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Guhumeka</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Yubatswe</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Amahuriro n'ibiranga</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Guhishurirwa kumutwe wumurongo nibintu byinshi UI, generator ya moderi, kwerekana ibintu, hamwe na bimwe mubiranga indanga biranga.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Guhumeka kubintu byinshi nibitekerezo, hamwe nuwashizeho dock hejuru.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Guhishurirwa kuri porogaramu Android, hamwe no guhuza n'imiterere Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Guhumeka kugenzura idirishya, kureka imikino ikagenda, guhindura, guhindura no kuzimya idirishya Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Na Polyfrost, guhumeka kurupapuro rwumuyobozi.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Guhumeka kumutwe UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Guhishurirwa igitekerezo cya Void Edit na Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Umushinga Voidstrap ni agace ka, karekuwe na pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Na returnrqt, uruhushya rwabitswe.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Na lepoco, isomero rya UI inyuma ya buri idirishya Voidstrap, rikoreshwa binyuze mumashanyarazi yacu.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Kuri crosire, shader ikora RiShade iriruka.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Icyitegererezo RiDepth cyateguwe neza kuva.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ongeraho kububasha NVIDIA DLSS muri RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Na VinegarHQ, ikoresha Roblox na Roblox Studio kuri Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Na ful1e5, ikoreshwa kubiranga indanga.</value>
+  </data>
 </root>

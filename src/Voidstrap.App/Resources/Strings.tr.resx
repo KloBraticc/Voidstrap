@@ -11697,4 +11697,64 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade açık ve RiShade ile ReShade Mocktail'de birlikte çalışamaz, bu yüzden ReShade atlanıyor. RiShade'i kapatın veya Sober kullanın.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>İlham ve kredi</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Aşağıdaki projeler ve kişiler olmasaydı Voidstrap var olamazdı. Hepinize teşekkür ederim.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Esin</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Üzerine inşa edildi</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformlar ve özellikler</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Başlık çubuğu ve birçok kullanıcı arayüzü öğesi, mod oluşturucu, sanal ekran ve bazı özel imleç özelliklerimiz için ilham kaynağı.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Pek çok özellik ve fikir için ilham kaynağı ve dock katmanının yaratıcısı.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Atfedilen Android uyarlamalarla birlikte Android uygulaması için ilham kaynağı.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Oyunların Roblox penceresini hareket ettirmesine, yeniden boyutlandırmasına, yeniden adlandırmasına ve karartmasına izin veren pencere kontrolü için ilham.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost tarafından, Yönetici sayfası için ilham kaynağı.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Başlık çubuğu kullanıcı arayüzü için ilham kaynağı.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit ve Kaydedici fikrinin ilham kaynağı.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap projesi, orijinal olarak pizzaboxer tarafından yayımlanan bir çataldır.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Lisansı korunan returnrqt tarafından.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco tarafından, her Voidstrap penceresinin arkasındaki kullanıcı arayüzü kütüphanesi, kendi çatalımız aracılığıyla kullanılır.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire ile gölgelendirici çalışma zamanı RiShade çalışır.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>RiDepth modeline ince ayar yapılmıştır.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Eklentisi, RiShade içindeki NVIDIA DLSS güçlerine sahiptir.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ ile, Roblox ve Roblox Studio'i Linux üzerinde çalıştırır.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 ile, özel imleçler için kullanılır.</value>
+  </data>
 </root>

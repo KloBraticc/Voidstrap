@@ -11388,4 +11388,64 @@ Aktivere RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade er på, og RiShade og ReShade kan ikke kjøre sammen i Mocktail, så ReShade hoppes over. Slå av RiShade eller bruk Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirasjon og kreditter</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ville ikke eksistert uten prosjektene og menneskene nedenfor. Takk alle sammen.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspirasjon</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Bygget på</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Plattformer og funksjoner</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inspirasjonen til tittellinjen og mange brukergrensesnittelementer, modgeneratoren, den virtuelle skjermen og noen av våre tilpassede markørfunksjoner.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Inspirasjonen til mange funksjoner og ideer, og skaperen av dokkeoverlegget.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inspirasjonen til Android-appen, med tilskrevet Android tilpasninger.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Inspirasjonen til vinduskontroll, la spill flytte, endre størrelse, gi navn til og tone Roblox-vinduet.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Av Polyfrost, inspirasjonen til Manager-siden.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inspirasjonen til tittellinjens brukergrensesnitt.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inspirasjonen til ideen om Void Edit og opptakeren.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Prosjektet Voidstrap er en gaffel av, opprinnelig utgitt av pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Av returnrqt, hvis lisens er bevart.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Ved lepoco, brukergrensesnittbiblioteket bak hvert Voidstrap-vindu, brukt gjennom vår egen gaffel.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ved crosire kjører skyggeleggings-kjøretiden RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Modellen RiDepth er finjustert fra.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Dens tilleggskrefter NVIDIA DLSS i RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Ved VinegarHQ, som kjører Roblox og Roblox Studio på Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Av ful1e5, brukt for tilpassede markører.</value>
+  </data>
 </root>

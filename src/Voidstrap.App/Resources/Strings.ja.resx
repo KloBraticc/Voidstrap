@@ -11698,4 +11698,64 @@ RiShade を有効にしますか?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade が有効で、Mocktail では RiShade と ReShade を同時に使えないため、ReShade はスキップされます。RiShade をオフにするか Sober を使ってください。</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>インスピレーションと功績</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap は以下のプロジェクトと人々なしでは存在しません。皆さん、ありがとうございました。</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>インスピレーション</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>上に構築</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>プラットフォームと機能</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>タイトル バーと多くの UI 要素、MOD ジェネレーター、仮想ディスプレイ、およびいくつかのカスタム カーソル機能のインスピレーションです。</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>多くの機能やアイデアのインスピレーション、ドック オーバーレイの作成者。</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android の適応を伴う Android アプリのインスピレーション。</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ウィンドウ コントロールのインスピレーション。ゲームで Roblox ウィンドウの移動、サイズ変更、タイトル変更、フェードを可能にします。</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost による、マネージャー ページのインスピレーション。</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>タイトル バー UI のインスピレーション。</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit と Recorder のアイデアのインスピレーション。</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>プロジェクト Voidstrap は、もともと pizzaboxer によってリリースされたもののフォークです。</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt によるもので、ライセンスは保持されています。</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco によって、すべての Voidstrap ウィンドウの背後にある UI ライブラリが独自のフォークを通じて使用されます。</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire までに、シェーダー ランタイム RiShade が実行されます。</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>モデルRiDepthから微調整されています。</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>RiShade の追加パワー NVIDIA DLSS。</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Linux で Roblox と Roblox Studio を実行する VinegarHQ による。</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 により、カスタム カーソルに使用されます。</value>
+  </data>
 </root>

@@ -379,5 +379,95 @@
         </UniformGrid>
       </StackPanel>
     </ui:Card>
+    <ui:Card Margin="0,10,0,0" Padding="16,12">
+      <StackPanel>
+        <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_About_Credits_Title}" />
+        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Ui_About_Credits_Intro}" />
+        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_Inspiration}" />
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Froststrap"><Run Text="Froststrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Froststrap}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/fishstrap/fishstrap"><Run Text="Fishstrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Fishstrap}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/FrosSky/Chevstrap"><Run Text="Chevstrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Chevstrap}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/DawndreamerStudios/funkstrap"><Run Text="Funkstrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Funkstrap}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Polyfrost/OneLauncher"><Run Text="OneClient" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_OneClient}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/imputnet/helium"><Run Text="Helium" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Helium}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/UltimatePlayer97"><Run Text="squiredot" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Squiredot}" />
+        </TextBlock>
+        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_BuiltOn}" />
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/selvoxel/corestrap"><Run Text="Corestrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Corestrap}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/fishstrap/fishstrap"><Run Text="Fishstrap" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_FishstrapBase}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/lepoco/wpfui"><Run Text="WPF UI" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_WpfUi}" />
+        </TextBlock>
+        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="RiShade" />
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/crosire/reshade"><Run Text="ReShade" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_ReShade}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/DepthAnything/Depth-Anything-V2"><Run Text="Depth Anything V2" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_DepthAnything}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/clshortfuse/renodx"><Run Text="RenoDX" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_RenoDX}" />
+        </TextBlock>
+        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_Platforms}" />
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://sober.vinegarhq.org"><Run Text="Sober" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Sober}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/vinegarhq/vinegar"><Run Text="Vinegar" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Sober}" />
+        </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/ful1e5/Bibata_Cursor"><Run Text="Bibata Cursor" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Bibata}" />
+        </TextBlock>
+      </StackPanel>
+    </ui:Card>
   </StackPanel>
 </ui:UiPage>

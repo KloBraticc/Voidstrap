@@ -11388,4 +11388,64 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade מופעל, ו-RiShade ו-ReShade לא יכולים לפעול יחד ב-Mocktail, לכן ReShade מדולג. כבה את RiShade או השתמש ב-Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>השראה וקרדיטים</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap would not exist without the projects and people below. תודה לכולכם.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>הַשׁרָאָה</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>בנוי על</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>פלטפורמות ותכונות</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ההשראה לשורת הכותרת ורכיבי ממשק משתמש רבים, מחולל המוד, התצוגה הוירטואלית וחלק מתכונות הסמן המותאמות אישית שלנו.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>ההשראה למאפיינים ורעיונות רבים, והיוצר של שכבת הרציף.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ההשראה לאפליקציית Android עם התאמות Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ההשראה לשליטה בחלון, מתן אפשרות למשחקים לזוז, לשנות את הגודל, לשנות את הכותרת ולדעוך את החלון Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>מאת Polyfrost, ההשראה לדף המנהל.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ההשראה לממשק המשתמש של שורת הכותרת.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>ההשראה לרעיון של Void Edit והרשמקול.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>הפרויקט Voidstrap הוא מזלג של, שוחרר במקור על ידי pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>על ידי returnrqt, אשר רישיונו נשמר.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>עד lepoco, ספריית ממשק המשתמש מאחורי כל Voidstrap חלון, בשימוש דרך המזלג שלנו.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>עד crosire, זמן הריצה של הצללה RiShade פועל.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>הדגם RiDepth מכוון היטב.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>תוספת הסמכויות שלו NVIDIA DLSS ב-RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>על ידי VinegarHQ, אשר פועלים Roblox ו-Roblox Studio ב-Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>מאת ful1e5, משמש עבור סמנים מותאמים אישית.</value>
+  </data>
 </root>

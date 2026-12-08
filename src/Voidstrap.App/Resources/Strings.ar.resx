@@ -11697,4 +11697,64 @@
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade مفعّل، ولا يمكن تشغيل RiShade وReShade معًا في Mocktail، لذا تم تخطي ReShade. أوقف RiShade أو استخدم Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>الإلهام والاعتمادات</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap لن يكون موجودًا بدون المشاريع والأشخاص أدناه. شكرا لكم جميعا.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>إلهام</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>بنيت على</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>المنصات والميزات</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>الإلهام لشريط العنوان والعديد من عناصر واجهة المستخدم، ومولد التعديل، والعرض الافتراضي، وبعض ميزات المؤشر المخصصة لدينا.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>مصدر الإلهام للعديد من الميزات والأفكار ومنشئ تراكب الرصيف.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>الإلهام لتطبيق Android، مع التعديلات المنسوبة Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>مصدر الإلهام للتحكم في النافذة، والسماح للألعاب بالتحرك، وتغيير حجمها، وإعادة تسميتها، وتلاشي نافذة Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>بواسطة Polyfrost إلهام صفحة المدير.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>الإلهام لواجهة مستخدم شريط العنوان.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>الإلهام لفكرة Void Edit والمسجل.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>المشروع Voidstrap هو عبارة عن شوكة، تم إصداره في الأصل بواسطة pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>بواسطة returnrqt، ورخصته محفوظة.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>بواسطة lepoco، مكتبة واجهة المستخدم الموجودة خلف كل نافذة Voidstrap، والتي يتم استخدامها من خلال مفترقنا الخاص.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>بواسطة crosire، يتم تشغيل وقت تشغيل التظليل RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>النموذج RiDepth منضبط جيدًا.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>إضافتها على الصلاحيات NVIDIA DLSS في RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>بواسطة VinegarHQ، والتي تجري Roblox وRoblox Studio على Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>بواسطة ful1e5، يستخدم للمؤشرات المخصصة.</value>
+  </data>
 </root>

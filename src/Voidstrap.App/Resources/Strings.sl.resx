@@ -11388,4 +11388,64 @@ Omogočim RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade je vklopljen, RiShade in ReShade pa v Mocktailu ne moreta delovati skupaj, zato je ReShade izpuščen. Izklopite RiShade ali uporabite Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Navdih in zasluge</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ne bi obstajal brez projektov in ljudi spodaj. hvala vsem</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Navdih</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Zgrajeno na</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforme in funkcije</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Navdih za naslovno vrstico in številne elemente uporabniškega vmesnika, generator modifikacije, virtualni zaslon in nekatere naše funkcije kazalca po meri.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Navdih za številne funkcije in zamisli ter ustvarjalec prekrivne postaje.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Navdih za Android aplikacijo s pripisanimi Android prilagoditvami.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Navdih za nadzor oken, ki omogoča igram premikanje, spreminjanje velikosti, preimenovanje in bledenje okna Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Avtor Polyfrost, navdih za stran Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Navdih za uporabniški vmesnik naslovne vrstice.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Navdih za idejo Void Edit in snemalnik.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekt Voidstrap je fork projekta, ki ga je prvotno izdal pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Avtor returnrqt, katerega licenca je ohranjena.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Z lepoco, knjižnico uporabniškega vmesnika za vsakim oknom Voidstrap, ki se uporablja prek našega lastnega forka.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Do crosire se zažene izvajalno okolje senčila RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth je natančno nastavljen iz.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Njegov dodatek k moči NVIDIA DLSS v RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Avtor VinegarHQ, ki poteka Roblox in Roblox Studio dne Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Z ful1e5, ki se uporablja za kazalce po meri.</value>
+  </data>
 </root>

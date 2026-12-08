@@ -11388,4 +11388,64 @@ RiShade aktivéieren?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ass un, a RiShade an ReShade kënnen net zesummen a Mocktail lafen, dofir gëtt ReShade iwwersprongen. Schalt RiShade aus oder benotzt Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiratioun a Kreditter</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap would not exist without the projects and people below. Merci iech all.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspiratioun</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Opgebaut</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Plattformen a Funktiounen</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>D'Inspiratioun fir d'Titelbar a vill UI Elementer, de Mod Generator, de virtuelle Display, an e puer vun eise personaliséierte Cursor Features.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>D'Inspiratioun fir vill Features an Iddien, an den Ersteller vum Dock-Iwwerlagerung.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>D'Inspiratioun fir d'App Android mat zougeschriwwenen Android Adaptatiounen.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>D'Inspiratioun fir d'Fënsterkontrolle, d'Spiller ze bewegen, d'Gréisst z'änneren, d'Titel ze änneren an d'Fënster Roblox ze verschwannen.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Vun Polyfrost, d'Inspiratioun fir de Manager Säit.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>D'Inspiratioun fir d'Titelbar UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>D'Inspiratioun fir d'Iddi vun Void Edit an de Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>De Projet Voidstrap ass eng Gabel vun, ursprénglech verëffentlecht vum pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Vun returnrqt, deem seng Lizenz preservéiert ass.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Vun lepoco, d'UI Bibliothéik hannert all Voidstrap Fënster, benotzt duerch eis eege Gabel.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Vun crosire leeft d'Shader Runtime RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>De Modell RiDepth ass gutt ausgestallt.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Seng Add-on Muechten NVIDIA DLSS an RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Vun VinegarHQ, déi lafen Roblox an Roblox Studio op Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Vun ful1e5, benotzt fir Mooss Cursoren.</value>
+  </data>
 </root>

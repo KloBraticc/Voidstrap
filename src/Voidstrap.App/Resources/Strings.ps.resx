@@ -11388,4 +11388,64 @@ RiShade فعال شي؟</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade فعال دی، او RiShade او ReShade په Mocktail کې یوځای نه شي چلېدای، نو ReShade پرېښودل شو. RiShade بند کړئ یا Sober وکاروئ.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>الهام او کریډیټ</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap به د لاندې پروژو او خلکو پرته شتون ونلري. له ټولو مننه.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>الهام</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>جوړ شوی دی</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>پلیټ فارمونه او ځانګړتیاوې</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>د سرلیک بار او ډیری UI عناصرو لپاره الهام، موډ جنریټر، مجازی نندارتون، او زموږ ځینې دودیز کرسر ځانګړتیاوې.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>د ډیری ځانګړتیاو او نظرونو لپاره الهام، او د ډاک پوښښ جوړونکی.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>د Android اپلیکیشن لپاره الهام، د منسوب Android موافقتونو سره.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>د کړکۍ کنټرول لپاره الهام، اجازه ورکوي چې لوبې حرکت وکړي، بیا اندازه کړي، د Roblox کړکۍ له منځه یوسي.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>د Polyfrost لخوا، د مدیر پاڼې لپاره الهام.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>د سرلیک بار UI لپاره الهام.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>د مفکورې لپاره الهام Void Edit او ریکارډر.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>پروژه Voidstrap د فورک دی، په اصل کې د pizzaboxer لخوا خپور شوی.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>د returnrqt لخوا، د چا جواز خوندي دی.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>د lepoco په واسطه، د UI کتابتون د هرې Voidstrap کړکۍ شاته، زموږ د خپل فورک له لارې کارول کیږي.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>د crosire په واسطه، د شیډر د چلولو وخت RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>موډل RiDepth له دې څخه ښه دی.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>دا په RiShade کې د واکونو اضافه کول NVIDIA DLSS.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>د VinegarHQ په واسطه، چې په Roblox او Roblox Studio باندې Linux چلېږي.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>د ful1e5 لخوا، د دودیز کرسرونو لپاره کارول کیږي.</value>
+  </data>
 </root>

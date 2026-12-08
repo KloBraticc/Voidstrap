@@ -2712,6 +2712,26 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_20142015TopbarAndMenuBy => ResourceManager.GetString("Ui.Misc2.20142015TopbarAndMenuBy", resourceCulture);
 
         public static string Ui_Misc2_CommunityMods => ResourceManager.GetString("Ui.Misc2.CommunityMods", resourceCulture);
+        public static string Ui_About_Credits_Title => ResourceManager.GetString("Ui.About.Credits.Title", resourceCulture);
+        public static string Ui_About_Credits_Intro => ResourceManager.GetString("Ui.About.Credits.Intro", resourceCulture);
+        public static string Ui_About_Credits_Inspiration => ResourceManager.GetString("Ui.About.Credits.Inspiration", resourceCulture);
+        public static string Ui_About_Credits_BuiltOn => ResourceManager.GetString("Ui.About.Credits.BuiltOn", resourceCulture);
+        public static string Ui_About_Credits_Platforms => ResourceManager.GetString("Ui.About.Credits.Platforms", resourceCulture);
+        public static string Ui_About_Credits_Froststrap => ResourceManager.GetString("Ui.About.Credits.Froststrap", resourceCulture);
+        public static string Ui_About_Credits_Fishstrap => ResourceManager.GetString("Ui.About.Credits.Fishstrap", resourceCulture);
+        public static string Ui_About_Credits_Chevstrap => ResourceManager.GetString("Ui.About.Credits.Chevstrap", resourceCulture);
+        public static string Ui_About_Credits_Funkstrap => ResourceManager.GetString("Ui.About.Credits.Funkstrap", resourceCulture);
+        public static string Ui_About_Credits_OneClient => ResourceManager.GetString("Ui.About.Credits.OneClient", resourceCulture);
+        public static string Ui_About_Credits_Helium => ResourceManager.GetString("Ui.About.Credits.Helium", resourceCulture);
+        public static string Ui_About_Credits_Squiredot => ResourceManager.GetString("Ui.About.Credits.Squiredot", resourceCulture);
+        public static string Ui_About_Credits_Corestrap => ResourceManager.GetString("Ui.About.Credits.Corestrap", resourceCulture);
+        public static string Ui_About_Credits_FishstrapBase => ResourceManager.GetString("Ui.About.Credits.FishstrapBase", resourceCulture);
+        public static string Ui_About_Credits_WpfUi => ResourceManager.GetString("Ui.About.Credits.WpfUi", resourceCulture);
+        public static string Ui_About_Credits_ReShade => ResourceManager.GetString("Ui.About.Credits.ReShade", resourceCulture);
+        public static string Ui_About_Credits_DepthAnything => ResourceManager.GetString("Ui.About.Credits.DepthAnything", resourceCulture);
+        public static string Ui_About_Credits_RenoDX => ResourceManager.GetString("Ui.About.Credits.RenoDX", resourceCulture);
+        public static string Ui_About_Credits_Sober => ResourceManager.GetString("Ui.About.Credits.Sober", resourceCulture);
+        public static string Ui_About_Credits_Bibata => ResourceManager.GetString("Ui.About.Credits.Bibata", resourceCulture);
 
         public static string Ui_Misc2_CommunityModsListsRobloxSubmissionsFrom => ResourceManager.GetString("Ui.Misc2.CommunityModsListsRobloxSubmissionsFrom", resourceCulture);
 

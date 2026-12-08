@@ -11388,4 +11388,64 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade është aktiv, dhe RiShade e ReShade nuk mund të punojnë bashkë në Mocktail, ndaj ReShade kapërcehet. Çaktivizo RiShade ose përdor Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Frymëzimi dhe kreditet</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap nuk do të ekzistonte pa projektet dhe njerëzit më poshtë. Faleminderit të gjithëve.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>frymëzim</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>E ndërtuar mbi</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformat dhe veçoritë</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Frymëzimi për shiritin e titullit dhe shumë elementë UI, gjeneratori i modalitetit, ekrani virtual dhe disa nga veçoritë tona të kursorit të personalizuar.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Frymëzimi për shumë veçori dhe ide, dhe krijuesi i mbivendosjes së bankës.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Frymëzimi për aplikacionin Android, me përshtatje të atribuuara Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Frymëzimi për kontrollin e dritareve, duke i lënë lojërat të lëvizin, të ndryshojnë përmasat, të rititullojnë dhe të zbehin dritaren Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Nga Polyfrost, frymëzimi për faqen e menaxherit.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Frymëzimi për ndërfaqen e përdoruesit të shiritit të titullit.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Frymëzimi për idenë e Void Edit dhe Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekti Voidstrap është një fork i, i lëshuar fillimisht nga pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Nga returnrqt, licenca e të cilit ruhet.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Nga lepoco, biblioteka e ndërfaqes së përdoruesit pas çdo dritareje Voidstrap, e përdorur përmes pirunit tonë.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Deri në crosire, koha e ekzekutimit të shaderit RiShade shkon.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Modeli RiDepth është akorduar mirë nga.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Fuqitë e tij shtesë NVIDIA DLSS në RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Nga VinegarHQ, të cilat funksionojnë Roblox dhe Roblox Studio në Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Nga ful1e5, përdoret për kursorët e personalizuar.</value>
+  </data>
 </root>

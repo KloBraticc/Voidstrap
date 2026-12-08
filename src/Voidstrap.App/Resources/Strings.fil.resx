@@ -11696,4 +11696,64 @@ I-enable ang RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Naka-on ang RiShade, at hindi sabay na tatakbo ang RiShade at ReShade sa Mocktail, kaya nilaktawan ang ReShade. I-off ang RiShade o gamitin ang Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirasyon at mga kredito</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ay hindi iiral kung wala ang mga proyekto at mga tao sa ibaba. Salamat sa inyong lahat.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspirasyon</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Itinayo sa</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Mga platform at tampok</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Ang inspirasyon para sa title bar at maraming elemento ng UI, ang mod generator, ang virtual na display, at ilan sa aming mga custom na feature ng cursor.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ang inspirasyon para sa maraming feature at ideya, at ang lumikha ng dock overlay.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Ang inspirasyon para sa Android app, na may attribute na Android adaptation.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ang inspirasyon para sa kontrol sa window, pagpapaalam sa mga laro na ilipat, baguhin ang laki, muling pamagat at i-fade ang Roblox window.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Sa pamamagitan ng Polyfrost, ang inspirasyon para sa pahina ng Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Ang inspirasyon para sa UI ng title bar.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Ang inspirasyon para sa ideya ng Void Edit at ng Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Ang proyekto Voidstrap ay isang tinidor ng, orihinal na inilabas ni pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Ni returnrqt, na ang lisensya ay napanatili.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Sa pamamagitan ng lepoco, ang UI library sa likod ng bawat Voidstrap window, na ginagamit sa pamamagitan ng aming sariling tinidor.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Sa pamamagitan ng crosire, tumatakbo ang shader runtime RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Ang modelo RiDepth ay pinong nakatutok mula sa.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ang mga karagdagan nito sa kapangyarihan NVIDIA DLSS sa RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Sa pamamagitan ng VinegarHQ, na tumatakbo sa Roblox at Roblox Studio sa Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Ni ful1e5, ginagamit para sa mga custom na cursor.</value>
+  </data>
 </root>

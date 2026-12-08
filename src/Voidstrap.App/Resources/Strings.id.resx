@@ -11698,4 +11698,64 @@ Aktifkan RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade aktif, dan RiShade serta ReShade tidak bisa berjalan bersama di Mocktail, jadi ReShade dilewati. Matikan RiShade atau gunakan Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirasi dan penghargaan</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap tidak akan ada tanpa proyek dan orang-orang di bawah ini. Terima kasih semuanya.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspirasi</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Dibangun</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platform dan fitur</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inspirasi untuk bilah judul dan banyak elemen UI, generator mod, tampilan virtual, dan beberapa fitur kursor khusus kami.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Inspirasi untuk banyak fitur dan ide, serta pencipta dock overlay.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inspirasi untuk aplikasi Android, dengan adaptasi Android yang dikaitkan.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Inspirasi untuk mengontrol jendela, membiarkan game berpindah, mengubah ukuran, memberi judul ulang, dan memudarkan jendela Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Oleh Polyfrost, inspirasi untuk halaman Manajer.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inspirasi untuk UI bilah judul.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inspirasi ide Void Edit dan Perekam.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Proyek Voidstrap adalah cabang dari, awalnya dirilis oleh pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Oleh returnrqt, yang lisensinya dipertahankan.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Oleh lepoco, perpustakaan UI di belakang setiap jendela Voidstrap, digunakan melalui fork kita sendiri.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Pada crosire, runtime shader RiShade berjalan.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth disetel dengan baik.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Kekuatan tambahannya NVIDIA DLSS di RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Oleh VinegarHQ, yang menjalankan Roblox dan Roblox Studio pada Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Oleh ful1e5, digunakan untuk kursor khusus.</value>
+  </data>
 </root>

@@ -11389,4 +11389,64 @@ Vula i-RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>I-RiShade ivuliwe, futhi i-RiShade ne-ReShade azikwazi ukusebenza ndawonye ku-Mocktail, ngakho i-ReShade yeqiwa. Vala i-RiShade noma usebenzise i-Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ugqozi namakhredithi</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ibingeke ibe khona ngaphandle kwamaphrojekthi nabantu abangezansi. Ngiyabonga nonke.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ugqozi</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Yakhelwe phezu</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Amapulatifomu nezici</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Ugqozi lwebha yesihloko nezinto eziningi ze-UI, i-mod generator, isibonisi esibonakalayo, nezinye izici zethu zekhesa zangokwezifiso.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ugqozi lwezici eziningi nemibono, kanye nomdali wembondela yedokhu.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Ugqozi lohlelo lokusebenza lwe-Android, oluhambisana nezimo Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ugqozi lokulawula iwindi, ukuvumela imidlalo inyakaze, ishintshe usayizi, ibhale kabusha futhi ifiphale iwindi Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Ngo-Polyfrost, ugqozi lwekhasi Lomphathi.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Ugqozi lwe-UI yebha yesihloko.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Ugqozi lombono we Void Edit kanye noMqophi.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Iphrojekthi Voidstrap iyimfoloko, eyakhishwa okokuqala ngu-pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Ngu-returnrqt, onelayisensi yakhe egciniwe.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Ngo-lepoco, umtapo wezincwadi we-UI ngemuva kwawo wonke amawindi Voidstrap, asetshenziswa ngemfoloko yethu.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ngo-crosire, isikhathi sokusebenza se-shader RiShade siyasebenza.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Imodeli RiDepth ishunwe kahle.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ingeza emandleni NVIDIA DLSS kokuthi RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Nge-VinegarHQ, esebenza Roblox futhi Roblox Studio ku-Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Ngo-ful1e5, esetshenziselwa izikhombisi zangokwezifiso.</value>
+  </data>
 </root>

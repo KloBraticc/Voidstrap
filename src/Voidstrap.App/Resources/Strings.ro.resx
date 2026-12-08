@@ -11698,4 +11698,64 @@ Activezi RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade este pornit, iar RiShade și ReShade nu pot rula împreună în Mocktail, deci ReShade este omis. Oprește RiShade sau folosește Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirație și credite</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap nu ar exista fără proiectele și oamenii de mai jos. Vă mulțumesc tuturor.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspiraţie</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Construit pe</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforme și caracteristici</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inspirația pentru bara de titlu și multe elemente de UI, generatorul de mod, afișajul virtual și unele dintre funcțiile noastre personalizate ale cursorului.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Inspirația pentru multe funcții și idei și creatorul suprapunerii de andocare.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inspirația pentru aplicația Android, cu adaptări atribuite Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Inspirația pentru controlul ferestrei, permițând jocurilor să se miște, să redimensioneze, să retitlească și să estompeze fereastra Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Până la Polyfrost, inspirația pentru pagina Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inspirația pentru interfața de utilizare a barei de titlu.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inspirația pentru ideea de Void Edit și Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Proiectul Voidstrap este un fork de, lansat inițial de pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Până la returnrqt, a cărui licență este păstrată.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Până la lepoco, biblioteca UI din spatele fiecărei ferestre Voidstrap, folosită prin propria noastră furcă.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Până la crosire, rulează shader-ul RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Modelul RiDepth este reglat fin de la.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Puterile sale suplimentare NVIDIA DLSS în RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>De VinegarHQ, care rulează Roblox și Roblox Studio pe Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Prin ful1e5, folosit pentru cursoare personalizate.</value>
+  </data>
 </root>

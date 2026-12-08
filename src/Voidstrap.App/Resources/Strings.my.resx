@@ -11387,4 +11387,64 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ဖွင့်ထားပြီး RiShade နှင့် ReShade သည် Mocktail တွင် အတူမလုပ်ဆောင်နိုင်သဖြင့် ReShade ကိုကျော်လိုက်သည်။ RiShade ကိုပိတ်ပါ သို့မဟုတ် Sober ကိုသုံးပါ။</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiration နှင့် credits များ</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ပရောဂျက်များနှင့် အောက်ဖော်ပြပါလူများမပါဘဲ တည်ရှိမည်မဟုတ်ပါ။ အားလုံးကို ကျေးဇူးတင်ပါတယ်။</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>အတုယူစရာ</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>တည်ဆောက်ထားသည်။</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>ပလပ်ဖောင်းများနှင့်အင်္ဂါရပ်များ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ခေါင်းစဉ်ဘားနှင့် များစွာသော UI ဒြပ်စင်များအတွက် လှုံ့ဆော်မှု၊ mod generator၊ virtual display နှင့် ကျွန်ုပ်တို့၏စိတ်ကြိုက် cursor အင်္ဂါရပ်အချို့။</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>အသွင်အပြင်နှင့် စိတ်ကူးစိတ်သန်းများစွာအတွက် လှုံ့ဆော်မှုနှင့် အထိုင်ထပ်လွှာကို ဖန်တီးသူ။</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>သတ်မှတ်ထားသော Android လိုက်လျောညီထွေဖြစ်စေသော Android အက်ပ်အတွက် လှုံ့ဆော်မှု။</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ဝင်းဒိုးထိန်းချုပ်မှုအတွက် လှုံ့ဆော်မှု၊ ဂိမ်းများကို ရွှေ့ရန်၊ အရွယ်အစားပြောင်းရန်၊ ခေါင်းစဉ်တပ်ရန်နှင့် Roblox ဝင်းဒိုးကို အရောင်မှိန်စေခြင်း။</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost အားဖြင့်၊ မန်နေဂျာစာမျက်နှာအတွက် လှုံ့ဆော်မှု။</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ခေါင်းစဉ်ဘား UI အတွက်လှုံ့ဆော်မှု။</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit နှင့် Recorder ၏ စိတ်ကူးအတွက် လှုံ့ဆော်မှု။</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>ပရောဂျက် Voidstrap သည် မူလ pizzaboxer မှ ထုတ်ဝေခဲ့သော လမ်းခွဲတစ်ခုဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt အားဖြင့်၊ အဘယ်သူ၏လိုင်စင်ကိုထိန်းသိမ်းထားသည်။</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco အားဖြင့်၊ Voidstrap ဝင်းဒိုးတိုင်းနောက်ကွယ်ရှိ UI စာကြည့်တိုက်ကို ကျွန်ုပ်တို့၏ကိုယ်ပိုင်လမ်းဆုံလမ်းခွမှတစ်ဆင့် အသုံးပြုသည်။</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire အားဖြင့်၊ shader runtime RiShade လည်ပတ်သည်။</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>မော်ဒယ် RiDepth သည် ကောင်းမွန်စွာ ချိန်ညှိထားသည်။</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>၎င်း၏ ပါဝါများကို NVIDIA DLSS RiShade တွင် ပေါင်းထည့်သည်။</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ အားဖြင့်၊ Roblox နှင့် Roblox Studio တွင် Linux။</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 အားဖြင့်၊ စိတ်ကြိုက် cursor အတွက် သုံးသည်။</value>
+  </data>
 </root>

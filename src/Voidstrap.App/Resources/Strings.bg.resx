@@ -11697,4 +11697,64 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade е включен, а RiShade и ReShade не могат да работят заедно в Mocktail, затова ReShade се пропуска. Изключете RiShade или използвайте Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Вдъхновение и кредити</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap нямаше да съществува без проектите и хората по-долу. благодаря на всички</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Вдъхновение</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Изграден върху</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Платформи и функции</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Вдъхновението за заглавната лента и много елементи на потребителския интерфейс, мод генератора, виртуалния дисплей и някои от нашите персонализирани функции на курсора.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Вдъхновението за много функции и идеи и създателят на наслагването на докинг станцията.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Вдъхновението за приложението Android с приписани Android адаптации.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Вдъхновението за управление на прозорци, което позволява на игрите да се движат, преоразмеряват, преименуват и избледняват Roblox прозореца.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>От Polyfrost, вдъхновението за страницата Мениджър.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Вдъхновението за потребителския интерфейс на заглавната лента.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Вдъхновението за идеята за Void Edit и рекордера.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Проектът Voidstrap е разклонение на, първоначално издаден от pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>От returnrqt, чийто лиценз е запазен.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>От lepoco, UI библиотеката зад всеки Voidstrap прозорец, използвана чрез нашия собствен fork.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>До crosire се изпълнява времето за изпълнение на шейдъра RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Моделът RiDepth е фино настроен от.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Неговата добавка към правомощия NVIDIA DLSS в RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>От VinegarHQ, които изпълняват Roblox и Roblox Studio на Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>От ful1e5, използван за персонализирани курсори.</value>
+  </data>
 </root>

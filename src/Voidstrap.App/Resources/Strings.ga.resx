@@ -11388,4 +11388,64 @@ Cumasaigh RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Tá RiShade air, agus ní féidir le RiShade agus ReShade rith le chéile in Mocktail, mar sin scipeáiltear ReShade. Múch RiShade nó úsáid Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspioráid agus creidmheasanna</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Ní bheadh Voidstrap ann gan na tionscadail agus na daoine thíos. Go raibh maith agaibh go léir.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspioráid</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Tógtha ar</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Ardáin agus gnéithe</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Is é an inspioráid don bharra teidil agus go leor eilimintí Chomhéadain, an gineadóir mod, an taispeáint fíorúil, agus cuid dár gnéithe cúrsóra saincheaptha.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>An inspioráid do go leor gnéithe agus smaointe, agus an cruthaitheoir an forleagan duga.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>An inspioráid don aip Android, le hoiriúnuithe Android curtha i leith.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>An inspioráid le haghaidh rialú fuinneoige, ligean do chluichí bogadh, méid a athrú, an fhuinneog Roblox a aththeidealú agus a mhaolú.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Le Polyfrost, an inspioráid don leathanach Bainisteoir.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>An inspioráid don Chomhéadain barra teidil.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>An inspioráid don smaoineamh Void Edit agus an Taifeadán.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Tá an tionscadal Voidstrap forc de, a scaoileadh ar dtús ag pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Faoi returnrqt, a bhfuil a cheadúnas caomhnaithe.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Le lepoco, an leabharlann Chomhéadain taobh thiar de gach Voidstrap fuinneog, a úsáidtear trínár forc féin.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Faoi crosire, ritheann an t-am rite shader RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Tá an tsamhail RiDepth miontiúnta ó.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Tá a bhreiseán ar chumhachtaí NVIDIA DLSS i RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Le VinegarHQ, a ritheann Roblox agus Roblox Studio ar Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Faoi ful1e5, a úsáidtear le haghaidh cúrsóirí saincheaptha.</value>
+  </data>
 </root>

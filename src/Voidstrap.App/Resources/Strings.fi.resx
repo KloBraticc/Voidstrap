@@ -11697,4 +11697,64 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade on päällä, eivätkä RiShade ja ReShade voi toimia yhdessä Mocktailissa, joten ReShade ohitetaan. Sammuta RiShade tai käytä Soberia.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiraatiota ja krediittejä</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ei olisi olemassa ilman alla olevia projekteja ja ihmisiä. Kiitos kaikille.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspiraatiota</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Rakennettu päälle</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Alustat ja ominaisuudet</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inspiraationa otsikkopalkkiin ja moniin käyttöliittymäelementteihin, modigeneraattoriin, virtuaaliseen näyttöön ja joihinkin mukautetuista kohdistinominaisuuksistamme.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Inspiraationa monille ominaisuuksille ja ideoille ja telakkapeittokerroksen luoja.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inspiraationa Android-sovellukselle ja Android-muokkauksille.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Inspiraationa ikkunoiden ohjaamiseen, pelien liikkumiseen, koon muuttamiseen, uudelleen nimeämiseen ja häivyttämiseen Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Tekijä Polyfrost, inspiraationa Manager-sivulle.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inspiraatio otsikkopalkin käyttöliittymälle.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inspiraatio idealle Void Edit ja Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekti Voidstrap on haarukka, jonka alun perin julkaisi pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Tekijä returnrqt, jonka lisenssi on säilytetty.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Tekijänä lepoco jokaisen Voidstrap ikkunan takana oleva käyttöliittymäkirjasto, jota käytetään oman haaramme kautta.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire mennessä varjostimen suoritusaika RiShade suoritetaan.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Malli RiDepth on hienosäädetty alkaen.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Sen lisävaltuudet NVIDIA DLSS kohdassa RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Tekijä VinegarHQ, jotka suorittavat Roblox ja Roblox Studio Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Tekijä ful1e5, käytetty mukautetuille kohdistimille.</value>
+  </data>
 </root>

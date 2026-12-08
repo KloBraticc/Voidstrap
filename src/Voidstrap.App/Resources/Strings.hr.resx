@@ -11698,4 +11698,64 @@ Omogućiti RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade je uključen, a RiShade i ReShade ne mogu raditi zajedno u Mocktailu, pa je ReShade preskočen. Isključite RiShade ili koristite Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiracija i zasluge</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ne bi postojao bez projekata i ljudi ispod. hvala vam svima</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspiracija</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Izgrađen na</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforme i značajke</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Inspiracija za naslovnu traku i mnoge elemente korisničkog sučelja, mod generator, virtualni zaslon i neke od naših prilagođenih značajki kursora.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Nadahnuće za mnoge značajke i ideje te tvorac preklapanja za dock.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Inspiracija za Android aplikaciju, s pripisanim Android adaptacijama.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Nadahnuće za kontrolu prozora, dopuštanje igrama da se pomiču, mijenjaju veličinu, mijenjaju naslove i blijede Roblox prozor.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Autor Polyfrost, inspiracija za stranicu Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Inspiracija za korisničko sučelje naslovne trake.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Inspiracija za ideju Void Edit i Rekordera.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekt Voidstrap je fork od, izvorno objavljen od pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Od returnrqt, čija je licenca sačuvana.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Od strane lepoco, knjižnica korisničkog sučelja iza svakog Voidstrap prozora, korištena kroz naš vlastiti fork.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Do crosire pokreće se vrijeme izvođenja shadera RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Model RiDepth je fino podešen iz.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Njegove dodatne moći NVIDIA DLSS u RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Od VinegarHQ, koji pokreću Roblox i Roblox Studio na Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Od ful1e5, koristi se za prilagođene kursore.</value>
+  </data>
 </root>

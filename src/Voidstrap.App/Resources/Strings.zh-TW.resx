@@ -11697,4 +11697,64 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade 已開啟，而 RiShade 與 ReShade 無法在 Mocktail 中同時執行，因此略過 ReShade。請關閉 RiShade 或使用 Sober。</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>靈感和學分</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>如果沒有下面的項目和人員，Voidstrap 就不會存在。謝謝大家。</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>靈感</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>建立在</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>平台和功能</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>標題列和許多 UI 元素、mod 生成器、虛擬顯示以及我們的一些自訂遊標功能的靈感。</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>許多功能和想法的靈感來源，以及擴充座的創作者。</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android 應用程式的靈感，以及 Android 的改編。</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>視窗控制的靈感，讓遊戲移動、調整大小、重新標題和淡入淡出 Roblox 視窗。</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>來自 Polyfrost，經理頁面的靈感。</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>標題列 UI 的靈感。</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit 和記錄器的想法的靈感。</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>項目 Voidstrap 是一個分支，最初由 pizzaboxer 發布。</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>由 returnrqt 提供，其許可證被保留。</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>透過 lepoco，每個 Voidstrap 視窗後面的 UI 庫，透過我們自己的 fork 使用。</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>在 crosire 之前，著色器運行時 RiShade 運行。</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>模型RiDepth經過微調。</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>它的附加功能是 RiShade 中的 NVIDIA DLSS。</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>透過 VinegarHQ，在 Linux 上運行 Roblox 和 Roblox Studio。</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>透過ful1e5，用於自訂遊標。</value>
+  </data>
 </root>

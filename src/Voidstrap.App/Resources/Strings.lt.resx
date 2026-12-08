@@ -11698,4 +11698,64 @@ Pavyzdys:
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade įjungtas, o RiShade ir ReShade negali veikti kartu Mocktail, todėl ReShade praleidžiamas. Išjunkite RiShade arba naudokite Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Įkvėpimas ir kreditai</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap nebūtų be toliau pateiktų projektų ir žmonių. Ačiū visiems.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Įkvėpimas</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Pastatytas</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformos ir funkcijos</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Įkvėpimas pavadinimo juostai ir daugeliui vartotojo sąsajos elementų, modifikacijų generatoriaus, virtualaus ekrano ir kai kurių pasirinktinių žymeklio funkcijų.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Daugelio funkcijų ir idėjų įkvėpėjas ir doko perdangos kūrėjas.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Įkvėpimas Android programai su priskirtomis Android adaptacijomis.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Įkvėpimas valdyti langą, leidžiantis žaidimams judėti, keisti dydį, pakeisti ir išblukinti Roblox langą.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Autorius Polyfrost, vadovo puslapio įkvėpėjas.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Įkvėpimas pavadinimo juostos vartotojo sąsajai.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit ir Diktofono idėjos įkvėpimas.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projektas Voidstrap yra šakutė, iš pradžių išleido pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Autorius returnrqt, kurio licencija išsaugota.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Iki lepoco vartotojo sąsajos biblioteka už kiekvieno Voidstrap lango, naudojama per mūsų šakutę.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Iki crosire paleidžiamas atspalvio vykdymo laikas RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Modelis RiDepth yra tiksliai sureguliuotas iš.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Jo papildomos galios NVIDIA DLSS RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Autorius VinegarHQ, kuris veikia Roblox ir Roblox Studio Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5, naudojamas pasirinktiniams žymekliams.</value>
+  </data>
 </root>

@@ -11698,4 +11698,64 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>A RiShade be van kapcsolva, és a RiShade és a ReShade nem futhat együtt a Mocktailben, ezért a ReShade kimarad. Kapcsold ki a RiShade-et, vagy használd a Sobert.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiráció és kreditek</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap nem létezne az alábbi projektek és személyek nélkül. Köszönöm mindenkinek.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ihlet</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Ráépítve</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformok és funkciók</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Az inspiráció a címsorhoz és számos felhasználói felület elemhez, a mod generátorhoz, a virtuális kijelzőhöz és néhány egyéni kurzorfunkcióhoz.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Számos funkció és ötlet inspirációja, valamint a dokkolófedő megalkotója.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Az inspiráció a Android alkalmazáshoz, hozzárendelt Android adaptációkkal.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Az ablakvezérlés ihletője, lehetővé téve a játékok mozgását, átméretezését, átnevezését és elhalványítását az Roblox ablakban.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost, a Menedzser oldal inspirációja.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>A címsor felhasználói felületének inspirációja.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>A Void Edit és a Recorder ötletének inspirációja.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>A Voidstrap projekt egy fork of, eredetileg pizzaboxer adta ki.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Szerző: returnrqt, akinek az engedélye megmarad.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>A lepoco által minden Voidstrap ablak mögötti felhasználói felület könyvtára, amelyet a saját elágazásunkon keresztül használunk.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>A crosire-ig a shader futási ideje RiShade lefut.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>A RiDepth modell finomhangolása a.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Kiegészítő hatáskörei NVIDIA DLSS a RiShade-ban.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>A VinegarHQ által, amelyek a Roblox és Roblox Studio Linux-on futnak.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5, egyéni kurzorokhoz használt.</value>
+  </data>
 </root>

@@ -11387,4 +11387,64 @@ Galluogi RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Mae RiShade ymlaen, ac ni all RiShade a ReShade redeg gyda'i gilydd yn Mocktail, felly caiff ReShade ei hepgor. Diffoddwch RiShade neu defnyddiwch Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ysbrydoliaeth a chredydau</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Ni fyddai Voidstrap yn bodoli heb y prosiectau a'r bobl isod. Diolch i chi gyd.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ysbrydoliaeth</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Adeiladwyd ar</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Llwyfannau a nodweddion</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer y bar teitl a llawer o elfennau UI, y generadur mod, yr arddangosfa rithwir, a rhai o'n nodweddion cyrchwr arferol.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer llawer o nodweddion a syniadau, a chreawdwr troshaen y doc.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer yr ap Android, gydag addasiadau priodol Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer rheoli ffenestri, gadael i gemau symud, newid maint, ail-deitlo a phylu'r ffenestr Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Gan Polyfrost, yr ysbrydoliaeth ar gyfer y dudalen Rheolwr.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer y bar teitl UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Yr ysbrydoliaeth ar gyfer y syniad o Void Edit a'r Cofiadur.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Mae'r prosiect Voidstrap yn fforc o, a ryddhawyd yn wreiddiol gan pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Gan returnrqt, y mae ei drwydded wedi'i chadw.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Gan lepoco, y llyfrgell UI y tu ôl i bob Voidstrap ffenestr, a ddefnyddir trwy ein fforc ein hunain.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Erbyn crosire, mae'r amser rhedeg shader RiShade yn rhedeg.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Mae'r model RiDepth wedi'i fireinio o.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Mae ei ychwanegiad ar bwerau NVIDIA DLSS yn RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Gan VinegarHQ, sy'n rhedeg Roblox a Roblox Studio ar Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Gan ful1e5, a ddefnyddir ar gyfer cyrchyddion arfer.</value>
+  </data>
 </root>

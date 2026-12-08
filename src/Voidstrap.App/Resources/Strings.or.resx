@@ -11388,4 +11388,64 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ଅନ ଅଛି, ଏବଂ RiShade ଓ ReShade Mocktail ରେ ଏକାଠି ଚାଲିପାରିବେ ନାହିଁ, ତେଣୁ ReShade ଛାଡ଼ି ଦିଆଗଲା। RiShade ବନ୍ଦ କରନ୍ତୁ କିମ୍ବା Sober ବ୍ୟବହାର କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ପ୍ରେରଣା ଏବଂ କ୍ରେଡିଟ୍ |</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ପ୍ରୋଜେକ୍ଟ ଏବଂ ନିମ୍ନରେ ଥିବା ଲୋକ ବିନା ବିଦ୍ୟମାନ ରହିବ ନାହିଁ | ସମସ୍ତଙ୍କୁ ଧନ୍ୟବାଦ</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>ପ୍ରେରଣା</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>ଉପରେ ନିର୍ମିତ |</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>ପ୍ଲାଟଫର୍ମ ଏବଂ ବ features ଶିଷ୍ଟ୍ୟଗୁଡିକ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ଟାଇଟଲ୍ ବାର୍ ଏବଂ ଅନେକ UI ଉପାଦାନ, ମୋଡ୍ ଜେନେରେଟର, ଭର୍ଚୁଆଲ୍ ପ୍ରଦର୍ଶନ ଏବଂ ଆମର କିଛି କଷ୍ଟମ୍ କର୍ସର୍ ବ features ଶିଷ୍ଟ୍ୟ ପାଇଁ ପ୍ରେରଣା |</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>ଅନେକ ବ features ଶିଷ୍ଟ୍ୟ ଏବଂ ଚିନ୍ତାଧାରା ପାଇଁ ପ୍ରେରଣା, ଏବଂ ଡକ୍ ଓଭରଲେଜର ସୃଷ୍ଟିକର୍ତ୍ତା |</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android ଅନୁପ୍ରୟୋଗ ସହିତ Android ଅନୁପ୍ରୟୋଗ ପାଇଁ ପ୍ରେରଣା |</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>ୱିଣ୍ଡୋ ନିୟନ୍ତ୍ରଣ ପାଇଁ ପ୍ରେରଣା, ଖେଳଗୁଡିକ ଘୁଞ୍ଚାଇବା, ଆକାର ବଦଳାଇବା, ରିଟାଇଟ୍ କରିବା ଏବଂ Roblox ୱିଣ୍ଡୋକୁ ଦୁର୍ବଳ କରିବା |</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost ଦ୍ୱାରା, ପରିଚାଳକ ପୃଷ୍ଠା ପାଇଁ ପ୍ରେରଣା |</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ଟାଇଟଲ୍ ବାର୍ UI ପାଇଁ ପ୍ରେରଣା |</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit ଏବଂ ରେକର୍ଡର ଧାରଣା ପାଇଁ ପ୍ରେରଣା |</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>ପ୍ରୋଜେକ୍ଟ Voidstrap ହେଉଛି ଏକ ଫଙ୍କ, ଯାହା ମୂଳତ pizzaboxer ଦ୍ୱାରା ପ୍ରକାଶିତ |</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt ଦ୍ୱାରା, ଯାହାର ଲାଇସେନ୍ସ ସଂରକ୍ଷିତ |</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco ଦ୍ every ାରା, ପ୍ରତ୍ୟେକ Voidstrap ୱିଣ୍ଡୋ ପଛରେ UI ଲାଇବ୍ରେରୀ, ଆମର ନିଜ ଫଙ୍କ ମାଧ୍ୟମରେ ବ୍ୟବହୃତ |</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire ଦ୍ the ାରା, ଶେଡର୍ ରନ୍ ଟାଇମ୍ RiShade ଚାଲିଥାଏ |</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>ମଡେଲ୍ RiDepth ରୁ ଭଲ ଭାବରେ ପ୍ରସ୍ତୁତ |</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>RiShade ରେ ଏହାର ଶକ୍ତି ଯୋଗ NVIDIA DLSS |</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ ଦ୍ୱାରା, ଯାହା Roblox ଏବଂ Roblox Studio Linux ରେ ଚାଲିଥାଏ |</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 ଦ୍ୱାରା, କଷ୍ଟମ୍ କର୍ସର୍ ପାଇଁ ବ୍ୟବହୃତ |</value>
+  </data>
 </root>

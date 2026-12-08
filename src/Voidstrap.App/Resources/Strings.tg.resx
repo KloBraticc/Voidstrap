@@ -11389,4 +11389,64 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade фаъол аст ва RiShade бо ReShade дар Mocktail якҷоя кор карда наметавонанд, бинобар ин ReShade гузаронида мешавад. RiShade-ро хомӯш кунед ё Sober-ро истифода баред.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Илҳом ва кредитҳо</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap бе лоиҳаҳо ва одамони дар зер мавҷудбуда вуҷуд надошт. Ташаккур ба ҳама.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Илҳом</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Сохта шудааст</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Платформаҳо ва хусусиятҳо</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Илҳом барои сатри унвон ва бисёр унсурҳои UI, генератори мод, дисплейи виртуалӣ ва баъзе хусусиятҳои курсори фармоишии мо.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Илҳом барои бисёр хусусиятҳо ва ғояҳо ва эҷодкунандаи қабати док.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Илҳом барои барнома Android бо мутобиқгардонии Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Илҳом барои назорати тиреза, имкон медиҳад, ки бозиҳо ҳаракат кунанд, андозааш тағир диҳанд, сарлавҳаро иваз кунанд ва Roblox пажмурда шаванд.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Аз ҷониби Polyfrost, илҳомбахш барои саҳифаи Менеҷер.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Илҳом барои UI сатри унвон.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Илҳом барои идеяи Void Edit ва Сабткунанда.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Лоиҳаи Voidstrap як фард аст, ки аслан аз ҷониби pizzaboxer нашр шудааст.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Аз ҷониби returnrqt, ки иҷозатномааш ҳифз шудааст.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Аз ҷониби lepoco, китобхонаи UI дар паси ҳар як тирезаи Voidstrap, ки тавассути штангаи шахсии мо истифода мешавад.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>То crosire, вақти иҷрошавии шейдер RiShade иҷро мешавад.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Модели RiDepth хуб танзим шудааст, аз.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Илова бар ваколатҳои он NVIDIA DLSS дар RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Аз ҷониби VinegarHQ, ки Roblox ва Roblox Studio дар Linux кор мекунанд.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Аз ҷониби ful1e5, барои курсорҳои фармоишӣ истифода мешавад.</value>
+  </data>
 </root>

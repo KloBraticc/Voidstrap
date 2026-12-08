@@ -11389,4 +11389,64 @@ Washa RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade imewashwa, na RiShade na ReShade haziwezi kufanya kazi pamoja katika Mocktail, hivyo ReShade imerukwa. Zima RiShade au tumia Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Msukumo na mikopo</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap haingekuwapo bila miradi na watu walio hapa chini. Asanteni nyote.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Msukumo</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Imejengwa juu</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Majukwaa na vipengele</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Msukumo wa upau wa kichwa na vipengele vingi vya UI, jenereta ya mod, onyesho pepe, na baadhi ya vipengele vyetu vya kishale maalum.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Msukumo wa vipengele na mawazo mengi, na mtayarishaji wa kiwanja cha gati.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Msukumo wa programu ya Android, iliyo na marekebisho Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Msukumo wa udhibiti wa dirisha, kuruhusu michezo kusonga, kubadilisha ukubwa, kuandika upya na kufifisha Roblox dirisha.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Kwa Polyfrost, msukumo wa ukurasa wa Msimamizi.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Msukumo wa UI ya upau wa mada.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Msukumo wa wazo la Void Edit na Kinasa sauti.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Mradi Voidstrap ni uma wa, uliotolewa awali na pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Na returnrqt, ambaye leseni yake imehifadhiwa.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Na lepoco, maktaba ya UI nyuma ya kila Voidstrap dirisha, inayotumiwa kupitia uma wetu wenyewe.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ifikapo crosire, muda wa utekelezaji wa shader RiShade huendeshwa.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Mfano RiDepth umeundwa vizuri kutoka.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Nyongeza yake juu ya mamlaka NVIDIA DLSS katika RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Na VinegarHQ, ambayo inaendeshwa Roblox na Roblox Studio kwenye Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Na ful1e5, hutumika kwa vielekezi maalum.</value>
+  </data>
 </root>

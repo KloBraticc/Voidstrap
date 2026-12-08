@@ -11387,4 +11387,64 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Το RiShade είναι ενεργό και τα RiShade και ReShade δεν μπορούν να τρέξουν μαζί στο Mocktail, οπότε το ReShade παραλείπεται. Απενεργοποιήστε το RiShade ή χρησιμοποιήστε το Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Έμπνευση και πιστώσεις</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap δεν θα υπήρχε χωρίς τα έργα και τους ανθρώπους παρακάτω. Σας ευχαριστώ όλους.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Εμπνευση</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Χτισμένο πάνω</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Πλατφόρμες και χαρακτηριστικά</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Η έμπνευση για τη γραμμή τίτλου και πολλά στοιχεία διεπαφής χρήστη, τη γεννήτρια mod, την εικονική οθόνη και ορισμένες από τις προσαρμοσμένες δυνατότητες του δρομέα μας.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Η έμπνευση για πολλά χαρακτηριστικά και ιδέες και ο δημιουργός της επικάλυψης αποβάθρας.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Η έμπνευση για την εφαρμογή Android, με προσαρμογές που αποδίδονται Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Η έμπνευση για τον έλεγχο παραθύρων, αφήνοντας τα παιχνίδια να μετακινούνται, να αλλάζουν μέγεθος, να δίνουν τίτλο και να ξεθωριάζουν το παράθυρο Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Από τον Polyfrost, η έμπνευση για τη σελίδα διαχειριστή.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Η έμπνευση για τη διεπαφή χρήστη της γραμμής τίτλου.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Η έμπνευση για την ιδέα του Void Edit και του Recorder.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Το έργο Voidstrap είναι μια διχάλα του, που κυκλοφόρησε αρχικά από τον pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Από τον returnrqt, του οποίου η άδεια διατηρείται.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Μέχρι το lepoco, η βιβλιοθήκη διεπαφής χρήστη πίσω από κάθε Voidstrap παράθυρο, που χρησιμοποιείται μέσω της δικής μας διχάλας.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Μέχρι το crosire, εκτελείται ο χρόνος εκτέλεσης του shader RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Το μοντέλο RiDepth είναι καλά συντονισμένο από.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Οι πρόσθετες δυνάμεις του NVIDIA DLSS στο RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Με VinegarHQ, που εκτελούνται Roblox και Roblox Studio στο Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>By ful1e5, που χρησιμοποιείται για προσαρμοσμένους δρομείς.</value>
+  </data>
 </root>

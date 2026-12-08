@@ -11390,4 +11390,64 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade асаалттай бөгөөд RiShade, ReShade хоёр Mocktail дээр хамт ажиллах боломжгүй тул ReShade-ийг алгаслаа. RiShade-ийг унтраах эсвэл Sober ашиглана уу.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Урам зориг, кредит</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap нь доорх төслүүд болон хүмүүсгүйгээр байхгүй байх байсан. Бүгдэд нь баярлалаа.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Урам зориг</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Баригдсан</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Платформ ба онцлог</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Гарчгийн талбар болон олон UI элементүүд, мод үүсгэгч, виртуал дэлгэц болон бидний захиалгат курсорын зарим функцүүдийн урам зориг.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Олон онцлог, санааны урам зориг, боомтын давхаргыг бүтээгч.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android дасан зохицсон Android програмын сүнслэг нөлөө.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Цонхыг удирдах, тоглоомыг хөдөлгөх, хэмжээг өөрчлөх, нэрийг өөрчлөх, Roblox цонхыг бүдгэрүүлэх боломжийг олгодог.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Менежер хуудасны урам зориг өгсөн Polyfrost.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Гарчгийн мөрний UI-ийн урам зориг.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit болон Бичлэгийн санааны урам зориг.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap төсөл нь pizzaboxer-ийн анх гаргасан салаа юм.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Лиценз нь хадгалагдсан returnrqt.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco гэхэд Voidstrap цонх бүрийн ард байрлах UI номын сан нь бидний өөрийн салаагаар ашиглагддаг.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire гэхэд шэйдерийн ажиллах хугацаа RiShade ажиллана.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Загвар RiDepth-аас нарийн тааруулсан байна.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Түүний нэмэлт хүч нь NVIDIA DLSS дотор RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Linux дээр Roblox болон Roblox Studio ажиллуулдаг VinegarHQ.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 гэхэд захиалгат курсоруудад ашигласан.</value>
+  </data>
 </root>

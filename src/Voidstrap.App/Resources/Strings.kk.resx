@@ -11390,4 +11390,64 @@ RiShade қосылсын ба?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade қосулы, ал RiShade мен ReShade Mocktail-да бірге жұмыс істей алмайды, сондықтан ReShade өткізіледі. RiShade-ті өшіріңіз немесе Sober пайдаланыңыз.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Шабыт және несиелер</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap төмендегі жобалар мен адамдарсыз болмас еді. Барлығыңызға рахмет.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Шабыт</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Құрылған</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Платформалар мен мүмкіндіктер</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Тақырып жолағы мен көптеген UI элементтері, мод генераторы, виртуалды дисплей және кейбір реттелетін курсор мүмкіндіктері үшін шабыт.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Көптеген мүмкіндіктер мен идеялардың шабыты және док қабатының жасаушысы.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android бейімделулері бар Android қолданбасы үшін шабыт.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ойындарды жылжытуға, өлшемін өзгертуге, Roblox терезенің атауын өзгертуге және өшіруге мүмкіндік беретін терезені басқаруға арналған шабыт.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost бойынша, Менеджер беті үшін шабыт.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Тақырып жолағы UI үшін шабыт.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit идеясының шабыты және Жазғыш.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap жобасы бастапқыда pizzaboxer шығарған шанышқы болып табылады.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Лицензиясы сақталған returnrqt бойынша.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco бойынша, әрбір Voidstrap терезенің артындағы UI кітапханасы өз шанышқы арқылы пайдаланылады.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire кезінде шейдердің орындалу уақыты RiShade іске қосылады.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>RiDepth үлгісі мына жерден жақсы реттелген.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Оның қосымша қуаттары RiShade ішіндегі NVIDIA DLSS.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ бойынша, Roblox және Roblox Studio жұмыс істейтін Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 бойынша, теңшелетін курсорлар үшін пайдаланылады.</value>
+  </data>
 </root>

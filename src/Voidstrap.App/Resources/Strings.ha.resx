@@ -11388,4 +11388,64 @@ A kunna RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade yana kunne, kuma RiShade da ReShade ba za su iya aiki tare a Mocktail ba, don haka an tsallake ReShade. Kashe RiShade ko yi amfani da Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ilham da daraja</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ba zai wanzu ba tare da ayyukan da mutanen da ke ƙasa ba. Na gode duka.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ilham</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Gina kan</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Dandali da fasali</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Haƙiƙa don sandar take da abubuwan UI da yawa, janareta na zamani, nunin kama-da-wane, da wasu fasalolin siginan mu na al'ada.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Haƙiƙa don fasali da ra'ayoyi da yawa, da mahaliccin abin rufe tashar jirgin ruwa.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Wahayi don Android app, tare da daidaitawa Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Haƙiƙa don sarrafa taga, barin wasanni su motsa, sake girma, sake yin taken da ɓata taga Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Ta Polyfrost, wahayi ga shafin Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Ƙarfafawa ga mashayin take UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Ilham ga ra'ayin Void Edit da Mai rikodi.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Aikin Voidstrap cokali ne na, pizzaboxer ya fito da shi.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Ta returnrqt, wanda aka adana lasisinsa.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Ta lepoco, ɗakin karatu na UI da ke bayan kowane taga Voidstrap, ana amfani da shi ta cokali mai yatsa namu.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ta crosire, shader runtime RiShade yana gudana.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Samfurin RiDepth yana da kyau daga.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Yana ƙarawa akan iko NVIDIA DLSS a cikin RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Ta VinegarHQ, wanda ke gudana Roblox da Roblox Studio a kan Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Ta ful1e5, ana amfani da shi don siginan kwamfuta na al'ada.</value>
+  </data>
 </root>

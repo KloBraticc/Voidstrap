@@ -11388,4 +11388,64 @@ Iespējot RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ir ieslēgts, un RiShade ar ReShade nevar darboties kopā Mocktail, tāpēc ReShade tiek izlaists. Izslēdziet RiShade vai izmantojiet Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Iedvesma un kredīti</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap nepastāvētu bez tālāk norādītajiem projektiem un cilvēkiem. Paldies visiem.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Iedvesma</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Uzcelta uz</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformas un funkcijas</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Iedvesma virsraksta joslai un daudziem lietotāja interfeisa elementiem, mod ģeneratoram, virtuālajam displejam un dažām mūsu pielāgotajām kursora funkcijām.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Daudzu funkciju un ideju iedvesma, kā arī doka pārklājuma veidotājs.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Iedvesma lietotnei Android ar attiecinātiem Android pielāgojumiem.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Iedvesma logu vadīšanai, ļaujot spēlēm pārvietoties, mainīt izmērus, pārkrāsot un izbalināt Roblox logu.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Autors Polyfrost, iedvesmas avots pārvaldnieka lapai.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Virsraksta joslas lietotāja interfeisa iedvesma.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Idejas par Void Edit un Ierakstītāja iedvesma.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Projekts Voidstrap ir dakša, ko sākotnēji izlaida pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Autors returnrqt, kura licence ir saglabāta.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Līdz lepoco lietotāja interfeisa bibliotēka aiz katra Voidstrap loga, ko izmantoja mūsu pašu dakša.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Līdz crosire palaiž ēnotāja izpildlaiku RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Modelis RiDepth ir precīzi noregulēts no.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Tās papildu pilnvaras NVIDIA DLSS RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Autors VinegarHQ, kas darbojas Roblox un Roblox Studio vietnē Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Autors ful1e5, izmantots pielāgotiem kursoriem.</value>
+  </data>
 </root>

@@ -11388,4 +11388,64 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade-ը միացված է, և RiShade-ն ու ReShade-ը չեն կարող միասին աշխատել Mocktail-ում, ուստի ReShade-ը բաց է թողնվում։ Անջատեք RiShade-ը կամ օգտագործեք Sober։</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Ոգեշնչում և վարկեր</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap չէր լինի առանց ստորև ներկայացված նախագծերի և մարդկանց: Շնորհակալություն բոլորիդ։</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Ոգեշնչում</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Կառուցված է</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Հարթակներ և առանձնահատկություններ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Վերնագրի տողի և բազմաթիվ UI տարրերի, մոդիֆիկացիայի գեներատորի, վիրտուալ էկրանի և մեր հատուկ կուրսորի որոշ առանձնահատկությունների ոգեշնչում:</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Շատ առանձնահատկությունների և գաղափարների ոգեշնչում և նավամատույցի ծածկույթի ստեղծող:</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android հավելվածի ոգեշնչումը վերագրվող Android հարմարեցումներով:</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Պատուհանների կառավարման ոգեշնչումը, որը թույլ է տալիս խաղերին շարժվել, չափափոխել, վերնագրել և խամրել Roblox պատուհանը:</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost-ի կողմից՝ Մենեջերի էջի ոգեշնչումը:</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Վերնագրի տողի միջերեսի ոգեշնչումը:</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit-ի և ձայնագրիչի գաղափարի ոգեշնչումը:</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap նախագիծը պատառաքաղ է, որն ի սկզբանե թողարկվել է pizzaboxer-ի կողմից:</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt կողմից, որի լիցենզիան պահպանված է։</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Ըստ lepoco-ի՝ UI գրադարանը յուրաքանչյուր Voidstrap պատուհանի հետևում, որն օգտագործվում է մեր սեփական պատառաքաղի միջոցով:</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ըստ crosire-ի, Shader-ի գործարկման ժամանակը RiShade աշխատում է:</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>RiDepth մոդելը լավ լարված է:</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Դրա լրացուցիչ լիազորությունները NVIDIA DLSS RiShade-ում:</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ-ի կողմից, որոնք աշխատում են Roblox և Roblox Studio Linux-ում:</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Ըստ ful1e5-ի, որն օգտագործվում է հատուկ կուրսորների համար:</value>
+  </data>
 </root>

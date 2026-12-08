@@ -11387,4 +11387,64 @@ RiShade gaitu?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade aktibatuta dago, eta RiShade eta ReShade ezin dira batera ibili Mocktail-en, beraz ReShade saltatu egiten da. Desaktibatu RiShade edo erabili Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspirazioa eta kredituak</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ez litzateke existituko beheko proiektu eta pertsonarik gabe. Eskerrik asko guztioi.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspirazioa</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>gainean eraikia</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Plataformak eta ezaugarriak</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Izenburu-barraren eta UI elementu askoren inspirazioa, mod sorgailua, pantaila birtuala eta gure kurtsore pertsonalizatuaren ezaugarri batzuk.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ezaugarri eta ideia askoren inspirazioa eta kaia gainjartzearen sortzailea.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android aplikazioaren inspirazioa, egotzitako Android egokitzapenekin.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Leihoak kontrolatzeko inspirazioa, Roblox leihoa mugitzeko, tamaina aldatzeko, izenburua aldatu eta lausotzeko uzteko.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrostrako, Kudeatzailea orriaren inspirazioa.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Izenburu-barrako interfazearen inspirazioa.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit eta Recorder-en ideiaren inspirazioa.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Voidstrap proiektua pizzaboxer-ren fork bat da, jatorriz pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt-ren arabera, haren lizentzia gordeta dago.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco-rako, Voidstrap leiho bakoitzaren atzean dagoen UI liburutegia, gure sardexka bidez erabilia.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire-rako, itzalgailuaren exekuzio-denbora RiShade abiarazten da.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>RiDepth eredua ondo moldatua dago.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Bere botere gehigarriak NVIDIA DLSS RiShade-n ditu.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ-k, Roblox eta Roblox Studio Linux-n exekutatzen dituena.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 arabera, kurtsore pertsonalizatuetarako erabiltzen da.</value>
+  </data>
 </root>

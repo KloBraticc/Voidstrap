@@ -11387,4 +11387,64 @@ RiShade ይንቃ?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade በርቷል፣ RiShade እና ReShade በMocktail አብረው መስራት አይችሉም፣ ስለዚህ ReShade ተዘሏል። RiShadeን ያጥፉ ወይም Soberን ይጠቀሙ።</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>ተነሳሽነት እና ምስጋናዎች</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>(Voidstrap) ያለ ፕሮጀክቶች እና ሰዎች ሊኖሩ አይችሉም። ሁላችሁንም አመሰግናለሁ።</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>መነሳሳት።</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>ላይ የተገነባ</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>መድረኮች እና ባህሪያት</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>የርዕስ አሞሌ እና የበርካታ የዩአይኤ አካላት አነሳሽነት፣ ሞድ ጀነሬተር፣ ምናባዊ ማሳያ እና አንዳንድ ብጁ የጠቋሚ ባህሪያችን።</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>ለብዙ ባህሪያት እና ሀሳቦች መነሳሳት እና የመትከያው ተደራቢ ፈጣሪ።</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ለ Android መተግበሪያ አነሳሽነት፣ ከተገለጹት Android መላመድ ጋር።</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>የመስኮት ቁጥጥር አነሳሽነት፣ ጨዋታዎች እንዲንቀሳቀሱ፣ እንዲቀይሩ፣ እንዲቀይሩ እና Roblox መስኮቱን እንዲደበዝዝ ማድረግ።</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>በ Polyfrost፣ የአስተዳዳሪ ገጽ አነሳሽነት።</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>የርዕስ አሞሌ ዩአይ አነሳሽነት።</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>የ Void Edit እና የመቅጃው ሀሳብ አነሳሽነት።</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>ፕሮጀክቱ Voidstrap በመጀመሪያ በ pizzaboxer የተለቀቀው ሹካ ነው።</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>ፈቃዱ የተጠበቀው በ returnrqt።</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>በ lepoco ፣ ከእያንዳንዱ Voidstrap መስኮት በስተጀርባ ያለው የዩአይ ቤተ-መጽሐፍት ፣ በራሳችን ሹካ ጥቅም ላይ ይውላል።</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>በ crosire፣ የሻደር ሩጫ ጊዜ RiShade ይሰራል።</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>ሞዴሉ RiDepth በጥሩ ሁኔታ የተስተካከለ ነው።</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>በRiShade ውስጥ በስልጣን ላይ ይጨምራል NVIDIA DLSS።</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>በ VinegarHQ፣ Roblox እና Roblox Studio በLinux ላይ።</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>በ ful1e5፣ ለብጁ ጠቋሚዎች ጥቅም ላይ ይውላል።</value>
+  </data>
 </root>

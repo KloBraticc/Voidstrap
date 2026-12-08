@@ -11389,4 +11389,64 @@ Apeere:
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade wà ní títàn, RiShade àti ReShade kò lè ṣiṣẹ́ papọ̀ nínú Mocktail, nítorí náà a fo ReShade. Pa RiShade tàbí lo Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Awokose ati kirediti</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap kii yoo wa laisi awọn iṣẹ akanṣe ati awọn eniyan ni isalẹ. O ṣeun gbogbo.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Awokose</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Ti a ṣe lori</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Awọn iru ẹrọ ati awọn ẹya ara ẹrọ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Atilẹyin fun ọpa akọle ati ọpọlọpọ awọn eroja UI, olupilẹṣẹ mod, ifihan foju, ati diẹ ninu awọn ẹya kọsọ aṣa wa.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Atilẹyin fun ọpọlọpọ awọn ẹya ati awọn imọran, ati ẹlẹda ti ibi iduro ibi iduro.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Awọn awokose fun awọn Android app, pẹlu ikalara Android aṣamubadọgba.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Awọn awokose fun iṣakoso window, jẹ ki awọn ere gbe, tunto, tunkọ ati ipare window Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Nipasẹ Polyfrost, awokose fun oju-iwe Alakoso.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Awokose fun igi akọle UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Awokose fun ero Void Edit ati Agbohunsile.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Ise agbese Voidstrap jẹ orita ti, ti ipilẹṣẹ nipasẹ pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Nipasẹ returnrqt, ẹniti iwe-aṣẹ ti wa ni ipamọ.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Nipasẹ lepoco, ile-ikawe UI lẹhin gbogbo window Voidstrap, ti a lo nipasẹ orita tiwa.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Nipasẹ crosire, akoko asiko shader RiShade nṣiṣẹ.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Awọn awoṣe RiDepth ti wa ni itanran aifwy lati.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>O ṣe afikun lori awọn agbara NVIDIA DLSS ni RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Nipasẹ VinegarHQ, eyiti o nṣiṣẹ Roblox ati Roblox Studio lori Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Nipasẹ ful1e5, ti a lo fun awọn kọsọ aṣa.</value>
+  </data>
 </root>

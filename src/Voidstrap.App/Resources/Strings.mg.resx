@@ -11388,4 +11388,64 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Mandeha ny RiShade, ary tsy afaka miara-mandeha ao amin'ny Mocktail ny RiShade sy ReShade, ka nodinganina ny ReShade. Vonoy ny RiShade na ampiasao ny Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiration sy credits</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap dia tsy hisy raha tsy misy ireo tetikasa sy olona etsy ambany. Misaotra anareo rehetra.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>aingam-panahy</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Miorina amin'ny</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Sehatra sy endri-javatra</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny lohan-dohateny sy singa UI maro, ny mpamorona mod, ny fampisehoana virtoaly, ary ny sasany amin'ireo endri-tsoratry ny cursor mahazatra.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny endri-javatra sy hevitra maro, ary ny mpamorona ny dock overlay.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny fampiharana Android, miaraka amin'ny fampifanarahana Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny fanaraha-maso ny varavarankely, mamela ny lalao hivezivezy, hanova ny habeny, hanova ny lohateny ary hanalefaka ny varavarankely Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Avy amin'i Polyfrost, ny aingam-panahy ho an'ny pejy Manager.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny UI bar titre.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Ny aingam-panahy ho an'ny hevitra Void Edit sy ny Mpanoratra.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Ny tetikasa Voidstrap dia sampana, navoakan'ny pizzaboxer tany am-boalohany.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Avy amin'i returnrqt, izay voatahiry ny fahazoan-dàlana.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Avy amin'ny lepoco, ny tranomboky UI ao ambadiky ny varavarankely Voidstrap rehetra, ampiasaina amin'ny alàlan'ny fork manokana.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Amin'ny crosire, mandeha ny fotoana fiasan'ny shader RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Ny modely RiDepth dia namboarina tsara avy amin'ny.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Fanampiny amin'ny hery NVIDIA DLSS ao amin'ny RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Amin'ny VinegarHQ, izay mihazakazaka Roblox ary Roblox Studio amin'ny Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Amin'ny ful1e5, ampiasaina amin'ny cursor mahazatra.</value>
+  </data>
 </root>

@@ -11388,4 +11388,64 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade सक्रिय छ, र RiShade र ReShade Mocktail मा सँगै चल्न सक्दैनन्, त्यसैले ReShade छोडियो। RiShade बन्द गर्नुहोस् वा Sober प्रयोग गर्नुहोस्।</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>प्रेरणा र क्रेडिट</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap परियोजनाहरू र तलका मानिसहरू बिना अवस्थित हुँदैन। सबैलाई धन्यवाद।</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>प्रेरणा</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>मा निर्मित</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>प्लेटफर्म र सुविधाहरू</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>शीर्षक पट्टी र धेरै UI तत्वहरू, मोड जनरेटर, भर्चुअल डिस्प्ले, र हाम्रा केही अनुकूलन कर्सर सुविधाहरूको लागि प्रेरणा।</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>धेरै सुविधाहरू र विचारहरूको लागि प्रेरणा, र डक ओभरले को निर्माता।</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Android एपको लागि प्रेरणा, एट्रिब्यूट गरिएको Android अनुकूलनका साथ।</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>सञ्झ्याल नियन्त्रणको लागि प्रेरणा, खेलहरूलाई Roblox सञ्झ्याललाई सार्न, रिसाइज, रिटाइटल र फेड गर्न दिने।</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>द्वारा Polyfrost, प्रबन्धक पृष्ठको लागि प्रेरणा।</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>शीर्षक पट्टी UI को लागि प्रेरणा।</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit र रेकर्डरको विचारको लागि प्रेरणा।</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>परियोजना Voidstrap मूल रूपमा pizzaboxer द्वारा जारी गरिएको फोर्क हो।</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>द्वारा returnrqt, जसको इजाजतपत्र सुरक्षित छ।</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco द्वारा, प्रत्येक Voidstrap विन्डोको पछाडिको UI पुस्तकालय, हाम्रो आफ्नै फोर्क मार्फत प्रयोग गरिन्छ।</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire द्वारा, शेडर रनटाइम RiShade चल्छ।</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>मोडेल RiDepth बाट राम्रो ट्युन गरिएको छ।</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>यसको थप शक्तिहरू NVIDIA DLSS RiShade मा।</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ द्वारा, जुन Roblox र Roblox Studio Linux मा चल्छ।</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ful1e5 द्वारा, अनुकूलन कर्सरहरूको लागि प्रयोग गरियो।</value>
+  </data>
 </root>

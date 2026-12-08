@@ -11697,4 +11697,64 @@ RiShade فعال شود؟</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade روشن است و RiShade و ReShade نمی‌توانند در Mocktail با هم اجرا شوند، پس ReShade نادیده گرفته می‌شود. RiShade را خاموش کنید یا از Sober استفاده کنید.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>الهام و اعتبار</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap بدون پروژه ها و افراد زیر وجود نخواهد داشت. از همه شما متشکرم.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>الهام بخش</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>ساخته شده بر روی</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>پلتفرم ها و ویژگی ها</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>الهام بخش نوار عنوان و بسیاری از عناصر رابط کاربری، مولد مد، نمایشگر مجازی و برخی از ویژگی‌های مکان‌نمای سفارشی ما.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>الهام بخش بسیاری از ویژگی‌ها و ایده‌ها، و خالق پوشش حوض.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>الهام بخش Android برنامه، با Android سازگاری.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>الهام بخش برای کنترل پنجره، اجازه دادن به بازی ها حرکت، تغییر اندازه، بازنویسی و محو کردن پنجره Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>توسط Polyfrost، الهام بخش صفحه مدیر.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>الهام بخش UI نوار عنوان.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>الهام بخش ایده Void Edit و ضبط کننده.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>پروژه Voidstrap فورکی است که در ابتدا توسط pizzaboxer منتشر شد.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>توسط returnrqt، که مجوز آن حفظ شده است.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>تا lepoco، کتابخانه UI در پشت هر پنجره Voidstrap، از طریق فورک خودمان استفاده می‌شود.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>تا crosire، زمان اجرای سایه زن RiShade اجرا می شود.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>مدل RiDepth به خوبی تنظیم شده است.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>قدرت های اضافی آن NVIDIA DLSS در RiShade است.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>توسط VinegarHQ، که Roblox و Roblox Studio در Linux اجرا می‌شوند.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>توسط ful1e5، برای مکان نماهای سفارشی استفاده می شود.</value>
+  </data>
 </root>

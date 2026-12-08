@@ -11388,4 +11388,64 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>Kua kā a RiShade, ā, e kore e taea e RiShade me ReShade te rere tahi i Mocktail, nō reira ka pekehia a ReShade. Wetohia a RiShade, whakamahia rānei a Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiration and credits</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap karekau e noho me kore nga kaupapa me nga tangata kei raro nei. Tēnā koutou katoa.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Hiranga</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>I hangaia ki runga</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Nga papa me nga ahuatanga</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Ko te whakatenatena mo te pae taitara me te maha o nga huānga UI, te kaiwhakaputa mod, te whakaaturanga mariko, me etahi o a maatau ahuatanga pehu.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Ko te hiringa mo nga ahuatanga me nga whakaaro maha, me te kaihanga o te whakakikorua tauranga.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Te faaururaa mo te Android taupānga, me te Android urutaunga.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ko te hiringa mo te whakahaere matapihi, te tuku keemu ki te neke, te huri i te rahi, te whakaingoatanga me te memeha i te Roblox matapihi.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Na Polyfrost, te faaururaa mo te wharangi Kaiwhakahaere.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Te faaururaa mo te pae taitara UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Ko te hiringa mo te whakaaro o Void Edit me te Kaituhi.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Ko te kaupapa Voidstrap he marau o, i tukuna tuatahitia e pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Na returnrqt, kua tiakina tana raihana.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Na lepoco, te whare pukapuka UI kei muri i ia Voidstrap matapihi, i whakamahia ma ta tatou ake marau.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Hei te crosire, ka rere te wa mahi whakamarumaru RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Ko te tauira RiDepth he mea pai mai i.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ko tana taapiri i nga mana NVIDIA DLSS i RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Na VinegarHQ, e rere ana Roblox me Roblox Studio i runga Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Na ful1e5, whakamahia mo nga pehu ritenga.</value>
+  </data>
 </root>

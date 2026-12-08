@@ -11697,4 +11697,64 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade เปิดอยู่ และ RiShade กับ ReShade ทำงานพร้อมกันใน Mocktail ไม่ได้ จึงข้าม ReShade ปิด RiShade หรือใช้ Sober</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>แรงบันดาลใจและเครดิต</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap จะเกิดขึ้นไม่ได้หากไม่มีโครงการและผู้คนด้านล่าง ขอบคุณทุกท่าน.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>แรงบันดาลใจ</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>สร้างขึ้นเมื่อ</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>แพลตฟอร์มและฟีเจอร์</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>แรงบันดาลใจสำหรับแถบหัวเรื่องและองค์ประกอบ UI มากมาย ตัวสร้าง mod การแสดงผลเสมือนจริง และคุณสมบัติเคอร์เซอร์แบบกำหนดเองบางส่วนของเรา</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>แรงบันดาลใจสำหรับฟีเจอร์และไอเดียมากมาย และผู้สร้างโอเวอร์เลย์ Dock</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>แรงบันดาลใจสำหรับแอป Android พร้อมด้วยการดัดแปลง Android</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>แรงบันดาลใจในการควบคุมหน้าต่าง ปล่อยให้เกมเคลื่อนไหว ปรับขนาด เปลี่ยนชื่อเรื่อง และเฟดหน้าต่าง Roblox</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>โดย Polyfrost แรงบันดาลใจของเพจผู้จัดการ</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>แรงบันดาลใจสำหรับ UI แถบหัวเรื่อง</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>แรงบันดาลใจสำหรับแนวคิดของ Void Edit และผู้บันทึก</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>โปรเจ็กต์ Voidstrap เป็นทางแยกของ เปิดตัวครั้งแรกโดย pizzaboxer</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>โดย returnrqt ซึ่งมีใบอนุญาตคงอยู่</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>โดย lepoco ไลบรารี UI ที่อยู่ด้านหลังทุกหน้าต่าง Voidstrap ซึ่งใช้ผ่านทางแยกของเราเอง</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>โดย crosire รันไทม์เชเดอร์ RiShade จะทำงาน</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>โมเดล RiDepth ได้รับการปรับแต่งอย่างละเอียด</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>เพิ่มพลัง NVIDIA DLSS ใน RiShade</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>โดย VinegarHQ ซึ่งรัน Roblox และ Roblox Studio บน Linux</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>โดย ful1e5 ใช้สำหรับเคอร์เซอร์แบบกำหนดเอง</value>
+  </data>
 </root>

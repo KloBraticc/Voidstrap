@@ -11388,4 +11388,64 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade gbanyere, RiShade na ReShade enweghị ike ịrụ ọrụ ọnụ na Mocktail, ya mere a gafere ReShade. Gbanyụọ RiShade ma ọ bụ jiri Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Mkpali na kredit</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap agaghị adị na-enweghị ọrụ na ndị nọ n'okpuru. Daalụ niile.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Nkwalite</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Ewuru na</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platform na atụmatụ</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Ihe mkpali maka mmanya mmanya na ọtụtụ ihe UI, ihe na-emepụta mod, ihe ngosi mebere, yana ụfọdụ njirimara cursor omenala anyị.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Mkpali maka ọtụtụ atụmatụ na echiche, yana onye okike nke ihe mkpuchi ụgbọ mmiri.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Ihe mkpali maka ngwa Android, nwere ngbanwe Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Ihe mkpali maka njikwa mpio, ikwe ka egwuregwu gaa n'ihu, gbanwee nha, retitle ma mebie windo Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Site na Polyfrost, mkpali maka ibe njikwa.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Mkpali maka ogwe aha aha UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Mkpali maka echiche nke Void Edit na onye na-edekọ ihe.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Ọrụ a Voidstrap bụ ndụdụ nke pizzaboxer wepụtara na mbụ.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Site returnrqt, onye echekwara ikike ya.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Site na lepoco, ọba akwụkwọ UI dị n'azụ windo Voidstrap ọ bụla, ejiri ndụdụ nke anyị.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Site crosire, shader runtime RiShade na-agba ọsọ.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Ụdị RiDepth dị mma site na.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ọ na-agbakwunye na ike NVIDIA DLSS na RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Site na VinegarHQ, nke na-agba Roblox na Roblox Studio na Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Site ful1e5, ejiri maka cursors omenala.</value>
+  </data>
 </root>

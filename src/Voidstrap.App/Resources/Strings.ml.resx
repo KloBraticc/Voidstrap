@@ -11388,4 +11388,64 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade ഓണാണ്, RiShade-ഉം ReShade-ഉം Mocktail-ൽ ഒരുമിച്ച് പ്രവർത്തിക്കില്ല, അതിനാൽ ReShade ഒഴിവാക്കി. RiShade ഓഫാക്കുക അല്ലെങ്കിൽ Sober ഉപയോഗിക്കുക.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>പ്രചോദനവും ക്രെഡിറ്റുകളും</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>താഴെയുള്ള പ്രോജക്റ്റുകളും ആളുകളും ഇല്ലാതെ Voidstrap നിലനിൽക്കില്ല. എല്ലാവർക്കും നന്ദി.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>പ്രചോദനം</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>പണിതത്</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>പ്ലാറ്റ്ഫോമുകളും സവിശേഷതകളും</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>ടൈറ്റിൽ ബാറിനും നിരവധി യുഐ ഘടകങ്ങൾക്കും മോഡ് ജനറേറ്ററിനും വെർച്വൽ ഡിസ്‌പ്ലേയ്ക്കും ഞങ്ങളുടെ ചില ഇഷ്‌ടാനുസൃത കഴ്‌സർ ഫീച്ചറുകൾക്കുമുള്ള പ്രചോദനം.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>നിരവധി ഫീച്ചറുകൾക്കും ആശയങ്ങൾക്കുമുള്ള പ്രചോദനം, ഡോക്ക് ഓവർലേയുടെ സ്രഷ്ടാവ്.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>ആട്രിബ്യൂട്ട് ചെയ്ത Android അഡാപ്റ്റേഷനുകൾക്കൊപ്പം Android ആപ്പിനുള്ള പ്രചോദനം.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>വിൻഡോ നിയന്ത്രണത്തിനായുള്ള പ്രചോദനം, ഗെയിമുകളെ നീക്കാനും വലുപ്പം മാറ്റാനും പുനർനാമകരണം ചെയ്യാനും Roblox വിൻഡോ മങ്ങാനും അനുവദിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Polyfrost, മാനേജർ പേജിനുള്ള പ്രചോദനം.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>ടൈറ്റിൽ ബാർ യുഐയുടെ പ്രചോദനം.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Void Edit എന്ന ആശയത്തിനും റെക്കോർഡർ എന്ന ആശയത്തിനും പ്രചോദനം.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>പ്രൊജക്റ്റ് Voidstrap ഒരു ഫോർക്ക് ആണ്, യഥാർത്ഥത്തിൽ pizzaboxer പുറത്തിറക്കി.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>returnrqt പ്രകാരം, ആരുടെ ലൈസൻസ് സംരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>lepoco വഴി, ഓരോ Voidstrap ജാലകത്തിനും പിന്നിലുള്ള UI ലൈബ്രറി, നമ്മുടെ സ്വന്തം ഫോർക്കിലൂടെയാണ് ഉപയോഗിക്കുന്നത്.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>crosire, ഷേഡർ റൺടൈം RiShade പ്രവർത്തിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>മോഡൽ RiDepth നന്നായി ട്യൂൺ ചെയ്തിട്ടുണ്ട്.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>RiShade എന്നതിലെ NVIDIA DLSS അതിൻ്റെ ആഡ് ഓൺ പവർ.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>VinegarHQ, ഇത് Roblox, Roblox Studio എന്നിവയിൽ Linux പ്രവർത്തിക്കുന്നു.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത കഴ്‌സറുകൾക്കായി ful1e5 ഉപയോഗിച്ചു.</value>
+  </data>
 </root>

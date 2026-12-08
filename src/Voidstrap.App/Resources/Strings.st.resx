@@ -11389,4 +11389,64 @@ Bulela RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade e butsoe, 'me RiShade le ReShade li ke ke tsa sebetsa hammoho ho Mocktail, kahoo ReShade e tlōloa. Tima RiShade kapa u sebelise Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Khothatso le mekitlane</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap e ka be e se teng ntle le merero le batho ba ka tlase. Ke leboha bohle.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Tlhohleletso</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>E hahiloe holim'a</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforms le likarolo</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Khothatso bakeng sa bar ea sehlooho le likarolo tse ngata tsa UI, jenereithara ea mod, ponts'o ea sebele, le tse ling tsa likarolo tsa rona tsa tloaelo tsa cursor.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Khothatso ea likarolo le mehopolo e mengata, le moetsi oa boema-kepe.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Khothatso bakeng sa Android app, e nang le litlatsetso tsa Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Tšusumetso ea taolo ea lifensetere, ho tlohella lipapali ho sisinyeha, ho fetola boholo, retitle le ho fifatsa fensetere ea Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Ka Polyfrost, khothatso bakeng sa leqephe la Motsamaisi.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Khothatso bakeng sa UI ea bar ea sehlooho.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Tšusumetso ea mohopolo oa Void Edit le Mohatisi.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Morero Voidstrap ke fereko ea, e lokollotsoeng qalong ke pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Ka returnrqt, bao lengolo la bona le bolokiloeng.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Ka lepoco, laeborari ea UI e ka morao ho lifensetere Voidstrap tsohle, tse sebelisoang ka fereko ea rona.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Ka crosire, nako ea ho sebetsa ea shader RiShade e ea sebetsa.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Mohlala RiDepth o hlophisitsoe hantle ho tloha ho.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Keketso ea eona holim'a matla NVIDIA DLSS ho RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Ka VinegarHQ, e mathang Roblox le Roblox Studio ka Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Ka ful1e5, e sebelisetsoang li-cursor tsa tloaelo.</value>
+  </data>
 </root>

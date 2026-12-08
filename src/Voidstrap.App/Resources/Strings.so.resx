@@ -11390,4 +11390,64 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade waa shidan yahay, RiShade iyo ReShade si wada jir ah ugama shaqeyn karaan Mocktail, sidaas darteed ReShade waa laga boodayaa. Dami RiShade ama isticmaal Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Dhiirigelin iyo credits</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ma jirayaan la'aantood mashaariicda iyo dadka hoose. Waad mahadsan tihiin dhammaan.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Waxyi</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Lagu dhisay</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platforms iyo sifooyinka</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>Dhiirrigelinta ciwaanka ciwaanka iyo walxo badan oo UI ah, dhaliye mod-ka, soo bandhigida farsamada, iyo qaar ka mid ah astaamaha cursor-keena gaarka ah.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>Dhiirrigelinta sifooyin iyo fikrado badan, iyo abuuraha dul-saarista.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>Dhiirrigelinta Android app, oo leh laqabsi Android.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>Dhiirrigelinta xakamaynta daaqadda, u oggolaanshaha ciyaaraha inay dhaqaaqaan, cabbiraan, dib u habeeyaan oo ay libdhaan daaqadda Roblox.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>Waxaa qoray Polyfrost, dhiirigelinta bogga Maareeyaha.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>Dhiirrigelinta ciwaanka UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>Dhiirigelinta fikradda Void Edit iyo duubista.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>Mashruuca Voidstrap waa fargeeto, asal ahaan waxaa sii daayay pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>Waxaa qoray returnrqt, oo shatigiisa la ilaaliyo.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>Marka la eego lepoco, maktabadda UI ee ka dambeysa daaqad kasta Voidstrap, oo loo isticmaalo fargeeto noo gaar ah.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Marka la eego crosire, wakhtiga shader runtime RiShade wuu socdaa.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>Qaabka RiDepth wuu ku fiican yahay.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Waxay ku darsataa awoodaha NVIDIA DLSS gudaha RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>Waxaa qoray VinegarHQ, oo ku shaqeeya Roblox iyo Roblox Studio oo ku socda Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Waxaa qoray ful1e5, oo loo isticmaalo cursarada gaarka ah.</value>
+  </data>
 </root>

@@ -11387,4 +11387,64 @@ Ekzemplo:
   <data name="Ui.ReShade.Linux.RiShadeConflict" xml:space="preserve">
     <value>RiShade estas ŝaltita, kaj RiShade kaj ReShade ne povas funkcii kune en Mocktail, do ReShade estas preterlasita. Malŝaltu RiShade aŭ uzu Sober.</value>
   </data>
+  <data name="Ui.About.Credits.Title" xml:space="preserve">
+    <value>Inspiro kaj kreditoj</value>
+  </data>
+  <data name="Ui.About.Credits.Intro" xml:space="preserve">
+    <value>Voidstrap ne ekzistus sen la projektoj kaj homoj sube. Dankon al vi ĉiuj.</value>
+  </data>
+  <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
+    <value>Inspiro</value>
+  </data>
+  <data name="Ui.About.Credits.BuiltOn" xml:space="preserve">
+    <value>Konstruita sur</value>
+  </data>
+  <data name="Ui.About.Credits.Platforms" xml:space="preserve">
+    <value>Platformoj kaj funkcioj</value>
+  </data>
+  <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
+    <value>La inspiro por la titolbreto kaj multaj UI-elementoj, la modgeneratoro, la virtuala ekrano, kaj kelkaj el niaj kutimaj kursoraj funkcioj.</value>
+  </data>
+  <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
+    <value>La inspiro por multaj funkcioj kaj ideoj, kaj la kreinto de la dokkovraĵo.</value>
+  </data>
+  <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
+    <value>La inspiro por la Android apo, kun atribuitaj Android adaptoj.</value>
+  </data>
+  <data name="Ui.About.Credits.Funkstrap" xml:space="preserve">
+    <value>La inspiro por fenestrokontrolo, lasante ludojn movi, regrandigi, retitoligi kaj faligi la Roblox fenestron.</value>
+  </data>
+  <data name="Ui.About.Credits.OneClient" xml:space="preserve">
+    <value>De Polyfrost, la inspiro por la paĝo Administranto.</value>
+  </data>
+  <data name="Ui.About.Credits.Helium" xml:space="preserve">
+    <value>La inspiro por la titolbreto UI.</value>
+  </data>
+  <data name="Ui.About.Credits.Squiredot" xml:space="preserve">
+    <value>La inspiro por la ideo de Void Edit kaj la Registrilo.</value>
+  </data>
+  <data name="Ui.About.Credits.Corestrap" xml:space="preserve">
+    <value>La projekto Voidstrap estas forko de, origine publikigita de pizzaboxer.</value>
+  </data>
+  <data name="Ui.About.Credits.FishstrapBase" xml:space="preserve">
+    <value>De returnrqt, kies permesilo estas konservita.</value>
+  </data>
+  <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
+    <value>De lepoco, la UI-biblioteko malantaŭ ĉiu Voidstrap fenestro, uzata per nia propra forko.</value>
+  </data>
+  <data name="Ui.About.Credits.ReShade" xml:space="preserve">
+    <value>Antaŭ crosire, la ombra rultempo RiShade funkcias.</value>
+  </data>
+  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
+    <value>La modelo RiDepth estas bone agordita de.</value>
+  </data>
+  <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
+    <value>Ĝiaj aldonaj potencoj NVIDIA DLSS en RiShade.</value>
+  </data>
+  <data name="Ui.About.Credits.Sober" xml:space="preserve">
+    <value>De VinegarHQ, kiuj funkcias Roblox kaj Roblox Studio sur Linux.</value>
+  </data>
+  <data name="Ui.About.Credits.Bibata" xml:space="preserve">
+    <value>Per ful1e5, uzata por kutimaj kursoroj.</value>
+  </data>
 </root>
