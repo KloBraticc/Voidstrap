@@ -35,6 +35,8 @@ public partial class HomePage
 
     private const string LearnMoreKey = "learnmore";
 
+    private const string Wrapped2026Key = "wrapped2026";
+
     private static string[] AllSectionKeys => [.. RobloxSectionKeys, .. StudioSectionKeys];
 
     private static List<string> HiddenSections => App.Settings.Prop.HomeHiddenSections ??= new List<string>();
@@ -72,6 +74,7 @@ public partial class HomePage
             "catalog" => Strings.Ui_Home_SectionCatalog,
             "continue" => Strings.Ui_Home_SectionContinue,
             LearnMoreKey => Strings.Ui_Home_LearnMore,
+            Wrapped2026Key => Strings.Ui_Home_Wrapped2026,
             "studioFavorites" => Strings.Ui_Home_SectionStudioFavorites,
             "studioRecent" => Strings.Ui_Home_SectionStudioRecent,
             "studioOwned" => Strings.Ui_Home_SectionStudioOwned,
@@ -179,9 +182,13 @@ public partial class HomePage
     private void RefreshHiddenTrays()
     {
         List<string> hidden = HiddenSections;
-        PopulateHiddenTray(RobloxHiddenTray, RobloxHiddenChips, [.. RobloxSectionKeys, LearnMoreKey], hidden);
-        LearnMoreGroup.Visibility = hidden.Contains(LearnMoreKey) ? Visibility.Collapsed : Visibility.Visible;
+        PopulateHiddenTray(RobloxHiddenTray, RobloxHiddenChips, [.. RobloxSectionKeys, LearnMoreKey, Wrapped2026Key], hidden);
+        bool learnHidden = hidden.Contains(LearnMoreKey);
+        LearnMoreGroup.Visibility = learnHidden ? Visibility.Collapsed : Visibility.Visible;
         LearnMoreHideButton.Visibility = _viewModel.IsLayoutEditMode ? Visibility.Visible : Visibility.Collapsed;
+        Wrapped2026Group.Margin = learnHidden ? new Thickness(0) : new Thickness(8, 0, 0, 0);
+        Wrapped2026Group.Visibility = hidden.Contains(Wrapped2026Key) ? Visibility.Collapsed : Visibility.Visible;
+        Wrapped2026HideButton.Visibility = _viewModel.IsLayoutEditMode ? Visibility.Visible : Visibility.Collapsed;
         PopulateHiddenTray(StudioHiddenTray, StudioHiddenChips, StudioSectionKeys, hidden);
     }
 
@@ -228,6 +235,12 @@ public partial class HomePage
     {
         if (Window.GetWindow(this) is MainWindow main)
             main.ShowLearnMore();
+    }
+
+    private void Wrapped2026_Click(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is MainWindow main)
+            main.ShowWrapped2026();
     }
 
     private void SetLayoutEditMode(bool enabled)
@@ -338,6 +351,17 @@ public partial class HomePage
         List<string> hidden = HiddenSections;
         if (!hidden.Contains(LearnMoreKey))
             hidden.Add(LearnMoreKey);
+        App.Settings.SaveDeferred();
+        ApplyHomeLayout();
+        PluginAnchors.ApplyAll();
+    }
+
+    private void Wrapped2026Hide_Click(object sender, RoutedEventArgs e)
+    {
+        PushLayoutUndo();
+        List<string> hidden = HiddenSections;
+        if (!hidden.Contains(Wrapped2026Key))
+            hidden.Add(Wrapped2026Key);
         App.Settings.SaveDeferred();
         ApplyHomeLayout();
         PluginAnchors.ApplyAll();

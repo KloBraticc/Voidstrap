@@ -2108,6 +2108,20 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Home_LearnMore => ResourceManager.GetString("Ui.Home.LearnMore", resourceCulture);
         public static string Ui_Home_LearnMore_Description => ResourceManager.GetString("Ui.Home.LearnMore.Description", resourceCulture);
+        public static string Ui_Home_Wrapped2026 => ResourceManager.GetString("Ui.Home.Wrapped2026", resourceCulture);
+        public static string Ui_Wrapped_Title => ResourceManager.GetString("Ui.Wrapped.Title", resourceCulture);
+        public static string Ui_Wrapped_NoAccountMessage => ResourceManager.GetString("Ui.Wrapped.NoAccountMessage", resourceCulture);
+        public static string Ui_Wrapped_UserNotFound => ResourceManager.GetString("Ui.Wrapped.UserNotFound", resourceCulture);
+        public static string Ui_Wrapped_LoadFailedMessage => ResourceManager.GetString("Ui.Wrapped.LoadFailedMessage", resourceCulture);
+        public static string Ui_Wrapped_Loading => ResourceManager.GetString("Ui.Wrapped.Loading", resourceCulture);
+        public static string Ui_Wrapped_SignIn => ResourceManager.GetString("Ui.Wrapped.SignIn", resourceCulture);
+        public static string Ui_Wrapped_LookupPlaceholder => ResourceManager.GetString("Ui.Wrapped.LookupPlaceholder", resourceCulture);
+        public static string Ui_Wrapped_LookupAction => ResourceManager.GetString("Ui.Wrapped.LookupAction", resourceCulture);
+        public static string Ui_Wrapped_RefreshTooltip => ResourceManager.GetString("Ui.Wrapped.RefreshTooltip", resourceCulture);
+        public static string Ui_Wrapped_SwitchUserTooltip => ResourceManager.GetString("Ui.Wrapped.SwitchUserTooltip", resourceCulture);
+        public static string Ui_Wrapped_PrevTooltip => ResourceManager.GetString("Ui.Wrapped.PrevTooltip", resourceCulture);
+        public static string Ui_Wrapped_NextTooltip => ResourceManager.GetString("Ui.Wrapped.NextTooltip", resourceCulture);
+        public static string Ui_Wrapped_Replay => ResourceManager.GetString("Ui.Wrapped.Replay", resourceCulture);
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);

@@ -8126,6 +8126,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TeardownHoverTag();
         if (_friendsPage != null)
             _friendsPage.RequestCountChanged -= FriendsPage_RequestCountChanged;
+        if (_wrapped2026Window != null)
+        {
+            _wrapped2026Window.Closed -= OnWrapped2026Closed;
+            _wrapped2026Window.Close();
+            _wrapped2026Window = null;
+        }
         if (_searchSpanTimer != null)
         {
             _searchSpanTimer.Stop();
@@ -9307,6 +9313,32 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         view.SourceChosen -= BootstrapperImport_SourceChosen;
         view.Release();
         BootstrapperImportHost.Content = null;
+    }
+
+    private Wrapped2026Window? _wrapped2026Window;
+
+    public void ShowWrapped2026()
+    {
+        if (_wrapped2026Window != null)
+        {
+            if (_wrapped2026Window.WindowState == System.Windows.WindowState.Minimized)
+                _wrapped2026Window.WindowState = System.Windows.WindowState.Normal;
+            _wrapped2026Window.Activate();
+            return;
+        }
+        CloseActiveModal();
+        Wrapped2026Window window = new(this);
+        window.Closed += OnWrapped2026Closed;
+        _wrapped2026Window = window;
+        window.Show();
+    }
+
+    private void OnWrapped2026Closed(object? sender, EventArgs e)
+    {
+        if (sender is Wrapped2026Window window)
+            window.Closed -= OnWrapped2026Closed;
+        if (ReferenceEquals(_wrapped2026Window, sender))
+            _wrapped2026Window = null;
     }
 
     public void ShowLearnMore()

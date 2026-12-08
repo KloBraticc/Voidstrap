@@ -1,0 +1,1484 @@
+using System.Collections.Concurrent;
+
+namespace Voidstrap.Integrations;
+
+internal static class RobloxWrappedService
+{
+    private const int TargetYear = 2026;
+    private const int MaxBadgePages = 5;
+    private const int MaxResponseBytes = 4 * 1024 * 1024;
+
+    private sealed class GameAccumulator
+    {
+        public long UniverseId { get; set; }
+        public long PlaceId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string CreatorName { get; set; } = string.Empty;
+        public string IconUrl { get; set; } = string.Empty;
+        public string Genre { get; set; } = string.Empty;
+        public int Badges2026 { get; set; }
+        public double Hours2026 { get; set; }
+        public int Sessions2026 { get; set; }
+        public int LikePercent { get; set; } = -1;
+        public long ActivePlayers { get; set; }
+        public long TotalVisits { get; set; }
+        public bool IsFavorite { get; set; }
+        public bool InContinue { get; set; }
+        public int ContinueRank { get; set; } = int.MaxValue;
+    }
+
+    private sealed class BadgeFetchSummary
+    {
+        public int Count2026 { get; init; }
+        public bool Capped { get; init; }
+        public bool Unavailable { get; init; }
+        public string PeakMonth { get; init; } = string.Empty;
+        public int PeakMonthCount { get; init; }
+        public int DistinctGames { get; init; }
+        public WrappedBadge? Rarest { get; init; }
+        public Dictionary<long, (int Count, string Name)> PlaceBadgeCounts { get; init; } = new();
+    }
+
+    private sealed class FriendsSummary
+    {
+        public List<WrappedFriend> Squad { get; init; } = new();
+        public WrappedFriend? Sidekick { get; init; }
+    }
+
+    private sealed class GroupsSummary
+    {
+        public int Count { get; init; }
+        public WrappedGroup? Featured { get; init; }
+    }
+
+    private sealed class AvatarSummary
+    {
+        public string RigType { get; init; } = string.Empty;
+        public int EquippedCount { get; init; }
+        public int OutfitsCount { get; init; }
+    }
+
+    private sealed class ContinueAndFavoriteSummary
+    {
+        public List<(long UniverseId, long PlaceId, string Name, int Rank)> ContinueGames { get; init; } = new();
+        public List<(long UniverseId, long PlaceId, string Name, string Creator, long Visits)> FavoriteGames { get; init; } = new();
+    }
+
+    private sealed class Local2026Stats
+    {
+        public double TotalHours { get; init; }
+        public int TotalSessions { get; init; }
+        public int BestStreakDays { get; init; }
+        public int DaysPlayed { get; init; }
+        public Dictionary<long, (double Hours, int Sessions, long PlaceId, string Name)> ByUniverse { get; init; } = new();
+    }
+
+    public static async Task<RobloxWrappedData> LoadAsync(string? explicitUserInput, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxWrappedService::LoadAsync";
+        try
+        {
+            (long userId, bool isSignedIn, bool isLookup, string? cookie, string? error) = await ResolveTargetUserAsync(explicitUserInput, token)
+                .ConfigureAwait(false);
+            if (!string.IsNullOrEmpty(error))
+                return new RobloxWrappedData { Status = WrappedLoadStatus.Failed, StatusMessage = error };
+            if (userId <= 0)
+            {
+                return new RobloxWrappedData
+                {
+                    Status = WrappedLoadStatus.NeedsAccount,
+                    StatusMessage = Strings.Ui_Wrapped_NoAccountMessage,
+                };
+            }
+
+            bool hasLiveCookie = isSignedIn && !string.IsNullOrEmpty(cookie) && string.Equals(cookie, RobloxCookie.Get(), StringComparison.Ordinal);
+            App.Logger?.WriteLine(LOG_IDENT, $"Loading Roblox Wrapped 2026 for user {userId} (signedIn: {isSignedIn}, lookup: {isLookup})");
+
+            Task<JsonDocument?> userTask = GetJsonAsync($"https://users.roblox.com/v1/users/{userId}", null, token);
+            Task<JsonDocument?> friendsCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/friends/count", cookie, token);
+            Task<JsonDocument?> followersCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/followers/count", null, token);
+            Task<JsonDocument?> followingCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/followings/count", null, token);
+            Task<JsonDocument?> premiumTask = isSignedIn
+                ? GetJsonAsync($"https://premiumfeatures.roblox.com/v1/users/{userId}/validate-membership", cookie, token)
+                : Task.FromResult<JsonDocument?>(null);
+            Task<JsonDocument?> avatarFullTask = GetJsonAsync(
+                $"https://thumbnails.roblox.com/v1/users/avatar?userIds={userId}&size=420x420&format=Png&isCircular=false",
+                null,
+                token
+            );
+            Task<JsonDocument?> headshotTask = GetJsonAsync(
+                $"https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds={userId}&size=150x150&format=Png&isCircular=true",
+                null,
+                token
+            );
+
+            Task<BadgeFetchSummary> badgesTask = LoadBadges2026Async(userId, cookie, token);
+            Task<ContinueAndFavoriteSummary> discoveryTask = LoadContinueAndFavoritesAsync(userId, cookie, token);
+            Task<FriendsSummary> friendsTask = LoadFriendsAndSquadAsync(userId, hasLiveCookie, cookie, token);
+            Task<GroupsSummary> groupsTask = LoadGroupsAsync(userId, cookie, token);
+            Task<AvatarSummary> avatarTask = LoadAvatarDetailsAsync(userId, cookie, token);
+            Task<(int Count, bool Capped)> purchasesTask = isSignedIn
+                ? Load2026PurchaseCountAsync(userId, cookie, token)
+                : Task.FromResult((0, false));
+            Task<Local2026Stats> localStatsTask = Task.Run(() => ReadLocal2026Stats(userId, isLookup), token);
+
+            await Task.WhenAll(
+                userTask,
+                friendsCountTask,
+                followersCountTask,
+                followingCountTask,
+                premiumTask,
+                avatarFullTask,
+                headshotTask,
+                badgesTask,
+                discoveryTask,
+                friendsTask,
+                groupsTask,
+                avatarTask,
+                purchasesTask,
+                localStatsTask
+            ).ConfigureAwait(false);
+
+            using JsonDocument? userDoc = userTask.Result;
+            using JsonDocument? friendsCountDoc = friendsCountTask.Result;
+            using JsonDocument? followersCountDoc = followersCountTask.Result;
+            using JsonDocument? followingCountDoc = followingCountTask.Result;
+            using JsonDocument? premiumDoc = premiumTask.Result;
+            using JsonDocument? avatarFullDoc = avatarFullTask.Result;
+            using JsonDocument? headshotDoc = headshotTask.Result;
+
+            JsonElement? userRoot = userDoc?.RootElement;
+            string username = ReadString(userRoot, "name");
+            string displayName = ReadString(userRoot, "displayName");
+            if (username.Length == 0)
+            {
+                RobloxChatUser? cached = RobloxChat.GetCachedUser(userId);
+                username = cached?.Name ?? userId.ToString(CultureInfo.InvariantCulture);
+                if (displayName.Length == 0)
+                    displayName = cached?.DisplayName ?? username;
+            }
+            if (displayName.Length == 0)
+                displayName = username;
+
+            DateTimeOffset? created = DateTimeOffset.TryParse(
+                ReadString(userRoot, "created"),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind,
+                out DateTimeOffset parsedCreated
+            )
+                ? parsedCreated
+                : null;
+            int yearsOnRoblox = created.HasValue ? Math.Max(0, TargetYear - created.Value.Year) : 0;
+            bool verified =
+                userRoot is { ValueKind: JsonValueKind.Object } ur
+                && ur.TryGetProperty("hasVerifiedBadge", out JsonElement vb)
+                && vb.ValueKind == JsonValueKind.True;
+            bool premium = premiumDoc?.RootElement.ValueKind == JsonValueKind.True;
+
+            BadgeFetchSummary badges = badgesTask.Result;
+            ContinueAndFavoriteSummary discovery = discoveryTask.Result;
+            FriendsSummary friends = friendsTask.Result;
+            GroupsSummary groups = groupsTask.Result;
+            AvatarSummary avatar = avatarTask.Result;
+            (int purchaseCount, bool purchasesCapped) = purchasesTask.Result;
+            Local2026Stats localStats = localStatsTask.Result;
+
+            (List<WrappedExperience> topExperiences, string topGenre) = await BuildTopExperiencesAsync(
+                badges,
+                discovery,
+                localStats,
+                cookie,
+                token
+            ).ConfigureAwait(false);
+
+            long friendsCount = ReadLong(friendsCountDoc?.RootElement, "count");
+            if (friendsCount == 0 && friends.Squad.Count > 0)
+                friendsCount = friends.Squad.Count;
+            long followersCount = ReadLong(followersCountDoc?.RootElement, "count");
+            long followingCount = ReadLong(followingCountDoc?.RootElement, "count");
+
+            (string heroLabel, long heroValue, bool heroPlus, string heroSub, string heroBadge) = BuildHeroStat(
+                badges,
+                localStats,
+                friendsCount,
+                followersCount,
+                yearsOnRoblox,
+                created,
+                topExperiences.Count
+            );
+
+            return new RobloxWrappedData
+            {
+                Status = WrappedLoadStatus.Ready,
+                IsSignedIn = isSignedIn,
+                IsLookupProfile = isLookup,
+                UserId = userId,
+                Username = username,
+                DisplayName = displayName,
+                Bio = ReadString(userRoot, "description"),
+                AccountCreated = created,
+                YearsOnRoblox = yearsOnRoblox,
+                Verified = verified,
+                Premium = premium,
+                AvatarFullUrl = FirstImageUrl(avatarFullDoc),
+                HeadshotUrl = FirstImageUrl(headshotDoc),
+                FriendsCount = friendsCount,
+                FollowersCount = followersCount,
+                FollowingCount = followingCount,
+                Badges2026Count = badges.Count2026,
+                Badges2026Capped = badges.Capped,
+                PeakBadgeMonth2026 = badges.PeakMonth,
+                PeakBadgeMonthCount = badges.PeakMonthCount,
+                DistinctBadgeGames2026 = badges.DistinctGames,
+                BadgesPrivateOrUnavailable = badges.Unavailable,
+                RarestBadge2026 = badges.Rarest,
+                TopExperiences = topExperiences,
+                TopGenre = topGenre,
+                TotalHours2026 = localStats.TotalHours,
+                TotalSessions2026 = localStats.TotalSessions,
+                BestStreakDays2026 = localStats.BestStreakDays,
+                DaysPlayed2026 = localStats.DaysPlayed,
+                Squad = friends.Squad,
+                Sidekick = friends.Sidekick,
+                GroupCount = groups.Count,
+                FeaturedGroup = groups.Featured,
+                AvatarRigType = avatar.RigType,
+                EquippedAssetsCount = avatar.EquippedCount,
+                SavedOutfitsCount = avatar.OutfitsCount,
+                Purchases2026Count = purchaseCount,
+                Purchases2026Capped = purchasesCapped,
+                HeroStatLabel = heroLabel,
+                HeroStatValue = heroValue,
+                HeroStatPlus = heroPlus,
+                HeroStatSubtitle = heroSub,
+                HeroStatBadgeText = heroBadge,
+            };
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteException(LOG_IDENT, ex);
+            return new RobloxWrappedData
+            {
+                Status = WrappedLoadStatus.Failed,
+                StatusMessage = Strings.Ui_Wrapped_LoadFailedMessage,
+            };
+        }
+    }
+
+    private static async Task<(long UserId, bool IsSignedIn, bool IsLookup, string? Cookie, string? Error)> ResolveTargetUserAsync(
+        string? explicitUserInput,
+        CancellationToken token
+    )
+    {
+        RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(token).ConfigureAwait(false);
+        long signedInId = self.Status == RobloxChatStatus.Ready ? self.Value : 0;
+        string? liveCookie = signedInId > 0 ? RobloxCookie.Get() : null;
+
+        string trimmed = (explicitUserInput ?? string.Empty).Trim().TrimStart('@');
+        if (trimmed.Length > 0)
+        {
+            if (long.TryParse(trimmed, NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsedId) && parsedId > 0)
+            {
+                using JsonDocument? check = await GetJsonAsync($"https://users.roblox.com/v1/users/{parsedId}", null, token).ConfigureAwait(false);
+                if (check == null || ReadLong(check.RootElement, "id") <= 0)
+                    return (0, false, true, null, Strings.Ui_Wrapped_UserNotFound);
+                bool matchesSelf = signedInId > 0 && parsedId == signedInId;
+                return (parsedId, matchesSelf, !matchesSelf, matchesSelf ? liveCookie : null, null);
+            }
+
+            long lookedUp = await RobloxFriends.FindUserIdAsync(trimmed, token).ConfigureAwait(false);
+            if (lookedUp <= 0)
+                return (0, false, true, null, Strings.Ui_Wrapped_UserNotFound);
+            bool sameAsSelf = signedInId > 0 && lookedUp == signedInId;
+            return (lookedUp, sameAsSelf, !sameAsSelf, sameAsSelf ? liveCookie : null, null);
+        }
+
+        if (signedInId > 0)
+            return (signedInId, true, false, liveCookie, null);
+
+        try
+        {
+            List<SavedAccount> accounts = await SavedAccounts.LoadAsync(token).ConfigureAwait(false);
+            SavedAccount? best = accounts
+                .Where(a => a.UserId > 0)
+                .OrderByDescending(a => a.Pinned)
+                .ThenByDescending(a => a.LastUsedUtc)
+                .FirstOrDefault();
+            if (best != null)
+            {
+                string? savedCookie = SavedAccounts.ReadCurrentCookie(best);
+                bool validSaved = !string.IsNullOrEmpty(savedCookie) && await RobloxCookie.GetAccountAsync(savedCookie, token).ConfigureAwait(false) != null;
+                return (best.UserId, validSaved, false, validSaved ? savedCookie : null, null);
+            }
+        }
+        catch
+        {
+        }
+
+        if (SavedAccounts.Current is { UserId: > 0 } current)
+            return (current.UserId, false, false, null, null);
+
+        long appStorageId = ReadUserIdFromAppStorage();
+        if (appStorageId > 0)
+            return (appStorageId, false, false, null, null);
+
+        long historyId = ReadUserIdFromHistory();
+        if (historyId > 0)
+            return (historyId, false, false, null, null);
+
+        return (0, false, false, null, null);
+    }
+
+    private static long ReadUserIdFromAppStorage()
+    {
+        try
+        {
+            string path = RobloxAppStorage.Location;
+            if (!File.Exists(path) || new FileInfo(path).Length > MaxResponseBytes)
+                return 0;
+            using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(path));
+            if (!doc.RootElement.TryGetProperty("UserId", out JsonElement el))
+                return 0;
+            if (el.ValueKind == JsonValueKind.Number && el.TryGetInt64(out long num) && num > 0)
+                return num;
+            if (el.ValueKind == JsonValueKind.String && long.TryParse(el.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out long strNum) && strNum > 0)
+                return strNum;
+        }
+        catch
+        {
+        }
+        return 0;
+    }
+
+    private static long ReadUserIdFromHistory()
+    {
+        try
+        {
+            string path = Paths.ServerHistory;
+            if (!File.Exists(path) || new FileInfo(path).Length > 16 * 1024 * 1024)
+                return 0;
+            List<ActivityData> entries = JsonFile.Deserialize<List<ActivityData>>(path, JsonOptions.Tolerant, 16 * 1024 * 1024);
+            return entries.FirstOrDefault(e => e.UserId > 0)?.UserId ?? 0;
+        }
+        catch
+        {
+        }
+        return 0;
+    }
+
+    private static async Task<BadgeFetchSummary> LoadBadges2026Async(long userId, string? cookie, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxWrappedService::LoadBadges2026Async";
+        List<(long Id, string Name, string Description, double WinRate, long AwardedCount, long AwarderPlaceId, string AwarderName, DateTimeOffset AwardedUtc)> earned2026 = new();
+        Dictionary<long, (int Count, string Name)> placeCounts = new();
+        string? cursor = null;
+        bool sawOlderThanTarget = false;
+        bool capped = false;
+        bool refused = false;
+
+        try
+        {
+            for (int page = 0; page < MaxBadgePages; page++)
+            {
+                string url = $"https://badges.roblox.com/v1/users/{userId}/badges?limit=100&sortOrder=Desc";
+                if (!string.IsNullOrEmpty(cursor))
+                    url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode is 401 or 403)
+                {
+                    refused = page == 0;
+                    break;
+                }
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    break;
+
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                    break;
+
+                List<(long Id, string Name, string Description, double WinRate, long AwardedCount, long PlaceId, string PlaceName)> batch = new();
+                foreach (JsonElement item in data.EnumerateArray())
+                {
+                    long id = ReadLong(item, "id");
+                    if (id <= 0)
+                        continue;
+                    string name = ReadString(item, "displayName");
+                    if (name.Length == 0)
+                        name = ReadString(item, "name");
+                    string desc = ReadString(item, "displayDescription");
+                    if (desc.Length == 0)
+                        desc = ReadString(item, "description");
+                    double winRate = 0;
+                    long awardedCount = 0;
+                    if (item.TryGetProperty("statistics", out JsonElement stats) && stats.ValueKind == JsonValueKind.Object)
+                    {
+                        if (stats.TryGetProperty("winRatePercentage", out JsonElement wr) && wr.ValueKind == JsonValueKind.Number)
+                            winRate = wr.GetDouble();
+                        awardedCount = ReadLong(stats, "awardedCount");
+                    }
+                    long placeId = 0;
+                    string placeName = string.Empty;
+                    if (item.TryGetProperty("awarder", out JsonElement awarder) && awarder.ValueKind == JsonValueKind.Object)
+                    {
+                        placeId = ReadLong(awarder, "id");
+                        placeName = ReadString(awarder, "name");
+                    }
+                    batch.Add((id, name, desc.Trim(), winRate, awardedCount, placeId, placeName));
+                }
+
+                if (batch.Count == 0)
+                    break;
+
+                Dictionary<long, DateTimeOffset> dates = await FetchBadgeAwardedDatesAsync(
+                    userId,
+                    batch.Select(b => b.Id),
+                    cookie,
+                    token
+                ).ConfigureAwait(false);
+
+                foreach (var badge in batch)
+                {
+                    if (!dates.TryGetValue(badge.Id, out DateTimeOffset awarded))
+                        continue;
+                    int localYear = awarded.ToLocalTime().Year;
+                    if (localYear == TargetYear)
+                    {
+                        earned2026.Add((badge.Id, badge.Name, badge.Description, badge.WinRate, badge.AwardedCount, badge.PlaceId, badge.PlaceName, awarded));
+                        if (badge.PlaceId > 0)
+                        {
+                            if (placeCounts.TryGetValue(badge.PlaceId, out var existing))
+                                placeCounts[badge.PlaceId] = (existing.Count + 1, existing.Name.Length > 0 ? existing.Name : badge.PlaceName);
+                            else
+                                placeCounts[badge.PlaceId] = (1, badge.PlaceName);
+                        }
+                    }
+                    else if (localYear < TargetYear)
+                    {
+                        sawOlderThanTarget = true;
+                    }
+                }
+
+                cursor = ReadString(doc.RootElement, "nextPageCursor");
+                if (string.IsNullOrEmpty(cursor) || sawOlderThanTarget)
+                    break;
+
+                if (page == MaxBadgePages - 1 && !string.IsNullOrEmpty(cursor) && !sawOlderThanTarget)
+                    capped = true;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "Badge loading fell back safely: " + ex.Message);
+        }
+
+        if (earned2026.Count == 0)
+        {
+            return new BadgeFetchSummary
+            {
+                Unavailable = refused,
+                PlaceBadgeCounts = placeCounts,
+            };
+        }
+
+        var peakMonthGroup = earned2026
+            .GroupBy(b => b.AwardedUtc.ToLocalTime().Month)
+            .OrderByDescending(g => g.Count())
+            .First();
+        string peakMonthName = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(peakMonthGroup.Key);
+
+        var rarestCandidate = earned2026
+            .Where(b => b.WinRate > 0)
+            .OrderBy(b => b.WinRate)
+            .ThenBy(b => b.AwardedCount)
+            .FirstOrDefault();
+        if (rarestCandidate.Id <= 0)
+        {
+            rarestCandidate = earned2026
+                .OrderBy(b => b.AwardedCount == 0 ? long.MaxValue : b.AwardedCount)
+                .First();
+        }
+
+        string rarestIcon = string.Empty;
+        if (rarestCandidate.Id > 0)
+        {
+            try
+            {
+                IReadOnlyDictionary<long, string> icons = await RobloxBadges.GetIconsAsync(new[] { rarestCandidate.Id }, token).ConfigureAwait(false);
+                icons.TryGetValue(rarestCandidate.Id, out rarestIcon!);
+                rarestIcon ??= string.Empty;
+            }
+            catch
+            {
+            }
+        }
+
+        WrappedBadge rarest = new()
+        {
+            Id = rarestCandidate.Id,
+            Name = rarestCandidate.Name,
+            Description = rarestCandidate.Description,
+            GameName = rarestCandidate.AwarderName,
+            PlaceId = rarestCandidate.AwarderPlaceId,
+            WinRatePercent = rarestCandidate.WinRate,
+            AwardedCount = rarestCandidate.AwardedCount,
+            AwardedUtc = rarestCandidate.AwardedUtc,
+            IconUrl = rarestIcon,
+        };
+
+        return new BadgeFetchSummary
+        {
+            Count2026 = earned2026.Count,
+            Capped = capped,
+            Unavailable = false,
+            PeakMonth = peakMonthName,
+            PeakMonthCount = peakMonthGroup.Count(),
+            DistinctGames = placeCounts.Count,
+            Rarest = rarest,
+            PlaceBadgeCounts = placeCounts,
+        };
+    }
+
+    private static async Task<Dictionary<long, DateTimeOffset>> FetchBadgeAwardedDatesAsync(
+        long userId,
+        IEnumerable<long> badgeIds,
+        string? cookie,
+        CancellationToken token
+    )
+    {
+        Dictionary<long, DateTimeOffset> result = new();
+        foreach (long[] chunk in badgeIds.Distinct().Chunk(100))
+        {
+            string url = $"https://badges.roblox.com/v1/users/{userId}/badges/awarded-dates?badgeIds=" + string.Join(",", chunk);
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                continue;
+            using JsonDocument doc = JsonDocument.Parse(res.Body);
+            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (JsonElement item in data.EnumerateArray())
+            {
+                long id = ReadLong(item, "badgeId");
+                string rawDate = ReadString(item, "awardedDate");
+                if (
+                    id > 0
+                    && DateTimeOffset.TryParse(rawDate, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset parsed)
+                )
+                    result[id] = parsed;
+            }
+        }
+        return result;
+    }
+
+    private static async Task<ContinueAndFavoriteSummary> LoadContinueAndFavoritesAsync(long userId, string? cookie, CancellationToken token)
+    {
+        List<(long UniverseId, long PlaceId, string Name, int Rank)> continueGames = new();
+        List<(long UniverseId, long PlaceId, string Name, string Creator, long Visits)> favoriteGames = new();
+
+        Task omniTask = Task.Run(async () =>
+        {
+            if (string.IsNullOrEmpty(cookie))
+                return;
+            try
+            {
+                string body = "{\"pageType\":\"Home\",\"sessionId\":\"" + Guid.NewGuid().ToString() + "\"}";
+                RobloxApiResponse res = await RobloxCookie.SendPostWithCookieAsync(
+                    "https://apis.roblox.com/discovery-api/omni-recommendation",
+                    body,
+                    cookie,
+                    token
+                ).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    return;
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                JsonElement root = doc.RootElement;
+                if (
+                    !root.TryGetProperty("contentMetadata", out JsonElement metadata)
+                    || !metadata.TryGetProperty("Game", out JsonElement gameData)
+                    || !root.TryGetProperty("sorts", out JsonElement sorts)
+                    || sorts.ValueKind != JsonValueKind.Array
+                )
+                    return;
+
+                foreach (JsonElement sort in sorts.EnumerateArray())
+                {
+                    string topic = ReadString(sort, "topic");
+                    if (!topic.Contains("Continue", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (!sort.TryGetProperty("recommendationList", out JsonElement list) || list.ValueKind != JsonValueKind.Array)
+                        continue;
+                    int rank = 0;
+                    foreach (JsonElement item in list.EnumerateArray())
+                    {
+                        if (ReadString(item, "contentType") != "Game")
+                            continue;
+                        if (!item.TryGetProperty("contentId", out JsonElement contentId))
+                            continue;
+                        string key = contentId.ToString();
+                        if (!gameData.TryGetProperty(key, out JsonElement game))
+                            continue;
+                        long universeId = ReadLong(game, "universeId");
+                        long placeId = ReadLong(game, "rootPlaceId");
+                        string name = ReadString(game, "name");
+                        if (universeId > 0 && placeId > 0 && name.Length > 0)
+                            continueGames.Add((universeId, placeId, name, rank++));
+                    }
+                    break;
+                }
+            }
+            catch
+            {
+            }
+        }, token);
+
+        Task favTask = Task.Run(async () =>
+        {
+            try
+            {
+                string url = $"https://games.roblox.com/v2/users/{userId}/favorite/games?accessFilter=2&limit=50&sortOrder=Desc";
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    return;
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                    return;
+                foreach (JsonElement item in data.EnumerateArray())
+                {
+                    long universeId = ReadLong(item, "id");
+                    string name = ReadString(item, "name");
+                    long placeId = item.TryGetProperty("rootPlace", out JsonElement rp) ? ReadLong(rp, "id") : 0;
+                    string creator = item.TryGetProperty("creator", out JsonElement cr) ? ReadString(cr, "name") : string.Empty;
+                    long visits = ReadLong(item, "placeVisits");
+                    if (universeId > 0 && name.Length > 0)
+                        favoriteGames.Add((universeId, placeId, name, creator, visits));
+                }
+            }
+            catch
+            {
+            }
+        }, token);
+
+        await Task.WhenAll(omniTask, favTask).ConfigureAwait(false);
+        return new ContinueAndFavoriteSummary
+        {
+            ContinueGames = continueGames,
+            FavoriteGames = favoriteGames,
+        };
+    }
+
+    private static Local2026Stats ReadLocal2026Stats(long userId, bool isLookup)
+    {
+        Dictionary<long, (double Hours, int Sessions, long PlaceId, string Name)> byUniverse = new();
+        if (isLookup || userId <= 0)
+            return new Local2026Stats { ByUniverse = byUniverse };
+
+        try
+        {
+            List<PlaySessionLog.Entry> entries2026 = PlaySessionLog.ForAccount(userId)
+                .Where(e => e.StartUtc.ToLocalTime().Year == TargetYear)
+                .ToList();
+            if (entries2026.Count == 0)
+                return new Local2026Stats { ByUniverse = byUniverse };
+
+            PlayStatistics stats = new(entries2026, DateTime.Today);
+            foreach (PlayStatistics.GameTotal game in stats.Games)
+            {
+                if (game.UniverseId > 0)
+                {
+                    long placeId = entries2026.FirstOrDefault(e => e.UniverseId == game.UniverseId)?.PlaceId ?? 0;
+                    byUniverse[game.UniverseId] = (game.Time.TotalHours, game.Joins, placeId, game.Name);
+                }
+            }
+
+            return new Local2026Stats
+            {
+                TotalHours = stats.Total.TotalHours,
+                TotalSessions = stats.Sessions.Count,
+                BestStreakDays = stats.BestStreak,
+                DaysPlayed = stats.DaysPlayed,
+                ByUniverse = byUniverse,
+            };
+        }
+        catch
+        {
+            return new Local2026Stats { ByUniverse = byUniverse };
+        }
+    }
+
+    private static async Task<(List<WrappedExperience> Top, string TopGenre)> BuildTopExperiencesAsync(
+        BadgeFetchSummary badges,
+        ContinueAndFavoriteSummary discovery,
+        Local2026Stats localStats,
+        string? cookie,
+        CancellationToken token
+    )
+    {
+        Dictionary<long, GameAccumulator> byUniverse = new();
+        Dictionary<long, GameAccumulator> byPlacePending = new();
+
+        GameAccumulator GetOrCreateUniverse(long universeId)
+        {
+            if (!byUniverse.TryGetValue(universeId, out GameAccumulator? acc))
+            {
+                acc = new GameAccumulator { UniverseId = universeId };
+                byUniverse[universeId] = acc;
+            }
+            return acc;
+        }
+
+        foreach (var entry in localStats.ByUniverse)
+        {
+            GameAccumulator acc = GetOrCreateUniverse(entry.Key);
+            if (acc.PlaceId == 0)
+                acc.PlaceId = entry.Value.PlaceId;
+            if (acc.Name.Length == 0)
+                acc.Name = entry.Value.Name;
+            acc.Hours2026 += entry.Value.Hours;
+            acc.Sessions2026 += entry.Value.Sessions;
+        }
+
+        foreach (var item in discovery.ContinueGames)
+        {
+            GameAccumulator acc = GetOrCreateUniverse(item.UniverseId);
+            if (acc.PlaceId == 0)
+                acc.PlaceId = item.PlaceId;
+            if (acc.Name.Length == 0)
+                acc.Name = item.Name;
+            acc.InContinue = true;
+            acc.ContinueRank = Math.Min(acc.ContinueRank, item.Rank);
+        }
+
+        foreach (var item in discovery.FavoriteGames.Take(15))
+        {
+            GameAccumulator acc = GetOrCreateUniverse(item.UniverseId);
+            if (acc.PlaceId == 0)
+                acc.PlaceId = item.PlaceId;
+            if (acc.Name.Length == 0)
+                acc.Name = item.Name;
+            if (acc.CreatorName.Length == 0)
+                acc.CreatorName = item.Creator;
+            acc.TotalVisits = Math.Max(acc.TotalVisits, item.Visits);
+            acc.IsFavorite = true;
+        }
+
+        foreach (KeyValuePair<long, (int Count, string Name)> kv in badges.PlaceBadgeCounts.OrderByDescending(k => k.Value.Count).Take(12))
+        {
+            GameAccumulator? existing = byUniverse.Values.FirstOrDefault(g => g.PlaceId == kv.Key);
+            if (existing != null)
+            {
+                existing.Badges2026 += kv.Value.Count;
+                if (existing.Name.Length == 0 && kv.Value.Name.Length > 0)
+                    existing.Name = kv.Value.Name;
+            }
+            else
+                byPlacePending[kv.Key] = new GameAccumulator { PlaceId = kv.Key, Name = kv.Value.Name, Badges2026 = kv.Value.Count };
+        }
+
+        if (byPlacePending.Count > 0)
+        {
+            Dictionary<long, long> resolved = await ResolvePlacesToUniversesAsync(byPlacePending.Keys.ToList(), cookie, token)
+                .ConfigureAwait(false);
+            foreach (KeyValuePair<long, long> map in resolved)
+            {
+                if (!byPlacePending.TryGetValue(map.Key, out GameAccumulator? pending))
+                    continue;
+                GameAccumulator acc = GetOrCreateUniverse(map.Value);
+                if (acc.PlaceId == 0)
+                    acc.PlaceId = map.Key;
+                if (acc.Name.Length == 0 && pending.Name.Length > 0)
+                    acc.Name = pending.Name;
+                acc.Badges2026 += pending.Badges2026;
+            }
+        }
+
+        List<GameAccumulator> candidates = byUniverse.Values
+            .Where(g => g.UniverseId > 0)
+            .OrderByDescending(ScoreExperience)
+            .Take(12)
+            .ToList();
+
+        if (candidates.Count == 0)
+            return (new List<WrappedExperience>(), string.Empty);
+
+        List<long> universeIds = candidates.Select(c => c.UniverseId).Distinct().ToList();
+        await Task.WhenAll(
+            EnrichUniverseDetailsAsync(universeIds, byUniverse, cookie, token),
+            EnrichUniverseVotesAsync(universeIds, byUniverse, cookie, token),
+            EnrichUniverseIconsAsync(universeIds, byUniverse, token)
+        ).ConfigureAwait(false);
+
+        List<GameAccumulator> ranked = candidates
+            .Where(c => c.Name.Length > 0)
+            .OrderByDescending(ScoreExperience)
+            .ThenByDescending(c => c.Badges2026)
+            .ThenByDescending(c => c.Hours2026)
+            .ThenByDescending(c => c.TotalVisits)
+            .ToList();
+
+        string topGenre = ranked
+            .Select(g => g.Genre)
+            .Where(g => g.Length > 0 && !string.Equals(g, "All", StringComparison.OrdinalIgnoreCase))
+            .GroupBy(g => g, StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(g => g.Count())
+            .Select(g => g.First())
+            .FirstOrDefault() ?? string.Empty;
+
+        List<WrappedExperience> top = ranked.Take(3).Select(c =>
+        {
+            (string primary, string subtitle) = FormatExperienceSummary(c);
+            return new WrappedExperience
+            {
+                UniverseId = c.UniverseId,
+                PlaceId = c.PlaceId,
+                Name = c.Name,
+                CreatorName = c.CreatorName,
+                IconUrl = c.IconUrl,
+                Genre = c.Genre,
+                Badges2026 = c.Badges2026,
+                Hours2026 = c.Hours2026,
+                Sessions2026 = c.Sessions2026,
+                LikePercent = c.LikePercent,
+                ActivePlayers = c.ActivePlayers,
+                TotalVisits = c.TotalVisits,
+                IsFavorite = c.IsFavorite,
+                InContinue = c.InContinue,
+                PrimaryMetric = primary,
+                Subtitle = subtitle,
+            };
+        }).ToList();
+
+        return (top, topGenre);
+    }
+
+    private static double ScoreExperience(GameAccumulator g)
+    {
+        double score = g.Hours2026 * 12.0 + g.Badges2026 * 6.0 + g.Sessions2026 * 2.0;
+        if (g.InContinue)
+            score += Math.Max(4, 24 - g.ContinueRank * 2);
+        if (g.IsFavorite)
+            score += 10.0;
+        return score;
+    }
+
+    private static (string Primary, string Subtitle) FormatExperienceSummary(GameAccumulator c)
+    {
+        string byCreator = c.CreatorName.Length > 0 ? $"by {c.CreatorName}" : string.Empty;
+        List<string> parts = new();
+        if (byCreator.Length > 0)
+            parts.Add(byCreator);
+
+        string primary;
+        if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
+        {
+            primary = $"{c.Hours2026:0.#}h";
+            parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in 2026");
+        }
+        else if (c.Badges2026 > 0)
+        {
+            primary = $"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")}";
+            if (c.LikePercent >= 0)
+                parts.Add($"{c.LikePercent}% liked");
+        }
+        else if (c.Hours2026 >= 0.1)
+        {
+            primary = $"{c.Hours2026:0.#}h";
+            if (c.Sessions2026 > 0)
+                parts.Add($"{c.Sessions2026} {(c.Sessions2026 == 1 ? "session" : "sessions")}");
+        }
+        else if (c.InContinue)
+        {
+            primary = c.LikePercent >= 0 ? $"{c.LikePercent}% liked" : "Recent pick";
+            parts.Add("On your Continue list");
+        }
+        else
+        {
+            primary = c.IsFavorite ? "Favorite" : "Experience";
+            if (c.LikePercent >= 0)
+                parts.Add($"{c.LikePercent}% liked");
+        }
+
+        return (primary, string.Join(" · ", parts));
+    }
+
+    private static async Task<Dictionary<long, long>> ResolvePlacesToUniversesAsync(
+        IReadOnlyList<long> placeIds,
+        string? cookie,
+        CancellationToken token
+    )
+    {
+        Dictionary<long, long> map = new();
+        if (placeIds.Count == 0)
+            return map;
+
+        if (!string.IsNullOrEmpty(cookie))
+        {
+            foreach (long[] chunk in placeIds.Chunk(50))
+            {
+                string url = "https://games.roblox.com/v1/games/multiget-place-details?placeIds=" + string.Join(",", chunk);
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    continue;
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                if (doc.RootElement.ValueKind != JsonValueKind.Array)
+                    continue;
+                foreach (JsonElement item in doc.RootElement.EnumerateArray())
+                {
+                    long placeId = ReadLong(item, "placeId");
+                    long universeId = ReadLong(item, "universeId");
+                    if (placeId > 0 && universeId > 0)
+                        map[placeId] = universeId;
+                }
+            }
+        }
+
+        List<long> remaining = placeIds.Where(id => !map.ContainsKey(id)).Take(12).ToList();
+        if (remaining.Count == 0)
+            return map;
+
+        using SemaphoreSlim gate = new(4, 4);
+        ConcurrentDictionary<long, long> resolved = new();
+        await Task.WhenAll(remaining.Select(async placeId =>
+        {
+            await gate.WaitAsync(token).ConfigureAwait(false);
+            try
+            {
+                string url = $"https://apis.roblox.com/universes/v1/places/{placeId}/universe";
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    return;
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                long universeId = ReadLong(doc.RootElement, "universeId");
+                if (universeId > 0)
+                    resolved[placeId] = universeId;
+            }
+            catch
+            {
+            }
+            finally
+            {
+                gate.Release();
+            }
+        })).ConfigureAwait(false);
+
+        foreach (KeyValuePair<long, long> kv in resolved)
+            map[kv.Key] = kv.Value;
+        return map;
+    }
+
+    private static async Task EnrichUniverseDetailsAsync(
+        IReadOnlyList<long> universeIds,
+        Dictionary<long, GameAccumulator> byUniverse,
+        string? cookie,
+        CancellationToken token
+    )
+    {
+        foreach (long[] chunk in universeIds.Chunk(50))
+        {
+            string url = "https://games.roblox.com/v1/games?universeIds=" + string.Join(",", chunk);
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                continue;
+            using JsonDocument doc = JsonDocument.Parse(res.Body);
+            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (JsonElement item in data.EnumerateArray())
+            {
+                long id = ReadLong(item, "id");
+                if (!byUniverse.TryGetValue(id, out GameAccumulator? acc))
+                    continue;
+                string name = ReadString(item, "name");
+                if (name.Length > 0)
+                    acc.Name = name;
+                long rootPlace = ReadLong(item, "rootPlaceId");
+                if (rootPlace > 0 && acc.PlaceId == 0)
+                    acc.PlaceId = rootPlace;
+                if (item.TryGetProperty("creator", out JsonElement creator))
+                {
+                    string creatorName = ReadString(creator, "name");
+                    if (creatorName.Length > 0)
+                        acc.CreatorName = creatorName;
+                }
+                acc.ActivePlayers = ReadLong(item, "playing");
+                acc.TotalVisits = Math.Max(acc.TotalVisits, ReadLong(item, "visits"));
+                string genre = ReadString(item, "genre_l1");
+                if (genre.Length == 0)
+                    genre = ReadString(item, "genre");
+                if (genre.Length > 0)
+                    acc.Genre = genre;
+            }
+        }
+    }
+
+    private static async Task EnrichUniverseVotesAsync(
+        IReadOnlyList<long> universeIds,
+        Dictionary<long, GameAccumulator> byUniverse,
+        string? cookie,
+        CancellationToken token
+    )
+    {
+        foreach (long[] chunk in universeIds.Chunk(50))
+        {
+            string url = "https://games.roblox.com/v1/games/votes?universeIds=" + string.Join(",", chunk);
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                continue;
+            using JsonDocument doc = JsonDocument.Parse(res.Body);
+            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (JsonElement item in data.EnumerateArray())
+            {
+                long id = ReadLong(item, "id");
+                if (!byUniverse.TryGetValue(id, out GameAccumulator? acc))
+                    continue;
+                long up = ReadLong(item, "upVotes");
+                long down = ReadLong(item, "downVotes");
+                if (up + down > 0)
+                    acc.LikePercent = (int)Math.Round(up * 100.0 / (up + down));
+            }
+        }
+    }
+
+    private static async Task EnrichUniverseIconsAsync(
+        IReadOnlyList<long> universeIds,
+        Dictionary<long, GameAccumulator> byUniverse,
+        CancellationToken token
+    )
+    {
+        foreach (long[] chunk in universeIds.Chunk(50))
+        {
+            string url = "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + string.Join(",", chunk) + "&size=512x512&format=Png&isCircular=false";
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, null, token).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                continue;
+            using JsonDocument doc = JsonDocument.Parse(res.Body);
+            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (JsonElement item in data.EnumerateArray())
+            {
+                long id = ReadLong(item, "targetId");
+                string imageUrl = ReadString(item, "imageUrl");
+                if (byUniverse.TryGetValue(id, out GameAccumulator? acc) && imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    acc.IconUrl = imageUrl;
+            }
+        }
+    }
+
+    private static async Task<FriendsSummary> LoadFriendsAndSquadAsync(long userId, bool isSignedIn, string? cookie, CancellationToken token)
+    {
+        List<(long Id, string Name, string DisplayName, bool Verified)> rawFriends = new();
+        try
+        {
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(
+                $"https://friends.roblox.com/v1/users/{userId}/friends",
+                cookie,
+                token
+            ).ConfigureAwait(false);
+            if (res.StatusCode == 200 && !string.IsNullOrEmpty(res.Body))
+            {
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement item in data.EnumerateArray())
+                    {
+                        long id = ReadLong(item, "id");
+                        if (id <= 0 || id == userId)
+                            continue;
+                        string name = ReadString(item, "name");
+                        string display = ReadString(item, "displayName");
+                        bool verified = item.TryGetProperty("hasVerifiedBadge", out JsonElement v) && v.ValueKind == JsonValueKind.True;
+                        rawFriends.Add((id, name, display, verified));
+                    }
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        if (rawFriends.Count == 0)
+            return new FriendsSummary();
+
+        List<long> sampleIds = rawFriends.Select(f => f.Id).Take(100).ToList();
+        Dictionary<long, int> chatScores = new();
+        Dictionary<long, int> chatConvos = new();
+        Dictionary<long, string> nicknames = new();
+        Dictionary<long, FriendPresenceInfo> presences = new();
+
+        if (isSignedIn)
+        {
+            Task chatsTask = Task.Run(async () =>
+            {
+                try
+                {
+                    RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(null, token).ConfigureAwait(false);
+                    if (convos.Status != RobloxChatStatus.Ready || convos.Value == null)
+                        return;
+                    foreach (RobloxConversation c in convos.Value)
+                    {
+                        bool is2026 = c.UpdatedUtc.ToLocalTime().Year == TargetYear;
+                        bool isDirect = c.ParticipantIds.Count <= 2;
+                        int weight = isDirect ? (is2026 ? 180 : 100) : (is2026 ? 75 : 40);
+                        foreach (long pid in c.ParticipantIds)
+                        {
+                            if (pid <= 0 || pid == userId)
+                                continue;
+                            chatScores[pid] = chatScores.TryGetValue(pid, out int s) ? s + weight : weight;
+                            chatConvos[pid] = chatConvos.TryGetValue(pid, out int cnt) ? cnt + 1 : 1;
+                        }
+                    }
+                }
+                catch
+                {
+                }
+            }, token);
+
+            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(sampleIds, token);
+            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(sampleIds, token);
+            await Task.WhenAll(chatsTask, nickTask, presenceTask).ConfigureAwait(false);
+            nicknames = nickTask.Result;
+            presences = presenceTask.Result;
+        }
+
+        List<(long Id, string Name, string DisplayName, int Score, FriendPresenceInfo? Presence, string Nick, bool HasChat, int Convos)> scored = rawFriends
+            .Select(f =>
+            {
+                int score = 0;
+                chatScores.TryGetValue(f.Id, out int cScore);
+                chatConvos.TryGetValue(f.Id, out int cCount);
+                score += cScore;
+                if (nicknames.TryGetValue(f.Id, out string? nick) && nick.Length > 0)
+                    score += 90;
+                else
+                    nick = string.Empty;
+                if (presences.TryGetValue(f.Id, out FriendPresenceInfo? p))
+                {
+                    score += p.Kind switch
+                    {
+                        FriendPresenceKind.InGame => 45,
+                        FriendPresenceKind.InStudio => 32,
+                        FriendPresenceKind.Online => 22,
+                        _ => 0,
+                    };
+                }
+                if (f.Verified)
+                    score += 10;
+                return (f.Id, f.Name, f.DisplayName, score, p, nick, cScore > 0, cCount);
+            })
+            .OrderByDescending(x => x.score)
+            .ToList();
+
+        List<long> needNames = scored
+            .Take(3)
+            .Where(x => x.Name.Length == 0 && x.DisplayName.Length == 0)
+            .Select(x => x.Id)
+            .ToList();
+        if (needNames.Count > 0)
+            await RobloxChat.ResolveUsersAsync(needNames, token).ConfigureAwait(false);
+
+        List<long> topIds = scored.Take(3).Select(x => x.Id).ToList();
+        Dictionary<long, string> heads = await FetchCircularHeadshotsAsync(topIds, token).ConfigureAwait(false);
+
+        List<WrappedFriend> squad = scored.Take(3).Select(x =>
+        {
+            RobloxChatUser? cached = RobloxChat.GetCachedUser(x.Id);
+            string uname = x.Name.Length > 0 ? x.Name : cached?.Name ?? x.Id.ToString(CultureInfo.InvariantCulture);
+            string dname = x.DisplayName.Length > 0 ? x.DisplayName : cached?.DisplayName ?? uname;
+            heads.TryGetValue(x.Id, out string? head);
+            return new WrappedFriend
+            {
+                UserId = x.Id,
+                Username = uname,
+                DisplayName = dname,
+                HeadshotUrl = head ?? string.Empty,
+                Nickname = x.Nick,
+                PresenceKind = x.Presence?.Kind ?? FriendPresenceKind.Offline,
+                LastLocation = x.Presence?.LastLocation ?? string.Empty,
+                HasRecentChat = x.HasChat,
+                ChatConversations = x.Convos,
+                AffinityScore = x.Score,
+            };
+        }).ToList();
+
+        return new FriendsSummary
+        {
+            Squad = squad,
+            Sidekick = squad.FirstOrDefault(),
+        };
+    }
+
+    private static async Task<Dictionary<long, string>> FetchCircularHeadshotsAsync(IReadOnlyList<long> userIds, CancellationToken token)
+    {
+        Dictionary<long, string> urls = new();
+        if (userIds.Count == 0)
+            return urls;
+        string url =
+            "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="
+            + string.Join(",", userIds)
+            + "&size=150x150&format=Png&isCircular=true";
+        RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, null, token).ConfigureAwait(false);
+        if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+            return urls;
+        using JsonDocument doc = JsonDocument.Parse(res.Body);
+        if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            return urls;
+        foreach (JsonElement item in data.EnumerateArray())
+        {
+            long id = ReadLong(item, "targetId");
+            string imageUrl = ReadString(item, "imageUrl");
+            if (id > 0 && imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                urls[id] = imageUrl;
+        }
+        return urls;
+    }
+
+    private static async Task<GroupsSummary> LoadGroupsAsync(long userId, string? cookie, CancellationToken token)
+    {
+        try
+        {
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(
+                $"https://groups.roblox.com/v1/users/{userId}/groups/roles",
+                cookie,
+                token
+            ).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                return new GroupsSummary();
+
+            using JsonDocument doc = JsonDocument.Parse(res.Body);
+            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                return new GroupsSummary();
+
+            List<WrappedGroup> groups = new();
+            foreach (JsonElement item in data.EnumerateArray())
+            {
+                if (!item.TryGetProperty("group", out JsonElement g) || g.ValueKind != JsonValueKind.Object)
+                    continue;
+                long groupId = ReadLong(g, "id");
+                string name = ReadString(g, "name");
+                if (groupId <= 0 || name.Length == 0)
+                    continue;
+                long members = ReadLong(g, "memberCount");
+                bool isPrimary = item.TryGetProperty("isPrimaryGroup", out JsonElement primary) && primary.ValueKind == JsonValueKind.True;
+                string roleName = item.TryGetProperty("role", out JsonElement r) ? ReadString(r, "name") : string.Empty;
+                int rank = item.TryGetProperty("role", out JsonElement rr) ? (int)ReadLong(rr, "rank") : 0;
+                groups.Add(new WrappedGroup
+                {
+                    GroupId = groupId,
+                    Name = name,
+                    RoleName = roleName,
+                    Rank = rank,
+                    MemberCount = members,
+                    IsPrimary = isPrimary,
+                });
+            }
+
+            if (groups.Count == 0)
+                return new GroupsSummary();
+
+            WrappedGroup pick = groups
+                .OrderByDescending(g => g.IsPrimary)
+                .ThenByDescending(g => g.Rank)
+                .ThenByDescending(g => g.MemberCount)
+                .First();
+
+            string iconUrl = string.Empty;
+            using JsonDocument? iconDoc = await GetJsonAsync(
+                $"https://thumbnails.roblox.com/v1/groups/icons?groupIds={pick.GroupId}&size=150x150&format=Png&isCircular=false",
+                null,
+                token
+            ).ConfigureAwait(false);
+            iconUrl = FirstImageUrl(iconDoc);
+
+            WrappedGroup featured = new()
+            {
+                GroupId = pick.GroupId,
+                Name = pick.Name,
+                RoleName = pick.RoleName,
+                Rank = pick.Rank,
+                MemberCount = pick.MemberCount,
+                IsPrimary = pick.IsPrimary,
+                IconUrl = iconUrl,
+            };
+            return new GroupsSummary { Count = groups.Count, Featured = featured };
+        }
+        catch
+        {
+            return new GroupsSummary();
+        }
+    }
+
+    private static async Task<AvatarSummary> LoadAvatarDetailsAsync(long userId, string? cookie, CancellationToken token)
+    {
+        Task<JsonDocument?> avatarTask = GetJsonAsync($"https://avatar.roblox.com/v1/users/{userId}/avatar", cookie, token);
+        Task<JsonDocument?> outfitsTask = GetJsonAsync($"https://avatar.roblox.com/v1/users/{userId}/outfits?page=1&itemsPerPage=50", cookie, token);
+        await Task.WhenAll(avatarTask, outfitsTask).ConfigureAwait(false);
+        using JsonDocument? avatarDoc = avatarTask.Result;
+        using JsonDocument? outfitsDoc = outfitsTask.Result;
+
+        string rigType = ReadString(avatarDoc?.RootElement, "playerAvatarType");
+        int equipped = 0;
+        if (avatarDoc?.RootElement.TryGetProperty("assets", out JsonElement assets) == true && assets.ValueKind == JsonValueKind.Array)
+            equipped = assets.GetArrayLength();
+
+        int outfitsCount = 0;
+        if (outfitsDoc != null)
+        {
+            long total = ReadLong(outfitsDoc.RootElement, "total");
+            long filtered = ReadLong(outfitsDoc.RootElement, "filteredCount");
+            if (total > 0)
+                outfitsCount = (int)total;
+            else if (filtered > 0)
+                outfitsCount = (int)filtered;
+            else if (outfitsDoc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
+                outfitsCount = data.GetArrayLength();
+        }
+
+        return new AvatarSummary
+        {
+            RigType = rigType,
+            EquippedCount = equipped,
+            OutfitsCount = outfitsCount,
+        };
+    }
+
+    private static async Task<(int Count, bool Capped)> Load2026PurchaseCountAsync(long userId, string? cookie, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(cookie))
+            return (0, false);
+        int count = 0;
+        string? cursor = null;
+        bool sawOlder = false;
+        bool capped = false;
+
+        try
+        {
+            for (int page = 0; page < 2; page++)
+            {
+                string url = $"https://economy.roblox.com/v2/users/{userId}/transactions?transactionType=Purchase&limit=100";
+                if (!string.IsNullOrEmpty(cursor))
+                    url += "&cursor=" + Uri.EscapeDataString(cursor);
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    break;
+                using JsonDocument doc = JsonDocument.Parse(res.Body);
+                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                    break;
+                foreach (JsonElement item in data.EnumerateArray())
+                {
+                    string rawCreated = ReadString(item, "created");
+                    if (!DateTimeOffset.TryParse(rawCreated, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset created))
+                        continue;
+                    int year = created.ToLocalTime().Year;
+                    if (year == TargetYear)
+                        count++;
+                    else if (year < TargetYear)
+                        sawOlder = true;
+                }
+                cursor = ReadString(doc.RootElement, "nextPageCursor");
+                if (string.IsNullOrEmpty(cursor) || sawOlder)
+                    break;
+                if (page == 1 && !sawOlder)
+                    capped = true;
+            }
+        }
+        catch
+        {
+        }
+        return (count, capped);
+    }
+
+    private static (string Label, long Value, bool Plus, string Subtitle, string BadgeText) BuildHeroStat(
+        BadgeFetchSummary badges,
+        Local2026Stats localStats,
+        long friendsCount,
+        long followersCount,
+        int yearsOnRoblox,
+        DateTimeOffset? created,
+        int topExperiencesCount
+    )
+    {
+        if (badges.Count2026 > 0)
+        {
+            string sub = badges.PeakMonth.Length > 0
+                ? $"Peak month: {badges.PeakMonth} ({badges.PeakMonthCount} earned) across {Math.Max(1, badges.DistinctGames)} experiences."
+                : $"Earned across {Math.Max(1, badges.DistinctGames)} experiences in 2026.";
+            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : "2026 BADGES";
+            return ("2026 BADGES UNLOCKED", badges.Count2026, badges.Capped, sub, tag);
+        }
+
+        if (localStats.TotalHours >= 1.0)
+        {
+            long hrs = (long)Math.Round(localStats.TotalHours);
+            string sub = $"Across {localStats.TotalSessions} sessions over {localStats.DaysPlayed} active days in 2026.";
+            string tag = localStats.BestStreakDays > 1 ? $"{localStats.BestStreakDays} DAY STREAK" : "2026 PLAYTIME";
+            return ("2026 HOURS PLAYED", hrs, false, sub, tag);
+        }
+
+        if (friendsCount > 0 || followersCount > 0)
+        {
+            string sub = $"{friendsCount:N0} friends and {followersCount:N0} followers part of your 2026 Roblox circle.";
+            string tag = yearsOnRoblox > 0 ? $"{yearsOnRoblox} YRS ON ROBLOX" : "2026 CIRCLE";
+            return ("ROBLOX CONNECTIONS", friendsCount + followersCount, false, sub, tag);
+        }
+
+        int yrs = Math.Max(1, yearsOnRoblox);
+        string createdSub = created.HasValue
+            ? $"Account created {created.Value.ToLocalTime():MMMM d, yyyy}. {topExperiencesCount} featured picks ready."
+            : "Your 2026 Voidstrap and Roblox snapshot.";
+        return ("YEARS ON ROBLOX", yrs, false, createdSub, "ROBLOX VETERAN");
+    }
+
+    private static async Task<JsonDocument?> GetJsonAsync(string url, string? cookie, CancellationToken token)
+    {
+        try
+        {
+            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+            if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                return null;
+            return JsonDocument.Parse(res.Body);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string FirstImageUrl(JsonDocument? doc)
+    {
+        if (doc == null || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            return string.Empty;
+        foreach (JsonElement item in data.EnumerateArray())
+        {
+            string url = ReadString(item, "imageUrl");
+            if (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                return url;
+        }
+        return string.Empty;
+    }
+
+    private static string ReadString(JsonElement? element, string name) =>
+        element is { ValueKind: JsonValueKind.Object } e
+        && e.TryGetProperty(name, out JsonElement val)
+        && val.ValueKind == JsonValueKind.String
+            ? val.GetString() ?? string.Empty
+            : string.Empty;
+
+    private static long ReadLong(JsonElement? element, string name) =>
+        element is { ValueKind: JsonValueKind.Object } e
+        && e.TryGetProperty(name, out JsonElement val)
+        && val.ValueKind == JsonValueKind.Number
+        && val.TryGetInt64(out long num)
+            ? num
+            : 0;
+}
