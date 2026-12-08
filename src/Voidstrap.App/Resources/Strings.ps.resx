@@ -11457,4 +11457,16 @@ RiShade فعال شي؟</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>کیفیت {0}، د لید واټن {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>حقیقي لید</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>د حقیقي لید وړاندې کول، لومړی ځل رینډر ډاونلوډ کوي.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ریښتیني لید وړاندې نشي کیدی.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>ریښتیني FastFlags مخکتنه وړاندې کوي.</value>
+  </data>
 </root>

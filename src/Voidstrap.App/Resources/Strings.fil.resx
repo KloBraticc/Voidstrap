@@ -11765,4 +11765,16 @@ I-enable ang RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kalidad {0}, layo ng tanaw {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Makatotohanang preview</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Ang pag-render ng makatotohanang preview, sa unang pagkakataong mada-download ang renderer.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Hindi mai-render ang makatotohanang preview.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Nagre-render ng makatotohanang FastFlags preview.</value>
+  </data>
 </root>

@@ -11766,4 +11766,16 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kalite {0}, görüş mesafesi {1} stud</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Gerçekçi önizleme</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Gerçekçi önizlemeyi oluştururken, oluşturucuyu ilk kez indirir.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Gerçekçi önizleme oluşturulamadı.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Gerçekçi FastFlags önizlemesini oluşturur.</value>
+  </data>
 </root>

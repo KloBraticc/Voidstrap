@@ -11456,4 +11456,16 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>سۈپەت {0}، كۆرۈش ئارىلىقى {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realistic preview</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>رېئال ئالدىن كۆرۈشنى كۆرسىتىش ، تۇنجى قېتىم ئۈندىدارنى چۈشۈرۈش.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>رېئال كۆز قاراشنى ئوتتۇرىغا قويغىلى بولمايدۇ.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>رېئال FastFlags ئالدىن كۆرۈشنى كۆرسىتىدۇ.</value>
+  </data>
 </root>

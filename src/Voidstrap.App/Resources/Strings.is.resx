@@ -11457,4 +11457,16 @@ Virkja RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Gæði {0}, sjónlengd {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Raunhæf forsýning</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Gerir raunhæfa forskoðun, í fyrsta skipti sem hleður niður renderer.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ekki var hægt að birta raunhæfa forskoðun.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Sýnir raunhæfa FastFlags forskoðun.</value>
+  </data>
 </root>

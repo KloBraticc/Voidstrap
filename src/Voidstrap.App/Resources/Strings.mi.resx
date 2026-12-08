@@ -11457,4 +11457,16 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kounga {0}, tawhiti tirohanga {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Arokite kiko</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Ma te whakaatu i te arokite pono, i te wa tuatahi ka tango i te kaituku.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ko te arokite pono kaore i taea te whakaatu.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Ka whakaputa i te arokite FastFlags kiko.</value>
+  </data>
 </root>

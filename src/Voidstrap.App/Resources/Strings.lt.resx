@@ -11767,4 +11767,16 @@ Pavyzdys:
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kokybė {0}, matymo atstumas {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realistiška peržiūra</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Pateikiant tikrovišką peržiūrą, pirmą kartą atsisiunčiama atvaizdavimo priemonė.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Nepavyko pateikti tikroviškos peržiūros.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Pateikiama tikroviška FastFlags peržiūra.</value>
+  </data>
 </root>

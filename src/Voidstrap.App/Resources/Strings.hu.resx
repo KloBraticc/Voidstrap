@@ -11767,4 +11767,16 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Minőség {0}, látótávolság {1} stud</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Valósághű előnézet</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>A valósághű előnézet renderelésekor az első alkalommal letölti a renderelőt.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>A valósághű előnézet nem jeleníthető meg.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Megjeleníti a valósághű FastFlags előnézetet.</value>
+  </data>
 </root>

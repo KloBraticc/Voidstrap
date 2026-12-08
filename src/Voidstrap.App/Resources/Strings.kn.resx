@@ -11457,4 +11457,16 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>ಗುಣಮಟ್ಟ {0}, ನೋಟದ ದೂರ {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>ವಾಸ್ತವಿಕ ಮುನ್ನೋಟ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ನೈಜ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಲ್ಲಿಸುವುದು, ಮೊದಲ ಬಾರಿಗೆ ರೆಂಡರರ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ವಾಸ್ತವಿಕ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಪ್ರದರ್ಶಿಸಲಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>ವಾಸ್ತವಿಕ FastFlags ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಲ್ಲಿಸುತ್ತದೆ.</value>
+  </data>
 </root>

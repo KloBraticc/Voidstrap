@@ -11456,4 +11456,16 @@ Aktiveer RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kwaliteit {0}, sigafstand {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realistiese voorskou</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Deur die realistiese voorskou weer te gee, laai die weergawe die eerste keer af.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Die realistiese voorskou kon nie weergegee word nie.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Gee die realistiese FastFlags voorskou.</value>
+  </data>
 </root>

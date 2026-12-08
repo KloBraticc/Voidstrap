@@ -11458,4 +11458,16 @@ Vula i-RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Ikhwalithi {0}, ibanga lokubona {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Ukubuka kuqala okungokoqobo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Inikeza ukubuka kuqala kwangempela, okokuqala ngqa ukulanda isinikezeli.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ukubuka kuqala okungokoqobo akukwazanga ukwenziwa.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Inikeza ukubuka kuqala FastFlags okungokoqobo.</value>
+  </data>
 </root>

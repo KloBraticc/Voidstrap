@@ -11766,4 +11766,16 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>畫質 {0}，可視距離 {1} 格</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>真實預覽</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>渲染真實預覽，第一次下載渲染器。</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>無法渲染真實預覽。</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>渲染真實的 FastFlags 預覽。</value>
+  </data>
 </root>

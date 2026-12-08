@@ -11457,4 +11457,16 @@ Uptime: {1}
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>ხარისხი {0}, ხედვის მანძილი {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>რეალისტური გადახედვა</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>რეალისტური გადახედვისას, პირველად ჩამოტვირთავს რენდერს.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>რეალისტური გადახედვის გაკეთება ვერ მოხერხდა.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>იძლევა რეალისტურ FastFlags გადახედვას.</value>
+  </data>
 </root>

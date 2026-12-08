@@ -11767,4 +11767,16 @@ RiShade を有効にしますか?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>品質 {0}、描画距離 {1} スタッド</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>リアルなプレビュー</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>リアルなプレビューをレンダリングし、初めてレンダラーをダウンロードします。</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>現実的なプレビューをレンダリングできませんでした。</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>リアルな FastFlags プレビューをレンダリングします。</value>
+  </data>
 </root>

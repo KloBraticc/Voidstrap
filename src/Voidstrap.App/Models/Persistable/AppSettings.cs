@@ -692,6 +692,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool FavoriteUpdateAlerts { get; set; }
 
+        public bool FastFlagPreviewRealistic { get; set; }
+
         public class LibraryPin
         {
             public long PlaceId { get; set; }

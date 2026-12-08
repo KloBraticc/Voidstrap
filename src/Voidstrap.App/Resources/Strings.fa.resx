@@ -11766,4 +11766,16 @@ RiShade فعال شود؟</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>کیفیت {0}، فاصله دید {1} استاد</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>پیش نمایش واقع گرایانه</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>با ارائه پیش نمایش واقعی، اولین باری که رندر را دانلود می کند.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>پیش نمایش واقع گرایانه قابل ارائه نیست.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>پیش نمایش واقعی FastFlags را ارائه می دهد.</value>
+  </data>
 </root>

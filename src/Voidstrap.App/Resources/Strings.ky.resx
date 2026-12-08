@@ -11459,4 +11459,16 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Сапат {0}, көрүү аралыгы {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Реалдуу алдын ала көрүү</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Чыныгы алдын ала көрүүнү көрсөтүү, рендерерди биринчи жолу жүктөө.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Реалдуу алдын ала көрүү мүмкүн эмес.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Реалдуу FastFlags алдын ала көрүүнү көрсөтөт.</value>
+  </data>
 </root>

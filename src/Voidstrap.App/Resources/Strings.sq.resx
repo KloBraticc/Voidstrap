@@ -11457,4 +11457,16 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Cilësia {0}, distanca e shikimit {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Parapamje realiste</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Duke dhënë pamjen paraprake realiste, herën e parë shkarkon interpretuesin.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Pamja paraprake realiste nuk mund të jepej.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Jep pamjen paraprake realiste FastFlags.</value>
+  </data>
 </root>

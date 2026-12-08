@@ -11456,4 +11456,16 @@ Ekzemplo:
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kvalito {0}, vidodistanco {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realisma antaŭvido</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Prezentante la realisman antaŭrigardon, la unuan fojon elŝutas la bildilon.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>La realisma antaŭrigardo ne povis esti prezentita.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Redigas la realisman FastFlags antaŭrigardon.</value>
+  </data>
 </root>

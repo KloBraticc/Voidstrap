@@ -11456,4 +11456,16 @@ Vols activar RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Qualitat {0}, distància de visió {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Vista prèvia realista</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>En renderitzar la vista prèvia realista, la primera vegada es baixa el renderitzador.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>No s'ha pogut representar la vista prèvia realista.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Representa la previsualització FastFlags realista.</value>
+  </data>
 </root>

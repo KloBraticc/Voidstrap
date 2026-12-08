@@ -11458,4 +11458,16 @@ Apeere:
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Didara {0}, ijinna wiwo {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Awotẹlẹ ojulowo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Ṣiṣe awotẹlẹ ojulowo, ni igba akọkọ ṣe igbasilẹ oluṣe.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Awotẹlẹ ojulowo ko le ṣe.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Ṣe afihan ojulowo FastFlags awotẹlẹ.</value>
+  </data>
 </root>

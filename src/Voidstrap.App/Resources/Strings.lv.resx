@@ -11457,4 +11457,16 @@ Iespējot RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kvalitāte {0}, redzamības attālums {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Reālistisks priekšskatījums</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Atveidojot reālistisku priekšskatījumu, renderētājs tiek lejupielādēts pirmo reizi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Reālistisku priekšskatījumu nevarēja atveidot.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Atveido reālistisku FastFlags priekšskatījumu.</value>
+  </data>
 </root>

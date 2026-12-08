@@ -11459,4 +11459,16 @@ RiShade қосылсын ба?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Сапа {0}, көру қашықтығы {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Шынайы алдын ала қарау</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Шынайы алдын ала қарауды көрсету, рендерерді бірінші рет жүктеп алады.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Шынайы алдын ала қарау мүмкін емес.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Шынайы FastFlags алдын ала қарауды көрсетеді.</value>
+  </data>
 </root>

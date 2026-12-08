@@ -11456,4 +11456,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Якасць {0}, далёкасць агляду {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Рэалістычны прагляд</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Рэндэрынг рэалістычнага папярэдняга прагляду, першая загрузка праграмы візуалізацыі.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Не ўдалося адлюстраваць рэалістычны папярэдні прагляд.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Аказвае рэалістычны папярэдні прагляд FastFlags.</value>
+  </data>
 </root>

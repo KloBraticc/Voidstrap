@@ -11457,4 +11457,16 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>गुणस्तर {0}, दृश्य दूरी {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>यथार्थवादी पूर्वावलोकन</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>यथार्थवादी पूर्वावलोकन रेन्डर गर्दै, पहिलो पटक रेन्डरर डाउनलोड गर्दछ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>यथार्थवादी पूर्वावलोकन रेन्डर गर्न सकिएन।</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>यथार्थवादी FastFlags पूर्वावलोकन प्रस्तुत गर्दछ।</value>
+  </data>
 </root>

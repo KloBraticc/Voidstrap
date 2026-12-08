@@ -11456,4 +11456,16 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>အရည်အသွေး {0}၊ မြင်ကွင်းအကွာအဝေး {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>လက်တွေ့ကျကျ အစမ်းကြည့်ရှုခြင်း။</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>လက်တွေ့ကျသော အစမ်းကြည့်ရှုမှုကို တင်ဆက်ခြင်းတွင် သရုပ်ဖော်သူကို ပထမဆုံးအကြိမ် ဒေါင်းလုဒ်လုပ်ပါသည်။</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>လက်တွေ့ကျသော အစမ်းကြည့်ရှုမှုကို ပြန်ဆို၍မရပါ။</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>လက်တွေ့ဆန်သော FastFlags အစမ်းကြည့်ရှုမှုကို တင်ဆက်သည်။</value>
+  </data>
 </root>

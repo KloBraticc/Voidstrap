@@ -11457,4 +11457,16 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>معيار {0}، ڏسڻ جو فاصلو {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>حقيقي ڏيک</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>حقيقي ڏيک کي پيش ڪندي، پهريون ڀيرو رينڊر ڊائون لوڊ ڪري ٿو.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>حقيقي منظر پيش نه ٿي سگهيو.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>حقيقي FastFlags ڏيک ڏئي ٿو.</value>
+  </data>
 </root>

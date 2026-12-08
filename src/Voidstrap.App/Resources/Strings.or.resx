@@ -11457,4 +11457,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>ଗୁଣବତ୍ତା {0}, ଦୃଶ୍ୟ ଦୂରତା {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>ବାସ୍ତବବାଦୀ ପୂର୍ବାବଲୋକନ |</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ବାସ୍ତବିକ ପୂର୍ବାବଲୋକନ କରିବା, ପ୍ରଥମ ଥର ରେଣ୍ଡର୍ ଡାଉନଲୋଡ୍ କରେ |</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ବାସ୍ତବବାଦୀ ପୂର୍ବାବଲୋକନ କରାଯାଇପାରିବ ନାହିଁ |</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>ବାସ୍ତବବାଦୀ FastFlags ପୂର୍ବାବଲୋକନ କରେ |</value>
+  </data>
 </root>

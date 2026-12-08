@@ -11456,4 +11456,16 @@ RiShade فعال کریں؟</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>معیار {0}، دیکھنے کا فاصلہ {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>حقیقت پسندانہ پیش نظارہ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>حقیقت پسندانہ پیش نظارہ پیش کرتے ہوئے، پہلی بار پیش کنندہ کو ڈاؤن لوڈ کرتا ہے۔</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>حقیقت پسندانہ پیش نظارہ پیش نہیں کیا جا سکا۔</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>حقیقت پسندانہ FastFlags پیش نظارہ پیش کرتا ہے۔</value>
+  </data>
 </root>

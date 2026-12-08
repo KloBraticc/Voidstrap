@@ -11456,4 +11456,16 @@ Omogućiti RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kvalitet {0}, udaljenost pogleda {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realističan pregled</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Rendering realističan pregled, prvi put preuzima renderer.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Realističan pregled nije mogao biti prikazan.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Renderira realističan FastFlags pregled.</value>
+  </data>
 </root>

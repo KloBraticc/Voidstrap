@@ -11456,4 +11456,16 @@ RiShade gaitu?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kalitatea {0}, ikusmen distantzia {1} stud</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Aurrebista errealista</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Aurrebista errealista errendatuz, lehen aldiz errendatzailea deskargatzen da.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ezin izan da aurrebista errealista errendatu.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>FastFlags aurrebista errealista ematen du.</value>
+  </data>
 </root>

@@ -11458,4 +11458,16 @@ Washa RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Ubora {0}, umbali wa kuona {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Hakiki ya kweli</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Ikitoa onyesho la kuchungulia la kweli, kwa mara ya kwanza hupakua kionyeshi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Onyesho la kuchungulia la kweli halikuweza kutolewa.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Hutoa onyesho la kweli FastFlags.</value>
+  </data>
 </root>

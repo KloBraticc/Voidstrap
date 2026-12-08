@@ -11767,4 +11767,16 @@ Aktifkan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kualitas {0}, jarak pandang {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Pratinjau realistis</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Merender pratinjau realistis, pertama kali mengunduh penyaji.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Pratinjau realistis tidak dapat dirender.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Menampilkan pratinjau FastFlags yang realistis.</value>
+  </data>
 </root>

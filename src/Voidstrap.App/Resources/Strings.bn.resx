@@ -11456,4 +11456,16 @@ RiShade চালু করবেন?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>মান {0}, দেখার দূরত্ব {1} স্টাড</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>বাস্তবসম্মত পূর্বরূপ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>বাস্তবসম্মত পূর্বরূপ রেন্ডারিং, প্রথমবার রেন্ডারার ডাউনলোড করে।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>বাস্তবসম্মত পূর্বরূপ রেন্ডার করা যায়নি।</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>বাস্তবসম্মত FastFlags পূর্বরূপ রেন্ডার করে।</value>
+  </data>
 </root>

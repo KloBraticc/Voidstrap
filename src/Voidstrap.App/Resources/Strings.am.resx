@@ -11456,4 +11456,16 @@ RiShade ይንቃ?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>ጥራት {0}፣ የእይታ ርቀት {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>ተጨባጭ ቅድመ እይታ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>እውነተኛውን ቅድመ እይታ ማሳየት፣ ለመጀመሪያ ጊዜ አቅራቢውን ያወርዳል።</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>እውነተኛው ቅድመ-እይታ ሊደረግ አልቻለም።</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>እውነተኛውን FastFlags ቅድመ እይታን ያሳያል።</value>
+  </data>
 </root>

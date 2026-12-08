@@ -11766,4 +11766,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>คุณภาพ {0} ระยะการมองเห็น {1} สตัด</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>การแสดงตัวอย่างที่สมจริง</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>การแสดงตัวอย่างที่เหมือนจริง ในครั้งแรกจะดาวน์โหลดตัวเรนเดอร์</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ไม่สามารถแสดงตัวอย่างที่สมจริงได้</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>แสดงตัวอย่าง FastFlags ที่สมจริง</value>
+  </data>
 </root>

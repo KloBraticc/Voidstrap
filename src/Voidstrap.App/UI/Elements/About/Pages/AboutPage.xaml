@@ -435,6 +435,11 @@
           <LineBreak />
           <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_WpfUi}" />
         </TextBlock>
+        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/rustudio-org/rustudio"><Run Text="rustudio" /></Hyperlink>
+          <LineBreak />
+          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Rustudio}" />
+        </TextBlock>
         <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="RiShade" />
         <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
           <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/crosire/reshade"><Run Text="ReShade" /></Hyperlink>

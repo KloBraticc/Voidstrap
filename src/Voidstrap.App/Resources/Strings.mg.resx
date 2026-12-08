@@ -11457,4 +11457,16 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kalitao {0}, halaviran'ny fahitana {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Preview tena misy</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Mandefa ny fijery tena misy, ny fotoana voalohany misintona ny mpandefa.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Tsy azo naverina ny fijery tena misy.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Mandefa ny fijery FastFlags tena misy.</value>
+  </data>
 </root>

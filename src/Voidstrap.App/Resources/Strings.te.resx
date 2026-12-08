@@ -11456,4 +11456,16 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>నాణ్యత {0}, వీక్షణ దూరం {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>వాస్తవిక ప్రివ్యూ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>వాస్తవిక పరిదృశ్యాన్ని అందించడం, మొదటిసారి రెండరర్‌ను డౌన్‌లోడ్ చేస్తుంది.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>వాస్తవిక ప్రివ్యూ రెండర్ చేయడం సాధ్యపడలేదు.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>వాస్తవిక FastFlags ప్రివ్యూను అందిస్తుంది.</value>
+  </data>
 </root>

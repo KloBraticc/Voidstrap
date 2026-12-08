@@ -11766,4 +11766,16 @@
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>الجودة {0}، مسافة الرؤية {1} وحدة</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>معاينة واقعية</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>تقديم معاينة واقعية، في المرة الأولى التي يتم فيها تنزيل العارض.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>لا يمكن عرض المعاينة الواقعية.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>يعرض المعاينة الواقعية FastFlags.</value>
+  </data>
 </root>

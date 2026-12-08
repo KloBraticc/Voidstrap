@@ -76,6 +76,8 @@ namespace Voidstrap.UI.Elements.Controls
                 _softwareCancellation = new CancellationTokenSource();
             }
             _lastFrame = DateTime.UtcNow;
+            RealisticToggle.IsChecked = RustudioRenderer.IsSupported && App.Settings.Prop.FastFlagPreviewRealistic;
+            RealisticToggle.Visibility = RustudioRenderer.IsSupported ? Visibility.Visible : Visibility.Collapsed;
             Refresh(true);
         }
 
@@ -88,6 +90,7 @@ namespace Voidstrap.UI.Elements.Controls
             _softwareCancellation?.Cancel();
             _softwareCancellation?.Dispose();
             _softwareCancellation = null;
+            CancelRealistic();
         }
 
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
@@ -105,6 +108,66 @@ namespace Voidstrap.UI.Elements.Controls
                 return;
             _settings = settings;
             BuildScene(settings);
+            StartRealistic();
+        }
+
+        private CancellationTokenSource? _realisticCancellation;
+
+        private void OnRealisticChanged(object sender, RoutedEventArgs e)
+        {
+            bool enabled = RealisticToggle.IsChecked == true;
+            if (App.Settings.Prop.FastFlagPreviewRealistic != enabled)
+            {
+                App.Settings.Prop.FastFlagPreviewRealistic = enabled;
+                App.Settings.Save();
+            }
+            StartRealistic();
+        }
+
+        private void CancelRealistic()
+        {
+            _realisticCancellation?.Cancel();
+            _realisticCancellation?.Dispose();
+            _realisticCancellation = null;
+        }
+
+        private async void StartRealistic()
+        {
+            const string LOG_IDENT = "FastFlagPreviewControl::StartRealistic";
+            CancelRealistic();
+            if (!IsLoaded || _settings is not FastFlagPreviewSettings settings || RealisticToggle.IsChecked != true || !RustudioRenderer.IsSupported)
+            {
+                RealisticView.Visibility = Visibility.Collapsed;
+                RealisticStatus.Visibility = Visibility.Collapsed;
+                return;
+            }
+            CancellationTokenSource cancellation = new();
+            _realisticCancellation = cancellation;
+            RealisticStatus.Text = Strings.Ui_FastFlags_Preview_Rendering;
+            RealisticStatus.Visibility = Visibility.Visible;
+            double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            int width = (int)Math.Max(160, ActualWidth * scale);
+            int height = (int)Math.Max(120, ActualHeight * scale);
+            try
+            {
+                BitmapSource image = await Task.Run(() => RustudioRenderer.RenderAsync(settings, width, height, cancellation.Token));
+                if (cancellation.IsCancellationRequested)
+                    return;
+                RealisticView.Source = image;
+                RealisticView.Visibility = Visibility.Visible;
+                RealisticStatus.Visibility = Visibility.Collapsed;
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                if (cancellation.IsCancellationRequested)
+                    return;
+                RealisticView.Visibility = Visibility.Collapsed;
+                RealisticStatus.Text = Strings.Ui_FastFlags_Preview_Failed;
+            }
         }
 
         private static double ViewDistance(FastFlagPreviewSettings settings) => 60 + (settings.Quality - 1) * 24;

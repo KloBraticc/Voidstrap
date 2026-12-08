@@ -11766,4 +11766,16 @@ Ejemplo:
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Calidad {0}, distancia de visión {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Vista previa realista</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Al renderizar la vista previa realista, la primera vez se descarga el renderizador.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>No se pudo generar la vista previa realista.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Representa la vista previa realista FastFlags.</value>
+  </data>
 </root>

@@ -11457,4 +11457,16 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Որակ {0}, տեսանելիության հեռավորություն {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Իրատեսական նախադիտում</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Ներկայացնելով իրատեսական նախադիտումը, առաջին անգամ ներբեռնում է ցուցադրիչը:</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Իրատեսական նախադիտումը չհաջողվեց ցուցադրել:</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Ներկայացնում է իրատեսական FastFlags նախադիտումը:</value>
+  </data>
 </root>

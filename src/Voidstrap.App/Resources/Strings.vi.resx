@@ -11766,4 +11766,16 @@ Bật RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Chất lượng {0}, tầm nhìn {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Xem trước thực tế</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Hiển thị bản xem trước thực tế, lần đầu tiên tải xuống trình kết xuất.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Không thể hiển thị bản xem trước thực tế.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Hiển thị bản xem trước FastFlags thực tế.</value>
+  </data>
 </root>

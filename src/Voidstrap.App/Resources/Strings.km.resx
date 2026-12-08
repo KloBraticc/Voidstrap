@@ -11457,4 +11457,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>គុណភាព {0} ចម្ងាយមើល {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>ការមើលជាមុនជាក់ស្តែង</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ការបង្ហាញការមើលជាមុនជាក់ស្តែង ជាលើកដំបូងទាញយកកម្មវិធីបង្ហាញ។</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ការមើលជាមុនជាក់ស្តែងមិនអាចបង្ហាញបានទេ។</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>បង្ហាញការមើលជាមុនជាក់ស្តែង FastFlags ។</value>
+  </data>
 </root>

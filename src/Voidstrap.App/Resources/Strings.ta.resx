@@ -11456,4 +11456,16 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>தரம் {0}, பார்வை தூரம் {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>யதார்த்தமான முன்னோட்டம்</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>யதார்த்தமான மாதிரிக்காட்சியை வழங்குதல், முதல் முறையாக ரெண்டரரைப் பதிவிறக்குகிறது.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>யதார்த்தமான முன்னோட்டத்தை வழங்க முடியவில்லை.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>யதார்த்தமான FastFlags மாதிரிக்காட்சியை வழங்குகிறது.</value>
+  </data>
 </root>

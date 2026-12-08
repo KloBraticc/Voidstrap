@@ -26,12 +26,15 @@
       <ModelVisual3D x:Name="GrassVisual" />
     </Viewport3D>
     <Image x:Name="SoftwareView" Stretch="Fill" IsHitTestVisible="False" Visibility="Collapsed" />
+    <Image x:Name="RealisticView" Stretch="UniformToFill" IsHitTestVisible="False" Visibility="Collapsed" />
     <Border Margin="10" Padding="10,6" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="6" Background="#99000000">
       <StackPanel>
         <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="White" Text="{resources:Loc Ui_FastFlags_Preview_Title}" />
         <TextBlock x:Name="Summary" Margin="0,2,0,0" FontSize="11" Foreground="#CCFFFFFF" />
+        <TextBlock x:Name="RealisticStatus" Margin="0,2,0,0" FontSize="11" Foreground="#CCFFFFFF" Visibility="Collapsed" />
       </StackPanel>
     </Border>
+    <CheckBox x:Name="RealisticToggle" Margin="10,0,0,6" HorizontalAlignment="Left" VerticalAlignment="Bottom" Foreground="White" Content="{resources:Loc Ui_FastFlags_Preview_Realistic}" Checked="OnRealisticChanged" Unchecked="OnRealisticChanged" />
     <TextBlock Margin="10,0,10,8" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="11" Foreground="#CCFFFFFF" TextWrapping="Wrap" Text="{resources:Loc Ui_FastFlags_Preview_Note}" />
   </Grid>
 </UserControl>

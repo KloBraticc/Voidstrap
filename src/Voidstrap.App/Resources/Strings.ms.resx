@@ -11767,4 +11767,16 @@ Dayakan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kualiti {0}, jarak pandangan {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Pratonton realistik</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Memaparkan pratonton realistik, kali pertama memuat turun pemapar.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Pratonton realistik tidak dapat diberikan.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Menjadikan pratonton FastFlags yang realistik.</value>
+  </data>
 </root>

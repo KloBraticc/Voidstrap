@@ -11456,4 +11456,16 @@ Galluogi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Ansawdd {0}, pellter gweld {1} stud</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Rhagolwg realistig</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Rendro'r rhagolwg realistig, y tro cyntaf yn llwytho i lawr y rendr.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Nid oedd modd gwneud y rhagolwg realistig.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Yn gwneud y rhagolwg FastFlags realistig.</value>
+  </data>
 </root>

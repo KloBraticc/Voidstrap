@@ -11458,4 +11458,16 @@ Bulela RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Boleng {0}, sebaka sa pono {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Ponahalo ea sebele</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>E fana ka ponelo-pele ea sebele, khetlo la pele e khoasolla moetsi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ponahalo ea sebele ha e khonehe.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>E fana ka pono ea sebele FastFlags.</value>
+  </data>
 </root>

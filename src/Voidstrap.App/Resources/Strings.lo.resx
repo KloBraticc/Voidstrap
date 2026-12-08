@@ -11457,4 +11457,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>ຄຸນນະພາບ {0}, ໄລຍະເບິ່ງ {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>ຕົວຢ່າງຕົວຈິງ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ການສະແດງຕົວຢ່າງຕົວຈິງ, ຄັ້ງທໍາອິດຈະດາວໂຫລດຕົວສະແດງຜົນ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>ບໍ່ສາມາດສະແດງຕົວຢ່າງຕົວຈິງໄດ້.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>ສະແດງຕົວຢ່າງ FastFlags ຕົວຈິງ.</value>
+  </data>
 </root>

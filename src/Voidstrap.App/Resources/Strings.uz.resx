@@ -11458,4 +11458,16 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Sifat {0}, ko‘rish masofasi {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Haqiqiy oldindan ko'rish</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Haqiqiy oldindan ko'rishni ko'rsatish, birinchi marta rendererni yuklab oladi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Haqiqiy oldindan ko‘rishni amalga oshirib bo‘lmadi.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Haqiqiy FastFlags ko'rinishini ko'rsatadi.</value>
+  </data>
 </root>

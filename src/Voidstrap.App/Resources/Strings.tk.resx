@@ -11456,4 +11456,16 @@ RiShade açylsynmy?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Hil {0}, görüş aralygy {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Hakyky deslapky syn</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Hakyky deslapky syny görkezip, görkezijini ilkinji gezek göçürip alýar.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Hakyky deslapky syn berilmedi.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Hakyky FastFlags deslapky synyny görkezýär.</value>
+  </data>
 </root>

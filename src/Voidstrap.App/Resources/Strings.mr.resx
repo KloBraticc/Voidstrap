@@ -11457,4 +11457,16 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>गुणवत्ता {0}, दृश्य अंतर {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>वास्तववादी पूर्वावलोकन</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>वास्तववादी पूर्वावलोकन प्रस्तुत करताना, प्रथमच प्रस्तुतकर्ता डाउनलोड होतो.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>वास्तववादी पूर्वावलोकन प्रस्तुत करता आले नाही.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>वास्तववादी FastFlags पूर्वावलोकन प्रस्तुत करते.</value>
+  </data>
 </root>

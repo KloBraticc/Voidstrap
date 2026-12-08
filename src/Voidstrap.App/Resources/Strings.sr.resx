@@ -11459,4 +11459,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Квалитет {0}, даљина погледа {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Реалистичан преглед</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Рендеринг реалистичан преглед, први пут преузима рендерер.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Реалистичан преглед није могао да се прикаже.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Рендерује реалистичан FastFlags преглед.</value>
+  </data>
 </root>

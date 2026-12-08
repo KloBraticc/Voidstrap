@@ -11767,4 +11767,16 @@ Activezi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Calitate {0}, distanță de vizibilitate {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Previzualizare realistă</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Redând previzualizarea realistă, prima dată descarcă redarea.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Previzualizarea realistă nu a putut fi redată.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Redă previzualizarea realistă FastFlags.</value>
+  </data>
 </root>

@@ -11457,4 +11457,16 @@ Cumasaigh RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Cáilíocht {0}, fad radhairc {1} stud</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Réamhamharc réalaíoch</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Le réamhamharc réalaíoch a thabhairt, íoslódálann sé an rindreálaí den chéad uair.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Níorbh fhéidir an réamhamharc réalaíoch a thabhairt.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Déanann sé an réamhamharc FastFlags réalaíoch.</value>
+  </data>
 </root>

@@ -11457,4 +11457,16 @@ Gufungura RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Ubwiza {0}, intera yo kureba {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Icyerekezo gifatika</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Gutanga ibipimo bifatika, ubwambere gukuramo ibitanga.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ibitekerezo bifatika ntibishobora gutangwa.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Tanga icyerekezo gifatika FastFlags.</value>
+  </data>
 </root>

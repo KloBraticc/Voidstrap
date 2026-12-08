@@ -11457,4 +11457,16 @@ Zapnúť RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Kvalita {0}, dohľad {1} studov</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Realistický náhľad</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Pri vykresľovaní realistického náhľadu sa prvýkrát stiahne renderer.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Realistický náhľad sa nepodarilo vykresliť.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Vykreslí realistický náhľad FastFlags.</value>
+  </data>
 </root>

@@ -11457,4 +11457,16 @@ A kunna RiShade?</value>
   <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
     <value>Inganci {0}, nisan gani {1} studs</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
+    <value>Haƙiƙanin samfoti</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Yin samfoti na zahiri, karo na farko yana zazzage mai gabatarwa.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
+    <value>Ba a iya yin samfoti na gaskiya ba.</value>
+  </data>
+  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
+    <value>Yana ba da samfoti na zahiri FastFlags.</value>
+  </data>
 </root>
