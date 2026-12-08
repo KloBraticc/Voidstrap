@@ -101,6 +101,17 @@ public partial class Wrapped2026Window : Window
         public double MutateAccum { get; set; }
     }
 
+    private sealed class GridPopCellState
+    {
+        public required Border Element { get; init; }
+        public required ScaleTransform Scale { get; init; }
+        public int Col { get; set; }
+        public int Row { get; set; }
+        public double Intensity { get; set; }
+        public double TargetIntensity { get; set; }
+        public bool Active { get; set; }
+    }
+
     private readonly Window? _ownerWindow;
     private readonly List<SlideEntry> _slides = new();
     private readonly List<Storyboard> _ambientStoryboards = new();
@@ -110,6 +121,7 @@ public partial class Wrapped2026Window : Window
     private readonly List<SquadOrbState> _squadOrbs = new();
     private readonly List<StarState> _stars = new();
     private readonly List<HackerStreamState> _hackerStreams = new();
+    private readonly List<GridPopCellState> _gridPopCells = new();
     private readonly Random _hackerRng = new(App.WrappedYear + 101);
     private readonly DispatcherTimer _countTimer;
     private readonly DispatcherTimer _ringNodeTimer;
@@ -130,6 +142,8 @@ public partial class Wrapped2026Window : Window
     private bool _nextDelayed;
     private double _pointerVx;
     private double _pointerVy;
+    private double _lastGridShiftX;
+    private double _lastGridShiftY;
     private int _currentSlideIndex;
     private long _countStartTicks;
     private long _ringAnimStartTicks;
@@ -180,6 +194,7 @@ public partial class Wrapped2026Window : Window
 
         ApplyInitialMonitorBounds(ownerWindow);
         BuildCyberGridBackground();
+        BuildCyberGridPopPool();
         BuildHalftoneBackground();
         BuildHackerStreams();
         BuildDotRing();
@@ -349,6 +364,7 @@ public partial class Wrapped2026Window : Window
         _squadOrbitTimer.Tick -= OnSquadOrbitTimerTick;
         _nextDelayTimer.Tick -= OnNextDelayTimerTick;
         _grabbedStar = null;
+        _gridPopCells.Clear();
         _hackerStreams.Clear();
         _stars.Clear();
         _ringNodes.Clear();
@@ -365,6 +381,7 @@ public partial class Wrapped2026Window : Window
         }
 
         SlideHost.Content = null;
+        CyberGridPopCanvas.Children.Clear();
         HackerBgCanvas.Children.Clear();
         StarFieldCanvas.Children.Clear();
         DotRingCanvas.Children.Clear();
@@ -390,6 +407,40 @@ public partial class Wrapped2026Window : Window
         };
         brush.Freeze();
         CyberGridOverlay.Fill = brush;
+    }
+
+    private void BuildCyberGridPopPool()
+    {
+        _gridPopCells.Clear();
+        CyberGridPopCanvas.Children.Clear();
+
+        Brush cellBg = CreateFrozenBrush(Color.FromArgb(0x36, 0xA8, 0x55, 0xF7));
+        Brush cellBorder = CreateFrozenBrush(Color.FromArgb(0xCC, 0xDF, 0xB8, 0xFF));
+
+        const int poolSize = 40;
+        for (int i = 0; i < poolSize; i++)
+        {
+            ScaleTransform scale = new(1, 1);
+            Border border = new()
+            {
+                Width = 44,
+                Height = 44,
+                Background = cellBg,
+                BorderBrush = cellBorder,
+                BorderThickness = new Thickness(1.2),
+                CornerRadius = new CornerRadius(2),
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                RenderTransform = scale,
+                Visibility = Visibility.Collapsed,
+                IsHitTestVisible = false,
+            };
+            CyberGridPopCanvas.Children.Add(border);
+            _gridPopCells.Add(new GridPopCellState
+            {
+                Element = border,
+                Scale = scale,
+            });
+        }
     }
 
     private void BuildHackerStreams()
@@ -789,6 +840,7 @@ public partial class Wrapped2026Window : Window
 
         long now = Environment.TickCount64;
         double elapsed = (now - _ringAnimStartTicks) * 0.001;
+        UpdateCyberGridPop();
         UpdateHackerStreams(now);
         UpdateStarField(now, elapsed);
 
@@ -840,6 +892,132 @@ public partial class Wrapped2026Window : Window
                 ? TextPrimaryBrush
                 : (node.Major ? RingNodeBrightBrush : RingNodeDimBrush);
         }
+    }
+
+    private void UpdateCyberGridPop()
+    {
+        if (_gridPopCells.Count == 0)
+            return;
+
+        const double cellSize = 44.0;
+        double shiftX = CyberGridShift.X;
+        double shiftY = CyberGridShift.Y;
+
+        if (shiftX - _lastGridShiftX < -22.0)
+        {
+            for (int i = 0; i < _gridPopCells.Count; i++)
+            {
+                if (_gridPopCells[i].Active)
+                    _gridPopCells[i].Col += 1;
+            }
+        }
+        if (shiftY - _lastGridShiftY < -22.0)
+        {
+            for (int i = 0; i < _gridPopCells.Count; i++)
+            {
+                if (_gridPopCells[i].Active)
+                    _gridPopCells[i].Row += 1;
+            }
+        }
+        _lastGridShiftX = shiftX;
+        _lastGridShiftY = shiftY;
+
+        double originX = shiftX - 48.0;
+        double originY = shiftY - 48.0;
+
+        if (_starPointerActive)
+        {
+            double px = _starPointerPos.X;
+            double py = _starPointerPos.Y;
+            int centerCol = (int)Math.Floor((px - originX) / cellSize);
+            int centerRow = (int)Math.Floor((py - originY) / cellSize);
+            const double hoverRadius = 115.0;
+
+            for (int dc = -2; dc <= 2; dc++)
+            {
+                for (int dr = -2; dr <= 2; dr++)
+                {
+                    int col = centerCol + dc;
+                    int row = centerRow + dr;
+                    double cx = originX + (col + 0.5) * cellSize;
+                    double cy = originY + (row + 0.5) * cellSize;
+                    double dx = cx - px;
+                    double dy = cy - py;
+                    double dist = Math.Sqrt(dx * dx + dy * dy);
+                    if (dist >= hoverRadius)
+                        continue;
+
+                    double factor = 1.0 - dist / hoverRadius;
+                    double target = factor * factor;
+                    if (target < 0.03)
+                        continue;
+
+                    GridPopCellState? slot = FindOrClaimGridPopCell(col, row);
+                    if (slot != null && target > slot.TargetIntensity)
+                        slot.TargetIntensity = target;
+                }
+            }
+        }
+
+        for (int i = 0; i < _gridPopCells.Count; i++)
+        {
+            GridPopCellState cell = _gridPopCells[i];
+            if (!cell.Active && cell.TargetIntensity <= 0)
+                continue;
+
+            double rate = cell.TargetIntensity > cell.Intensity ? 0.34 : 0.14;
+            cell.Intensity += (cell.TargetIntensity - cell.Intensity) * rate;
+            cell.TargetIntensity = 0;
+
+            if (cell.Intensity < 0.01)
+            {
+                cell.Intensity = 0;
+                cell.Active = false;
+                cell.Element.Visibility = Visibility.Collapsed;
+                continue;
+            }
+
+            cell.Active = true;
+            cell.Element.Visibility = Visibility.Visible;
+            Canvas.SetLeft(cell.Element, originX + cell.Col * cellSize);
+            Canvas.SetTop(cell.Element, originY + cell.Row * cellSize);
+
+            double scale = 0.88 + cell.Intensity * 0.24;
+            cell.Scale.ScaleX = scale;
+            cell.Scale.ScaleY = scale;
+            cell.Element.Opacity = cell.Intensity * 0.9;
+        }
+    }
+
+    private GridPopCellState? FindOrClaimGridPopCell(int col, int row)
+    {
+        GridPopCellState? fallback = null;
+        double lowest = double.MaxValue;
+
+        for (int i = 0; i < _gridPopCells.Count; i++)
+        {
+            GridPopCellState cell = _gridPopCells[i];
+            if (cell.Active && cell.Col == col && cell.Row == row)
+                return cell;
+            if (!cell.Active)
+            {
+                fallback = cell;
+                break;
+            }
+            if (cell.Intensity < lowest)
+            {
+                lowest = cell.Intensity;
+                fallback = cell;
+            }
+        }
+
+        if (fallback != null)
+        {
+            fallback.Col = col;
+            fallback.Row = row;
+            fallback.Active = true;
+        }
+        return fallback;
     }
 
     private void UpdateHackerStreams(long now)

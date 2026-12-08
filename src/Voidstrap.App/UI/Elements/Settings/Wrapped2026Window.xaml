@@ -193,6 +193,8 @@
             </Rectangle.OpacityMask>
         </Rectangle>
 
+        <Canvas x:Name="CyberGridPopCanvas" IsHitTestVisible="False" />
+
         <Canvas x:Name="HackerBgCanvas" IsHitTestVisible="False" />
 
         <Rectangle x:Name="CyberScanBeam"
