@@ -180,17 +180,10 @@
             </Ellipse.Fill>
         </Ellipse>
 
-        <Rectangle x:Name="CyberGridOverlay" IsHitTestVisible="False" Margin="-48">
+        <Rectangle x:Name="CyberGridOverlay" IsHitTestVisible="False" Margin="-48" Opacity="0.55">
             <Rectangle.RenderTransform>
                 <TranslateTransform x:Name="CyberGridShift" X="0" Y="0" />
             </Rectangle.RenderTransform>
-            <Rectangle.OpacityMask>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.85" RadiusY="0.85">
-                    <GradientStop Color="#D0FFFFFF" Offset="0" />
-                    <GradientStop Color="#88FFFFFF" Offset="0.6" />
-                    <GradientStop Color="#20FFFFFF" Offset="1" />
-                </RadialGradientBrush>
-            </Rectangle.OpacityMask>
         </Rectangle>
 
         <Canvas x:Name="CyberGridPopCanvas" IsHitTestVisible="False" />
@@ -215,20 +208,13 @@
             </Rectangle.Fill>
         </Rectangle>
 
-        <Rectangle x:Name="HalftoneOverlay" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+        <Rectangle x:Name="HalftoneOverlay" IsHitTestVisible="False" Opacity="0.45" RenderTransformOrigin="0.5,0.5">
             <Rectangle.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform ScaleX="1.06" ScaleY="1.06" />
                     <TranslateTransform x:Name="HalftoneShift" X="0" Y="0" />
                 </TransformGroup>
             </Rectangle.RenderTransform>
-            <Rectangle.OpacityMask>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.82" RadiusY="0.84">
-                    <GradientStop Color="#D8FFFFFF" Offset="0" />
-                    <GradientStop Color="#A6FFFFFF" Offset="0.55" />
-                    <GradientStop Color="#1EFFFFFF" Offset="1" />
-                </RadialGradientBrush>
-            </Rectangle.OpacityMask>
         </Rectangle>
 
         <Grid IsHitTestVisible="False">

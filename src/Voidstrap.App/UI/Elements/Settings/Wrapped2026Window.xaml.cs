@@ -77,6 +77,7 @@ public partial class Wrapped2026Window : Window
         public required FrameworkElement Element { get; init; }
         public required ScaleTransform Scale { get; init; }
         public required RotateTransform Rotate { get; init; }
+        public required TranslateTransform Translate { get; init; }
         public required double X { get; set; }
         public required double Y { get; set; }
         public required double Vx { get; set; }
@@ -95,6 +96,7 @@ public partial class Wrapped2026Window : Window
     private sealed class HackerStreamState
     {
         public required TextBlock Element { get; init; }
+        public required TranslateTransform Translate { get; init; }
         public required char[] Glyphs { get; init; }
         public required double X { get; init; }
         public required double Speed { get; init; }
@@ -107,6 +109,7 @@ public partial class Wrapped2026Window : Window
     {
         public required Border Element { get; init; }
         public required ScaleTransform Scale { get; init; }
+        public required TranslateTransform Translate { get; init; }
         public int Col { get; set; }
         public int Row { get; set; }
         public double Intensity { get; set; }
@@ -170,15 +173,15 @@ public partial class Wrapped2026Window : Window
         };
         _countTimer.Tick += OnCountTimerTick;
 
-        _ringNodeTimer = new DispatcherTimer(DispatcherPriority.Render)
+        _ringNodeTimer = new DispatcherTimer(DispatcherPriority.Normal)
         {
-            Interval = TimeSpan.FromMilliseconds(16),
+            Interval = TimeSpan.FromMilliseconds(20),
         };
         _ringNodeTimer.Tick += OnRingNodeTimerTick;
 
-        _squadOrbitTimer = new DispatcherTimer(DispatcherPriority.Render)
+        _squadOrbitTimer = new DispatcherTimer(DispatcherPriority.Normal)
         {
-            Interval = TimeSpan.FromMilliseconds(16),
+            Interval = TimeSpan.FromMilliseconds(20),
         };
         _squadOrbitTimer.Tick += OnSquadOrbitTimerTick;
 
@@ -298,10 +301,7 @@ public partial class Wrapped2026Window : Window
             return;
 
         if (Voidstrap.Utility.Platform.IsWindows)
-        {
             Topmost = true;
-            PositionOverTaskbar();
-        }
 
         long now = Environment.TickCount64;
         _lastStarTick = now;
@@ -452,6 +452,10 @@ public partial class Wrapped2026Window : Window
         for (int i = 0; i < poolSize; i++)
         {
             ScaleTransform scale = new(1, 1);
+            TranslateTransform translate = new();
+            TransformGroup transform = new();
+            transform.Children.Add(scale);
+            transform.Children.Add(translate);
             Border border = new()
             {
                 Width = 44,
@@ -461,7 +465,7 @@ public partial class Wrapped2026Window : Window
                 BorderThickness = new Thickness(1.2),
                 CornerRadius = new CornerRadius(2),
                 RenderTransformOrigin = new Point(0.5, 0.5),
-                RenderTransform = scale,
+                RenderTransform = transform,
                 Visibility = Visibility.Collapsed,
                 IsHitTestVisible = false,
             };
@@ -470,6 +474,7 @@ public partial class Wrapped2026Window : Window
             {
                 Element = border,
                 Scale = scale,
+                Translate = translate,
             });
         }
     }
@@ -483,34 +488,25 @@ public partial class Wrapped2026Window : Window
         double width = !double.IsNaN(Width) && Width > 0 ? Width : 1440.0;
         double height = !double.IsNaN(Height) && Height > 0 ? Height : 900.0;
 
-        LinearGradientBrush streamBrush = new()
-        {
-            StartPoint = new Point(0.5, 0),
-            EndPoint = new Point(0.5, 1),
-        };
-        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x7E, 0x22, 0xCE), 0));
-        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x52, 0xA8, 0x55, 0xF7), 0.55));
-        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0xAD, 0xC0, 0x74, 0xFF), 0.88));
-        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xF7, 0xF0, 0xFF), 1));
-        streamBrush.Freeze();
-
+        Brush streamBrush = CreateFrozenBrush(Color.FromArgb(0x9A, 0xC0, 0x74, 0xFF));
         System.Windows.Media.FontFamily mono = new("Consolas, Cascadia Mono, Courier New");
 
-        const int columns = 34;
+        const int columns = 18;
         double stepX = width / columns;
         for (int i = 0; i < columns; i++)
         {
-            int glyphCount = 12 + (i % 7) * 2;
+            int glyphCount = 10 + (i % 5) * 2;
             char[] glyphs = new char[glyphCount];
             for (int g = 0; g < glyphCount; g++)
                 glyphs[g] = glyphPool[_hackerRng.Next(glyphPool.Length)];
 
-            double fontSize = 11.0 + (i % 3) * 1.5;
+            double fontSize = 11.5 + (i % 3) * 1.5;
             double lineHeight = fontSize + 3.0;
             double streamHeight = glyphCount * lineHeight;
             double x = i * stepX + (_hackerRng.NextDouble() - 0.5) * (stepX * 0.45);
             double y = _hackerRng.NextDouble() * (height + streamHeight) - streamHeight;
             double speed = 52.0 + _hackerRng.NextDouble() * 88.0;
+            TranslateTransform translate = new(x, y);
 
             TextBlock tb = new()
             {
@@ -520,23 +516,23 @@ public partial class Wrapped2026Window : Window
                 LineHeight = lineHeight,
                 FontWeight = FontWeights.SemiBold,
                 Foreground = streamBrush,
-                Opacity = 0.20 + (i % 4) * 0.08,
+                Opacity = 0.16 + (i % 4) * 0.06,
+                RenderTransform = translate,
                 IsHitTestVisible = false,
             };
 
-            Canvas.SetLeft(tb, x);
-            Canvas.SetTop(tb, y);
             HackerBgCanvas.Children.Add(tb);
 
             _hackerStreams.Add(new HackerStreamState
             {
                 Element = tb,
+                Translate = translate,
                 Glyphs = glyphs,
                 X = x,
                 Y = y,
                 Speed = speed,
                 StreamHeight = streamHeight,
-                MutateAccum = _hackerRng.NextDouble() * 0.16,
+                MutateAccum = _hackerRng.NextDouble() * 0.22,
             });
         }
     }
@@ -642,7 +638,7 @@ public partial class Wrapped2026Window : Window
         glowBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x05, 0x02, 0x0B), 1));
         glowBrush.Freeze();
 
-        const int count = 56;
+        const int count = 34;
         for (int i = 0; i < count; i++)
         {
             bool hero = i % 3 == 0;
@@ -688,21 +684,21 @@ public partial class Wrapped2026Window : Window
                 });
             }
 
+            double x = rng.NextDouble() * width;
+            double y = rng.NextDouble() * height;
             ScaleTransform scale = new(1, 1);
             RotateTransform rotate = new(rng.NextDouble() * 360.0);
+            TranslateTransform translate = new(x - size * 0.5, y - size * 0.5);
             TransformGroup transform = new();
             transform.Children.Add(scale);
             transform.Children.Add(rotate);
+            transform.Children.Add(translate);
             container.RenderTransform = transform;
 
-            double x = rng.NextDouble() * width;
-            double y = rng.NextDouble() * height;
             double baseVx = (rng.NextDouble() - 0.5) * 16.0;
             double baseVy = hero ? 38.0 + rng.NextDouble() * 36.0 : (mid ? 28.0 + rng.NextDouble() * 28.0 : 18.0 + rng.NextDouble() * 20.0);
             double baseOpacity = hero ? 0.72 + rng.NextDouble() * 0.24 : (mid ? 0.48 + rng.NextDouble() * 0.26 : 0.28 + rng.NextDouble() * 0.24);
 
-            Canvas.SetLeft(container, x - size * 0.5);
-            Canvas.SetTop(container, y - size * 0.5);
             StarFieldCanvas.Children.Add(container);
 
             _stars.Add(new StarState
@@ -710,6 +706,7 @@ public partial class Wrapped2026Window : Window
                 Element = container,
                 Scale = scale,
                 Rotate = rotate,
+                Translate = translate,
                 X = x,
                 Y = y,
                 Vx = baseVx,
@@ -1027,8 +1024,8 @@ public partial class Wrapped2026Window : Window
 
             cell.Active = true;
             cell.Element.Visibility = Visibility.Visible;
-            Canvas.SetLeft(cell.Element, originX + cell.Col * cellSize);
-            Canvas.SetTop(cell.Element, originY + cell.Row * cellSize);
+            cell.Translate.X = originX + cell.Col * cellSize;
+            cell.Translate.Y = originY + cell.Row * cellSize;
 
             double scale = 0.88 + cell.Intensity * 0.24;
             cell.Scale.ScaleX = scale;
@@ -1086,10 +1083,10 @@ public partial class Wrapped2026Window : Window
             if (stream.Y > height + 24.0)
                 stream.Y = -stream.StreamHeight - 16.0;
 
-            Canvas.SetTop(stream.Element, stream.Y);
+            stream.Translate.Y = stream.Y;
 
             stream.MutateAccum += dt;
-            if (stream.MutateAccum >= 0.14)
+            if (stream.MutateAccum >= 0.22)
             {
                 stream.MutateAccum = 0;
                 int idx = _hackerRng.Next(stream.Glyphs.Length);
@@ -1207,8 +1204,8 @@ public partial class Wrapped2026Window : Window
                 ? 1.0
                 : Math.Min(1.0, star.BaseOpacity * twinkle + star.HoverScale * 0.42 + speedBoost);
 
-            Canvas.SetLeft(star.Element, star.X - star.Size * 0.5);
-            Canvas.SetTop(star.Element, star.Y - star.Size * 0.5);
+            star.Translate.X = star.X - star.Size * 0.5;
+            star.Translate.Y = star.Y - star.Size * 0.5;
         }
     }
 
@@ -1319,15 +1316,10 @@ public partial class Wrapped2026Window : Window
         _slides.Add(new SlideEntry("hero", SymbolRegular.Trophy24, () => BuildHeroStatSlide(data), 0.72));
 
         if (data.TopExperiences.Count > 0)
-        {
             _slides.Add(new SlideEntry("experiences", SymbolRegular.Games24, () => BuildExperiencesSlide(data), 0.24));
-            WrappedExperience? mostPlayed = data.TopExperiences
-                .OrderByDescending(e => e.Sessions2026)
-                .ThenByDescending(e => e.Hours2026)
-                .FirstOrDefault(e => e.Sessions2026 > 0);
-            if (mostPlayed != null)
-                _slides.Add(new SlideEntry("most_played", SymbolRegular.Play24, () => BuildMostPlayedSlide(mostPlayed), 0.62));
-        }
+
+        if (data.AccountCreated.HasValue)
+            _slides.Add(new SlideEntry("account_age", SymbolRegular.Clock24, () => BuildAccountAgeSlide(data), 0.62));
 
         if (data.RarestBadge2026 != null)
             _slides.Add(new SlideEntry("badge", SymbolRegular.Ribbon24, () => BuildRarestBadgeSlide(data), 0.52));
@@ -1498,7 +1490,7 @@ public partial class Wrapped2026Window : Window
                 startY = 0;
                 startScale = 0.97;
                 break;
-            case "most_played":
+            case "account_age":
                 startX = 0;
                 startY = 24.0;
                 startScale = 0.86;
@@ -1820,13 +1812,16 @@ public partial class Wrapped2026Window : Window
         return grid;
     }
 
-    private FrameworkElement BuildMostPlayedSlide(WrappedExperience exp)
+    private FrameworkElement BuildAccountAgeSlide(RobloxWrappedData data)
     {
+        DateTimeOffset created = data.AccountCreated!.Value;
+        long daysOnRoblox = Math.Max(1, (long)(DateTimeOffset.UtcNow - created).TotalDays);
+
         StackPanel root = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            MaxWidth = 640,
+            MaxWidth = 620,
         };
 
         StackPanel eyebrow = new()
@@ -1837,7 +1832,7 @@ public partial class Wrapped2026Window : Window
         };
         eyebrow.Children.Add(new SymbolIcon
         {
-            Symbol = SymbolRegular.Play24,
+            Symbol = SymbolRegular.Clock24,
             FontSize = 15,
             Foreground = CyanSoftBrush,
             Margin = new Thickness(0, 0, 8, 0),
@@ -1845,7 +1840,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = $"MOST PLAYED IN {App.WrappedYear}",
+            Text = "ROBLOX JOURNEY",
             FontSize = 14,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -1853,78 +1848,42 @@ public partial class Wrapped2026Window : Window
         });
         root.Children.Add(eyebrow);
 
-        Border iconHost = new()
-        {
-            Width = 108,
-            Height = 108,
-            CornerRadius = new CornerRadius(8),
-            Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x16, 0x0A, 0x2B)),
-            BorderBrush = BorderBrightBrush,
-            BorderThickness = new Thickness(1.5),
-            ClipToBounds = true,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(0, 0, 0, 16),
-        };
-        if (exp.IconUrl.Length > 0)
-        {
-            Image icon = new() { Stretch = Stretch.UniformToFill };
-            RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
-            DynamicRenderSystem.SetLazyImageSource(icon, exp.IconUrl);
-            iconHost.Child = icon;
-        }
-        else
-        {
-            iconHost.Child = new SymbolIcon
-            {
-                Symbol = SymbolRegular.Games24,
-                FontSize = 38,
-                Foreground = CyanBrush,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
-        }
-        root.Children.Add(iconHost);
-
         TextBlock countBlock = new()
         {
             Text = "0",
-            FontSize = 68,
+            FontSize = 72,
             FontWeight = FontWeights.ExtraBold,
             Foreground = CyanBrush,
             HorizontalAlignment = HorizontalAlignment.Center,
         };
-        RegisterCountUp(countBlock, exp.Sessions2026, string.Empty);
+        RegisterCountUp(countBlock, daysOnRoblox, string.Empty);
         root.Children.Add(countBlock);
 
         root.Children.Add(new TextBlock
         {
-            Text = exp.Sessions2026 == 1 ? "PLAY" : "PLAYS",
+            Text = daysOnRoblox == 1 ? "DAY ON ROBLOX" : "DAYS ON ROBLOX",
             FontSize = 13,
             FontWeight = FontWeights.Bold,
             Foreground = CyanMutedBrush,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(0, 0, 0, 14),
+            Margin = new Thickness(0, 0, 0, 16),
         });
 
         root.Children.Add(new TextBlock
         {
-            Text = exp.Name,
-            FontSize = 26,
+            Text = $"Joined {created.ToLocalTime():MMMM d, yyyy}",
+            FontSize = 24,
             FontWeight = FontWeights.Bold,
             Foreground = TextPrimaryBrush,
             TextAlignment = TextAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
             HorizontalAlignment = HorizontalAlignment.Center,
         });
 
-        string sub = exp.CreatorName.Length > 0 ? $"by {exp.CreatorName}" : string.Empty;
-        if (exp.Hours2026 >= 0.2)
-            sub = sub.Length > 0 ? $"{sub} · {exp.Hours2026:0.#}h played" : $"{exp.Hours2026:0.#}h played";
-        if (sub.Length > 0)
+        if (data.Username.Length > 0)
         {
             root.Children.Add(new TextBlock
             {
-                Text = sub,
+                Text = "@" + data.Username,
                 FontSize = 15,
                 Foreground = CyanSoftBrush,
                 TextAlignment = TextAlignment.Center,
