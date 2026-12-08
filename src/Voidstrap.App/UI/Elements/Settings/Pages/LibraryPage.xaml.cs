@@ -27,6 +27,7 @@ public partial class LibraryPage : UiPage
     {
         base.DataContext = _viewModel;
         InitializeComponent();
+        ContextMenuOpening += LibraryPage_ContextMenuOpening;
         _ = LoadLibraryTabIconAsync();
         _sidebar = new PageSidebar(LibrarySidebar, SidebarResizer, this, SetSidebarIconsOnly, SaveSidebarWidth);
         _sidebar.Apply(App.Settings.Prop.LibrarySidebarWidth);
@@ -69,10 +70,21 @@ public partial class LibraryPage : UiPage
         }
     }
 
-    private void GameContextMenu_Opened(object sender, RoutedEventArgs e)
+    private void LibraryPage_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        if (sender is not System.Windows.Controls.ContextMenu menu)
-            return;
+        object gameMenu = FindResource("GameContextMenu");
+        for (DependencyObject? node = e.OriginalSource as DependencyObject; node != null; node = node is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D ? System.Windows.Media.VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
+        {
+            if (node is FrameworkElement { ContextMenu: { } menu } source && ReferenceEquals(menu, gameMenu))
+            {
+                PopulateGameContextMenu(menu, source);
+                return;
+            }
+        }
+    }
+
+    private void PopulateGameContextMenu(System.Windows.Controls.ContextMenu menu, FrameworkElement? target)
+    {
         MenuItem? addMenu = menu.Items.OfType<MenuItem>().FirstOrDefault(item => Equals(item.Tag, "CollectionAdd"));
         MenuItem? removeMenu = menu.Items.OfType<MenuItem>().FirstOrDefault(item => Equals(item.Tag, "CollectionRemove"));
         if (addMenu == null || removeMenu == null)
@@ -81,7 +93,6 @@ public partial class LibraryPage : UiPage
             item.Click -= CollectionMenuItem_Click;
         addMenu.Items.Clear();
         removeMenu.Items.Clear();
-        FrameworkElement? target = menu.PlacementTarget as FrameworkElement;
         LibraryGameEntry? game = target?.DataContext as LibraryGameEntry;
         bool available = game != null && game.UniverseId > 0 && _viewModel.IsInLibrary(game);
         addMenu.Visibility = available ? Visibility.Visible : Visibility.Collapsed;

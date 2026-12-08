@@ -26,7 +26,7 @@
           </Setter.Value>
         </Setter>
       </Style>
-      <ContextMenu x:Key="GameContextMenu" DataContext="{Binding PlacementTarget, RelativeSource={RelativeSource Self}}" Opened="GameContextMenu_Opened">
+      <ContextMenu x:Key="GameContextMenu" DataContext="{Binding PlacementTarget, RelativeSource={RelativeSource Self}}">
         <MenuItem Header="{resources:Loc Ui_Pages_Play}" Command="{Binding Tag.LaunchCommand}" CommandParameter="{Binding DataContext}">
           <MenuItem.Icon>
             <ui:SymbolIcon Symbol="Play24" />
