@@ -149,7 +149,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                         return ready;
                     string? cookie = RobloxCookie.Get();
                     string key = CacheKey(frame, !string.IsNullOrEmpty(cookie));
-                    string path = Path.Combine(FramesDir, PlaceHash + "-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
+                    string path = Path.Combine(FramesDir, PlaceHash + "-r2-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
                     if (!File.Exists(path))
                         await RenderFileAsync(frame, path, cookie, token);
                     BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
@@ -209,10 +209,13 @@ namespace Voidstrap.Integrations.FastFlagPreview
             {
                 Dictionary<string, string> env = new()
                 {
-                    ["RUSTUDIO_PERF_QUALITY"] = "automatic",
+                    ["RUSTUDIO_PERF_QUALITY"] = frame.Quality <= 3 ? "manual" : "automatic",
                     ["RUSTUDIO_AUTO_QUALITY_LEVEL"] = frame.Quality.ToString(),
-                    ["RUSTUDIO_PERF_DETAIL"] = frame.Detail,
-                    ["RUSTUDIO_PERF_GRASS"] = frame.Grass,
+                    ["RUSTUDIO_PERF_DETAIL"] = Lowest(frame.Detail, frame.Quality <= 3 ? "low" : frame.Quality <= 10 ? "medium" : "high"),
+                    ["RUSTUDIO_PERF_GRASS"] = Lowest(frame.Grass, frame.Quality <= 3 ? "off" : frame.Quality <= 10 ? "reduced" : "full"),
+                    ["RUSTUDIO_PERF_SHADOWS"] = frame.Quality <= 3 ? "off" : frame.Quality <= 10 ? "reduced" : "full",
+                    ["RUSTUDIO_PERF_SSAO"] = frame.Quality <= 14 ? "off" : "on",
+                    ["RUSTUDIO_PERF_BLOOM"] = frame.Quality <= 3 ? "off" : "on",
                 };
                 string[] args =
                 {
@@ -233,6 +236,8 @@ namespace Voidstrap.Integrations.FastFlagPreview
                         await writer.WriteAsync(cookie);
                     env["RUSTUDIO_COOKIE_FILE"] = cookieFile;
                 }
+                if (!string.IsNullOrEmpty(cookie))
+                    args = args[..^1].Concat(new[] { "--shot-after", "10", PlacePath }).ToArray();
                 int exit = await RunAsync(args, env, RenderTimeoutMs, token);
                 if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
@@ -398,6 +403,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
             psi.Environment["RUSTUDIO_SETTINGS_FILE"] = Path.Combine(RootDir, "settings.json");
             foreach (string key in new[] { "RUSTUDIO_NO_SETTINGS_SAVE", "RUSTUDIO_NO_UPDATE_CHECK", "RUSTUDIO_NO_PLUGINS", "RUSTUDIO_NO_SESSION", "RUSTUDIO_NO_RECENT", "RUSTUDIO_NO_START_PAGE" })
                 psi.Environment[key] = "1";
+            psi.Environment.Remove("RUSTUDIO_ACCOUNT_ID");
+            if (extra?.ContainsKey("RUSTUDIO_COOKIE_FILE") == true)
+                psi.Environment.Remove("RUSTUDIO_NO_SESSION");
             if (extra != null)
                 foreach (KeyValuePair<string, string> pair in extra)
                     psi.Environment[pair.Key] = pair.Value;
@@ -471,6 +479,12 @@ namespace Voidstrap.Integrations.FastFlagPreview
             encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixels, stride)));
             using FileStream output = File.Create(destination);
             encoder.Save(output);
+        }
+
+        private static string Lowest(string a, string b)
+        {
+            string[] order = { "off", "low", "reduced", "medium", "high", "full" };
+            return Array.IndexOf(order, a) <= Array.IndexOf(order, b) ? a : b;
         }
 
         private static void TryDelete(string path)

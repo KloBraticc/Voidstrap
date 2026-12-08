@@ -20,6 +20,8 @@ namespace Voidstrap.UI.Elements.Controls
 
         private readonly DispatcherTimer _closeTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
 
+        private UIElement? _card;
+
         private int _version;
 
         public FastFlagPreviewAspect Aspect
@@ -38,6 +40,13 @@ namespace Voidstrap.UI.Elements.Controls
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             _closeTimer.Tick += OnCloseTick;
+            _card = FindCard();
+            if (_card != null)
+            {
+                _card.MouseEnter += OnCardHover;
+                _card.MouseLeave += OnCardHover;
+            }
+            UpdateEyeVisibility();
             RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
             if (!RustudioRenderer.LowEnd)
                 RustudioRenderer.Prewarm(FastFlagPreviewFrame.Variants(Aspect), false);
@@ -47,7 +56,34 @@ namespace Voidstrap.UI.Elements.Controls
         {
             _closeTimer.Stop();
             _closeTimer.Tick -= OnCloseTick;
+            if (_card != null)
+            {
+                _card.MouseEnter -= OnCardHover;
+                _card.MouseLeave -= OnCardHover;
+                _card = null;
+            }
             PreviewPopup.IsOpen = false;
+        }
+
+        private UIElement? FindCard()
+        {
+            DependencyObject? node = VisualTreeHelper.GetParent(this);
+            while (node != null)
+            {
+                if (node is Wpf.Ui.Controls.CardControl or Wpf.Ui.Controls.CardExpander)
+                    return (UIElement)node;
+                node = VisualTreeHelper.GetParent(node);
+            }
+            return null;
+        }
+
+        private void OnCardHover(object sender, MouseEventArgs e) => UpdateEyeVisibility();
+
+        private void UpdateEyeVisibility()
+        {
+            bool visible = _card == null || _card.IsMouseOver || PreviewPopup.IsOpen;
+            PreviewButton.Opacity = visible ? 1 : 0;
+            PreviewButton.IsHitTestVisible = visible;
         }
 
         private void OnEyeEnter(object sender, MouseEventArgs e)
@@ -65,6 +101,7 @@ namespace Voidstrap.UI.Elements.Controls
                 return;
             _closeTimer.Stop();
             PreviewPopup.IsOpen = false;
+            UpdateEyeVisibility();
         }
 
         private void OnTipOpened(object? sender, EventArgs e) => LoadFrames();
