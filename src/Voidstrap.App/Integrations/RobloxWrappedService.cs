@@ -859,7 +859,7 @@ internal static class RobloxWrappedService
 
     private static double ScoreExperience(GameAccumulator g)
     {
-        double score = g.Hours2026 * 12.0 + g.Badges2026 * 6.0 + g.Sessions2026 * 2.0;
+        double score = g.Hours2026 * 12.0 + g.Badges2026 * 6.0 + g.Sessions2026 * 4.0;
         if (g.InContinue)
             score += Math.Max(4, 24 - g.ContinueRank * 2);
         if (g.IsFavorite)
@@ -875,7 +875,15 @@ internal static class RobloxWrappedService
             parts.Add(byCreator);
 
         string primary;
-        if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
+        if (c.Sessions2026 > 0)
+        {
+            primary = $"{c.Sessions2026:N0} {(c.Sessions2026 == 1 ? "play" : "plays")}";
+            if (c.Hours2026 >= 0.2)
+                parts.Add($"{c.Hours2026:0.#}h played");
+            if (c.Badges2026 > 0)
+                parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");
+        }
+        else if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
         {
             primary = $"{c.Hours2026:0.#}h";
             parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");
@@ -1108,6 +1116,7 @@ internal static class RobloxWrappedService
         List<long> sampleIds = rawFriends.Select(f => f.Id).Take(100).ToList();
         Dictionary<long, int> chatScores = new();
         Dictionary<long, int> chatConvos = new();
+        Dictionary<long, string> directConvoIds = new();
         Dictionary<long, string> nicknames = new();
         Dictionary<long, FriendPresenceInfo> presences = new();
 
@@ -1131,6 +1140,8 @@ internal static class RobloxWrappedService
                                 continue;
                             chatScores[pid] = chatScores.TryGetValue(pid, out int s) ? s + weight : weight;
                             chatConvos[pid] = chatConvos.TryGetValue(pid, out int cnt) ? cnt + 1 : 1;
+                            if (isDirect && !string.IsNullOrEmpty(c.Id) && !directConvoIds.ContainsKey(pid))
+                                directConvoIds[pid] = c.Id;
                         }
                     }
                 }
@@ -1185,7 +1196,21 @@ internal static class RobloxWrappedService
         List<long> topIds = scored.Take(3).Select(x => x.Id).ToList();
         Dictionary<long, string> heads = await FetchCircularHeadshotsAsync(topIds, token).ConfigureAwait(false);
 
-        List<WrappedFriend> squad = scored.Take(3).Select(x =>
+        int sidekickMessageCount = 0;
+        if (topIds.Count > 0 && directConvoIds.TryGetValue(topIds[0], out string? sidekickConvoId))
+        {
+            try
+            {
+                RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(sidekickConvoId, null, token).ConfigureAwait(false);
+                if (msgs.Status == RobloxChatStatus.Ready && msgs.Value != null)
+                    sidekickMessageCount = msgs.Value.Count;
+            }
+            catch
+            {
+            }
+        }
+
+        List<WrappedFriend> squad = scored.Take(3).Select((x, idx) =>
         {
             RobloxChatUser? cached = RobloxChat.GetCachedUser(x.Id);
             string uname = x.Name.Length > 0 ? x.Name : cached?.Name ?? x.Id.ToString(CultureInfo.InvariantCulture);
@@ -1202,6 +1227,7 @@ internal static class RobloxWrappedService
                 LastLocation = x.Presence?.LastLocation ?? string.Empty,
                 HasRecentChat = x.HasChat,
                 ChatConversations = x.Convos,
+                ChatMessages = idx == 0 ? sidekickMessageCount : 0,
                 AffinityScore = x.Score,
             };
         }).ToList();

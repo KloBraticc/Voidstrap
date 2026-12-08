@@ -83,6 +83,8 @@ public sealed class WrappedFriend
 
     public bool HasRecentChat { get; init; }
 
+    public int ChatMessages { get; init; }
+
     public int ChatConversations { get; init; }
 
     public int AffinityScore { get; init; }

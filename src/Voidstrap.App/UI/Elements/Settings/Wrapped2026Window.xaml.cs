@@ -1653,9 +1653,10 @@ public partial class Wrapped2026Window : Window
             Margin = new Thickness(0, 0, 8, 0),
             VerticalAlignment = VerticalAlignment.Center,
         });
+        bool hasPlays = data.TopExperiences.Count > 0 && data.TopExperiences[0].Sessions2026 > 0;
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "FAVORITE",
+            Text = hasPlays ? "MOST PLAYED" : "FAVORITE",
             FontSize = 14,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -2198,13 +2199,19 @@ public partial class Wrapped2026Window : Window
         };
         string presenceLabel = sidekick.PresenceKind switch
         {
-            FriendPresenceKind.InGame => "In Game",
+            FriendPresenceKind.InGame => sidekick.LastLocation.Length > 0 ? $"Playing {sidekick.LastLocation}" : "In Game",
             FriendPresenceKind.InStudio => "In Studio",
             FriendPresenceKind.Online => "Online Now",
-            _ => "Roblox Friend",
+            _ => "@" + sidekick.Username,
         };
         statsRow.Children.Add(CreateInlineStat(SymbolRegular.Person24, presenceLabel));
-        if (sidekick.HasRecentChat)
+        if (sidekick.ChatMessages > 0)
+        {
+            string msgSuffix = sidekick.ChatMessages >= 100 ? "+" : string.Empty;
+            string msgWord = sidekick.ChatMessages == 1 ? "Message" : "Messages";
+            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{sidekick.ChatMessages:N0}{msgSuffix} {msgWord}"));
+        }
+        else if (sidekick.HasRecentChat)
         {
             int chatCount = Math.Max(1, sidekick.ChatConversations);
             statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{chatCount} {(chatCount == 1 ? "Chat" : "Chats")}"));
