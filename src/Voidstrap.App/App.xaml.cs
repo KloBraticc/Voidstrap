@@ -35,6 +35,8 @@ public partial class App : Application
 {
     public const string ProjectName = "Voidstrap";
 
+    public const int WrappedYear = 2026;
+
     public const string SteamVrLaunchClientCode = "steamvr";
 
     internal const string ManagerPlayerPosterUri = "pack://application:,,,/Resources/ManagerPlayerPoster.jpg";

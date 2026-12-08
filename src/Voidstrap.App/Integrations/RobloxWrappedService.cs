@@ -4,7 +4,6 @@ namespace Voidstrap.Integrations;
 
 internal static class RobloxWrappedService
 {
-    private const int TargetYear = 2026;
     private const int MaxBadgePages = 5;
     private const int MaxResponseBytes = 4 * 1024 * 1024;
 
@@ -87,12 +86,12 @@ internal static class RobloxWrappedService
                 return new RobloxWrappedData
                 {
                     Status = WrappedLoadStatus.NeedsAccount,
-                    StatusMessage = Strings.Ui_Wrapped_NoAccountMessage,
+                    StatusMessage = string.Format(Strings.Ui_Wrapped_NoAccountMessage, App.WrappedYear),
                 };
             }
 
             bool hasLiveCookie = isSignedIn && !string.IsNullOrEmpty(cookie) && string.Equals(cookie, RobloxCookie.Get(), StringComparison.Ordinal);
-            App.Logger?.WriteLine(LOG_IDENT, $"Loading Roblox Wrapped 2026 for user {userId} (signedIn: {isSignedIn}, lookup: {isLookup})");
+            App.Logger?.WriteLine(LOG_IDENT, $"Loading Roblox Wrapped {App.WrappedYear} for user {userId} (signedIn: {isSignedIn}, lookup: {isLookup})");
 
             Task<JsonDocument?> userTask = GetJsonAsync($"https://users.roblox.com/v1/users/{userId}", null, token);
             Task<JsonDocument?> friendsCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/friends/count", cookie, token);
@@ -168,7 +167,7 @@ internal static class RobloxWrappedService
             )
                 ? parsedCreated
                 : null;
-            int yearsOnRoblox = created.HasValue ? Math.Max(0, TargetYear - created.Value.Year) : 0;
+            int yearsOnRoblox = created.HasValue ? Math.Max(0, App.WrappedYear - created.Value.Year) : 0;
             bool verified =
                 userRoot is { ValueKind: JsonValueKind.Object } ur
                 && ur.TryGetProperty("hasVerifiedBadge", out JsonElement vb)
@@ -446,7 +445,7 @@ internal static class RobloxWrappedService
                     if (!dates.TryGetValue(badge.Id, out DateTimeOffset awarded))
                         continue;
                     int localYear = awarded.ToLocalTime().Year;
-                    if (localYear == TargetYear)
+                    if (localYear == App.WrappedYear)
                     {
                         earned2026.Add((badge.Id, badge.Name, badge.Description, badge.WinRate, badge.AwardedCount, badge.PlaceId, badge.PlaceName, awarded));
                         if (badge.PlaceId > 0)
@@ -457,7 +456,7 @@ internal static class RobloxWrappedService
                                 placeCounts[badge.PlaceId] = (1, badge.PlaceName);
                         }
                     }
-                    else if (localYear < TargetYear)
+                    else if (localYear < App.WrappedYear)
                     {
                         sawOlderThanTarget = true;
                     }
@@ -683,7 +682,7 @@ internal static class RobloxWrappedService
         try
         {
             List<PlaySessionLog.Entry> entries2026 = PlaySessionLog.ForAccount(userId)
-                .Where(e => e.StartUtc.ToLocalTime().Year == TargetYear)
+                .Where(e => e.StartUtc.ToLocalTime().Year == App.WrappedYear)
                 .ToList();
             if (entries2026.Count == 0)
                 return new Local2026Stats { ByUniverse = byUniverse };
@@ -879,7 +878,7 @@ internal static class RobloxWrappedService
         if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
         {
             primary = $"{c.Hours2026:0.#}h";
-            parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in 2026");
+            parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");
         }
         else if (c.Badges2026 > 0)
         {
@@ -1123,7 +1122,7 @@ internal static class RobloxWrappedService
                         return;
                     foreach (RobloxConversation c in convos.Value)
                     {
-                        bool is2026 = c.UpdatedUtc.ToLocalTime().Year == TargetYear;
+                        bool is2026 = c.UpdatedUtc.ToLocalTime().Year == App.WrappedYear;
                         bool isDirect = c.ParticipantIds.Count <= 2;
                         int weight = isDirect ? (is2026 ? 180 : 100) : (is2026 ? 75 : 40);
                         foreach (long pid in c.ParticipantIds)
@@ -1376,9 +1375,9 @@ internal static class RobloxWrappedService
                     if (!DateTimeOffset.TryParse(rawCreated, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset created))
                         continue;
                     int year = created.ToLocalTime().Year;
-                    if (year == TargetYear)
+                    if (year == App.WrappedYear)
                         count++;
-                    else if (year < TargetYear)
+                    else if (year < App.WrappedYear)
                         sawOlder = true;
                 }
                 cursor = ReadString(doc.RootElement, "nextPageCursor");
@@ -1408,30 +1407,30 @@ internal static class RobloxWrappedService
         {
             string sub = badges.PeakMonth.Length > 0
                 ? $"Peak month: {badges.PeakMonth} ({badges.PeakMonthCount} earned) across {Math.Max(1, badges.DistinctGames)} experiences."
-                : $"Earned across {Math.Max(1, badges.DistinctGames)} experiences in 2026.";
-            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : "2026 BADGES";
-            return ("2026 BADGES UNLOCKED", badges.Count2026, badges.Capped, sub, tag);
+                : $"Earned across {Math.Max(1, badges.DistinctGames)} experiences in {App.WrappedYear}.";
+            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : $"{App.WrappedYear} BADGES";
+            return ($"{App.WrappedYear} BADGES UNLOCKED", badges.Count2026, badges.Capped, sub, tag);
         }
 
         if (localStats.TotalHours >= 1.0)
         {
             long hrs = (long)Math.Round(localStats.TotalHours);
-            string sub = $"Across {localStats.TotalSessions} sessions over {localStats.DaysPlayed} active days in 2026.";
-            string tag = localStats.BestStreakDays > 1 ? $"{localStats.BestStreakDays} DAY STREAK" : "2026 PLAYTIME";
-            return ("2026 HOURS PLAYED", hrs, false, sub, tag);
+            string sub = $"Across {localStats.TotalSessions} sessions over {localStats.DaysPlayed} active days in {App.WrappedYear}.";
+            string tag = localStats.BestStreakDays > 1 ? $"{localStats.BestStreakDays} DAY STREAK" : $"{App.WrappedYear} PLAYTIME";
+            return ($"{App.WrappedYear} HOURS PLAYED", hrs, false, sub, tag);
         }
 
         if (friendsCount > 0 || followersCount > 0)
         {
-            string sub = $"{friendsCount:N0} friends and {followersCount:N0} followers part of your 2026 Roblox circle.";
-            string tag = yearsOnRoblox > 0 ? $"{yearsOnRoblox} YRS ON ROBLOX" : "2026 CIRCLE";
+            string sub = $"{friendsCount:N0} friends and {followersCount:N0} followers part of your {App.WrappedYear} Roblox circle.";
+            string tag = yearsOnRoblox > 0 ? $"{yearsOnRoblox} YRS ON ROBLOX" : $"{App.WrappedYear} CIRCLE";
             return ("ROBLOX CONNECTIONS", friendsCount + followersCount, false, sub, tag);
         }
 
         int yrs = Math.Max(1, yearsOnRoblox);
         string createdSub = created.HasValue
             ? $"Account created {created.Value.ToLocalTime():MMMM d, yyyy}. {topExperiencesCount} featured picks ready."
-            : "Your 2026 Voidstrap and Roblox snapshot.";
+            : $"Your {App.WrappedYear} Voidstrap and Roblox snapshot.";
         return ("YEARS ON ROBLOX", yrs, false, createdSub, "ROBLOX VETERAN");
     }
 

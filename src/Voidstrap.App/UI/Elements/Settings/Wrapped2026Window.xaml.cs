@@ -75,6 +75,13 @@ public partial class Wrapped2026Window : Window
         };
         _countTimer.Tick += OnCountTimerTick;
 
+        string yearText = App.WrappedYear.ToString(CultureInfo.InvariantCulture);
+        Title = string.Format(Strings.Ui_Wrapped_Title, App.WrappedYear);
+        LoadingYearText.Text = yearText;
+        FallbackBadgeText.Text = $"VOIDSTRAP WRAPPED {yearText}";
+        TopBarYearText.Text = yearText;
+        LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
+
         ApplyInitialMonitorBounds(ownerWindow);
         BuildHalftoneBackground();
         BuildDotRing();
@@ -317,7 +324,7 @@ public partial class Wrapped2026Window : Window
         CancellationToken token = _loadCts.Token;
 
         SetViewState(loading: true, fallback: false);
-        LoadingStatusText.Text = Strings.Ui_Wrapped_Loading;
+        LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
 
         try
         {
@@ -585,7 +592,7 @@ public partial class Wrapped2026Window : Window
         avatarRing.Child = CreateCircularImage(data.HeadshotUrl, 140, SymbolRegular.Person24);
         root.Children.Add(avatarRing);
 
-        Border tag = CreateTagPill("VOIDSTRAP WRAPPED 2026", bright: true);
+        Border tag = CreateTagPill($"VOIDSTRAP WRAPPED {App.WrappedYear}", bright: true);
         tag.HorizontalAlignment = HorizontalAlignment.Center;
         tag.Margin = new Thickness(0, 0, 0, 14);
         root.Children.Add(tag);
@@ -768,7 +775,7 @@ public partial class Wrapped2026Window : Window
         });
         left.Children.Add(new TextBlock
         {
-            Text = "The Roblox worlds that felt like home in 2026.",
+            Text = $"The Roblox worlds that felt like home in {App.WrappedYear}.",
             FontSize = 17,
             LineHeight = 25,
             Foreground = CyanSoftBrush,
@@ -928,7 +935,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "RAREST 2026 TROPHY",
+            Text = $"RAREST {App.WrappedYear} TROPHY",
             FontSize = 13.5,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -1367,7 +1374,7 @@ public partial class Wrapped2026Window : Window
         if (data.SavedOutfitsCount > 0)
             pills.Children.Add(CreateSubtleChip($"{data.SavedOutfitsCount} Saved Outfits"));
         if (data.Purchases2026Count > 0)
-            pills.Children.Add(CreateSubtleChip($"{data.Purchases2026Count}{(data.Purchases2026Capped ? "+" : "")} Collected in 2026"));
+            pills.Children.Add(CreateSubtleChip($"{data.Purchases2026Count}{(data.Purchases2026Capped ? "+" : "")} Collected in {App.WrappedYear}"));
         if (pills.Children.Count > 0)
             stack.Children.Add(pills);
 
@@ -1540,7 +1547,7 @@ public partial class Wrapped2026Window : Window
         Grid.SetColumn(nameStack, 1);
         header.Children.Add(nameStack);
 
-        Border yearPill = CreateTagPill("WRAPPED 2026", bright: true);
+        Border yearPill = CreateTagPill($"WRAPPED {App.WrappedYear}", bright: true);
         yearPill.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(yearPill, 2);
         header.Children.Add(yearPill);
@@ -1605,7 +1612,7 @@ public partial class Wrapped2026Window : Window
                 ? $"{data.RarestBadge2026.WinRatePercent:0.##}% win rate"
                 : data.RarestBadge2026.GameName;
             bento.Children.Add(BuildSummaryTile(
-                "RAREST 2026 BADGE",
+                $"RAREST {App.WrappedYear} BADGE",
                 data.RarestBadge2026.Name,
                 rarity,
                 new Thickness(8, 0, 0, 0)

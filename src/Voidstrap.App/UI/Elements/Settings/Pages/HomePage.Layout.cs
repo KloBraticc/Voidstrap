@@ -74,7 +74,7 @@ public partial class HomePage
             "catalog" => Strings.Ui_Home_SectionCatalog,
             "continue" => Strings.Ui_Home_SectionContinue,
             LearnMoreKey => Strings.Ui_Home_LearnMore,
-            Wrapped2026Key => Strings.Ui_Home_Wrapped2026,
+            Wrapped2026Key => string.Format(Strings.Ui_Home_Wrapped2026, App.WrappedYear),
             "studioFavorites" => Strings.Ui_Home_SectionStudioFavorites,
             "studioRecent" => Strings.Ui_Home_SectionStudioRecent,
             "studioOwned" => Strings.Ui_Home_SectionStudioOwned,
@@ -85,6 +85,7 @@ public partial class HomePage
 
     private void ApplyHomeLayout()
     {
+        Wrapped2026Button.Content = string.Format(Strings.Ui_Home_Wrapped2026, App.WrappedYear);
         ApplySectionOrder(RobloxSections, RobloxSectionKeys, App.Settings.Prop.HomeSectionOrder);
         ApplySectionOrder(StudioSections, StudioSectionKeys, App.Settings.Prop.HomeStudioSectionOrder);
         RefreshHiddenTrays();

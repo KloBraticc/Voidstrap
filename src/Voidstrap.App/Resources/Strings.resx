@@ -9778,13 +9778,13 @@ Players: {2}</value>
     <value>Follow Voidstrap, get help and support the project.</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped 2026</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped 2026</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
-    <value>Sign in to Roblox or enter a username to generate your 2026 Wrapped.</value>
+    <value>Sign in to Roblox or enter a username to generate your {0} Wrapped.</value>
   </data>
   <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
     <value>Could not find that Roblox user. Check the username or user ID and try again.</value>
@@ -9793,7 +9793,7 @@ Players: {2}</value>
     <value>Roblox Wrapped could not finish loading right now. Try refreshing or checking your connection.</value>
   </data>
   <data name="Ui.Wrapped.Loading" xml:space="preserve">
-    <value>Gathering your 2026 Roblox story...</value>
+    <value>Gathering your {0} Roblox story...</value>
   </data>
   <data name="Ui.Wrapped.SignIn" xml:space="preserve">
     <value>Sign in with Roblox</value>
