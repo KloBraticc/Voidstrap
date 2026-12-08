@@ -246,8 +246,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
             {
                 PlaceGate.Release();
             }
-            string temp = path + ".tmp.png";
-            string logFile = path + ".log";
+            string unique = Guid.NewGuid().ToString("N");
+            string temp = path + "." + unique + ".tmp.png";
+            string logFile = path + "." + unique + ".log";
             string cookieFile = Path.Combine(RootDir, "session-" + Guid.NewGuid().ToString("N"));
             TryDelete(temp);
             try

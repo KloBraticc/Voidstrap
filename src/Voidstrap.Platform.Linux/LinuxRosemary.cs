@@ -615,6 +615,8 @@ public static partial class LinuxRosemary
 	{
 		get
 		{
+			if (OperatingSystem.IsWindows())
+				return false;
 			lock (RunningCacheGate)
 			{
 				long now = Environment.TickCount64;
