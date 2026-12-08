@@ -11448,25 +11448,28 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Site ful1e5, ejiri maka cursors omenala.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Nlele ndụ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Nlele dị nso, Roblox nwere ike ịdị iche.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Ogo {0}, anya ọhụhụ {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Nleba anya n'ezie</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Na-eme nlebanya nke ezi uche dị na ya, oge mbụ na-ebudata onye nrụpụta.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Enweghị ike ịmegharị ihe nhụchalụ nke ezi uche dị na ya.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Na-egosipụta nhụchalụ FastFlags dị adị.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Tupu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Mgbe</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Na-ebudata ihe nlegharị anya</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Na-akwado ihe nlegharị anya</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Na-eme ihe nhụchalụ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Chegharịa ka ịhụchalụ ntọala a</value>
   </data>
 </root>

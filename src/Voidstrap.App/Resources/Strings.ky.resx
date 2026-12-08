@@ -11450,25 +11450,28 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 тарабынан, ыңгайлаштырылган курсорлор үчүн колдонулат.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Түз алдын ала көрүү</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Болжолдуу алдын ала көрүү, Roblox башкача көрүнүшү мүмкүн.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Сапат {0}, көрүү аралыгы {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Реалдуу алдын ала көрүү</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Чыныгы алдын ала көрүүнү көрсөтүү, рендерерди биринчи жолу жүктөө.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Реалдуу алдын ала көрүү мүмкүн эмес.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Реалдуу FastFlags алдын ала көрүүнү көрсөтөт.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Мурда</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Кийин</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Алдын ала көрүү рендерери жүктөлүүдө</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Алдын ала көрүү рендерери даярдалууда</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Алдын ала көрүү</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Бул жөндөөнү алдын ала көрүү үчүн курсорду коюңуз</value>
   </data>
 </root>

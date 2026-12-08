@@ -11447,25 +11447,28 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>דורך ful1e5, געוויינט פֿאַר מנהג קורסאָרס.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>לעבעדיקע פֿאָרויסקוק</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>בערך פֿאָרויסקוק, Roblox קען אויסזען אַנדערש.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>קוואַליטעט {0}, זעונג־ווײַטקייט {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>רעאַליסטיש פאָרויסיקע ווייַזונג</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>רענדערינג די רעאַליסטיש פאָרויסיקע ווייַזונג, דער ערשטער מאָל דאַונלאָודז די רענדערער.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>די רעאַליסטיש פאָרויסיקע ווייַזונג קען נישט זיין רענדערד.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>רענדערז די רעאַליסטיש FastFlags פאָרויסיקע ווייַזונג.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>פריער</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>נאָך</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>דאַונלאָודינג די פאָרויסיקע ווייַזונג רענדערער</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>פּריפּערינג די פאָרויסיקע ווייַזונג רענדערער</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>רענדערינג די פאָרויסיקע ווייַזונג</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>האָווער צו פאָרויסיקע ווייַזונג דעם באַשטעטיקן</value>
   </data>
 </root>

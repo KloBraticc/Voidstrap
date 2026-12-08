@@ -11757,25 +11757,28 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Автор ful1e5, використовується для спеціальних курсорів.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Попередній перегляд наживо</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Приблизний попередній перегляд, у Roblox усе може виглядати інакше.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Якість {0}, дальність огляду {1} стадів</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Реалістичний попередній перегляд</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Візуалізація реалістичного попереднього перегляду, перше завантаження рендерера.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Не вдалося відобразити реалістичний попередній перегляд.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Відтворює реалістичний попередній перегляд FastFlags.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Раніше</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Після</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Завантаження засобу попереднього перегляду</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Підготовка рендерера попереднього перегляду</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Відтворення попереднього перегляду</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Наведіть курсор, щоб переглянути це налаштування</value>
   </data>
 </root>

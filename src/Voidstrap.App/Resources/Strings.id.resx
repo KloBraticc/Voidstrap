@@ -11758,25 +11758,28 @@ Aktifkan RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Oleh ful1e5, digunakan untuk kursor khusus.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Pratinjau langsung</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Pratinjau perkiraan, Roblox mungkin terlihat berbeda.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kualitas {0}, jarak pandang {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Pratinjau realistis</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Merender pratinjau realistis, pertama kali mengunduh penyaji.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Pratinjau realistis tidak dapat dirender.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Menampilkan pratinjau FastFlags yang realistis.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Sebelum</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Setelah</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Mengunduh penyaji pratinjau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Mempersiapkan penyaji pratinjau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Merender pratinjau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Arahkan kursor untuk melihat pratinjau pengaturan ini</value>
   </data>
 </root>

@@ -11757,25 +11757,28 @@ Zapnout RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Podle ful1e5, používá se pro vlastní kurzory.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Živý náhled</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Přibližný náhled, Roblox může vypadat jinak.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kvalita {0}, dohled {1} studů</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistický náhled</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Při vykreslování realistického náhledu se poprvé stáhne renderer.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Realistický náhled se nepodařilo vykreslit.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Vykreslí realistický náhled FastFlags.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Před</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Po</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Stažení vykreslovače náhledu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Příprava vykreslovače náhledu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Vykreslování náhledu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Umístěním ukazatele myši zobrazíte náhled tohoto nastavení</value>
   </data>
 </root>

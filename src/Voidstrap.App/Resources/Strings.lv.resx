@@ -11448,25 +11448,28 @@ Iespējot RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Autors ful1e5, izmantots pielāgotiem kursoriem.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Tiešraides priekšskatījums</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Aptuvens priekšskatījums, Roblox var izskatīties citādi.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kvalitāte {0}, redzamības attālums {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Reālistisks priekšskatījums</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Atveidojot reālistisku priekšskatījumu, renderētājs tiek lejupielādēts pirmo reizi.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Reālistisku priekšskatījumu nevarēja atveidot.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Atveido reālistisku FastFlags priekšskatījumu.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Pirms tam</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Pēc</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Notiek priekšskatījuma renderētāja lejupielāde</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Notiek priekšskatījuma renderētāja sagatavošana</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Priekšskatījuma renderēšana</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Virziet kursoru, lai priekšskatītu šo iestatījumu</value>
   </data>
 </root>

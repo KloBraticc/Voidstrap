@@ -19,19 +19,33 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const string WindowsSha256 = "69b5b2fa15d5eaf59dde386f665b140b5a9d010d3836f29d7317f3f8d7a379f0";
         private const string LinuxUrl = "https://github.com/rustudio-org/rustudio/releases/download/v0.10.2/rustudio-linux-x86_64.tar.gz";
         private const string LinuxSha256 = "0f53313f6d07d5e8a21655fd427f14b13bdb8821a73010d2416166b5c53d13b4";
+        private const string PlaceResource = "Voidstrap.Resources.FastFlagPreview.rbxl";
+        private const string Camera = "57.3,24.9,-137.9,-12,-10";
         private const long MaxDownloadBytes = 256L * 1024 * 1024;
-        private const int ContentTimeoutMs = 600_000;
-        private const int RenderTimeoutMs = 90_000;
+        private const long RequiredFreeBytes = 700L * 1024 * 1024;
+        private const int ContentTimeoutMs = 900_000;
+        private const int RenderTimeoutMs = 120_000;
+        private const int MaxFailures = 3;
         private static readonly SemaphoreSlim InstallGate = new(1, 1);
         private static readonly SemaphoreSlim RenderGate = new(1, 1);
+        private static readonly Dictionary<string, BitmapSource> Frames = new();
+        private static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
+        private static string? _placeHash;
+        private static int _failures;
 
         public static bool IsSupported =>
             System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64
             && (Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsLinux);
 
-        private static string RootDir => Path.Combine(Paths.Extensions, "Rustudio");
+        public static int FrameWidth => LowEnd ? 256 : 384;
+
+        public static int FrameHeight => LowEnd ? 144 : 216;
+
+        private static string RootDir => Path.Combine(Paths.LocalAppData, "VoidstrapPreviewRenderer");
 
         private static string BinDir => Path.Combine(RootDir, "bin");
+
+        private static string FramesDir => Path.Combine(RootDir, "frames");
 
         private static string ExePath => Path.Combine(BinDir, Voidstrap.Utility.Platform.IsWindows ? "rustudio-windows-x64/rustudio.exe" : "rustudio-linux-x86_64/rustudio");
 
@@ -39,45 +53,153 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static string ContentMarkerPath => Path.Combine(RootDir, ".content");
 
-        private static string PlacePath => Path.Combine(RootDir, "FastFlagPreview.rbxlx");
+        private static string PlacePath => Path.Combine(RootDir, "FastFlagPreview.rbxl");
 
-        private static bool IsInstalled
+        private static bool Marked(string path)
         {
-            get
+            try
             {
-                try
-                {
-                    return File.Exists(ExePath)
-                        && File.Exists(ContentMarkerPath)
-                        && File.Exists(MarkerPath)
-                        && File.ReadAllText(MarkerPath).Trim() == Version;
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    return false;
-                }
+                return File.Exists(path) && File.ReadAllText(path).Trim() == Version;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return false;
             }
         }
 
-        public static async Task EnsureInstalledAsync(CancellationToken token)
+        public static BitmapSource? TryGetCached(FastFlagPreviewFrame frame)
+        {
+            lock (Frames)
+                return Frames.TryGetValue(frame.Key, out BitmapSource? image) ? image : null;
+        }
+
+        public static async Task<BitmapSource> RenderAsync(FastFlagPreviewFrame frame, IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
+        {
+            const string LOG_IDENT = "RustudioRenderer::RenderAsync";
+            if (TryGetCached(frame) is BitmapSource cached)
+                return cached;
+            if (!IsSupported || _failures >= MaxFailures)
+                throw new InvalidOperationException("The preview renderer is unavailable");
+            try
+            {
+                await EnsureInstalledAsync(progress, token);
+                progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Rendering, null));
+                await RenderGate.WaitAsync(token);
+                try
+                {
+                    if (TryGetCached(frame) is BitmapSource ready)
+                        return ready;
+                    string path = Path.Combine(FramesDir, PlaceHash + "-" + frame.Key + "-" + FrameWidth + "x" + FrameHeight + ".png");
+                    if (!File.Exists(path))
+                        await RenderFileAsync(frame, path, token);
+                    BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
+                    lock (Frames)
+                        Frames[frame.Key] = image;
+                    _failures = 0;
+                    return image;
+                }
+                finally
+                {
+                    RenderGate.Release();
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _failures++;
+                App.Logger.WriteException(LOG_IDENT, ex);
+                throw;
+            }
+        }
+
+        private static string PlaceHash
+        {
+            get
+            {
+                if (_placeHash != null)
+                    return _placeHash;
+                using Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
+                    ?? throw new InvalidOperationException("The preview place is missing");
+                return _placeHash = Convert.ToHexString(SHA256.HashData(source))[..12];
+            }
+        }
+
+        private static BitmapSource Load(byte[] bytes)
+        {
+            BitmapImage image = new();
+            using MemoryStream stream = new(bytes);
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.StreamSource = stream;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+
+        private static async Task RenderFileAsync(FastFlagPreviewFrame frame, string path, CancellationToken token)
+        {
+            Directory.CreateDirectory(FramesDir);
+            using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
+                ?? throw new InvalidOperationException("The preview place is missing"))
+            using (FileStream target = File.Create(PlacePath))
+                await source.CopyToAsync(target, token);
+            string temp = path + ".tmp.png";
+            try
+            {
+                Dictionary<string, string> env = new()
+                {
+                    ["RUSTUDIO_PERF_QUALITY"] = "automatic",
+                    ["RUSTUDIO_AUTO_QUALITY_LEVEL"] = frame.Quality.ToString(),
+                    ["RUSTUDIO_PERF_DETAIL"] = frame.Detail,
+                    ["RUSTUDIO_PERF_GRASS"] = frame.Grass,
+                };
+                string[] args =
+                {
+                    "--headless", "--no-ui",
+                    "--window", FrameWidth + "x" + FrameHeight,
+                    "--camera", Camera,
+                    "--screenshot", temp,
+                    "--log", Path.Combine(RootDir, "render.log"),
+                    PlacePath,
+                };
+                int exit = await RunAsync(args, env, RenderTimeoutMs, token);
+                if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
+                    throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
+                File.Move(temp, path, true);
+            }
+            finally
+            {
+                TryDelete(temp);
+            }
+        }
+
+        private static async Task EnsureInstalledAsync(IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
         {
             const string LOG_IDENT = "RustudioRenderer::EnsureInstalledAsync";
+            if (Marked(ContentMarkerPath) && File.Exists(ExePath))
+                return;
             await InstallGate.WaitAsync(token);
             try
             {
-                if (IsInstalled)
+                if (Marked(ContentMarkerPath) && File.Exists(ExePath))
                     return;
                 Directory.CreateDirectory(RootDir);
-                if (!File.Exists(MarkerPath) || File.ReadAllText(MarkerPath).Trim() != Version || !File.Exists(ExePath))
+                if (new DriveInfo(Path.GetPathRoot(RootDir) ?? RootDir).AvailableFreeSpace < RequiredFreeBytes)
+                    throw new IOException("Not enough free disk space for the preview renderer");
+                if (!Marked(MarkerPath) || !File.Exists(ExePath))
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Downloading the pinned rustudio renderer");
-                    await InstallBinaryAsync(token);
+                    App.Logger.WriteLine(LOG_IDENT, "Downloading the pinned preview renderer");
+                    progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Downloading, 0));
+                    await InstallBinaryAsync(progress, token);
                     File.WriteAllText(MarkerPath, Version);
                 }
-                App.Logger.WriteLine(LOG_IDENT, "Installing Studio content for the renderer");
+                App.Logger.WriteLine(LOG_IDENT, "Installing Studio content for the preview renderer");
+                progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Preparing, null));
                 int exit = await RunAsync(new[] { "--install-studio-content" }, null, ContentTimeoutMs, token);
                 if (exit != 0)
-                    throw new InvalidOperationException("rustudio could not install Studio content, exit code " + exit);
+                    throw new InvalidOperationException("The preview renderer could not install Studio content, exit code " + exit);
+                await RenderFileAsync(FastFlagPreviewFrame.Default, Path.Combine(RootDir, "warmup.png"), token);
+                TryDelete(Path.Combine(RootDir, "warmup.png"));
+                Compress();
                 File.WriteAllText(ContentMarkerPath, Version);
             }
             finally
@@ -86,74 +208,48 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
         }
 
-        public static async Task<BitmapSource> RenderAsync(FastFlagPreviewSettings settings, int width, int height, CancellationToken token)
+        private static void Compress()
         {
-            await EnsureInstalledAsync(token);
-            await RenderGate.WaitAsync(token);
-            string output = Path.Combine(RootDir, "render-" + Guid.NewGuid().ToString("N") + ".png");
+            const string LOG_IDENT = "RustudioRenderer::Compress";
+            if (!Voidstrap.Utility.Platform.IsWindows)
+                return;
             try
             {
-                WritePlace();
-                Dictionary<string, string> env = new()
+                ProcessStartInfo psi = new()
                 {
-                    ["RUSTUDIO_PERF_QUALITY"] = "automatic",
-                    ["RUSTUDIO_AUTO_QUALITY_LEVEL"] = Math.Clamp(settings.Quality, 1, 21).ToString(),
-                    ["RUSTUDIO_PERF_SHADOWS"] = settings.ShadowIntensity <= 0 ? "off" : settings.ShadowIntensity < 0.75 ? "reduced" : "full",
-                    ["RUSTUDIO_PERF_GRASS"] = settings.MaxGrassDistance <= 0 ? "off" : settings.MaxGrassDistance < 200 ? "reduced" : "full",
-                    ["RUSTUDIO_PERF_DETAIL"] = settings.LowPolyMeshes || settings.TextureLevel <= 1 ? "low" : settings.TextureLevel == 2 ? "medium" : "high",
+                    FileName = Path.Combine(Environment.SystemDirectory, "compact.exe"),
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
                 };
-                string[] args =
-                {
-                    "--headless", "--no-ui",
-                    "--window", Math.Clamp(width, 160, 1920) + "x" + Math.Clamp(height, 120, 1080),
-                    "--camera", "90,30,90,45,-12",
-                    "--screenshot", output,
-                    "--log", Path.Combine(RootDir, "render.log"),
-                    PlacePath,
-                };
-                int exit = await RunAsync(args, env, RenderTimeoutMs, token);
-                if (exit != 0 || !File.Exists(output))
-                    throw new InvalidOperationException("rustudio render failed, exit code " + exit);
-                byte[] bytes = await File.ReadAllBytesAsync(output, token);
-                BitmapImage image = new();
-                using (MemoryStream stream = new(bytes))
-                {
-                    image.BeginInit();
-                    image.CacheOption = BitmapCacheOption.OnLoad;
-                    image.StreamSource = stream;
-                    image.EndInit();
-                }
-                image.Freeze();
-                return image;
+                foreach (string arg in new[] { "/c", "/s:" + RootDir, "/i", "/q", "/exe:lzx" })
+                    psi.ArgumentList.Add(arg);
+                using Process? process = Process.Start(psi);
+                if (process == null)
+                    return;
+                process.StandardOutput.ReadToEnd();
+                if (!process.WaitForExit(300_000))
+                    process.Kill(true);
             }
-            finally
+            catch (Exception ex)
             {
-                try { File.Delete(output); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-                RenderGate.Release();
+                App.Logger.WriteLine(LOG_IDENT, "The renderer folder could not be compressed: " + ex.Message);
             }
         }
 
-        private static void WritePlace()
-        {
-            using Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream("Voidstrap.Resources.FastFlagPreview.rbxlx")
-                ?? throw new InvalidOperationException("The preview place is missing");
-            using FileStream target = File.Create(PlacePath);
-            source.CopyTo(target);
-        }
-
-        private static async Task InstallBinaryAsync(CancellationToken token)
+        private static async Task InstallBinaryAsync(IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
         {
             bool windows = Voidstrap.Utility.Platform.IsWindows;
             string archive = Path.Combine(RootDir, "download.tmp");
             try
             {
-                File.Delete(archive);
-                await DownloadAsync(windows ? WindowsUrl : LinuxUrl, archive, token);
+                TryDelete(archive);
+                await DownloadAsync(windows ? WindowsUrl : LinuxUrl, archive, progress, token);
                 await using (FileStream file = File.OpenRead(archive))
                 {
                     string hash = Convert.ToHexString(await SHA256.HashDataAsync(file, token));
                     if (!hash.Equals(windows ? WindowsSha256 : LinuxSha256, StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidDataException("The rustudio download failed its pinned SHA 256 check");
+                        throw new InvalidDataException("The preview renderer download failed its pinned SHA 256 check");
                 }
                 if (Directory.Exists(BinDir))
                     Directory.Delete(BinDir, true);
@@ -164,21 +260,21 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 }
                 else
                 {
-                    await using FileStream file = File.OpenRead(archive);
-                    await using GZipStream gzip = new(file, CompressionMode.Decompress);
-                    await TarFile.ExtractToDirectoryAsync(gzip, BinDir, true, token);
+                    await using (FileStream file = File.OpenRead(archive))
+                    await using (GZipStream gzip = new(file, CompressionMode.Decompress))
+                        await TarFile.ExtractToDirectoryAsync(gzip, BinDir, true, token);
                     File.SetUnixFileMode(ExePath, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
                 }
                 if (!File.Exists(ExePath))
-                    throw new InvalidDataException("The rustudio archive did not contain the renderer");
+                    throw new InvalidDataException("The preview renderer archive did not contain the renderer");
             }
             finally
             {
-                try { File.Delete(archive); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+                TryDelete(archive);
             }
         }
 
-        private static async Task DownloadAsync(string url, string destination, CancellationToken token)
+        private static async Task DownloadAsync(string url, string destination, IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
         {
             using HttpResponseMessage response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
             response.EnsureSuccessStatusCode();
@@ -186,12 +282,14 @@ namespace Voidstrap.Integrations.FastFlagPreview
             if (finalUri is null || finalUri.Scheme != Uri.UriSchemeHttps
                 || !(finalUri.Host.EndsWith("github.com", StringComparison.OrdinalIgnoreCase) || finalUri.Host.EndsWith("githubusercontent.com", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException("The download did not come from GitHub over HTTPS");
-            if (response.Content.Headers.ContentLength is long length && (length <= 0 || length > MaxDownloadBytes))
+            long? length = response.Content.Headers.ContentLength;
+            if (length is long size && (size <= 0 || size > MaxDownloadBytes))
                 throw new InvalidDataException("The download has an invalid size");
             await using Stream source = await response.Content.ReadAsStreamAsync(token);
             await using FileStream target = new(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
             byte[] buffer = new byte[81920];
             long total = 0;
+            int lastPercent = -1;
             int read;
             while ((read = await source.ReadAsync(buffer, token)) > 0)
             {
@@ -199,6 +297,11 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 if (total > MaxDownloadBytes)
                     throw new InvalidDataException("The download exceeded the size limit");
                 await target.WriteAsync(buffer.AsMemory(0, read), token);
+                if (length is long expected && (int)(total * 100 / expected) is int percent && percent != lastPercent)
+                {
+                    lastPercent = percent;
+                    progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Downloading, percent));
+                }
             }
         }
 
@@ -223,7 +326,14 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 foreach (KeyValuePair<string, string> pair in extra)
                     psi.Environment[pair.Key] = pair.Value;
 
-            using Process process = Process.Start(psi) ?? throw new InvalidOperationException("rustudio could not be started");
+            using Process process = Process.Start(psi) ?? throw new InvalidOperationException("The preview renderer could not be started");
+            try
+            {
+                process.PriorityClass = ProcessPriorityClass.BelowNormal;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException)
+            {
+            }
             using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(timeoutMs);
             try
@@ -232,10 +342,29 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             catch (OperationCanceledException)
             {
-                try { process.Kill(true); } catch (InvalidOperationException) { }
-                throw;
+                try
+                {
+                    process.Kill(true);
+                }
+                catch (InvalidOperationException)
+                {
+                }
+                if (token.IsCancellationRequested)
+                    throw;
+                throw new TimeoutException("The preview renderer timed out");
             }
             return process.ExitCode;
+        }
+
+        private static void TryDelete(string path)
+        {
+            try
+            {
+                File.Delete(path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+            }
         }
     }
 }

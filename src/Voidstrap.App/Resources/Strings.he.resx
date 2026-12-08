@@ -11448,25 +11448,28 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>מאת ful1e5, משמש עבור סמנים מותאמים אישית.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>תצוגה מקדימה חיה</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>תצוגה מקדימה משוערת, Roblox עשוי להיראות אחרת.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>איכות {0}, טווח ראייה {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>תצוגה מקדימה מציאותית</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>עיבוד התצוגה המקדימה המציאותית, בפעם הראשונה הורדת המעבד.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>לא ניתן היה להציג את התצוגה המקדימה המציאותית.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>מציג את התצוגה המקדימה המציאותית FastFlags.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>לִפנֵי</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>לְאַחַר</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>הורדת מעבד התצוגה המקדימה</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>הכנת מעבד התצוגה המקדימה</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>עיבוד התצוגה המקדימה</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>העבר את העכבר לתצוגה מקדימה של הגדרה זו</value>
   </data>
 </root>

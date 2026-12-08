@@ -11448,25 +11448,28 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>විසින් ful1e5, අභිරුචි කර්සර සඳහා භාවිතා කරන ලදී.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>සජීවී පෙරදසුන</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>ආසන්න පෙරදසුන, Roblox වෙනස් ලෙස පෙනිය හැක.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>ගුණත්වය {0}, දර්ශන දුර {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>යථාර්ථවාදී පෙරදසුන</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>යථාර්ථවාදී පෙරදසුන විදැහුම්කරණය, පළමු වරට විදැහුම්කරු බාගත කරයි.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>යථාර්ථවාදී පෙරදසුන විදැහුම් කළ නොහැකි විය.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>යථාර්ථවාදී FastFlags පෙරදසුන ඉදිරිපත් කරයි.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>කලින්</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>පසු</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>පෙරදසුන් විදැහුම්කරු බාගත කරමින්</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>පෙරදසුන් විදැහුම්කරු සූදානම් කරමින්</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>පෙරදසුන විදැහුම්කරණය</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>මෙම සැකසීම පෙරදසුන් කිරීමට සැරිසරන්න</value>
   </data>
 </root>

@@ -11447,25 +11447,28 @@ Aktivér RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ved ful1e5, bruges til brugerdefinerede markører.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Live forhåndsvisning</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Omtrentlig forhåndsvisning, Roblox kan se anderledes ud.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kvalitet {0}, synsafstand {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistisk forhåndsvisning</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Gengivelse af den realistiske forhåndsvisning, første gang downloader rendereren.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Den realistiske forhåndsvisning kunne ikke gengives.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Gengiver den realistiske FastFlags forhåndsvisning.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Før</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Efter</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Downloader preview-rendereren</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Forberedelse af preview-rendereren</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Gengivelse af forhåndsvisningen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Hold markøren over for at se en forhåndsvisning af denne indstilling</value>
   </data>
 </root>

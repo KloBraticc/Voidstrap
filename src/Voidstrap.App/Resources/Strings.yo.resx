@@ -11449,25 +11449,28 @@ Apeere:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Nipasẹ ful1e5, ti a lo fun awọn kọsọ aṣa.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Àfihàn tààrà</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Àfihàn ìṣirò, Roblox lè yàtọ̀.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Didara {0}, ijinna wiwo {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Awotẹlẹ ojulowo</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Ṣiṣe awotẹlẹ ojulowo, ni igba akọkọ ṣe igbasilẹ oluṣe.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Awotẹlẹ ojulowo ko le ṣe.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Ṣe afihan ojulowo FastFlags awotẹlẹ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Ṣaaju ki o to</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Lẹhin</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Gbigba lati ayelujara oluṣe awotẹlẹ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Ngbaradi oluṣe awotẹlẹ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Rendering awotẹlẹ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Rababa lati ṣe awotẹlẹ eto yii</value>
   </data>
 </root>

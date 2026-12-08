@@ -11758,25 +11758,28 @@ Dayakan RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Oleh ful1e5, digunakan untuk kursor tersuai.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Pratonton langsung</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Pratonton anggaran, Roblox mungkin kelihatan berbeza.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kualiti {0}, jarak pandangan {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Pratonton realistik</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Memaparkan pratonton realistik, kali pertama memuat turun pemapar.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Pratonton realistik tidak dapat diberikan.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Menjadikan pratonton FastFlags yang realistik.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Sebelum ini</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Selepas</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Memuat turun pemapar pratonton</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Menyediakan pemapar pratonton</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Memaparkan pratonton</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Tuding untuk pratonton tetapan ini</value>
   </data>
 </root>

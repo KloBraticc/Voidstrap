@@ -11447,25 +11447,28 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>மூலம் ful1e5, தனிப்பயன் கர்சர்களுக்குப் பயன்படுத்தப்பட்டது.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>நேரடி முன்னோட்டம்</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>தோராயமான முன்னோட்டம், Roblox வேறுபட்டுத் தோன்றலாம்.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>தரம் {0}, பார்வை தூரம் {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>யதார்த்தமான முன்னோட்டம்</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>யதார்த்தமான மாதிரிக்காட்சியை வழங்குதல், முதல் முறையாக ரெண்டரரைப் பதிவிறக்குகிறது.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>யதார்த்தமான முன்னோட்டத்தை வழங்க முடியவில்லை.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>யதார்த்தமான FastFlags மாதிரிக்காட்சியை வழங்குகிறது.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>முன்பு</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>பிறகு</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>முன்னோட்ட ரெண்டரரைப் பதிவிறக்குகிறது</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>முன்னோட்ட ரெண்டரரைத் தயார்படுத்துகிறது</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>முன்னோட்டத்தை வழங்குதல்</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>இந்த அமைப்பை முன்னோட்டமிட வட்டமிடுங்கள்</value>
   </data>
 </root>

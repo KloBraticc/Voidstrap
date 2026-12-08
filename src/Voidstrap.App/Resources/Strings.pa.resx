@@ -11448,25 +11448,28 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ਦੁਆਰਾ ful1e5, ਕਸਟਮ ਕਰਸਰਾਂ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ਲਾਈਵ ਝਲਕ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>ਅੰਦਾਜ਼ਨ ਝਲਕ, Roblox ਵੱਖਰਾ ਦਿਖ ਸਕਦਾ ਹੈ।</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>ਗੁਣਵੱਤਾ {0}, ਦ੍ਰਿਸ਼ ਦੂਰੀ {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>ਯਥਾਰਥਵਾਦੀ ਝਲਕ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>ਯਥਾਰਥਵਾਦੀ ਪੂਰਵਦਰਸ਼ਨ ਰੈਂਡਰ ਕਰਨਾ, ਪਹਿਲੀ ਵਾਰ ਰੈਂਡਰਰ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ।</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ਯਥਾਰਥਵਾਦੀ ਝਲਕ ਪੇਸ਼ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>ਯਥਾਰਥਵਾਦੀ FastFlags ਝਲਕ ਪੇਸ਼ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ਅੱਗੇ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>ਤੋਂ ਬਾਅਦ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>ਪੂਰਵਦਰਸ਼ਨ ਰੈਂਡਰਰ ਨੂੰ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>ਪ੍ਰੀਵਿਊ ਰੈਂਡਰਰ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ਪੂਰਵਦਰਸ਼ਨ ਪੇਸ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>ਇਸ ਸੈਟਿੰਗ ਦੀ ਝਲਕ ਦੇਖਣ ਲਈ ਹੋਵਰ ਕਰੋ</value>
   </data>
 </root>

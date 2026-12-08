@@ -11448,25 +11448,28 @@ Tixgħel RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Sa ful1e5, użat għall-cursors tad-dwana.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Previżjoni diretta</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Previżjoni approssimattiva, Roblox jista’ jidher differenti.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kwalità {0}, distanza tal-viżjoni {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Preview realistiku</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Li tirrendi l-previżjoni realistika, l-ewwel darba tniżżel ir-renderer.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Il-preview realistiku ma setgħetx tingħata.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Jirrendi l-FastFlags preview realistiku.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Qabel</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Wara</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Niżżel il-preview renderer</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Tħejjija tal-preview renderer</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Tirrendi l-previżjoni</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Hover biex tipprevedi dan is-setting</value>
   </data>
 </root>

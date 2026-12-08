@@ -11448,25 +11448,28 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ଦ୍ୱାରା, କଷ୍ଟମ୍ କର୍ସର୍ ପାଇଁ ବ୍ୟବହୃତ |</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ଲାଇଭ ପୂର୍ବାବଲୋକନ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>ଆନୁମାନିକ ପୂର୍ବାବଲୋକନ, Roblox ଭିନ୍ନ ଦେଖାଯାଇପାରେ।</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>ଗୁଣବତ୍ତା {0}, ଦୃଶ୍ୟ ଦୂରତା {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>ବାସ୍ତବବାଦୀ ପୂର୍ବାବଲୋକନ |</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>ବାସ୍ତବିକ ପୂର୍ବାବଲୋକନ କରିବା, ପ୍ରଥମ ଥର ରେଣ୍ଡର୍ ଡାଉନଲୋଡ୍ କରେ |</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ବାସ୍ତବବାଦୀ ପୂର୍ବାବଲୋକନ କରାଯାଇପାରିବ ନାହିଁ |</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>ବାସ୍ତବବାଦୀ FastFlags ପୂର୍ବାବଲୋକନ କରେ |</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ପୂର୍ବରୁ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>ପରେ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>ପୂର୍ବାବଲୋକନ ରେଣ୍ଡର୍ ଡାଉନଲୋଡ୍ କରୁଛି |</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>ପୂର୍ବାବଲୋକନ ରେଣ୍ଡର ପ୍ରସ୍ତୁତ କରିବା |</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ପୂର୍ବାବଲୋକନ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>ଏହି ସେଟିଂକୁ ପୂର୍ବାବଲୋକନ କରିବାକୁ ହୋଭର୍ କରନ୍ତୁ |</value>
   </data>
 </root>

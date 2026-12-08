@@ -11447,25 +11447,28 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ద్వారా, అనుకూల కర్సర్‌ల కోసం ఉపయోగించబడుతుంది.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ప్రత్యక్ష ప్రివ్యూ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>సుమారు ప్రివ్యూ, Roblox వేరుగా కనిపించవచ్చు.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>నాణ్యత {0}, వీక్షణ దూరం {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>వాస్తవిక ప్రివ్యూ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>వాస్తవిక పరిదృశ్యాన్ని అందించడం, మొదటిసారి రెండరర్‌ను డౌన్‌లోడ్ చేస్తుంది.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>వాస్తవిక ప్రివ్యూ రెండర్ చేయడం సాధ్యపడలేదు.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>వాస్తవిక FastFlags ప్రివ్యూను అందిస్తుంది.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ముందు</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>తర్వాత</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>ప్రివ్యూ రెండరర్‌ని డౌన్‌లోడ్ చేస్తోంది</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>ప్రివ్యూ రెండరర్‌ని సిద్ధం చేస్తోంది</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ప్రివ్యూని అందిస్తోంది</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>ఈ సెట్టింగ్‌ని ప్రివ్యూ చేయడానికి హోవర్ చేయండి</value>
   </data>
 </root>

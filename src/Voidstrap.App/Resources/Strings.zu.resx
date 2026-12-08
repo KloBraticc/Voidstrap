@@ -11449,25 +11449,28 @@ Vula i-RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ngo-ful1e5, esetshenziselwa izikhombisi zangokwezifiso.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Ukubuka kuqala okubukhoma</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Ukubuka kuqala okulinganiselwe, iRoblox ingabukeka ihlukile.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Ikhwalithi {0}, ibanga lokubona {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Ukubuka kuqala okungokoqobo</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Inikeza ukubuka kuqala kwangempela, okokuqala ngqa ukulanda isinikezeli.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ukubuka kuqala okungokoqobo akukwazanga ukwenziwa.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Inikeza ukubuka kuqala FastFlags okungokoqobo.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Ngaphambili</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Ngemva</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Ilanda isinikezeli sokubuka kuqala</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Ilungiselela isinikezeli sokubuka kuqala</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Inikeza ukubuka kuqala</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Hambisa phezulu ukuze ubuke kuqala lesi silungiselelo</value>
   </data>
 </root>

@@ -11447,25 +11447,28 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ئارقىلىق ، خاس نۇر بەلگە ئىشلىتىلگەن.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>نەق ئالدىن كۆرۈش</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>تەخمىنىي ئالدىن كۆرۈش، Roblox باشقىچە كۆرۈنۈشى مۇمكىن.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>سۈپەت {0}، كۆرۈش ئارىلىقى {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistic preview</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>رېئال ئالدىن كۆرۈشنى كۆرسىتىش ، تۇنجى قېتىم ئۈندىدارنى چۈشۈرۈش.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>رېئال كۆز قاراشنى ئوتتۇرىغا قويغىلى بولمايدۇ.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>رېئال FastFlags ئالدىن كۆرۈشنى كۆرسىتىدۇ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ئىلگىرى</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>ئالدىن كۆرۈش كۆرسەتكۈچىنى چۈشۈرۈش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>ئالدىن كۆرۈش كۆرسەتكۈچىنى تەييارلاش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ئالدىن كۆرۈش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>بۇ تەڭشەكنى ئالدىن كۆرۈڭ</value>
   </data>
 </root>

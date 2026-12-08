@@ -11447,25 +11447,28 @@ Ekzemplo:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Per ful1e5, uzata por kutimaj kursoroj.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Viva antaŭrigardo</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Proksimuma antaŭrigardo, Roblox eble aspektos alie.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kvalito {0}, vidodistanco {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realisma antaŭvido</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Prezentante la realisman antaŭrigardon, la unuan fojon elŝutas la bildilon.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>La realisma antaŭrigardo ne povis esti prezentita.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Redigas la realisman FastFlags antaŭrigardon.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Antaŭe</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Post</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Elŝutante la antaŭrigardilon</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Preparante la antaŭrigardilon</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Reprezentante la antaŭrigardon</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Ŝvebu por antaŭrigardi ĉi tiun agordon</value>
   </data>
 </root>

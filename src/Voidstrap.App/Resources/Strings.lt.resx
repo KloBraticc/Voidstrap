@@ -11758,25 +11758,28 @@ Pavyzdys:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5, naudojamas pasirinktiniams žymekliams.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Tiesioginė peržiūra</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Apytikslė peržiūra, Roblox gali atrodyti kitaip.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kokybė {0}, matymo atstumas {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistiška peržiūra</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Pateikiant tikrovišką peržiūrą, pirmą kartą atsisiunčiama atvaizdavimo priemonė.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Nepavyko pateikti tikroviškos peržiūros.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Pateikiama tikroviška FastFlags peržiūra.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Prieš</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Po to</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Atsisiunčiamas peržiūros atvaizdavimo įrankis</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Peržiūros atvaizdavimo priemonės paruošimas</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Atvaizduojama peržiūra</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Užveskite pelės žymeklį, kad peržiūrėtumėte šį nustatymą</value>
   </data>
 </root>

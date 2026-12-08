@@ -11447,25 +11447,28 @@ Vols activar RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Per ful1e5, s'utilitza per a cursors personalitzats.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Previsualització en directe</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Previsualització aproximada, Roblox pot tenir un aspecte diferent.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Qualitat {0}, distància de visió {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Vista prèvia realista</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>En renderitzar la vista prèvia realista, la primera vegada es baixa el renderitzador.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>No s'ha pogut representar la vista prèvia realista.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Representa la previsualització FastFlags realista.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Abans</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Després</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>S'està baixant el renderitzador de vista prèvia</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>S'està preparant el renderitzador de vista prèvia</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Representació de la vista prèvia</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Passeu el cursor per previsualitzar aquesta configuració</value>
   </data>
 </root>

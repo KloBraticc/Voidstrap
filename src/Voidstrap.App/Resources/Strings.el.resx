@@ -11447,25 +11447,28 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>By ful1e5, που χρησιμοποιείται για προσαρμοσμένους δρομείς.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Ζωντανή προεπισκόπηση</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Κατά προσέγγιση προεπισκόπηση, το Roblox μπορεί να φαίνεται διαφορετικό.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Ποιότητα {0}, απόσταση θέασης {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Ρεαλιστική προεπισκόπηση</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Αποδίδοντας τη ρεαλιστική προεπισκόπηση, την πρώτη φορά κατεβάζει το πρόγραμμα απόδοσης.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η απόδοση της ρεαλιστικής προεπισκόπησης.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Αποδίδει τη ρεαλιστική FastFlags προεπισκόπηση.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Προτού</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Μετά</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Λήψη του προγράμματος απόδοσης προεπισκόπησης</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Προετοιμασία της απόδοσης προεπισκόπησης</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Απόδοση της προεπισκόπησης</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Τοποθετήστε το δείκτη του ποντικιού για προεπισκόπηση αυτής της ρύθμισης</value>
   </data>
 </root>

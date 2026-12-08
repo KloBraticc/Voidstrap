@@ -11448,25 +11448,28 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 द्वारा, अनुकूलन कर्सरहरूको लागि प्रयोग गरियो।</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>प्रत्यक्ष पूर्वावलोकन</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>अनुमानित पूर्वावलोकन, Roblox फरक देखिन सक्छ।</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>गुणस्तर {0}, दृश्य दूरी {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>यथार्थवादी पूर्वावलोकन</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>यथार्थवादी पूर्वावलोकन रेन्डर गर्दै, पहिलो पटक रेन्डरर डाउनलोड गर्दछ।</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>यथार्थवादी पूर्वावलोकन रेन्डर गर्न सकिएन।</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>यथार्थवादी FastFlags पूर्वावलोकन प्रस्तुत गर्दछ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>अघि</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>पछि</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>पूर्वावलोकन रेन्डरर डाउनलोड गर्दै</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>पूर्वावलोकन रेन्डरर तयार गर्दै</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>पूर्वावलोकन रेन्डर गर्दै</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>यो सेटिङ पूर्वावलोकन गर्न होभर गर्नुहोस्</value>
   </data>
 </root>

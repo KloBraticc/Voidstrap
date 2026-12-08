@@ -11450,25 +11450,28 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 гэхэд захиалгат курсоруудад ашигласан.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Шууд урьдчилан харах</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Ойролцоо урьдчилан харах, Roblox өөр харагдаж магадгүй.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Чанар {0}, харах зай {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Бодит урьдчилан үзэх</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Бодит үзүүлбэр үзүүлж, анх удаа дүрслэгчийг татаж авдаг.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Бодит байдлаар урьдчилан үзэх боломжгүй.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Бодит FastFlags дүрсийг үзүүлнэ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Өмнө нь</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Дараа нь</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Урьдчилан үзэх renderer татаж авч байна</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Урьдчилан үзэх рендерийг бэлтгэж байна</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Урьдчилан харж байна</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Энэ тохиргоог урьдчилан харахын тулд хулганыг нээнэ үү</value>
   </data>
 </root>

@@ -11448,25 +11448,28 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ಮೂಲಕ, ಕಸ್ಟಮ್ ಕರ್ಸರ್‌ಗಳಿಗೆ ಬಳಸಲಾಗಿದೆ.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ನೇರ ಮುನ್ನೋಟ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>ಅಂದಾಜು ಮುನ್ನೋಟ, Roblox ಬೇರೆ ರೀತಿ ಕಾಣಬಹುದು.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>ಗುಣಮಟ್ಟ {0}, ನೋಟದ ದೂರ {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>ವಾಸ್ತವಿಕ ಮುನ್ನೋಟ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>ನೈಜ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಲ್ಲಿಸುವುದು, ಮೊದಲ ಬಾರಿಗೆ ರೆಂಡರರ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ವಾಸ್ತವಿಕ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಪ್ರದರ್ಶಿಸಲಾಗಲಿಲ್ಲ.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>ವಾಸ್ತವಿಕ FastFlags ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಲ್ಲಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ಮೊದಲು</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>ನಂತರ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>ಪೂರ್ವವೀಕ್ಷಣೆ ರೆಂಡರರ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>ಪೂರ್ವವೀಕ್ಷಣೆ ರೆಂಡರರ್ ಅನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>ಪೂರ್ವವೀಕ್ಷಣೆ ರೆಂಡರಿಂಗ್</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಲು ಹೋವರ್ ಮಾಡಿ</value>
   </data>
 </root>

@@ -11756,25 +11756,28 @@ RiShade aktivieren?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Von ful1e5, wird für benutzerdefinierte Cursor verwendet.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Live Vorschau</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Ungefähre Vorschau, Roblox kann anders aussehen.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Qualität {0}, Sichtweite {1} Studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistische Vorschau</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Beim Rendern der realistischen Vorschau wird beim ersten Mal der Renderer heruntergeladen.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Die realistische Vorschau konnte nicht gerendert werden.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Rendert die realistische FastFlags-Vorschau.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Vor</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Nach</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Laden Sie den Vorschau-Renderer herunter</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Vorbereiten des Vorschau-Renderers</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Rendern der Vorschau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Bewegen Sie den Mauszeiger, um eine Vorschau dieser Einstellung anzuzeigen</value>
   </data>
 </root>

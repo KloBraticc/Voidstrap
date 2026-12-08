@@ -11449,25 +11449,28 @@ Washa RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Na ful1e5, hutumika kwa vielekezi maalum.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Onyesho la moja kwa moja</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Onyesho la kukadiria, Roblox inaweza kuonekana tofauti.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Ubora {0}, umbali wa kuona {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Hakiki ya kweli</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Ikitoa onyesho la kuchungulia la kweli, kwa mara ya kwanza hupakua kionyeshi.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Onyesho la kuchungulia la kweli halikuweza kutolewa.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Hutoa onyesho la kweli FastFlags.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Kabla</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Baada ya</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Inapakua kionyeshi cha kukagua</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Inatayarisha kionyeshi cha kukagua</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Inatoa onyesho la kukagua</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Elea ili kuchungulia mpangilio huu</value>
   </data>
 </root>

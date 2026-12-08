@@ -11449,25 +11449,28 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Аз ҷониби ful1e5, барои курсорҳои фармоишӣ истифода мешавад.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Пешнамоиши зинда</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Пешнамоиши тахминӣ, Roblox метавонад дигар хел намояд.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Сифат {0}, масофаи дид {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Пешнамоиши воқеӣ</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Намоиши пешнамоиши воқеӣ, бори аввал рендерерро зеркашӣ мекунад.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Пешнамоиши воқеӣ имконнопазир аст.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Пешнамоиши воқеии FastFlags -ро пешкаш мекунад.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Пеш</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Баъди</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Зеркашии рендерери пешнамоиш</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Омода кардани рендерери пешнамоиш</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Намоиши пешнамоиш</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Барои пешнамоиши ин танзимот нишонро пахш кунед</value>
   </data>
 </root>

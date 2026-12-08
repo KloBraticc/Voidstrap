@@ -11449,25 +11449,28 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 tomonidan, maxsus kursorlar uchun ishlatiladi.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Jonli oldindan ko‘rish</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Taxminiy oldindan ko‘rish, Roblox boshqacha ko‘rinishi mumkin.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Sifat {0}, ko‘rish masofasi {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Haqiqiy oldindan ko'rish</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Haqiqiy oldindan ko'rishni ko'rsatish, birinchi marta rendererni yuklab oladi.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Haqiqiy oldindan ko‘rishni amalga oshirib bo‘lmadi.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Haqiqiy FastFlags ko'rinishini ko'rsatadi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Oldin</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Keyin</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Oldindan ko'rish renderi yuklab olinmoqda</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Oldindan ko'rish renderi tayyorlanmoqda</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Oldindan ko'rish ko'rsatilmoqda</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Ushbu sozlamani oldindan ko'rish uchun kursorni bosing</value>
   </data>
 </root>

@@ -11757,25 +11757,28 @@ Bật RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Bởi ful1e5, được sử dụng cho con trỏ tùy chỉnh.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Xem trước trực tiếp</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Bản xem trước gần đúng, Roblox có thể trông khác.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Chất lượng {0}, tầm nhìn {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Xem trước thực tế</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Hiển thị bản xem trước thực tế, lần đầu tiên tải xuống trình kết xuất.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Không thể hiển thị bản xem trước thực tế.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Hiển thị bản xem trước FastFlags thực tế.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Sau đó</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Đang tải xuống trình kết xuất xem trước</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Đang chuẩn bị trình kết xuất xem trước</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Hiển thị bản xem trước</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Di chuột để xem trước cài đặt này</value>
   </data>
 </root>

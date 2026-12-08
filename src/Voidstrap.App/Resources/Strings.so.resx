@@ -11450,25 +11450,28 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Waxaa qoray ful1e5, oo loo isticmaalo cursarada gaarka ah.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Horudhac toos ah</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Horudhac qiyaas ah, Roblox wuu ka duwanaan karaa.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Tayada {0}, masaafada aragga {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Hordhac waaqici ah</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Soo bandhigida horudhac waaqici ah, marka ugu horraysa waxay soo dejisaa soo-bandhigaha.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Aragtida dhabta ah lama samayn karo</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Waxay soo saartaa muuqaalka FastFlags ee dhabta ah.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Ka hor</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Kadib</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Soo dejinta horudhac samaynta</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Diyaarinta soo-bandhigaha horudhaca</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Soo bandhigida horudhac</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>U dhaadhac si aad u aragto goobtan</value>
   </data>
 </root>

@@ -11448,25 +11448,28 @@ RiShade aktivéieren?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Vun ful1e5, benotzt fir Mooss Cursoren.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Live Virschau</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Ongeféier Virschau, Roblox kann anescht ausgesinn.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Qualitéit {0}, Siichtwäit {1} Studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistesch Virschau</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Rendering vun der realistescher Virschau, déi éischte Kéier luet de Renderer erof.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Déi realistesch Virschau konnt net rendered ginn.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Rendert déi realistesch FastFlags Virschau.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Virun</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Nach</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Luet de Virschau Renderer erof</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Preparéieren de Virschau Renderer</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Rendering der Virschau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Hover fir dës Astellung ze kucken</value>
   </data>
 </root>

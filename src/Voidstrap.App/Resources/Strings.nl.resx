@@ -11758,25 +11758,28 @@ RiShade inschakelen?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Door ful1e5, gebruikt voor aangepaste cursors.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Live voorbeeld</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Benaderend voorbeeld, Roblox kan er anders uitzien.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kwaliteit {0}, zichtafstand {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistisch voorbeeld</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Bij het renderen van het realistische voorbeeld wordt de renderer voor de eerste keer gedownload.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Het realistische voorbeeld kon niet worden weergegeven.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Geeft het realistische FastFlags-voorbeeld weer.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Voor</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Na</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>De preview-renderer downloaden</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>De preview-renderer voorbereiden</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Het voorbeeld renderen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Beweeg de muis om een voorbeeld van deze instelling te bekijken</value>
   </data>
 </root>

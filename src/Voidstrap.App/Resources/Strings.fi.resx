@@ -11757,25 +11757,28 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Tekijä ful1e5, käytetty mukautetuille kohdistimille.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Live esikatselu</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Likimääräinen esikatselu, Roblox voi näyttää erilaiselta.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Laatu {0}, näkyvyysetäisyys {1} studia</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistinen esikatselu</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Renderöimällä realistisen esikatselun, renderöijä ladataan ensimmäisen kerran.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Realistista esikatselua ei voitu renderöidä.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Tekee realistisen FastFlags esikatselun.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Ennen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Jälkeen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Ladataan esikatselurenderöijää</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Valmistellaan esikatseluhahmontajaa</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Esikatselun renderöiminen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Esikatsele tätä asetusta viemällä hiiri</value>
   </data>
 </root>

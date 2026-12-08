@@ -11448,25 +11448,28 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Na ful1e5, whakamahia mo nga pehu ritenga.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Arokite ora</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Arokite whakatau tata, tērā pea he rerekē te āhua o Roblox.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kounga {0}, tawhiti tirohanga {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Arokite kiko</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Ma te whakaatu i te arokite pono, i te wa tuatahi ka tango i te kaituku.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ko te arokite pono kaore i taea te whakaatu.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Ka whakaputa i te arokite FastFlags kiko.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>I mua</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>I muri</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Kei te tikiake i te kaitaki arokite</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Te whakareri i te kaituku arokite</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Te whakaatu i te arokite</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Whakaparo ki te arokite i tenei tautuhinga</value>
   </data>
 </root>

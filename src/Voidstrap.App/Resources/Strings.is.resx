@@ -11448,25 +11448,28 @@ Virkja RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Eftir ful1e5, notað fyrir sérsniðna bendila.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Lifandi forskoðun</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Áætluð forskoðun, Roblox gæti litið öðruvísi út.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Gæði {0}, sjónlengd {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Raunhæf forsýning</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Gerir raunhæfa forskoðun, í fyrsta skipti sem hleður niður renderer.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ekki var hægt að birta raunhæfa forskoðun.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Sýnir raunhæfa FastFlags forskoðun.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Áður</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Eftir</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Að hlaða niður forskoðunarútgáfunni</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Að undirbúa forskoðunarútgáfu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Sýnir forskoðun</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Færðu músina til að forskoða þessa stillingu</value>
   </data>
 </root>

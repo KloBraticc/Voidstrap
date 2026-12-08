@@ -11757,25 +11757,28 @@ RiShade فعال شود؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>توسط ful1e5، برای مکان نماهای سفارشی استفاده می شود.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>پیش‌نمایش زنده</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>پیش‌نمایش تقریبی، Roblox ممکن است متفاوت به نظر برسد.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>کیفیت {0}، فاصله دید {1} استاد</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>پیش نمایش واقع گرایانه</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>با ارائه پیش نمایش واقعی، اولین باری که رندر را دانلود می کند.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>پیش نمایش واقع گرایانه قابل ارائه نیست.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>پیش نمایش واقعی FastFlags را ارائه می دهد.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>قبل از</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>بعد از</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>در حال دانلود رندر پیش نمایش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>آماده سازی رندر پیش نمایش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>در حال ارائه پیش نمایش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>برای پیش نمایش این تنظیم، ماوس را نگه دارید</value>
   </data>
 </root>

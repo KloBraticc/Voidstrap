@@ -11447,25 +11447,28 @@ Aktiveer RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Deur ful1e5, gebruik vir pasgemaakte wysers.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Lewendige voorskou</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Benaderde voorskou, Roblox kan anders lyk.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kwaliteit {0}, sigafstand {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistiese voorskou</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Deur die realistiese voorskou weer te gee, laai die weergawe die eerste keer af.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Die realistiese voorskou kon nie weergegee word nie.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Gee die realistiese FastFlags voorskou.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Voorheen</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Na</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Laai tans die voorskouweergawe af</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Berei tans die voorskouweergawe voor</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Verskaf tans die voorskou</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Beweeg om hierdie instelling te voorbeskou</value>
   </data>
 </root>

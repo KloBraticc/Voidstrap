@@ -11758,25 +11758,28 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5, egyéni kurzorokhoz használt.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Élő előnézet</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Hozzávetőleges előnézet, a Roblox másképp nézhet ki.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Minőség {0}, látótávolság {1} stud</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Valósághű előnézet</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>A valósághű előnézet renderelésekor az első alkalommal letölti a renderelőt.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>A valósághű előnézet nem jeleníthető meg.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Megjeleníti a valósághű FastFlags előnézetet.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Előtt</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Után</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Az előnézeti renderer letöltése</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Az előnézeti renderer előkészítése</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Az előnézet renderelése</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Mutasson rá az egérrel a beállítás előnézetének megtekintéséhez</value>
   </data>
 </root>

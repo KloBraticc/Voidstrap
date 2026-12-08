@@ -11758,25 +11758,28 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5에 의해 사용자 정의 커서에 사용됩니다.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>실시간 미리 보기</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>대략적인 미리 보기이며 실제 Roblox와 다르게 보일 수 있습니다.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>품질 {0}, 시야 거리 {1} 스터드</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>사실적인 미리보기</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>사실적인 미리보기를 렌더링하고 처음으로 렌더러를 다운로드합니다.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>사실적인 미리보기를 렌더링할 수 없습니다.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>사실적인 FastFlags 미리보기를 렌더링합니다.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>변경 전</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>변경 후</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>미리보기 렌더러 다운로드</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>미리보기 렌더러 준비</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>미리보기 렌더링</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>이 설정을 미리 보려면 마우스를 가져가세요.</value>
   </data>
 </root>

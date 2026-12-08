@@ -11757,25 +11757,28 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>โดย ful1e5 ใช้สำหรับเคอร์เซอร์แบบกำหนดเอง</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ตัวอย่างสด</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>ตัวอย่างโดยประมาณ Roblox อาจดูแตกต่างออกไป</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>คุณภาพ {0} ระยะการมองเห็น {1} สตัด</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>การแสดงตัวอย่างที่สมจริง</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>การแสดงตัวอย่างที่เหมือนจริง ในครั้งแรกจะดาวน์โหลดตัวเรนเดอร์</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ไม่สามารถแสดงตัวอย่างที่สมจริงได้</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>แสดงตัวอย่าง FastFlags ที่สมจริง</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>ก่อน</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>หลังจาก</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลดตัวแสดงตัวอย่าง</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>กำลังเตรียมตัวแสดงตัวอย่าง</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>กำลังแสดงตัวอย่าง</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>วางเมาส์เหนือเพื่อดูตัวอย่างการตั้งค่านี้</value>
   </data>
 </root>

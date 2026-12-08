@@ -11448,25 +11448,28 @@ Uptime: {1}
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>By ful1e5, გამოიყენება მორგებული კურსორებისთვის.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>ცოცხალი გადახედვა</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>მიახლოებითი გადახედვა, Roblox შეიძლება სხვანაირად გამოიყურებოდეს.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>ხარისხი {0}, ხედვის მანძილი {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>რეალისტური გადახედვა</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>რეალისტური გადახედვისას, პირველად ჩამოტვირთავს რენდერს.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>რეალისტური გადახედვის გაკეთება ვერ მოხერხდა.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>იძლევა რეალისტურ FastFlags გადახედვას.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>მანამდე</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>შემდეგ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>მიმდინარეობს წინასწარი გადახედვის რენდერის ჩამოტვირთვა</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>წინასწარი გადახედვის რენდერის მომზადება</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>მიმდინარეობს გადახედვის გადახედვა</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>გადაიტანეთ მაუსი ამ პარამეტრის წინასწარ სანახავად</value>
   </data>
 </root>

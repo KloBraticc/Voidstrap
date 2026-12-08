@@ -11447,25 +11447,28 @@ Kas lubada RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Autor ful1e5, kasutatakse kohandatud kursorite jaoks.</value>
   </data>
-  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
-    <value>Otsevaade</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
-    <value>Ligikaudne eelvaade, Roblox võib välja näha teisiti.</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
-    <value>Kvaliteet {0}, nägemiskaugus {1} studs</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Realistic" xml:space="preserve">
-    <value>Realistlik eelvaade</value>
-  </data>
-  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
-    <value>Reaalse eelvaate renderdamisel laaditakse renderdaja esimest korda alla.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Realistlikku eelvaadet ei saanud renderdada.</value>
   </data>
   <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
     <value>Muudab realistliku FastFlags eelvaate.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
+    <value>Enne</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
+    <value>Pärast</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
+    <value>Eelvaate renderdaja allalaadimine</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Preparing" xml:space="preserve">
+    <value>Eelvaate renderdaja ettevalmistamine</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Rendering" xml:space="preserve">
+    <value>Eelvaate renderdamine</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
+    <value>Seade eelvaate kuvamiseks hõljutage kursorit</value>
   </data>
 </root>
