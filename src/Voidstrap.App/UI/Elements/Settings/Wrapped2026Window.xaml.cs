@@ -42,23 +42,87 @@ public partial class Wrapped2026Window : Window
     private static readonly SolidColorBrush DotIdleBrush = CreateFrozenBrush(Color.FromArgb(0x4D, 0xB5, 0x6A, 0xFF));
     private static readonly SolidColorBrush RingNodeDimBrush = CreateFrozenBrush(Color.FromArgb(0x55, 0xA8, 0x55, 0xF7));
     private static readonly SolidColorBrush RingNodeBrightBrush = CreateFrozenBrush(Color.FromArgb(0xCC, 0xD8, 0xA8, 0xFF));
+    private static readonly Geometry StarSparkleGeometry = CreateFrozenStarGeometry();
 
     private sealed record SlideEntry(string Key, SymbolRegular Icon, Func<FrameworkElement> Builder, double RingOpacity);
+
+    private sealed class RingNodeState
+    {
+        public required Rectangle Element { get; init; }
+        public required ScaleTransform Scale { get; init; }
+        public required TranslateTransform Offset { get; init; }
+        public required double CenterX { get; init; }
+        public required double CenterY { get; init; }
+        public required double UnitX { get; init; }
+        public required double UnitY { get; init; }
+        public required bool Major { get; init; }
+        public required double Phase { get; init; }
+        public double HoverAmount { get; set; }
+    }
+
+    private sealed class SquadOrbState
+    {
+        public required FrameworkElement Element { get; init; }
+        public required ScaleTransform Scale { get; init; }
+        public required double BaseAngle { get; init; }
+        public required double BobPhase { get; init; }
+        public bool IsHovered { get; set; }
+        public double HoverAmount { get; set; }
+    }
+
+    private sealed class StarState
+    {
+        public required FrameworkElement Element { get; init; }
+        public required ScaleTransform Scale { get; init; }
+        public required RotateTransform Rotate { get; init; }
+        public required double X { get; set; }
+        public required double Y { get; set; }
+        public required double Vx { get; set; }
+        public required double Vy { get; set; }
+        public required double BaseVx { get; init; }
+        public required double BaseVy { get; init; }
+        public required double Size { get; init; }
+        public required double TwinklePhase { get; init; }
+        public required double TwinkleSpeed { get; init; }
+        public required double SpinSpeed { get; init; }
+        public required double BaseOpacity { get; init; }
+        public double Angle { get; set; }
+        public double HoverScale { get; set; }
+    }
 
     private readonly Window? _ownerWindow;
     private readonly List<SlideEntry> _slides = new();
     private readonly List<Storyboard> _ambientStoryboards = new();
     private readonly List<Storyboard> _slideStoryboards = new();
     private readonly List<(TextBlock Target, long Goal, string Suffix)> _countTargets = new();
+    private readonly List<RingNodeState> _ringNodes = new();
+    private readonly List<SquadOrbState> _squadOrbs = new();
+    private readonly List<StarState> _stars = new();
     private readonly DispatcherTimer _countTimer;
+    private readonly DispatcherTimer _ringNodeTimer;
+    private readonly DispatcherTimer _squadOrbitTimer;
+    private readonly DispatcherTimer _nextDelayTimer;
     private System.Drawing.Rectangle _pixelBounds;
     private IntPtr _hwnd;
     private CancellationTokenSource? _loadCts;
     private RobloxWrappedData? _data;
     private Button? _summaryReplayButton;
     private Button? _summaryDoneButton;
+    private StarState? _grabbedStar;
+    private Point _ringPointerLocal;
+    private Point _starPointerPos;
+    private Point _lastStarPointerPos;
+    private bool _ringPointerActive;
+    private bool _starPointerActive;
+    private bool _nextDelayed;
+    private double _pointerVx;
+    private double _pointerVy;
     private int _currentSlideIndex;
     private long _countStartTicks;
+    private long _ringAnimStartTicks;
+    private long _lastStarTick;
+    private long _lastPointerMoveTick;
+    private long _squadOrbitStartTicks;
     private bool _closingAnimated;
     private bool _disposed;
 
@@ -75,6 +139,24 @@ public partial class Wrapped2026Window : Window
         };
         _countTimer.Tick += OnCountTimerTick;
 
+        _ringNodeTimer = new DispatcherTimer(DispatcherPriority.Render)
+        {
+            Interval = TimeSpan.FromMilliseconds(16),
+        };
+        _ringNodeTimer.Tick += OnRingNodeTimerTick;
+
+        _squadOrbitTimer = new DispatcherTimer(DispatcherPriority.Render)
+        {
+            Interval = TimeSpan.FromMilliseconds(16),
+        };
+        _squadOrbitTimer.Tick += OnSquadOrbitTimerTick;
+
+        _nextDelayTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(1600),
+        };
+        _nextDelayTimer.Tick += OnNextDelayTimerTick;
+
         string yearText = App.WrappedYear.ToString(CultureInfo.InvariantCulture);
         Title = string.Format(Strings.Ui_Wrapped_Title, App.WrappedYear);
         LoadingYearText.Text = yearText;
@@ -85,6 +167,7 @@ public partial class Wrapped2026Window : Window
         ApplyInitialMonitorBounds(ownerWindow);
         BuildHalftoneBackground();
         BuildDotRing();
+        BuildStarField();
 
         if (Voidstrap.Utility.Platform.IsWindows && ownerWindow != null)
             Owner = ownerWindow;
@@ -95,6 +178,11 @@ public partial class Wrapped2026Window : Window
         FallbackSignInButton.Visibility = Visibility.Collapsed;
 #endif
 
+        RootViewport.MouseMove += OnViewportMouseMove;
+        RootViewport.MouseLeave += OnViewportMouseLeave;
+        RootViewport.MouseLeftButtonDown += OnViewportMouseLeftButtonDown;
+        RootViewport.MouseLeftButtonUp += OnViewportMouseLeftButtonUp;
+        RootViewport.LostMouseCapture += OnViewportLostMouseCapture;
         SourceInitialized += OnWindowSourceInitialized;
         Loaded += OnWindowLoaded;
         Activated += OnWindowActivated;
@@ -112,6 +200,14 @@ public partial class Wrapped2026Window : Window
         SolidColorBrush brush = new(color);
         brush.Freeze();
         return brush;
+    }
+
+    private static Geometry CreateFrozenStarGeometry()
+    {
+        Geometry geometry = Geometry.Parse("M 12,0 Q 12,12 24,12 Q 12,12 12,24 Q 12,12 0,12 Q 12,12 12,0 Z");
+        if (geometry.CanFreeze)
+            geometry.Freeze();
+        return geometry;
     }
 
     private void ApplyInitialMonitorBounds(Window? owner)
@@ -216,6 +312,11 @@ public partial class Wrapped2026Window : Window
             return;
         _disposed = true;
 
+        RootViewport.MouseMove -= OnViewportMouseMove;
+        RootViewport.MouseLeave -= OnViewportMouseLeave;
+        RootViewport.MouseLeftButtonDown -= OnViewportMouseLeftButtonDown;
+        RootViewport.MouseLeftButtonUp -= OnViewportMouseLeftButtonUp;
+        RootViewport.LostMouseCapture -= OnViewportLostMouseCapture;
         SourceInitialized -= OnWindowSourceInitialized;
         Loaded -= OnWindowLoaded;
         Activated -= OnWindowActivated;
@@ -224,7 +325,16 @@ public partial class Wrapped2026Window : Window
         Closed -= OnWindowClosed;
 
         StopCountTimer();
+        StopSquadOrbit();
+        _nextDelayTimer.Stop();
+        _ringNodeTimer.Stop();
         _countTimer.Tick -= OnCountTimerTick;
+        _ringNodeTimer.Tick -= OnRingNodeTimerTick;
+        _squadOrbitTimer.Tick -= OnSquadOrbitTimerTick;
+        _nextDelayTimer.Tick -= OnNextDelayTimerTick;
+        _grabbedStar = null;
+        _stars.Clear();
+        _ringNodes.Clear();
         ClearStoryboards(_slideStoryboards);
         ClearStoryboards(_ambientStoryboards);
         ClearSlideDots();
@@ -238,6 +348,7 @@ public partial class Wrapped2026Window : Window
         }
 
         SlideHost.Content = null;
+        StarFieldCanvas.Children.Clear();
         DotRingCanvas.Children.Clear();
     }
 
@@ -262,6 +373,7 @@ public partial class Wrapped2026Window : Window
 
     private void BuildDotRing()
     {
+        _ringNodes.Clear();
         DotRingCanvas.Children.Clear();
         const int count = 72;
         const double center = 330;
@@ -269,25 +381,164 @@ public partial class Wrapped2026Window : Window
         for (int i = 0; i < count; i++)
         {
             double angle = (Math.PI * 2.0 * i) / count;
+            double unitX = Math.Cos(angle);
+            double unitY = Math.Sin(angle);
             bool major = i % 3 == 0;
             double size = major ? 5.0 : 3.2;
+            ScaleTransform scale = new(1, 1);
+            TranslateTransform offset = new();
+            TransformGroup transform = new();
+            transform.Children.Add(scale);
+            transform.Children.Add(offset);
             Rectangle rect = new()
             {
                 Width = size,
                 Height = size,
                 Fill = major ? RingNodeBrightBrush : RingNodeDimBrush,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                RenderTransform = transform,
             };
-            double x = center + Math.Cos(angle) * radius - size * 0.5;
-            double y = center + Math.Sin(angle) * radius - size * 0.5;
-            Canvas.SetLeft(rect, x);
-            Canvas.SetTop(rect, y);
+            double cx = center + unitX * radius;
+            double cy = center + unitY * radius;
+            Canvas.SetLeft(rect, cx - size * 0.5);
+            Canvas.SetTop(rect, cy - size * 0.5);
             DotRingCanvas.Children.Add(rect);
+            _ringNodes.Add(new RingNodeState
+            {
+                Element = rect,
+                Scale = scale,
+                Offset = offset,
+                CenterX = cx,
+                CenterY = cy,
+                UnitX = unitX,
+                UnitY = unitY,
+                Major = major,
+                Phase = angle,
+            });
+        }
+    }
+
+    private void BuildStarField()
+    {
+        _stars.Clear();
+        _grabbedStar = null;
+        StarFieldCanvas.Children.Clear();
+
+        double width = !double.IsNaN(Width) && Width > 0 ? Width : 1440.0;
+        double height = !double.IsNaN(Height) && Height > 0 ? Height : 900.0;
+        Random rng = new(App.WrappedYear + 42);
+
+        Brush[] palette =
+        [
+            TextPrimaryBrush,
+            CyanSoftBrush,
+            CyanBrush,
+            RingNodeBrightBrush,
+        ];
+
+        RadialGradientBrush glowBrush = new()
+        {
+            Center = new Point(0.5, 0.5),
+            GradientOrigin = new Point(0.5, 0.5),
+            RadiusX = 0.5,
+            RadiusY = 0.5,
+        };
+        glowBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x90, 0xE3, 0xCC, 0xFF), 0));
+        glowBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x36, 0xA8, 0x55, 0xF7), 0.48));
+        glowBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x05, 0x02, 0x0B), 1));
+        glowBrush.Freeze();
+
+        const int count = 56;
+        for (int i = 0; i < count; i++)
+        {
+            bool hero = i % 3 == 0;
+            bool mid = !hero && i % 2 == 0;
+            double size = hero ? 16.0 + rng.NextDouble() * 12.0 : (mid ? 8.5 + rng.NextDouble() * 5.0 : 4.5 + rng.NextDouble() * 3.5);
+            Brush starBrush = palette[i % palette.Length];
+
+            Grid container = new()
+            {
+                Width = size,
+                Height = size,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+            };
+
+            if (hero)
+            {
+                container.Children.Add(new Ellipse
+                {
+                    Width = size,
+                    Height = size,
+                    Fill = glowBrush,
+                });
+            }
+
+            container.Children.Add(new System.Windows.Shapes.Path
+            {
+                Data = StarSparkleGeometry,
+                Stretch = Stretch.Uniform,
+                Fill = starBrush,
+                Margin = hero ? new Thickness(size * 0.22) : new Thickness(0),
+            });
+
+            if (hero)
+            {
+                double coreSize = Math.Max(2.2, size * 0.14);
+                container.Children.Add(new Ellipse
+                {
+                    Width = coreSize,
+                    Height = coreSize,
+                    Fill = TextPrimaryBrush,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                });
+            }
+
+            ScaleTransform scale = new(1, 1);
+            RotateTransform rotate = new(rng.NextDouble() * 360.0);
+            TransformGroup transform = new();
+            transform.Children.Add(scale);
+            transform.Children.Add(rotate);
+            container.RenderTransform = transform;
+
+            double x = rng.NextDouble() * width;
+            double y = rng.NextDouble() * height;
+            double baseVx = (rng.NextDouble() - 0.5) * 16.0;
+            double baseVy = hero ? 38.0 + rng.NextDouble() * 36.0 : (mid ? 28.0 + rng.NextDouble() * 28.0 : 18.0 + rng.NextDouble() * 20.0);
+            double baseOpacity = hero ? 0.72 + rng.NextDouble() * 0.24 : (mid ? 0.48 + rng.NextDouble() * 0.26 : 0.28 + rng.NextDouble() * 0.24);
+
+            Canvas.SetLeft(container, x - size * 0.5);
+            Canvas.SetTop(container, y - size * 0.5);
+            StarFieldCanvas.Children.Add(container);
+
+            _stars.Add(new StarState
+            {
+                Element = container,
+                Scale = scale,
+                Rotate = rotate,
+                X = x,
+                Y = y,
+                Vx = baseVx,
+                Vy = baseVy,
+                BaseVx = baseVx,
+                BaseVy = baseVy,
+                Size = size,
+                TwinklePhase = rng.NextDouble() * Math.PI * 2.0,
+                TwinkleSpeed = 1.6 + rng.NextDouble() * 2.4,
+                SpinSpeed = (rng.NextDouble() - 0.5) * 32.0,
+                BaseOpacity = baseOpacity,
+                Angle = rotate.Angle,
+            });
         }
     }
 
     private void StartAmbientRingAnimations()
     {
         ClearStoryboards(_ambientStoryboards);
+        long now = Environment.TickCount64;
+        _ringAnimStartTicks = now;
+        _lastStarTick = now;
+        _ringNodeTimer.Start();
 
         StartInfiniteMotion(DotRingRotate, RotateTransform.AngleProperty, 0, 360, 56, autoReverse: false);
         StartInfiniteMotion(DotRingScale, ScaleTransform.ScaleXProperty, 0.985, 1.022, 3.8);
@@ -301,6 +552,288 @@ public partial class Wrapped2026Window : Window
         StartInfiniteMotion(BgOrbBTranslate, TranslateTransform.YProperty, 140, -150, 11.5);
         StartInfiniteMotion(HalftoneShift, TranslateTransform.XProperty, -10, 10, 16);
         StartInfiniteMotion(HalftoneShift, TranslateTransform.YProperty, -8, 8, 19);
+    }
+
+    private void OnViewportMouseMove(object sender, MouseEventArgs e)
+    {
+        _ringPointerLocal = e.GetPosition(DotRingCanvas);
+        _ringPointerActive = true;
+
+        Point starPos = e.GetPosition(StarFieldCanvas);
+        long now = Environment.TickCount64;
+        if (_starPointerActive && _lastPointerMoveTick > 0)
+        {
+            double dt = (now - _lastPointerMoveTick) * 0.001;
+            if (dt > 0.001 && dt < 0.25)
+            {
+                double instVx = (starPos.X - _lastStarPointerPos.X) / dt;
+                double instVy = (starPos.Y - _lastStarPointerPos.Y) / dt;
+                _pointerVx += (instVx - _pointerVx) * 0.58;
+                _pointerVy += (instVy - _pointerVy) * 0.58;
+            }
+            else if (dt >= 0.25)
+            {
+                _pointerVx = 0;
+                _pointerVy = 0;
+            }
+        }
+
+        _starPointerPos = starPos;
+        _lastStarPointerPos = starPos;
+        _lastPointerMoveTick = now;
+        _starPointerActive = true;
+    }
+
+    private void OnViewportMouseLeave(object sender, MouseEventArgs e)
+    {
+        _ringPointerActive = false;
+        _starPointerActive = false;
+    }
+
+    private void OnViewportMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (_stars.Count == 0)
+            return;
+
+        Point pos = e.GetPosition(StarFieldCanvas);
+        _starPointerPos = pos;
+        _lastStarPointerPos = pos;
+        _lastPointerMoveTick = Environment.TickCount64;
+        _pointerVx = 0;
+        _pointerVy = 0;
+        _starPointerActive = true;
+
+        StarState? nearest = null;
+        double bestDistSq = 280.0 * 280.0;
+        for (int i = 0; i < _stars.Count; i++)
+        {
+            StarState star = _stars[i];
+            double dx = star.X - pos.X;
+            double dy = star.Y - pos.Y;
+            double distSq = dx * dx + dy * dy;
+            if (distSq < bestDistSq)
+            {
+                bestDistSq = distSq;
+                nearest = star;
+            }
+        }
+
+        if (nearest == null)
+            return;
+
+        _grabbedStar = nearest;
+        RootViewport.CaptureMouse();
+        e.Handled = true;
+    }
+
+    private void OnViewportMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        ReleaseGrabbedStar();
+    }
+
+    private void OnViewportLostMouseCapture(object sender, MouseEventArgs e)
+    {
+        ReleaseGrabbedStar();
+    }
+
+    private void ReleaseGrabbedStar()
+    {
+        if (_grabbedStar != null)
+        {
+            long ageMs = Environment.TickCount64 - _lastPointerMoveTick;
+            if (ageMs < 140)
+            {
+                double maxSpeed = 2400.0;
+                double speed = Math.Sqrt(_pointerVx * _pointerVx + _pointerVy * _pointerVy);
+                if (speed > maxSpeed && speed > 0.001)
+                {
+                    double scale = maxSpeed / speed;
+                    _grabbedStar.Vx = _pointerVx * scale;
+                    _grabbedStar.Vy = _pointerVy * scale;
+                }
+                else
+                {
+                    _grabbedStar.Vx = _pointerVx;
+                    _grabbedStar.Vy = _pointerVy;
+                }
+            }
+            _grabbedStar = null;
+        }
+
+        if (RootViewport.IsMouseCaptured)
+            RootViewport.ReleaseMouseCapture();
+    }
+
+    private void OnRingNodeTimerTick(object? sender, EventArgs e)
+    {
+        if (_disposed)
+            return;
+
+        long now = Environment.TickCount64;
+        double elapsed = (now - _ringAnimStartTicks) * 0.001;
+        UpdateStarField(now, elapsed);
+
+        if (_ringNodes.Count == 0)
+            return;
+
+        const double hoverRadius = 96.0;
+
+        for (int i = 0; i < _ringNodes.Count; i++)
+        {
+            RingNodeState node = _ringNodes[i];
+            double wave = 0.5 + 0.5 * Math.Sin(elapsed * 2.5 - node.Phase * 3.0);
+            double idleScale = 1.0 + (node.Major ? 0.36 : 0.28) * wave;
+            double idleOpacity = (node.Major ? 0.72 : 0.44) + (node.Major ? 0.28 : 0.42) * wave;
+            double radialBreath = (wave - 0.5) * (node.Major ? 4.5 : 3.0);
+
+            double targetHover = 0.0;
+            double pushX = 0.0;
+            double pushY = 0.0;
+
+            if (_ringPointerActive)
+            {
+                double dx = node.CenterX - _ringPointerLocal.X;
+                double dy = node.CenterY - _ringPointerLocal.Y;
+                double dist = Math.Sqrt(dx * dx + dy * dy);
+                if (dist < hoverRadius)
+                {
+                    double factor = 1.0 - dist / hoverRadius;
+                    targetHover = factor * factor;
+                    if (dist > 0.5)
+                    {
+                        pushX = (dx / dist) * targetHover * 14.0;
+                        pushY = (dy / dist) * targetHover * 14.0;
+                    }
+                }
+            }
+
+            node.HoverAmount += (targetHover - node.HoverAmount) * 0.22;
+            double targetOffsetX = node.UnitX * radialBreath + pushX;
+            double targetOffsetY = node.UnitY * radialBreath + pushY;
+            node.Offset.X += (targetOffsetX - node.Offset.X) * 0.22;
+            node.Offset.Y += (targetOffsetY - node.Offset.Y) * 0.22;
+
+            double scale = idleScale + node.HoverAmount * 1.45;
+            node.Scale.ScaleX = scale;
+            node.Scale.ScaleY = scale;
+            node.Element.Opacity = Math.Min(1.0, idleOpacity + node.HoverAmount * 0.55);
+            node.Element.Fill = node.HoverAmount > 0.18
+                ? TextPrimaryBrush
+                : (node.Major ? RingNodeBrightBrush : RingNodeDimBrush);
+        }
+    }
+
+    private void UpdateStarField(long now, double elapsed)
+    {
+        if (_stars.Count == 0)
+            return;
+
+        double dt = Math.Clamp((now - _lastStarTick) * 0.001, 0.001, 0.05);
+        _lastStarTick = now;
+
+        if (now - _lastPointerMoveTick > 100)
+        {
+            _pointerVx *= 0.84;
+            _pointerVy *= 0.84;
+        }
+
+        double width = StarFieldCanvas.ActualWidth > 0 ? StarFieldCanvas.ActualWidth : 1440.0;
+        double height = StarFieldCanvas.ActualHeight > 0 ? StarFieldCanvas.ActualHeight : 900.0;
+        double drag = Math.Pow(0.22, dt);
+
+        for (int i = 0; i < _stars.Count; i++)
+        {
+            StarState star = _stars[i];
+            bool grabbed = ReferenceEquals(star, _grabbedStar);
+            double targetHover = 0.0;
+
+            if (grabbed)
+            {
+                star.X += (_starPointerPos.X - star.X) * 0.42;
+                star.Y += (_starPointerPos.Y - star.Y) * 0.42;
+                star.Vx = _pointerVx;
+                star.Vy = _pointerVy;
+                targetHover = 1.0;
+            }
+            else
+            {
+                if (_starPointerActive)
+                {
+                    double dx = star.X - _starPointerPos.X;
+                    double dy = star.Y - _starPointerPos.Y;
+                    double dist = Math.Sqrt(dx * dx + dy * dy);
+                    if (dist < 135.0 && dist > 1.0)
+                    {
+                        double push = 1.0 - dist / 135.0;
+                        star.Vx += ((dx / dist) * push * 260.0 + _pointerVx * push * 0.14) * dt;
+                        star.Vy += ((dy / dist) * push * 260.0 + _pointerVy * push * 0.14) * dt;
+                        targetHover = push;
+                    }
+                }
+
+                star.Vx = star.BaseVx + (star.Vx - star.BaseVx) * drag;
+                star.Vy = star.BaseVy + (star.Vy - star.BaseVy) * drag;
+
+                star.X += star.Vx * dt;
+                star.Y += star.Vy * dt;
+
+                double speedNow = Math.Sqrt(star.Vx * star.Vx + star.Vy * star.Vy);
+                if (speedNow > 180.0)
+                {
+                    if (star.X < 10.0)
+                    {
+                        star.X = 10.0;
+                        star.Vx = Math.Abs(star.Vx) * 0.72;
+                    }
+                    else if (star.X > width - 10.0)
+                    {
+                        star.X = width - 10.0;
+                        star.Vx = -Math.Abs(star.Vx) * 0.72;
+                    }
+
+                    if (star.Y < 10.0)
+                    {
+                        star.Y = 10.0;
+                        star.Vy = Math.Abs(star.Vy) * 0.72;
+                    }
+                    else if (star.Y > height - 10.0)
+                    {
+                        star.Y = height - 10.0;
+                        star.Vy = -Math.Abs(star.Vy) * 0.72;
+                    }
+                }
+                else
+                {
+                    if (star.Y > height + 30.0)
+                        star.Y = -30.0;
+                    else if (star.Y < -36.0)
+                        star.Y = height + 24.0;
+
+                    if (star.X > width + 30.0)
+                        star.X = -24.0;
+                    else if (star.X < -30.0)
+                        star.X = width + 24.0;
+                }
+            }
+
+            double speed = Math.Sqrt(star.Vx * star.Vx + star.Vy * star.Vy);
+            star.Angle += (star.SpinSpeed + Math.Min(420.0, speed * 0.28)) * dt;
+            star.HoverScale += (targetHover - star.HoverScale) * 0.2;
+
+            double twinkle = 0.72 + 0.28 * Math.Sin(elapsed * star.TwinkleSpeed + star.TwinklePhase);
+            double speedBoost = Math.Min(0.5, speed / 900.0);
+            double scale = (grabbed ? 1.82 : (1.0 + star.HoverScale * 0.58 + speedBoost)) * (0.9 + 0.14 * twinkle);
+
+            star.Scale.ScaleX = scale;
+            star.Scale.ScaleY = scale;
+            star.Rotate.Angle = star.Angle;
+            star.Element.Opacity = grabbed
+                ? 1.0
+                : Math.Min(1.0, star.BaseOpacity * twinkle + star.HoverScale * 0.42 + speedBoost);
+
+            Canvas.SetLeft(star.Element, star.X - star.Size * 0.5);
+            Canvas.SetTop(star.Element, star.Y - star.Size * 0.5);
+        }
     }
 
     private void StartInfiniteMotion(
@@ -530,19 +1063,30 @@ public partial class Wrapped2026Window : Window
         _currentSlideIndex = index;
 
         StopCountTimer();
+        StopSquadOrbit();
+        _nextDelayTimer.Stop();
+        _nextDelayed = false;
+        NextButton.IsEnabled = true;
         ClearStoryboards(_slideStoryboards);
         ClearSummaryButtons();
         _countTargets.Clear();
 
         SlideEntry entry = _slides[index];
+        bool isSlowIntro = entry.Key == "friends_intro";
         UpdateNavigationChrome();
-        AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, entry.RingOpacity, TimeSpan.FromMilliseconds(360));
+        if (isSlowIntro)
+        {
+            _nextDelayed = true;
+            NextButton.IsEnabled = false;
+            _nextDelayTimer.Start();
+        }
+        AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, entry.RingOpacity, TimeSpan.FromMilliseconds(isSlowIntro ? 950 : 360));
 
         FrameworkElement content = entry.Builder();
         SlideHost.Content = content;
 
         CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
-        TimeSpan duration = TimeSpan.FromMilliseconds(320);
+        TimeSpan duration = TimeSpan.FromMilliseconds(isSlowIntro ? 1150 : 320);
 
         SlideHost.BeginAnimation(OpacityProperty, null);
         SlideHost.Opacity = 0;
@@ -572,8 +1116,17 @@ public partial class Wrapped2026Window : Window
         }
     }
 
+    private void OnNextDelayTimerTick(object? sender, EventArgs e)
+    {
+        _nextDelayTimer.Stop();
+        _nextDelayed = false;
+        NextButton.IsEnabled = true;
+    }
+
     private void AdvanceSlide()
     {
+        if (_nextDelayed)
+            return;
         if (_currentSlideIndex < _slides.Count - 1)
             ShowSlide(_currentSlideIndex + 1, 1);
         else
@@ -1102,41 +1655,114 @@ public partial class Wrapped2026Window : Window
             TextWrapping = TextWrapping.Wrap,
             HorizontalAlignment = HorizontalAlignment.Center,
         });
+        StopSquadOrbit();
+
+        Panel.SetZIndex(center, 1);
         Canvas.SetLeft(center, 250);
         Canvas.SetTop(center, 185);
         stage.Children.Add(center);
 
-        (double Left, double Top, double FloatRange, double Seconds)[] positions =
-        [
-            (325, 16, 6.0, 3.2),
-            (635, 175, -6.5, 3.7),
-            (295, 365, 5.5, 4.1),
-        ];
-
-        for (int i = 0; i < data.Squad.Count && i < 3; i++)
+        int orbCount = Math.Min(data.Squad.Count, 3);
+        for (int i = 0; i < orbCount; i++)
         {
             WrappedFriend friend = data.Squad[i];
             FrameworkElement orb = BuildLabeledFriendOrb(friend, 112);
-            (double left, double top, double floatRange, double seconds) = positions[i];
-            Canvas.SetLeft(orb, left);
-            Canvas.SetTop(orb, top);
-            stage.Children.Add(orb);
+            ScaleTransform scale = new(1, 1);
+            orb.RenderTransformOrigin = new Point(0.5, 0.5);
+            orb.RenderTransform = scale;
+            Panel.SetZIndex(orb, 2);
 
-            TranslateTransform bob = new();
-            orb.RenderTransform = bob;
-            Storyboard sb = new() { RepeatBehavior = RepeatBehavior.Forever, AutoReverse = true };
-            SineEase ease = new() { EasingMode = EasingMode.EaseInOut };
-            DoubleAnimation anim = new(-floatRange, floatRange, TimeSpan.FromSeconds(seconds)) { EasingFunction = ease };
-            Storyboard.SetTarget(anim, bob);
-            Storyboard.SetTargetProperty(anim, new PropertyPath(TranslateTransform.YProperty));
-            sb.Children.Add(anim);
-            sb.Begin();
-            _slideStoryboards.Add(sb);
+            double baseAngle = -Math.PI * 0.5 + (Math.PI * 2.0 * i) / orbCount;
+            SquadOrbState state = new()
+            {
+                Element = orb,
+                Scale = scale,
+                BaseAngle = baseAngle,
+                BobPhase = i * 2.1,
+            };
+            orb.Tag = state;
+            orb.MouseEnter += OnSquadOrbMouseEnter;
+            orb.MouseLeave += OnSquadOrbMouseLeave;
+            _squadOrbs.Add(state);
+            stage.Children.Add(orb);
 
             ApplyStaggerSlideIn(orb, 0, 16, TimeSpan.FromMilliseconds(100 * i), TimeSpan.FromMilliseconds(360));
         }
 
+        if (_squadOrbs.Count > 0)
+        {
+            _squadOrbitStartTicks = Environment.TickCount64;
+            UpdateSquadOrbPositions(0);
+            _squadOrbitTimer.Start();
+        }
+
         return stage;
+    }
+
+    private void StopSquadOrbit()
+    {
+        _squadOrbitTimer.Stop();
+        for (int i = 0; i < _squadOrbs.Count; i++)
+        {
+            FrameworkElement element = _squadOrbs[i].Element;
+            element.MouseEnter -= OnSquadOrbMouseEnter;
+            element.MouseLeave -= OnSquadOrbMouseLeave;
+            element.Tag = null;
+        }
+        _squadOrbs.Clear();
+    }
+
+    private void OnSquadOrbMouseEnter(object sender, MouseEventArgs e)
+    {
+        if (sender is FrameworkElement element && element.Tag is SquadOrbState state)
+        {
+            state.IsHovered = true;
+            Panel.SetZIndex(element, 20);
+        }
+    }
+
+    private void OnSquadOrbMouseLeave(object sender, MouseEventArgs e)
+    {
+        if (sender is FrameworkElement element && element.Tag is SquadOrbState state)
+        {
+            state.IsHovered = false;
+            Panel.SetZIndex(element, 2);
+        }
+    }
+
+    private void OnSquadOrbitTimerTick(object? sender, EventArgs e)
+    {
+        if (_disposed || _squadOrbs.Count == 0)
+            return;
+
+        double elapsed = (Environment.TickCount64 - _squadOrbitStartTicks) * 0.001;
+        UpdateSquadOrbPositions(elapsed);
+    }
+
+    private void UpdateSquadOrbPositions(double elapsed)
+    {
+        const double orbitCenterX = 368.0;
+        const double orbitCenterY = 190.0;
+        const double radiusX = 230.0;
+        const double radiusY = 172.0;
+        const double angularSpeed = 0.34;
+
+        for (int i = 0; i < _squadOrbs.Count; i++)
+        {
+            SquadOrbState state = _squadOrbs[i];
+            double angle = state.BaseAngle + elapsed * angularSpeed;
+            double bobY = Math.Sin(elapsed * 2.1 + state.BobPhase) * 7.0;
+            double left = orbitCenterX + Math.Cos(angle) * radiusX;
+            double top = orbitCenterY + Math.Sin(angle) * radiusY + bobY;
+            Canvas.SetLeft(state.Element, left);
+            Canvas.SetTop(state.Element, top);
+
+            double targetHover = state.IsHovered ? 1.0 : 0.0;
+            state.HoverAmount += (targetHover - state.HoverAmount) * 0.18;
+            double scale = 1.0 + state.HoverAmount * 0.14;
+            state.Scale.ScaleX = scale;
+            state.Scale.ScaleY = scale;
+        }
     }
 
     private FrameworkElement BuildSidekickSlide(RobloxWrappedData data)

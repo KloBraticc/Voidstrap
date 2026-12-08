@@ -8,7 +8,7 @@
         AllowsTransparency="False"
         ShowInTaskbar="False"
         WindowStartupLocation="Manual"
-        Background="#FF070310"
+        Background="#FF05020B"
         Foreground="#FFF7F0FF"
         Focusable="True"
         UseLayoutRounding="True"
@@ -126,7 +126,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid x:Name="RootViewport" Background="#FF070310" Opacity="0" ClipToBounds="True">
+    <Grid x:Name="RootViewport" Background="#FF05020B" Opacity="0" ClipToBounds="True">
         <Grid IsHitTestVisible="False">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -137,11 +137,11 @@
                             <TranslateTransform x:Name="BgSweepShift" X="0" Y="0" />
                         </TransformGroup>
                     </Brush.RelativeTransform>
-                    <GradientStop Color="#FF080312" Offset="0" />
-                    <GradientStop Color="#FF1D093B" Offset="0.32" />
-                    <GradientStop Color="#FF331161" Offset="0.54" />
-                    <GradientStop Color="#FF190733" Offset="0.78" />
-                    <GradientStop Color="#FF070310" Offset="1" />
+                    <GradientStop Color="#FF05020C" Offset="0" />
+                    <GradientStop Color="#FF14062A" Offset="0.32" />
+                    <GradientStop Color="#FF230A47" Offset="0.54" />
+                    <GradientStop Color="#FF120526" Offset="0.78" />
+                    <GradientStop Color="#FF05020B" Offset="1" />
                 </LinearGradientBrush>
             </Grid.Background>
         </Grid>
@@ -156,9 +156,9 @@
             </Ellipse.RenderTransform>
             <Ellipse.Fill>
                 <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                    <GradientStop Color="#48B34CFF" Offset="0" />
-                    <GradientStop Color="#227E22CE" Offset="0.48" />
-                    <GradientStop Color="#00070310" Offset="1" />
+                    <GradientStop Color="#369333EA" Offset="0" />
+                    <GradientStop Color="#186B21A8" Offset="0.48" />
+                    <GradientStop Color="#0005020B" Offset="1" />
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
@@ -173,9 +173,9 @@
             </Ellipse.RenderTransform>
             <Ellipse.Fill>
                 <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                    <GradientStop Color="#408B5CF6" Offset="0" />
-                    <GradientStop Color="#1C5B21B6" Offset="0.52" />
-                    <GradientStop Color="#00070310" Offset="1" />
+                    <GradientStop Color="#307C3AED" Offset="0" />
+                    <GradientStop Color="#144C1D95" Offset="0.52" />
+                    <GradientStop Color="#0005020B" Offset="1" />
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
@@ -199,11 +199,13 @@
         <Grid IsHitTestVisible="False">
             <Grid.Background>
                 <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.95" RadiusY="0.95">
-                    <GradientStop Color="#0005020C" Offset="0.46" />
-                    <GradientStop Color="#B805020C" Offset="1" />
+                    <GradientStop Color="#00040109" Offset="0.46" />
+                    <GradientStop Color="#CC040109" Offset="1" />
                 </RadialGradientBrush>
             </Grid.Background>
         </Grid>
+
+        <Canvas x:Name="StarFieldCanvas" IsHitTestVisible="False" />
 
         <Grid x:Name="RingBackdropLayer"
               Width="660"
