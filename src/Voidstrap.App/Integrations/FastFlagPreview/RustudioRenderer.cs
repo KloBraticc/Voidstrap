@@ -70,8 +70,10 @@ namespace Voidstrap.Integrations.FastFlagPreview
         public static BitmapSource? TryGetCached(FastFlagPreviewFrame frame)
         {
             lock (Frames)
-                return Frames.TryGetValue(frame.Key, out BitmapSource? image) ? image : null;
+                return Frames.TryGetValue(CacheKey(frame, RobloxCookie.Exists), out BitmapSource? image) ? image : null;
         }
+
+        private static string CacheKey(FastFlagPreviewFrame frame, bool signedIn) => frame.Key + (signedIn ? "-a" : "-g");
 
         public static async Task<BitmapSource> RenderAsync(FastFlagPreviewFrame frame, IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
         {
@@ -89,12 +91,14 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 {
                     if (TryGetCached(frame) is BitmapSource ready)
                         return ready;
-                    string path = Path.Combine(FramesDir, PlaceHash + "-" + frame.Key + "-" + FrameWidth + "x" + FrameHeight + ".png");
+                    string? cookie = RobloxCookie.Get();
+                    string key = CacheKey(frame, !string.IsNullOrEmpty(cookie));
+                    string path = Path.Combine(FramesDir, PlaceHash + "-" + key + "-" + FrameWidth + "x" + FrameHeight + ".png");
                     if (!File.Exists(path))
-                        await RenderFileAsync(frame, path, token);
+                        await RenderFileAsync(frame, path, cookie, token);
                     BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
                     lock (Frames)
-                        Frames[frame.Key] = image;
+                        Frames[key] = image;
                     _failures = 0;
                     return image;
                 }
@@ -135,7 +139,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             return image;
         }
 
-        private static async Task RenderFileAsync(FastFlagPreviewFrame frame, string path, CancellationToken token)
+        private static async Task RenderFileAsync(FastFlagPreviewFrame frame, string path, string? cookie, CancellationToken token)
         {
             Directory.CreateDirectory(FramesDir);
             using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
@@ -144,6 +148,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             using (FileStream target = File.Create(PlacePath))
                 await place.CopyToAsync(target, token);
             string temp = path + ".tmp.png";
+            string cookieFile = Path.Combine(RootDir, "session-" + Guid.NewGuid().ToString("N"));
             try
             {
                 Dictionary<string, string> env = new()
@@ -162,6 +167,16 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     "--log", Path.Combine(RootDir, "render.log"),
                     PlacePath,
                 };
+                if (!string.IsNullOrEmpty(cookie))
+                {
+                    FileStreamOptions options = new() { Mode = FileMode.CreateNew, Access = FileAccess.Write, Share = FileShare.Read };
+                    if (!OperatingSystem.IsWindows())
+                        options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+                    await using (FileStream stream = new(cookieFile, options))
+                    await using (StreamWriter writer = new(stream))
+                        await writer.WriteAsync(cookie);
+                    env["RUSTUDIO_COOKIE_FILE"] = cookieFile;
+                }
                 int exit = await RunAsync(args, env, RenderTimeoutMs, token);
                 if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
@@ -169,6 +184,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             finally
             {
+                TryDelete(cookieFile);
                 TryDelete(temp);
             }
         }
@@ -198,7 +214,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 int exit = await RunAsync(new[] { "--install-studio-content" }, null, ContentTimeoutMs, token);
                 if (exit != 0)
                     throw new InvalidOperationException("The preview renderer could not install Studio content, exit code " + exit);
-                await RenderFileAsync(FastFlagPreviewFrame.Default, Path.Combine(RootDir, "warmup.png"), token);
+                await RenderFileAsync(FastFlagPreviewFrame.Default, Path.Combine(RootDir, "warmup.png"), RobloxCookie.Get(), token);
                 TryDelete(Path.Combine(RootDir, "warmup.png"));
                 Compress();
                 File.WriteAllText(ContentMarkerPath, Version);
