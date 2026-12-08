@@ -2844,7 +2844,21 @@ public partial class Wrapped2026Window : Window
         if (_data == null || _data.UserId <= 0)
             return;
 
-        string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}";
+        List<string> query = new()
+        {
+            $"b={_data.Badges2026Count}",
+        };
+        if (_data.TopExperiences.Count > 0)
+        {
+            WrappedExperience topExp = _data.TopExperiences[0];
+            query.Add($"g={Uri.EscapeDataString(topExp.Name)}");
+            if (topExp.UniverseId > 0)
+                query.Add($"gi={topExp.UniverseId}");
+        }
+        if (_data.RarestBadge2026 != null)
+            query.Add($"r={Uri.EscapeDataString(_data.RarestBadge2026.Name)}");
+
+        string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}?{string.Join("&", query)}";
         try
         {
             System.Windows.Clipboard.SetText(url);
