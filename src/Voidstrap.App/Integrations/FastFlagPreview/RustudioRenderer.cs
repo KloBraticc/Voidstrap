@@ -53,7 +53,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static int Height(FastFlagPreviewFrame frame) => frame.Large ? (LowEnd ? 540 : 900) : FrameHeight;
 
-        private static string RootDir => Path.Combine(Paths.LocalAppData, "VoidstrapPreviewRenderer");
+        internal static string RootDir => Path.Combine(Paths.LocalAppData, "VoidstrapPreviewRenderer");
 
         private static string BinDir => Path.Combine(RootDir, "bin");
 

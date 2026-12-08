@@ -818,6 +818,10 @@ internal sealed partial class Installer
         [
             delegate
             {
+                ForceDeleteDirectory(Voidstrap.Integrations.FastFlagPreview.RustudioRenderer.RootDir);
+            },
+            delegate
+            {
                 if (!Voidstrap.Utility.Platform.IsWindows)
                     return;
                 foreach (string item2 in Directory.EnumerateFiles(Paths.Desktop, "*.lnk"))
