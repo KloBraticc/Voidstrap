@@ -19,15 +19,15 @@ public partial class Wrapped2026Window : Window
     private const uint SwpShowWindow = 0x0040;
     private static readonly IntPtr HwndTopmost = new(-1);
 
-    private static readonly Color CyanColor = Color.FromRgb(0x32, 0xE2, 0xFF);
-    private static readonly Color CyanSoftColor = Color.FromRgb(0x9B, 0xE9, 0xFA);
-    private static readonly Color CyanMutedColor = Color.FromRgb(0x6A, 0xC6, 0xD8);
-    private static readonly Color TextPrimaryColor = Color.FromRgb(0xE8, 0xFC, 0xFF);
-    private static readonly Color DarkInkColor = Color.FromRgb(0x03, 0x10, 0x15);
-    private static readonly Color CardBgColor = Color.FromArgb(0xE6, 0x06, 0x15, 0x1C);
-    private static readonly Color CardHighlightBgColor = Color.FromArgb(0xF0, 0x09, 0x20, 0x2A);
-    private static readonly Color BorderSubtleColor = Color.FromArgb(0x59, 0x32, 0xE2, 0xFF);
-    private static readonly Color BorderBrightColor = Color.FromArgb(0xB8, 0x32, 0xE2, 0xFF);
+    private static readonly Color CyanColor = Color.FromRgb(0xC0, 0x74, 0xFF);
+    private static readonly Color CyanSoftColor = Color.FromRgb(0xE3, 0xCC, 0xFF);
+    private static readonly Color CyanMutedColor = Color.FromRgb(0xA7, 0x88, 0xD1);
+    private static readonly Color TextPrimaryColor = Color.FromRgb(0xF7, 0xF0, 0xFF);
+    private static readonly Color DarkInkColor = Color.FromRgb(0x14, 0x05, 0x26);
+    private static readonly Color CardBgColor = Color.FromArgb(0xE6, 0x10, 0x06, 0x20);
+    private static readonly Color CardHighlightBgColor = Color.FromArgb(0xF0, 0x18, 0x0B, 0x30);
+    private static readonly Color BorderSubtleColor = Color.FromArgb(0x59, 0xB5, 0x6A, 0xFF);
+    private static readonly Color BorderBrightColor = Color.FromArgb(0xB8, 0xCE, 0x93, 0xFF);
 
     private static readonly SolidColorBrush CyanBrush = CreateFrozenBrush(CyanColor);
     private static readonly SolidColorBrush CyanSoftBrush = CreateFrozenBrush(CyanSoftColor);
@@ -38,10 +38,10 @@ public partial class Wrapped2026Window : Window
     private static readonly SolidColorBrush CardHighlightBgBrush = CreateFrozenBrush(CardHighlightBgColor);
     private static readonly SolidColorBrush BorderSubtleBrush = CreateFrozenBrush(BorderSubtleColor);
     private static readonly SolidColorBrush BorderBrightBrush = CreateFrozenBrush(BorderBrightColor);
-    private static readonly SolidColorBrush DotActiveBrush = CreateFrozenBrush(Color.FromArgb(0xE0, 0x32, 0xE2, 0xFF));
-    private static readonly SolidColorBrush DotIdleBrush = CreateFrozenBrush(Color.FromArgb(0x4D, 0x32, 0xE2, 0xFF));
-    private static readonly SolidColorBrush RingNodeDimBrush = CreateFrozenBrush(Color.FromArgb(0x55, 0x32, 0xE2, 0xFF));
-    private static readonly SolidColorBrush RingNodeBrightBrush = CreateFrozenBrush(Color.FromArgb(0xCC, 0x32, 0xE2, 0xFF));
+    private static readonly SolidColorBrush DotActiveBrush = CreateFrozenBrush(Color.FromArgb(0xE8, 0xC0, 0x74, 0xFF));
+    private static readonly SolidColorBrush DotIdleBrush = CreateFrozenBrush(Color.FromArgb(0x4D, 0xB5, 0x6A, 0xFF));
+    private static readonly SolidColorBrush RingNodeDimBrush = CreateFrozenBrush(Color.FromArgb(0x55, 0xA8, 0x55, 0xF7));
+    private static readonly SolidColorBrush RingNodeBrightBrush = CreateFrozenBrush(Color.FromArgb(0xCC, 0xD8, 0xA8, 0xFF));
 
     private sealed record SlideEntry(string Key, SymbolRegular Icon, Func<FrameworkElement> Builder, double RingOpacity);
 
@@ -245,7 +245,7 @@ public partial class Wrapped2026Window : Window
     {
         DrawingGroup group = new();
         GeometryDrawing dot = new(
-            CreateFrozenBrush(Color.FromArgb(0x45, 0x26, 0xDA, 0xF5)),
+            CreateFrozenBrush(Color.FromArgb(0x4A, 0xB5, 0x6A, 0xFF)),
             null,
             new RectangleGeometry(new Rect(0, 0, 2.2, 2.2))
         );
@@ -289,26 +289,43 @@ public partial class Wrapped2026Window : Window
     {
         ClearStoryboards(_ambientStoryboards);
 
-        Storyboard spin = new() { RepeatBehavior = RepeatBehavior.Forever };
-        DoubleAnimation rotateAnim = new(0, 360, TimeSpan.FromSeconds(56));
-        Storyboard.SetTarget(rotateAnim, DotRingRotate);
-        Storyboard.SetTargetProperty(rotateAnim, new PropertyPath(RotateTransform.AngleProperty));
-        spin.Children.Add(rotateAnim);
-        spin.Begin();
-        _ambientStoryboards.Add(spin);
+        StartInfiniteMotion(DotRingRotate, RotateTransform.AngleProperty, 0, 360, 56, autoReverse: false);
+        StartInfiniteMotion(DotRingScale, ScaleTransform.ScaleXProperty, 0.985, 1.022, 3.8);
+        StartInfiniteMotion(DotRingScale, ScaleTransform.ScaleYProperty, 0.985, 1.022, 3.8);
+        StartInfiniteMotion(BgSweepRotate, RotateTransform.AngleProperty, 0, 360, 34, autoReverse: false);
+        StartInfiniteMotion(BgSweepShift, TranslateTransform.XProperty, -0.14, 0.14, 11);
+        StartInfiniteMotion(BgSweepShift, TranslateTransform.YProperty, 0.12, -0.12, 14);
+        StartInfiniteMotion(BgOrbATranslate, TranslateTransform.XProperty, -220, 200, 13);
+        StartInfiniteMotion(BgOrbATranslate, TranslateTransform.YProperty, -130, 140, 9.5);
+        StartInfiniteMotion(BgOrbBTranslate, TranslateTransform.XProperty, 230, -210, 15);
+        StartInfiniteMotion(BgOrbBTranslate, TranslateTransform.YProperty, 140, -150, 11.5);
+        StartInfiniteMotion(HalftoneShift, TranslateTransform.XProperty, -10, 10, 16);
+        StartInfiniteMotion(HalftoneShift, TranslateTransform.YProperty, -8, 8, 19);
+    }
 
-        Storyboard pulse = new() { RepeatBehavior = RepeatBehavior.Forever, AutoReverse = true };
-        SineEase ease = new() { EasingMode = EasingMode.EaseInOut };
-        DoubleAnimation scaleX = new(0.985, 1.022, TimeSpan.FromSeconds(3.8)) { EasingFunction = ease };
-        DoubleAnimation scaleY = new(0.985, 1.022, TimeSpan.FromSeconds(3.8)) { EasingFunction = ease };
-        Storyboard.SetTarget(scaleX, DotRingScale);
-        Storyboard.SetTargetProperty(scaleX, new PropertyPath(ScaleTransform.ScaleXProperty));
-        Storyboard.SetTarget(scaleY, DotRingScale);
-        Storyboard.SetTargetProperty(scaleY, new PropertyPath(ScaleTransform.ScaleYProperty));
-        pulse.Children.Add(scaleX);
-        pulse.Children.Add(scaleY);
-        pulse.Begin();
-        _ambientStoryboards.Add(pulse);
+    private void StartInfiniteMotion(
+        DependencyObject target,
+        DependencyProperty property,
+        double from,
+        double to,
+        double seconds,
+        bool autoReverse = true
+    )
+    {
+        Storyboard sb = new()
+        {
+            RepeatBehavior = RepeatBehavior.Forever,
+            AutoReverse = autoReverse,
+        };
+        DoubleAnimation anim = new(from, to, TimeSpan.FromSeconds(seconds))
+        {
+            EasingFunction = autoReverse ? new SineEase { EasingMode = EasingMode.EaseInOut } : null,
+        };
+        Storyboard.SetTarget(anim, target);
+        Storyboard.SetTargetProperty(anim, new PropertyPath(property));
+        sb.Children.Add(anim);
+        sb.Begin();
+        _ambientStoryboards.Add(sb);
     }
 
     private async Task LoadWrappedAsync(string? explicitUserInput)
@@ -878,7 +895,7 @@ public partial class Wrapped2026Window : Window
             Width = first ? 78 : 66,
             Height = first ? 78 : 66,
             CornerRadius = new CornerRadius(4),
-            Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x09, 0x24, 0x2F)),
+            Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x16, 0x0A, 0x2B)),
             BorderBrush = BorderSubtleBrush,
             BorderThickness = new Thickness(1),
             ClipToBounds = true,
@@ -1141,7 +1158,7 @@ public partial class Wrapped2026Window : Window
             Y2 = 160,
             Stroke = CyanBrush,
             StrokeThickness = 1.6,
-            Opacity = 0.72,
+            Opacity = 0.52,
             StrokeDashArray = new DoubleCollection { 450, 450 },
             StrokeDashOffset = 450,
         };
@@ -1210,7 +1227,7 @@ public partial class Wrapped2026Window : Window
         });
         center.Children.Add(new TextBlock
         {
-            Text = "Just two pals experiencing peak co-op.",
+            Text = "Just two pals experiencing peak teamwork.",
             FontSize = 16.5,
             LineHeight = 24,
             Foreground = CyanSoftBrush,
@@ -1223,7 +1240,7 @@ public partial class Wrapped2026Window : Window
         {
             Orientation = Orientation.Horizontal,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(0, 18, 0, 14),
+            Margin = new Thickness(0, 18, 0, 0),
         };
         string presenceLabel = sidekick.PresenceKind switch
         {
@@ -1234,46 +1251,16 @@ public partial class Wrapped2026Window : Window
         };
         statsRow.Children.Add(CreateInlineStat(SymbolRegular.Person24, presenceLabel));
         if (sidekick.HasRecentChat)
-            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{Math.Max(1, sidekick.ChatConversations)} Chats"));
+        {
+            int chatCount = Math.Max(1, sidekick.ChatConversations);
+            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{chatCount} {(chatCount == 1 ? "Chat" : "Chats")}"));
+        }
         else if (sidekick.Nickname.Length > 0)
             statsRow.Children.Add(CreateInlineStat(SymbolRegular.Star24, sidekick.Nickname));
         center.Children.Add(statsRow);
 
-        Border messageBar = new()
-        {
-            Width = 310,
-            Height = 46,
-            Background = CreateFrozenBrush(Color.FromArgb(0xEC, 0x03, 0x0B, 0x0F)),
-            BorderBrush = BorderBrightBrush,
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(2),
-            Padding = new Thickness(14, 0, 12, 0),
-        };
-        Grid barGrid = new();
-        barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        barGrid.Children.Add(new TextBlock
-        {
-            Text = "Message @" + sidekick.Username,
-            FontSize = 13.5,
-            Foreground = CyanMutedBrush,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-        });
-        SymbolIcon sendGlyph = new()
-        {
-            Symbol = SymbolRegular.ArrowRight24,
-            FontSize = 15,
-            Foreground = CyanBrush,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        Grid.SetColumn(sendGlyph, 1);
-        barGrid.Children.Add(sendGlyph);
-        messageBar.Child = barGrid;
-        center.Children.Add(messageBar);
-
         Canvas.SetLeft(center, 245);
-        Canvas.SetTop(center, 138);
+        Canvas.SetTop(center, 180);
         stage.Children.Add(center);
 
         return stage;
@@ -1436,7 +1423,7 @@ public partial class Wrapped2026Window : Window
                 Width = 64,
                 Height = 64,
                 CornerRadius = new CornerRadius(4),
-                Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x09, 0x24, 0x2F)),
+                Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x16, 0x0A, 0x2B)),
                 Margin = new Thickness(0, 0, 14, 0),
                 ClipToBounds = true,
             };

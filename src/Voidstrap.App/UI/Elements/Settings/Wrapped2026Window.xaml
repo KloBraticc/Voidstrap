@@ -8,26 +8,26 @@
         AllowsTransparency="False"
         ShowInTaskbar="False"
         WindowStartupLocation="Manual"
-        Background="#FF030A0D"
-        Foreground="#FFE8FCFF"
+        Background="#FF070310"
+        Foreground="#FFF7F0FF"
         Focusable="True"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
     <Window.Resources>
-        <SolidColorBrush x:Key="WrappedCyanBrush" Color="#FF32E2FF" />
-        <SolidColorBrush x:Key="WrappedCyanSoftBrush" Color="#FF9BE9FA" />
-        <SolidColorBrush x:Key="WrappedCardBgBrush" Color="#E606151C" />
-        <SolidColorBrush x:Key="WrappedBorderBrush" Color="#5932E2FF" />
-        <SolidColorBrush x:Key="WrappedBorderBrightBrush" Color="#B332E2FF" />
+        <SolidColorBrush x:Key="WrappedAccentBrush" Color="#FFC074FF" />
+        <SolidColorBrush x:Key="WrappedAccentSoftBrush" Color="#FFE3CCFF" />
+        <SolidColorBrush x:Key="WrappedCardBgBrush" Color="#E6100620" />
+        <SolidColorBrush x:Key="WrappedBorderBrush" Color="#59B56AFF" />
+        <SolidColorBrush x:Key="WrappedBorderBrightBrush" Color="#B8CE93FF" />
 
         <Style x:Key="WrappedSquareButtonStyle" TargetType="{x:Type Button}">
             <Setter Property="Width" Value="38" />
             <Setter Property="Height" Value="38" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Foreground" Value="#FF9BE9FA" />
-            <Setter Property="Background" Value="#2606181F" />
-            <Setter Property="BorderBrush" Value="#6632E2FF" />
+            <Setter Property="Foreground" Value="#FFE3CCFF" />
+            <Setter Property="Background" Value="#26130626" />
+            <Setter Property="BorderBrush" Value="#66B56AFF" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
@@ -42,12 +42,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#4D1FB6D8" />
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FF32E2FF" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#4D9333EA" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FFC074FF" />
                                 <Setter Property="Foreground" Value="#FFFFFFFF" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#6632E2FF" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#66A855F7" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.28" />
@@ -64,9 +64,9 @@
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FontSize" Value="13.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#FF031015" />
-            <Setter Property="Background" Value="#FF32E2FF" />
-            <Setter Property="BorderBrush" Value="#FF7CF0FF" />
+            <Setter Property="Foreground" Value="#FF140526" />
+            <Setter Property="Background" Value="#FFC074FF" />
+            <Setter Property="BorderBrush" Value="#FFE3B3FF" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Template">
@@ -82,10 +82,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#FF73ECFF" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#FFD79EFF" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#FF22C5E2" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#FFA855F7" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45" />
@@ -97,9 +97,9 @@
         </Style>
 
         <Style x:Key="WrappedSecondaryButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource WrappedActionButtonStyle}">
-            <Setter Property="Foreground" Value="#FFE8FCFF" />
-            <Setter Property="Background" Value="#2E08202B" />
-            <Setter Property="BorderBrush" Value="#7332E2FF" />
+            <Setter Property="Foreground" Value="#FFF7F0FF" />
+            <Setter Property="Background" Value="#2E160830" />
+            <Setter Property="BorderBrush" Value="#73B56AFF" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Button}">
@@ -113,11 +113,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#4D1FB6D8" />
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FF32E2FF" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#4D9333EA" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FFC074FF" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Chrome" Property="Background" Value="#661FB6D8" />
+                                <Setter TargetName="Chrome" Property="Background" Value="#66A855F7" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -126,32 +126,81 @@
         </Style>
     </Window.Resources>
 
-    <Grid x:Name="RootViewport" Background="#FF030A0D" Opacity="0" ClipToBounds="True">
+    <Grid x:Name="RootViewport" Background="#FF070310" Opacity="0" ClipToBounds="True">
         <Grid IsHitTestVisible="False">
             <Grid.Background>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.72" RadiusY="0.75">
-                    <GradientStop Color="#2B15BDD9" Offset="0" />
-                    <GradientStop Color="#1A0D6B82" Offset="0.48" />
-                    <GradientStop Color="#00030A0D" Offset="1" />
-                </RadialGradientBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <Brush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleX="1.45" ScaleY="1.45" CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform x:Name="BgSweepRotate" CenterX="0.5" CenterY="0.5" Angle="0" />
+                            <TranslateTransform x:Name="BgSweepShift" X="0" Y="0" />
+                        </TransformGroup>
+                    </Brush.RelativeTransform>
+                    <GradientStop Color="#FF080312" Offset="0" />
+                    <GradientStop Color="#FF1D093B" Offset="0.32" />
+                    <GradientStop Color="#FF331161" Offset="0.54" />
+                    <GradientStop Color="#FF190733" Offset="0.78" />
+                    <GradientStop Color="#FF070310" Offset="1" />
+                </LinearGradientBrush>
             </Grid.Background>
         </Grid>
 
-        <Rectangle x:Name="HalftoneOverlay" IsHitTestVisible="False">
+        <Ellipse Width="980"
+                 Height="980"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 IsHitTestVisible="False">
+            <Ellipse.RenderTransform>
+                <TranslateTransform x:Name="BgOrbATranslate" X="-140" Y="-90" />
+            </Ellipse.RenderTransform>
+            <Ellipse.Fill>
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Color="#48B34CFF" Offset="0" />
+                    <GradientStop Color="#227E22CE" Offset="0.48" />
+                    <GradientStop Color="#00070310" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <Ellipse Width="920"
+                 Height="920"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 IsHitTestVisible="False">
+            <Ellipse.RenderTransform>
+                <TranslateTransform x:Name="BgOrbBTranslate" X="160" Y="100" />
+            </Ellipse.RenderTransform>
+            <Ellipse.Fill>
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Color="#408B5CF6" Offset="0" />
+                    <GradientStop Color="#1C5B21B6" Offset="0.52" />
+                    <GradientStop Color="#00070310" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <Rectangle x:Name="HalftoneOverlay" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+            <Rectangle.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="1.06" ScaleY="1.06" />
+                    <TranslateTransform x:Name="HalftoneShift" X="0" Y="0" />
+                </TransformGroup>
+            </Rectangle.RenderTransform>
             <Rectangle.OpacityMask>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.78" RadiusY="0.82">
-                    <GradientStop Color="#CCFFFFFF" Offset="0" />
-                    <GradientStop Color="#99FFFFFF" Offset="0.55" />
-                    <GradientStop Color="#14FFFFFF" Offset="1" />
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.82" RadiusY="0.84">
+                    <GradientStop Color="#D8FFFFFF" Offset="0" />
+                    <GradientStop Color="#A6FFFFFF" Offset="0.55" />
+                    <GradientStop Color="#1EFFFFFF" Offset="1" />
                 </RadialGradientBrush>
             </Rectangle.OpacityMask>
         </Rectangle>
 
         <Grid IsHitTestVisible="False">
             <Grid.Background>
-                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.92" RadiusY="0.92">
-                    <GradientStop Color="#00020709" Offset="0.45" />
-                    <GradientStop Color="#B8020709" Offset="1" />
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.95" RadiusY="0.95">
+                    <GradientStop Color="#0005020C" Offset="0.46" />
+                    <GradientStop Color="#B805020C" Offset="1" />
                 </RadialGradientBrush>
             </Grid.Background>
         </Grid>
@@ -162,7 +211,7 @@
               HorizontalAlignment="Center"
               VerticalAlignment="Center"
               IsHitTestVisible="False"
-              Opacity="0.35"
+              Opacity="0.38"
               RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
                 <ScaleTransform x:Name="DotRingScale" ScaleX="1" ScaleY="1" />
@@ -170,11 +219,11 @@
             <Ellipse Width="620" Height="620">
                 <Ellipse.Fill>
                     <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                        <GradientStop Color="#081ED4F0" Offset="0" />
-                        <GradientStop Color="#101ED4F0" Offset="0.62" />
-                        <GradientStop Color="#4D26E2FF" Offset="0.82" />
-                        <GradientStop Color="#2226E2FF" Offset="0.90" />
-                        <GradientStop Color="#00030A0D" Offset="1" />
+                        <GradientStop Color="#0CA855F7" Offset="0" />
+                        <GradientStop Color="#149333EA" Offset="0.62" />
+                        <GradientStop Color="#52C074FF" Offset="0.82" />
+                        <GradientStop Color="#24A855F7" Offset="0.90" />
+                        <GradientStop Color="#00070310" Offset="1" />
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
@@ -187,22 +236,22 @@
 
         <Grid x:Name="StageRoot" Margin="92,84,92,92">
             <StackPanel x:Name="LoadingView" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible">
-                <Border Width="64" Height="64" Margin="0,0,0,22" HorizontalAlignment="Center" CornerRadius="32" Background="#1A32E2FF" BorderBrush="#6632E2FF" BorderThickness="1">
+                <Border Width="64" Height="64" Margin="0,0,0,22" HorizontalAlignment="Center" CornerRadius="32" Background="#1AC074FF" BorderBrush="#66C074FF" BorderThickness="1">
                     <Image Width="38" Height="38" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
                 </Border>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-                    <TextBlock Text="VOIDSTRAP WRAPPED" FontSize="13" FontWeight="Bold" Foreground="#FF9BE9FA" VerticalAlignment="Center" />
-                    <Border Margin="8,0,0,0" Padding="7,2" Background="#FF32E2FF" CornerRadius="2">
-                        <TextBlock x:Name="LoadingYearText" FontSize="11.5" FontWeight="Bold" Foreground="#FF031015" />
+                    <TextBlock Text="VOIDSTRAP WRAPPED" FontSize="13" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
+                    <Border Margin="8,0,0,0" Padding="7,2" Background="#FFC074FF" CornerRadius="2">
+                        <TextBlock x:Name="LoadingYearText" FontSize="11.5" FontWeight="Bold" Foreground="#FF140526" />
                     </Border>
                 </StackPanel>
                 <TextBlock x:Name="LoadingStatusText"
                            FontSize="20"
                            FontWeight="SemiBold"
-                           Foreground="#FFE8FCFF"
+                           Foreground="#FFF7F0FF"
                            HorizontalAlignment="Center"
                            TextAlignment="Center" />
-                <ui:ProgressRing Width="28" Height="28" Margin="0,20,0,0" IsIndeterminate="True" Foreground="#FF32E2FF" HorizontalAlignment="Center" />
+                <ui:ProgressRing Width="28" Height="28" Margin="0,20,0,0" IsIndeterminate="True" Foreground="#FFC074FF" HorizontalAlignment="Center" />
             </StackPanel>
 
             <Border x:Name="FallbackView"
@@ -217,21 +266,21 @@
                     Visibility="Collapsed">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <Border Padding="7,2" Background="#FF32E2FF" CornerRadius="2">
-                            <TextBlock x:Name="FallbackBadgeText" FontSize="11" FontWeight="Bold" Foreground="#FF031015" />
+                        <Border Padding="7,2" Background="#FFC074FF" CornerRadius="2">
+                            <TextBlock x:Name="FallbackBadgeText" FontSize="11" FontWeight="Bold" Foreground="#FF140526" />
                         </Border>
                     </StackPanel>
                     <TextBlock x:Name="FallbackTitle"
                                Text="Connect a Roblox account"
                                FontSize="26"
                                FontWeight="Bold"
-                               Foreground="#FFE8FCFF"
+                               Foreground="#FFF7F0FF"
                                TextWrapping="Wrap" />
                     <TextBlock x:Name="FallbackMessage"
                                Margin="0,8,0,0"
                                FontSize="14"
                                LineHeight="20"
-                               Foreground="#FF9BE9FA"
+                               Foreground="#FFE3CCFF"
                                TextWrapping="Wrap" />
                     <Button x:Name="FallbackSignInButton"
                             Margin="0,20,0,0"
@@ -239,14 +288,14 @@
                             HorizontalAlignment="Stretch"
                             Click="SignIn_Click">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <ui:SymbolIcon Symbol="PersonAdd24" FontSize="16" Margin="0,0,8,0" Foreground="#FF031015" />
+                            <ui:SymbolIcon Symbol="PersonAdd24" FontSize="16" Margin="0,0,8,0" Foreground="#FF140526" />
                             <TextBlock Text="{resources:Loc Ui_Wrapped_SignIn}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <TextBlock Margin="0,18,0,8"
                                FontSize="11.5"
                                FontWeight="SemiBold"
-                               Foreground="#FF6AC6D8"
+                               Foreground="#FFA788D1"
                                Text="OR LOOK UP A PUBLIC ROBLOX PROFILE" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -257,10 +306,10 @@
                                  Height="38"
                                  Padding="12,0"
                                  VerticalContentAlignment="Center"
-                                 Background="#FF041016"
-                                 Foreground="#FFE8FCFF"
-                                 CaretBrush="#FF32E2FF"
-                                 BorderBrush="#6632E2FF"
+                                 Background="#FF0D051B"
+                                 Foreground="#FFF7F0FF"
+                                 CaretBrush="#FFC074FF"
+                                 BorderBrush="#66B56AFF"
                                  BorderThickness="1"
                                  FontSize="13.5"
                                  KeyDown="LookupBox_KeyDown" />
@@ -274,7 +323,7 @@
                     <TextBlock x:Name="FallbackHint"
                                Margin="0,8,0,0"
                                FontSize="12"
-                               Foreground="#FF6AC6D8"
+                               Foreground="#FFA788D1"
                                Text="{resources:Loc Ui_Wrapped_LookupPlaceholder}" />
                 </StackPanel>
             </Border>
@@ -303,9 +352,9 @@
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Image Width="26" Height="26" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
-                <TextBlock Margin="10,0,0,0" Text="VOIDSTRAP WRAPPED" FontSize="12.5" FontWeight="Bold" Foreground="#FF9BE9FA" VerticalAlignment="Center" />
-                <Border Margin="8,0,0,0" Padding="6,2" Background="#FF32E2FF" CornerRadius="2" VerticalAlignment="Center">
-                    <TextBlock x:Name="TopBarYearText" FontSize="11" FontWeight="Bold" Foreground="#FF031015" />
+                <TextBlock Margin="10,0,0,0" Text="VOIDSTRAP WRAPPED" FontSize="12.5" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
+                <Border Margin="8,0,0,0" Padding="6,2" Background="#FFC074FF" CornerRadius="2" VerticalAlignment="Center">
+                    <TextBlock x:Name="TopBarYearText" FontSize="11" FontWeight="Bold" Foreground="#FF140526" />
                 </Border>
                 <Button x:Name="ActiveUserPill"
                         Margin="10,0,0,0"
@@ -322,8 +371,8 @@
                 <Border x:Name="QuickLookupBar"
                         Margin="0,0,8,0"
                         Padding="6,4"
-                        Background="#E6051319"
-                        BorderBrush="#6632E2FF"
+                        Background="#E6100620"
+                        BorderBrush="#66B56AFF"
                         BorderThickness="1"
                         CornerRadius="2"
                         Visibility="Collapsed">
@@ -333,10 +382,10 @@
                                  Height="30"
                                  Padding="8,0"
                                  VerticalContentAlignment="Center"
-                                 Background="#FF041016"
-                                 Foreground="#FFE8FCFF"
-                                 CaretBrush="#FF32E2FF"
-                                 BorderBrush="#4032E2FF"
+                                 Background="#FF0D051B"
+                                 Foreground="#FFF7F0FF"
+                                 CaretBrush="#FFC074FF"
+                                 BorderBrush="#40B56AFF"
                                  BorderThickness="1"
                                  FontSize="12.5"
                                  KeyDown="QuickLookupBox_KeyDown" />
