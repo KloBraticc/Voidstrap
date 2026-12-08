@@ -90,6 +90,17 @@ public partial class Wrapped2026Window : Window
         public double HoverScale { get; set; }
     }
 
+    private sealed class HackerStreamState
+    {
+        public required TextBlock Element { get; init; }
+        public required char[] Glyphs { get; init; }
+        public required double X { get; init; }
+        public required double Speed { get; init; }
+        public required double StreamHeight { get; init; }
+        public double Y { get; set; }
+        public double MutateAccum { get; set; }
+    }
+
     private readonly Window? _ownerWindow;
     private readonly List<SlideEntry> _slides = new();
     private readonly List<Storyboard> _ambientStoryboards = new();
@@ -98,6 +109,8 @@ public partial class Wrapped2026Window : Window
     private readonly List<RingNodeState> _ringNodes = new();
     private readonly List<SquadOrbState> _squadOrbs = new();
     private readonly List<StarState> _stars = new();
+    private readonly List<HackerStreamState> _hackerStreams = new();
+    private readonly Random _hackerRng = new(App.WrappedYear + 101);
     private readonly DispatcherTimer _countTimer;
     private readonly DispatcherTimer _ringNodeTimer;
     private readonly DispatcherTimer _squadOrbitTimer;
@@ -121,6 +134,7 @@ public partial class Wrapped2026Window : Window
     private long _countStartTicks;
     private long _ringAnimStartTicks;
     private long _lastStarTick;
+    private long _lastHackerTick;
     private long _lastPointerMoveTick;
     private long _squadOrbitStartTicks;
     private bool _closingAnimated;
@@ -165,7 +179,9 @@ public partial class Wrapped2026Window : Window
         LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
 
         ApplyInitialMonitorBounds(ownerWindow);
+        BuildCyberGridBackground();
         BuildHalftoneBackground();
+        BuildHackerStreams();
         BuildDotRing();
         BuildStarField();
 
@@ -333,6 +349,7 @@ public partial class Wrapped2026Window : Window
         _squadOrbitTimer.Tick -= OnSquadOrbitTimerTick;
         _nextDelayTimer.Tick -= OnNextDelayTimerTick;
         _grabbedStar = null;
+        _hackerStreams.Clear();
         _stars.Clear();
         _ringNodes.Clear();
         ClearStoryboards(_slideStoryboards);
@@ -348,8 +365,103 @@ public partial class Wrapped2026Window : Window
         }
 
         SlideHost.Content = null;
+        HackerBgCanvas.Children.Clear();
         StarFieldCanvas.Children.Clear();
         DotRingCanvas.Children.Clear();
+    }
+
+    private void BuildCyberGridBackground()
+    {
+        DrawingGroup group = new();
+        Pen linePen = new(CreateFrozenBrush(Color.FromArgb(0x1E, 0xA8, 0x55, 0xF7)), 1.0);
+        linePen.Freeze();
+        group.Children.Add(new GeometryDrawing(null, linePen, new LineGeometry(new Point(0, 0), new Point(44, 0))));
+        group.Children.Add(new GeometryDrawing(null, linePen, new LineGeometry(new Point(0, 0), new Point(0, 44))));
+        group.Children.Add(new GeometryDrawing(
+            CreateFrozenBrush(Color.FromArgb(0x4A, 0xD8, 0xA8, 0xFF)),
+            null,
+            new RectangleGeometry(new Rect(0, 0, 2.2, 2.2))
+        ));
+        DrawingBrush brush = new(group)
+        {
+            Viewport = new Rect(0, 0, 44, 44),
+            ViewportUnits = BrushMappingMode.Absolute,
+            TileMode = TileMode.Tile,
+        };
+        brush.Freeze();
+        CyberGridOverlay.Fill = brush;
+    }
+
+    private void BuildHackerStreams()
+    {
+        _hackerStreams.Clear();
+        HackerBgCanvas.Children.Clear();
+
+        const string glyphPool = "01ABCDEF79XV#$%*+<>:=";
+        double width = !double.IsNaN(Width) && Width > 0 ? Width : 1440.0;
+        double height = !double.IsNaN(Height) && Height > 0 ? Height : 900.0;
+
+        LinearGradientBrush streamBrush = new()
+        {
+            StartPoint = new Point(0.5, 0),
+            EndPoint = new Point(0.5, 1),
+        };
+        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x7E, 0x22, 0xCE), 0));
+        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0x52, 0xA8, 0x55, 0xF7), 0.55));
+        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0xAD, 0xC0, 0x74, 0xFF), 0.88));
+        streamBrush.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xF7, 0xF0, 0xFF), 1));
+        streamBrush.Freeze();
+
+        System.Windows.Media.FontFamily mono = new("Consolas, Cascadia Mono, Courier New");
+
+        const int columns = 34;
+        double stepX = width / columns;
+        for (int i = 0; i < columns; i++)
+        {
+            int glyphCount = 12 + (i % 7) * 2;
+            char[] glyphs = new char[glyphCount];
+            for (int g = 0; g < glyphCount; g++)
+                glyphs[g] = glyphPool[_hackerRng.Next(glyphPool.Length)];
+
+            double fontSize = 11.0 + (i % 3) * 1.5;
+            double lineHeight = fontSize + 3.0;
+            double streamHeight = glyphCount * lineHeight;
+            double x = i * stepX + (_hackerRng.NextDouble() - 0.5) * (stepX * 0.45);
+            double y = _hackerRng.NextDouble() * (height + streamHeight) - streamHeight;
+            double speed = 52.0 + _hackerRng.NextDouble() * 88.0;
+
+            TextBlock tb = new()
+            {
+                Text = FormatHackerColumn(glyphs),
+                FontFamily = mono,
+                FontSize = fontSize,
+                LineHeight = lineHeight,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = streamBrush,
+                Opacity = 0.20 + (i % 4) * 0.08,
+                IsHitTestVisible = false,
+            };
+
+            Canvas.SetLeft(tb, x);
+            Canvas.SetTop(tb, y);
+            HackerBgCanvas.Children.Add(tb);
+
+            _hackerStreams.Add(new HackerStreamState
+            {
+                Element = tb,
+                Glyphs = glyphs,
+                X = x,
+                Y = y,
+                Speed = speed,
+                StreamHeight = streamHeight,
+                MutateAccum = _hackerRng.NextDouble() * 0.16,
+            });
+        }
+    }
+
+    private static string FormatHackerColumn(char[] glyphs)
+    {
+        return string.Join('\n', glyphs);
     }
 
     private void BuildHalftoneBackground()
@@ -538,7 +650,10 @@ public partial class Wrapped2026Window : Window
         long now = Environment.TickCount64;
         _ringAnimStartTicks = now;
         _lastStarTick = now;
+        _lastHackerTick = now;
         _ringNodeTimer.Start();
+
+        double scanEndY = (!double.IsNaN(Height) && Height > 0 ? Height : 960.0) + 140.0;
 
         StartInfiniteMotion(DotRingRotate, RotateTransform.AngleProperty, 0, 360, 56, autoReverse: false);
         StartInfiniteMotion(DotRingScale, ScaleTransform.ScaleXProperty, 0.985, 1.022, 3.8);
@@ -552,6 +667,9 @@ public partial class Wrapped2026Window : Window
         StartInfiniteMotion(BgOrbBTranslate, TranslateTransform.YProperty, 140, -150, 11.5);
         StartInfiniteMotion(HalftoneShift, TranslateTransform.XProperty, -10, 10, 16);
         StartInfiniteMotion(HalftoneShift, TranslateTransform.YProperty, -8, 8, 19);
+        StartInfiniteMotion(CyberGridShift, TranslateTransform.XProperty, 0, 44, 6.5, autoReverse: false);
+        StartInfiniteMotion(CyberGridShift, TranslateTransform.YProperty, 0, 44, 6.5, autoReverse: false);
+        StartInfiniteMotion(CyberScanTranslate, TranslateTransform.YProperty, -140, scanEndY, 7.2, autoReverse: false);
     }
 
     private void OnViewportMouseMove(object sender, MouseEventArgs e)
@@ -671,6 +789,7 @@ public partial class Wrapped2026Window : Window
 
         long now = Environment.TickCount64;
         double elapsed = (now - _ringAnimStartTicks) * 0.001;
+        UpdateHackerStreams(now);
         UpdateStarField(now, elapsed);
 
         if (_ringNodes.Count == 0)
@@ -720,6 +839,37 @@ public partial class Wrapped2026Window : Window
             node.Element.Fill = node.HoverAmount > 0.18
                 ? TextPrimaryBrush
                 : (node.Major ? RingNodeBrightBrush : RingNodeDimBrush);
+        }
+    }
+
+    private void UpdateHackerStreams(long now)
+    {
+        if (_hackerStreams.Count == 0)
+            return;
+
+        const string glyphPool = "01ABCDEF79XV#$%*+<>:=";
+        double dt = Math.Clamp((now - _lastHackerTick) * 0.001, 0.001, 0.05);
+        _lastHackerTick = now;
+
+        double height = HackerBgCanvas.ActualHeight > 0 ? HackerBgCanvas.ActualHeight : 900.0;
+
+        for (int i = 0; i < _hackerStreams.Count; i++)
+        {
+            HackerStreamState stream = _hackerStreams[i];
+            stream.Y += stream.Speed * dt;
+            if (stream.Y > height + 24.0)
+                stream.Y = -stream.StreamHeight - 16.0;
+
+            Canvas.SetTop(stream.Element, stream.Y);
+
+            stream.MutateAccum += dt;
+            if (stream.MutateAccum >= 0.14)
+            {
+                stream.MutateAccum = 0;
+                int idx = _hackerRng.Next(stream.Glyphs.Length);
+                stream.Glyphs[idx] = glyphPool[_hackerRng.Next(glyphPool.Length)];
+                stream.Element.Text = FormatHackerColumn(stream.Glyphs);
+            }
         }
     }
 

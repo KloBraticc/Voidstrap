@@ -8,7 +8,7 @@
         AllowsTransparency="False"
         ShowInTaskbar="False"
         WindowStartupLocation="Manual"
-        Background="#FF05020B"
+        Background="#FF040108"
         Foreground="#FFF7F0FF"
         Focusable="True"
         UseLayoutRounding="True"
@@ -126,7 +126,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid x:Name="RootViewport" Background="#FF05020B" Opacity="0" ClipToBounds="True">
+    <Grid x:Name="RootViewport" Background="#FF040108" Opacity="0" ClipToBounds="True">
         <Grid IsHitTestVisible="False">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -137,11 +137,11 @@
                             <TranslateTransform x:Name="BgSweepShift" X="0" Y="0" />
                         </TransformGroup>
                     </Brush.RelativeTransform>
-                    <GradientStop Color="#FF05020C" Offset="0" />
-                    <GradientStop Color="#FF14062A" Offset="0.32" />
-                    <GradientStop Color="#FF230A47" Offset="0.54" />
-                    <GradientStop Color="#FF120526" Offset="0.78" />
-                    <GradientStop Color="#FF05020B" Offset="1" />
+                    <GradientStop Color="#FF040108" Offset="0" />
+                    <GradientStop Color="#FF0D031D" Offset="0.32" />
+                    <GradientStop Color="#FF190638" Offset="0.54" />
+                    <GradientStop Color="#FF0B0318" Offset="0.78" />
+                    <GradientStop Color="#FF040108" Offset="1" />
                 </LinearGradientBrush>
             </Grid.Background>
         </Grid>
@@ -156,9 +156,9 @@
             </Ellipse.RenderTransform>
             <Ellipse.Fill>
                 <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                    <GradientStop Color="#369333EA" Offset="0" />
-                    <GradientStop Color="#186B21A8" Offset="0.48" />
-                    <GradientStop Color="#0005020B" Offset="1" />
+                    <GradientStop Color="#2E9333EA" Offset="0" />
+                    <GradientStop Color="#146B21A8" Offset="0.48" />
+                    <GradientStop Color="#00040108" Offset="1" />
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
@@ -173,12 +173,45 @@
             </Ellipse.RenderTransform>
             <Ellipse.Fill>
                 <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                    <GradientStop Color="#307C3AED" Offset="0" />
-                    <GradientStop Color="#144C1D95" Offset="0.52" />
-                    <GradientStop Color="#0005020B" Offset="1" />
+                    <GradientStop Color="#287C3AED" Offset="0" />
+                    <GradientStop Color="#104C1D95" Offset="0.52" />
+                    <GradientStop Color="#00040108" Offset="1" />
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
+
+        <Rectangle x:Name="CyberGridOverlay" IsHitTestVisible="False" Margin="-48">
+            <Rectangle.RenderTransform>
+                <TranslateTransform x:Name="CyberGridShift" X="0" Y="0" />
+            </Rectangle.RenderTransform>
+            <Rectangle.OpacityMask>
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.85" RadiusY="0.85">
+                    <GradientStop Color="#D0FFFFFF" Offset="0" />
+                    <GradientStop Color="#88FFFFFF" Offset="0.6" />
+                    <GradientStop Color="#20FFFFFF" Offset="1" />
+                </RadialGradientBrush>
+            </Rectangle.OpacityMask>
+        </Rectangle>
+
+        <Canvas x:Name="HackerBgCanvas" IsHitTestVisible="False" />
+
+        <Rectangle x:Name="CyberScanBeam"
+                   Height="130"
+                   VerticalAlignment="Top"
+                   IsHitTestVisible="False">
+            <Rectangle.RenderTransform>
+                <TranslateTransform x:Name="CyberScanTranslate" Y="-140" />
+            </Rectangle.RenderTransform>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#00A855F7" Offset="0" />
+                    <GradientStop Color="#16C074FF" Offset="0.45" />
+                    <GradientStop Color="#26E3CCFF" Offset="0.5" />
+                    <GradientStop Color="#16C074FF" Offset="0.55" />
+                    <GradientStop Color="#00A855F7" Offset="1" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
 
         <Rectangle x:Name="HalftoneOverlay" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
             <Rectangle.RenderTransform>
