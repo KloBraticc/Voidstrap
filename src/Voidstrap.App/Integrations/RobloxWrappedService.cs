@@ -875,15 +875,7 @@ internal static class RobloxWrappedService
             parts.Add(byCreator);
 
         string primary;
-        if (c.Sessions2026 > 0)
-        {
-            primary = $"{c.Sessions2026:N0} {(c.Sessions2026 == 1 ? "play" : "plays")}";
-            if (c.Hours2026 >= 0.2)
-                parts.Add($"{c.Hours2026:0.#}h played");
-            if (c.Badges2026 > 0)
-                parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");
-        }
-        else if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
+        if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
         {
             primary = $"{c.Hours2026:0.#}h";
             parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");

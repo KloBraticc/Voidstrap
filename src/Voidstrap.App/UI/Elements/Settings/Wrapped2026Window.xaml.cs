@@ -58,6 +58,7 @@ public partial class Wrapped2026Window : Window
         public required bool Major { get; init; }
         public required double Phase { get; init; }
         public double HoverAmount { get; set; }
+        public bool IsHoverLit { get; set; }
     }
 
     private sealed class SquadOrbState
@@ -68,6 +69,7 @@ public partial class Wrapped2026Window : Window
         public required double BobPhase { get; init; }
         public bool IsHovered { get; set; }
         public double HoverAmount { get; set; }
+        public bool IsHoverLit { get; set; }
     }
 
     private sealed class StarState
@@ -150,6 +152,7 @@ public partial class Wrapped2026Window : Window
     private long _lastStarTick;
     private long _lastHackerTick;
     private long _lastPointerMoveTick;
+    private long _lastMouseSampleTick;
     private long _squadOrbitStartTicks;
     private bool _closingAnimated;
     private bool _disposed;
@@ -291,17 +294,43 @@ public partial class Wrapped2026Window : Window
 
     private void OnWindowActivated(object? sender, EventArgs e)
     {
-        if (Voidstrap.Utility.Platform.IsWindows && !_closingAnimated && !_disposed)
+        if (_closingAnimated || _disposed)
+            return;
+
+        if (Voidstrap.Utility.Platform.IsWindows)
         {
             Topmost = true;
             PositionOverTaskbar();
         }
+
+        long now = Environment.TickCount64;
+        _lastStarTick = now;
+        _lastHackerTick = now;
+
+        for (int i = 0; i < _ambientStoryboards.Count; i++)
+            _ambientStoryboards[i].Resume();
+
+        if (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0)
+            _ringNodeTimer.Start();
+
+        if (_squadOrbs.Count > 0)
+            _squadOrbitTimer.Start();
     }
 
     private void OnWindowDeactivated(object? sender, EventArgs e)
     {
         if (Voidstrap.Utility.Platform.IsWindows)
             Topmost = false;
+
+        _ringPointerActive = false;
+        _starPointerActive = false;
+        ReleaseGrabbedStar();
+
+        _ringNodeTimer.Stop();
+        _squadOrbitTimer.Stop();
+
+        for (int i = 0; i < _ambientStoryboards.Count; i++)
+            _ambientStoryboards[i].Pause();
     }
 
     private void OnWindowPreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
@@ -381,6 +410,8 @@ public partial class Wrapped2026Window : Window
         }
 
         SlideHost.Content = null;
+        HalftoneOverlay.Fill = null;
+        CyberGridOverlay.Fill = null;
         CyberGridPopCanvas.Children.Clear();
         HackerBgCanvas.Children.Clear();
         StarFieldCanvas.Children.Clear();
@@ -725,11 +756,22 @@ public partial class Wrapped2026Window : Window
 
     private void OnViewportMouseMove(object sender, MouseEventArgs e)
     {
-        _ringPointerLocal = e.GetPosition(DotRingCanvas);
-        _ringPointerActive = true;
+        long now = Environment.TickCount64;
+        if (_grabbedStar == null && now - _lastMouseSampleTick < 12)
+            return;
+        _lastMouseSampleTick = now;
+
+        if (RingBackdropLayer.Opacity > 0.02)
+        {
+            _ringPointerLocal = e.GetPosition(DotRingCanvas);
+            _ringPointerActive = true;
+        }
+        else
+        {
+            _ringPointerActive = false;
+        }
 
         Point starPos = e.GetPosition(StarFieldCanvas);
-        long now = Environment.TickCount64;
         if (_starPointerActive && _lastPointerMoveTick > 0)
         {
             double dt = (now - _lastPointerMoveTick) * 0.001;
@@ -844,7 +886,7 @@ public partial class Wrapped2026Window : Window
         UpdateHackerStreams(now);
         UpdateStarField(now, elapsed);
 
-        if (_ringNodes.Count == 0)
+        if (_ringNodes.Count == 0 || RingBackdropLayer.Opacity <= 0.02)
             return;
 
         const double hoverRadius = 96.0;
@@ -888,9 +930,15 @@ public partial class Wrapped2026Window : Window
             node.Scale.ScaleX = scale;
             node.Scale.ScaleY = scale;
             node.Element.Opacity = Math.Min(1.0, idleOpacity + node.HoverAmount * 0.55);
-            node.Element.Fill = node.HoverAmount > 0.18
-                ? TextPrimaryBrush
-                : (node.Major ? RingNodeBrightBrush : RingNodeDimBrush);
+
+            bool hoverLit = node.HoverAmount > 0.18;
+            if (hoverLit != node.IsHoverLit)
+            {
+                node.IsHoverLit = hoverLit;
+                node.Element.Fill = hoverLit
+                    ? TextPrimaryBrush
+                    : (node.Major ? RingNodeBrightBrush : RingNodeDimBrush);
+            }
         }
     }
 
@@ -1271,7 +1319,15 @@ public partial class Wrapped2026Window : Window
         _slides.Add(new SlideEntry("hero", SymbolRegular.Trophy24, () => BuildHeroStatSlide(data), 0.72));
 
         if (data.TopExperiences.Count > 0)
+        {
             _slides.Add(new SlideEntry("experiences", SymbolRegular.Games24, () => BuildExperiencesSlide(data), 0.24));
+            WrappedExperience? mostPlayed = data.TopExperiences
+                .OrderByDescending(e => e.Sessions2026)
+                .ThenByDescending(e => e.Hours2026)
+                .FirstOrDefault(e => e.Sessions2026 > 0);
+            if (mostPlayed != null)
+                _slides.Add(new SlideEntry("most_played", SymbolRegular.Play24, () => BuildMostPlayedSlide(mostPlayed), 0.62));
+        }
 
         if (data.RarestBadge2026 != null)
             _slides.Add(new SlideEntry("badge", SymbolRegular.Ribbon24, () => BuildRarestBadgeSlide(data), 0.52));
@@ -1423,6 +1479,62 @@ public partial class Wrapped2026Window : Window
 
         double startX = direction * 28.0;
         double startY = direction == 0 ? 18.0 : 8.0;
+        double startScale = 0.975;
+
+        switch (entry.Key)
+        {
+            case "welcome":
+                startX = 0;
+                startY = 12.0;
+                startScale = 0.90;
+                break;
+            case "hero":
+                startX = 0;
+                startY = 42.0;
+                startScale = 0.94;
+                break;
+            case "experiences":
+                startX = direction >= 0 ? 56.0 : -56.0;
+                startY = 0;
+                startScale = 0.97;
+                break;
+            case "most_played":
+                startX = 0;
+                startY = 24.0;
+                startScale = 0.86;
+                break;
+            case "badge":
+                startX = 0;
+                startY = -36.0;
+                startScale = 0.92;
+                break;
+            case "friends_intro":
+                startX = 0;
+                startY = 16.0;
+                startScale = 0.94;
+                break;
+            case "squad":
+                startX = 0;
+                startY = 0;
+                startScale = 0.88;
+                break;
+            case "sidekick":
+                startX = -48.0;
+                startY = 18.0;
+                startScale = 0.95;
+                break;
+            case "identity":
+                startX = 0;
+                startY = 36.0;
+                startScale = 0.96;
+                break;
+            case "summary":
+                startX = 0;
+                startY = 0;
+                startScale = 1.06;
+                break;
+        }
+
         SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
         SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
         SlideTranslate.X = startX;
@@ -1432,10 +1544,10 @@ public partial class Wrapped2026Window : Window
 
         SlideScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
         SlideScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
-        SlideScale.ScaleX = 0.975;
-        SlideScale.ScaleY = 0.975;
-        SlideScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.975, 1.0, duration) { EasingFunction = ease });
-        SlideScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.975, 1.0, duration) { EasingFunction = ease });
+        SlideScale.ScaleX = startScale;
+        SlideScale.ScaleY = startScale;
+        SlideScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(startScale, 1.0, duration) { EasingFunction = ease });
+        SlideScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(startScale, 1.0, duration) { EasingFunction = ease });
 
         if (_countTargets.Count > 0)
         {
@@ -1653,10 +1765,9 @@ public partial class Wrapped2026Window : Window
             Margin = new Thickness(0, 0, 8, 0),
             VerticalAlignment = VerticalAlignment.Center,
         });
-        bool hasPlays = data.TopExperiences.Count > 0 && data.TopExperiences[0].Sessions2026 > 0;
         eyebrow.Children.Add(new TextBlock
         {
-            Text = hasPlays ? "MOST PLAYED" : "FAVORITE",
+            Text = "FAVORITE",
             FontSize = 14,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -1707,6 +1818,122 @@ public partial class Wrapped2026Window : Window
         grid.Children.Add(right);
 
         return grid;
+    }
+
+    private FrameworkElement BuildMostPlayedSlide(WrappedExperience exp)
+    {
+        StackPanel root = new()
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MaxWidth = 640,
+        };
+
+        StackPanel eyebrow = new()
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 14),
+        };
+        eyebrow.Children.Add(new SymbolIcon
+        {
+            Symbol = SymbolRegular.Play24,
+            FontSize = 15,
+            Foreground = CyanSoftBrush,
+            Margin = new Thickness(0, 0, 8, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+        });
+        eyebrow.Children.Add(new TextBlock
+        {
+            Text = $"MOST PLAYED IN {App.WrappedYear}",
+            FontSize = 14,
+            FontWeight = FontWeights.Bold,
+            Foreground = CyanSoftBrush,
+            VerticalAlignment = VerticalAlignment.Center,
+        });
+        root.Children.Add(eyebrow);
+
+        Border iconHost = new()
+        {
+            Width = 108,
+            Height = 108,
+            CornerRadius = new CornerRadius(8),
+            Background = CreateFrozenBrush(Color.FromArgb(0xFF, 0x16, 0x0A, 0x2B)),
+            BorderBrush = BorderBrightBrush,
+            BorderThickness = new Thickness(1.5),
+            ClipToBounds = true,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 16),
+        };
+        if (exp.IconUrl.Length > 0)
+        {
+            Image icon = new() { Stretch = Stretch.UniformToFill };
+            RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
+            DynamicRenderSystem.SetLazyImageSource(icon, exp.IconUrl);
+            iconHost.Child = icon;
+        }
+        else
+        {
+            iconHost.Child = new SymbolIcon
+            {
+                Symbol = SymbolRegular.Games24,
+                FontSize = 38,
+                Foreground = CyanBrush,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+        }
+        root.Children.Add(iconHost);
+
+        TextBlock countBlock = new()
+        {
+            Text = "0",
+            FontSize = 68,
+            FontWeight = FontWeights.ExtraBold,
+            Foreground = CyanBrush,
+            HorizontalAlignment = HorizontalAlignment.Center,
+        };
+        RegisterCountUp(countBlock, exp.Sessions2026, string.Empty);
+        root.Children.Add(countBlock);
+
+        root.Children.Add(new TextBlock
+        {
+            Text = exp.Sessions2026 == 1 ? "PLAY" : "PLAYS",
+            FontSize = 13,
+            FontWeight = FontWeights.Bold,
+            Foreground = CyanMutedBrush,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 14),
+        });
+
+        root.Children.Add(new TextBlock
+        {
+            Text = exp.Name,
+            FontSize = 26,
+            FontWeight = FontWeights.Bold,
+            Foreground = TextPrimaryBrush,
+            TextAlignment = TextAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            HorizontalAlignment = HorizontalAlignment.Center,
+        });
+
+        string sub = exp.CreatorName.Length > 0 ? $"by {exp.CreatorName}" : string.Empty;
+        if (exp.Hours2026 >= 0.2)
+            sub = sub.Length > 0 ? $"{sub} · {exp.Hours2026:0.#}h played" : $"{exp.Hours2026:0.#}h played";
+        if (sub.Length > 0)
+        {
+            root.Children.Add(new TextBlock
+            {
+                Text = sub,
+                FontSize = 15,
+                Foreground = CyanSoftBrush,
+                TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 6, 0, 0),
+            });
+        }
+
+        return root;
     }
 
     private Border BuildExperienceCard(WrappedExperience exp, int rank)
