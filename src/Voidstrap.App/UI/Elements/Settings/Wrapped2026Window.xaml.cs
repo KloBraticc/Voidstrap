@@ -137,6 +137,7 @@ public partial class Wrapped2026Window : Window
     private CancellationTokenSource? _loadCts;
     private RobloxWrappedData? _data;
     private Button? _summaryReplayButton;
+    private Button? _summaryShareButton;
     private Button? _summaryDoneButton;
     private StarState? _grabbedStar;
     private Point _ringPointerLocal;
@@ -1379,6 +1380,11 @@ public partial class Wrapped2026Window : Window
         {
             _summaryReplayButton.Click -= Replay_Click;
             _summaryReplayButton = null;
+        }
+        if (_summaryShareButton != null)
+        {
+            _summaryShareButton.Click -= Share_Click;
+            _summaryShareButton = null;
         }
         if (_summaryDoneButton != null)
         {
@@ -2793,6 +2799,32 @@ public partial class Wrapped2026Window : Window
         _summaryReplayButton = replayBtn;
         footer.Children.Add(replayBtn);
 
+        if (data.UserId > 0)
+        {
+            Button shareBtn = new()
+            {
+                Style = (Style)FindResource("WrappedSecondaryButtonStyle"),
+                Margin = new Thickness(0, 0, 10, 0),
+            };
+            StackPanel shareContent = new() { Orientation = Orientation.Horizontal };
+            shareContent.Children.Add(new SymbolIcon
+            {
+                Symbol = SymbolRegular.Share24,
+                FontSize = 15,
+                Margin = new Thickness(0, 0, 8, 0),
+                Foreground = TextPrimaryBrush,
+            });
+            shareContent.Children.Add(new TextBlock
+            {
+                Text = "Share",
+                VerticalAlignment = VerticalAlignment.Center,
+            });
+            shareBtn.Content = shareContent;
+            shareBtn.Click += Share_Click;
+            _summaryShareButton = shareBtn;
+            footer.Children.Add(shareBtn);
+        }
+
         Button doneBtn = new()
         {
             Style = (Style)FindResource("WrappedActionButtonStyle"),
@@ -2805,6 +2837,15 @@ public partial class Wrapped2026Window : Window
         stack.Children.Add(footer);
         card.Child = stack;
         return card;
+    }
+
+    private void Share_Click(object sender, RoutedEventArgs e)
+    {
+        if (_data == null || _data.UserId <= 0)
+            return;
+
+        string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}";
+        Utilities.OpenWebLink(url);
     }
 
     private static Border BuildSummaryTile(string label, string value, string detail, Thickness margin)
