@@ -9,7 +9,7 @@
            xmlns:platform="clr-namespace:Voidstrap.UI"
            xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
            Title="FastFlagEditorPage"
-           Loaded="Page_Loaded" Unloaded="Page_Unloaded" AllowDrop="True" PreviewDragOver="Page_PreviewDragOver" PreviewDrop="Page_PreviewDrop">
+           Loaded="Page_Loaded" Unloaded="Page_Unloaded" PreviewKeyDown="Page_PreviewKeyDown" AllowDrop="True" PreviewDragOver="Page_PreviewDragOver" PreviewDrop="Page_PreviewDrop">
 
   <FrameworkElement.Resources>
     <ResourceDictionary>

@@ -246,6 +246,7 @@ public partial class FastFlagEditorPage : UiPage
     private async void Page_Loaded(object sender, RoutedEventArgs e)
     {
         Voidstrap.UI.Elements.Editor.EditorAppearance.Apply(DataGrid, App.Settings.Prop.FastFlagEditorAppearance);
+        _lastState ??= SnapshotProp();
         if (!_searchTimerAttached)
         {
             _searchDebounce.Tick += SearchDebounce_Tick;
@@ -604,6 +605,65 @@ public partial class FastFlagEditorPage : UiPage
         return snapshot;
     }
 
+    private const int MaxUndoStates = 100;
+
+    private readonly List<Dictionary<string, string>> _undoStates = new();
+
+    private readonly List<Dictionary<string, string>> _redoStates = new();
+
+    private Dictionary<string, string>? _lastState;
+
+    private void TrackUndoState()
+    {
+        Dictionary<string, string> current = SnapshotProp();
+        if (_lastState != null && !SameState(_lastState, current))
+        {
+            _undoStates.Add(_lastState);
+            if (_undoStates.Count > MaxUndoStates)
+                _undoStates.RemoveAt(0);
+            _redoStates.Clear();
+        }
+        _lastState = current;
+    }
+
+    private static bool SameState(Dictionary<string, string> a, Dictionary<string, string> b) =>
+        a.Count == b.Count && a.All(pair => b.TryGetValue(pair.Key, out string? value) && value == pair.Value);
+
+    private void StepUndo(List<Dictionary<string, string>> from, List<Dictionary<string, string>> to)
+    {
+        DataGrid.CommitEdit(DataGridEditingUnit.Cell, true);
+        DataGrid.CommitEdit(DataGridEditingUnit.Row, true);
+        TrackUndoState();
+        if (from.Count == 0)
+            return;
+        Dictionary<string, string> target = from[^1];
+        from.RemoveAt(from.Count - 1);
+        to.Add(SnapshotProp());
+        try
+        {
+            RestoreSnapshot(target);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("FastFlagEditor::StepUndo", ex);
+        }
+        _lastState = SnapshotProp();
+        ReloadList();
+    }
+
+    private void Page_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.Control || e.Key is not (Key.Z or Key.Y))
+            return;
+        if (Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase)
+            return;
+        if (e.Key == Key.Z)
+            StepUndo(_undoStates, _redoStates);
+        else
+            StepUndo(_redoStates, _undoStates);
+        e.Handled = true;
+    }
+
     private void RecordHistory(
         FlagHistoryAction action,
         string flagName,
@@ -646,6 +706,7 @@ public partial class FastFlagEditorPage : UiPage
             _flagHistory.RemoveAt(_flagHistory.Count - 1);
         }
         UpdateHistoryCount();
+        TrackUndoState();
     }
 
     private void UpdateHistoryCount()
