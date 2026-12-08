@@ -143,6 +143,14 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static string CacheKey(FastFlagPreviewFrame frame, bool signedIn) => frame.Key + (signedIn ? "-a" : "-g");
 
+        private static readonly Dictionary<string, SemaphoreSlim> FrameGates = new();
+
+        private static SemaphoreSlim FrameGateFor(string key)
+        {
+            lock (FrameGates)
+                return FrameGates.TryGetValue(key, out SemaphoreSlim? gate) ? gate : FrameGates[key] = new SemaphoreSlim(1, 1);
+        }
+
         public static async Task<BitmapSource> RenderAsync(FastFlagPreviewFrame frame, IProgress<FastFlagPreviewProgress>? progress, CancellationToken token)
         {
             const string LOG_IDENT = "RustudioRenderer::RenderAsync";
@@ -150,36 +158,47 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 return cached;
             if (!IsSupported || _failures >= MaxFailures)
                 throw new InvalidOperationException("The preview renderer is unavailable");
+            string key = CacheKey(frame, RobloxCookie.Exists);
+            SemaphoreSlim frameGate = FrameGateFor(key);
+            await frameGate.WaitAsync(token);
             try
             {
-                await EnsureInstalledAsync(progress, token);
-                progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Rendering, null));
-                await RenderGate.WaitAsync(token);
+                if (TryGetCached(frame) is BitmapSource ready)
+                    return ready;
                 try
                 {
-                    if (TryGetCached(frame) is BitmapSource ready)
-                        return ready;
-                    string? cookie = RobloxCookie.Get();
-                    string key = CacheKey(frame, !string.IsNullOrEmpty(cookie));
-                    string path = Path.Combine(FramesDir, PlaceHash + "-r3-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
-                    if (!File.Exists(path))
-                        await RenderFileAsync(frame, path, cookie, token);
-                    BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
-                    lock (Frames)
-                        Frames[key] = image;
-                    _failures = 0;
-                    return image;
+                    await EnsureInstalledAsync(progress, token);
+                    progress?.Report(new FastFlagPreviewProgress(FastFlagPreviewStage.Rendering, null));
+                    await RenderGate.WaitAsync(token);
+                    try
+                    {
+                        if (TryGetCached(frame) is BitmapSource rendered)
+                            return rendered;
+                        string? cookie = RobloxCookie.Get();
+                        string path = Path.Combine(FramesDir, PlaceHash + "-r3-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
+                        if (!File.Exists(path))
+                            await RenderFileAsync(frame, path, cookie, token);
+                        BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
+                        lock (Frames)
+                            Frames[key] = image;
+                        _failures = 0;
+                        return image;
+                    }
+                    finally
+                    {
+                        RenderGate.Release();
+                    }
                 }
-                finally
+                catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    RenderGate.Release();
+                    _failures++;
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                    throw;
                 }
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            finally
             {
-                _failures++;
-                App.Logger.WriteException(LOG_IDENT, ex);
-                throw;
+                frameGate.Release();
             }
         }
 
@@ -230,6 +249,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             string temp = path + ".tmp.png";
             string logFile = path + ".log";
             string cookieFile = Path.Combine(RootDir, "session-" + Guid.NewGuid().ToString("N"));
+            TryDelete(temp);
             try
             {
                 Dictionary<string, string> env = new()
@@ -264,8 +284,10 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 if (!string.IsNullOrEmpty(cookie))
                     args = args[..^1].Concat(new[] { "--shot-after", File.Exists(AssetsMarkerPath) ? "3" : "10", PlacePath }).ToArray();
                 int exit = await RunAsync(args, env, RenderTimeoutMs, token);
-                if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
+                if (exit != 0)
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
+                if (!File.Exists(temp) || new FileInfo(temp).Length == 0)
+                    throw new InvalidOperationException("The preview renderer did not write a screenshot, exit code " + exit);
                 if (!string.IsNullOrEmpty(cookie) && !File.Exists(AssetsMarkerPath))
                     File.WriteAllText(AssetsMarkerPath, Version);
                 if (frame.GraySky || frame.AliasScale < 100)
