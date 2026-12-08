@@ -184,7 +184,6 @@
           </ComboBox>
         </controls:OptionControl>
         <controls:OptionControl Description="{resources:Loc Ui_FastFlags_AdjustTheQualityOfTexturesHigher}" Header="{resources:Loc Menu_FastFlags_Presets_TextureQuality_Title}">
-          <controls:OptionControl.HeaderExtra><controls:FastFlagPreviewButton Aspect="TextureQuality" /></controls:OptionControl.HeaderExtra>
           <ComboBox Width="200" Margin="5,0,0,0" Padding="10,5,10,5" ItemsSource="{Binding TextureQualities.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedTextureQuality, Mode=TwoWay}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
