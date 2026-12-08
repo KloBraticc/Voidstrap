@@ -11472,4 +11472,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>העבר את העכבר לתצוגה מקדימה של הגדרה זו</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>מסך מלא</value>
+  </data>
 </root>

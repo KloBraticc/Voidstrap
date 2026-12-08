@@ -11472,4 +11472,7 @@ A kunna RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Tsaya don samfoti wannan saitin</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Cikakken kariya</value>
+  </data>
 </root>

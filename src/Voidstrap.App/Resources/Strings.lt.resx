@@ -11782,4 +11782,7 @@ Pavyzdys:
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Užveskite pelės žymeklį, kad peržiūrėtumėte šį nustatymą</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Visas ekranas</value>
+  </data>
 </root>

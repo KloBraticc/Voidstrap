@@ -11473,4 +11473,7 @@ Bulela RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Tsamaisa ka maoto ho bona peakanyo ena</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Skrine se felletseng</value>
+  </data>
 </root>

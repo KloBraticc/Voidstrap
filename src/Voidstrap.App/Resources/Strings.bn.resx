@@ -11471,4 +11471,7 @@ RiShade চালু করবেন?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>এই সেটিং পূর্বরূপ দেখতে হোভার করুন</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ফুলস্ক্রিন</value>
+  </data>
 </root>

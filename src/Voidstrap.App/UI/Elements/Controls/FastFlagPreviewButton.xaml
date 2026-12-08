@@ -5,13 +5,14 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:resources="clr-namespace:Voidstrap.Resources"
     xmlns:util="clr-namespace:Voidstrap.Utility"
-    VerticalAlignment="Center" Loaded="OnLoaded">
-  <Border x:Name="PreviewButton" Margin="6,0,0,0" Padding="2" Background="Transparent" Focusable="False" Cursor="Arrow" AutomationProperties.Name="{resources:Loc Ui_FastFlags_Preview_Button}"
-          ToolTipService.Placement="Mouse" ToolTipService.HorizontalOffset="18" ToolTipService.VerticalOffset="18"
-          ToolTipService.InitialShowDelay="80" ToolTipService.BetweenShowDelay="0" ToolTipService.ShowDuration="2147483647">
-    <ui:SymbolIcon Symbol="Eye24" FontSize="16" Foreground="{DynamicResource AccentColorSecondaryBrush}" />
-    <Border.ToolTip>
-      <ToolTip x:Name="PreviewTip" Padding="8" MaxWidth="10000" MaxHeight="10000" Opened="OnTipOpened" Closed="OnTipClosed">
+    VerticalAlignment="Center" Loaded="OnLoaded" Unloaded="OnUnloaded">
+  <Grid>
+    <Border x:Name="PreviewButton" Margin="6,0,0,0" Padding="2" Background="Transparent" Focusable="False" Cursor="Arrow" AutomationProperties.Name="{resources:Loc Ui_FastFlags_Preview_Button}" MouseEnter="OnEyeEnter" MouseLeave="OnPointerLeave">
+      <ui:SymbolIcon Symbol="Eye24" FontSize="16" Foreground="{DynamicResource AccentColorSecondaryBrush}" />
+    </Border>
+    <Popup x:Name="PreviewPopup" PlacementTarget="{Binding ElementName=PreviewButton}" Placement="Mouse" HorizontalOffset="18" VerticalOffset="18" AllowsTransparency="True" StaysOpen="True" Opened="OnTipOpened" Closed="OnTipClosed">
+      <Border x:Name="PopupCard" Padding="8" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" MouseLeave="OnPointerLeave">
+        <StackPanel>
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -36,7 +37,9 @@
             </StackPanel>
           </Border>
         </Grid>
-      </ToolTip>
-    </Border.ToolTip>
-  </Border>
+        <ui:Button Margin="0,8,0,0" HorizontalAlignment="Stretch" Icon="FullScreenMaximize24" Content="{resources:Loc Ui_FastFlags_Preview_Fullscreen}" Click="OnFullscreenClick" />
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
 </UserControl>

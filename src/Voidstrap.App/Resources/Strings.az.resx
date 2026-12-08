@@ -11473,4 +11473,7 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Bu ayarı önizləmək üçün üzərinə sürüşdürün</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
 </root>

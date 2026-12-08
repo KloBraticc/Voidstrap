@@ -11471,4 +11471,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>האָווער צו פאָרויסיקע ווייַזונג דעם באַשטעטיקן</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>פולסקרעען</value>
+  </data>
 </root>

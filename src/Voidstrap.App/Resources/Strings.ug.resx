@@ -11471,4 +11471,7 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>بۇ تەڭشەكنى ئالدىن كۆرۈڭ</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>تولۇق ئېكران</value>
+  </data>
 </root>

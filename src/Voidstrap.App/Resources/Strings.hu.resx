@@ -11782,4 +11782,7 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Mutasson rá az egérrel a beállítás előnézetének megtekintéséhez</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Teljes képernyő</value>
+  </data>
 </root>

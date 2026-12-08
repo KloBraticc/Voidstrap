@@ -11781,4 +11781,7 @@
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>قم بالتمرير لمعاينة هذا الإعداد</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ملء الشاشة</value>
+  </data>
 </root>

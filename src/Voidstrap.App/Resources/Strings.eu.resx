@@ -11471,4 +11471,7 @@ RiShade gaitu?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Ezarpen honen aurrebista ikusteko</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Pantaila osoa</value>
+  </data>
 </root>

@@ -22,7 +22,9 @@ public sealed record FastFlagPreviewFrame(int Quality, string Detail, string Gra
 {
     public static FastFlagPreviewFrame Default { get; } = new(21, "high", "full", false);
 
-    public string Key => Quality + "-" + Detail + "-" + Grass + (GraySky ? "-gray" : "");
+    public bool Large { get; init; }
+
+    public string Key => Quality + "-" + Detail + "-" + Grass + (GraySky ? "-gray" : "") + (Large ? "-hd" : "");
 
     public static FastFlagPreviewFrame Current(FastFlagPreviewAspect aspect) => aspect switch
     {

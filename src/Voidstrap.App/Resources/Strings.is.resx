@@ -11472,4 +11472,7 @@ Virkja RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Færðu músina til að forskoða þessa stillingu</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Fullskjár</value>
+  </data>
 </root>

@@ -11472,4 +11472,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Chegharịa ka ịhụchalụ ntọala a</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Ihuenyo zuru oke</value>
+  </data>
 </root>

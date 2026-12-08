@@ -11472,4 +11472,7 @@ Uptime: {1}
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>გადაიტანეთ მაუსი ამ პარამეტრის წინასწარ სანახავად</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>სრული ეკრანი</value>
+  </data>
 </root>

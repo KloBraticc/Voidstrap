@@ -11471,4 +11471,7 @@ Galluogi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hofran i gael rhagolwg o'r gosodiad hwn</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Sgrin lawn</value>
+  </data>
 </root>

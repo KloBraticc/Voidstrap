@@ -11472,4 +11472,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ਇਸ ਸੈਟਿੰਗ ਦੀ ਝਲਕ ਦੇਖਣ ਲਈ ਹੋਵਰ ਕਰੋ</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ਪੂਰਾ ਸਕਰੀਨ</value>
+  </data>
 </root>

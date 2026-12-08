@@ -11474,4 +11474,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Энэ тохиргоог урьдчилан харахын тулд хулганыг нээнэ үү</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Бүтэн дэлгэц</value>
+  </data>
 </root>

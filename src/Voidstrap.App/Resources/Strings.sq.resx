@@ -11472,4 +11472,7 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Zhvendos për të parë paraprakisht këtë cilësim</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Ekrani i plotë</value>
+  </data>
 </root>

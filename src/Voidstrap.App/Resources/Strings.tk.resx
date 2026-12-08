@@ -11471,4 +11471,7 @@ RiShade açylsynmy?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Bu sazlamany öňünden görmek üçin basyň</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Doly ekran</value>
+  </data>
 </root>

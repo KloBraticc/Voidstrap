@@ -11473,4 +11473,7 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Барои пешнамоиши ин танзимот нишонро пахш кунед</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Тамомсафҳа</value>
+  </data>
 </root>

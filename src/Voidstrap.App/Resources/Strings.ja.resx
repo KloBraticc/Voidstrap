@@ -11782,4 +11782,7 @@ RiShade を有効にしますか?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>カーソルを合わせるとこの設定をプレビューできます</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>全画面表示</value>
+  </data>
 </root>

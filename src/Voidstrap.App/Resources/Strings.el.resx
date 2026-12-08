@@ -11471,4 +11471,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Τοποθετήστε το δείκτη του ποντικιού για προεπισκόπηση αυτής της ρύθμισης</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Πλήρης οθόνη</value>
+  </data>
 </root>

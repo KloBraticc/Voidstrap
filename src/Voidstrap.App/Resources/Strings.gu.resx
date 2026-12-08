@@ -11472,4 +11472,7 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>આ સેટિંગનું પૂર્વાવલોકન કરવા માટે હોવર કરો</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>પૂર્ણસ્ક્રીન</value>
+  </data>
 </root>

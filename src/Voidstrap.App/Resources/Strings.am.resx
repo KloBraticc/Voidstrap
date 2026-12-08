@@ -11471,4 +11471,7 @@ RiShade ይንቃ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ይህን ቅንብር ለማየት ያንዣብቡ</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ሙሉ ስክሪን</value>
+  </data>
 </root>

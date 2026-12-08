@@ -11782,4 +11782,7 @@ Activezi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Treceți cursorul pentru a previzualiza această setare</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Ecran complet</value>
+  </data>
 </root>

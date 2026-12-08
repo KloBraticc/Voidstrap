@@ -11474,4 +11474,7 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Бул жөндөөнү алдын ала көрүү үчүн курсорду коюңуз</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Толук экран</value>
+  </data>
 </root>

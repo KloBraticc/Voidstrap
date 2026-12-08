@@ -2,7 +2,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Voidstrap.Integrations.FastFlagPreview;
 using Voidstrap.Models;
 using Voidstrap.Resources;
@@ -13,6 +17,8 @@ namespace Voidstrap.UI.Elements.Controls
     {
         public static readonly DependencyProperty AspectProperty =
             DependencyProperty.Register(nameof(Aspect), typeof(FastFlagPreviewAspect), typeof(FastFlagPreviewButton));
+
+        private readonly DispatcherTimer _closeTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
 
         private int _version;
 
@@ -31,14 +37,109 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            _closeTimer.Tick += OnCloseTick;
             RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
             if (!RustudioRenderer.LowEnd)
                 RustudioRenderer.Prewarm(FastFlagPreviewFrame.Variants(Aspect), false);
         }
 
-        private void OnTipOpened(object sender, RoutedEventArgs e) => LoadFrames();
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            _closeTimer.Stop();
+            _closeTimer.Tick -= OnCloseTick;
+            PreviewPopup.IsOpen = false;
+        }
 
-        private void OnTipClosed(object sender, RoutedEventArgs e) => _version++;
+        private void OnEyeEnter(object sender, MouseEventArgs e)
+        {
+            _closeTimer.Stop();
+            if (!PreviewPopup.IsOpen)
+                PreviewPopup.IsOpen = true;
+        }
+
+        private void OnPointerLeave(object sender, MouseEventArgs e) => _closeTimer.Start();
+
+        private void OnCloseTick(object? sender, EventArgs e)
+        {
+            if (PreviewButton.IsMouseOver || PopupCard.IsMouseOver)
+                return;
+            _closeTimer.Stop();
+            PreviewPopup.IsOpen = false;
+        }
+
+        private void OnTipOpened(object? sender, EventArgs e) => LoadFrames();
+
+        private void OnTipClosed(object? sender, EventArgs e) => _version++;
+
+        private void OnFullscreenClick(object sender, RoutedEventArgs e)
+        {
+            const string LOG_IDENT = "FastFlagPreviewButton::OnFullscreenClick";
+            _closeTimer.Stop();
+            PreviewPopup.IsOpen = false;
+            FastFlagPreviewFrame before = FastFlagPreviewFrame.Default with { Large = true };
+            FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect) with { Large = true };
+            Image beforeImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(before) ?? BeforeImage.Source };
+            Image afterImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(after) ?? AfterImage.Source };
+            UniformGrid grid = new() { Columns = 2, Margin = new Thickness(16) };
+            grid.Children.Add(Labeled(beforeImage, Strings.Ui_FastFlags_Preview_Before));
+            grid.Children.Add(Labeled(afterImage, Strings.Ui_FastFlags_Preview_After));
+            Window window = new()
+            {
+                WindowStyle = WindowStyle.None,
+                ResizeMode = ResizeMode.NoResize,
+                WindowState = System.Windows.WindowState.Maximized,
+                Background = Brushes.Black,
+                ShowInTaskbar = false,
+                Title = Strings.Ui_FastFlags_Preview_Fullscreen,
+                Content = grid,
+            };
+            window.KeyDown += OnFullscreenKeyDown;
+            window.MouseLeftButtonUp += OnFullscreenMouseUp;
+            window.Loaded += async (_, _) =>
+            {
+                try
+                {
+                    beforeImage.Source = await Task.Run(() => RustudioRenderer.RenderAsync(before, null, CancellationToken.None));
+                    afterImage.Source = await Task.Run(() => RustudioRenderer.RenderAsync(after, null, CancellationToken.None));
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Large preview frames unavailable: " + ex.Message);
+                }
+            };
+            window.ShowOwnedDialog();
+            window.KeyDown -= OnFullscreenKeyDown;
+            window.MouseLeftButtonUp -= OnFullscreenMouseUp;
+        }
+
+        private static Grid Labeled(Image image, string label)
+        {
+            Grid cell = new() { Margin = new Thickness(8) };
+            cell.Children.Add(image);
+            cell.Children.Add(new Border
+            {
+                Margin = new Thickness(12),
+                Padding = new Thickness(10, 4, 10, 4),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+                CornerRadius = new CornerRadius(6),
+                Background = new SolidColorBrush(Color.FromArgb(0xAA, 0, 0, 0)),
+                Child = new TextBlock { Text = label, FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+            });
+            return cell;
+        }
+
+        private static void OnFullscreenKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && sender is Window window)
+                window.Close();
+        }
+
+        private static void OnFullscreenMouseUp(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is Window window)
+                window.Close();
+        }
 
         private async void LoadFrames()
         {

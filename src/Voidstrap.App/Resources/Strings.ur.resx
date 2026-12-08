@@ -11471,4 +11471,7 @@ RiShade فعال کریں؟</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>اس ترتیب کا پیش منظر دیکھنے کے لیے ہوور کریں۔</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>پوری اسکرین</value>
+  </data>
 </root>

@@ -11472,4 +11472,7 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>هن سيٽنگ جو ڏيک ڏيڻ لاءِ هور ڪريو</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>مڪمل اسڪرين</value>
+  </data>
 </root>

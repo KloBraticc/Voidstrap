@@ -11472,4 +11472,7 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hover raha hijery an'ity kira ity</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Mameno efijery</value>
+  </data>
 </root>

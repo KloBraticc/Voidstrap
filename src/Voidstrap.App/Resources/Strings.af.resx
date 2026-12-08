@@ -11471,4 +11471,7 @@ Aktiveer RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Beweeg om hierdie instelling te voorbeskou</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Volskerm</value>
+  </data>
 </root>

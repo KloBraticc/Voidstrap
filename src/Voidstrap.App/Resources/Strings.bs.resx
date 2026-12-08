@@ -11471,4 +11471,7 @@ Omogućiti RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Zadržite pokazivač miša da pregledate ovu postavku</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Cijeli ekran</value>
+  </data>
 </root>

@@ -11472,4 +11472,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ଏହି ସେଟିଂକୁ ପୂର୍ବାବଲୋକନ କରିବାକୁ ହୋଭର୍ କରନ୍ତୁ |</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ଫୁଲ୍ ସ୍କ୍ରିନ୍ |</value>
+  </data>
 </root>

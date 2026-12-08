@@ -11472,4 +11472,7 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ഈ ക്രമീകരണം പ്രിവ്യൂ ചെയ്യാൻ ഹോവർ ചെയ്യുക</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>പൂർണ്ണ സ്ക്രീൻ</value>
+  </data>
 </root>

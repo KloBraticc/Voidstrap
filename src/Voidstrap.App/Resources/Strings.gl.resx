@@ -11472,4 +11472,7 @@ Activar RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Pasa o cursor para ver esta configuración</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
 </root>

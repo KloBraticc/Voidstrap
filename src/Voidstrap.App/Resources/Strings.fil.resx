@@ -11780,4 +11780,7 @@ I-enable ang RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Mag-hover upang i-preview ang setting na ito</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
 </root>

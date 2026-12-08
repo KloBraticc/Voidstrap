@@ -11781,4 +11781,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>วางเมาส์เหนือเพื่อดูตัวอย่างการตั้งค่านี้</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>เต็มจอ</value>
+  </data>
 </root>

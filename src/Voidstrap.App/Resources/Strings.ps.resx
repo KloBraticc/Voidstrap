@@ -11472,4 +11472,7 @@ RiShade فعال شي؟</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>د دې ترتیب د لیدو لپاره هوور کړئ</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>بشپړ سکرین</value>
+  </data>
 </root>

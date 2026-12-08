@@ -11782,4 +11782,7 @@ Aktifkan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Arahkan kursor untuk melihat pratinjau pengaturan ini</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Layar penuh</value>
+  </data>
 </root>

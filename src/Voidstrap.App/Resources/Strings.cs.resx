@@ -11781,4 +11781,7 @@ Zapnout RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Umístěním ukazatele myši zobrazíte náhled tohoto nastavení</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
 </root>

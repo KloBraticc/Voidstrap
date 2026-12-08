@@ -11472,4 +11472,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>អូសដើម្បីមើលការកំណត់នេះជាមុន</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ពេញអេក្រង់</value>
+  </data>
 </root>

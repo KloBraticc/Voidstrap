@@ -11471,4 +11471,7 @@ Vols activar RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Passeu el cursor per previsualitzar aquesta configuració</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
 </root>

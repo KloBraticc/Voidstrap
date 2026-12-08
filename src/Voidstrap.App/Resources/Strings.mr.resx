@@ -11472,4 +11472,7 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>या सेटिंगचे पूर्वावलोकन करण्यासाठी फिरवा</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>फुलस्क्रीन</value>
+  </data>
 </root>

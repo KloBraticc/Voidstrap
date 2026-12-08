@@ -11472,4 +11472,7 @@ Gufungura RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hisha kugirango urebe mbere igenamiterere</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Amashusho yuzuye</value>
+  </data>
 </root>

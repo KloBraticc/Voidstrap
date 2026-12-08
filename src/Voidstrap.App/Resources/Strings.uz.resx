@@ -11473,4 +11473,7 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Ushbu sozlamani oldindan ko'rish uchun kursorni bosing</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Toʻliq ekran</value>
+  </data>
 </root>

@@ -41,6 +41,10 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         public static int FrameHeight => LowEnd ? 144 : 216;
 
+        private static int Width(FastFlagPreviewFrame frame) => frame.Large ? (LowEnd ? 960 : 1600) : FrameWidth;
+
+        private static int Height(FastFlagPreviewFrame frame) => frame.Large ? (LowEnd ? 540 : 900) : FrameHeight;
+
         private static string RootDir => Path.Combine(Paths.LocalAppData, "VoidstrapPreviewRenderer");
 
         private static string BinDir => Path.Combine(RootDir, "bin");
@@ -145,7 +149,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                         return ready;
                     string? cookie = RobloxCookie.Get();
                     string key = CacheKey(frame, !string.IsNullOrEmpty(cookie));
-                    string path = Path.Combine(FramesDir, PlaceHash + "-" + key + "-" + FrameWidth + "x" + FrameHeight + ".png");
+                    string path = Path.Combine(FramesDir, PlaceHash + "-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
                     if (!File.Exists(path))
                         await RenderFileAsync(frame, path, cookie, token);
                     BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
@@ -213,7 +217,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 string[] args =
                 {
                     "--headless", "--no-ui",
-                    "--window", FrameWidth + "x" + FrameHeight,
+                    "--window", Width(frame) + "x" + Height(frame),
                     "--camera", Camera,
                     "--screenshot", temp,
                     "--log", Path.Combine(RootDir, "render.log"),

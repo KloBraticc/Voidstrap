@@ -11471,4 +11471,7 @@ Aktivér RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hold markøren over for at se en forhåndsvisning af denne indstilling</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Fuldskærm</value>
+  </data>
 </root>

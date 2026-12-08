@@ -11471,4 +11471,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ఈ సెట్టింగ్‌ని ప్రివ్యూ చేయడానికి హోవర్ చేయండి</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>పూర్తి స్క్రీన్</value>
+  </data>
 </root>

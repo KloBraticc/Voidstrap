@@ -11781,4 +11781,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>將滑鼠懸停以預覽此設置</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
 </root>

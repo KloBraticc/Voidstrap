@@ -11472,4 +11472,7 @@ Tixgħel RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hover biex tipprevedi dan is-setting</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Skrin sħiħ</value>
+  </data>
 </root>

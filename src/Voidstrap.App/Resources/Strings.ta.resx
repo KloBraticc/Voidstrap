@@ -11471,4 +11471,7 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>இந்த அமைப்பை முன்னோட்டமிட வட்டமிடுங்கள்</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>முழுத்திரை</value>
+  </data>
 </root>

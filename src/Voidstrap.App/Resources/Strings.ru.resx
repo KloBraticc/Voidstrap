@@ -11782,4 +11782,7 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Наведите курсор, чтобы просмотреть эту настройку</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Полноэкранный</value>
+  </data>
 </root>

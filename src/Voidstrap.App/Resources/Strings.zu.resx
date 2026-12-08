@@ -11473,4 +11473,7 @@ Vula i-RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hambisa phezulu ukuze ubuke kuqala lesi silungiselelo</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Iskrini esigcwele</value>
+  </data>
 </root>

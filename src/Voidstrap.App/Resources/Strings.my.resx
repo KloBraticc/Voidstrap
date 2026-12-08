@@ -11471,4 +11471,7 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ဤဆက်တင်ကို အစမ်းကြည့်ရှုရန် မောက်စ်ကိုနှိပ်ပါ။</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>မျက်နှာပြင်အပြည့်</value>
+  </data>
 </root>

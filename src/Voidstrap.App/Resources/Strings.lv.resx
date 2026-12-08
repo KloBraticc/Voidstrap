@@ -11472,4 +11472,7 @@ Iespējot RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Virziet kursoru, lai priekšskatītu šo iestatījumu</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Pilnekrāna režīms</value>
+  </data>
 </root>

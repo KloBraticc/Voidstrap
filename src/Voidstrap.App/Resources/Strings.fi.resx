@@ -11781,4 +11781,7 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Esikatsele tätä asetusta viemällä hiiri</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Koko näyttö</value>
+  </data>
 </root>

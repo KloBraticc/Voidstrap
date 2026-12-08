@@ -11472,4 +11472,7 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>මෙම සැකසීම පෙරදසුන් කිරීමට සැරිසරන්න</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>පුන් තිරය</value>
+  </data>
 </root>

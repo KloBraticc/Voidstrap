@@ -11472,4 +11472,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ເລື່ອນໃສ່ເພື່ອເບິ່ງຕົວຢ່າງການຕັ້ງຄ່ານີ້</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ເຕັມຈໍ</value>
+  </data>
 </root>

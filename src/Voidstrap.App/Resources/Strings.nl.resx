@@ -11782,4 +11782,7 @@ RiShade inschakelen?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Beweeg de muis om een voorbeeld van deze instelling te bekijken</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Volledig scherm</value>
+  </data>
 </root>

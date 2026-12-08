@@ -11472,4 +11472,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Սավառնել՝ այս կարգավորումը նախադիտելու համար</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Ամբողջ էկրանով</value>
+  </data>
 </root>

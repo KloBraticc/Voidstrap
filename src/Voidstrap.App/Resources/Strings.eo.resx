@@ -11471,4 +11471,7 @@ Ekzemplo:
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Ŝvebu por antaŭrigardi ĉi tiun agordon</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Plenekrana</value>
+  </data>
 </root>

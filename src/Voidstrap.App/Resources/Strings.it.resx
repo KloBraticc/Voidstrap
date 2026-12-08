@@ -11782,4 +11782,7 @@ Attivare RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Passa il mouse per visualizzare l'anteprima di questa impostazione</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>A schermo intero</value>
+  </data>
 </root>

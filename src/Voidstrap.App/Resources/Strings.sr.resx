@@ -11474,4 +11474,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Пређите курсором да бисте прегледали ово подешавање</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Фуллсцреен</value>
+  </data>
 </root>

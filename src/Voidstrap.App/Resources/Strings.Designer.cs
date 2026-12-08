@@ -2713,6 +2713,7 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_CommunityMods => ResourceManager.GetString("Ui.Misc2.CommunityMods", resourceCulture);
         public static string Ui_FastFlags_Preview_Failed => ResourceManager.GetString("Ui.FastFlags.Preview.Failed", resourceCulture);
+        public static string Ui_FastFlags_Preview_Fullscreen => ResourceManager.GetString("Ui.FastFlags.Preview.Fullscreen", resourceCulture);
         public static string Ui_FastFlags_Preview_Before => ResourceManager.GetString("Ui.FastFlags.Preview.Before", resourceCulture);
         public static string Ui_FastFlags_Preview_After => ResourceManager.GetString("Ui.FastFlags.Preview.After", resourceCulture);
         public static string Ui_FastFlags_Preview_Downloading => ResourceManager.GetString("Ui.FastFlags.Preview.Downloading", resourceCulture);

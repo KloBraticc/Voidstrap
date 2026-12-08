@@ -11474,4 +11474,7 @@ RiShade қосылсын ба?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Бұл параметрді алдын ала қарау үшін меңзерді жылжытыңыз</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Толық экран</value>
+  </data>
 </root>

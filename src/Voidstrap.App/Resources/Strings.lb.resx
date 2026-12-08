@@ -11472,4 +11472,7 @@ RiShade aktivéieren?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Hover fir dës Astellung ze kucken</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Vollbildschierm</value>
+  </data>
 </root>

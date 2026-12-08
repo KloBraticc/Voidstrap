@@ -11782,4 +11782,7 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>이 설정을 미리 보려면 마우스를 가져가세요.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>전체 화면</value>
+  </data>
 </root>

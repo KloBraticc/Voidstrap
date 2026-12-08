@@ -11471,4 +11471,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Навядзіце курсор, каб праглядзець гэты параметр</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Поўны экран</value>
+  </data>
 </root>

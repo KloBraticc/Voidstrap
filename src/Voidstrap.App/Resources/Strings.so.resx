@@ -11474,4 +11474,7 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>U dhaadhac si aad u aragto goobtan</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Shaashad buuxda</value>
+  </data>
 </root>

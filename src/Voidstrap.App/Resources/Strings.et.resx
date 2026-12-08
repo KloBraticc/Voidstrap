@@ -11471,4 +11471,7 @@ Kas lubada RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Seade eelvaate kuvamiseks hõljutage kursorit</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Täisekraan</value>
+  </data>
 </root>

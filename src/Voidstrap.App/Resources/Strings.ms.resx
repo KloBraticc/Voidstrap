@@ -11782,4 +11782,7 @@ Dayakan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Tuding untuk pratonton tetapan ini</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Skrin penuh</value>
+  </data>
 </root>

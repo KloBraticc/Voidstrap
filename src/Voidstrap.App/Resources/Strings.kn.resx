@@ -11472,4 +11472,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಲು ಹೋವರ್ ಮಾಡಿ</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>ಪೂರ್ಣಪರದೆ</value>
+  </data>
 </root>

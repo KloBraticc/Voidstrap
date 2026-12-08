@@ -11472,4 +11472,7 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Whakaparo ki te arokite i tenei tautuhinga</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Mata Katoa</value>
+  </data>
 </root>

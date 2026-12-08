@@ -11472,4 +11472,7 @@ Cumasaigh RiShade?</value>
   <data name="Ui.FastFlags.Preview.Button" xml:space="preserve">
     <value>Aistrigh chun réamhamharc a dhéanamh ar an socrú seo</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
+    <value>Lánscáileán</value>
+  </data>
 </root>
