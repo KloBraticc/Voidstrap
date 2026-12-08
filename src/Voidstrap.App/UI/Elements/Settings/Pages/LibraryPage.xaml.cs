@@ -137,6 +137,36 @@ public partial class LibraryPage : UiPage
             e.Handled = true;
     }
 
+    private static readonly HashSet<string> CollapsedGroups = new();
+
+    private bool _restoringGroup;
+
+    private static string? GroupKeyOf(object sender) =>
+        (sender as FrameworkElement)?.DataContext is System.Windows.Data.CollectionViewGroup { Name: LibrarySidebarGroup group } ? group.Key : null;
+
+    private void RestoreGroupExpansion(object sender)
+    {
+        if (sender is not System.Windows.Controls.Primitives.ToggleButton toggle || GroupKeyOf(sender) is not string key)
+            return;
+        _restoringGroup = true;
+        toggle.IsChecked = !CollapsedGroups.Contains(key);
+        _restoringGroup = false;
+    }
+
+    private void GroupToggle_Loaded(object sender, RoutedEventArgs e) => RestoreGroupExpansion(sender);
+
+    private void GroupToggle_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e) => RestoreGroupExpansion(sender);
+
+    private void GroupToggle_ExpandedChanged(object sender, RoutedEventArgs e)
+    {
+        if (_restoringGroup || sender is not System.Windows.Controls.Primitives.ToggleButton toggle || GroupKeyOf(sender) is not string key)
+            return;
+        if (toggle.IsChecked == true)
+            CollapsedGroups.Remove(key);
+        else
+            CollapsedGroups.Add(key);
+    }
+
     private const string CollectionDragFormat = "VoidstrapLibraryCollection";
 
     private Point? _groupDragStart;
