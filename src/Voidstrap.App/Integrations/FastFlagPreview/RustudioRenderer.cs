@@ -27,9 +27,17 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const int RenderTimeoutMs = 120_000;
         private const int MaxFailures = 3;
         private static readonly SemaphoreSlim InstallGate = new(1, 1);
-        private static readonly SemaphoreSlim RenderGate = new(LowEnd ? 1 : 2, LowEnd ? 1 : 2);
         private static readonly Dictionary<string, BitmapSource> Frames = new();
         public static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
+
+        private static readonly int Concurrency = LowEnd ? 1 : Math.Clamp(Environment.ProcessorCount / 3, 2, 4);
+
+        private static readonly SemaphoreSlim RenderGate = new(Concurrency, Concurrency);
+
+        private static readonly SemaphoreSlim PlaceGate = new(1, 1);
+
+        private static bool _placeWritten;
+
         private static string? _placeHash;
         private static int _failures;
 
@@ -57,6 +65,8 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static string ContentMarkerPath => Path.Combine(RootDir, ".content");
 
+        private static string AssetsMarkerPath => Path.Combine(RootDir, ".assets");
+
         private static string PlacePath => Path.Combine(RootDir, "FastFlagPreview.rbxl");
 
         private static bool Marked(string path)
@@ -78,7 +88,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         }
 
         private static readonly LinkedList<FastFlagPreviewFrame> Queue = new();
-        private static bool _queueRunning;
+        private static int _workers;
 
         public static void Prewarm(IEnumerable<FastFlagPreviewFrame> frames, bool urgent)
         {
@@ -96,11 +106,13 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     else
                         Queue.AddLast(frame);
                 }
-                if (_queueRunning || Queue.Count == 0)
+                int start = Math.Min(Concurrency - _workers, Queue.Count);
+                if (start <= 0)
                     return;
-                _queueRunning = true;
+                _workers += start;
+                for (int i = 0; i < start; i++)
+                    _ = Task.Run(DrainQueueAsync);
             }
-            _ = Task.Run(DrainQueueAsync);
         }
 
         private static async Task DrainQueueAsync()
@@ -113,7 +125,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     if (Queue.First is not LinkedListNode<FastFlagPreviewFrame> node || _failures >= MaxFailures)
                     {
                         Queue.Clear();
-                        _queueRunning = false;
+                        _workers--;
                         return;
                     }
                     frame = node.Value;
@@ -198,12 +210,25 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private static async Task RenderFileAsync(FastFlagPreviewFrame frame, string path, string? cookie, CancellationToken token)
         {
             Directory.CreateDirectory(FramesDir);
-            using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
-                ?? throw new InvalidOperationException("The preview place is missing"))
-            using (GZipStream place = new(source, CompressionMode.Decompress))
-            using (FileStream target = File.Create(PlacePath))
-                await place.CopyToAsync(target, token);
+            await PlaceGate.WaitAsync(token);
+            try
+            {
+                if (!_placeWritten)
+                {
+                    using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
+                        ?? throw new InvalidOperationException("The preview place is missing"))
+                    using (GZipStream place = new(source, CompressionMode.Decompress))
+                    using (FileStream target = File.Create(PlacePath))
+                        await place.CopyToAsync(target, token);
+                    _placeWritten = true;
+                }
+            }
+            finally
+            {
+                PlaceGate.Release();
+            }
             string temp = path + ".tmp.png";
+            string logFile = path + ".log";
             string cookieFile = Path.Combine(RootDir, "session-" + Guid.NewGuid().ToString("N"));
             try
             {
@@ -223,7 +248,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     "--window", Width(frame) + "x" + Height(frame),
                     "--camera", Camera,
                     "--screenshot", temp,
-                    "--log", Path.Combine(RootDir, "render.log"),
+                    "--log", logFile,
                     PlacePath,
                 };
                 if (!string.IsNullOrEmpty(cookie))
@@ -237,10 +262,12 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     env["RUSTUDIO_COOKIE_FILE"] = cookieFile;
                 }
                 if (!string.IsNullOrEmpty(cookie))
-                    args = args[..^1].Concat(new[] { "--shot-after", "10", PlacePath }).ToArray();
+                    args = args[..^1].Concat(new[] { "--shot-after", File.Exists(AssetsMarkerPath) ? "3" : "10", PlacePath }).ToArray();
                 int exit = await RunAsync(args, env, RenderTimeoutMs, token);
                 if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
+                if (!string.IsNullOrEmpty(cookie) && !File.Exists(AssetsMarkerPath))
+                    File.WriteAllText(AssetsMarkerPath, Version);
                 if (frame.GraySky)
                     WriteGraySky(temp, path);
                 else
@@ -249,6 +276,15 @@ namespace Voidstrap.Integrations.FastFlagPreview
             finally
             {
                 TryDelete(cookieFile);
+                try
+                {
+                    if (File.Exists(logFile))
+                        File.Move(logFile, Path.Combine(RootDir, "render.log"), true);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    TryDelete(logFile);
+                }
                 TryDelete(temp);
             }
         }
