@@ -6,12 +6,9 @@
     xmlns:resources="clr-namespace:Voidstrap.Resources"
     xmlns:util="clr-namespace:Voidstrap.Utility"
     VerticalAlignment="Center">
-  <ui:Button x:Name="PreviewButton" Padding="6" Margin="0,0,8,0" Appearance="Transparent" AutomationProperties.Name="{resources:Loc Ui_FastFlags_Preview_Button}"
+  <ui:Button x:Name="PreviewButton" Padding="6" Margin="0,0,8,0" Appearance="Transparent" Icon="Eye24" AutomationProperties.Name="{resources:Loc Ui_FastFlags_Preview_Button}"
              ToolTipService.Placement="Mouse" ToolTipService.HorizontalOffset="18" ToolTipService.VerticalOffset="18"
              ToolTipService.InitialShowDelay="120" ToolTipService.BetweenShowDelay="0" ToolTipService.ShowDuration="2147483647">
-    <ui:Button.Icon>
-      <ui:SymbolIcon Symbol="Eye24" FontSize="16" />
-    </ui:Button.Icon>
     <ui:Button.ToolTip>
       <ToolTip x:Name="PreviewTip" Padding="8" Opened="OnTipOpened" Closed="OnTipClosed">
         <Grid>

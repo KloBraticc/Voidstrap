@@ -19,7 +19,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const string WindowsSha256 = "69b5b2fa15d5eaf59dde386f665b140b5a9d010d3836f29d7317f3f8d7a379f0";
         private const string LinuxUrl = "https://github.com/rustudio-org/rustudio/releases/download/v0.10.2/rustudio-linux-x86_64.tar.gz";
         private const string LinuxSha256 = "0f53313f6d07d5e8a21655fd427f14b13bdb8821a73010d2416166b5c53d13b4";
-        private const string PlaceResource = "Voidstrap.Resources.FastFlagPreview.rbxl";
+        private const string PlaceResource = "Voidstrap.Resources.FastFlagPreview.rbxl.gz";
         private const string Camera = "57.3,24.9,-137.9,-12,-10";
         private const long MaxDownloadBytes = 256L * 1024 * 1024;
         private const long RequiredFreeBytes = 700L * 1024 * 1024;
@@ -140,8 +140,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
             Directory.CreateDirectory(FramesDir);
             using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(PlaceResource)
                 ?? throw new InvalidOperationException("The preview place is missing"))
+            using (GZipStream place = new(source, CompressionMode.Decompress))
             using (FileStream target = File.Create(PlacePath))
-                await source.CopyToAsync(target, token);
+                await place.CopyToAsync(target, token);
             string temp = path + ".tmp.png";
             try
             {
