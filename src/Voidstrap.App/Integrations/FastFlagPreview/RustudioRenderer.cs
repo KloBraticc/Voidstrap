@@ -245,7 +245,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 string[] args =
                 {
                     "--headless", "--no-ui",
-                    "--window", Width(frame) + "x" + Height(frame),
+                    "--window", Width(frame) * frame.AliasScale / 100 + "x" + Height(frame) * frame.AliasScale / 100,
                     "--camera", Camera,
                     "--screenshot", temp,
                     "--log", logFile,
@@ -268,8 +268,8 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
                 if (!string.IsNullOrEmpty(cookie) && !File.Exists(AssetsMarkerPath))
                     File.WriteAllText(AssetsMarkerPath, Version);
-                if (frame.GraySky)
-                    WriteGraySky(temp, path);
+                if (frame.GraySky || frame.AliasScale < 100)
+                    WriteProcessed(temp, path, frame);
                 else
                     File.Move(temp, path, true);
             }
@@ -476,14 +476,36 @@ namespace Voidstrap.Integrations.FastFlagPreview
             return process.ExitCode;
         }
 
-        private static void WriteGraySky(string source, string destination)
+        private static void WriteProcessed(string source, string destination, FastFlagPreviewFrame frame)
         {
             BitmapSource image = new FormatConvertedBitmap(Load(File.ReadAllBytes(source)), System.Windows.Media.PixelFormats.Bgra32, null, 0);
-            int width = image.PixelWidth;
-            int height = image.PixelHeight;
+            int sourceWidth = image.PixelWidth;
+            int sourceHeight = image.PixelHeight;
+            byte[] sourcePixels = new byte[sourceWidth * 4 * sourceHeight];
+            image.CopyPixels(sourcePixels, sourceWidth * 4, 0);
+            int width = Width(frame);
+            int height = Height(frame);
             int stride = width * 4;
             byte[] pixels = new byte[stride * height];
-            image.CopyPixels(pixels, stride, 0);
+            for (int y = 0; y < height; y++)
+            {
+                int sy = Math.Min(sourceHeight - 1, y * sourceHeight / height);
+                for (int x = 0; x < width; x++)
+                {
+                    int sx = Math.Min(sourceWidth - 1, x * sourceWidth / width);
+                    Buffer.BlockCopy(sourcePixels, (sy * sourceWidth + sx) * 4, pixels, (y * width + x) * 4, 4);
+                }
+            }
+            if (frame.GraySky)
+                PaintGraySky(pixels, width, height);
+            PngBitmapEncoder encoder = new();
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixels, stride)));
+            using FileStream output = File.Create(destination);
+            encoder.Save(output);
+        }
+
+        private static void PaintGraySky(byte[] pixels, int width, int height)
+        {
             bool[] seen = new bool[width * height];
             Stack<int> pending = new();
             for (int x = 0; x < width; x++)
@@ -511,10 +533,6 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 if (y0 < height - 1) pending.Push(index + width);
                 if (y0 > 0) pending.Push(index - width);
             }
-            PngBitmapEncoder encoder = new();
-            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixels, stride)));
-            using FileStream output = File.Create(destination);
-            encoder.Save(output);
         }
 
         private static string Lowest(string a, string b)
