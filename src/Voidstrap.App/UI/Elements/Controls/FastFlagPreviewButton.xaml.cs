@@ -104,7 +104,12 @@ namespace Voidstrap.UI.Elements.Controls
             UpdateEyeVisibility();
         }
 
-        private void OnTipOpened(object? sender, EventArgs e) => LoadFrames();
+        private void OnTipOpened(object? sender, EventArgs e)
+        {
+            LoadFrames();
+            if (!RustudioRenderer.LowEnd)
+                RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default with { Large = true }, FastFlagPreviewFrame.Current(Aspect) with { Large = true } }, false);
+        }
 
         private void OnTipClosed(object? sender, EventArgs e) => _version++;
 
@@ -118,8 +123,10 @@ namespace Voidstrap.UI.Elements.Controls
             Image beforeImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(before) ?? BeforeImage.Source };
             Image afterImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(after) ?? AfterImage.Source };
             UniformGrid grid = new() { Columns = 2, Margin = new Thickness(16) };
-            grid.Children.Add(Labeled(beforeImage, Strings.Ui_FastFlags_Preview_Before));
-            grid.Children.Add(Labeled(afterImage, Strings.Ui_FastFlags_Preview_After));
+            Wpf.Ui.Controls.ProgressRing beforeRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = RustudioRenderer.TryGetCached(before) == null ? Visibility.Visible : Visibility.Collapsed };
+            Wpf.Ui.Controls.ProgressRing afterRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = RustudioRenderer.TryGetCached(after) == null ? Visibility.Visible : Visibility.Collapsed };
+            grid.Children.Add(Labeled(beforeImage, beforeRing, Strings.Ui_FastFlags_Preview_Before));
+            grid.Children.Add(Labeled(afterImage, afterRing, Strings.Ui_FastFlags_Preview_After));
             Window window = new()
             {
                 WindowStyle = WindowStyle.None,
@@ -136,12 +143,18 @@ namespace Voidstrap.UI.Elements.Controls
             {
                 try
                 {
-                    beforeImage.Source = await Task.Run(() => RustudioRenderer.RenderAsync(before, null, CancellationToken.None));
-                    afterImage.Source = await Task.Run(() => RustudioRenderer.RenderAsync(after, null, CancellationToken.None));
+                    Task<BitmapSource> beforeTask = Task.Run(() => RustudioRenderer.RenderAsync(before, null, CancellationToken.None));
+                    Task<BitmapSource> afterTask = Task.Run(() => RustudioRenderer.RenderAsync(after, null, CancellationToken.None));
+                    beforeImage.Source = await beforeTask;
+                    beforeRing.Visibility = Visibility.Collapsed;
+                    afterImage.Source = await afterTask;
+                    afterRing.Visibility = Visibility.Collapsed;
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Large preview frames unavailable: " + ex.Message);
+                    beforeRing.Visibility = Visibility.Collapsed;
+                    afterRing.Visibility = Visibility.Collapsed;
                 }
             };
             window.ShowOwnedDialog();
@@ -149,10 +162,11 @@ namespace Voidstrap.UI.Elements.Controls
             window.MouseLeftButtonUp -= OnFullscreenMouseUp;
         }
 
-        private static Grid Labeled(Image image, string label)
+        private static Grid Labeled(Image image, Wpf.Ui.Controls.ProgressRing ring, string label)
         {
             Grid cell = new() { Margin = new Thickness(8) };
             cell.Children.Add(image);
+            cell.Children.Add(ring);
             cell.Children.Add(new Border
             {
                 Margin = new Thickness(12),

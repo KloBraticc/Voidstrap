@@ -27,7 +27,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const int RenderTimeoutMs = 120_000;
         private const int MaxFailures = 3;
         private static readonly SemaphoreSlim InstallGate = new(1, 1);
-        private static readonly SemaphoreSlim RenderGate = new(1, 1);
+        private static readonly SemaphoreSlim RenderGate = new(LowEnd ? 1 : 2, LowEnd ? 1 : 2);
         private static readonly Dictionary<string, BitmapSource> Frames = new();
         public static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
         private static string? _placeHash;
