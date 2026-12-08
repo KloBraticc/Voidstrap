@@ -1061,7 +1061,7 @@ Do NOT use this to import large "flag lists" made by other people that promise t
     <value>Icon files</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>Voidstrap cannot be installed here. Please choose a different location, or resort to using the default location by clicking the reset button.</value>
+    <value>Voidstrap cannot be installed here. Please choose a different location, or revert to the default location by clicking the reset button.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
     <value>The folder you've chosen to install Voidstrap to already exists and is NOT empty. It is strongly recommended for Voidstrap to be installed to its own independent folder.
@@ -1180,7 +1180,7 @@ Selecting 'No' will ignore this warning and continue installation.</value>
     <value>Open Mods Folder</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Choose which type of emoji should Roblox use.</value>
+    <value>Choose which type of emoji Roblox should use.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Preferred emoji type</value>
@@ -1389,7 +1389,7 @@ This installation process will be quick and simple, and you will be able to conf
     <value>You are trying to install version {0} of Voidstrap, but the latest version available is {1}. Would you like to download it?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
-    <value>Choose where to install to</value>
+    <value>Choose where to install</value>
   </data>
   <data name="Installer.Install.Location.Text" xml:space="preserve">
     <value>Roblox will also be installed to this path. Change this if you prefer to install all your games to a separate drive. Otherwise, it's recommended that you keep this as it is.</value>
@@ -1419,13 +1419,13 @@ What would you like to do?</value>
     <value>Configure Voidstrap's settings</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
-    <value>Tweak with all the features it has to offer</value>
+    <value>Tweak all the features it has to offer</value>
   </data>
   <data name="Installer.Completion.Launch.Title" xml:space="preserve">
     <value>Install and launch Roblox</value>
   </data>
   <data name="Installer.Completion.Launch.Description" xml:space="preserve">
-    <value>Will drop you into the desktop app once everything's done</value>
+    <value>Drops you into the desktop app once everything's done</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
     <value>Uninstall Voidstrap</value>
@@ -1472,7 +1472,7 @@ If not, then please report this exception to the maintainers of this fork. Do NO
     <value>These are general shortcuts that bring up a multi-choice launch menu. Shortcuts for specific functions can be created later in the settings.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
-    <value>Configure how Voidstrap can be readily launched.</value>
+    <value>Configure shortcuts to easily launch Voidstrap.</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
     <value>General</value>
@@ -1493,7 +1493,7 @@ If not, then please report this exception to the maintainers of this fork. Do NO
     <value>Connected to reserved server</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Error" xml:space="preserve">
-    <value>The emoji mod can not be applied at this time.</value>
+    <value>The emoji mod cannot be applied at this time.</value>
   </data>
   <data name="Dialog.AlreadyRunning.Installer" xml:space="preserve">
     <value>Please wait for installation to finish.</value>
@@ -1574,7 +1574,7 @@ Every person here is ranked by their overall pledge.</value>
     <value>Because Roblox needs to be installed or upgraded, Voidstrap cannot continue.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Voidstrap has been installed to this location before and is still present, however the installer cannot overwrite the old executable.
+    <value>Voidstrap has been installed to this location before and is still present; however, the installer cannot overwrite the old executable.
 
 Please manually delete Voidstrap.exe from the install location or try restarting your system, and then retry installation afterwards.</value>
   </data>
@@ -6285,13 +6285,13 @@ What would you like to do?</value>
     <value>Choose the server used when Roblox is installed or updated.</value>
   </data>
   <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>The deployment channel Roblox is installed from. Production is the default and is what almost everyone wants. Other channels such as LIVE or zlive are Roblox test builds and may be unavailable, which shows up as a 403 or 404 while downloading</value>
+    <value>The deployment channel Roblox is installed from. Production is the default and is what almost everyone wants. Other channels such as LIVE or zlive are Roblox test builds and may be unavailable, which shows up as a 403 or 404 while downloading.</value>
   </data>
   <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
     <value>Preferred channel</value>
   </data>
   <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Leave this as Production unless you know the channel you are typing exists</value>
+    <value>Leave this as Production unless you know the channel you are entering exists.</value>
   </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Loading release notes</value>
@@ -6447,7 +6447,7 @@ What would you like to do?</value>
     <value>FFlag Preset Values</value>
   </data>
   <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Check out some of our built in custom themes!</value>
+    <value>Check out some of our built-in custom themes!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux desktop integration</value>
