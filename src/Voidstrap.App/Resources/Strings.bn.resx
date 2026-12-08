@@ -11447,4 +11447,13 @@ RiShade চালু করবেন?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>দ্বারা ful1e5, কাস্টম কার্সার জন্য ব্যবহৃত.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>লাইভ প্রিভিউ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>আনুমানিক প্রিভিউ, Roblox ভিন্ন দেখাতে পারে।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>মান {0}, দেখার দূরত্ব {1} স্টাড</value>
+  </data>
 </root>

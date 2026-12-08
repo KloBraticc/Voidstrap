@@ -11447,4 +11447,13 @@ RiShade ይንቃ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>በ ful1e5፣ ለብጁ ጠቋሚዎች ጥቅም ላይ ይውላል።</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>የቀጥታ ቅድመ እይታ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ግምታዊ ቅድመ እይታ፣ Roblox የተለየ ሊመስል ይችላል።</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ጥራት {0}፣ የእይታ ርቀት {1} studs</value>
+  </data>
 </root>

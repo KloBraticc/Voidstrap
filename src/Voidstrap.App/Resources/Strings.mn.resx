@@ -11450,4 +11450,13 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 гэхэд захиалгат курсоруудад ашигласан.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Шууд урьдчилан харах</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ойролцоо урьдчилан харах, Roblox өөр харагдаж магадгүй.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Чанар {0}, харах зай {1} studs</value>
+  </data>
 </root>

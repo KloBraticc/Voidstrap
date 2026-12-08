@@ -11758,4 +11758,13 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5에 의해 사용자 정의 커서에 사용됩니다.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>실시간 미리 보기</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>대략적인 미리 보기이며 실제 Roblox와 다르게 보일 수 있습니다.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>품질 {0}, 시야 거리 {1} 스터드</value>
+  </data>
 </root>

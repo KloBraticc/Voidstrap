@@ -11448,4 +11448,13 @@ RiShade فعال شي؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>د ful1e5 لخوا، د دودیز کرسرونو لپاره کارول کیږي.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ژوندۍ مخکتنه</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>اټکلي مخکتنه، Roblox ښايي بل ډول ښکاره شي.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>کیفیت {0}، د لید واټن {1} studs</value>
+  </data>
 </root>

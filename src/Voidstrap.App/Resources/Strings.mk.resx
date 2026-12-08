@@ -11448,4 +11448,13 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Со ful1e5, се користи за прилагодени курсори.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Преглед во живо</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Приближен преглед, Roblox може да изгледа поинаку.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Квалитет {0}, далечина на видливост {1} studs</value>
+  </data>
 </root>

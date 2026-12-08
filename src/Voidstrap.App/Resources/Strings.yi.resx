@@ -11447,4 +11447,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>דורך ful1e5, געוויינט פֿאַר מנהג קורסאָרס.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>לעבעדיקע פֿאָרויסקוק</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>בערך פֿאָרויסקוק, Roblox קען אויסזען אַנדערש.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>קוואַליטעט {0}, זעונג־ווײַטקייט {1} studs</value>
+  </data>
 </root>

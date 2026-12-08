@@ -11758,4 +11758,13 @@ Dayakan RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Oleh ful1e5, digunakan untuk kursor tersuai.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Pratonton langsung</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Pratonton anggaran, Roblox mungkin kelihatan berbeza.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kualiti {0}, jarak pandangan {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ଦ୍ୱାରା, କଷ୍ଟମ୍ କର୍ସର୍ ପାଇଁ ବ୍ୟବହୃତ |</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ଲାଇଭ ପୂର୍ବାବଲୋକନ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ଆନୁମାନିକ ପୂର୍ବାବଲୋକନ, Roblox ଭିନ୍ନ ଦେଖାଯାଇପାରେ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ଗୁଣବତ୍ତା {0}, ଦୃଶ୍ୟ ଦୂରତା {1} studs</value>
+  </data>
 </root>

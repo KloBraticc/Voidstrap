@@ -11758,4 +11758,13 @@ Activezi RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Prin ful1e5, folosit pentru cursoare personalizate.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Previzualizare live</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Previzualizare aproximativă, Roblox poate arăta diferit.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Calitate {0}, distanță de vizibilitate {1} studs</value>
+  </data>
 </root>

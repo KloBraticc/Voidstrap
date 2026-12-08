@@ -11448,4 +11448,13 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ಮೂಲಕ, ಕಸ್ಟಮ್ ಕರ್ಸರ್‌ಗಳಿಗೆ ಬಳಸಲಾಗಿದೆ.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ನೇರ ಮುನ್ನೋಟ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ಅಂದಾಜು ಮುನ್ನೋಟ, Roblox ಬೇರೆ ರೀತಿ ಕಾಣಬಹುದು.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ಗುಣಮಟ್ಟ {0}, ನೋಟದ ದೂರ {1} studs</value>
+  </data>
 </root>

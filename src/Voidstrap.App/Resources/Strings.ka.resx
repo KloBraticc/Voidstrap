@@ -11448,4 +11448,13 @@ Uptime: {1}
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>By ful1e5, გამოიყენება მორგებული კურსორებისთვის.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ცოცხალი გადახედვა</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>მიახლოებითი გადახედვა, Roblox შეიძლება სხვანაირად გამოიყურებოდეს.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ხარისხი {0}, ხედვის მანძილი {1} studs</value>
+  </data>
 </root>

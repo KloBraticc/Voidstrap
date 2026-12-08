@@ -11447,4 +11447,13 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ద్వారా, అనుకూల కర్సర్‌ల కోసం ఉపయోగించబడుతుంది.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ప్రత్యక్ష ప్రివ్యూ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>సుమారు ప్రివ్యూ, Roblox వేరుగా కనిపించవచ్చు.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>నాణ్యత {0}, వీక్షణ దూరం {1} studs</value>
+  </data>
 </root>

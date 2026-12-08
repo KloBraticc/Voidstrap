@@ -11449,4 +11449,13 @@ Washa RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Na ful1e5, hutumika kwa vielekezi maalum.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Onyesho la moja kwa moja</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Onyesho la kukadiria, Roblox inaweza kuonekana tofauti.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ubora {0}, umbali wa kuona {1} studs</value>
+  </data>
 </root>

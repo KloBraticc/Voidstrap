@@ -11448,4 +11448,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ដោយ ful1e5 ប្រើសម្រាប់ទស្សន៍ទ្រនិចផ្ទាល់ខ្លួន។</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ការមើលជាមុនផ្ទាល់</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ការមើលជាមុនប្រហាក់ប្រហែល Roblox អាចមើលទៅខុសគ្នា។</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>គុណភាព {0} ចម្ងាយមើល {1} studs</value>
+  </data>
 </root>

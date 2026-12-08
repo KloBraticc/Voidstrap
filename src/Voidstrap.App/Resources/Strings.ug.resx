@@ -11447,4 +11447,13 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 ئارقىلىق ، خاس نۇر بەلگە ئىشلىتىلگەن.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>نەق ئالدىن كۆرۈش</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>تەخمىنىي ئالدىن كۆرۈش، Roblox باشقىچە كۆرۈنۈشى مۇمكىن.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>سۈپەت {0}، كۆرۈش ئارىلىقى {1} studs</value>
+  </data>
 </root>

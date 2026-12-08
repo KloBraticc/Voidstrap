@@ -11757,4 +11757,13 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>โดย ful1e5 ใช้สำหรับเคอร์เซอร์แบบกำหนดเอง</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ตัวอย่างสด</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ตัวอย่างโดยประมาณ Roblox อาจดูแตกต่างออกไป</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>คุณภาพ {0} ระยะการมองเห็น {1} สตัด</value>
+  </data>
 </root>

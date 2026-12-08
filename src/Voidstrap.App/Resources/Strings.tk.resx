@@ -11447,4 +11447,13 @@ RiShade açylsynmy?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Customörite kursorlar üçin ulanylýan ful1e5.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Göni deslapky syn</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Takmynan deslapky syn, Roblox başgaça görnüp biler.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Hil {0}, görüş aralygy {1} studs</value>
+  </data>
 </root>

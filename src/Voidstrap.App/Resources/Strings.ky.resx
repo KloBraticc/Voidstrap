@@ -11450,4 +11450,13 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 тарабынан, ыңгайлаштырылган курсорлор үчүн колдонулат.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Түз алдын ала көрүү</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Болжолдуу алдын ала көрүү, Roblox башкача көрүнүшү мүмкүн.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Сапат {0}, көрүү аралыгы {1} studs</value>
+  </data>
 </root>

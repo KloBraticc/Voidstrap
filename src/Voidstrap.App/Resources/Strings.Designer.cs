@@ -2712,6 +2712,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_20142015TopbarAndMenuBy => ResourceManager.GetString("Ui.Misc2.20142015TopbarAndMenuBy", resourceCulture);
 
         public static string Ui_Misc2_CommunityMods => ResourceManager.GetString("Ui.Misc2.CommunityMods", resourceCulture);
+        public static string Ui_FastFlags_Preview_Title => ResourceManager.GetString("Ui.FastFlags.Preview.Title", resourceCulture);
+        public static string Ui_FastFlags_Preview_Note => ResourceManager.GetString("Ui.FastFlags.Preview.Note", resourceCulture);
+        public static string Ui_FastFlags_Preview_Summary => ResourceManager.GetString("Ui.FastFlags.Preview.Summary", resourceCulture);
         public static string Ui_About_Credits_Title => ResourceManager.GetString("Ui.About.Credits.Title", resourceCulture);
         public static string Ui_About_Credits_Intro => ResourceManager.GetString("Ui.About.Credits.Intro", resourceCulture);
         public static string Ui_About_Credits_Inspiration => ResourceManager.GetString("Ui.About.Credits.Inspiration", resourceCulture);

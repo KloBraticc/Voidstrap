@@ -11447,4 +11447,13 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>By ful1e5, που χρησιμοποιείται για προσαρμοσμένους δρομείς.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Ζωντανή προεπισκόπηση</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Κατά προσέγγιση προεπισκόπηση, το Roblox μπορεί να φαίνεται διαφορετικό.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ποιότητα {0}, απόσταση θέασης {1} studs</value>
+  </data>
 </root>

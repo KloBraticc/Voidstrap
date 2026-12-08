@@ -11758,4 +11758,13 @@ Omogućiti RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Od ful1e5, koristi se za prilagođene kursore.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Pregled uživo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Približan pregled, Roblox može izgledati drukčije.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvaliteta {0}, udaljenost pogleda {1} studs</value>
+  </data>
 </root>

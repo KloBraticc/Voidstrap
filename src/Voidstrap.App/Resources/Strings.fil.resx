@@ -11756,4 +11756,13 @@ I-enable ang RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ni ful1e5, ginagamit para sa mga custom na cursor.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live na preview</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Tinatayang preview, maaaring iba ang hitsura ng Roblox.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kalidad {0}, layo ng tanaw {1} studs</value>
+  </data>
 </root>

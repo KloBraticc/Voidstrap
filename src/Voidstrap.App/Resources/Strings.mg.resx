@@ -11448,4 +11448,13 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Amin'ny ful1e5, ampiasaina amin'ny cursor mahazatra.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Topi-maso mivantana</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Topi-maso eo ho eo, mety ho hafa ny Roblox.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kalitao {0}, halaviran'ny fahitana {1} studs</value>
+  </data>
 </root>

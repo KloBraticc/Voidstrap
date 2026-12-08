@@ -11757,4 +11757,13 @@ Bật RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Bởi ful1e5, được sử dụng cho con trỏ tùy chỉnh.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Xem trước trực tiếp</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Bản xem trước gần đúng, Roblox có thể trông khác.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Chất lượng {0}, tầm nhìn {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Nga ful1e5, përdoret për kursorët e personalizuar.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Pamje paraprake e drejtpërdrejtë</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Pamje paraprake e përafërt, Roblox mund të duket ndryshe.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Cilësia {0}, distanca e shikimit {1} studs</value>
+  </data>
 </root>

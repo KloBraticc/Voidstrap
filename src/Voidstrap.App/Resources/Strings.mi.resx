@@ -11448,4 +11448,13 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Na ful1e5, whakamahia mo nga pehu ritenga.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Arokite ora</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Arokite whakatau tata, tērā pea he rerekē te āhua o Roblox.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kounga {0}, tawhiti tirohanga {1} studs</value>
+  </data>
 </root>

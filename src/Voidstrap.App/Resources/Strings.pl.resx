@@ -11758,4 +11758,13 @@ Włączyć RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Przez ful1e5, używane dla niestandardowych kursorów.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Podgląd na żywo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Przybliżony podgląd, Roblox może wyglądać inaczej.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Jakość {0}, zasięg widzenia {1} studów</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ഇഷ്‌ടാനുസൃത കഴ്‌സറുകൾക്കായി ful1e5 ഉപയോഗിച്ചു.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>തത്സമയ പ്രിവ്യൂ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ഏകദേശ പ്രിവ്യൂ, Roblox വ്യത്യസ്തമായി കാണപ്പെട്ടേക്കാം.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ഗുണനിലവാരം {0}, കാഴ്ച ദൂരം {1} studs</value>
+  </data>
 </root>

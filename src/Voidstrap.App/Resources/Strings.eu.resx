@@ -11447,4 +11447,13 @@ RiShade gaitu?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 arabera, kurtsore pertsonalizatuetarako erabiltzen da.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Zuzeneko aurrebista</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Gutxi gorabeherako aurrebista, Roblox desberdina izan daiteke.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kalitatea {0}, ikusmen distantzia {1} stud</value>
+  </data>
 </root>

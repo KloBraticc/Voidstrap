@@ -11447,4 +11447,13 @@ RiShade فعال کریں؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>کی طرف سے ful1e5، اپنی مرضی کے کرسر کے لئے استعمال کیا جاتا ہے.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>لائیو پیش منظر</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>تخمینی پیش منظر، Roblox مختلف نظر آ سکتا ہے۔</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>معیار {0}، دیکھنے کا فاصلہ {1} studs</value>
+  </data>
 </root>

@@ -11449,4 +11449,13 @@ Apeere:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Nipasẹ ful1e5, ti a lo fun awọn kọsọ aṣa.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Àfihàn tààrà</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Àfihàn ìṣirò, Roblox lè yàtọ̀.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Didara {0}, ijinna wiwo {1} studs</value>
+  </data>
 </root>

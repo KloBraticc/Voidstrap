@@ -11757,4 +11757,13 @@ RiShade فعال شود؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>توسط ful1e5، برای مکان نماهای سفارشی استفاده می شود.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>پیش‌نمایش زنده</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>پیش‌نمایش تقریبی، Roblox ممکن است متفاوت به نظر برسد.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>کیفیت {0}، فاصله دید {1} استاد</value>
+  </data>
 </root>

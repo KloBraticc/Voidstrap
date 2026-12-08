@@ -11448,4 +11448,13 @@ Zapnúť RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Podľa ful1e5, používa sa pre vlastné kurzory.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Živý náhľad</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Približný náhľad, Roblox môže vyzerať inak.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvalita {0}, dohľad {1} studov</value>
+  </data>
 </root>

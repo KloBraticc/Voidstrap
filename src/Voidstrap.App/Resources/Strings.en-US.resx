@@ -11763,4 +11763,13 @@ Enable RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>By ful1e5, used for custom cursors.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live preview</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Approximate preview, Roblox may look different.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Quality {0}, view distance {1} studs</value>
+  </data>
 </root>

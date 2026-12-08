@@ -11449,4 +11449,13 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 tərəfindən, xüsusi kursorlar üçün istifadə olunur.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Canlı önizləmə</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Təxmini önizləmə, Roblox fərqli görünə bilər.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Keyfiyyət {0}, görmə məsafəsi {1} stud</value>
+  </data>
 </root>

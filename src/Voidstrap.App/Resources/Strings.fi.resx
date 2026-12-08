@@ -11757,4 +11757,13 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Tekijä ful1e5, käytetty mukautetuille kohdistimille.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live esikatselu</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Likimääräinen esikatselu, Roblox voi näyttää erilaiselta.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Laatu {0}, näkyvyysetäisyys {1} studia</value>
+  </data>
 </root>

@@ -11756,4 +11756,13 @@ Aktivera RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Av ful1e5, används för anpassade markörer.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Liveförhandsvisning</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ungefärlig förhandsvisning, Roblox kan se annorlunda ut.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvalitet {0}, siktavstånd {1} studs</value>
+  </data>
 </root>

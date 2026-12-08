@@ -11757,4 +11757,13 @@
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>بواسطة ful1e5، يستخدم للمؤشرات المخصصة.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>معاينة مباشرة</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>معاينة تقريبية، قد يبدو Roblox مختلفًا.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>الجودة {0}، مسافة الرؤية {1} وحدة</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ըստ ful1e5-ի, որն օգտագործվում է հատուկ կուրսորների համար:</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Ուղիղ նախադիտում</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Մոտավոր նախադիտում, Roblox-ը կարող է այլ տեսք ունենալ։</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Որակ {0}, տեսանելիության հեռավորություն {1} studs</value>
+  </data>
 </root>

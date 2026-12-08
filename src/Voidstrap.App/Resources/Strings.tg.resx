@@ -11449,4 +11449,13 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Аз ҷониби ful1e5, барои курсорҳои фармоишӣ истифода мешавад.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Пешнамоиши зинда</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Пешнамоиши тахминӣ, Roblox метавонад дигар хел намояд.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Сифат {0}, масофаи дид {1} studs</value>
+  </data>
 </root>

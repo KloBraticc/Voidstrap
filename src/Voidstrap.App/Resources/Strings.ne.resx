@@ -11448,4 +11448,13 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 द्वारा, अनुकूलन कर्सरहरूको लागि प्रयोग गरियो।</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>प्रत्यक्ष पूर्वावलोकन</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>अनुमानित पूर्वावलोकन, Roblox फरक देखिन सक्छ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>गुणस्तर {0}, दृश्य दूरी {1} studs</value>
+  </data>
 </root>

@@ -11449,4 +11449,13 @@ Bulela RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ka ful1e5, e sebelisetsoang li-cursor tsa tloaelo.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Ponelopele e phelang</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ponelopele e lekanyetsang, Roblox e ka shebahala ka tsela e fapaneng.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Boleng {0}, sebaka sa pono {1} studs</value>
+  </data>
 </root>

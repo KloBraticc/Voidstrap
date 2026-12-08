@@ -11758,4 +11758,13 @@ RiShade を有効にしますか?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 により、カスタム カーソルに使用されます。</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ライブプレビュー</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>おおよそのプレビューです。実際の Roblox とは見た目が異なる場合があります。</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>品質 {0}、描画距離 {1} スタッド</value>
+  </data>
 </root>

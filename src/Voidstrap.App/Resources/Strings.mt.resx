@@ -11448,4 +11448,13 @@ Tixgħel RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Sa ful1e5, użat għall-cursors tad-dwana.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Previżjoni diretta</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Previżjoni approssimattiva, Roblox jista’ jidher differenti.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kwalità {0}, distanza tal-viżjoni {1} studs</value>
+  </data>
 </root>

@@ -11450,4 +11450,13 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Waxaa qoray ful1e5, oo loo isticmaalo cursarada gaarka ah.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Horudhac toos ah</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Horudhac qiyaas ah, Roblox wuu ka duwanaan karaa.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Tayada {0}, masaafada aragga {1} studs</value>
+  </data>
 </root>

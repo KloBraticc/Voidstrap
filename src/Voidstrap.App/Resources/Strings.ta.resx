@@ -11447,4 +11447,13 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>மூலம் ful1e5, தனிப்பயன் கர்சர்களுக்குப் பயன்படுத்தப்பட்டது.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>நேரடி முன்னோட்டம்</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>தோராயமான முன்னோட்டம், Roblox வேறுபட்டுத் தோன்றலாம்.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>தரம் {0}, பார்வை தூரம் {1} studs</value>
+  </data>
 </root>

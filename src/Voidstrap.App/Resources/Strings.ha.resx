@@ -11448,4 +11448,13 @@ A kunna RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ta ful1e5, ana amfani da shi don siginan kwamfuta na al'ada.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Samfoti kai tsaye</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Kimanin samfoti, Roblox na iya bambanta.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Inganci {0}, nisan gani {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>විසින් ful1e5, අභිරුචි කර්සර සඳහා භාවිතා කරන ලදී.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>සජීවී පෙරදසුන</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ආසන්න පෙරදසුන, Roblox වෙනස් ලෙස පෙනිය හැක.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ගුණත්වය {0}, දර්ශන දුර {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>پاران ful1e5، ڪسٽم ڪرسر لاء استعمال ڪيو ويو.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>لائيو پيش منظر</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>تقريبي پيش منظر، Roblox مختلف نظر اچي سگهي ٿو.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>معيار {0}، ڏسڻ جو فاصلو {1} studs</value>
+  </data>
 </root>

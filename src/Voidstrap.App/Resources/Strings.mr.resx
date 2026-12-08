@@ -11448,4 +11448,13 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>द्वारे ful1e5, सानुकूल कर्सरसाठी वापरले जाते.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>थेट पूर्वावलोकन</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>अंदाजे पूर्वावलोकन, Roblox वेगळे दिसू शकते.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>गुणवत्ता {0}, दृश्य अंतर {1} studs</value>
+  </data>
 </root>

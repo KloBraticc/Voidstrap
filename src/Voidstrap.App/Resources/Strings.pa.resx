@@ -11448,4 +11448,13 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ਦੁਆਰਾ ful1e5, ਕਸਟਮ ਕਰਸਰਾਂ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ਲਾਈਵ ਝਲਕ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ਅੰਦਾਜ਼ਨ ਝਲਕ, Roblox ਵੱਖਰਾ ਦਿਖ ਸਕਦਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ਗੁਣਵੱਤਾ {0}, ਦ੍ਰਿਸ਼ ਦੂਰੀ {1} studs</value>
+  </data>
 </root>

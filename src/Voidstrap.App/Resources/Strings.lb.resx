@@ -11448,4 +11448,13 @@ RiShade aktivéieren?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Vun ful1e5, benotzt fir Mooss Cursoren.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live Virschau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ongeféier Virschau, Roblox kann anescht ausgesinn.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Qualitéit {0}, Siichtwäit {1} Studs</value>
+  </data>
 </root>

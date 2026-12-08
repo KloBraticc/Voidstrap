@@ -11448,4 +11448,13 @@ Gufungura RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Na ful1e5, ikoreshwa kubiranga indanga.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Igaragaza ry’ako kanya</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Igaragaza rigereranyije, Roblox ishobora kugaragara ukundi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ubwiza {0}, intera yo kureba {1} studs</value>
+  </data>
 </root>

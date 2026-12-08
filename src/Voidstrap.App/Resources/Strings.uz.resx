@@ -11449,4 +11449,13 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5 tomonidan, maxsus kursorlar uchun ishlatiladi.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Jonli oldindan ko‘rish</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Taxminiy oldindan ko‘rish, Roblox boshqacha ko‘rinishi mumkin.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Sifat {0}, ko‘rish masofasi {1} studs</value>
+  </data>
 </root>

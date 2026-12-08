@@ -11447,4 +11447,13 @@ Galluogi RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Gan ful1e5, a ddefnyddir ar gyfer cyrchyddion arfer.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Rhagolwg byw</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Rhagolwg bras, gall Roblox edrych yn wahanol.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ansawdd {0}, pellter gweld {1} stud</value>
+  </data>
 </root>

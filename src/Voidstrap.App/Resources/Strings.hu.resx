@@ -11758,4 +11758,13 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5, egyéni kurzorokhoz használt.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Élő előnézet</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Hozzávetőleges előnézet, a Roblox másképp nézhet ki.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Minőség {0}, látótávolság {1} stud</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ໂດຍ ful1e5, ໃຊ້ສຳລັບເຄີເຊີແບບກຳນົດເອງ.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>ເບິ່ງຕົວຢ່າງສົດ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>ຕົວຢ່າງໂດຍປະມານ, Roblox ອາດເບິ່ງແຕກຕ່າງ.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>ຄຸນນະພາບ {0}, ໄລຍະເບິ່ງ {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ Iespējot RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Autors ful1e5, izmantots pielāgotiem kursoriem.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Tiešraides priekšskatījums</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Aptuvens priekšskatījums, Roblox var izskatīties citādi.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvalitāte {0}, redzamības attālums {1} studs</value>
+  </data>
 </root>

@@ -11448,4 +11448,13 @@ Virkja RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Eftir ful1e5, notað fyrir sérsniðna bendila.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Lifandi forskoðun</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Áætluð forskoðun, Roblox gæti litið öðruvísi út.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Gæði {0}, sjónlengd {1} studs</value>
+  </data>
 </root>

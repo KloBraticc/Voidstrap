@@ -11756,4 +11756,13 @@ RiShade aktivieren?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Von ful1e5, wird für benutzerdefinierte Cursor verwendet.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live Vorschau</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ungefähre Vorschau, Roblox kann anders aussehen.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Qualität {0}, Sichtweite {1} Studs</value>
+  </data>
 </root>

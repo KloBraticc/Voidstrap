@@ -11449,4 +11449,13 @@ Vula i-RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Ngo-ful1e5, esetshenziselwa izikhombisi zangokwezifiso.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Ukubuka kuqala okubukhoma</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ukubuka kuqala okulinganiselwe, iRoblox ingabukeka ihlukile.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ikhwalithi {0}, ibanga lokubona {1} studs</value>
+  </data>
 </root>

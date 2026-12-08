@@ -11447,4 +11447,13 @@ Ekzemplo:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Per ful1e5, uzata por kutimaj kursoroj.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Viva antaŭrigardo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Proksimuma antaŭrigardo, Roblox eble aspektos alie.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvalito {0}, vidodistanco {1} studs</value>
+  </data>
 </root>

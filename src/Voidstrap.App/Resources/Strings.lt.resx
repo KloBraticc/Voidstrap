@@ -11758,4 +11758,13 @@ Pavyzdys:
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>ful1e5, naudojamas pasirinktiniams žymekliams.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Tiesioginė peržiūra</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Apytikslė peržiūra, Roblox gali atrodyti kitaip.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kokybė {0}, matymo atstumas {1} studs</value>
+  </data>
 </root>

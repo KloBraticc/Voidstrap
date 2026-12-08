@@ -11448,4 +11448,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>מאת ful1e5, משמש עבור סמנים מותאמים אישית.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>תצוגה מקדימה חיה</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>תצוגה מקדימה משוערת, Roblox עשוי להיראות אחרת.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>איכות {0}, טווח ראייה {1} studs</value>
+  </data>
 </root>

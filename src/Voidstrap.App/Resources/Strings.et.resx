@@ -11447,4 +11447,13 @@ Kas lubada RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Autor ful1e5, kasutatakse kohandatud kursorite jaoks.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Otsevaade</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Ligikaudne eelvaade, Roblox võib välja näha teisiti.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kvaliteet {0}, nägemiskaugus {1} studs</value>
+  </data>
 </root>

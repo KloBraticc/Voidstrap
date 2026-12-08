@@ -11757,4 +11757,13 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>通过ful1e5，用于自定义光标。</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>实时预览</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>近似预览，实际 Roblox 画面可能有所不同。</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>画质 {0}，可视距离 {1} 格</value>
+  </data>
 </root>

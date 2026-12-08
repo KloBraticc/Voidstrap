@@ -11447,4 +11447,13 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Аўтар ful1e5, выкарыстоўваецца для карыстацкіх курсораў.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Жывы прагляд</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Прыблізны прагляд, Roblox можа выглядаць інакш.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Якасць {0}, далёкасць агляду {1} studs</value>
+  </data>
 </root>

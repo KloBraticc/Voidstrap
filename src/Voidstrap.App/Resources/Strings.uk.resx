@@ -11757,4 +11757,13 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Автор ful1e5, використовується для спеціальних курсорів.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Попередній перегляд наживо</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Приблизний попередній перегляд, у Roblox усе може виглядати інакше.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Якість {0}, дальність огляду {1} стадів</value>
+  </data>
 </root>

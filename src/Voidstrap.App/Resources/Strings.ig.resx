@@ -11448,4 +11448,13 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Site ful1e5, ejiri maka cursors omenala.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Nlele ndụ</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Nlele dị nso, Roblox nwere ike ịdị iche.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Ogo {0}, anya ọhụhụ {1} studs</value>
+  </data>
 </root>

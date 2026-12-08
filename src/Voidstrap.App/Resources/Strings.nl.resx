@@ -11758,4 +11758,13 @@ RiShade inschakelen?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Door ful1e5, gebruikt voor aangepaste cursors.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Live voorbeeld</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Benaderend voorbeeld, Roblox kan er anders uitzien.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Kwaliteit {0}, zichtafstand {1} studs</value>
+  </data>
 </root>

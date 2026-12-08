@@ -11448,4 +11448,13 @@ Cumasaigh RiShade?</value>
   <data name="Ui.About.Credits.Bibata" xml:space="preserve">
     <value>Faoi ful1e5, a úsáidtear le haghaidh cúrsóirí saincheaptha.</value>
   </data>
+  <data name="Ui.FastFlags.Preview.Title" xml:space="preserve">
+    <value>Réamhamharc beo</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Note" xml:space="preserve">
+    <value>Réamhamharc garbh, d’fhéadfadh cuma eile a bheith ar Roblox.</value>
+  </data>
+  <data name="Ui.FastFlags.Preview.Summary" xml:space="preserve">
+    <value>Cáilíocht {0}, fad radhairc {1} stud</value>
+  </data>
 </root>
