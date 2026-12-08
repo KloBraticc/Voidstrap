@@ -93,10 +93,7 @@
             <TextBlock FontSize="14" Text="{resources:Loc Ui_FastFlags_MeshDetail}" />
             <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_ControlHowDetailMeshesAppearIn}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
           </StackPanel>
-          <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <controls:FastFlagPreviewButton Aspect="MeshDetail" />
-            <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_FastFlags_MeshDetail}" IsChecked="{Binding MeshQualityEnabled, Mode=TwoWay}" />
-          </StackPanel>
+          <ui:ToggleSwitch Grid.Column="1" AutomationProperties.Name="{resources:Loc Ui_FastFlags_MeshDetail}" IsChecked="{Binding MeshQualityEnabled, Mode=TwoWay}" />
         </Grid>
       </HeaderedContentControl.Header>
       <StackPanel Margin="0,8,0,0">
@@ -120,13 +117,13 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <StackPanel Grid.Column="0">
-            <TextBlock FontSize="14" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride}" />
+            <StackPanel Orientation="Horizontal">
+              <TextBlock FontSize="14" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride}" />
+              <controls:FastFlagPreviewButton Aspect="Quality" />
+            </StackPanel>
             <TextBlock FontSize="12" Text="{resources:Loc Ui_FastFlags_FRMQualityOverride_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
           </StackPanel>
-          <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <controls:FastFlagPreviewButton Aspect="Quality" />
-            <ui:ToggleSwitch AutomationProperties.Name="{resources:Loc Ui_FastFlags_FRMQualityOverride}" IsChecked="{Binding FRMQualityOverrideEnabled, Mode=TwoWay}" />
-          </StackPanel>
+          <ui:ToggleSwitch Grid.Column="1" AutomationProperties.Name="{resources:Loc Ui_FastFlags_FRMQualityOverride}" IsChecked="{Binding FRMQualityOverrideEnabled, Mode=TwoWay}" />
         </Grid>
       </HeaderedContentControl.Header>
       <StackPanel Margin="0,8,0,0">
@@ -171,11 +168,13 @@
           </HeaderedContentControl.Header>
           <StackPanel>
             <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_FastFlags_ForceGraySky}">
+          <controls:OptionControl.HeaderExtra><controls:FastFlagPreviewButton Aspect="GraySky" /></controls:OptionControl.HeaderExtra>
               <ui:ToggleSwitch IsChecked="{Binding EnableGraySky, Mode=TwoWay}" />
             </controls:OptionControl>
           </StackPanel>
         </ui:CardExpander>
         <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/fastflags/#quality" Description="{resources:Loc Ui_FastFlags_SmoothOutJaggedEdgesHigherValues}" Header="{resources:Loc Menu_FastFlags_Presets_MSAA_Title}">
+          <controls:OptionControl.HeaderExtra><controls:FastFlagPreviewButton Aspect="Msaa" /></controls:OptionControl.HeaderExtra>
           <ComboBox Width="200" Margin="5,0,0,0" Padding="10,5,10,5" ItemsSource="{Binding MSAALevels.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedMSAALevel, Mode=TwoWay}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
@@ -185,27 +184,25 @@
           </ComboBox>
         </controls:OptionControl>
         <controls:OptionControl Description="{resources:Loc Ui_FastFlags_AdjustTheQualityOfTexturesHigher}" Header="{resources:Loc Menu_FastFlags_Presets_TextureQuality_Title}">
-          <StackPanel Orientation="Horizontal">
-            <controls:FastFlagPreviewButton Aspect="TextureQuality" />
-            <ComboBox Width="200" Margin="5,0,0,0" Padding="10,5,10,5" ItemsSource="{Binding TextureQualities.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedTextureQuality, Mode=TwoWay}">
+          <controls:OptionControl.HeaderExtra><controls:FastFlagPreviewButton Aspect="TextureQuality" /></controls:OptionControl.HeaderExtra>
+          <ComboBox Width="200" Margin="5,0,0,0" Padding="10,5,10,5" ItemsSource="{Binding TextureQualities.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedTextureQuality, Mode=TwoWay}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <TextBlock Text="{Binding ., Converter={StaticResource EnumNameConverter}}" />
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ComboBox>
-          </StackPanel>
         </controls:OptionControl>
         <controls:OptionControl Description="{resources:Loc Menu_FastFlags_Presets_FixDisplayScaling_Description}" Header="{resources:Loc Menu_FastFlags_Presets_FixDisplayScaling_Title}" HelpLink="https://wiki.voidstrapp.pages.dev/features/fastflags/#window">
           <ui:ToggleSwitch IsChecked="{Binding FixDisplayScaling, Mode=TwoWay}" />
         </controls:OptionControl>
         <controls:OptionControl Description="{resources:Loc Ui_FastFlags_ControlsGrassRenderDistanceInRoblox}" Header="{resources:Loc Ui_FastFlags_GrassDistance}">
+          <controls:OptionControl.HeaderExtra><controls:FastFlagPreviewButton Aspect="Grass" /></controls:OptionControl.HeaderExtra>
           <StackPanel Orientation="Horizontal">
-            <controls:FastFlagPreviewButton Aspect="Grass" />
             <TextBlock VerticalAlignment="Center" Text="{resources:Loc Ui_FastFlags_Min}" Margin="0,0,8,0" />
-            <ui:TextBox Width="80" Padding="8,4" Text="{Binding MinGrassDistance, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PreviewTextInput="ValidateInt" />
+            <ui:TextBox Width="80" Padding="8,4" Text="{Binding MinGrassDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="ValidateInt" />
             <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" />
-            <ui:TextBox Width="80" Padding="8,4" Text="{Binding MaxGrassDistance, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PreviewTextInput="ValidateInt" />
+            <ui:TextBox Width="80" Padding="8,4" Text="{Binding MaxGrassDistance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PreviewTextInput="ValidateInt" />
             <TextBlock VerticalAlignment="Center" Text="{resources:Loc Ui_FastFlags_Max}" Margin="8,0,0,0" />
           </StackPanel>
         </controls:OptionControl>

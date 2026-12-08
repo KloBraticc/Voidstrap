@@ -18,6 +18,14 @@ public partial class OptionControl : UserControl
 
     private bool _descriptionWidthQueued;
 
+    public static readonly DependencyProperty HeaderExtraProperty = DependencyProperty.Register(nameof(HeaderExtra), typeof(object), typeof(OptionControl));
+
+    public object? HeaderExtra
+    {
+        get => GetValue(HeaderExtraProperty);
+        set => SetValue(HeaderExtraProperty, value);
+    }
+
     public static readonly DependencyProperty HeaderProperty = DependencyProperty.Register(
         "Header",
         typeof(string),

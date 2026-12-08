@@ -29,7 +29,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private static readonly SemaphoreSlim InstallGate = new(1, 1);
         private static readonly SemaphoreSlim RenderGate = new(1, 1);
         private static readonly Dictionary<string, BitmapSource> Frames = new();
-        private static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
+        public static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
         private static string? _placeHash;
         private static int _failures;
 
@@ -71,6 +71,58 @@ namespace Voidstrap.Integrations.FastFlagPreview
         {
             lock (Frames)
                 return Frames.TryGetValue(CacheKey(frame, RobloxCookie.Exists), out BitmapSource? image) ? image : null;
+        }
+
+        private static readonly LinkedList<FastFlagPreviewFrame> Queue = new();
+        private static bool _queueRunning;
+
+        public static void Prewarm(IEnumerable<FastFlagPreviewFrame> frames, bool urgent)
+        {
+            if (!IsSupported || _failures >= MaxFailures || !Marked(ContentMarkerPath) || !File.Exists(ExePath))
+                return;
+            lock (Queue)
+            {
+                foreach (FastFlagPreviewFrame frame in urgent ? frames.Reverse() : frames)
+                {
+                    if (TryGetCached(frame) != null)
+                        continue;
+                    Queue.Remove(frame);
+                    if (urgent)
+                        Queue.AddFirst(frame);
+                    else
+                        Queue.AddLast(frame);
+                }
+                if (_queueRunning || Queue.Count == 0)
+                    return;
+                _queueRunning = true;
+            }
+            _ = Task.Run(DrainQueueAsync);
+        }
+
+        private static async Task DrainQueueAsync()
+        {
+            while (true)
+            {
+                FastFlagPreviewFrame frame;
+                lock (Queue)
+                {
+                    if (Queue.First is not LinkedListNode<FastFlagPreviewFrame> node || _failures >= MaxFailures)
+                    {
+                        Queue.Clear();
+                        _queueRunning = false;
+                        return;
+                    }
+                    frame = node.Value;
+                    Queue.RemoveFirst();
+                }
+                try
+                {
+                    await RenderAsync(frame, null, CancellationToken.None);
+                }
+                catch (Exception ex) when (ex is not OutOfMemoryException)
+                {
+                }
+            }
         }
 
         private static string CacheKey(FastFlagPreviewFrame frame, bool signedIn) => frame.Key + (signedIn ? "-a" : "-g");
@@ -180,7 +232,10 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 int exit = await RunAsync(args, env, RenderTimeoutMs, token);
                 if (exit != 0 || !File.Exists(temp) || new FileInfo(temp).Length == 0)
                     throw new InvalidOperationException("The preview renderer failed, exit code " + exit);
-                File.Move(temp, path, true);
+                if (frame.GraySky)
+                    WriteGraySky(temp, path);
+                else
+                    File.Move(temp, path, true);
             }
             finally
             {
@@ -371,6 +426,47 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 throw new TimeoutException("The preview renderer timed out");
             }
             return process.ExitCode;
+        }
+
+        private static void WriteGraySky(string source, string destination)
+        {
+            BitmapSource image = new FormatConvertedBitmap(Load(File.ReadAllBytes(source)), System.Windows.Media.PixelFormats.Bgra32, null, 0);
+            int width = image.PixelWidth;
+            int height = image.PixelHeight;
+            int stride = width * 4;
+            byte[] pixels = new byte[stride * height];
+            image.CopyPixels(pixels, stride, 0);
+            bool[] seen = new bool[width * height];
+            Stack<int> pending = new();
+            for (int x = 0; x < width; x++)
+                pending.Push(x);
+            while (pending.Count > 0)
+            {
+                int index = pending.Pop();
+                if (seen[index])
+                    continue;
+                seen[index] = true;
+                int offset = index * 4;
+                int blue = pixels[offset];
+                int green = pixels[offset + 1];
+                int red = pixels[offset + 2];
+                if (blue < red + 30 || blue < green)
+                    continue;
+                byte gray = (byte)Math.Clamp(110 + (red + green + blue) / 12, 0, 255);
+                pixels[offset] = gray;
+                pixels[offset + 1] = gray;
+                pixels[offset + 2] = gray;
+                int x0 = index % width;
+                int y0 = index / width;
+                if (x0 > 0) pending.Push(index - 1);
+                if (x0 < width - 1) pending.Push(index + 1);
+                if (y0 < height - 1) pending.Push(index + width);
+                if (y0 > 0) pending.Push(index - width);
+            }
+            PngBitmapEncoder encoder = new();
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixels, stride)));
+            using FileStream output = File.Create(destination);
+            encoder.Save(output);
         }
 
         private static void TryDelete(string path)

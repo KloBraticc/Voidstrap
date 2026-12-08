@@ -6,6 +6,7 @@
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <TextBlock Name="HeaderTextBlock" Grid.Column="0" FontSize="14" />
           <ui:Button x:Name="HelpLinkButton" Grid.Column="1" Margin="4,0,0,0" MinWidth="20" MinHeight="20" Padding="0" BorderThickness="0"
@@ -13,6 +14,7 @@
                      FontSize="{DynamicResource DefaultIconFontSize}" Cursor="Hand" Visibility="Collapsed"
                      Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" ToolTip="{resources:Loc Menu_MoreInfo}"
                      AutomationProperties.Name="{resources:Loc Menu_MoreInfo}" />
+          <ContentPresenter Grid.Column="2" Margin="4,0,0,0" VerticalAlignment="Center" Content="{Binding HeaderExtra, ElementName=RootControl}" />
         </Grid>
         <local:MarkdownTextBlock x:Name="DescriptionTextBlock" Margin="0,2,0,0" HorizontalAlignment="Left" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
       </StackPanel>

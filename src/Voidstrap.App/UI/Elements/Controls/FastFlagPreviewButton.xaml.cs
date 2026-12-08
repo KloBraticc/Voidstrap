@@ -29,6 +29,13 @@ namespace Voidstrap.UI.Elements.Controls
                 Visibility = Visibility.Collapsed;
         }
 
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
+            if (!RustudioRenderer.LowEnd)
+                RustudioRenderer.Prewarm(FastFlagPreviewFrame.Variants(Aspect), false);
+        }
+
         private void OnTipOpened(object sender, RoutedEventArgs e) => LoadFrames();
 
         private void OnTipClosed(object sender, RoutedEventArgs e) => _version++;
