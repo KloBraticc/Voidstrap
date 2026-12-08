@@ -149,7 +149,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                         return ready;
                     string? cookie = RobloxCookie.Get();
                     string key = CacheKey(frame, !string.IsNullOrEmpty(cookie));
-                    string path = Path.Combine(FramesDir, PlaceHash + "-r2-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
+                    string path = Path.Combine(FramesDir, PlaceHash + "-r3-" + key + "-" + Width(frame) + "x" + Height(frame) + ".png");
                     if (!File.Exists(path))
                         await RenderFileAsync(frame, path, cookie, token);
                     BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
@@ -209,7 +209,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             {
                 Dictionary<string, string> env = new()
                 {
-                    ["RUSTUDIO_PERF_QUALITY"] = frame.Quality <= 3 ? "manual" : "automatic",
+                    ["RUSTUDIO_PERF_QUALITY"] = frame.Quality <= 3 || frame.Quality >= 21 ? "manual" : "automatic",
                     ["RUSTUDIO_AUTO_QUALITY_LEVEL"] = frame.Quality.ToString(),
                     ["RUSTUDIO_PERF_DETAIL"] = Lowest(frame.Detail, frame.Quality <= 3 ? "low" : frame.Quality <= 10 ? "medium" : "high"),
                     ["RUSTUDIO_PERF_GRASS"] = Lowest(frame.Grass, frame.Quality <= 3 ? "off" : frame.Quality <= 10 ? "reduced" : "full"),
