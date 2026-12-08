@@ -673,6 +673,8 @@ public static partial class LinuxRosemary
 
 	public static IReadOnlyList<int> RunningProcessIds(RosemaryApplication application)
 	{
+		if (!IsSupportedHost)
+			return [];
 		List<int> found = [];
 		string bundle = ApplicationPath(application);
 		foreach (int processId in UnixSystem.ProcessIds())
