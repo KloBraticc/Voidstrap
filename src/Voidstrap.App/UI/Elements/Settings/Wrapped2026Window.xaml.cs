@@ -2844,21 +2844,26 @@ public partial class Wrapped2026Window : Window
         if (_data == null || _data.UserId <= 0)
             return;
 
-        List<string> query = new()
+        Dictionary<string, object> payload = new()
         {
-            $"b={_data.Badges2026Count}",
+            ["b"] = _data.Badges2026Count,
         };
         if (_data.TopExperiences.Count > 0)
         {
             WrappedExperience topExp = _data.TopExperiences[0];
-            query.Add($"g={Uri.EscapeDataString(topExp.Name)}");
+            payload["g"] = topExp.Name;
             if (topExp.UniverseId > 0)
-                query.Add($"gi={topExp.UniverseId}");
+                payload["gi"] = topExp.UniverseId;
         }
         if (_data.RarestBadge2026 != null)
-            query.Add($"r={Uri.EscapeDataString(_data.RarestBadge2026.Name)}");
+            payload["r"] = _data.RarestBadge2026.Name;
 
-        string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}?{string.Join("&", query)}";
+        string json = System.Text.Json.JsonSerializer.Serialize(payload);
+        string token = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(json))
+            .TrimEnd('=')
+            .Replace('+', '-')
+            .Replace('/', '_');
+        string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}?d={token}";
         try
         {
             System.Windows.Clipboard.SetText(url);
