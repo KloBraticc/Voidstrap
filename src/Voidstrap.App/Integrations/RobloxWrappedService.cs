@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 
 namespace Voidstrap.Integrations;
 
@@ -376,6 +376,7 @@ internal static class RobloxWrappedService
         Dictionary<long, (int Count, string Name)> placeCounts = new();
         string? cursor = null;
         bool sawOlderThanTarget = false;
+        int emptyTargetPages = 0;
         bool capped = false;
         bool refused = false;
 
@@ -462,11 +463,16 @@ internal static class RobloxWrappedService
                     }
                 }
 
+                // The badges list is not ordered by award date, so one older badge does not mean
+                // the rest are older. Only stop once two consecutive pages hold no badge from the target year.
+                bool pageHadTarget = batch.Any(b => dates.TryGetValue(b.Id, out DateTimeOffset d) && d.ToLocalTime().Year == App.WrappedYear);
+                emptyTargetPages = pageHadTarget ? 0 : emptyTargetPages + 1;
+
                 cursor = ReadString(doc.RootElement, "nextPageCursor");
-                if (string.IsNullOrEmpty(cursor) || sawOlderThanTarget)
+                if (string.IsNullOrEmpty(cursor) || (sawOlderThanTarget && emptyTargetPages >= 2))
                     break;
 
-                if (page == MaxBadgePages - 1 && !string.IsNullOrEmpty(cursor) && !sawOlderThanTarget)
+                if (page == MaxBadgePages - 1 && !string.IsNullOrEmpty(cursor))
                     capped = true;
             }
         }
@@ -800,8 +806,9 @@ internal static class RobloxWrappedService
 
         List<GameAccumulator> candidates = byUniverse.Values
             .Where(g => g.UniverseId > 0)
-            .OrderByDescending(g => g.IsFavorite)
+            .OrderByDescending(g => g.Hours2026 > 0 || g.Badges2026 > 0 || g.Sessions2026 > 0)
             .ThenByDescending(g => g.Hours2026)
+            .ThenByDescending(g => g.Badges2026)
             .ThenByDescending(ScoreExperience)
             .Take(12)
             .ToList();
@@ -818,10 +825,10 @@ internal static class RobloxWrappedService
 
         List<GameAccumulator> ranked = candidates
             .Where(c => c.Name.Length > 0)
-            .OrderByDescending(c => c.IsFavorite)
+            .OrderByDescending(c => c.Hours2026 > 0 || c.Badges2026 > 0 || c.Sessions2026 > 0)
             .ThenByDescending(c => c.Hours2026)
-            .ThenByDescending(ScoreExperience)
             .ThenByDescending(c => c.Badges2026)
+            .ThenByDescending(ScoreExperience)
             .ThenByDescending(c => c.TotalVisits)
             .ToList();
 
@@ -1445,14 +1452,18 @@ internal static class RobloxWrappedService
         {
             string sub = $"{friendsCount:N0} friends and {followersCount:N0} followers part of your {App.WrappedYear} Roblox circle.";
             string tag = yearsOnRoblox > 0 ? $"{yearsOnRoblox} YRS ON ROBLOX" : $"{App.WrappedYear} CIRCLE";
-            return ("ROBLOX CONNECTIONS", friendsCount + followersCount, false, sub, tag);
+            return ("FRIENDS + FOLLOWERS", friendsCount + followersCount, false, sub, tag);
         }
 
-        int yrs = Math.Max(1, yearsOnRoblox);
-        string createdSub = created.HasValue
-            ? $"Account created {created.Value.ToLocalTime():MMMM d, yyyy}. {topExperiencesCount} featured picks ready."
-            : $"Your {App.WrappedYear} Voidstrap and Roblox snapshot.";
-        return ("YEARS ON ROBLOX", yrs, false, createdSub, "ROBLOX VETERAN");
+        if (created.HasValue)
+        {
+            long accountDays = Math.Max(1, (long)(DateTimeOffset.UtcNow - created.Value).TotalDays);
+            string createdSub = $"Account created {created.Value.UtcDateTime:MMMM d, yyyy}. Play, earn badges and make friends to fill out your {App.WrappedYear} Wrapped.";
+            string createdTag = yearsOnRoblox >= 1 ? $"{yearsOnRoblox} {(yearsOnRoblox == 1 ? "YEAR" : "YEARS")} ON ROBLOX" : "NEW TO ROBLOX";
+            return ("DAYS ON ROBLOX", accountDays, false, createdSub, createdTag);
+        }
+
+        return ("YOUR " + App.WrappedYear, App.WrappedYear, false, $"Your {App.WrappedYear} Voidstrap and Roblox snapshot.", "WRAPPED");
     }
 
     private static async Task<JsonDocument?> GetJsonAsync(string url, string? cookie, CancellationToken token)
