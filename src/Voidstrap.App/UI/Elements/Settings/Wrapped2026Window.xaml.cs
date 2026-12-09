@@ -95,14 +95,10 @@ public partial class Wrapped2026Window : Window
 
     private sealed class HackerStreamState
     {
-        public required TextBlock Element { get; init; }
         public required TranslateTransform Translate { get; init; }
-        public required char[] Glyphs { get; init; }
-        public required double X { get; init; }
         public required double Speed { get; init; }
         public required double StreamHeight { get; init; }
         public double Y { get; set; }
-        public double MutateAccum { get; set; }
     }
 
     private sealed class GridPopCellState
@@ -146,6 +142,7 @@ public partial class Wrapped2026Window : Window
     private bool _ringPointerActive;
     private bool _starPointerActive;
     private bool _nextDelayed;
+    private bool _slideTransitioning;
     private double _pointerVx;
     private double _pointerVy;
     private double _lastGridShiftX;
@@ -176,13 +173,13 @@ public partial class Wrapped2026Window : Window
 
         _ringNodeTimer = new DispatcherTimer(DispatcherPriority.Normal)
         {
-            Interval = TimeSpan.FromMilliseconds(20),
+            Interval = TimeSpan.FromMilliseconds(33),
         };
         _ringNodeTimer.Tick += OnRingNodeTimerTick;
 
         _squadOrbitTimer = new DispatcherTimer(DispatcherPriority.Normal)
         {
-            Interval = TimeSpan.FromMilliseconds(20),
+            Interval = TimeSpan.FromMilliseconds(33),
         };
         _squadOrbitTimer.Tick += OnSquadOrbitTimerTick;
 
@@ -308,9 +305,6 @@ public partial class Wrapped2026Window : Window
         _lastStarTick = now;
         _lastHackerTick = now;
 
-        for (int i = 0; i < _ambientStoryboards.Count; i++)
-            _ambientStoryboards[i].Resume();
-
         if (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0)
             _ringNodeTimer.Start();
 
@@ -327,11 +321,6 @@ public partial class Wrapped2026Window : Window
         _starPointerActive = false;
         ReleaseGrabbedStar();
 
-        _ringNodeTimer.Stop();
-        _squadOrbitTimer.Stop();
-
-        for (int i = 0; i < _ambientStoryboards.Count; i++)
-            _ambientStoryboards[i].Pause();
     }
 
     private void OnWindowPreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
@@ -526,14 +515,10 @@ public partial class Wrapped2026Window : Window
 
             _hackerStreams.Add(new HackerStreamState
             {
-                Element = tb,
                 Translate = translate,
-                Glyphs = glyphs,
-                X = x,
                 Y = y,
                 Speed = speed,
                 StreamHeight = streamHeight,
-                MutateAccum = _hackerRng.NextDouble() * 0.22,
             });
         }
     }
@@ -1071,7 +1056,6 @@ public partial class Wrapped2026Window : Window
         if (_hackerStreams.Count == 0)
             return;
 
-        const string glyphPool = "01ABCDEF79XV#$%*+<>:=";
         double dt = Math.Clamp((now - _lastHackerTick) * 0.001, 0.001, 0.05);
         _lastHackerTick = now;
 
@@ -1085,15 +1069,6 @@ public partial class Wrapped2026Window : Window
                 stream.Y = -stream.StreamHeight - 16.0;
 
             stream.Translate.Y = stream.Y;
-
-            stream.MutateAccum += dt;
-            if (stream.MutateAccum >= 0.22)
-            {
-                stream.MutateAccum = 0;
-                int idx = _hackerRng.Next(stream.Glyphs.Length);
-                stream.Glyphs[idx] = glyphPool[_hackerRng.Next(glyphPool.Length)];
-                stream.Element.Text = FormatHackerColumn(stream.Glyphs);
-            }
         }
     }
 
@@ -1439,8 +1414,9 @@ public partial class Wrapped2026Window : Window
 
     private void ShowSlide(int index, int direction)
     {
-        if (_slides.Count == 0)
+        if (_slides.Count == 0 || _slideTransitioning)
             return;
+        _slideTransitioning = true;
         index = Math.Clamp(index, 0, _slides.Count - 1);
         _currentSlideIndex = index;
 
@@ -1473,63 +1449,52 @@ public partial class Wrapped2026Window : Window
         SlideHost.BeginAnimation(OpacityProperty, null);
         SlideHost.Opacity = 0;
         DoubleAnimation fade = new(0, 1, duration) { EasingFunction = ease };
+        fade.Completed += (_, _) => _slideTransitioning = false;
         SlideHost.BeginAnimation(OpacityProperty, fade);
 
         double startX = direction * 28.0;
         double startY = direction == 0 ? 18.0 : 8.0;
-        double startScale = 0.975;
-
         switch (entry.Key)
         {
             case "welcome":
                 startX = 0;
                 startY = 12.0;
-                startScale = 0.90;
                 break;
             case "hero":
                 startX = 0;
                 startY = 42.0;
-                startScale = 0.94;
                 break;
             case "experiences":
                 startX = direction >= 0 ? 56.0 : -56.0;
                 startY = 0;
-                startScale = 0.97;
                 break;
             case "account_age":
                 startX = 0;
                 startY = 24.0;
-                startScale = 0.86;
                 break;
             case "badge":
                 startX = 0;
                 startY = -36.0;
-                startScale = 0.92;
                 break;
             case "friends_intro":
                 startX = 0;
                 startY = 16.0;
-                startScale = 0.94;
                 break;
             case "squad":
                 startX = 0;
                 startY = 0;
-                startScale = 0.88;
                 break;
             case "sidekick":
                 startX = -48.0;
                 startY = 18.0;
-                startScale = 0.95;
                 break;
             case "identity":
                 startX = 0;
                 startY = 36.0;
-                startScale = 0.96;
                 break;
             case "summary":
                 startX = 0;
                 startY = 0;
-                startScale = 1.06;
                 break;
         }
 
@@ -1539,13 +1504,6 @@ public partial class Wrapped2026Window : Window
         SlideTranslate.Y = startY;
         SlideTranslate.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(startX, 0, duration) { EasingFunction = ease });
         SlideTranslate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(startY, 0, duration) { EasingFunction = ease });
-
-        SlideScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
-        SlideScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
-        SlideScale.ScaleX = startScale;
-        SlideScale.ScaleY = startScale;
-        SlideScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(startScale, 1.0, duration) { EasingFunction = ease });
-        SlideScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(startScale, 1.0, duration) { EasingFunction = ease });
 
         if (_countTargets.Count > 0)
         {

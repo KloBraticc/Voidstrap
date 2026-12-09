@@ -800,7 +800,9 @@ internal static class RobloxWrappedService
 
         List<GameAccumulator> candidates = byUniverse.Values
             .Where(g => g.UniverseId > 0)
-            .OrderByDescending(ScoreExperience)
+            .OrderByDescending(g => g.IsFavorite)
+            .ThenByDescending(g => g.Hours2026)
+            .ThenByDescending(ScoreExperience)
             .Take(12)
             .ToList();
 
@@ -816,9 +818,10 @@ internal static class RobloxWrappedService
 
         List<GameAccumulator> ranked = candidates
             .Where(c => c.Name.Length > 0)
-            .OrderByDescending(ScoreExperience)
-            .ThenByDescending(c => c.Badges2026)
+            .OrderByDescending(c => c.IsFavorite)
             .ThenByDescending(c => c.Hours2026)
+            .ThenByDescending(ScoreExperience)
+            .ThenByDescending(c => c.Badges2026)
             .ThenByDescending(c => c.TotalVisits)
             .ToList();
 
