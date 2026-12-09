@@ -997,7 +997,7 @@
               <Frame.OpacityMask>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                   <GradientStop Offset="0.0" Color="#FF000000" />
-                  <GradientStop Offset="0.94" Color="#FF000000" />
+                  <GradientStop Offset="0.88" Color="#FF000000" />
                   <GradientStop Offset="1.0" Color="#00000000" />
                 </LinearGradientBrush>
               </Frame.OpacityMask>
