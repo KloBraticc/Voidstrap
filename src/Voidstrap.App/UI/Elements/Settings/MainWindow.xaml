@@ -946,6 +946,7 @@
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid Row="0" Margin="0,0,0,5">
           <Grid.ColumnDefinitions>
@@ -992,8 +993,112 @@
               <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <StackPanel x:Name="ModTopBannerHost" Grid.Row="0" Margin="0,0,12,0" />
-            <Frame Name="RootFrame" Grid.Row="1" ClipToBounds="True" />
+            <Frame Name="RootFrame" Grid.Row="1" ClipToBounds="True">
+              <Frame.OpacityMask>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                  <GradientStop Offset="0.0" Color="#FF000000" />
+                  <GradientStop Offset="0.94" Color="#FF000000" />
+                  <GradientStop Offset="1.0" Color="#00000000" />
+                </LinearGradientBrush>
+              </Frame.OpacityMask>
+            </Frame>
             <StackPanel x:Name="ModBottomBannerHost" Grid.Row="2" Margin="0,0,12,0" />
+          </Grid>
+        </Border>
+        <Border x:Name="StatusBarHost" Grid.Row="2" VerticalAlignment="Bottom" MinHeight="62" CornerRadius="0" Padding="0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+          <Grid>
+            <StatusBar Name="RootStatusBar" Padding="15,10" BorderThickness="0" Background="Transparent">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" MinWidth="0" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                  </Grid>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <StatusBarItem Grid.Column="0" Padding="0">
+                <Border x:Name="StatusBarBarHost" />
+              </StatusBarItem>
+              <StatusBarItem Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="8,0" ClipToBounds="True">
+                <Button x:Name="ManageModsButton"
+                  MaxWidth="260"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Cursor="Hand"
+                  Click="ManageModsButton_Click"
+                  AutomationProperties.Name="{resources:Loc Ui_Main_ManageMods}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                      <Border x:Name="RootBorder"
+                      Padding="8,4"
+                      Background="Transparent"
+                      Opacity="0.72"
+                      SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="RootBorder" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                          <Setter TargetName="RootBorder" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Width="15"
+                    Height="15"
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Stretch="Uniform"
+                    Fill="{DynamicResource TextFillColorPrimaryBrush}"
+                    Data="F0 M 2.5,0 L 13.5,0 A 2.5,2.5 0 0 1 16,2.5 L 16,13.5 A 2.5,2.5 0 0 1 13.5,16 L 2.5,16 A 2.5,2.5 0 0 1 0,13.5 L 0,2.5 A 2.5,2.5 0 0 1 2.5,0 Z M 7,2.5 L 7,6.2 L 4.6,6.2 L 8,9.8 L 11.4,6.2 L 9,6.2 L 9,2.5 Z M 3,10.2 L 3,13.5 L 13,13.5 L 13,10.2 L 11.3,10.2 L 11.3,11.9 L 4.7,11.9 L 4.7,10.2 Z" />
+                    <TextBlock x:Name="ManageModsLabel"
+                         VerticalAlignment="Center"
+                         FontSize="13"
+                         FontWeight="Medium"
+                         Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                         Text="{resources:Loc Ui_Main_ManageMods}" />
+                    <Border x:Name="ManageModsAppliedBadge"
+                      Margin="8,0,0,0"
+                      Padding="6,1"
+                      VerticalAlignment="Center"
+                      CornerRadius="4"
+                      Visibility="Collapsed"
+                      Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                      BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                      BorderThickness="1">
+                      <TextBlock x:Name="ManageModsAppliedText"
+                           VerticalAlignment="Center"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource SystemAccentBrush}" />
+                    </Border>
+                  </StackPanel>
+                </Button>
+              </StatusBarItem>
+              <StatusBarItem Grid.Column="2" Padding="0,0,8,0">
+                <ui:SplitButton Name="InstallLaunchButton" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center"
+                          Background="{DynamicResource AccentFillColorPrimaryBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                          AutomationProperties.Name="{Binding Text, ElementName=LaunchActionText}"
+                          Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}">
+                  <TextBlock x:Name="LaunchActionText" Margin="7,0" Text="{resources:Loc Installer_Install_Title}" />
+                </ui:SplitButton>
+              </StatusBarItem>
+              <StatusBarItem Grid.Column="3" Padding="0,0,8,0">
+                <ui:Button x:Name="FooterSaveButton" MinWidth="58" Height="35" Padding="12,0" FontSize="14" Appearance="Secondary" Content="{resources:Loc Menu_Save}" Command="{Binding SaveSettingsCommand, Mode=OneWay}" Click="Button_Click_1" />
+              </StatusBarItem>
+              <StatusBarItem Grid.Column="4" Padding="0">
+                <ui:Button x:Name="FooterCloseButton" MinWidth="58" Padding="12,0" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center" Appearance="Secondary" Content="{resources:Loc Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneTime}" Click="Button_Click_2" />
+              </StatusBarItem>
+            </StatusBar>
           </Grid>
         </Border>
       </Grid>
@@ -1017,99 +1122,6 @@
         <ui:Button Width="34" Height="30" Padding="0" Content="+" FontSize="15" Click="ZoomIn_Click" ToolTip="{resources:Loc Ui_Main_ZoomIn}" />
         <ui:Button Height="30" Margin="10,0,0,0" Padding="12,0" Content="{resources:Loc Common_Reset}" Click="ZoomReset_Click" />
       </StackPanel>
-    </Border>
-    <Border x:Name="StatusBarHost" Grid.Row="2" VerticalAlignment="Bottom" MinHeight="62" CornerRadius="0" Padding="0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{ui:ThemeResource ControlFillColorDefaultBrush}">
-      <Grid>
-        <StatusBar Name="RootStatusBar" Padding="15,10" BorderThickness="0" Background="Transparent">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-              </Grid>
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <StatusBarItem Grid.Column="0" Padding="0">
-            <Border x:Name="StatusBarBarHost" />
-          </StatusBarItem>
-          <StatusBarItem Grid.Column="2" Padding="0,0,8,0">
-            <ui:SplitButton Name="InstallLaunchButton" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center"
-                            Background="{DynamicResource AccentFillColorPrimaryBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                            AutomationProperties.Name="{Binding Text, ElementName=LaunchActionText}"
-                            Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}">
-              <TextBlock x:Name="LaunchActionText" Margin="7,0" Text="{resources:Loc Installer_Install_Title}" />
-            </ui:SplitButton>
-          </StatusBarItem>
-          <StatusBarItem Grid.Column="3" Padding="0,0,8,0">
-            <ui:Button x:Name="FooterSaveButton" MinWidth="58" Height="35" Padding="12,0" FontSize="14" Appearance="Secondary" Content="{resources:Loc Menu_Save}" Command="{Binding SaveSettingsCommand, Mode=OneWay}" Click="Button_Click_1" />
-          </StatusBarItem>
-          <StatusBarItem Grid.Column="4" Padding="0">
-            <ui:Button x:Name="FooterCloseButton" MinWidth="58" Padding="12,0" FontSize="14" Height="{Binding ActualHeight, ElementName=FooterSaveButton}" MinHeight="0" HorizontalAlignment="Center" Appearance="Secondary" Content="{resources:Loc Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneTime}" Click="Button_Click_2" />
-          </StatusBarItem>
-        </StatusBar>
-        <Button x:Name="ManageModsButton"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Cursor="Hand"
-                Click="ManageModsButton_Click"
-                AutomationProperties.Name="{resources:Loc Ui_Main_ManageMods}">
-          <Button.Template>
-            <ControlTemplate TargetType="{x:Type Button}">
-              <Border x:Name="RootBorder"
-                      Padding="8,4"
-                      Background="Transparent"
-                      Opacity="0.72"
-                      SnapsToDevicePixels="True">
-                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="RootBorder" Property="Opacity" Value="1" />
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                  <Setter TargetName="RootBorder" Property="Opacity" Value="0.85" />
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Button.Template>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <Path Width="15"
-                  Height="15"
-                  Margin="0,0,8,0"
-                  VerticalAlignment="Center"
-                  Stretch="Uniform"
-                  Fill="{DynamicResource TextFillColorPrimaryBrush}"
-                  Data="F0 M 2.5,0 L 13.5,0 A 2.5,2.5 0 0 1 16,2.5 L 16,13.5 A 2.5,2.5 0 0 1 13.5,16 L 2.5,16 A 2.5,2.5 0 0 1 0,13.5 L 0,2.5 A 2.5,2.5 0 0 1 2.5,0 Z M 7,2.5 L 7,6.2 L 4.6,6.2 L 8,9.8 L 11.4,6.2 L 9,6.2 L 9,2.5 Z M 3,10.2 L 3,13.5 L 13,13.5 L 13,10.2 L 11.3,10.2 L 11.3,11.9 L 4.7,11.9 L 4.7,10.2 Z" />
-            <TextBlock x:Name="ManageModsLabel"
-                       VerticalAlignment="Center"
-                       FontSize="13"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                       Text="{resources:Loc Ui_Main_ManageMods}" />
-            <Border x:Name="ManageModsAppliedBadge"
-                    Margin="8,0,0,0"
-                    Padding="6,1"
-                    VerticalAlignment="Center"
-                    CornerRadius="4"
-                    Visibility="Collapsed"
-                    Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                    BorderThickness="1">
-              <TextBlock x:Name="ManageModsAppliedText"
-                         VerticalAlignment="Center"
-                         FontSize="11.5"
-                         FontWeight="SemiBold"
-                         Foreground="{DynamicResource SystemAccentBrush}" />
-            </Border>
-          </StackPanel>
-        </Button>
-      </Grid>
     </Border>
     <Grid x:Name="SpotifyOverlay" Grid.RowSpan="3" Panel.ZIndex="1100" Visibility="Hidden" Opacity="0" IsHitTestVisible="False" ClipToBounds="True">
       <Border Background="#4D000000" MouseLeftButtonDown="SpotifyScrim_MouseLeftButtonDown" />
