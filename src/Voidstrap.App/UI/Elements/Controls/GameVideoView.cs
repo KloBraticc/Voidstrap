@@ -184,7 +184,7 @@ public sealed class GameVideoView : ContentControl
         _playingPath = path;
         _frameVersion = 0;
         _portableStarted = DateTime.UtcNow;
-        _image = new Image { Stretch = Stretch.UniformToFill };
+        _image = new Image { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         RenderOptions.SetBitmapScalingMode(_image, BitmapScalingMode.HighQuality);
         Content = _image;
         _media = new HomepageBackgroundMedia(path, 30d, 960, 540);
@@ -279,8 +279,8 @@ public sealed class GameVideoView : ContentControl
             string source = Uri.EscapeDataString(Path.GetFileName(path));
             await File.WriteAllTextAsync(
                 Path.Combine(Path.GetDirectoryName(path)!, page),
-                "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
-                    + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
+                "<!doctype html><html><body style=\"margin:0;background:#000000;overflow:hidden\">"
+                    + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:contain;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
                     + "</body></html>"
             );
             if (!ReferenceEquals(Content, view) || !IsVisible || VideoPath != path)

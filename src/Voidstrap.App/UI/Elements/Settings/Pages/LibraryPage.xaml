@@ -605,7 +605,7 @@
               </Grid.ColumnDefinitions>
               <StackPanel>
                 <Grid Height="330" util:RoundedClip.Radius="8" Background="#000000">
-                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMedia, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMedia, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
                   <controls:GameVideoView x:Name="GameVideo" VideoPath="{Binding GameVideoPath}" Visibility="{Binding GameVideoVisibility}" />
                   <Border Width="48" Height="48" CornerRadius="24" Background="#73000000" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="{Binding IsVideoLoading, Converter={StaticResource BoolToVis}}">
                     <ui:ProgressRing Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Foreground="{DynamicResource SystemAccentBrush}" />
