@@ -78,6 +78,34 @@ if ($Only.Count -eq 0 -or $invalidOnly.Count -gt 0) {
 }
 
 $IsWindowsHost = $env:OS -eq 'Windows_NT'
+
+$script:ConsoleModeGuard = $false
+if ($IsWindowsHost -and -not [Console]::IsOutputRedirected) {
+    try {
+        Add-Type -Namespace VoidstrapPublish -Name ConsoleMode -MemberDefinition @'
+[DllImport("kernel32.dll", SetLastError = true)] public static extern IntPtr GetStdHandle(int handle);
+[DllImport("kernel32.dll", SetLastError = true)] public static extern bool GetConsoleMode(IntPtr handle, out uint mode);
+[DllImport("kernel32.dll", SetLastError = true)] public static extern bool SetConsoleMode(IntPtr handle, uint mode);
+public static void Repair() {
+    IntPtr handle = GetStdHandle(-11);
+    uint mode;
+    if (!GetConsoleMode(handle, out mode)) return;
+    uint wanted = (mode | 0x0001u | 0x0002u) & ~0x0008u;
+    if (wanted != mode) SetConsoleMode(handle, wanted);
+}
+'@
+        $script:ConsoleModeGuard = $true
+    } catch {
+    }
+}
+
+function Write-Host {
+    if ($script:ConsoleModeGuard) {
+        try { [VoidstrapPublish.ConsoleMode]::Repair() } catch { }
+    }
+    Microsoft.PowerShell.Utility\Write-Host @args
+}
+
 $PathComparison = if ($IsWindowsHost) {
     [System.StringComparison]::OrdinalIgnoreCase
 } else {
