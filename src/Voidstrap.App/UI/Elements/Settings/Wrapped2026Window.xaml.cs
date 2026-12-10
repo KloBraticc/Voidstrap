@@ -1210,7 +1210,7 @@ public partial class Wrapped2026Window : Window
         _ambientStoryboards.Add(sb);
     }
 
-    private async Task LoadWrappedAsync(string? explicitUserInput)
+    private async Task LoadWrappedAsync(string? explicitUserInput, bool forceRefresh = false)
     {
         const string LOG_IDENT = "Wrapped2026Window::LoadWrappedAsync";
 
@@ -1228,7 +1228,7 @@ public partial class Wrapped2026Window : Window
         try
         {
             RobloxWrappedData result = await Task.Run(
-                () => RobloxWrappedService.LoadAsync(explicitUserInput, token),
+                () => RobloxWrappedService.LoadAsync(explicitUserInput, token, forceRefresh),
                 token
             ).ConfigureAwait(true);
 
@@ -3261,7 +3261,7 @@ public partial class Wrapped2026Window : Window
     private void Refresh_Click(object sender, RoutedEventArgs e)
     {
         string? lookup = _data is { IsLookupProfile: true, Username.Length: > 0 } ? _data.Username : null;
-        _ = LoadWrappedAsync(lookup);
+        _ = LoadWrappedAsync(lookup, forceRefresh: true);
     }
 
     private void ToggleLookupBar_Click(object sender, RoutedEventArgs e)

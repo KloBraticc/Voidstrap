@@ -5,6 +5,7 @@ namespace Voidstrap.Integrations;
 internal static class RobloxWrappedService
 {
     private const int MaxBadgePages = 5;
+    private const int MaxSquadConversationPages = 10;
     private const int MaxResponseBytes = 4 * 1024 * 1024;
 
     private sealed class GameAccumulator
@@ -1199,7 +1200,6 @@ internal static class RobloxWrappedService
         if (rawFriends.Count == 0)
             return new FriendsSummary();
 
-        List<long> sampleIds = rawFriends.Select(f => f.Id).Take(100).ToList();
         Dictionary<long, int> chatScores = new();
         Dictionary<long, int> chatConvos = new();
         Dictionary<long, string> directConvoIds = new();
@@ -1212,25 +1212,33 @@ internal static class RobloxWrappedService
             {
                 try
                 {
-                    RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(null, token).ConfigureAwait(false);
-                    if (convos.Status != RobloxChatStatus.Ready || convos.Value == null)
-                        return;
-                    foreach (RobloxConversation c in convos.Value)
+                    string? cursor = null;
+                    for (int page = 0; page < MaxSquadConversationPages; page++)
                     {
-                        if (c.UpdatedUtc.ToLocalTime().Year != App.WrappedYear)
-                            continue;
-
-                        bool isDirect = c.ParticipantIds.Count <= 2;
-                        int weight = isDirect ? 180 : 75;
-                        foreach (long pid in c.ParticipantIds)
+                        token.ThrowIfCancellationRequested();
+                        RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(cursor, token).ConfigureAwait(false);
+                        if (convos.Status != RobloxChatStatus.Ready || convos.Value == null || convos.Value.Count == 0)
+                            break;
+                        foreach (RobloxConversation c in convos.Value)
                         {
-                            if (pid <= 0 || pid == userId)
+                            if (c.UpdatedUtc.ToLocalTime().Year != App.WrappedYear)
                                 continue;
-                            chatScores[pid] = chatScores.TryGetValue(pid, out int s) ? s + weight : weight;
-                            chatConvos[pid] = chatConvos.TryGetValue(pid, out int cnt) ? cnt + 1 : 1;
-                            if (isDirect && !string.IsNullOrEmpty(c.Id) && !directConvoIds.ContainsKey(pid))
-                                directConvoIds[pid] = c.Id;
+
+                            bool isDirect = c.ParticipantIds.Count <= 2;
+                            int weight = isDirect ? 180 : 75;
+                            foreach (long pid in c.ParticipantIds)
+                            {
+                                if (pid <= 0 || pid == userId)
+                                    continue;
+                                chatScores[pid] = chatScores.TryGetValue(pid, out int s) ? s + weight : weight;
+                                chatConvos[pid] = chatConvos.TryGetValue(pid, out int cnt) ? cnt + 1 : 1;
+                                if (isDirect && !string.IsNullOrEmpty(c.Id) && !directConvoIds.ContainsKey(pid))
+                                    directConvoIds[pid] = c.Id;
+                            }
                         }
+                        if (string.IsNullOrEmpty(convos.Cursor) || string.Equals(convos.Cursor, cursor, StringComparison.Ordinal))
+                            break;
+                        cursor = convos.Cursor;
                     }
                 }
                 catch
@@ -1238,39 +1246,44 @@ internal static class RobloxWrappedService
                 }
             }, token);
 
-            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(sampleIds, token);
-            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(sampleIds, token);
-            await Task.WhenAll(chatsTask, nickTask, presenceTask).ConfigureAwait(false);
+            await chatsTask.ConfigureAwait(false);
+        }
+
+        List<(long Id, string Name, string DisplayName, int Score, string Nick, bool HasChat, int Convos)> scored = rawFriends
+            .Select(f =>
+            {
+                chatScores.TryGetValue(f.Id, out int cScore);
+                chatConvos.TryGetValue(f.Id, out int cCount);
+                return (f.Id, f.Name, f.DisplayName, cScore, string.Empty, cScore > 0, cCount);
+            })
+            .OrderByDescending(x => x.cScore)
+            .ThenBy(x => x.Id)
+            .ToList();
+
+        List<long> candidateIds = scored.Take(12).Select(x => x.Id).ToList();
+        if (isSignedIn && candidateIds.Count > 0)
+        {
+            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(candidateIds, token);
+            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(candidateIds, token);
+            await Task.WhenAll(nickTask, presenceTask).ConfigureAwait(false);
             nicknames = nickTask.Result;
             presences = presenceTask.Result;
         }
 
-        List<(long Id, string Name, string DisplayName, int Score, FriendPresenceInfo? Presence, string Nick, bool HasChat, int Convos)> scored = rawFriends
-            .Select(f =>
+        scored = scored
+            .Select(x =>
             {
-                int score = 0;
-                chatScores.TryGetValue(f.Id, out int cScore);
-                chatConvos.TryGetValue(f.Id, out int cCount);
-                score += cScore;
-                if (nicknames.TryGetValue(f.Id, out string? nick) && nick.Length > 0)
-                    score += 90;
-                else
-                    nick = string.Empty;
-                if (presences.TryGetValue(f.Id, out FriendPresenceInfo? p))
+                int score = x.Score;
+                string nick = string.Empty;
+                if (nicknames.TryGetValue(x.Id, out string? foundNick) && foundNick.Length > 0)
                 {
-                    score += p.Kind switch
-                    {
-                        FriendPresenceKind.InGame => 45,
-                        FriendPresenceKind.InStudio => 32,
-                        FriendPresenceKind.Online => 22,
-                        _ => 0,
-                    };
+                    score += 90;
+                    nick = foundNick;
                 }
-                if (f.Verified)
-                    score += 10;
-                return (f.Id, f.Name, f.DisplayName, score, p, nick, cScore > 0, cCount);
+                return (x.Id, x.Name, x.DisplayName, score, nick, x.HasChat, x.Convos);
             })
             .OrderByDescending(x => x.score)
+            .ThenBy(x => x.Id)
             .ToList();
 
         List<long> needNames = scored
@@ -1304,6 +1317,7 @@ internal static class RobloxWrappedService
             string uname = x.Name.Length > 0 ? x.Name : cached?.Name ?? x.Id.ToString(CultureInfo.InvariantCulture);
             string dname = x.DisplayName.Length > 0 ? x.DisplayName : cached?.DisplayName ?? uname;
             heads.TryGetValue(x.Id, out string? head);
+            presences.TryGetValue(x.Id, out FriendPresenceInfo? presence);
             return new WrappedFriend
             {
                 UserId = x.Id,
@@ -1311,8 +1325,8 @@ internal static class RobloxWrappedService
                 DisplayName = dname,
                 HeadshotUrl = head ?? string.Empty,
                 Nickname = x.Nick,
-                PresenceKind = x.Presence?.Kind ?? FriendPresenceKind.Offline,
-                LastLocation = x.Presence?.LastLocation ?? string.Empty,
+                PresenceKind = presence?.Kind ?? FriendPresenceKind.Offline,
+                LastLocation = presence?.LastLocation ?? string.Empty,
                 HasRecentChat = x.HasChat,
                 ChatConversations = x.Convos,
                 ChatMessages = idx == 0 ? sidekickMessageCount : 0,
@@ -1600,7 +1614,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v4.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v5.json");
         }
         catch (Exception ex)
         {
