@@ -11475,10 +11475,10 @@ Aktivér RiShade?</value>
     <value>Fuldskærm</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap indpakket {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap indpakket {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Log ind på Roblox eller indtast et brugernavn for at generere dit {0} Wrapped.</value>
@@ -11515,5 +11515,332 @@ Aktivér RiShade?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Genafspilning</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP INDVIKLET</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP INDVIKLET {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>Tilslut en Roblox-konto</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>Slå en Roblox-profil op</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>Profilen er ikke tilgængelig</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>Kunne ikke indlæse Wrapped</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>ELLER SLÅ OP EN OFFENTLIG ROBLOX-PROFIL</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>Ups, det ser ud til, at du ikke havde noget til {0}. LOL</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>Nul. Zilch. Nada. {0} sagde "hvem er det?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} var en spøgelsesby, og du var spøgelset.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>Ingen badges, ingen timer, ingen chats. Mistænkeligt stille, ærligt talt.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox tjekkede kvitteringerne, og {0} kom tilbage blank.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>Vi kiggede overalt. Selv under kortet. Intet.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? Aldrig hørt om hende.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>Du sagde virkelig "touch grass" og mente det, hva'?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>Året skete. Du var åbenbart et andet sted.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>Intet at pakke ind, så her er denne besked i stedet. Tillykke.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>Gå og spil noget, og kom så tilbage og opdater din {0} Wrapped.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>Indlæs et spil og giv {0} noget at huske dig ved.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>INDPAKKET {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>Tiltrådte {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>Tiltrådte {0:MMMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} venner</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} følgere</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox Premium</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>Dit år på Roblox, drevet af Roblox API'er</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>FAVORIT</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>Favorit</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>OPLEVELSER</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>Erfaring</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>Roblox-verdenerne, der føltes som hjemme i {0}.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>Topgenre: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>ROBLOX REJSE</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>DAG PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>DAGE PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>SJÆLDNESTE {0} TROFÆ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>SJÆLDNESTE {0} BADGE</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} VINDERPRIS</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} gevinstrate</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} TILDELT</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>Låst op i {0} på {1:MMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>Låst op på {0:MMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Og vi kan ikke glemme dine venner: dem, du sluttede dig til, og dem, der sluttede sig til dig.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>DIN ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>TRUP</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>Værn om dem. Fest med dem. Slut dig til dem uden heads up.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDEMAND</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Kun to venner oplever top teamwork.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>Afspiller {0}</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>I spil</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>I studiet</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>Online nu</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} besked</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} beskeder</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} chat</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} chats</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>AVATAR STIL</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>Roblox Avatar</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} Rig</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} udstyrede genstande</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} Gemte outfits</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} Samlet i {2}</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>FÆLLESSKABER</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox Group sluttede sig til</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox-grupper sluttede sig til</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>PRIMÆRE GRUPPE</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>TOP GRUPPE</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} medlemmer</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} medlemmer</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>TOP OPLEVELSE</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>AVATAR RIG</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>Klar til at spille</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>ROBLOX SIDEMAND</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>VENNER OG FØLGERE</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} følgere</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} grupper</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>Roblox Fællesskaber</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>Dele</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>Siden {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>af {0}</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} badge</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} badges</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% kunne lide</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>Spillede</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} session</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} sessioner</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>Seneste valg</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>På din Fortsæt-liste</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} BADGES LÅST OP</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>Højeste måned: {0} ({1} optjent) på tværs af {2}-oplevelser.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>Optjent på tværs af {0}-oplevelser i {1}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} BADGES</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} SPILTE TIMER</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>På tværs af {0}-sessioner over {1} aktive dage i {2}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} DAG STREAK</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} SPILLETID</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>VENNER + FØLGERE</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0}-venner og {1:N0}-følgere er en del af din {2} Roblox-kreds.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>{0} YRS PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} CIRKEL</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>DAGE PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>Konto oprettet {0}. Spil, tjen badges og få venner til at udfylde din {1} Wrapped.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>{0} ÅR PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>{0} ÅR PÅ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>NYHED I ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>DIN {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>Dit {0} Voidstrap og Roblox snapshot.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>INDPAKKET</value>
   </data>
 </root>

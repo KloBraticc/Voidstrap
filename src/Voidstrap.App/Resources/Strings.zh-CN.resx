@@ -11785,10 +11785,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>全屏</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>虚空束带包裹 {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>虚空束带包裹 {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>登录 Roblox 或输入用户名以生成您的 {0} Wrapped。</value>
@@ -11825,5 +11825,332 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>重播</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>虚空带包裹</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>虚空带包裹 {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>连接 Roblox 帐户</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>查找 Roblox 个人资料</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>个人资料不可用</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>无法加载包裹的</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>或者查找公开的 Roblox 个人资料</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>哎呀，看来您没有找到 {0} 的信息。哈哈</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>零。齐尔奇。没什么。 {0} 说“谁diss？”</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} 是一座鬼城，而你就是鬼魂。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>没有徽章，没有时间，没有聊天。老实说，安静得令人怀疑。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox 检查了收据，{0} 回来时是空白的。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>我们到处寻找。即使在地图下。没有什么。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}？从来没有听说过她。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>你说的“摸草”确实是这个意思，对吧？</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>那一年发生了。你显然在别处。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>没有什么可以包装的，所以这里是这条消息。恭喜。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>去玩点东西，然后回来刷新你的 {0} Wrapped。</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>加载游戏并给 {0} 一些可以记住您的东西。</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>包裹 {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>加入{0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>加入{0:MMMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} 朋友</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} 关注者</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox 高级版</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>由 Roblox API 提供支持，您在 Roblox 上的一年</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>最喜欢的</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>最喜欢的</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>经验</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>经验</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>{0} 中的 Roblox 世界就像家一样。</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>热门类型：{0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>机器人之旅</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>Roblox 日</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>Roblox 上的日子</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>最稀有的 {0} 奖杯</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>最稀有的 {0} 徽章</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} 胜率</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} 胜率</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} 获奖</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>在 {1:MMM d, yyyy} 上的 {0} 中解锁</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>在 {0:MMM d, yyyy} 上解锁</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>我们不能忘记您的朋友：您加入的朋友以及加入您的朋友。</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>你的罗布乐思</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>队</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>珍惜他们。和他们一起聚会。毫无顾虑地加入他们。</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>伙伴</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>只有两个经历巅峰团队合作的朋友。</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>玩 {0}</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>游戏中</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>在工作室</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>现已上线</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} 消息</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} 消息</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} 聊天</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} 聊天记录</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>头像风格</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>罗布洛克斯头像</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} 钻机</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} 装备物品</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} 已保存的服装</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} 收集于 {2}</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>社区</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox 集团加入</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox 群组已加入</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>主要组</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>拓普集团</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} 成员</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} 成员</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>顶级体验</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>阿凡达装备</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>罗布乐思</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>准备玩了</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>Roblox 助手</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>朋友和追随者</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} 位关注者</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} 组</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>罗布乐思社区</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>自 {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>通过 {0}</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} 徽章</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} 徽章</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% 喜欢</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>玩过</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} 会话</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} 会话</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>最近的选择</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>在您的“继续”列表中</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} 徽章已解锁</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>高峰月：{2} 体验中的 {0}（获得 {1}）。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>在 {1} 中获得 {0} 经验。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} 徽章</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} 比赛时间</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{2} 中 {1} 活跃天数的 {0} 会话。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} 日间连胜</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} 游戏时间</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>朋友+追随者</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} 朋友和 {1:N0} 关注者属于您的 {2} Roblox 圈子。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>{0} 在 Roblox 上的年数</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} 圆</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>Roblox 上的日子</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>创建帐户 {0}。玩耍、赢取徽章并结交朋友来填写您的 {1} Wrapped。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>{0} Roblox 年</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>{0} 在 Roblox 上的岁月</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>Roblox 新手</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>您的 {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>您的 {0} Voidstrap 和 Roblox 快照。</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>包裹的</value>
   </data>
 </root>

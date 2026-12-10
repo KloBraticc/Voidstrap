@@ -1014,7 +1014,7 @@ internal static class RobloxWrappedService
 
     private static (string Primary, string Subtitle) FormatExperienceSummary(GameAccumulator c)
     {
-        string byCreator = c.CreatorName.Length > 0 ? $"by {c.CreatorName}" : string.Empty;
+        string byCreator = c.CreatorName.Length > 0 ? string.Format(Strings.Ui_Wrapped_ByCreator, c.CreatorName) : string.Empty;
         List<string> parts = new();
         if (byCreator.Length > 0)
             parts.Add(byCreator);
@@ -1022,25 +1022,29 @@ internal static class RobloxWrappedService
         string primary;
         if (c.Badges2026 > 0)
         {
-            primary = $"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")}";
+            primary = c.Badges2026 == 1
+                ? string.Format(Strings.Ui_Wrapped_BadgeOne, c.Badges2026)
+                : string.Format(Strings.Ui_Wrapped_Badges, c.Badges2026);
             if (c.LikePercent >= 0)
-                parts.Add($"{c.LikePercent}% liked");
+                parts.Add(string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent));
         }
         else if (c.Sessions2026 > 0)
         {
-            primary = c.LikePercent >= 0 ? $"{c.LikePercent}% liked" : "Played";
-            parts.Add($"{c.Sessions2026} {(c.Sessions2026 == 1 ? "session" : "sessions")}");
+            primary = c.LikePercent >= 0 ? string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent) : Strings.Ui_Wrapped_Played;
+            parts.Add(c.Sessions2026 == 1
+                ? string.Format(Strings.Ui_Wrapped_SessionOne, c.Sessions2026)
+                : string.Format(Strings.Ui_Wrapped_Sessions, c.Sessions2026));
         }
         else if (c.InContinue)
         {
-            primary = c.LikePercent >= 0 ? $"{c.LikePercent}% liked" : "Recent pick";
-            parts.Add("On your Continue list");
+            primary = c.LikePercent >= 0 ? string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent) : Strings.Ui_Wrapped_RecentPick;
+            parts.Add(Strings.Ui_Wrapped_OnContinue);
         }
         else
         {
-            primary = c.IsFavorite ? "Favorite" : "Experience";
+            primary = c.IsFavorite ? Strings.Ui_Wrapped_Favorite : Strings.Ui_Wrapped_Experience;
             if (c.LikePercent >= 0)
-                parts.Add($"{c.LikePercent}% liked");
+                parts.Add(string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent));
         }
 
         return (primary, string.Join(" · ", parts));
@@ -1657,36 +1661,38 @@ internal static class RobloxWrappedService
         if (badges.Count2026 > 0)
         {
             string sub = badges.PeakMonth.Length > 0
-                ? $"Peak month: {badges.PeakMonth} ({badges.PeakMonthCount} earned) across {Math.Max(1, badges.DistinctGames)} experiences."
-                : $"Earned across {Math.Max(1, badges.DistinctGames)} experiences in {App.WrappedYear}.";
-            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : $"{App.WrappedYear} BADGES";
-            return ($"{App.WrappedYear} BADGES UNLOCKED", badges.Count2026, badges.Capped, sub, tag);
+                ? string.Format(Strings.Ui_Wrapped_HeroBadgesPeak, badges.PeakMonth, badges.PeakMonthCount, Math.Max(1, badges.DistinctGames))
+                : string.Format(Strings.Ui_Wrapped_HeroBadgesSub, Math.Max(1, badges.DistinctGames), App.WrappedYear);
+            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : string.Format(Strings.Ui_Wrapped_HeroBadgesTag, App.WrappedYear);
+            return (string.Format(Strings.Ui_Wrapped_HeroBadgesLabel, App.WrappedYear), badges.Count2026, badges.Capped, sub, tag);
         }
 
         if (localStats.TotalHours >= 1.0)
         {
             long hrs = (long)Math.Round(localStats.TotalHours);
-            string sub = $"Across {localStats.TotalSessions} sessions over {localStats.DaysPlayed} active days in {App.WrappedYear}.";
-            string tag = localStats.BestStreakDays > 1 ? $"{localStats.BestStreakDays} DAY STREAK" : $"{App.WrappedYear} PLAYTIME";
-            return ($"{App.WrappedYear} HOURS PLAYED", hrs, false, sub, tag);
+            string sub = string.Format(Strings.Ui_Wrapped_HeroHoursSub, localStats.TotalSessions, localStats.DaysPlayed, App.WrappedYear);
+            string tag = localStats.BestStreakDays > 1 ? string.Format(Strings.Ui_Wrapped_HeroStreakTag, localStats.BestStreakDays) : string.Format(Strings.Ui_Wrapped_HeroPlaytimeTag, App.WrappedYear);
+            return (string.Format(Strings.Ui_Wrapped_HeroHoursLabel, App.WrappedYear), hrs, false, sub, tag);
         }
 
         if (friendsCount > 0 || followersCount > 0)
         {
-            string sub = $"{friendsCount:N0} friends and {followersCount:N0} followers part of your {App.WrappedYear} Roblox circle.";
-            string tag = yearsOnRoblox > 0 ? $"{yearsOnRoblox} YRS ON ROBLOX" : $"{App.WrappedYear} CIRCLE";
-            return ("FRIENDS + FOLLOWERS", friendsCount + followersCount, false, sub, tag);
+            string sub = string.Format(Strings.Ui_Wrapped_HeroSocialSub, friendsCount, followersCount, App.WrappedYear);
+            string tag = yearsOnRoblox > 0 ? string.Format(Strings.Ui_Wrapped_HeroYearsTag, yearsOnRoblox) : string.Format(Strings.Ui_Wrapped_HeroCircleTag, App.WrappedYear);
+            return (Strings.Ui_Wrapped_HeroSocialLabel, friendsCount + followersCount, false, sub, tag);
         }
 
         if (created.HasValue)
         {
             long accountDays = Math.Max(1, (long)(DateTimeOffset.UtcNow - created.Value).TotalDays);
-            string createdSub = $"Account created {created.Value.UtcDateTime:MMMM d, yyyy}. Play, earn badges and make friends to fill out your {App.WrappedYear} Wrapped.";
-            string createdTag = yearsOnRoblox >= 1 ? $"{yearsOnRoblox} {(yearsOnRoblox == 1 ? "YEAR" : "YEARS")} ON ROBLOX" : "NEW TO ROBLOX";
-            return ("DAYS ON ROBLOX", accountDays, false, createdSub, createdTag);
+            string createdSub = string.Format(Strings.Ui_Wrapped_HeroAccountSub, created.Value.UtcDateTime.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture), App.WrappedYear);
+            string createdTag = yearsOnRoblox >= 1
+                ? (yearsOnRoblox == 1 ? string.Format(Strings.Ui_Wrapped_HeroYearTag, yearsOnRoblox) : string.Format(Strings.Ui_Wrapped_HeroYearsTagLong, yearsOnRoblox))
+                : Strings.Ui_Wrapped_HeroNewTag;
+            return (Strings.Ui_Wrapped_HeroAccountLabel, accountDays, false, createdSub, createdTag);
         }
 
-        return ("YOUR " + App.WrappedYear, App.WrappedYear, false, $"Your {App.WrappedYear} Voidstrap and Roblox snapshot.", "WRAPPED");
+        return (string.Format(Strings.Ui_Wrapped_HeroFallbackLabel, App.WrappedYear), App.WrappedYear, false, string.Format(Strings.Ui_Wrapped_HeroFallbackSub, App.WrappedYear), Strings.Ui_Wrapped_HeroWrappedTag);
     }
 
     private static async Task<JsonDocument?> GetJsonAsync(string url, string? cookie, CancellationToken token)

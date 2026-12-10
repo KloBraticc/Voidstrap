@@ -11478,10 +11478,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>Бүтэн дэлгэц</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap ороосон {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap ороосон {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Өөрийн {0} Wrapped-г үүсгэхийн тулд Roblox руу нэвтэрч эсвэл хэрэглэгчийн нэр оруулна уу.</value>
@@ -11518,5 +11518,332 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Дахин тоглуулах</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP ОРООС</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTrap ороосон {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>Roblox бүртгэлийг холбоно уу</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>Roblox профайлыг хайж олоорой</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>Профайл боломжгүй</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>Wrapped-г ачаалж чадсангүй</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>ЭСВЭЛ ОЛОН НИЙТИЙН ROBLOX ПРОФИЛИЙГ ХАЙНА УУ</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>Уучлаарай, танд {0}-ийн талаар юу ч байгаагүй бололтой. Хэхэ</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>Тэг. Зилч. Нада. {0} "хэн бэ?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} бол сүнсний хот байсан бол та сүнс байсан.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>Тэмдэг, цаг, чат байхгүй. Сэжигтэй чимээгүй, үнэнийг хэлэхэд.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox төлбөрийн баримтыг шалгаад {0} хоосон буцаж ирэв.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>Бид хаа сайгүй харлаа. Газрын зургийн дор ч гэсэн. Юу ч биш.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? Түүний тухай хэзээ ч сонсож байгаагүй.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>Чи үнэхээр "өвс хүр" гэж хэлээд, тэгэх гэсэн юм, тийм үү?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>Жил болсон. Та өөр газар байсан бололтой.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>Боох зүйл байхгүй тул оронд нь энэ зурвас байна. Баяр хүргэе.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>Ямар нэгэн зүйл тоглуулчихаад буцаж ирээд {0} Wrapped-ээ сэргээнэ үү.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>Тоглоомоо ачаалаад {0}-д таныг санах зүйл өг.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>ОРООСОН {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>{0:yyyy}-д нэгдсэн</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>{0:MMMM d, yyyy}-д нэгдсэн</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} Найзууд аа</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} Дагагчид</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox Premium</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>Roblox API-уудаар дэмжигдсэн Roblox дээрх таны жил</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>ДУРТАЙ</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>Дуртай</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>ТУРШЛАГА</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>Туршлага</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>{0}-д гэртээ байгаа мэт санагдсан Roblox ертөнц.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>Шилдэг төрөл: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>РОБЛОКС АЯЛАЛ</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>ROBLOX ДЭЭР ӨДӨР</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>ROBLOX ДЭЭР ӨДРҮҮД</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>Хамгийн ховор {0} ЦОМ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>Хамгийн ховор {0} ТЭМДЭГ</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} Ялалтын ханш</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} ялалтын хувь</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} ШАГНАЛ АВЛАА</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>{1:MMM d, yyyy} дээр {0} дээр түгжээг тайлсан</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>{0:MMM d, yyyy} дээр түгжээг тайлсан</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Мөн бид таны найзуудыг мартаж чадахгүй: таны нэгдсэн хүмүүс, тантай нэгдсэн хүмүүс.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>ТАНЫ РОБЛОКС</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>БАГ</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>Тэднийг эрхэмлэ. Тэдэнтэй үдэшлэг зохио. Тэдэнтэй нэгдээрэй.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ТУСЛАХ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Багаар ажиллах оргил үеийг мэдэрсэн хоёрхон найз.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>{0} тоглож байна</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>Тоглоомонд</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>Studio дээр</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>Одоо онлайн</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} мессеж</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} мессежүүд</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} чат</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} чатууд</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>АВАТАР ХЭВ МАЯГ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>Roblox Аватар</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} Өрөм</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} тоног төхөөрөмж</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} Хадгалсан хувцаснууд</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} {2} дээр цуглуулсан</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>НИЙГЭМДҮҮД</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox групп нэгдсэн</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox бүлгүүд нэгдсэн</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>АНХАН БҮЛЭГ</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>ШИЛДЭГ БҮЛЭГ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} гишүүд</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} гишүүд</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>ШИЛДЭГ ТУРШЛАГА</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>АВАТАР ТӨХӨӨРӨМЖ</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>Тоглоход бэлэн байна</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>РОБЛОКСЫН ТУСЛАХ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>НАЙЗУУД &amp; Дагагчид</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} дагалдагчид</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} бүлгүүд</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>Roblox нийгэмлэгүүд</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>Хуваалцах</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>{0:yyyy} оноос хойш</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} тэмдэг</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} тэмдэг</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% таалагдсан</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>Тоглосон</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} сесс</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} сессүүд</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>Саяхны сонголт</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>Таны Үргэлжлүүлэх жагсаалтад байна</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} ТЭМДЭГТИЙН ТҮГЖЭЭГ тайлсан</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>Оргил сар: {2} туршлагын {0} ({1} олсон).</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>{1} дээрх {0} туршлагуудаар цуглуулсан.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} ТЭМДЭГ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} ЦАГ ТОГЛОЖ БАЙНА</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{2} дээрх {1} идэвхтэй өдрүүдийн {0} сешнүүдийн хооронд.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} ӨДРИЙН ТУРШ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} ТОГЛОХ ЦАГ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>НАЙЗУУД + Дагагчид</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} найзууд болон {1:N0} дагалдагчид таны {2} Roblox тойргийн нэг хэсэг.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>ROBLOX ДЭЭР {0} YRS</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} тойрог</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>ROBLOX ДЭЭР ӨДРҮҮД</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>{0} бүртгэл үүсгэсэн. {1} Wrapped-ээ бөглөхийн тулд тоглож, тэмдэг авч, найз нөхөдтэй болоорой.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>ROBLOX ДЭЭР {0} ЖИЛ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>ROBLOX ДЭЭР {0} ЖИЛҮҮД</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>ROBLOX-Т ШИНЭ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>ТАНЫ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>Таны {0} Voidstrap болон Roblox агшин зураг.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>ОРООС</value>
   </data>
 </root>

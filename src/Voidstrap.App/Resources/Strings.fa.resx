@@ -11785,10 +11785,10 @@ RiShade فعال شود؟</value>
     <value>تمام صفحه</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap پیچیده شده {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap پیچیده شده {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>به Roblox وارد شوید یا یک نام کاربری برای ایجاد {0} Wrapped خود وارد کنید.</value>
@@ -11825,5 +11825,332 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>پخش مجدد</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VAIDSTRAP پیچیده شده است</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>نوار خالی بسته شده {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>یک حساب Roblox وصل کنید</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>نمایه Roblox را جستجو کنید</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>نمایه در دسترس نیست</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>Wrapped بارگیری نشد</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>یا یک نمایه عمومی ROBLOX را جستجو کنید</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>اوه، به نظر می رسد چیزی برای {0} نداشتید. روده بر شدن از خنده</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>صفر زیلچ نادا. {0} گفت: "چه کسی؟"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} یک شهر ارواح بود و شما همان روح بودید.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>بدون نشان، بدون ساعت، بدون چت. به طرز مشکوکی ساکت، صادقانه.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox رسیدها را بررسی کرد و {0} خالی شد.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>همه جا را نگاه کردیم. حتی زیر نقشه هیچی.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0} هرگز از او نشنیده ای</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>واقعاً گفتی "چمن را لمس کن" و منظورش را داشتی، ها؟</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>سال اتفاق افتاد. تو ظاهرا جای دیگری بودی</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>چیزی برای بسته بندی وجود ندارد، بنابراین در عوض این پیام وجود دارد. تبریک میگم</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>برو چیزی پخش کن، سپس برگرد و {0} Wrapped خود را تازه کنی.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>یک بازی را بارگذاری کنید و به {0} چیزی بدهید تا شما را به خاطر بسپارد.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>بسته بندی شده {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>به {0:yyyy} پیوست</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>به {0:MMMM d, yyyy} پیوست</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>دوستان {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>دنبال کنندگان {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox Premium</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>سال شما در Roblox، با APIهای Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>مورد علاقه</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>مورد علاقه</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>تجارب</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>تجربه کنید</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>جهان های Roblox که در {0} احساس می کردند خانه هستند.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>ژانر برتر: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>سفر ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>روز در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>روزها در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>نادرترین جایزه {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>نادرترین نشان {0}</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>نرخ برد {0}</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>نرخ برد {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} جایزه گرفت</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>در {0} در {1:MMM d, yyyy} باز شد</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>در {0:MMM d, yyyy} باز شد</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>و ما نمی توانیم دوستان شما را فراموش کنیم: آنهایی که به آنها پیوستید و کسانی که به شما پیوستند.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>ROBLOX شما</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>تیم</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>آنها را گرامی بدارید. با آنها مهمانی کنید بدون سر به بالا به آنها بپیوندید.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>جانبی</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>فقط دو دوست اوج کار تیمی را تجربه می کنند.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>پخش {0}</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>در بازی</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>در استودیو</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>اکنون آنلاین</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>پیام {0:N0}{1}</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>پیام های {0:N0}{1}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>چت {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>چت های {0}</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>سبک آواتار</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>آواتار روبلوکس</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>دکل {0}</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>اقلام مجهز {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>لباس های ذخیره شده {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} جمع آوری شده در {2}</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>جوامع</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox Group ملحق شد</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>گروه های Roblox ملحق شدند</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>گروه اولیه</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>گروه برتر</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · اعضای {1:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>اعضای {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>تجربه برتر</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>دکل آواتار</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>روبلوکس</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>آماده بازی</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>طرفدار ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>دوستان و دنبال کنندگان</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>دنبال کنندگان {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>گروه های {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>جوامع روبلوکس</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>به اشتراک بگذارید</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>از {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>توسط {0}</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>نشان {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>نشان های {0}</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}٪ پسندید</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>بازی کرد</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>جلسه {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>جلسات {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>انتخاب اخیر</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>در لیست ادامه شما</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>نشان های {0} باز شد</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>ماه اوج: {0} (کسب {1}) در تجربیات {2}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>در تجربیات {0} در {1} به دست آورده اید.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>نشان های {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} ساعت پخش شد</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>در سراسر جلسات {0} در روزهای فعال {1} در {2}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} DAY Streak</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} زمان پخش</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>دوستان + فالوورها</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>دوستان {0:N0} و دنبال کنندگان {1:N0} بخشی از حلقه {2} Roblox شما هستند.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>{0} YRS در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>دایره {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>روزها در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>حساب ایجاد شده {0}. بازی کنید، نشان کسب کنید و دوستانی پیدا کنید تا {1} Wrapped خود را پر کنید.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>{0} سال در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>{0} سالها در ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>جدید به ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>{0} شما</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>عکس فوری {0} Voidstrap و Roblox شما.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>پیچیده شده</value>
   </data>
 </root>

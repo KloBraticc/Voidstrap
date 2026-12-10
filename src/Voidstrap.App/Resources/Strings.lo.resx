@@ -11476,10 +11476,10 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເຕັມຈໍ</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>ຫໍ່ Voidstrap {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap ຫໍ່ {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>ເຂົ້າສູ່ລະບົບ Roblox ຫຼືໃສ່ຊື່ຜູ້ໃຊ້ເພື່ອສ້າງ {0} Wrapped ຂອງທ່ານ.</value>
@@ -11516,5 +11516,332 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>ຫຼິ້ນຄືນ</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP ຫໍ່</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP ຫໍ່ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>ເຊື່ອມຕໍ່ບັນຊີ Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>ຊອກຫາໂປຣໄຟລ໌ Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>ໂປຣໄຟລ໌ບໍ່ສາມາດໃຊ້ໄດ້</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>ບໍ່ສາມາດໂຫຼດ Wrapped ໄດ້</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>ຫຼືຊອກຫາໂປຣໄຟລ໌ ROBLOX ສາທາລະນະ</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>ຂໍອະໄພ, ເບິ່ງຄືວ່າທ່ານບໍ່ມີຫຍັງສຳລັບ {0}. LOL</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>ສູນ. Zilch. ນາດາ. {0} ເວົ້າວ່າ "ແມ່ນໃຜ?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} ເປັນເມືອງຜີ ແລະເຈົ້າເປັນຜີ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>ບໍ່ມີປ້າຍ, ບໍ່ມີຊົ່ວໂມງ, ບໍ່ມີການສົນທະນາ. ງຽບສະຫງົບ, ຊື່ສັດ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox ກວດເບິ່ງໃບຮັບເງິນແລະ {0} ກັບຄືນມາຫວ່າງເປົ່າ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>ພວກເຮົາເບິ່ງຢູ່ທົ່ວທຸກແຫ່ງ. ເຖິງແມ່ນວ່າພາຍໃຕ້ແຜນທີ່. ບໍ່ມີຫຍັງ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? ບໍ່ເຄີຍໄດ້ຍິນຂອງນາງ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>ເຈົ້າເວົ້າແທ້ໆວ່າ "ແຕະຕ້ອງຫຍ້າ" ແລະຫມາຍຄວາມວ່າມັນ, huh?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>ປີເກີດຂຶ້ນ. ປາກົດວ່າເຈົ້າຢູ່ບ່ອນອື່ນ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>ບໍ່ມີຫຍັງທີ່ຈະຫໍ່, ສະນັ້ນນີ້ແມ່ນຂໍ້ຄວາມນີ້ແທນ. ຊົມເຊີຍ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>ໄປຫຼິ້ນບາງຢ່າງ, ຈາກນັ້ນກັບມາ ແລະໂຫຼດຂໍ້ມູນ {0} Wrapped ຂອງທ່ານຄືນໃໝ່.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>ໂຫຼດເກມຂຶ້ນ ແລະໃຫ້ {0} ບາງສິ່ງບາງຢ່າງທີ່ຈະຈື່ທ່ານໂດຍ.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>ຫໍ່ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມ {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມ {0:MMMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} ເພື່ອນ</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>ຜູ້ຕິດຕາມ {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox Premium</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>ປີຂອງທ່ານໃນ Roblox, ຂັບເຄື່ອນໂດຍ Roblox APIs</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>ທີ່ມັກ</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>ທີ່ມັກ</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>ປະສົບການ</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>ປະສົບການ</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>ໂລກ Roblox ທີ່ມີຄວາມຮູ້ສຶກຄືກັບບ້ານໃນ {0}.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>ປະເພດສູງສຸດ: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>ການເດີນທາງຂອງ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>ວັນທີ່ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>ມື້ຢູ່ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>ລາງວັນ {0} ທີ່ຫາຍາກ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>ປ້າຍ {0} ທີ່ຫາຍາກ</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>ອັດຕາຊະນະ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>ອັດຕາການຊະນະ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} ໄດ້ຮັບຮາງວັນ</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>ປົດລັອກໃນ {0} ໃນ {1:MMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>ປົດລັອກໃນ {0:MMM d, yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ແລະ​ພວກ​ເຮົາ​ບໍ່​ສາ​ມາດ​ລືມ​ຫມູ່​ເພື່ອນ​ຂອງ​ທ່ານ​: ຄົນ​ທີ່​ທ່ານ​ໄດ້​ເຂົ້າ​ຮ່ວມ​, ແລະ​ຜູ້​ທີ່​ໄດ້​ເຂົ້າ​ຮ່ວມ​ກັບ​ທ່ານ​.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>ROBLOX ຂອງເຈົ້າ</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>ທີມ</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>ທະນຸຖະຫນອມພວກເຂົາ. ພັກກັບເຂົາເຈົ້າ. ເຂົ້າ​ຮ່ວມ​ກັບ​ເຂົາ​ເຈົ້າ​ໂດຍ​ບໍ່​ມີ​ການ​ຫົວ​ຂຶ້ນ​.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ຂ້າງຄຽງ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>ພຽງ​ແຕ່​ສອງ​ຫມູ່​ເພື່ອນ​ປະ​ສົບ​ການ​ເຮັດ​ວຽກ​ເປັນ​ທີມ​ສູງ​ສຸດ​.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>ກຳລັງຫຼິ້ນ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>ໃນເກມ</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>ໃນ Studio</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>ອອນ​ໄລ​ນ​໌​ໃນ​ປັດ​ຈຸ​ບັນ​</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>ຂໍ້ຄວາມ {0:N0}{1}</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} ຂໍ້ຄວາມ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ສົນທະນາ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ສົນທະນາ</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>ຮູບແບບ avatar</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>Roblox Avatar</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} ເຄື່ອງເຈາະ</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} ອຸປະກອນທີ່ມີອຸປະກອນ</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} ຊຸດທີ່ບັນທຶກໄວ້</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} ລວບລວມໃນ {2}</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>ຊຸມຊົນ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>ກຸ່ມ Roblox ເຂົ້າຮ່ວມ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>ເຂົ້າຮ່ວມກຸ່ມ Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>ກຸ່ມຫຼັກ</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>ກຸ່ມຍອດນິຍົມ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · ສະມາຊິກ {1:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>ສະມາຊິກ {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>ປະສົບການສູງສຸດ</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>ຮູບແທນຕົວ</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>ພ້ອມຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>ROBLOX SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>ໝູ່ເພື່ອນ ແລະຜູ້ຕິດຕາມ</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>ຜູ້ຕິດຕາມ {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>ກຸ່ມ {0:N0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>ຊຸມຊົນ Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>ແບ່ງປັນ</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>ຕັ້ງແຕ່ {0:yyyy}</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>ໂດຍ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>ປ້າຍ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>ປ້າຍ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% ມັກ</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>ຫຼິ້ນແລ້ວ</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>ເຊດຊັນ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>ເຊດຊັນ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>ເລືອກຫຼ້າສຸດ</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>ໃນລາຍການສືບຕໍ່ຂອງທ່ານ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>ປົດລັອກປ້າຍ {0} ແລ້ວ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>ເດືອນສູງສຸດ: {0} ({1} ໄດ້ຮັບ) ໃນທົ່ວປະສົບການ {2}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>ໄດ້ຮັບໃນທົ່ວປະສົບການ {0} ໃນ {1}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>ປ້າຍ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} ຊົ່ວໂມງຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>ໃນທົ່ວເຊດຊັນ {0} ໃນໄລຍະ {1} ທີ່ມີການເຄື່ອນໄຫວຢູ່ໃນ {2}.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} streak ມື້</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} ເວລາຫຼິ້ນ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>ໝູ່ເພື່ອນ + ຜູ້ຕິດຕາມ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>ໝູ່ {0:N0} ແລະຜູ້ຕິດຕາມ {1:N0} ເປັນສ່ວນຫນຶ່ງຂອງວົງ {2} Roblox ຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>{0} YRS ໃນ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} ວົງ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>ມື້ຢູ່ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>ສ້າງບັນຊີ {0}. ຫຼິ້ນ, ຮັບປ້າຍ ແລະສ້າງໝູ່ເພື່ອຕື່ມໃສ່ {1} ຫໍ່ຂອງເຈົ້າ.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>{0} ປີຢູ່ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>{0} ປີໃນ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>ໃໝ່ສຳລັບ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>{0} ຂອງທ່ານ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>ພາບຖ່າຍ {0} Voidstrap ແລະ Roblox ຂອງທ່ານ.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>ຫໍ່</value>
   </data>
 </root>

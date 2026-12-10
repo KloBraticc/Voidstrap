@@ -11476,10 +11476,10 @@ RiShade ഓണാക്കണോ?</value>
     <value>പൂർണ്ണ സ്ക്രീൻ</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>വോയ്‌ഡ്‌സ്‌ട്രാപ്പ് പൊതിഞ്ഞത് {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>വോയ്ഡ്സ്ട്രാപ്പ് പൊതിഞ്ഞ {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox എന്നതിലേക്ക് സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ നിങ്ങളുടെ {0} Wrapped സൃഷ്ടിക്കുന്നതിന് ഒരു ഉപയോക്തൃനാമം നൽകുക.</value>
@@ -11516,5 +11516,332 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>വീണ്ടും പ്ലേ ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>വോയ്‌ഡ്‌സ്‌ട്രാപ്പ് പൊതിഞ്ഞു</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>വോയ്‌ഡ്‌സ്‌ട്രാപ്പ് പൊതിഞ്ഞ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>ഒരു Roblox അക്കൗണ്ട് ബന്ധിപ്പിക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>ഒരു Roblox പ്രൊഫൈൽ നോക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>പ്രൊഫൈൽ ലഭ്യമല്ല</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>പൊതിഞ്ഞത് ലോഡ് ചെയ്യാനായില്ല</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>അല്ലെങ്കിൽ ഒരു പൊതു ROBLOX പ്രൊഫൈൽ നോക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>ക്ഷമിക്കണം, നിങ്ങൾക്ക് {0}-നായി ഒന്നുമില്ലെന്ന് തോന്നുന്നു. പൊട്ടിച്ചിരിക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>പൂജ്യം. സിൽച്ച്. നാദ. {0} പറഞ്ഞു "ആരാണ്?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} ഒരു പ്രേത നഗരമായിരുന്നു, നിങ്ങൾ പ്രേതമായിരുന്നു.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>ബാഡ്ജുകളില്ല, മണിക്കൂറുകളില്ല, ചാറ്റുകളില്ല. സംശയാസ്പദമായ നിശബ്ദത, സത്യസന്ധമായി.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox രസീതുകൾ പരിശോധിച്ചു, {0} ശൂന്യമായി തിരിച്ചെത്തി.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>ഞങ്ങൾ എല്ലായിടത്തും നോക്കി. മാപ്പിന് താഴെ പോലും. ഒന്നുമില്ല.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? അവളെപ്പറ്റി കേട്ടിട്ടില്ല.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>നിങ്ങൾ ശരിക്കും "തൊടുക പുല്ല്" എന്ന് പറഞ്ഞു, അല്ലേ?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>വർഷം സംഭവിച്ചു. നിങ്ങൾ പ്രത്യക്ഷത്തിൽ മറ്റെവിടെയോ ആയിരുന്നു.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>പൊതിയാൻ ഒന്നുമില്ല, പകരം ഇതാ ഈ സന്ദേശം. അഭിനന്ദനങ്ങൾ.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>പോയി എന്തെങ്കിലും കളിക്കൂ, എന്നിട്ട് തിരികെ വന്ന് നിങ്ങളുടെ {0} പൊതിഞ്ഞ് പുതുക്കുക.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>ഒരു ഗെയിം ലോഡുചെയ്‌ത് നിങ്ങളെ ഓർമ്മിക്കാൻ {0} എന്തെങ്കിലും നൽകുക.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>പൊതിഞ്ഞ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>{0:yyyy}-ൽ ചേർന്നു</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>{0:MMMM d, yyyy}-ൽ ചേർന്നു</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} സുഹൃത്തുക്കൾ</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} പിന്തുടരുന്നവർ</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>റോബ്ലോക്സ് പ്രീമിയം</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>Roblox-ൽ നിങ്ങളുടെ വർഷം, Roblox API-കൾ</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>പ്രിയപ്പെട്ടത്</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>പ്രിയപ്പെട്ടത്</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>അനുഭവങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>അനുഭവം</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>{0}-ലെ വീട് പോലെ തോന്നിയ Roblox ലോകങ്ങൾ.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>മികച്ച തരം: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>റോബ്ലോക്സ് യാത്ര</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>റോബ്ലോക്സിലെ ദിവസം</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>റോബ്ലോക്സിലെ ദിവസങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>അപൂർവ {0} ട്രോഫി</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>അപൂർവ {0} ബാഡ്ജ്</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} വിജയ നിരക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} വിജയ നിരക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} അവാർഡ് ലഭിച്ചു</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>{1:MMM d, yyyy}-ൽ {0}-ൽ അൺലോക്ക് ചെയ്തു</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>{0:MMM d, yyyy}-ൽ അൺലോക്ക് ചെയ്തു</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>നിങ്ങളുടെ സുഹൃത്തുക്കളെ ഞങ്ങൾക്ക് മറക്കാൻ കഴിയില്ല: നിങ്ങൾ ചേർന്നവരും നിങ്ങളോടൊപ്പം ചേർന്നവരും.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>നിങ്ങളുടെ റോബ്ലോക്സ്</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>സ്ക്വാഡ്</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>അവരെ വിലമതിക്കുക. അവരോടൊപ്പം പാർട്ടി അപ്പ് ചെയ്യുക. ഒരു മടിയും കൂടാതെ അവരോടൊപ്പം ചേരുക.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>സൈഡ്കിക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>രണ്ട് സുഹൃത്തുക്കൾ മാത്രമാണ് മികച്ച ടീം വർക്ക് അനുഭവിക്കുന്നത്.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>{0} പ്ലേ ചെയ്യുന്നു</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>ഗെയിമിൽ</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>സ്റ്റുഡിയോയിൽ</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>ഇപ്പോൾ ഓൺലൈനിൽ</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} സന്ദേശം</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} സന്ദേശങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ചാറ്റ്</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ചാറ്റുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>അവതാർ സ്റ്റൈൽ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>റോബ്ലോക്സ് അവതാർ</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} റിഗ്</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} സജ്ജീകരിച്ച ഇനങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} സംരക്ഷിച്ച വസ്ത്രങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} {2}-ൽ ശേഖരിച്ചു</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>കമ്മ്യൂണിറ്റികൾ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox ഗ്രൂപ്പ് ചേർന്നു</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox ഗ്രൂപ്പുകൾ ചേർന്നു</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>പ്രൈമറി ഗ്രൂപ്പ്</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>ടോപ്പ് ഗ്രൂപ്പ്</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} അംഗങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} അംഗങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>മികച്ച അനുഭവം</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>അവതാർ RIG</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>റോബ്ലോക്സ്</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>കളിക്കാൻ തയ്യാറാണ്</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>റോബ്ലോക്സ് സൈഡ്കിക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>സുഹൃത്തുക്കളും അനുയായികളും</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} അനുയായികൾ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} ഗ്രൂപ്പുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>റോബ്ലോക്സ് കമ്മ്യൂണിറ്റികൾ</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>പങ്കിടുക</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>{0:yyyy} മുതൽ</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>{0} മുഖേന</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} ബാഡ്ജ്</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} ബാഡ്ജുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% ഇഷ്ടപ്പെട്ടു</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>കളിച്ചു</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} സെഷൻ</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} സെഷനുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>സമീപകാല തിരഞ്ഞെടുപ്പ്</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>നിങ്ങളുടെ Continue ലിസ്റ്റിൽ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} ബാഡ്ജുകൾ അൺലോക്ക് ചെയ്തു</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>ഏറ്റവും ഉയർന്ന മാസം: {2} അനുഭവങ്ങളിലുടനീളം {0} ({1} നേടിയത്).</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>{1}-ൽ {0} അനുഭവങ്ങളിലുടനീളം സമ്പാദിച്ചു.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} ബാഡ്ജുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} മണിക്കൂർ കളിച്ചു</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{2}-ൽ {1} സജീവ ദിവസങ്ങളിൽ {0} സെഷനുകളിലുടനീളം.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} ദിന സ്ട്രീക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} കളിസമയം</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>സുഹൃത്തുക്കൾ + അനുയായികൾ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} സുഹൃത്തുക്കളും {1:N0} അനുയായികളും നിങ്ങളുടെ {2} Roblox സർക്കിളിൻ്റെ ഭാഗമാണ്.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>റോബ്ലോക്സിൽ {0} YRS</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} സർക്കിൾ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>റോബ്ലോക്സിലെ ദിവസങ്ങൾ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>{0} അക്കൗണ്ട് സൃഷ്‌ടിച്ചു. നിങ്ങളുടെ {1} പൊതിഞ്ഞത് പൂരിപ്പിക്കാൻ കളിക്കുക, ബാഡ്ജുകൾ നേടുക, സുഹൃത്തുക്കളെ ഉണ്ടാക്കുക.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>{0} വർഷം ROBLOX-ൽ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>{0} വർഷം റോബ്ലോക്സിൽ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>റോബ്ലോക്സിലേക്ക് പുതിയത്</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>നിങ്ങളുടെ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>നിങ്ങളുടെ {0} Voidstrap, Roblox സ്നാപ്പ്ഷോട്ട്.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>പൊതിഞ്ഞു</value>
   </data>
 </root>

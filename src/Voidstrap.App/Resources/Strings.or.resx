@@ -11476,10 +11476,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>ଫୁଲ୍ ସ୍କ୍ରିନ୍ |</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>ଭଏଡ୍ ଷ୍ଟ୍ରାପ୍ ଗୁଡ଼ାଇ {0} |</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>ଭଏଡ୍ ଷ୍ଟ୍ରାପ୍ {0} ଗୁଡ଼ାଇ |</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox କୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କର {0} Wrapped ସୃଷ୍ଟି କରିବାକୁ ଏକ ଉପଯୋଗକର୍ତ୍ତା ନାମ ପ୍ରବେଶ କରନ୍ତୁ।</value>
@@ -11516,5 +11516,332 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>ରିପ୍ଲେ</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP WRAPPED |</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP WRPPED {0} |</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>ଏକ ରୋବ୍ଲକ୍ସ ଖାତା ସଂଯୋଗ କରନ୍ତୁ |</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>ଏକ ରୋବ୍ଲକ୍ସ ପ୍ରୋଫାଇଲ୍ ଖୋଜ |</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>ପ୍ରୋଫାଇଲ୍ ଉପଲବ୍ଧ ନାହିଁ</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>ରାପ୍ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>କିମ୍ବା ଏକ ପବ୍ଲିକ୍ ରୋବ୍ଲକ୍ସ ପ୍ରୋଫାଇଲ୍ ଖୋଜ |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>ଓ ops, ଦେଖାଯାଉଛି ତୁମର {0} ପାଇଁ କିଛି ନାହିଁ | LOL</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>ଶୂନ Zilch ନାଡା | {0} କହିଲା "କିଏ ଡିସ୍?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} ଏକ ଭୂତ ସହର ଥିଲା ଏବଂ ତୁମେ ଭୂତ |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>କ bad ଣସି ବ୍ୟାଜ୍ ନାହିଁ, ଘଣ୍ଟା ନାହିଁ, ଚାଟ୍ ନାହିଁ | ସନ୍ଦେହରେ ଶାନ୍ତ, ସଚ୍ଚୋଟ ଭାବରେ |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ରସିଦ ଯାଞ୍ଚ କଲା ଏବଂ {0} ଖାଲି ଫେରି ଆସିଲା |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>ଆମେ ସବୁଆଡେ ଦେଖୁଥିଲୁ | ମାନଚିତ୍ର ତଳେ ମଧ୍ୟ | କିଛି ନୁହେଁ |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? ତାଙ୍କ ବିଷୟରେ କେବେ ଶୁଣି ନାହାଁନ୍ତି |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>ତୁମେ ପ୍ରକୃତରେ "ଘାସ ସ୍ପର୍ଶ" କହିଛ ଏବଂ ଏହାର ଅର୍ଥ, ହଁ?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>ବର୍ଷ ହେଲା | ଆପଣ ବୋଧହୁଏ ଅନ୍ୟତ୍ର ଥିଲେ |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>ଗୁଡ଼େଇବା ପାଇଁ କିଛି ନାହିଁ, ତେଣୁ ଏହା ବଦଳରେ ଏହି ବାର୍ତ୍ତା | ଅଭିନନ୍ଦନ</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>କିଛି ଖେଳିବାକୁ ଯାଅ, ତାପରେ ଫେରି ଆସ ଏବଂ ତୁମର {0} ଗୁଡ଼ିକୁ ସତେଜ କର |</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>ଏକ ଖେଳ ଲୋଡ୍ କର ଏବଂ {0} କୁ ତୁମକୁ ମନେ ରଖିବା ପାଇଁ କିଛି ଦିଅ |</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>WRPPED {0} |</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>{0:yyyy} ରେ ଯୋଗଦାନ |</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>{0:MMMM d, yyyy} ରେ ଯୋଗଦାନ |</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} ସାଙ୍ଗଗଣ |</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} ଅନୁସରଣକାରୀ |</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ପ୍ରିମିୟମ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସରେ ଆପଣଙ୍କର ବର୍ଷ, ରୋବ୍ଲକ୍ସ API ଦ୍ୱାରା ଚାଳିତ |</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>ଅନୁଗ୍ରହ</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>ପ୍ରିୟ</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>ଅଭିଜ୍ଞତା</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>ଅଭିଜ୍ଞତା</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଦୁନିଆ ଯାହା {0} ରେ ଘର ପରି ଅନୁଭବ କଲା |</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>ଶୀର୍ଷ ଧାରା: {0} |</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଜର୍ଣ୍ଣା |</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>ରୋବଲକ୍ସରେ ଦିନ |</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>ରୋବଲକ୍ସରେ ଦିନ |</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>RAREST {0} TROPHY |</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>RAREST {0} BADGE |</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} ବିଜୟ ହାର</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} ବିଜୟ ହାର |</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} ପୁରସ୍କାର |</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>{1:MMM d, yyyy} ରେ {0} ରେ ଅନଲକ୍ ହୋଇଛି |</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>{0:MMM d, yyyy} ରେ ଅନଲକ୍ ହୋଇଛି |</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ଏବଂ ଆମେ ଆପଣଙ୍କର ବନ୍ଧୁମାନଙ୍କୁ ଭୁଲି ପାରିବୁ ନାହିଁ: ଆପଣ ଯୋଗ ଦେଇଥିବା ଏବଂ ଆପଣଙ୍କ ସହିତ ଯୋଗ ଦେଇଥିବା ବ୍ୟକ୍ତି |</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>ତୁମର ରୋବଲକ୍ସ |</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>ଦଳ</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>ସେମାନଙ୍କୁ ସମ୍ମାନ କର | ସେମାନଙ୍କ ସହିତ ପାର୍ଟି କର | ବିନା ମୁଣ୍ଡରେ ସେମାନଙ୍କୁ ଯୋଗ ଦିଅ |</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ସାଇଡିକିକ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>ଶିଖର ଦଳ କାର୍ଯ୍ୟକୁ ଅନୁଭବ କରୁଥିବା କେବଳ ଦୁଇଟି ପାଲ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>{0} ଖେଳିବା |</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>ଖେଳରେ</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>ଷ୍ଟୁଡିଓରେ |</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>ବର୍ତ୍ତମାନ ଅନଲାଇନ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} ବାର୍ତ୍ତା |</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} ସନ୍ଦେଶ |</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ଚାଟ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ଚାଟ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>ଅବତାର ଷ୍ଟାଇଲ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଅବତାର |</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} ରିଗ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} ସଜ୍ଜିତ ଆଇଟମ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} ସଞ୍ଚିତ ପୋଷାକ |</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} {2} ରେ ସଂଗୃହିତ |</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>ସମ୍ପ୍ରଦାୟଗୁଡିକ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଗ୍ରୁପ୍ ଯୋଗଦାନ କଲା |</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଗ୍ରୁପ୍ ଯୋଗଦାନ କଲେ |</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>ପ୍ରାଥମିକ ଗୋଷ୍ଠୀ |</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>TOP ଗ୍ରୁପ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} ସଦସ୍ୟମାନେ |</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} ସଦସ୍ୟମାନେ |</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>ଶୀର୍ଷ ଅଭିଜ୍ଞତା |</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>ଅବତାର ରଗ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ |</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>ଖେଳିବାକୁ ପ୍ରସ୍ତୁତ |</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ସାଇଡିକିକ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>ବନ୍ଧୁ ଏବଂ ଅନୁସରଣକାରୀ |</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} ଅନୁସରଣକାରୀ |</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} ଗୋଷ୍ଠୀଗୁଡିକ |</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ସମ୍ପ୍ରଦାୟଗୁଡିକ |</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>ଅଂଶୀଦାର କରନ୍ତୁ |</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>ଯେହେତୁ {0:yyyy} |</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>{0} ଦ୍ୱାରା</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} ବ୍ୟାଜ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} ବ୍ୟାଜ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% ପସନ୍ଦ |</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>ଖେଳିଲା |</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} ଅଧିବେଶନ |</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} ଅଧିବେଶନ |</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>ସମ୍ପ୍ରତି ଚୟନ</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>ତୁମର ଜାରି ତାଲିକାରେ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} ବ୍ୟାଡସ୍ ଅନାବଶ୍ୟକ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>ଶିଖ ମାସ: {0} ({1} ଅର୍ଜନ) {2} ଅଭିଜ୍ଞତା ମଧ୍ୟରେ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>{1} ରେ {0} ଅଭିଜ୍ଞତା ମଧ୍ୟରେ ଅର୍ଜନ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} BADGES |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} ଘଣ୍ଟା ଖେଳାଯାଇଛି |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{2} ରେ {1} ସକ୍ରିୟ ଦିନ ଉପରେ {0} ଅଧିବେଶନରେ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} ଦିନ STREAK |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} PLAYTIME |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>ବନ୍ଧୁଗଣ + ଅନୁସରଣକାରୀ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} ସାଙ୍ଗ ଏବଂ {1:N0} ଅନୁସରଣକାରୀମାନେ ଆପଣଙ୍କର {2} ରୋବ୍ଲକ୍ସ ସର୍କଲର ଅଂଶ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>ROBLOX ଉପରେ {0} YRS |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} CIRCLE |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>ରୋବଲକ୍ସରେ ଦିନ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>ଖାତା {0} ସୃଷ୍ଟି କଲା | ଖେଳ, ବ୍ୟାଜ୍ ରୋଜଗାର କର ଏବଂ ତୁମର {1} ରାପ୍ ପୂରଣ କରିବାକୁ ସାଙ୍ଗ କର |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସରେ {0} ବର୍ଷ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସରେ {0} ବର୍ଷଗୁଡିକ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>ରୋବଲକ୍ସକୁ ନୂଆ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>ତୁମର {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>ତୁମର {0} Voidstrap ଏବଂ Roblox ସ୍ନାପସଟ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>ଗୁଡ଼ାଇ |</value>
   </data>
 </root>

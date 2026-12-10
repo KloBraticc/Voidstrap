@@ -11475,10 +11475,10 @@ RiShade ကို ဖွင့်မလား?</value>
     <value>မျက်နှာပြင်အပြည့်</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>ခါးပတ်ပတ်ထားသော {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap {0} ထုပ်ပိုးထားသည်။</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox သို့ အကောင့်ဝင်ပါ သို့မဟုတ် သင်၏ {0} Wrapped ကို ထုတ်လုပ်ရန် အသုံးပြုသူအမည်ကို ထည့်ပါ။</value>
@@ -11515,5 +11515,332 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>ပြန်ဖွင့်သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP ထုပ်ပိုးထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP ထုပ်ပိုးထားသော {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>Roblox အကောင့်ကို ချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>Roblox ပရိုဖိုင်ကို ရှာကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>ပရိုဖိုင်ကို မရနိုင်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>Wrapped ကို တင်၍မရပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>သို့မဟုတ် အများသူငှာ ROBLOX ပရိုဖိုင်ကို ရှာပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>အိုး၊ သင့်တွင် {0} အတွက် ဘာမှမရှိပုံရသည်။ အရမ်းရယ်ရတယ်</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>သုည။ Zilch နာဒါ။ {0} က "ဘယ်သူလဲ?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} သည် တစ္ဆေမြို့ဖြစ်ပြီး သင်တစ္ဆေဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>တံဆိပ်များ၊ နာရီမရှိ၊ ချတ်များမရှိပါ။ ရိုးရိုးသားသား သံသယစိတ်ဖြင့် ငြိမ်နေလိုက်သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox သည် ပြေစာများကို စစ်ဆေးပြီး {0} သည် ဗလာဖြစ်သွားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>နေရာအနှံ့ လိုက်ကြည့်ခဲ့ကြတယ်။ မြေပုံအောက်မှာတောင်။ ဘာမှမဖြစ်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? သူမအကြောင်း မကြားဖူးပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>မင်းတကယ်ပြောနေတာက "မြက်ပင်ကိုထိတယ်" လို့ ဆိုလိုတာလား၊ ဟမ်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>နှစ်ဖြစ်လေပြီ။ မင်း တခြားနေရာမှာ ရှိနေခဲ့တာ ထင်ရှားတယ်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>ခြုံစရာမရှိသောကြောင့် ဤနေရာတွင် ဤမက်ဆေ့ချ်အစား ဂုဏ်ပြုပါသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>တစ်ခုခုသွားကစားပြီးနောက် ပြန်လာပြီး သင်၏ {0} Wrapped ကို ပြန်လည်စတင်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>ဂိမ်းတစ်ခုဖွင့်ပြီး {0} သည် သင့်အား အမှတ်ရစေရန် တစ်ခုခုပေးလိုက်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>{0} ထုပ်ပိုးထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>{0:yyyy} သို့ ဝင်ရောက်ခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>{0:MMMM d, yyyy} တွင် ပါဝင်ခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} သူငယ်ချင်းများ</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} နောက်လိုက်များ</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>Roblox ပရီမီယံ</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>Roblox APIs များဖြင့် ပံ့ပိုးပေးထားသော Roblox တွင် သင့်နှစ်</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>အကြိုက်ဆုံး</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>အကြိုက်ဆုံး</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>အတွေ့အကြုံများ</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>အတွေ့အကြုံ</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>{0} တွင်အိမ်လိုခံစားရသော Roblox ကမ္ဘာများ။</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>ထိပ်တန်းအမျိုးအစား- {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>ROBLOX ခရီး</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>ROBLOX တွင်နေ့</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>ROBLOX တွင်နေ့များ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>အရှားပါးဆုံး {0} ဆုတံဆိပ်</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>အရှားပါးဆုံး {0} တံဆိပ်</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} အနိုင်ရနှုန်း</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} အနိုင်ရနှုန်း</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} ချီးမြှင့်ခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>{1:MMM d, yyyy} တွင် {0} ဖြင့် လော့ခ်ဖွင့်ထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>{0:MMM d, yyyy} တွင် လော့ခ်ဖွင့်ထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ပြီးတော့ မင်းရဲ့သူငယ်ချင်းတွေကို ငါတို့မေ့လို့မရဘူး။ မင်းနဲ့တွဲခဲ့တဲ့သူတွေနဲ့ မင်းကိုတွဲထားတဲ့သူတွေ။</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>မင်းရဲ့ ROBLOX</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>အသင်း</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>သူတို့ကို မြတ်နိုးပါ။ သူတို့နဲ့ ပါတီပွဲ။ ခေါင်းမထောင်ဘဲ သူတို့နဲ့ပူးပေါင်းပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ဆိုက်ကိတ်</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>အပေါင်းအသင်း နှစ်ယောက်သာ အထွတ်အထိပ် အဖွဲ့လိုက် လုပ်နေရသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>{0} ကစားနေသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>ဂိမ်းထဲမှာ</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>Studio မှာ</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>ယခု အွန်လိုင်း</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} မက်ဆေ့ဂျ်</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} စာတိုများ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ချတ်</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ချတ်များ</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>AVATAR ပုံစံ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>Roblox Avatar</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} စက်ကိရိယာ</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} တပ်ဆင်ထားသောပစ္စည်းများ</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} သိမ်းဆည်းထားသော ဝတ်စုံများ</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} {2} ဖြင့် စုဆောင်းထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>ကွန်မြူနတီများ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox Group တွင် ပါဝင်ခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox အဖွဲ့များ ပါ၀င်ခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>ပင်မအုပ်စု</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>ထိပ်တန်းအဖွဲ့</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} အဖွဲ့ဝင်များ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} အဖွဲ့ဝင်များ</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>ထိပ်တန်းအတွေ့အကြုံ</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>ကိုယ်ပွားတူးစင်</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>ကစားရန်အဆင်သင့်</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>ROBLOX SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>သူငယ်ချင်းများနှင့် နောက်လိုက်များ</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} နောက်လိုက်များ</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} အုပ်စုများ</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>Roblox အသိုင်းအဝိုင်းများ</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>မျှဝေပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>{0:yyyy} ကတည်းက</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>{0} မှ</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} တံဆိပ်</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} တံဆိပ်များ</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% ကြိုက်သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>ကစားခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} စက်ရှင်</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} စက်ရှင်များ</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>မကြာမှီရွေး</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>သင်၏ Continue စာရင်းတွင်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} တံဆိပ်များကို လော့ခ်ဖွင့်ထားသည်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>အမြင့်ဆုံးလ- {2} အတွေ့အကြုံများတစ်လျှောက် {0} ({1} ရရှိသည်)။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>{1} တွင် {0} အတွေ့အကြုံများကို ရရှိခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} တံဆိပ်များ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} နာရီများ ကစားခဲ့သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{0} စက်ရှင်များကို {1} တွင် {2} တွင် အသုံးပြုသည့်ရက်များတစ်လျှောက်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} နေ့စဥ်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} ကစားချိန်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>သူငယ်ချင်းများ + နောက်လိုက်များ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} သူငယ်ချင်းများနှင့် {1:N0} နောက်လိုက်များသည် သင်၏ {2} Roblox စက်ဝိုင်း၏ တစ်စိတ်တစ်ပိုင်းဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>ROBLOX တွင် {0} နှစ်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} စက်ဝိုင်း</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>ROBLOX တွင်နေ့များ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>အကောင့် {0} ဖန်တီးခဲ့သည်။ ကစားပါ၊ တံဆိပ်များရယူပြီး သင်၏ {1} Wrapped ကိုဖြည့်ရန် သူငယ်ချင်းများဖွဲ့ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>ROBLOX တွင် {0} နှစ်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>ROBLOX တွင် {0} နှစ်များ</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>ROBLOX အတွက် အသစ်</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>သင်၏ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>သင်၏ {0} Voidstrap နှင့် Roblox လျှပ်တစ်ပြက်ရိုက်ချက်။</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>ထုပ်ထားသည်။</value>
   </data>
 </root>

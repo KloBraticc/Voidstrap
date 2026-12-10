@@ -1723,22 +1723,22 @@ public partial class Wrapped2026Window : Window
     {
         string[] lines =
         {
-            $"Oops, looks like you had nothing for {App.WrappedYear}. LOL",
-            $"Zero. Zilch. Nada. {App.WrappedYear} said \"who dis?\"",
-            $"{App.WrappedYear} was a ghost town and you were the ghost.",
-            "No badges, no hours, no chats. Suspiciously quiet, honestly.",
-            $"Roblox checked the receipts and {App.WrappedYear} came back blank.",
-            "We looked everywhere. Even under the map. Nothing.",
-            $"{App.WrappedYear}? Never heard of her.",
-            "You really said \"touch grass\" and meant it, huh?",
-            "The year happened. You were apparently elsewhere.",
-            "Nothing to wrap, so here is this message instead. Congrats.",
+            string.Format(Strings.Ui_Wrapped_EmptyJoke1, App.WrappedYear),
+            string.Format(Strings.Ui_Wrapped_EmptyJoke2, App.WrappedYear),
+            string.Format(Strings.Ui_Wrapped_EmptyJoke3, App.WrappedYear),
+            Strings.Ui_Wrapped_EmptyJoke4,
+            string.Format(Strings.Ui_Wrapped_EmptyJoke5, App.WrappedYear),
+            Strings.Ui_Wrapped_EmptyJoke6,
+            string.Format(Strings.Ui_Wrapped_EmptyJoke7, App.WrappedYear),
+            Strings.Ui_Wrapped_EmptyJoke8,
+            Strings.Ui_Wrapped_EmptyJoke9,
+            Strings.Ui_Wrapped_EmptyJoke10,
         };
 
         string headline = lines[Random.Shared.Next(lines.Length)];
         string subline = Random.Shared.Next(2) == 0
-            ? $"Go play something, then come back and refresh your {App.WrappedYear} Wrapped."
-            : $"Load up a game and give {App.WrappedYear} something to remember you by.";
+            ? string.Format(Strings.Ui_Wrapped_EmptyHint1, App.WrappedYear)
+            : string.Format(Strings.Ui_Wrapped_EmptyHint2, App.WrappedYear);
 
         StackPanel root = new()
         {
@@ -1757,7 +1757,7 @@ public partial class Wrapped2026Window : Window
         };
         root.Children.Add(icon);
 
-        Border tag = CreateTagPill($"WRAPPED {App.WrappedYear}", bright: true);
+        Border tag = CreateTagPill(string.Format(Strings.Ui_Wrapped_ShortBrand, App.WrappedYear), bright: true);
         tag.HorizontalAlignment = HorizontalAlignment.Center;
         tag.Margin = new Thickness(0, 0, 0, 16);
         root.Children.Add(tag);
@@ -1857,19 +1857,19 @@ public partial class Wrapped2026Window : Window
             HorizontalAlignment = HorizontalAlignment.Center,
         };
         if (data.AccountCreated.HasValue)
-            chips.Children.Add(CreateSubtleChip($"Joined {data.AccountCreated.Value.ToLocalTime():yyyy}"));
+            chips.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_JoinedYear, data.AccountCreated.Value.ToLocalTime())));
         if (data.FriendsCount > 0)
-            chips.Children.Add(CreateSubtleChip($"{data.FriendsCount:N0} Friends"));
+            chips.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_FriendsCount, data.FriendsCount)));
         if (data.FollowersCount > 0)
-            chips.Children.Add(CreateSubtleChip($"{data.FollowersCount:N0} Followers"));
+            chips.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_FollowersCount, data.FollowersCount)));
         if (data.Premium)
-            chips.Children.Add(CreateSubtleChip("Roblox Premium"));
+            chips.Children.Add(CreateSubtleChip(Strings.Ui_Wrapped_Premium));
         if (chips.Children.Count > 0)
             root.Children.Add(chips);
 
         root.Children.Add(new TextBlock
         {
-            Text = "Your year on Roblox, powered by Roblox APIs",
+            Text = Strings.Ui_Wrapped_PoweredBy,
             FontSize = 14,
             Foreground = CyanMutedBrush,
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -1975,7 +1975,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "FAVORITE",
+            Text = Strings.Ui_Wrapped_FavoriteTag,
             FontSize = 14,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -1985,7 +1985,7 @@ public partial class Wrapped2026Window : Window
 
         left.Children.Add(new TextBlock
         {
-            Text = "EXPERIENCES",
+            Text = Strings.Ui_Wrapped_Experiences,
             FontSize = 44,
             FontWeight = FontWeights.ExtraBold,
             Foreground = CyanBrush,
@@ -1993,7 +1993,7 @@ public partial class Wrapped2026Window : Window
         });
         left.Children.Add(new TextBlock
         {
-            Text = $"The Roblox worlds that felt like home in {App.WrappedYear}.",
+            Text = string.Format(Strings.Ui_Wrapped_ExperiencesSubtitle, App.WrappedYear),
             FontSize = 17,
             LineHeight = 25,
             Foreground = CyanSoftBrush,
@@ -2002,7 +2002,7 @@ public partial class Wrapped2026Window : Window
 
         if (data.TopGenre.Length > 0)
         {
-            Border genreChip = CreateSubtleChip("Top genre: " + data.TopGenre);
+            Border genreChip = CreateSubtleChip(string.Format(Strings.Ui_Wrapped_TopGenre, data.TopGenre));
             genreChip.HorizontalAlignment = HorizontalAlignment.Left;
             genreChip.Margin = new Thickness(0, 18, 0, 0);
             left.Children.Add(genreChip);
@@ -2056,7 +2056,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "ROBLOX JOURNEY",
+            Text = Strings.Ui_Wrapped_RobloxJourney,
             FontSize = 14,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -2077,7 +2077,7 @@ public partial class Wrapped2026Window : Window
 
         root.Children.Add(new TextBlock
         {
-            Text = daysOnRoblox == 1 ? "DAY ON ROBLOX" : "DAYS ON ROBLOX",
+            Text = daysOnRoblox == 1 ? Strings.Ui_Wrapped_DayOnRoblox : Strings.Ui_Wrapped_DaysOnRoblox,
             FontSize = 13,
             FontWeight = FontWeights.Bold,
             Foreground = CyanMutedBrush,
@@ -2087,7 +2087,7 @@ public partial class Wrapped2026Window : Window
 
         root.Children.Add(new TextBlock
         {
-            Text = $"Joined {created.ToLocalTime():MMMM d, yyyy}",
+            Text = string.Format(Strings.Ui_Wrapped_JoinedDate, created.ToLocalTime()),
             FontSize = 24,
             FontWeight = FontWeights.Bold,
             Foreground = TextPrimaryBrush,
@@ -2251,7 +2251,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = $"RAREST {App.WrappedYear} TROPHY",
+            Text = string.Format(Strings.Ui_Wrapped_RarestTrophy, App.WrappedYear),
             FontSize = 13.5,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -2274,8 +2274,8 @@ public partial class Wrapped2026Window : Window
         root.Children.Add(iconFrame);
 
         string rarityText = badge.WinRateKnown
-            ? FormatWinRate(badge.WinRatePercent) + " WIN RATE"
-            : $"{badge.AwardedCount:N0} AWARDED";
+            ? string.Format(Strings.Ui_Wrapped_WinRate, FormatWinRate(badge.WinRatePercent))
+            : string.Format(Strings.Ui_Wrapped_Awarded, badge.AwardedCount);
         Border rarityPill = CreateTagPill(rarityText, bright: true);
         rarityPill.HorizontalAlignment = HorizontalAlignment.Center;
         rarityPill.Margin = new Thickness(0, 0, 0, 14);
@@ -2293,8 +2293,8 @@ public partial class Wrapped2026Window : Window
         });
 
         string gameLine = badge.GameName.Length > 0
-            ? $"Unlocked in {badge.GameName} on {badge.AwardedUtc.ToLocalTime():MMM d, yyyy}"
-            : $"Unlocked on {badge.AwardedUtc.ToLocalTime():MMM d, yyyy}";
+            ? string.Format(Strings.Ui_Wrapped_UnlockedInGame, badge.GameName, badge.AwardedUtc.ToLocalTime())
+            : string.Format(Strings.Ui_Wrapped_UnlockedOn, badge.AwardedUtc.ToLocalTime());
         root.Children.Add(new TextBlock
         {
             Text = gameLine,
@@ -2330,7 +2330,7 @@ public partial class Wrapped2026Window : Window
     {
         return new TextBlock
         {
-            Text = "And we can't forget your friends: the ones you joined, and the ones who joined you.",
+            Text = Strings.Ui_Wrapped_FriendsIntro,
             FontSize = 25,
             LineHeight = 36,
             FontWeight = FontWeights.Medium,
@@ -2374,7 +2374,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "YOUR ROBLOX",
+            Text = Strings.Ui_Wrapped_YourRoblox,
             FontSize = 13.5,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -2384,7 +2384,7 @@ public partial class Wrapped2026Window : Window
 
         center.Children.Add(new TextBlock
         {
-            Text = "SQUAD",
+            Text = Strings.Ui_Wrapped_Squad,
             FontSize = 46,
             FontWeight = FontWeights.ExtraBold,
             Foreground = CyanBrush,
@@ -2393,7 +2393,7 @@ public partial class Wrapped2026Window : Window
         });
         center.Children.Add(new TextBlock
         {
-            Text = "Cherish them. Party up with them. Join them without a heads up.",
+            Text = Strings.Ui_Wrapped_SquadSubtitle,
             FontSize = 16,
             LineHeight = 23,
             Foreground = CyanSoftBrush,
@@ -2581,7 +2581,7 @@ public partial class Wrapped2026Window : Window
         });
         eyebrow.Children.Add(new TextBlock
         {
-            Text = "YOUR ROBLOX",
+            Text = Strings.Ui_Wrapped_YourRoblox,
             FontSize = 13.5,
             FontWeight = FontWeights.Bold,
             Foreground = CyanSoftBrush,
@@ -2591,7 +2591,7 @@ public partial class Wrapped2026Window : Window
 
         center.Children.Add(new TextBlock
         {
-            Text = "SIDEKICK",
+            Text = Strings.Ui_Wrapped_Sidekick,
             FontSize = 44,
             FontWeight = FontWeights.ExtraBold,
             Foreground = CyanBrush,
@@ -2600,7 +2600,7 @@ public partial class Wrapped2026Window : Window
         });
         center.Children.Add(new TextBlock
         {
-            Text = "Just two pals experiencing peak teamwork.",
+            Text = Strings.Ui_Wrapped_SidekickSubtitle,
             FontSize = 16.5,
             LineHeight = 24,
             Foreground = CyanSoftBrush,
@@ -2617,22 +2617,27 @@ public partial class Wrapped2026Window : Window
         };
         string presenceLabel = sidekick.PresenceKind switch
         {
-            FriendPresenceKind.InGame => sidekick.LastLocation.Length > 0 ? $"Playing {sidekick.LastLocation}" : "In Game",
-            FriendPresenceKind.InStudio => "In Studio",
-            FriendPresenceKind.Online => "Online Now",
+            FriendPresenceKind.InGame => sidekick.LastLocation.Length > 0 ? string.Format(Strings.Ui_Wrapped_Playing, sidekick.LastLocation) : Strings.Ui_Wrapped_InGame,
+            FriendPresenceKind.InStudio => Strings.Ui_Wrapped_InStudio,
+            FriendPresenceKind.Online => Strings.Ui_Wrapped_OnlineNow,
             _ => "@" + sidekick.Username,
         };
         statsRow.Children.Add(CreateInlineStat(SymbolRegular.Person24, presenceLabel));
         if (sidekick.ChatMessages > 0)
         {
             string msgSuffix = sidekick.ChatMessages >= 100 ? "+" : string.Empty;
-            string msgWord = sidekick.ChatMessages == 1 ? "Message" : "Messages";
-            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{sidekick.ChatMessages:N0}{msgSuffix} {msgWord}"));
+            string msgText = sidekick.ChatMessages == 1
+                ? string.Format(Strings.Ui_Wrapped_MessageCount, sidekick.ChatMessages, msgSuffix)
+                : string.Format(Strings.Ui_Wrapped_MessagesCount, sidekick.ChatMessages, msgSuffix);
+            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, msgText));
         }
         else if (sidekick.HasRecentChat)
         {
             int chatCount = Math.Max(1, sidekick.ChatConversations);
-            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, $"{chatCount} {(chatCount == 1 ? "Chat" : "Chats")}"));
+            string chatText = chatCount == 1
+                ? string.Format(Strings.Ui_Wrapped_ChatCount, chatCount)
+                : string.Format(Strings.Ui_Wrapped_ChatsCount, chatCount);
+            statsRow.Children.Add(CreateInlineStat(SymbolRegular.Chat24, chatText));
         }
         else if (sidekick.Nickname.Length > 0)
             statsRow.Children.Add(CreateInlineStat(SymbolRegular.Star24, sidekick.Nickname));
@@ -2702,7 +2707,7 @@ public partial class Wrapped2026Window : Window
         };
         StackPanel stack = new();
 
-        Border tag = CreateTagPill("AVATAR STYLE", bright: true);
+        Border tag = CreateTagPill(Strings.Ui_Wrapped_AvatarStyle, bright: true);
         tag.HorizontalAlignment = HorizontalAlignment.Left;
         stack.Children.Add(tag);
 
@@ -2720,7 +2725,7 @@ public partial class Wrapped2026Window : Window
             stack.Children.Add(avatar);
         }
 
-        string rigLabel = string.IsNullOrEmpty(data.AvatarRigType) ? "Roblox Avatar" : data.AvatarRigType + " Rig";
+        string rigLabel = string.IsNullOrEmpty(data.AvatarRigType) ? Strings.Ui_Wrapped_RobloxAvatar : string.Format(Strings.Ui_Wrapped_Rig, data.AvatarRigType);
         stack.Children.Add(new TextBlock
         {
             Text = rigLabel,
@@ -2736,11 +2741,11 @@ public partial class Wrapped2026Window : Window
             Margin = new Thickness(0, 12, 0, 0),
         };
         if (data.EquippedAssetsCount > 0)
-            pills.Children.Add(CreateSubtleChip($"{data.EquippedAssetsCount} Equipped Items"));
+            pills.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_EquippedItems, data.EquippedAssetsCount)));
         if (data.SavedOutfitsCount > 0)
-            pills.Children.Add(CreateSubtleChip($"{data.SavedOutfitsCount} Saved Outfits"));
+            pills.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_SavedOutfits, data.SavedOutfitsCount)));
         if (data.Purchases2026Count > 0)
-            pills.Children.Add(CreateSubtleChip($"{data.Purchases2026Count}{(data.Purchases2026Capped ? "+" : "")} Collected in {App.WrappedYear}"));
+            pills.Children.Add(CreateSubtleChip(string.Format(Strings.Ui_Wrapped_CollectedIn, data.Purchases2026Count, data.Purchases2026Capped ? "+" : string.Empty, App.WrappedYear)));
         if (pills.Children.Count > 0)
             stack.Children.Add(pills);
 
@@ -2760,7 +2765,7 @@ public partial class Wrapped2026Window : Window
         };
         StackPanel stack = new() { VerticalAlignment = VerticalAlignment.Center };
 
-        Border tag = CreateTagPill("COMMUNITIES", bright: true);
+        Border tag = CreateTagPill(Strings.Ui_Wrapped_Communities, bright: true);
         tag.HorizontalAlignment = HorizontalAlignment.Left;
         stack.Children.Add(tag);
 
@@ -2777,7 +2782,7 @@ public partial class Wrapped2026Window : Window
 
         stack.Children.Add(new TextBlock
         {
-            Text = data.GroupCount == 1 ? "Roblox Group Joined" : "Roblox Groups Joined",
+            Text = data.GroupCount == 1 ? Strings.Ui_Wrapped_RobloxGroupJoined : Strings.Ui_Wrapped_RobloxGroupsJoined,
             FontSize = 16,
             Foreground = CyanSoftBrush,
             Margin = new Thickness(0, 0, 0, 20),
@@ -2827,7 +2832,7 @@ public partial class Wrapped2026Window : Window
             StackPanel info = new() { VerticalAlignment = VerticalAlignment.Center };
             info.Children.Add(new TextBlock
             {
-                Text = group.IsPrimary ? "PRIMARY GROUP" : "TOP GROUP",
+                Text = group.IsPrimary ? Strings.Ui_Wrapped_PrimaryGroup : Strings.Ui_Wrapped_TopGroup,
                 FontSize = 11,
                 FontWeight = FontWeights.Bold,
                 Foreground = CyanBrush,
@@ -2842,8 +2847,8 @@ public partial class Wrapped2026Window : Window
                 Margin = new Thickness(0, 2, 0, 2),
             });
             string roleDetail = group.RoleName.Length > 0
-                ? $"{group.RoleName} · {group.MemberCount:N0} members"
-                : $"{group.MemberCount:N0} members";
+                ? string.Format(Strings.Ui_Wrapped_GroupMembers, group.RoleName, group.MemberCount)
+                : string.Format(Strings.Ui_Wrapped_GroupMembersOnly, group.MemberCount);
             info.Children.Add(new TextBlock
             {
                 Text = roleDetail,
@@ -2903,7 +2908,9 @@ public partial class Wrapped2026Window : Window
             Foreground = TextPrimaryBrush,
             TextTrimming = TextTrimming.CharacterEllipsis,
         });
-        string subLine = "@" + data.Username + (data.AccountCreated.HasValue ? $" · Since {data.AccountCreated.Value.ToLocalTime():yyyy}" : string.Empty);
+        string subLine = "@" + data.Username + (data.AccountCreated.HasValue
+            ? " · " + string.Format(Strings.Ui_Wrapped_SinceYear, data.AccountCreated.Value.ToLocalTime())
+            : string.Empty);
         nameStack.Children.Add(new TextBlock
         {
             Text = subLine,
@@ -2913,7 +2920,7 @@ public partial class Wrapped2026Window : Window
         Grid.SetColumn(nameStack, 1);
         header.Children.Add(nameStack);
 
-        Border yearPill = CreateTagPill($"WRAPPED {App.WrappedYear}", bright: true);
+        Border yearPill = CreateTagPill(string.Format(Strings.Ui_Wrapped_ShortBrand, App.WrappedYear), bright: true);
         yearPill.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(yearPill, 2);
         header.Children.Add(yearPill);
@@ -2937,7 +2944,7 @@ public partial class Wrapped2026Window : Window
         {
             WrappedExperience top = data.TopExperiences[0];
             bento.Children.Add(BuildSummaryTile(
-                "TOP EXPERIENCE",
+                Strings.Ui_Wrapped_TopExperience,
                 top.Name,
                 top.PrimaryMetric.Length > 0 ? top.PrimaryMetric : top.CreatorName,
                 new Thickness(8, 0, 0, 12)
@@ -2946,9 +2953,9 @@ public partial class Wrapped2026Window : Window
         else
         {
             bento.Children.Add(BuildSummaryTile(
-                "AVATAR RIG",
-                string.IsNullOrEmpty(data.AvatarRigType) ? "Roblox" : data.AvatarRigType,
-                data.SavedOutfitsCount > 0 ? $"{data.SavedOutfitsCount} Saved Outfits" : "Ready to play",
+                Strings.Ui_Wrapped_AvatarRig,
+                string.IsNullOrEmpty(data.AvatarRigType) ? Strings.Ui_Wrapped_Roblox : data.AvatarRigType,
+                data.SavedOutfitsCount > 0 ? string.Format(Strings.Ui_Wrapped_SavedOutfits, data.SavedOutfitsCount) : Strings.Ui_Wrapped_ReadyToPlay,
                 new Thickness(8, 0, 0, 12)
             ));
         }
@@ -2956,7 +2963,7 @@ public partial class Wrapped2026Window : Window
         if (data.Sidekick != null)
         {
             bento.Children.Add(BuildSummaryTile(
-                "ROBLOX SIDEKICK",
+                Strings.Ui_Wrapped_RobloxSidekick,
                 data.Sidekick.Label,
                 "@" + data.Sidekick.Username,
                 new Thickness(0, 0, 8, 0)
@@ -2965,9 +2972,9 @@ public partial class Wrapped2026Window : Window
         else
         {
             bento.Children.Add(BuildSummaryTile(
-                "FRIENDS & FOLLOWERS",
+                Strings.Ui_Wrapped_FriendsFollowers,
                 data.FriendsCount.ToString("N0", CultureInfo.CurrentCulture),
-                $"{data.FollowersCount:N0} followers",
+                string.Format(Strings.Ui_Wrapped_Followers, data.FollowersCount),
                 new Thickness(0, 0, 8, 0)
             ));
         }
@@ -2975,10 +2982,10 @@ public partial class Wrapped2026Window : Window
         if (data.RarestBadge2026 != null)
         {
             string rarity = data.RarestBadge2026.WinRateKnown
-                ? FormatWinRate(data.RarestBadge2026.WinRatePercent) + " win rate"
+                ? string.Format(Strings.Ui_Wrapped_WinRateLower, FormatWinRate(data.RarestBadge2026.WinRatePercent))
                 : data.RarestBadge2026.GameName;
             bento.Children.Add(BuildSummaryTile(
-                $"RAREST {App.WrappedYear} BADGE",
+                string.Format(Strings.Ui_Wrapped_RarestBadge, App.WrappedYear),
                 data.RarestBadge2026.Name,
                 rarity,
                 new Thickness(8, 0, 0, 0)
@@ -2987,9 +2994,9 @@ public partial class Wrapped2026Window : Window
         else
         {
             bento.Children.Add(BuildSummaryTile(
-                "COMMUNITIES",
-                data.GroupCount.ToString("N0", CultureInfo.CurrentCulture) + " Groups",
-                data.FeaturedGroup != null ? data.FeaturedGroup.Name : "Roblox Communities",
+                Strings.Ui_Wrapped_Communities,
+                string.Format(Strings.Ui_Wrapped_GroupsCount, data.GroupCount),
+                data.FeaturedGroup != null ? data.FeaturedGroup.Name : Strings.Ui_Wrapped_RobloxCommunities,
                 new Thickness(8, 0, 0, 0)
             ));
         }
@@ -3042,7 +3049,7 @@ public partial class Wrapped2026Window : Window
             });
             shareContent.Children.Add(new TextBlock
             {
-                Text = "Share",
+                Text = Strings.Ui_Wrapped_Share,
                 VerticalAlignment = VerticalAlignment.Center,
             });
             shareBtn.Content = shareContent;

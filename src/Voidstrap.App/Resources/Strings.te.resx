@@ -11475,10 +11475,10 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>పూర్తి స్క్రీన్</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>వాయిడ్‌స్ట్రాప్ చుట్టబడిన {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Wrapped {0}</value>
+    <value>Voidstrap చుట్టబడిన {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>మీ {0} Wrappedని రూపొందించడానికి Robloxకి సైన్ ఇన్ చేయండి లేదా వినియోగదారు పేరును నమోదు చేయండి.</value>
@@ -11515,5 +11515,332 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>రీప్లే చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>వాయిడ్‌స్ట్రాప్ చుట్టబడింది</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP చుట్టబడిన {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>Roblox ఖాతాను కనెక్ట్ చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>Roblox ప్రొఫైల్‌ను చూడండి</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>ప్రొఫైల్ అందుబాటులో లేదు</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>చుట్టబడినది లోడ్ చేయడం సాధ్యపడలేదు</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>లేదా పబ్లిక్ రోబ్లాక్స్ ప్రొఫైల్‌ను చూడండి</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
+    <value>అయ్యో, {0} కోసం మీ వద్ద ఏమీ లేనట్లు కనిపిస్తోంది. LOL</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
+    <value>సున్నా. జిల్చ్. నాడ {0} "ఎవరు డిస్?"</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
+    <value>{0} ఒక దెయ్యం పట్టణం మరియు మీరు దెయ్యం.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
+    <value>బ్యాడ్జ్‌లు లేవు, గంటలు లేవు, చాట్‌లు లేవు. అనుమానాస్పదంగా నిశ్శబ్దంగా, నిజాయితీగా.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
+    <value>Roblox రసీదులను తనిఖీ చేసింది మరియు {0} ఖాళీగా తిరిగి వచ్చింది.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
+    <value>మేము ప్రతిచోటా చూసాము. మ్యాప్ కింద కూడా. ఏమీ లేదు.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
+    <value>{0}? ఆమె గురించి ఎప్పుడూ వినలేదు.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
+    <value>మీరు నిజంగా "టచ్ గ్రాస్" అని చెప్పారు మరియు దానిని అర్థం చేసుకున్నారా?</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
+    <value>సంవత్సరం జరిగింది. మీరు స్పష్టంగా వేరే చోట ఉన్నారు.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
+    <value>చుట్టడానికి ఏమీ లేదు, కాబట్టి బదులుగా ఈ సందేశం ఇక్కడ ఉంది. అభినందనలు.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
+    <value>ఏదైనా ఆడండి, ఆపై తిరిగి వచ్చి, మీ {0} ర్యాప్డ్‌ని రిఫ్రెష్ చేయండి.</value>
+  </data>
+  <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
+    <value>గేమ్‌ను లోడ్ చేయండి మరియు మిమ్మల్ని గుర్తుంచుకోవడానికి {0}కి ఏదైనా ఇవ్వండి.</value>
+  </data>
+  <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
+    <value>చుట్టబడిన {0}</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
+    <value>{0:yyyy}లో చేరారు</value>
+  </data>
+  <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
+    <value>{0:MMMM d, yyyy}లో చేరారు</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
+    <value>{0:N0} స్నేహితులు</value>
+  </data>
+  <data name="Ui.Wrapped.FollowersCount" xml:space="preserve">
+    <value>{0:N0} అనుచరులు</value>
+  </data>
+  <data name="Ui.Wrapped.Premium" xml:space="preserve">
+    <value>రోబ్లాక్స్ ప్రీమియం</value>
+  </data>
+  <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
+    <value>Robloxలో మీ సంవత్సరం, Roblox APIల ద్వారా అందించబడుతుంది</value>
+  </data>
+  <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
+    <value>ఇష్టమైనది</value>
+  </data>
+  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
+    <value>ఇష్టమైనది</value>
+  </data>
+  <data name="Ui.Wrapped.Experiences" xml:space="preserve">
+    <value>అనుభవాలు</value>
+  </data>
+  <data name="Ui.Wrapped.Experience" xml:space="preserve">
+    <value>అనుభవం</value>
+  </data>
+  <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
+    <value>{0}లో ఉన్న రోబ్లాక్స్ ప్రపంచాలు.</value>
+  </data>
+  <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
+    <value>అగ్ర శైలి: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
+    <value>రోబ్లాక్స్ జర్నీ</value>
+  </data>
+  <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో రోజు</value>
+  </data>
+  <data name="Ui.Wrapped.DaysOnRoblox" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో రోజులు</value>
+  </data>
+  <data name="Ui.Wrapped.RarestTrophy" xml:space="preserve">
+    <value>అరుదైన {0} ట్రోఫీ</value>
+  </data>
+  <data name="Ui.Wrapped.RarestBadge" xml:space="preserve">
+    <value>అరుదైన {0} బ్యాడ్జ్</value>
+  </data>
+  <data name="Ui.Wrapped.WinRate" xml:space="preserve">
+    <value>{0} విన్ రేట్</value>
+  </data>
+  <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
+    <value>{0} గెలుపు రేటు</value>
+  </data>
+  <data name="Ui.Wrapped.Awarded" xml:space="preserve">
+    <value>{0:N0} అవార్డు పొందింది</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
+    <value>{1:MMM d, yyyy}లో {0}లో అన్‌లాక్ చేయబడింది</value>
+  </data>
+  <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
+    <value>{0:MMM d, yyyy}లో అన్‌లాక్ చేయబడింది</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>మరియు మేము మీ స్నేహితులను మరచిపోలేము: మీరు చేరిన వారిని మరియు మీతో చేరిన వారిని.</value>
+  </data>
+  <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
+    <value>మీ రాబ్లాక్స్</value>
+  </data>
+  <data name="Ui.Wrapped.Squad" xml:space="preserve">
+    <value>స్క్వాడ్</value>
+  </data>
+  <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
+    <value>వారిని ఆదరించు. వారితో కలిసి పార్టీ చేసుకోండి. తలలు పట్టుకోకుండా వారితో చేరండి.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>సైడ్‌కిక్</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>కేవలం ఇద్దరు స్నేహితులు గరిష్ట జట్టుకృషిని అనుభవిస్తున్నారు.</value>
+  </data>
+  <data name="Ui.Wrapped.Playing" xml:space="preserve">
+    <value>{0} ప్లే అవుతోంది</value>
+  </data>
+  <data name="Ui.Wrapped.InGame" xml:space="preserve">
+    <value>గేమ్ లో</value>
+  </data>
+  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
+    <value>స్టూడియోలో</value>
+  </data>
+  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
+    <value>ఇప్పుడు ఆన్‌లైన్‌లో</value>
+  </data>
+  <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
+    <value>{0:N0}{1} సందేశం</value>
+  </data>
+  <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
+    <value>{0:N0}{1} సందేశాలు</value>
+  </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} చాట్</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} చాట్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
+    <value>అవతార్ స్టైల్</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxAvatar" xml:space="preserve">
+    <value>రోబ్లాక్స్ అవతార్</value>
+  </data>
+  <data name="Ui.Wrapped.Rig" xml:space="preserve">
+    <value>{0} రిగ్</value>
+  </data>
+  <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
+    <value>{0:N0} అమర్చిన అంశాలు</value>
+  </data>
+  <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
+    <value>{0:N0} సేవ్ చేసిన అవుట్‌ఫిట్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
+    <value>{0:N0}{1} {2}లో సేకరించబడింది</value>
+  </data>
+  <data name="Ui.Wrapped.Communities" xml:space="preserve">
+    <value>సంఘాలు</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
+    <value>Roblox గ్రూప్ చేరింది</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxGroupsJoined" xml:space="preserve">
+    <value>Roblox సమూహాలు చేరాయి</value>
+  </data>
+  <data name="Ui.Wrapped.PrimaryGroup" xml:space="preserve">
+    <value>ప్రాథమిక సమూహం</value>
+  </data>
+  <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
+    <value>టాప్ గ్రూప్</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
+    <value>{0} · {1:N0} సభ్యులు</value>
+  </data>
+  <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
+    <value>{0:N0} సభ్యులు</value>
+  </data>
+  <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
+    <value>టాప్ అనుభవం</value>
+  </data>
+  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
+    <value>అవతార్ రిగ్</value>
+  </data>
+  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
+    <value>రోబ్లాక్స్</value>
+  </data>
+  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
+    <value>ఆడటానికి సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
+    <value>ROBLOX సైడ్‌కిక్</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
+    <value>స్నేహితులు &amp; అనుచరులు</value>
+  </data>
+  <data name="Ui.Wrapped.Followers" xml:space="preserve">
+    <value>{0:N0} అనుచరులు</value>
+  </data>
+  <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
+    <value>{0:N0} సమూహాలు</value>
+  </data>
+  <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
+    <value>రోబ్లాక్స్ కమ్యూనిటీలు</value>
+  </data>
+  <data name="Ui.Wrapped.Share" xml:space="preserve">
+    <value>షేర్ చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
+    <value>{0:yyyy} నుండి</value>
+  </data>
+  <data name="Ui.Wrapped.ByCreator" xml:space="preserve">
+    <value>{0} ద్వారా</value>
+  </data>
+  <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
+    <value>{0} బ్యాడ్జ్</value>
+  </data>
+  <data name="Ui.Wrapped.Badges" xml:space="preserve">
+    <value>{0} బ్యాడ్జ్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
+    <value>{0}% ఇష్టపడ్డారు</value>
+  </data>
+  <data name="Ui.Wrapped.Played" xml:space="preserve">
+    <value>ఆడింది</value>
+  </data>
+  <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
+    <value>{0} సెషన్</value>
+  </data>
+  <data name="Ui.Wrapped.Sessions" xml:space="preserve">
+    <value>{0} సెషన్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
+    <value>ఇటీవలి ఎంపిక</value>
+  </data>
+  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
+    <value>మీ కొనసాగింపు జాబితాలో</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
+    <value>{0} బ్యాడ్జ్‌లు అన్‌లాక్ చేయబడ్డాయి</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
+    <value>గరిష్ట నెల: {2} అనుభవాల్లో {0} ({1} సంపాదించబడింది).</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
+    <value>{1}లో {0} అనుభవాల్లో సంపాదించారు.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
+    <value>{0} బ్యాడ్జ్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
+    <value>{0} గంటలు ఆడారు</value>
+  </data>
+  <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
+    <value>{2}లో {1} యాక్టివ్ రోజులలో {0} సెషన్‌లలో.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
+    <value>{0} డే స్ట్రీక్</value>
+  </data>
+  <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
+    <value>{0} ప్లేటైమ్</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
+    <value>స్నేహితులు + అనుచరులు</value>
+  </data>
+  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
+    <value>{0:N0} స్నేహితులు మరియు {1:N0} అనుచరులు మీ {2} Roblox సర్కిల్‌లో భాగం.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో {0} YRS</value>
+  </data>
+  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
+    <value>{0} సర్కిల్</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో రోజులు</value>
+  </data>
+  <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
+    <value>ఖాతా సృష్టించబడింది {0}. ప్లే చేయండి, బ్యాడ్జ్‌లను సంపాదించండి మరియు మీ {1} ర్యాప్డ్‌ను పూరించడానికి స్నేహితులను చేసుకోండి.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో {0} సంవత్సరం</value>
+  </data>
+  <data name="Ui.Wrapped.HeroYearsTagLong" xml:space="preserve">
+    <value>రోబ్లాక్స్‌లో {0} సంవత్సరాలు</value>
+  </data>
+  <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
+    <value>ROBLOXకి కొత్తది</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
+    <value>మీ {0}</value>
+  </data>
+  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
+    <value>మీ {0} Voidstrap మరియు Roblox స్నాప్‌షాట్.</value>
+  </data>
+  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
+    <value>చుట్టి</value>
   </data>
 </root>
