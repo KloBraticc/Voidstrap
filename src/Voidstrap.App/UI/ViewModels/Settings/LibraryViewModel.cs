@@ -376,6 +376,8 @@ public class LibraryBadgeEntry : INotifyPropertyChanged
 
     public double WinRate { get; init; }
 
+    public bool WinRateKnown { get; init; }
+
     public string? IconUrl
     {
         get => _iconUrl;
@@ -406,9 +408,22 @@ public class LibraryBadgeEntry : INotifyPropertyChanged
             : Strings.Library_Badges_Locked;
 
     public string RarityText =>
-        WinRate > 0 ? string.Format(Strings.Library_Badges_Rarity, (WinRate * 100).ToString(WinRate * 100 < 1 ? "0.##" : "0.#")) : "";
+        WinRateKnown ? string.Format(Strings.Library_Badges_Rarity, FormatWinRate(WinRate * 100)) : "";
 
-    public Visibility RarityVisibility => WinRate > 0 ? Visibility.Visible : Visibility.Collapsed;
+    private static string FormatWinRate(double percent)
+    {
+        if (percent <= 0)
+            return "<0.01";
+        if (percent < 0.01)
+            return "<0.01";
+        if (percent < 1)
+            return percent.ToString("0.###", System.Globalization.CultureInfo.CurrentCulture);
+        if (percent < 10)
+            return percent.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
+        return percent.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture);
+    }
+
+    public Visibility RarityVisibility => WinRateKnown ? Visibility.Visible : Visibility.Collapsed;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 }
@@ -2931,6 +2946,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                         Earned = earned,
                         AwardedUtc = earned ? when : DateTime.MinValue,
                         WinRate = badge.WinRate,
+                        WinRateKnown = badge.WinRateKnown,
                     };
                 })
                 .OrderByDescending(static entry => entry.Earned)

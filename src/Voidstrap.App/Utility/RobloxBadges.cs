@@ -7,7 +7,7 @@ namespace Voidstrap.Utility;
 
 public static class RobloxBadges
 {
-    public sealed record Badge(long Id, string Name, string Description, double WinRate, long AwardedCount);
+    public sealed record Badge(long Id, string Name, string Description, double WinRate, long AwardedCount, bool WinRateKnown = false);
 
     public sealed record Progress(IReadOnlyList<Badge> Badges, IReadOnlyDictionary<long, DateTime> Awarded, bool SignedIn)
     {
@@ -370,15 +370,19 @@ public static class RobloxBadges
                     if (description.Length == 0)
                         description = ReadString(item, "description");
                     double winRate = 0;
+                    bool winRateKnown = false;
                     long awardedCount = 0;
                     if (item.TryGetProperty("statistics", out JsonElement statistics) && statistics.ValueKind == JsonValueKind.Object)
                     {
                         if (statistics.TryGetProperty("winRatePercentage", out JsonElement rate) && rate.ValueKind == JsonValueKind.Number)
+                        {
                             winRate = rate.GetDouble();
+                            winRateKnown = true;
+                        }
                         if (statistics.TryGetProperty("awardedCount", out JsonElement count) && count.ValueKind == JsonValueKind.Number)
                             awardedCount = count.GetInt64();
                     }
-                    badges.Add(new Badge(id, name, description, winRate, awardedCount));
+                    badges.Add(new Badge(id, name, description, winRate, awardedCount, winRateKnown));
                 }
             }
             cursor =

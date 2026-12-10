@@ -142,6 +142,7 @@ public partial class SessionHubPanel : Window
                         Earned = earned,
                         AwardedUtc = earned ? when : DateTime.MinValue,
                         WinRate = badge.WinRate,
+                        WinRateKnown = badge.WinRateKnown,
                     };
                 })
                 .OrderByDescending(static entry => entry.Earned)

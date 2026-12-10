@@ -2050,6 +2050,21 @@ public partial class Wrapped2026Window : Window
         return card;
     }
 
+    private static string FormatWinRate(double percent)
+    {
+        if (percent <= 0)
+            return "<0.01%";
+        if (percent < 0.01)
+            return "<0.01%";
+        if (percent < 0.1)
+            return percent.ToString("0.###", CultureInfo.CurrentCulture) + "%";
+        if (percent < 1)
+            return percent.ToString("0.###", CultureInfo.CurrentCulture) + "%";
+        if (percent < 10)
+            return percent.ToString("0.##", CultureInfo.CurrentCulture) + "%";
+        return percent.ToString("0.#", CultureInfo.CurrentCulture) + "%";
+    }
+
     private FrameworkElement BuildRarestBadgeSlide(RobloxWrappedData data)
     {
         WrappedBadge badge = data.RarestBadge2026!;
@@ -2098,8 +2113,8 @@ public partial class Wrapped2026Window : Window
         iconFrame.Child = CreateCircularImage(badge.IconUrl, 138, SymbolRegular.Ribbon24);
         root.Children.Add(iconFrame);
 
-        string rarityText = badge.WinRatePercent > 0
-            ? $"{badge.WinRatePercent:0.##}% WIN RATE"
+        string rarityText = badge.WinRateKnown
+            ? FormatWinRate(badge.WinRatePercent) + " WIN RATE"
             : $"{badge.AwardedCount:N0} AWARDED";
         Border rarityPill = CreateTagPill(rarityText, bright: true);
         rarityPill.HorizontalAlignment = HorizontalAlignment.Center;
@@ -2798,8 +2813,8 @@ public partial class Wrapped2026Window : Window
 
         if (data.RarestBadge2026 != null)
         {
-            string rarity = data.RarestBadge2026.WinRatePercent > 0
-                ? $"{data.RarestBadge2026.WinRatePercent:0.##}% win rate"
+            string rarity = data.RarestBadge2026.WinRateKnown
+                ? FormatWinRate(data.RarestBadge2026.WinRatePercent) + " win rate"
                 : data.RarestBadge2026.GameName;
             bento.Children.Add(BuildSummaryTile(
                 $"RAREST {App.WrappedYear} BADGE",

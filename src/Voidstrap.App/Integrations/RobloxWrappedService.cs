@@ -409,7 +409,7 @@ internal static class RobloxWrappedService
     private static async Task<BadgeFetchSummary> LoadBadges2026Async(long userId, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxWrappedService::LoadBadges2026Async";
-        List<(long Id, string Name, string Description, double WinRate, long AwardedCount, long AwarderPlaceId, string AwarderName, DateTimeOffset AwardedUtc)> earned2026 = new();
+        List<(long Id, string Name, string Description, double WinRate, bool WinRateKnown, long AwardedCount, long AwarderPlaceId, string AwarderName, DateTimeOffset AwardedUtc)> earned2026 = new();
         Dictionary<long, (int Count, string Name)> placeCounts = new();
         string? cursor = null;
         bool sawOlderThanTarget = false;
@@ -445,7 +445,7 @@ internal static class RobloxWrappedService
                 if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                     break;
 
-                List<(long Id, string Name, string Description, double WinRate, long AwardedCount, long PlaceId, string PlaceName)> batch = new();
+                List<(long Id, string Name, string Description, double WinRate, bool WinRateKnown, long AwardedCount, long PlaceId, string PlaceName)> batch = new();
                 foreach (JsonElement item in data.EnumerateArray())
                 {
                     long id = ReadLong(item, "id");
@@ -458,11 +458,15 @@ internal static class RobloxWrappedService
                     if (desc.Length == 0)
                         desc = ReadString(item, "description");
                     double winRate = 0;
+                    bool winRateKnown = false;
                     long awardedCount = 0;
                     if (item.TryGetProperty("statistics", out JsonElement stats) && stats.ValueKind == JsonValueKind.Object)
                     {
                         if (stats.TryGetProperty("winRatePercentage", out JsonElement wr) && wr.ValueKind == JsonValueKind.Number)
+                        {
                             winRate = wr.GetDouble();
+                            winRateKnown = true;
+                        }
                         awardedCount = ReadLong(stats, "awardedCount");
                     }
                     long placeId = 0;
@@ -472,7 +476,7 @@ internal static class RobloxWrappedService
                         placeId = ReadLong(awarder, "id");
                         placeName = ReadString(awarder, "name");
                     }
-                    batch.Add((id, name, desc.Trim(), winRate, awardedCount, placeId, placeName));
+                    batch.Add((id, name, desc.Trim(), winRate, winRateKnown, awardedCount, placeId, placeName));
                 }
 
                 if (batch.Count == 0)
@@ -496,7 +500,7 @@ internal static class RobloxWrappedService
                     int localYear = awarded.ToLocalTime().Year;
                     if (localYear == App.WrappedYear)
                     {
-                        earned2026.Add((badge.Id, badge.Name, badge.Description, badge.WinRate, badge.AwardedCount, badge.PlaceId, badge.PlaceName, awarded));
+                        earned2026.Add((badge.Id, badge.Name, badge.Description, badge.WinRate, badge.WinRateKnown, badge.AwardedCount, badge.PlaceId, badge.PlaceName, awarded));
                         if (badge.PlaceId > 0)
                         {
                             if (placeCounts.TryGetValue(badge.PlaceId, out var existing))
@@ -555,7 +559,7 @@ internal static class RobloxWrappedService
         string peakMonthName = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(peakMonthGroup.Key);
 
         var rarestCandidate = earned2026
-            .Where(b => b.WinRate > 0)
+            .Where(b => b.WinRateKnown)
             .OrderBy(b => b.WinRate)
             .ThenBy(b => b.AwardedCount)
             .FirstOrDefault();
@@ -587,7 +591,8 @@ internal static class RobloxWrappedService
             Description = rarestCandidate.Description,
             GameName = rarestCandidate.AwarderName,
             PlaceId = rarestCandidate.AwarderPlaceId,
-            WinRatePercent = rarestCandidate.WinRate,
+            WinRatePercent = rarestCandidate.WinRate * 100,
+            WinRateKnown = rarestCandidate.WinRateKnown || rarestCandidate.WinRate > 0,
             AwardedCount = rarestCandidate.AwardedCount,
             AwardedUtc = rarestCandidate.AwardedUtc,
             IconUrl = rarestIcon,
@@ -1595,7 +1600,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v3.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v4.json");
         }
         catch (Exception ex)
         {

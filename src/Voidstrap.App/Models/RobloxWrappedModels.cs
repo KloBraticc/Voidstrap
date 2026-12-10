@@ -58,6 +58,8 @@ public sealed class WrappedBadge
 
     public double WinRatePercent { get; init; }
 
+    public bool WinRateKnown { get; init; }
+
     public long AwardedCount { get; init; }
 
     public DateTimeOffset AwardedUtc { get; init; }
