@@ -143,6 +143,8 @@ namespace Voidstrap.UI.ViewModels.Settings
         private bool _importVisible;
         private bool _busy;
         private bool _disposed;
+        private bool _updatingList;
+        private bool _outfitsLoaded;
         private string _robux = "";
         private string _premium = "";
         private string _joined = "";
@@ -247,10 +249,14 @@ namespace Voidstrap.UI.ViewModels.Settings
             get => _selected;
             set
             {
+                if (_updatingList)
+                    return;
                 if (!SetProperty(ref _selected, value))
                     return;
                 OnPropertyChanged(nameof(DetailVisibility));
                 OnPropertyChanged(nameof(EmptyVisibility));
+                OnPropertyChanged(nameof(AvatarToolsVisibility));
+                OnPropertyChanged(nameof(EmptyText));
                 _ = LoadDetailsAsync(value);
             }
         }
@@ -259,7 +265,11 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         public Visibility EmptyVisibility => _selected == null ? Visibility.Visible : Visibility.Collapsed;
 
-        public string EmptyText => _all.Count == 0 ? Strings.Accounts_Empty : Strings.Accounts_SelectHint;
+        public string EmptyText => _all.Count == 0
+            ? Strings.Accounts_Empty
+            : Accounts.Count == 0 && _searchText.Trim().Length > 0
+                ? Strings.Ui_Main_NoResults
+                : Strings.Accounts_SelectHint;
 
         public string Status
         {
@@ -331,6 +341,10 @@ namespace Voidstrap.UI.ViewModels.Settings
         }
 
         public Visibility OutfitsVisibility => _selected != null && _selected.Model.UserId > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility AvatarToolsVisibility => OutfitsVisibility;
+
+        public Visibility OutfitEmptyVisibility => _outfitsLoaded && Outfits.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public bool CanPageOutfitsBack => _outfitOffset > 0;
 
@@ -416,11 +430,17 @@ namespace Voidstrap.UI.ViewModels.Settings
                 );
             }
             AccountRow? keep = _selected;
+            _updatingList = true;
             Accounts.Clear();
             foreach (AccountRow row in rows)
                 Accounts.Add(row);
-            if (keep != null && Accounts.Contains(keep))
-                SelectedAccount = keep;
+            _updatingList = false;
+            AccountRow? next = keep != null && Accounts.Contains(keep) ? keep : null;
+            if (next == _selected)
+                OnPropertyChanged(nameof(SelectedAccount));
+            else
+                SelectedAccount = next;
+            OnPropertyChanged(nameof(EmptyText));
             OnPropertyChanged(nameof(CanReorder));
         }
 
@@ -802,8 +822,10 @@ namespace Voidstrap.UI.ViewModels.Settings
             Robux = Premium = Joined = Friends = Followers = "";
             Outfits.Clear();
             _outfitOffset = 0;
+            _outfitsLoaded = false;
             UpdateOutfitPage();
             OnPropertyChanged(nameof(OutfitsVisibility));
+            OnPropertyChanged(nameof(OutfitEmptyVisibility));
             if (row == null || row.Model.UserId == 0)
                 return;
             _detailCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
@@ -874,6 +896,11 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger?.WriteLine(LOG_IDENT, "The outfit list could not be loaded: " + ex.Message);
+            }
+            if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
+            {
+                _outfitsLoaded = true;
+                OnPropertyChanged(nameof(OutfitEmptyVisibility));
             }
             OnPropertyChanged(nameof(OutfitsVisibility));
         }
@@ -1034,6 +1061,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                     Outfits.Remove(outfit);
                     _outfitOffset = Math.Max(0, Math.Min(_outfitOffset, Outfits.Count - 1) / OutfitsPerPage * OutfitsPerPage);
                     UpdateOutfitPage();
+                    _outfitsLoaded = true;
+                    OnPropertyChanged(nameof(OutfitEmptyVisibility));
                 }
                 else
                 {
