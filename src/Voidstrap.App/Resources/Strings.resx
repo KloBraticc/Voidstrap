@@ -9819,6 +9819,27 @@ Players: {2}</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Replay</value>
   </data>
+  <data name="Ui.Wrapped.Brand" xml:space="preserve">
+    <value>VOIDSTRAP WRAPPED</value>
+  </data>
+  <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
+    <value>VOIDSTRAP WRAPPED {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
+    <value>Connect a Roblox account</value>
+  </data>
+  <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
+    <value>Look up a Roblox profile</value>
+  </data>
+  <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
+    <value>Profile unavailable</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedTitle" xml:space="preserve">
+    <value>Could not load Wrapped</value>
+  </data>
+  <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
+    <value>OR LOOK UP A PUBLIC ROBLOX PROFILE</value>
+  </data>
   <data name="Ui.Friends.Title" xml:space="preserve">
     <value>Friends</value>
   </data>

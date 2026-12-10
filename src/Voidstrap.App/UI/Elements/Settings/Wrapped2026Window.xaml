@@ -49,6 +49,10 @@
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="#66A855F7" />
                             </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FFFFFFFF" />
+                                <Setter TargetName="Chrome" Property="BorderThickness" Value="2" />
+                            </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.28" />
                             </Trigger>
@@ -87,6 +91,10 @@
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="#FFA855F7" />
                             </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FFFFFFFF" />
+                                <Setter TargetName="Chrome" Property="BorderThickness" Value="2" />
+                            </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45" />
                             </Trigger>
@@ -118,6 +126,13 @@
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Chrome" Property="Background" Value="#66A855F7" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#FFFFFFFF" />
+                                <Setter TargetName="Chrome" Property="BorderThickness" Value="2" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -258,12 +273,14 @@
         </Grid>
 
         <Grid x:Name="StageRoot" Margin="92,84,92,92">
-            <StackPanel x:Name="LoadingView" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible">
+            <Viewbox HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" StretchDirection="DownOnly">
+                <Grid Width="1120" Height="800">
+                    <StackPanel x:Name="LoadingView" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible">
                 <Border Width="64" Height="64" Margin="0,0,0,22" HorizontalAlignment="Center" CornerRadius="32" Background="#1AC074FF" BorderBrush="#66C074FF" BorderThickness="1">
                     <Image Width="38" Height="38" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
                 </Border>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-                    <TextBlock Text="VOIDSTRAP WRAPPED" FontSize="13" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
+                    <TextBlock Text="{resources:Loc Ui_Wrapped_Brand}" FontSize="13" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
                     <Border Margin="8,0,0,0" Padding="7,2" Background="#FFC074FF" CornerRadius="2">
                         <TextBlock x:Name="LoadingYearText" FontSize="11.5" FontWeight="Bold" Foreground="#FF140526" />
                     </Border>
@@ -273,7 +290,9 @@
                            FontWeight="SemiBold"
                            Foreground="#FFF7F0FF"
                            HorizontalAlignment="Center"
-                           TextAlignment="Center" />
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           MaxWidth="620" />
                 <ui:ProgressRing Width="28" Height="28" Margin="0,20,0,0" IsIndeterminate="True" Foreground="#FFC074FF" HorizontalAlignment="Center" />
             </StackPanel>
 
@@ -294,7 +313,7 @@
                         </Border>
                     </StackPanel>
                     <TextBlock x:Name="FallbackTitle"
-                               Text="Connect a Roblox account"
+                               Text="{resources:Loc Ui_Wrapped_ConnectTitle}"
                                FontSize="26"
                                FontWeight="Bold"
                                Foreground="#FFF7F0FF"
@@ -319,7 +338,7 @@
                                FontSize="11.5"
                                FontWeight="SemiBold"
                                Foreground="#FFA788D1"
-                               Text="OR LOOK UP A PUBLIC ROBLOX PROFILE" />
+                               Text="{resources:Loc Ui_Wrapped_LookupHeader}" />
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -335,6 +354,8 @@
                                  BorderBrush="#66B56AFF"
                                  BorderThickness="1"
                                  FontSize="13.5"
+                                 MaxLength="64"
+                                 AutomationProperties.Name="{resources:Loc Ui_Wrapped_LookupPlaceholder}"
                                  KeyDown="LookupBox_KeyDown" />
                         <Button x:Name="FallbackLookupButton"
                                 Grid.Column="1"
@@ -347,6 +368,7 @@
                                Margin="0,8,0,0"
                                FontSize="12"
                                Foreground="#FFA788D1"
+                               TextWrapping="Wrap"
                                Text="{resources:Loc Ui_Wrapped_LookupPlaceholder}" />
                 </StackPanel>
             </Border>
@@ -360,6 +382,8 @@
                     </ContentPresenter.RenderTransform>
                 </ContentPresenter>
             </Grid>
+                </Grid>
+            </Viewbox>
         </Grid>
 
         <Grid Margin="34,26,34,26" VerticalAlignment="Top">
@@ -371,7 +395,7 @@
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Image Width="26" Height="26" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
-                <TextBlock Margin="10,0,0,0" Text="VOIDSTRAP WRAPPED" FontSize="12.5" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
+                <TextBlock Margin="10,0,0,0" Text="{resources:Loc Ui_Wrapped_Brand}" FontSize="12.5" FontWeight="Bold" Foreground="#FFE3CCFF" VerticalAlignment="Center" />
                 <Border Margin="8,0,0,0" Padding="6,2" Background="#FFC074FF" CornerRadius="2" VerticalAlignment="Center">
                     <TextBlock x:Name="TopBarYearText" FontSize="11" FontWeight="Bold" Foreground="#FF140526" />
                 </Border>
@@ -379,48 +403,32 @@
                         Margin="10,0,0,0"
                         Height="26"
                         Padding="10,0"
+                        MaxWidth="180"
                         Style="{StaticResource WrappedSecondaryButtonStyle}"
                         FontSize="12"
                         FontWeight="SemiBold"
                         Visibility="Collapsed"
-                        Click="ToggleLookupBar_Click" />
+                        AutomationProperties.Name="{Binding Content, RelativeSource={RelativeSource Self}}"
+                        Click="ToggleLookupBar_Click">
+                    <Button.ContentTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"
+                                       MaxWidth="160"
+                                       TextTrimming="CharacterEllipsis"
+                                       Foreground="#FFF7F0FF"
+                                       FontSize="12"
+                                       FontWeight="SemiBold" />
+                        </DataTemplate>
+                    </Button.ContentTemplate>
+                </Button>
             </StackPanel>
 
             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                <Border x:Name="QuickLookupBar"
-                        Margin="0,0,8,0"
-                        Padding="6,4"
-                        Background="#E6100620"
-                        BorderBrush="#66B56AFF"
-                        BorderThickness="1"
-                        CornerRadius="2"
-                        Visibility="Collapsed">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBox x:Name="QuickLookupBox"
-                                 Width="210"
-                                 Height="30"
-                                 Padding="8,0"
-                                 VerticalContentAlignment="Center"
-                                 Background="#FF0D051B"
-                                 Foreground="#FFF7F0FF"
-                                 CaretBrush="#FFC074FF"
-                                 BorderBrush="#40B56AFF"
-                                 BorderThickness="1"
-                                 FontSize="12.5"
-                                 KeyDown="QuickLookupBox_KeyDown" />
-                        <Button Margin="6,0,0,0"
-                                Height="30"
-                                Padding="12,0"
-                                Style="{StaticResource WrappedActionButtonStyle}"
-                                FontSize="12"
-                                Content="{resources:Loc Ui_Wrapped_LookupAction}"
-                                Click="QuickLookup_Click" />
-                    </StackPanel>
-                </Border>
                 <Button x:Name="SwitchAccountButton"
                         Margin="0,0,6,0"
                         Style="{StaticResource WrappedSquareButtonStyle}"
                         ToolTip="{resources:Loc Ui_Wrapped_SwitchUserTooltip}"
+                        AutomationProperties.Name="{resources:Loc Ui_Wrapped_SwitchUserTooltip}"
                         Click="ToggleLookupBar_Click">
                     <ui:SymbolIcon Symbol="Person24" FontSize="16" />
                 </Button>
@@ -428,17 +436,55 @@
                         Margin="0,0,6,0"
                         Style="{StaticResource WrappedSquareButtonStyle}"
                         ToolTip="{resources:Loc Ui_Wrapped_RefreshTooltip}"
+                        AutomationProperties.Name="{resources:Loc Ui_Wrapped_RefreshTooltip}"
                         Click="Refresh_Click">
                     <ui:SymbolIcon Symbol="ArrowSync24" FontSize="16" />
                 </Button>
                 <Button x:Name="CloseButton"
                         Style="{StaticResource WrappedSquareButtonStyle}"
                         ToolTip="{resources:Loc Common_Close}"
+                        AutomationProperties.Name="{resources:Loc Common_Close}"
                         Click="Close_Click">
                     <ui:SymbolIcon Symbol="Dismiss24" FontSize="16" />
                 </Button>
             </StackPanel>
         </Grid>
+
+        <Border x:Name="QuickLookupBar"
+                Margin="0,70,34,0"
+                Padding="6,4"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Panel.ZIndex="5"
+                Background="#E6100620"
+                BorderBrush="#66B56AFF"
+                BorderThickness="1"
+                CornerRadius="2"
+                Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="QuickLookupBox"
+                         Width="210"
+                         Height="30"
+                         Padding="8,0"
+                         VerticalContentAlignment="Center"
+                         Background="#FF0D051B"
+                         Foreground="#FFF7F0FF"
+                         CaretBrush="#FFC074FF"
+                         BorderBrush="#40B56AFF"
+                         BorderThickness="1"
+                         FontSize="12.5"
+                         MaxLength="64"
+                         AutomationProperties.Name="{resources:Loc Ui_Wrapped_LookupPlaceholder}"
+                         KeyDown="QuickLookupBox_KeyDown" />
+                <Button Margin="6,0,0,0"
+                        Height="30"
+                        Padding="12,0"
+                        Style="{StaticResource WrappedActionButtonStyle}"
+                        FontSize="12"
+                        Content="{resources:Loc Ui_Wrapped_LookupAction}"
+                        Click="QuickLookup_Click" />
+            </StackPanel>
+        </Border>
 
         <Grid Margin="34,0,34,28" VerticalAlignment="Bottom">
             <Grid.ColumnDefinitions>
@@ -453,6 +499,7 @@
                     Height="44"
                     Style="{StaticResource WrappedSquareButtonStyle}"
                     ToolTip="{resources:Loc Ui_Wrapped_PrevTooltip}"
+                    AutomationProperties.Name="{resources:Loc Ui_Wrapped_PrevTooltip}"
                     Visibility="Hidden"
                     Click="Prev_Click">
                 <ui:SymbolIcon Symbol="ArrowLeft24" FontSize="18" />
@@ -470,6 +517,7 @@
                     Height="44"
                     Style="{StaticResource WrappedSquareButtonStyle}"
                     ToolTip="{resources:Loc Ui_Wrapped_NextTooltip}"
+                    AutomationProperties.Name="{resources:Loc Ui_Wrapped_NextTooltip}"
                     Visibility="Hidden"
                     Click="Next_Click">
                 <ui:SymbolIcon x:Name="NextButtonIcon" Symbol="ArrowRight24" FontSize="18" />

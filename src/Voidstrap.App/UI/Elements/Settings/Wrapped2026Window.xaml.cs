@@ -1,6 +1,8 @@
 ﻿using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -142,7 +144,9 @@ public partial class Wrapped2026Window : Window
     private bool _ringPointerActive;
     private bool _starPointerActive;
     private bool _nextDelayed;
-    private bool _slideTransitioning;
+    private bool _countPaused;
+    private bool _ambientPaused;
+    private long _countPausedAtTicks;
     private double _pointerVx;
     private double _pointerVy;
     private double _lastGridShiftX;
@@ -192,7 +196,7 @@ public partial class Wrapped2026Window : Window
         string yearText = App.WrappedYear.ToString(CultureInfo.InvariantCulture);
         Title = string.Format(Strings.Ui_Wrapped_Title, App.WrappedYear);
         LoadingYearText.Text = yearText;
-        FallbackBadgeText.Text = $"VOIDSTRAP WRAPPED {yearText}";
+        FallbackBadgeText.Text = string.Format(Strings.Ui_Wrapped_BrandWithYear, App.WrappedYear);
         TopBarYearText.Text = yearText;
         LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
 
@@ -219,6 +223,7 @@ public partial class Wrapped2026Window : Window
         RootViewport.MouseLeftButtonUp += OnViewportMouseLeftButtonUp;
         RootViewport.LostMouseCapture += OnViewportLostMouseCapture;
         SourceInitialized += OnWindowSourceInitialized;
+        DpiChanged += OnWindowDpiChanged;
         Loaded += OnWindowLoaded;
         Activated += OnWindowActivated;
         Deactivated += OnWindowDeactivated;
@@ -251,14 +256,26 @@ public partial class Wrapped2026Window : Window
         if (Voidstrap.Utility.Platform.IsWindows && owner != null)
             ownerHwnd = new WindowInteropHelper(owner).Handle;
 
-        System.Windows.Forms.Screen? screen = ownerHwnd != IntPtr.Zero
-            ? System.Windows.Forms.Screen.FromHandle(ownerHwnd)
-            : System.Windows.Forms.Screen.PrimaryScreen;
-        _pixelBounds = screen?.Bounds ?? new System.Drawing.Rectangle(0, 0, 1280, 800);
+        if (Voidstrap.Utility.Platform.IsWindows)
+        {
+            System.Windows.Forms.Screen? screen = ownerHwnd != IntPtr.Zero
+                ? System.Windows.Forms.Screen.FromHandle(ownerHwnd)
+                : System.Windows.Forms.Screen.PrimaryScreen;
+            _pixelBounds = screen?.Bounds ?? new System.Drawing.Rectangle(0, 0, 1280, 800);
+        }
+        else
+        {
+            _pixelBounds = new System.Drawing.Rectangle(
+                0,
+                0,
+                Math.Max(640, (int)Math.Round(SystemParameters.PrimaryScreenWidth)),
+                Math.Max(480, (int)Math.Round(SystemParameters.PrimaryScreenHeight))
+            );
+        }
 
         DpiScale dpi = owner != null ? PortableOverlay.Scale(owner) : new DpiScale(1, 1);
-        double scaleX = dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
-        double scaleY = dpi.DpiScaleY > 0 ? dpi.DpiScaleY : 1.0;
+        double scaleX = Voidstrap.Utility.Platform.IsWindows && dpi.DpiScaleX > 0 ? dpi.DpiScaleX : 1.0;
+        double scaleY = Voidstrap.Utility.Platform.IsWindows && dpi.DpiScaleY > 0 ? dpi.DpiScaleY : 1.0;
 
         Left = _pixelBounds.Left / scaleX;
         Top = _pixelBounds.Top / scaleY;
@@ -283,14 +300,30 @@ public partial class Wrapped2026Window : Window
         }
     }
 
+    private void OnWindowDpiChanged(object sender, DpiChangedEventArgs e)
+    {
+        if (!Voidstrap.Utility.Platform.IsWindows || _closingAnimated || _disposed)
+            return;
+
+        double scaleX = e.NewDpi.DpiScaleX > 0 ? e.NewDpi.DpiScaleX : 1.0;
+        double scaleY = e.NewDpi.DpiScaleY > 0 ? e.NewDpi.DpiScaleY : 1.0;
+        Width = Math.Max(640, _pixelBounds.Width / scaleX);
+        Height = Math.Max(480, _pixelBounds.Height / scaleY);
+        PositionOverTaskbar();
+    }
+
     private void OnWindowLoaded(object sender, RoutedEventArgs e)
     {
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !LinuxWindowMode.IsFullscreen(this))
             LinuxWindowMode.ToggleFullscreen(this);
 
         StartAmbientRingAnimations();
+        _ambientPaused = false;
+        if (!IsActive)
+            PauseAmbientAnimations();
         AnimateOpacity(RootViewport, 0.0, 1.0, TimeSpan.FromMilliseconds(240));
         _ = LoadWrappedAsync(null);
+        Focus();
     }
 
     private void OnWindowActivated(object? sender, EventArgs e)
@@ -305,11 +338,20 @@ public partial class Wrapped2026Window : Window
         _lastStarTick = now;
         _lastHackerTick = now;
 
-        if (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0)
+        if (IsLoaded && (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0))
             _ringNodeTimer.Start();
 
         if (_squadOrbs.Count > 0)
             _squadOrbitTimer.Start();
+
+        ResumeAmbientAnimations();
+
+        if (_countPaused)
+        {
+            _countPaused = false;
+            _countStartTicks += Math.Max(0, Environment.TickCount64 - _countPausedAtTicks);
+            _countTimer.Start();
+        }
     }
 
     private void OnWindowDeactivated(object? sender, EventArgs e)
@@ -320,7 +362,15 @@ public partial class Wrapped2026Window : Window
         _ringPointerActive = false;
         _starPointerActive = false;
         ReleaseGrabbedStar();
-
+        PauseAmbientAnimations();
+        _ringNodeTimer.Stop();
+        _squadOrbitTimer.Stop();
+        if (_countTimer.IsEnabled)
+        {
+            _countTimer.Stop();
+            _countPaused = true;
+            _countPausedAtTicks = Environment.TickCount64;
+        }
     }
 
     private void OnWindowPreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
@@ -330,6 +380,7 @@ public partial class Wrapped2026Window : Window
             if (QuickLookupBar.Visibility == Visibility.Visible)
             {
                 QuickLookupBar.Visibility = Visibility.Collapsed;
+                Focus();
                 e.Handled = true;
                 return;
             }
@@ -339,6 +390,9 @@ public partial class Wrapped2026Window : Window
         }
 
         if (Keyboard.FocusedElement is System.Windows.Controls.TextBox)
+            return;
+
+        if (Keyboard.FocusedElement is ButtonBase && (e.Key == Key.Space || e.Key == Key.Enter))
             return;
 
         if (SlideViewport.Visibility != Visibility.Visible)
@@ -362,12 +416,14 @@ public partial class Wrapped2026Window : Window
             return;
         _disposed = true;
 
+        ReleaseGrabbedStar();
         RootViewport.MouseMove -= OnViewportMouseMove;
         RootViewport.MouseLeave -= OnViewportMouseLeave;
         RootViewport.MouseLeftButtonDown -= OnViewportMouseLeftButtonDown;
         RootViewport.MouseLeftButtonUp -= OnViewportMouseLeftButtonUp;
         RootViewport.LostMouseCapture -= OnViewportLostMouseCapture;
         SourceInitialized -= OnWindowSourceInitialized;
+        DpiChanged -= OnWindowDpiChanged;
         Loaded -= OnWindowLoaded;
         Activated -= OnWindowActivated;
         Deactivated -= OnWindowDeactivated;
@@ -387,10 +443,18 @@ public partial class Wrapped2026Window : Window
         _hackerStreams.Clear();
         _stars.Clear();
         _ringNodes.Clear();
+        SlideHost.BeginAnimation(OpacityProperty, null);
+        SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
+        SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
+        RootViewport.BeginAnimation(OpacityProperty, null);
+        RingBackdropLayer.BeginAnimation(OpacityProperty, null);
         ClearStoryboards(_slideStoryboards);
         ClearStoryboards(_ambientStoryboards);
         ClearSlideDots();
         ClearSummaryButtons();
+        _countTargets.Clear();
+        _slides.Clear();
+        _countPaused = false;
 
         if (_loadCts != null)
         {
@@ -716,7 +780,8 @@ public partial class Wrapped2026Window : Window
         _ringAnimStartTicks = now;
         _lastStarTick = now;
         _lastHackerTick = now;
-        _ringNodeTimer.Start();
+        if (IsActive)
+            _ringNodeTimer.Start();
 
         double scanEndY = (!double.IsNaN(Height) && Height > 0 ? Height : 960.0) + 140.0;
 
@@ -1206,13 +1271,34 @@ public partial class Wrapped2026Window : Window
         Storyboard.SetTarget(anim, target);
         Storyboard.SetTargetProperty(anim, new PropertyPath(property));
         sb.Children.Add(anim);
-        sb.Begin();
+        sb.Begin(this, true);
         _ambientStoryboards.Add(sb);
+    }
+
+    private void PauseAmbientAnimations()
+    {
+        if (_ambientPaused)
+            return;
+        _ambientPaused = true;
+        foreach (Storyboard storyboard in _ambientStoryboards)
+            storyboard.Pause(this);
+    }
+
+    private void ResumeAmbientAnimations()
+    {
+        if (!_ambientPaused)
+            return;
+        _ambientPaused = false;
+        foreach (Storyboard storyboard in _ambientStoryboards)
+            storyboard.Resume(this);
     }
 
     private async Task LoadWrappedAsync(string? explicitUserInput, bool forceRefresh = false)
     {
         const string LOG_IDENT = "Wrapped2026Window::LoadWrappedAsync";
+
+        if (_closingAnimated || _disposed)
+            return;
 
         if (_loadCts != null)
         {
@@ -1222,17 +1308,18 @@ public partial class Wrapped2026Window : Window
         _loadCts = new CancellationTokenSource();
         CancellationToken token = _loadCts.Token;
 
-        SetViewState(loading: true, fallback: false);
-        LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
-
         try
         {
+            ResetSlideView();
+            SetViewState(loading: true, fallback: false);
+            LoadingStatusText.Text = string.Format(Strings.Ui_Wrapped_Loading, App.WrappedYear);
+
             RobloxWrappedData result = await Task.Run(
                 () => RobloxWrappedService.LoadAsync(explicitUserInput, token, forceRefresh),
                 token
             ).ConfigureAwait(true);
 
-            if (token.IsCancellationRequested || _disposed)
+            if (token.IsCancellationRequested || _disposed || _closingAnimated)
                 return;
 
             _data = result;
@@ -1241,10 +1328,11 @@ public partial class Wrapped2026Window : Window
             {
                 ActiveUserPill.Visibility = Visibility.Collapsed;
                 FallbackTitle.Text = result.Status == WrappedLoadStatus.NeedsAccount
-                    ? "Connect a Roblox account"
-                    : "Profile unavailable";
+                    ? (Voidstrap.Utility.Platform.IsWindows ? Strings.Ui_Wrapped_ConnectTitle : Strings.Ui_Wrapped_LookupTitle)
+                    : Strings.Ui_Wrapped_ProfileUnavailable;
                 FallbackMessage.Text = result.StatusMessage;
                 SetViewState(loading: false, fallback: true);
+                _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FocusFallback));
                 return;
             }
 
@@ -1255,6 +1343,7 @@ public partial class Wrapped2026Window : Window
             BuildSlideDeck(result);
             SetViewState(loading: false, fallback: false);
             ShowSlide(0, 0);
+            Focus();
         }
         catch (OperationCanceledException)
         {
@@ -1262,11 +1351,12 @@ public partial class Wrapped2026Window : Window
         catch (Exception ex)
         {
             App.Logger?.WriteException(LOG_IDENT, ex);
-            if (!_disposed)
+            if (!_disposed && !token.IsCancellationRequested && !_closingAnimated)
             {
-                FallbackTitle.Text = "Could not load Wrapped";
+                FallbackTitle.Text = Strings.Ui_Wrapped_LoadFailedTitle;
                 FallbackMessage.Text = Strings.Ui_Wrapped_LoadFailedMessage;
                 SetViewState(loading: false, fallback: true);
+                _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(FocusFallback));
             }
         }
     }
@@ -1276,13 +1366,46 @@ public partial class Wrapped2026Window : Window
         LoadingView.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
         FallbackView.Visibility = fallback ? Visibility.Visible : Visibility.Collapsed;
         SlideViewport.Visibility = !loading && !fallback ? Visibility.Visible : Visibility.Collapsed;
+        RefreshButton.IsEnabled = !loading;
+        if (loading)
+            ActiveUserPill.Visibility = Visibility.Collapsed;
         if (loading || fallback)
         {
             PrevButton.Visibility = Visibility.Hidden;
             NextButton.Visibility = Visibility.Hidden;
-            SlideDotsPanel.Children.Clear();
+            ClearSlideDots();
             AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, 0.36, TimeSpan.FromMilliseconds(280));
         }
+    }
+
+    private void FocusFallback()
+    {
+        if (!FallbackView.IsVisible)
+            return;
+        FallbackLookupBox.Focus();
+    }
+
+    private void ResetSlideView()
+    {
+        StopCountTimer();
+        _countPaused = false;
+        StopSquadOrbit();
+        _nextDelayTimer.Stop();
+        _nextDelayed = false;
+        NextButton.IsEnabled = true;
+        ClearStoryboards(_slideStoryboards);
+        ClearSummaryButtons();
+        ClearSlideDots();
+        _countTargets.Clear();
+        _slides.Clear();
+        _currentSlideIndex = 0;
+        SlideHost.BeginAnimation(OpacityProperty, null);
+        SlideHost.Opacity = 1;
+        SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
+        SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
+        SlideTranslate.X = 0;
+        SlideTranslate.Y = 0;
+        SlideHost.Content = null;
     }
 
     private void BuildSlideDeck(RobloxWrappedData data)
@@ -1339,7 +1462,6 @@ public partial class Wrapped2026Window : Window
                 Padding = new Thickness(4, 6, 4, 6),
                 Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0),
-                FocusVisualStyle = null,
                 Template = CreateSimpleContentButtonTemplate(),
             };
             dot.Click += SlideDot_Click;
@@ -1393,6 +1515,7 @@ public partial class Wrapped2026Window : Window
         bool isLast = _currentSlideIndex >= _slides.Count - 1;
         NextButtonIcon.Symbol = isLast ? SymbolRegular.Checkmark24 : SymbolRegular.ArrowRight24;
         NextButton.ToolTip = isLast ? Strings.Common_Close : Strings.Ui_Wrapped_NextTooltip;
+        AutomationProperties.SetName(NextButton, isLast ? Strings.Common_Close : Strings.Ui_Wrapped_NextTooltip);
 
         for (int i = 0; i < SlideDotsPanel.Children.Count && i < _slides.Count; i++)
         {
@@ -1422,9 +1545,10 @@ public partial class Wrapped2026Window : Window
 
     private void ShowSlide(int index, int direction)
     {
-        if (_slides.Count == 0 || _slideTransitioning)
+        const string LOG_IDENT = "Wrapped2026Window::ShowSlide";
+
+        if (_slides.Count == 0)
             return;
-        _slideTransitioning = true;
         index = Math.Clamp(index, 0, _slides.Count - 1);
         _currentSlideIndex = index;
 
@@ -1448,7 +1572,17 @@ public partial class Wrapped2026Window : Window
         }
         AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, entry.RingOpacity, TimeSpan.FromMilliseconds(isSlowIntro ? 950 : 360));
 
-        FrameworkElement content = entry.Builder();
+        FrameworkElement content;
+        try
+        {
+            content = entry.Builder();
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteException(LOG_IDENT, ex);
+            _countTargets.Clear();
+            content = BuildSlideErrorSlide();
+        }
         SlideHost.Content = content;
 
         CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
@@ -1457,7 +1591,6 @@ public partial class Wrapped2026Window : Window
         SlideHost.BeginAnimation(OpacityProperty, null);
         SlideHost.Opacity = 0;
         DoubleAnimation fade = new(0, 1, duration) { EasingFunction = ease };
-        fade.Completed += (_, _) => _slideTransitioning = false;
         SlideHost.BeginAnimation(OpacityProperty, fade);
 
         double startX = direction * 28.0;
@@ -1516,12 +1649,20 @@ public partial class Wrapped2026Window : Window
         if (_countTargets.Count > 0)
         {
             _countStartTicks = Environment.TickCount64;
-            _countTimer.Start();
+            if (IsActive)
+                _countTimer.Start();
+            else
+            {
+                _countPaused = true;
+                _countPausedAtTicks = _countStartTicks;
+            }
         }
     }
 
     private void OnNextDelayTimerTick(object? sender, EventArgs e)
     {
+        if (_disposed)
+            return;
         _nextDelayTimer.Stop();
         _nextDelayed = false;
         NextButton.IsEnabled = true;
@@ -1551,12 +1692,31 @@ public partial class Wrapped2026Window : Window
             return true;
         if (data.TopExperiences.Count > 0)
             return true;
+        if (data.Squad.Count > 0 || data.Sidekick != null || data.FriendsCount > 0)
+            return true;
+        if (data.GroupCount > 0 || data.SavedOutfitsCount > 0)
+            return true;
         foreach (WrappedFriend friend in data.Squad)
         {
             if (friend.ChatMessages > 0 || friend.ChatConversations > 0)
                 return true;
         }
         return false;
+    }
+
+    private static FrameworkElement BuildSlideErrorSlide()
+    {
+        return new TextBlock
+        {
+            Text = Strings.Ui_Wrapped_LoadFailedMessage,
+            FontSize = 20,
+            Foreground = CyanSoftBrush,
+            TextAlignment = TextAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MaxWidth = 560,
+        };
     }
 
     private FrameworkElement BuildEmptyYearSlide(RobloxWrappedData data)
@@ -1650,7 +1810,7 @@ public partial class Wrapped2026Window : Window
         avatarRing.Child = CreateCircularImage(data.HeadshotUrl, 140, SymbolRegular.Person24);
         root.Children.Add(avatarRing);
 
-        Border tag = CreateTagPill($"VOIDSTRAP WRAPPED {App.WrappedYear}", bright: true);
+        Border tag = CreateTagPill(string.Format(Strings.Ui_Wrapped_BrandWithYear, App.WrappedYear), bright: true);
         tag.HorizontalAlignment = HorizontalAlignment.Center;
         tag.Margin = new Thickness(0, 0, 0, 14);
         root.Children.Add(tag);
@@ -2279,7 +2439,8 @@ public partial class Wrapped2026Window : Window
         {
             _squadOrbitStartTicks = Environment.TickCount64;
             UpdateSquadOrbPositions(0);
-            _squadOrbitTimer.Start();
+            if (IsActive)
+                _squadOrbitTimer.Start();
         }
 
         return stage;
@@ -2906,6 +3067,8 @@ public partial class Wrapped2026Window : Window
 
     private void Share_Click(object sender, RoutedEventArgs e)
     {
+        const string LOG_IDENT = "Wrapped2026Window::Share_Click";
+
         if (_data == null || _data.UserId <= 0)
             return;
 
@@ -2933,12 +3096,15 @@ public partial class Wrapped2026Window : Window
         {
             System.Windows.Clipboard.SetText(url);
         }
-        catch
+        catch (Exception ex)
         {
+            App.Logger?.WriteException(LOG_IDENT, ex);
+            ShowTopmostMessage(Strings.Ui_Mcp_CopyFailed, MessageBoxImage.Warning);
+            return;
         }
 
         BeginClose();
-        Frontend.ShowMessageBox("Copied to clipboard.", MessageBoxImage.Information);
+        Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
     }
 
     private static Border BuildSummaryTile(string label, string value, string detail, Thickness margin)
@@ -3142,6 +3308,8 @@ public partial class Wrapped2026Window : Window
 
     private void OnCountTimerTick(object? sender, EventArgs e)
     {
+        if (_disposed)
+            return;
         double elapsed = Math.Max(0, Environment.TickCount64 - _countStartTicks);
         double progress = Math.Clamp(elapsed / 720.0, 0.0, 1.0);
         double eased = 1.0 - Math.Pow(1.0 - progress, 3.0);
@@ -3160,6 +3328,7 @@ public partial class Wrapped2026Window : Window
     {
         if (_countTimer.IsEnabled)
             _countTimer.Stop();
+        _countPaused = false;
     }
 
     private void ApplyStaggerSlideIn(UIElement element, double offsetX, double offsetY, TimeSpan beginTime, TimeSpan duration)
@@ -3227,6 +3396,16 @@ public partial class Wrapped2026Window : Window
             return;
         _closingAnimated = true;
 
+        if (_loadCts != null)
+        {
+            _loadCts.Cancel();
+            _loadCts.Dispose();
+            _loadCts = null;
+        }
+
+        _nextDelayTimer.Stop();
+        _nextDelayed = false;
+
         if (Voidstrap.Utility.Platform.IsWindows)
             Topmost = false;
 
@@ -3242,6 +3421,15 @@ public partial class Wrapped2026Window : Window
         }
         fade.Completed += OnFadeCompleted;
         RootViewport.BeginAnimation(OpacityProperty, fade);
+    }
+
+    private void ShowTopmostMessage(string message, MessageBoxImage icon)
+    {
+        if (Voidstrap.Utility.Platform.IsWindows)
+            Topmost = false;
+        Frontend.ShowMessageBox(message, icon);
+        if (Voidstrap.Utility.Platform.IsWindows && !_closingAnimated && !_disposed)
+            Topmost = true;
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => BeginClose();
@@ -3269,6 +3457,7 @@ public partial class Wrapped2026Window : Window
         if (QuickLookupBar.Visibility == Visibility.Visible)
         {
             QuickLookupBar.Visibility = Visibility.Collapsed;
+            Focus();
             return;
         }
         QuickLookupBar.Visibility = Visibility.Visible;
@@ -3315,20 +3504,30 @@ public partial class Wrapped2026Window : Window
     private async void SignIn_Click(object sender, RoutedEventArgs e)
     {
 #if !CROSSPLAT
-        if (Voidstrap.Utility.Platform.IsWindows)
-            Topmost = false;
-        string? cookie = Voidstrap.UI.Elements.Overlay.RobloxSignInWindow.Prompt(false);
-        if (Voidstrap.Utility.Platform.IsWindows && !_closingAnimated && !_disposed)
+        const string LOG_IDENT = "Wrapped2026Window::SignIn_Click";
+        try
         {
-            Topmost = true;
-            PositionOverTaskbar();
+            if (Voidstrap.Utility.Platform.IsWindows)
+                Topmost = false;
+            string? cookie = Voidstrap.UI.Elements.Overlay.RobloxSignInWindow.Prompt(false);
+            if (Voidstrap.Utility.Platform.IsWindows && !_closingAnimated && !_disposed)
+            {
+                Topmost = true;
+                PositionOverTaskbar();
+            }
+            if (!string.IsNullOrEmpty(cookie))
+            {
+                await SavedAccounts.AddFromCookieAsync(cookie, CancellationToken.None).ConfigureAwait(true);
+                RobloxCookie.InvalidateCache();
+                if (!_disposed)
+                    _ = LoadWrappedAsync(null);
+            }
         }
-        if (!string.IsNullOrEmpty(cookie))
+        catch (Exception ex)
         {
-            await SavedAccounts.AddFromCookieAsync(cookie, CancellationToken.None).ConfigureAwait(true);
-            RobloxCookie.InvalidateCache();
-            if (!_disposed)
-                _ = LoadWrappedAsync(null);
+            App.Logger?.WriteException(LOG_IDENT, ex);
+            if (!_closingAnimated && !_disposed)
+                ShowTopmostMessage(Strings.Ui_Wrapped_LoadFailedMessage, MessageBoxImage.Warning);
         }
 #else
         await Task.CompletedTask;

@@ -6,6 +6,8 @@ internal static class RobloxWrappedService
 {
     private const int MaxBadgePages = 5;
     private const int MaxSquadConversationPages = 10;
+    private const int MaxFriendPages = 5;
+    private const int MaxSidekickMessagePages = 10;
     private const int MaxResponseBytes = 4 * 1024 * 1024;
 
     private sealed class GameAccumulator
@@ -94,7 +96,7 @@ internal static class RobloxWrappedService
             if (!forceRefresh)
             {
                 RobloxWrappedData? saved = TryLoadSnapshot(userId);
-                if (saved != null)
+                if (saved != null && saved.IsSignedIn == isSignedIn && saved.IsLookupProfile == isLookup)
                 {
                     App.Logger?.WriteLine(LOG_IDENT, $"Loaded saved Roblox Wrapped {App.WrappedYear} snapshot for user {userId}");
                     return saved;
@@ -288,6 +290,7 @@ internal static class RobloxWrappedService
                 HeroStatBadgeText = heroBadge,
             };
 
+            token.ThrowIfCancellationRequested();
             TrySaveSnapshot(userId, result);
             return result;
         }
@@ -314,6 +317,25 @@ internal static class RobloxWrappedService
         RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(token).ConfigureAwait(false);
         long signedInId = self.Status == RobloxChatStatus.Ready ? self.Value : 0;
         string? liveCookie = signedInId > 0 ? RobloxCookie.Get() : null;
+        if (signedInId <= 0)
+        {
+            try
+            {
+                RobloxAccount? liveAccount = await RobloxCookie.GetAccountAsync(token).ConfigureAwait(false);
+                if (liveAccount is { UserId: > 0 })
+                {
+                    signedInId = liveAccount.UserId;
+                    liveCookie = RobloxCookie.Get();
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch
+            {
+            }
+        }
 
         string trimmed = (explicitUserInput ?? string.Empty).Trim().TrimStart('@');
         if (trimmed.Length > 0)
@@ -340,15 +362,20 @@ internal static class RobloxWrappedService
         try
         {
             List<SavedAccount> accounts = await SavedAccounts.LoadAsync(token).ConfigureAwait(false);
+            long currentUserId = SavedAccounts.Current?.UserId ?? 0;
             SavedAccount? best = accounts
                 .Where(a => a.UserId > 0)
-                .OrderByDescending(a => a.Pinned)
+                .OrderByDescending(a => a.UserId == currentUserId)
+                .ThenByDescending(a => a.Pinned)
                 .ThenByDescending(a => a.LastUsedUtc)
                 .FirstOrDefault();
             if (best != null)
             {
                 string? savedCookie = SavedAccounts.ReadCurrentCookie(best);
-                bool validSaved = !string.IsNullOrEmpty(savedCookie) && await RobloxCookie.GetAccountAsync(savedCookie, token).ConfigureAwait(false) != null;
+                RobloxAccount? savedAccount = string.IsNullOrEmpty(savedCookie)
+                    ? null
+                    : await RobloxCookie.GetAccountAsync(savedCookie, token).ConfigureAwait(false);
+                bool validSaved = savedAccount != null && savedAccount.UserId == best.UserId;
                 return (best.UserId, validSaved, false, validSaved ? savedCookie : null, null);
             }
         }
@@ -413,10 +440,9 @@ internal static class RobloxWrappedService
         List<(long Id, string Name, string Description, double WinRate, bool WinRateKnown, long AwardedCount, long AwarderPlaceId, string AwarderName, DateTimeOffset AwardedUtc)> earned2026 = new();
         Dictionary<long, (int Count, string Name)> placeCounts = new();
         string? cursor = null;
-        bool sawOlderThanTarget = false;
-        int emptyTargetPages = 0;
         bool capped = false;
         bool refused = false;
+        bool unavailable = false;
         bool datesMissing = false;
 
         try
@@ -431,20 +457,28 @@ internal static class RobloxWrappedService
                 if (res.StatusCode is 401 or 403)
                 {
                     refused = page == 0;
+                    if (page == 0)
+                        unavailable = true;
                     if (page > 0)
                         capped = true;
                     break;
                 }
                 if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                 {
+                    if (page == 0)
+                        unavailable = true;
                     if (page > 0)
                         capped = true;
                     break;
                 }
 
                 using JsonDocument doc = ParseJsonSafe(res.Body);
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                {
+                    if (page == 0)
+                        unavailable = true;
                     break;
+                }
 
                 List<(long Id, string Name, string Description, double WinRate, bool WinRateKnown, long AwardedCount, long PlaceId, string PlaceName)> batch = new();
                 foreach (JsonElement item in data.EnumerateArray())
@@ -483,6 +517,8 @@ internal static class RobloxWrappedService
                 if (batch.Count == 0)
                     break;
 
+                if (page > 0)
+                    await Task.Delay(350, token).ConfigureAwait(false);
                 Dictionary<long, DateTimeOffset> dates = await FetchBadgeAwardedDatesAsync(
                     userId,
                     batch.Select(b => b.Id),
@@ -510,26 +546,22 @@ internal static class RobloxWrappedService
                                 placeCounts[badge.PlaceId] = (1, badge.PlaceName);
                         }
                     }
-                    else if (localYear < App.WrappedYear)
-                    {
-                        sawOlderThanTarget = true;
-                    }
                 }
 
                 if (pageHadUnknownDate)
                     datesMissing = true;
 
-                // The badges list is not ordered by award date, so one older badge does not mean
-                // the rest are older. Only stop once two consecutive pages hold no badge from the target year.
-                bool pageHadTarget = batch.Any(b => dates.TryGetValue(b.Id, out DateTimeOffset d) && d.ToLocalTime().Year == App.WrappedYear);
-                if (!pageHadUnknownDate)
-                    emptyTargetPages = pageHadTarget ? 0 : emptyTargetPages + 1;
-
-                cursor = ReadString(doc.RootElement, "nextPageCursor");
-                if (string.IsNullOrEmpty(cursor) || (sawOlderThanTarget && emptyTargetPages >= 2))
+                string nextCursor = ReadString(doc.RootElement, "nextPageCursor");
+                if (string.IsNullOrEmpty(nextCursor))
                     break;
+                if (string.Equals(nextCursor, cursor, StringComparison.Ordinal))
+                {
+                    capped = true;
+                    break;
+                }
+                cursor = nextCursor;
 
-                if (page == MaxBadgePages - 1 && !string.IsNullOrEmpty(cursor))
+                if (page == MaxBadgePages - 1)
                     capped = true;
             }
         }
@@ -540,6 +572,7 @@ internal static class RobloxWrappedService
         catch (Exception ex)
         {
             App.Logger?.WriteLine(LOG_IDENT, "Badge loading fell back safely: " + ex.Message);
+            capped = true;
             if (earned2026.Count == 0)
                 datesMissing = true;
         }
@@ -548,7 +581,8 @@ internal static class RobloxWrappedService
         {
             return new BadgeFetchSummary
             {
-                Unavailable = refused || datesMissing,
+                Capped = capped,
+                Unavailable = unavailable || refused || datesMissing,
                 PlaceBadgeCounts = placeCounts,
             };
         }
@@ -620,24 +654,19 @@ internal static class RobloxWrappedService
     )
     {
         Dictionary<long, DateTimeOffset> result = new();
+        bool firstChunk = true;
         foreach (long[] chunk in badgeIds.Distinct().Chunk(100))
         {
+            if (!firstChunk)
+                await Task.Delay(350, token).ConfigureAwait(false);
+            firstChunk = false;
             string url = $"https://badges.roblox.com/v1/users/{userId}/badges/awarded-dates?badgeIds=" + string.Join(",", chunk);
             RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
             if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                 continue;
-            JsonDocument doc;
-            try
+            using (JsonDocument doc = ParseJsonSafe(res.Body))
             {
-                doc = ParseJsonSafe(res.Body);
-            }
-            catch (JsonException)
-            {
-                continue;
-            }
-            using (doc)
-            {
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                     continue;
                 foreach (JsonElement item in data.EnumerateArray())
                 {
@@ -677,8 +706,11 @@ internal static class RobloxWrappedService
                 using JsonDocument doc = ParseJsonSafe(res.Body);
                 JsonElement root = doc.RootElement;
                 if (
-                    !root.TryGetProperty("contentMetadata", out JsonElement metadata)
+                    root.ValueKind != JsonValueKind.Object
+                    || !root.TryGetProperty("contentMetadata", out JsonElement metadata)
+                    || metadata.ValueKind != JsonValueKind.Object
                     || !metadata.TryGetProperty("Game", out JsonElement gameData)
+                    || gameData.ValueKind != JsonValueKind.Object
                     || !root.TryGetProperty("sorts", out JsonElement sorts)
                     || sorts.ValueKind != JsonValueKind.Array
                 )
@@ -724,7 +756,7 @@ internal static class RobloxWrappedService
                 if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                     return;
                 using JsonDocument doc = ParseJsonSafe(res.Body);
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                     return;
                 foreach (JsonElement item in data.EnumerateArray())
                 {
@@ -803,6 +835,7 @@ internal static class RobloxWrappedService
         CancellationToken token
     )
     {
+        const string LOG_IDENT = "RobloxWrappedService::BuildTopExperiencesAsync";
         Dictionary<long, GameAccumulator> byUniverse = new();
         Dictionary<long, GameAccumulator> byPlacePending = new();
 
@@ -909,11 +942,22 @@ internal static class RobloxWrappedService
             return (new List<WrappedExperience>(), string.Empty);
 
         List<long> universeIds = candidates.Select(c => c.UniverseId).Where(id => id > 0).Distinct().ToList();
-        await Task.WhenAll(
-            EnrichUniverseDetailsAsync(universeIds, byUniverse, cookie, token),
-            EnrichUniverseVotesAsync(universeIds, byUniverse, cookie, token),
-            EnrichUniverseIconsAsync(universeIds, byUniverse, token)
-        ).ConfigureAwait(false);
+        try
+        {
+            await Task.WhenAll(
+                EnrichUniverseDetailsAsync(universeIds, byUniverse, cookie, token),
+                EnrichUniverseVotesAsync(universeIds, byUniverse, cookie, token),
+                EnrichUniverseIconsAsync(universeIds, byUniverse, token)
+            ).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "Some experience details could not be loaded: " + ex.GetBaseException().Message);
+        }
 
         List<GameAccumulator> ranked = candidates
             .Where(c => c.Name.Length > 0)
@@ -1081,7 +1125,7 @@ internal static class RobloxWrappedService
             if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                 continue;
             using JsonDocument doc = ParseJsonSafe(res.Body);
-            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 continue;
             foreach (JsonElement item in data.EnumerateArray())
             {
@@ -1125,7 +1169,7 @@ internal static class RobloxWrappedService
             if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                 continue;
             using JsonDocument doc = ParseJsonSafe(res.Body);
-            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 continue;
             foreach (JsonElement item in data.EnumerateArray())
             {
@@ -1153,7 +1197,7 @@ internal static class RobloxWrappedService
             if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                 continue;
             using JsonDocument doc = ParseJsonSafe(res.Body);
-            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 continue;
             foreach (JsonElement item in data.EnumerateArray())
             {
@@ -1167,23 +1211,29 @@ internal static class RobloxWrappedService
 
     private static async Task<FriendsSummary> LoadFriendsAndSquadAsync(long userId, bool isSignedIn, string? cookie, CancellationToken token)
     {
+        const string LOG_IDENT = "RobloxWrappedService::LoadFriendsAndSquadAsync";
         List<(long Id, string Name, string DisplayName, bool Verified)> rawFriends = new();
         try
         {
-            RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(
-                $"https://friends.roblox.com/v1/users/{userId}/friends",
-                cookie,
-                token
-            ).ConfigureAwait(false);
-            if (res.StatusCode == 200 && !string.IsNullOrEmpty(res.Body))
+            string? friendsCursor = null;
+            HashSet<long> seenFriends = new();
+            for (int friendPage = 0; friendPage < MaxFriendPages; friendPage++)
             {
+                string url = $"https://friends.roblox.com/v1/users/{userId}/friends";
+                if (!string.IsNullOrEmpty(friendsCursor))
+                    url += "?cursor=" + Uri.EscapeDataString(friendsCursor);
+                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                    break;
                 using JsonDocument doc = ParseJsonSafe(res.Body);
+                if (doc.RootElement.ValueKind != JsonValueKind.Object)
+                    break;
                 if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
                 {
                     foreach (JsonElement item in data.EnumerateArray())
                     {
                         long id = ReadLong(item, "id");
-                        if (id <= 0 || id == userId)
+                        if (id <= 0 || id == userId || !seenFriends.Add(id))
                             continue;
                         string name = ReadString(item, "name");
                         string display = ReadString(item, "displayName");
@@ -1191,7 +1241,15 @@ internal static class RobloxWrappedService
                         rawFriends.Add((id, name, display, verified));
                     }
                 }
+                string nextCursor = ReadString(doc.RootElement, "nextPageCursor");
+                if (string.IsNullOrEmpty(nextCursor) || string.Equals(nextCursor, friendsCursor, StringComparison.Ordinal))
+                    break;
+                friendsCursor = nextCursor;
             }
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
         }
         catch
         {
@@ -1265,9 +1323,20 @@ internal static class RobloxWrappedService
         {
             Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(candidateIds, token);
             Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(candidateIds, token);
-            await Task.WhenAll(nickTask, presenceTask).ConfigureAwait(false);
-            nicknames = nickTask.Result;
-            presences = presenceTask.Result;
+            try
+            {
+                await Task.WhenAll(nickTask, presenceTask).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "Some friend details could not be loaded: " + ex.GetBaseException().Message);
+            }
+            nicknames = ResultOrFallback(nickTask, new Dictionary<long, string>()) ?? new Dictionary<long, string>();
+            presences = ResultOrFallback(presenceTask, new Dictionary<long, FriendPresenceInfo>()) ?? new Dictionary<long, FriendPresenceInfo>();
         }
 
         scored = scored
@@ -1292,19 +1361,59 @@ internal static class RobloxWrappedService
             .Select(x => x.Id)
             .ToList();
         if (needNames.Count > 0)
-            await RobloxChat.ResolveUsersAsync(needNames, token).ConfigureAwait(false);
+        {
+            try
+            {
+                await RobloxChat.ResolveUsersAsync(needNames, token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "Friend names could not be resolved: " + ex.GetBaseException().Message);
+            }
+        }
 
         List<long> topIds = scored.Take(3).Select(x => x.Id).ToList();
-        Dictionary<long, string> heads = await FetchCircularHeadshotsAsync(topIds, token).ConfigureAwait(false);
+        Dictionary<long, string> heads;
+        try
+        {
+            heads = await FetchCircularHeadshotsAsync(topIds, token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "Friend headshots could not be loaded: " + ex.GetBaseException().Message);
+            heads = new Dictionary<long, string>();
+        }
 
         int sidekickMessageCount = 0;
         if (topIds.Count > 0 && directConvoIds.TryGetValue(topIds[0], out string? sidekickConvoId))
         {
             try
             {
-                RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(sidekickConvoId, null, token).ConfigureAwait(false);
-                if (msgs.Status == RobloxChatStatus.Ready && msgs.Value != null)
-                    sidekickMessageCount = msgs.Value.Count(m => m.CreatedUtc.ToLocalTime().Year == App.WrappedYear);
+                string? messageCursor = null;
+                for (int messagePage = 0; messagePage < MaxSidekickMessagePages; messagePage++)
+                {
+                    RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(sidekickConvoId, messageCursor, token).ConfigureAwait(false);
+                    if (msgs.Status != RobloxChatStatus.Ready || msgs.Value == null || msgs.Value.Count == 0)
+                        break;
+                    sidekickMessageCount += msgs.Value.Count(m => m.CreatedUtc.ToLocalTime().Year == App.WrappedYear);
+                    if (msgs.Value.Any(m => m.CreatedUtc.ToLocalTime().Year < App.WrappedYear))
+                        break;
+                    if (string.IsNullOrEmpty(msgs.Cursor) || string.Equals(msgs.Cursor, messageCursor, StringComparison.Ordinal))
+                        break;
+                    messageCursor = msgs.Cursor;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch
             {
@@ -1354,7 +1463,7 @@ internal static class RobloxWrappedService
         if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
             return urls;
         using JsonDocument doc = ParseJsonSafe(res.Body);
-        if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+        if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
             return urls;
         foreach (JsonElement item in data.EnumerateArray())
         {
@@ -1379,7 +1488,7 @@ internal static class RobloxWrappedService
                 return new GroupsSummary();
 
             using JsonDocument doc = ParseJsonSafe(res.Body);
-            if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 return new GroupsSummary();
 
             List<WrappedGroup> groups = new();
@@ -1443,27 +1552,41 @@ internal static class RobloxWrappedService
 
     private static async Task<AvatarSummary> LoadAvatarDetailsAsync(long userId, string? cookie, CancellationToken token)
     {
+        const string LOG_IDENT = "RobloxWrappedService::LoadAvatarDetailsAsync";
         Task<JsonDocument?> avatarTask = GetJsonAsync($"https://avatar.roblox.com/v1/users/{userId}/avatar", cookie, token);
         Task<JsonDocument?> outfitsTask = GetJsonAsync($"https://avatar.roblox.com/v1/users/{userId}/outfits?page=1&itemsPerPage=50", cookie, token);
-        await Task.WhenAll(avatarTask, outfitsTask).ConfigureAwait(false);
-        using JsonDocument? avatarDoc = avatarTask.Result;
-        using JsonDocument? outfitsDoc = outfitsTask.Result;
+        try
+        {
+            await Task.WhenAll(avatarTask, outfitsTask).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "One or more avatar sections failed: " + ex.GetBaseException().Message);
+        }
+        using JsonDocument? avatarDoc = ResultOrFallback<JsonDocument?>(avatarTask, null);
+        using JsonDocument? outfitsDoc = ResultOrFallback<JsonDocument?>(outfitsTask, null);
 
-        string rigType = ReadString(avatarDoc?.RootElement, "playerAvatarType");
+        JsonElement avatarRoot = avatarDoc?.RootElement ?? default;
+        string rigType = ReadString(avatarRoot, "playerAvatarType");
         int equipped = 0;
-        if (avatarDoc?.RootElement.TryGetProperty("assets", out JsonElement assets) == true && assets.ValueKind == JsonValueKind.Array)
+        if (avatarRoot.ValueKind == JsonValueKind.Object && avatarRoot.TryGetProperty("assets", out JsonElement assets) && assets.ValueKind == JsonValueKind.Array)
             equipped = assets.GetArrayLength();
 
         int outfitsCount = 0;
-        if (outfitsDoc != null)
+        JsonElement outfitsRoot = outfitsDoc?.RootElement ?? default;
+        if (outfitsRoot.ValueKind == JsonValueKind.Object)
         {
-            long total = ReadLong(outfitsDoc.RootElement, "total");
-            long filtered = ReadLong(outfitsDoc.RootElement, "filteredCount");
+            long total = ReadLong(outfitsRoot, "total");
+            long filtered = ReadLong(outfitsRoot, "filteredCount");
             if (total > 0)
                 outfitsCount = (int)total;
             else if (filtered > 0)
                 outfitsCount = (int)filtered;
-            else if (outfitsDoc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
+            else if (outfitsRoot.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
                 outfitsCount = data.GetArrayLength();
         }
 
@@ -1495,7 +1618,7 @@ internal static class RobloxWrappedService
                 if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
                     break;
                 using JsonDocument doc = ParseJsonSafe(res.Body);
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                     break;
                 foreach (JsonElement item in data.EnumerateArray())
                 {
@@ -1587,7 +1710,7 @@ internal static class RobloxWrappedService
 
     private static string FirstImageUrl(JsonDocument? doc)
     {
-        if (doc == null || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+        if (doc == null || doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
             return string.Empty;
         foreach (JsonElement item in data.EnumerateArray())
         {
@@ -1600,10 +1723,11 @@ internal static class RobloxWrappedService
 
     private static T ResultOrFallback<T>(Task<T> task, T fallback)
     {
+        const string LOG_IDENT = "RobloxWrappedService::ResultOrFallback";
         if (task.IsCompletedSuccessfully)
             return task.Result;
         if (task.IsFaulted)
-            App.Logger?.WriteLine("RobloxWrappedService::ResultOrFallback", "Wrapped section failed: " + task.Exception?.GetBaseException().Message);
+            App.Logger?.WriteLine(LOG_IDENT, "Wrapped section failed: " + task.Exception?.GetBaseException().Message);
         return fallback;
     }
 
@@ -1614,7 +1738,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v5.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear.ToString(CultureInfo.InvariantCulture)}-{userId.ToString(CultureInfo.InvariantCulture)}-v5.json");
         }
         catch (Exception ex)
         {
@@ -1687,9 +1811,22 @@ internal static class RobloxWrappedService
             Directory.CreateDirectory(dir);
 
             string json = JsonSerializer.Serialize(data);
-            string temp = path + ".tmp";
-            File.WriteAllText(temp, json);
-            File.Move(temp, path, true);
+            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temp, json);
+                File.Move(temp, path, true);
+            }
+            finally
+            {
+                try
+                {
+                    File.Delete(temp);
+                }
+                catch
+                {
+                }
+            }
             App.Logger?.WriteLine(LOG_IDENT, $"Saved Roblox Wrapped {App.WrappedYear} snapshot for user {userId}");
         }
         catch (Exception ex)

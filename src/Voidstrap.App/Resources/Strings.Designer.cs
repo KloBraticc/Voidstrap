@@ -2122,6 +2122,13 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_PrevTooltip => ResourceManager.GetString("Ui.Wrapped.PrevTooltip", resourceCulture);
         public static string Ui_Wrapped_NextTooltip => ResourceManager.GetString("Ui.Wrapped.NextTooltip", resourceCulture);
         public static string Ui_Wrapped_Replay => ResourceManager.GetString("Ui.Wrapped.Replay", resourceCulture);
+        public static string Ui_Wrapped_Brand => ResourceManager.GetString("Ui.Wrapped.Brand", resourceCulture);
+        public static string Ui_Wrapped_BrandWithYear => ResourceManager.GetString("Ui.Wrapped.BrandWithYear", resourceCulture);
+        public static string Ui_Wrapped_ConnectTitle => ResourceManager.GetString("Ui.Wrapped.ConnectTitle", resourceCulture);
+        public static string Ui_Wrapped_LookupTitle => ResourceManager.GetString("Ui.Wrapped.LookupTitle", resourceCulture);
+        public static string Ui_Wrapped_ProfileUnavailable => ResourceManager.GetString("Ui.Wrapped.ProfileUnavailable", resourceCulture);
+        public static string Ui_Wrapped_LoadFailedTitle => ResourceManager.GetString("Ui.Wrapped.LoadFailedTitle", resourceCulture);
+        public static string Ui_Wrapped_LookupHeader => ResourceManager.GetString("Ui.Wrapped.LookupHeader", resourceCulture);
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);

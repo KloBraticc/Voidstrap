@@ -449,7 +449,7 @@
                 </StackPanel>
                 <StackPanel x:Name="Wrapped2026Group" Margin="8,0,0,0" VerticalAlignment="Center" Orientation="Horizontal">
                     <ui:Button x:Name="Wrapped2026Button" VerticalAlignment="Center" Appearance="Secondary" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" Click="Wrapped2026_Click"/>
-                    <ui:Button x:Name="Wrapped2026HideButton" Margin="6,0,0,0" Style="{StaticResource HomeSectionToolButtonStyle}" Icon="EyeOff24" ToolTip="{resources:Loc Ui_Home_HideSectionTooltip}" Visibility="Collapsed" Click="Wrapped2026Hide_Click"/>
+                    <ui:Button x:Name="Wrapped2026HideButton" Margin="6,0,0,0" Style="{StaticResource HomeSectionToolButtonStyle}" Icon="EyeOff24" ToolTip="{resources:Loc Ui_Home_HideSectionTooltip}" AutomationProperties.Name="{resources:Loc Ui_Home_HideSectionTooltip}" Visibility="Collapsed" Click="Wrapped2026Hide_Click"/>
                 </StackPanel>
             </StackPanel>
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
