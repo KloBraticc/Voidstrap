@@ -11653,6 +11653,39 @@ RiShade を有効にしますか?</value>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0}時間{1}分</value>
   </data>
+  <data name="Stats.Duration.UnderMinute" xml:space="preserve">
+    <value>&lt;1分</value>
+  </data>
+  <data name="Stats.OverSessions.One" xml:space="preserve">
+    <value>1 セッション</value>
+  </data>
+  <data name="Stats.SessionLength.Description.One" xml:space="preserve">
+    <value>1 セッションを長さ別に集計</value>
+  </data>
+  <data name="Stats.Games.Description.One" xml:space="preserve">
+    <value>1 ゲーム · {0}</value>
+  </data>
+  <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
+    <value>{0} ゲーム · 1 回参加</value>
+  </data>
+  <data name="Stats.Join" xml:space="preserve">
+    <value>1 回参加</value>
+  </data>
+  <data name="Stats.Range.To" xml:space="preserve">
+    <value>{0} から {1}</value>
+  </data>
+  <data name="Stats.Length.LessThan" xml:space="preserve">
+    <value>&lt;{0}</value>
+  </data>
+  <data name="Stats.Length.Between" xml:space="preserve">
+    <value>{0} から {1}</value>
+  </data>
+  <data name="Stats.Length.MoreThan" xml:space="preserve">
+    <value>{0}+</value>
+  </data>
+  <data name="Stats.UnknownGame" xml:space="preserve">
+    <value>不明なゲーム</value>
+  </data>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}時間</value>
   </data>

@@ -11344,6 +11344,39 @@ Vula i-RiShade?</value>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0}y {1}m</value>
   </data>
+  <data name="Stats.Duration.UnderMinute" xml:space="preserve">
+    <value>&lt;1m</value>
+  </data>
+  <data name="Stats.OverSessions.One" xml:space="preserve">
+    <value>kwiiseshoni ezi-1</value>
+  </data>
+  <data name="Stats.SessionLength.Description.One" xml:space="preserve">
+    <value>Iiseshoni ezi-1 ngokobude</value>
+  </data>
+  <data name="Stats.Games.Description.One" xml:space="preserve">
+    <value>Umdlalo omnye · {0}</value>
+  </data>
+  <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
+    <value>Imidlalo eyi-{0} · ukujoyina oku-1</value>
+  </data>
+  <data name="Stats.Join" xml:space="preserve">
+    <value>ukujoyina oku-1</value>
+  </data>
+  <data name="Stats.Range.To" xml:space="preserve">
+    <value>{0} ukuya {1}</value>
+  </data>
+  <data name="Stats.Length.LessThan" xml:space="preserve">
+    <value>&lt;{0}</value>
+  </data>
+  <data name="Stats.Length.Between" xml:space="preserve">
+    <value>{0} ukuya {1}</value>
+  </data>
+  <data name="Stats.Length.MoreThan" xml:space="preserve">
+    <value>{0}+</value>
+  </data>
+  <data name="Stats.UnknownGame" xml:space="preserve">
+    <value>Umdlalo ongaziwayo</value>
+  </data>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}y</value>
   </data>

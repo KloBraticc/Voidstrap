@@ -11343,6 +11343,39 @@ Alefa ve ny RiShade?</value>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0}o {1}m</value>
   </data>
+  <data name="Stats.Duration.UnderMinute" xml:space="preserve">
+    <value>&lt;1m</value>
+  </data>
+  <data name="Stats.OverSessions.One" xml:space="preserve">
+    <value>nandritra ny fotoana 1</value>
+  </data>
+  <data name="Stats.SessionLength.Description.One" xml:space="preserve">
+    <value>Fotoana 1 voasokajy araka ny halavany</value>
+  </data>
+  <data name="Stats.Games.Description.One" xml:space="preserve">
+    <value>Lalao 1 · {0}</value>
+  </data>
+  <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
+    <value>Lalao {0} · fidirana 1</value>
+  </data>
+  <data name="Stats.Join" xml:space="preserve">
+    <value>fidirana 1</value>
+  </data>
+  <data name="Stats.Range.To" xml:space="preserve">
+    <value>{0} ka hatramin'ny {1}</value>
+  </data>
+  <data name="Stats.Length.LessThan" xml:space="preserve">
+    <value>&lt;{0}</value>
+  </data>
+  <data name="Stats.Length.Between" xml:space="preserve">
+    <value>{0} ka hatramin'ny {1}</value>
+  </data>
+  <data name="Stats.Length.MoreThan" xml:space="preserve">
+    <value>{0}+</value>
+  </data>
+  <data name="Stats.UnknownGame" xml:space="preserve">
+    <value>Lalao tsy fantatra</value>
+  </data>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}o</value>
   </data>

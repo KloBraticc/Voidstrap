@@ -9399,6 +9399,12 @@ namespace Voidstrap.Resources {
         public static string Accounts_CreateAccount => ResourceManager.GetString("Accounts.CreateAccount", resourceCulture);
         public static string Accounts_AddCurrent => ResourceManager.GetString("Accounts.AddCurrent", resourceCulture);
         public static string Accounts_ImportCookie => ResourceManager.GetString("Accounts.ImportCookie", resourceCulture);
+
+        public static string Accounts_Actions => ResourceManager.GetString("Accounts.Actions", resourceCulture);
+
+        public static string Accounts_RemoveSection_Title => ResourceManager.GetString("Accounts.RemoveSection.Title", resourceCulture);
+
+        public static string Accounts_RemoveSection_Description => ResourceManager.GetString("Accounts.RemoveSection.Description", resourceCulture);
         public static string Accounts_Search => ResourceManager.GetString("Accounts.Search", resourceCulture);
         public static string Accounts_CheckAll => ResourceManager.GetString("Accounts.CheckAll", resourceCulture);
         public static string Accounts_SignOut => ResourceManager.GetString("Accounts.SignOut", resourceCulture);

@@ -8093,6 +8093,15 @@ It downloads {0} MB. If you decline, the built in estimate is used. You can chan
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Import a cookie</value>
   </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Account actions</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Remove from Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>This deletes the saved login from Voidstrap. Your Roblox account is not changed.</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Search accounts</value>
   </data>

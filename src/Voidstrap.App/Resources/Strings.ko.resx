@@ -11653,6 +11653,39 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0}시간 {1}분</value>
   </data>
+  <data name="Stats.Duration.UnderMinute" xml:space="preserve">
+    <value>&lt;1분</value>
+  </data>
+  <data name="Stats.OverSessions.One" xml:space="preserve">
+    <value>1개 세션</value>
+  </data>
+  <data name="Stats.SessionLength.Description.One" xml:space="preserve">
+    <value>길이별 세션 1개</value>
+  </data>
+  <data name="Stats.Games.Description.One" xml:space="preserve">
+    <value>게임 1개 · {0}</value>
+  </data>
+  <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
+    <value>게임 {0}개 · 참가 1회</value>
+  </data>
+  <data name="Stats.Join" xml:space="preserve">
+    <value>참가 1회</value>
+  </data>
+  <data name="Stats.Range.To" xml:space="preserve">
+    <value>{0}부터 {1}까지</value>
+  </data>
+  <data name="Stats.Length.LessThan" xml:space="preserve">
+    <value>&lt;{0}</value>
+  </data>
+  <data name="Stats.Length.Between" xml:space="preserve">
+    <value>{0}부터 {1}까지</value>
+  </data>
+  <data name="Stats.Length.MoreThan" xml:space="preserve">
+    <value>{0}+</value>
+  </data>
+  <data name="Stats.UnknownGame" xml:space="preserve">
+    <value>알 수 없는 게임</value>
+  </data>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0}시간</value>
   </data>

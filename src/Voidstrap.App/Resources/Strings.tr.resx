@@ -11652,6 +11652,39 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0} sa {1} dk</value>
   </data>
+  <data name="Stats.Duration.UnderMinute" xml:space="preserve">
+    <value>&lt;1 dk</value>
+  </data>
+  <data name="Stats.OverSessions.One" xml:space="preserve">
+    <value>1 oturumda</value>
+  </data>
+  <data name="Stats.SessionLength.Description.One" xml:space="preserve">
+    <value>Uzunluğa göre 1 oturum</value>
+  </data>
+  <data name="Stats.Games.Description.One" xml:space="preserve">
+    <value>1 oyun · {0}</value>
+  </data>
+  <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
+    <value>{0} oyun · 1 katılım</value>
+  </data>
+  <data name="Stats.Join" xml:space="preserve">
+    <value>1 katılım</value>
+  </data>
+  <data name="Stats.Range.To" xml:space="preserve">
+    <value>{0} ile {1} arası</value>
+  </data>
+  <data name="Stats.Length.LessThan" xml:space="preserve">
+    <value>&lt;{0}</value>
+  </data>
+  <data name="Stats.Length.Between" xml:space="preserve">
+    <value>{0} ile {1} arası</value>
+  </data>
+  <data name="Stats.Length.MoreThan" xml:space="preserve">
+    <value>{0}+</value>
+  </data>
+  <data name="Stats.UnknownGame" xml:space="preserve">
+    <value>Bilinmeyen oyun</value>
+  </data>
   <data name="Stats.Duration.Hours" xml:space="preserve">
     <value>{0} sa</value>
   </data>
