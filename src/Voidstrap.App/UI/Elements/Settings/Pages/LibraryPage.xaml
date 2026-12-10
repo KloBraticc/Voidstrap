@@ -607,6 +607,9 @@
                 <Grid Height="330" util:RoundedClip.Radius="8" Background="#000000">
                   <Image util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMedia, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
                   <controls:GameVideoView x:Name="GameVideo" VideoPath="{Binding GameVideoPath}" Visibility="{Binding GameVideoVisibility}" />
+                  <Border Width="64" Height="64" CornerRadius="32" Background="#73000000" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="{Binding IsVideoLoading, Converter={StaticResource BoolToVis}}">
+                    <ui:ProgressRing Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Foreground="#FFFFFF" />
+                  </Border>
                 </Grid>
                 <Grid Margin="0,8,0,0">
                   <Grid.ColumnDefinitions>

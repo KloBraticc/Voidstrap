@@ -245,6 +245,7 @@ public partial class LibraryPage : UiPage
         Voidstrap.UI.Elements.Controls.LibraryGamesControl.Prefetch();
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         SavedAccounts.Changed += LibraryAccountChanged;
+        GameVideo.VideoLoadingChanged += GameVideo_VideoLoadingChanged;
         UpdateGameBackdrop();
         try
         {
@@ -306,6 +307,11 @@ public partial class LibraryPage : UiPage
     {
         if (!_addGameOpen)
             AddGamePanel.Visibility = Visibility.Collapsed;
+    }
+
+    private void GameVideo_VideoLoadingChanged(object? sender, EventArgs e)
+    {
+        _viewModel.SetPlayerLoading(GameVideo.IsVideoLoading);
     }
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -388,6 +394,7 @@ public partial class LibraryPage : UiPage
         CommunityView.SetActive(false);
         _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
         SavedAccounts.Changed -= LibraryAccountChanged;
+        GameVideo.VideoLoadingChanged -= GameVideo_VideoLoadingChanged;
         (Window.GetWindow(this) as MainWindow)?.SetGameBackdrop(null);
         _viewModel.InvalidateSessionCounts();
         _viewModel.SetSubplaceViewActive(false);

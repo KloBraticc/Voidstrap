@@ -835,6 +835,49 @@ public class LibraryViewModel : INotifyPropertyChanged
 
     private bool _videoShown;
 
+    private bool _videoPreparing;
+
+    private bool _playerLoading;
+
+    public bool IsVideoLoading => _videoPreparing || _playerLoading;
+
+    private void ResetVideoLoading()
+    {
+        _videoPreparing = false;
+        _playerLoading = false;
+        OnPropertyChanged(nameof(IsVideoLoading));
+    }
+
+    private void SetVideoPreparing(bool value)
+    {
+        if (_videoPreparing == value)
+            return;
+        _videoPreparing = value;
+        OnPropertyChanged(nameof(IsVideoLoading));
+    }
+
+    public void SetPlayerLoading(bool value)
+    {
+        if (_playerLoading == value)
+            return;
+        _playerLoading = value;
+        if (!value)
+            _videoPreparing = false;
+        OnPropertyChanged(nameof(IsVideoLoading));
+    }
+
+    private async Task ClearVideoPreparingAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(20), token);
+            SetVideoPreparing(false);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
     public string? GameVideoPath
     {
         get => _gameVideoPath;
@@ -915,6 +958,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         GameVideoPath = null;
         _gameShots = new List<string>();
         SocialLinks = [];
+        ResetVideoLoading();
         if (game == null)
             return;
         CancellationTokenSource cancellation = new();
@@ -937,12 +981,17 @@ public class LibraryViewModel : INotifyPropertyChanged
             RebuildMediaTiles();
             SelectedMedia = urls.FirstOrDefault() ?? game.ThumbnailUrl;
             RebuildMediaTiles();
-            string? video = await GameVideoStore.GetLocalVideoAsync(game.UniverseId, token);
+            Progress<bool> videoFound = new(_ => SetVideoPreparing(true));
+            string? video = await GameVideoStore.GetLocalVideoAsync(game.UniverseId, token, videoFound);
             if (!token.IsCancellationRequested)
             {
                 _videoShown = video != null;
                 GameVideoPath = video;
                 RebuildMediaTiles();
+                if (video == null)
+                    SetVideoPreparing(false);
+                else
+                    _ = ClearVideoPreparingAsync(cancellation.Token);
             }
         }
         catch (OperationCanceledException)

@@ -25,6 +25,23 @@ public sealed class GameVideoView : ContentControl
         new PropertyMetadata(null, OnVideoPathChanged)
     );
 
+    private static readonly DependencyPropertyKey IsVideoLoadingPropertyKey = DependencyProperty.RegisterReadOnly(
+        nameof(IsVideoLoading),
+        typeof(bool),
+        typeof(GameVideoView),
+        new PropertyMetadata(false, OnIsVideoLoadingChanged)
+    );
+
+    public static readonly DependencyProperty IsVideoLoadingProperty = IsVideoLoadingPropertyKey.DependencyProperty;
+
+    public event EventHandler? VideoLoadingChanged;
+
+    private static void OnIsVideoLoadingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        GameVideoView view = (GameVideoView)d;
+        view.VideoLoadingChanged?.Invoke(view, EventArgs.Empty);
+    }
+
     private WebView2CompositionControl? _view;
 
     private WebView2CompositionControl? _pendingView;
@@ -32,6 +49,8 @@ public sealed class GameVideoView : ContentControl
     private bool _starting;
 
     private DispatcherTimer? _frameTimer;
+
+    private DispatcherTimer? _loadingWatchdog;
 
     private HomepageBackgroundMedia? _media;
 
@@ -58,6 +77,39 @@ public sealed class GameVideoView : ContentControl
     {
         get => (string?)GetValue(VideoPathProperty);
         set => SetValue(VideoPathProperty, value);
+    }
+
+    public bool IsVideoLoading => (bool)GetValue(IsVideoLoadingProperty);
+
+    private void SetVideoLoading(bool value)
+    {
+        SetValue(IsVideoLoadingPropertyKey, value);
+        if (value)
+            StartLoadingWatchdog();
+        else
+            StopLoadingWatchdog();
+    }
+
+    private void StartLoadingWatchdog()
+    {
+        _loadingWatchdog ??= new DispatcherTimer(DispatcherPriority.Background) { Interval = FirstFrameLimit };
+        _loadingWatchdog.Stop();
+        _loadingWatchdog.Tick -= LoadingWatchdog_Tick;
+        _loadingWatchdog.Tick += LoadingWatchdog_Tick;
+        _loadingWatchdog.Start();
+    }
+
+    private void LoadingWatchdog_Tick(object? sender, EventArgs e)
+    {
+        SetVideoLoading(false);
+    }
+
+    private void StopLoadingWatchdog()
+    {
+        if (_loadingWatchdog == null)
+            return;
+        _loadingWatchdog.Stop();
+        _loadingWatchdog.Tick -= LoadingWatchdog_Tick;
     }
 
     private static void OnVideoPathChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
@@ -104,6 +156,7 @@ public sealed class GameVideoView : ContentControl
             StartPortable(VideoPath);
         else if (_view == null && !_starting && !_deferred)
         {
+            SetVideoLoading(true);
             _deferred = true;
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, StartDeferred);
         }
@@ -127,6 +180,7 @@ public sealed class GameVideoView : ContentControl
         if (_media != null && _playingPath == path)
             return;
         Teardown();
+        SetVideoLoading(true);
         _playingPath = path;
         _frameVersion = 0;
         _portableStarted = DateTime.UtcNow;
@@ -174,6 +228,8 @@ public sealed class GameVideoView : ContentControl
         }
         _bitmap.WritePixels(new Int32Rect(0, 0, width, height), pixels, checked(width * 4), 0);
         _frameVersion = version;
+        if (IsVideoLoading)
+            SetVideoLoading(false);
     }
 
     private async Task StartAsync(string path)
@@ -182,6 +238,7 @@ public sealed class GameVideoView : ContentControl
             return;
         _starting = true;
         Teardown();
+        SetVideoLoading(true);
         WebView2CompositionControl? view = null;
         try
         {
@@ -223,7 +280,7 @@ public sealed class GameVideoView : ContentControl
             await File.WriteAllTextAsync(
                 Path.Combine(Path.GetDirectoryName(path)!, page),
                 "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
-                    + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible'\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
+                    + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
                     + "</body></html>"
             );
             if (!ReferenceEquals(Content, view) || !IsVisible || VideoPath != path)
@@ -241,14 +298,17 @@ public sealed class GameVideoView : ContentControl
         catch (System.Runtime.InteropServices.COMException ex) when (ex.HResult == AbortedResult)
         {
             view?.Dispose();
+            SetVideoLoading(false);
         }
         catch (ObjectDisposedException)
         {
             view?.Dispose();
+            SetVideoLoading(false);
         }
         catch (Exception) when (view != null && !ReferenceEquals(Content, view))
         {
             view.Dispose();
+            SetVideoLoading(false);
         }
         catch (Exception ex)
         {
@@ -257,6 +317,7 @@ public sealed class GameVideoView : ContentControl
             _webViewUnavailable = true;
             Content = null;
             view?.Dispose();
+            SetVideoLoading(false);
             if (IsLoaded && IsVisible && VideoPath == path && _hostWindow?.WindowState != System.Windows.WindowState.Minimized)
                 StartPortable(path);
         }
@@ -270,8 +331,20 @@ public sealed class GameVideoView : ContentControl
 
     private void VideoWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
-        if (!ReferenceEquals(_view?.CoreWebView2, sender) || e.TryGetWebMessageAsString() != "video-error"
-            || VideoPath is not { } path || !IsLoaded || !IsVisible)
+        if (!ReferenceEquals(_view?.CoreWebView2, sender) || VideoPath is not { } path || !IsLoaded || !IsVisible)
+            return;
+
+        string? message = e.TryGetWebMessageAsString();
+        if (message == "video-ready")
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+            {
+                if (ReferenceEquals(_view?.CoreWebView2, sender) && VideoPath == path)
+                    SetVideoLoading(false);
+            }));
+            return;
+        }
+        if (message != "video-error")
             return;
 
         Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
@@ -283,6 +356,7 @@ public sealed class GameVideoView : ContentControl
 
     private void Teardown()
     {
+        SetVideoLoading(false);
         if (_frameTimer != null)
         {
             _frameTimer.Stop();

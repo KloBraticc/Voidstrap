@@ -37,7 +37,7 @@ internal static class GameVideoStore
         };
     }
 
-    public static async Task<string?> GetLocalVideoAsync(long universeId, CancellationToken token)
+    public static async Task<string?> GetLocalVideoAsync(long universeId, CancellationToken token, IProgress<bool>? videoFound = null)
     {
         const string LOG_IDENT = "GameVideoStore::GetLocalVideoAsync";
         if (universeId <= 0)
@@ -47,6 +47,7 @@ internal static class GameVideoStore
             string? videoId = await FindVideoIdAsync(universeId, token).ConfigureAwait(false);
             if (videoId == null)
                 return null;
+            videoFound?.Report(true);
             string path = Path.Combine(Folder, videoId + ".webm");
             bool convert = Platform.IsMacOS || (Platform.IsWindows && GpuInventory.IsVirtualMachine);
             string mp4 = Path.ChangeExtension(path, ".mp4");
