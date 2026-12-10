@@ -688,7 +688,7 @@
                     </StackPanel>
                     <StackPanel Margin="0,0,0,8">
                       <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_PLAYINGNOW}" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" util:CountUpText.Format="compact" util:CountUpText.Value="{Binding SelectedGame.Playing, Mode=OneWay}" />
+                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.PlayingDisplay}" />
                     </StackPanel>
                     <StackPanel Margin="0,0,0,8" ToolTip="{Binding SelectedGame.BadgeTooltip}">
                       <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Library_Badges_Stat}" />

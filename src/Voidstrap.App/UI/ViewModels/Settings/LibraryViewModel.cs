@@ -1100,7 +1100,7 @@ public class LibraryViewModel : INotifyPropertyChanged
     {
         const string LOG_IDENT = "LibraryViewModel::RunSelectedGameLiveVotesLoopAsync";
 
-        if (game.UniverseId > 0 && UniverseDetails.LoadFromCache(game.UniverseId)?.Data == null)
+        if (game.UniverseId > 0)
         {
             try
             {
@@ -1773,7 +1773,8 @@ public class LibraryViewModel : INotifyPropertyChanged
             game.Name = details.Data.Name ?? $"Place {game.PlaceId}";
             game.CreatorName = details.Data.Creator?.Name ?? "";
             game.Description = details.Data.Description ?? "";
-            game.Playing = details.Data.Playing;
+            if (details.Data.Playing > 0 || game.Playing == 0)
+                game.Playing = details.Data.Playing;
             game.Visits = details.Data.Visits;
             game.MaxPlayers = details.Data.MaxPlayers;
             game.Price = details.Data.Price is > 0 ? details.Data.Price : null;

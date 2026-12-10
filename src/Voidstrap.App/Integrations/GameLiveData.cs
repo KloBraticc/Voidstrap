@@ -495,9 +495,10 @@ public static class GameLiveData
             if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
                 return;
             JsonElement g = data[0];
-            long playing = g.TryGetProperty("playing", out JsonElement p) && p.ValueKind == JsonValueKind.Number ? p.GetInt64() : 0;
-            long visits = g.TryGetProperty("visits", out JsonElement v) && v.ValueKind == JsonValueKind.Number ? v.GetInt64() : 0;
-            long favorites = g.TryGetProperty("favoritedCount", out JsonElement f) && f.ValueKind == JsonValueKind.Number ? f.GetInt64() : 0;
+            Stats.TryGetValue(universeId, out (GameLiveStats Value, DateTime At) previous);
+            long playing = ReadCount(g, "playing", previous.Value.Playing);
+            long visits = ReadCount(g, "visits", previous.Value.Visits);
+            long favorites = ReadCount(g, "favoritedCount", previous.Value.Favorites);
             long? price = ReadPrice(g);
             RememberPrice(universeId, price);
             GameLiveStats stats = new(playing, visits, favorites, price);
@@ -512,6 +513,9 @@ public static class GameLiveData
             App.Logger.WriteLine(LOG_IDENT, ex.Message);
         }
     }
+
+    private static long ReadCount(JsonElement element, string name, long fallback) =>
+        element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number ? value.GetInt64() : fallback;
 
     private static bool IsRateLimit(Exception ex) =>
         ex is Utility.Http.RateLimitedException
