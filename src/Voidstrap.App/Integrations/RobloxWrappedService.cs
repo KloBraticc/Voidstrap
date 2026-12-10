@@ -892,9 +892,8 @@ internal static class RobloxWrappedService
         }
 
         List<GameAccumulator> candidates = byUniverse.Values
-            .Where(g => g.UniverseId != 0)
-            .OrderByDescending(g => g.Hours2026 > 0 || g.Badges2026 > 0 || g.Sessions2026 > 0)
-            .ThenByDescending(g => g.Hours2026)
+            .Where(g => g.UniverseId != 0 && (g.Hours2026 > 0 || g.Badges2026 > 0 || g.Sessions2026 > 0))
+            .OrderByDescending(g => g.Hours2026)
             .ThenByDescending(g => g.Badges2026)
             .ThenByDescending(ScoreExperience)
             .Take(12)
@@ -912,8 +911,7 @@ internal static class RobloxWrappedService
 
         List<GameAccumulator> ranked = candidates
             .Where(c => c.Name.Length > 0)
-            .OrderByDescending(c => c.Hours2026 > 0 || c.Badges2026 > 0 || c.Sessions2026 > 0)
-            .ThenByDescending(c => c.Hours2026)
+            .OrderByDescending(c => c.Hours2026)
             .ThenByDescending(c => c.Badges2026)
             .ThenByDescending(ScoreExperience)
             .ThenByDescending(c => c.TotalVisits)
@@ -1214,9 +1212,11 @@ internal static class RobloxWrappedService
                         return;
                     foreach (RobloxConversation c in convos.Value)
                     {
-                        bool is2026 = c.UpdatedUtc.ToLocalTime().Year == App.WrappedYear;
+                        if (c.UpdatedUtc.ToLocalTime().Year != App.WrappedYear)
+                            continue;
+
                         bool isDirect = c.ParticipantIds.Count <= 2;
-                        int weight = isDirect ? (is2026 ? 180 : 100) : (is2026 ? 75 : 40);
+                        int weight = isDirect ? 180 : 75;
                         foreach (long pid in c.ParticipantIds)
                         {
                             if (pid <= 0 || pid == userId)
@@ -1286,7 +1286,7 @@ internal static class RobloxWrappedService
             {
                 RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(sidekickConvoId, null, token).ConfigureAwait(false);
                 if (msgs.Status == RobloxChatStatus.Ready && msgs.Value != null)
-                    sidekickMessageCount = msgs.Value.Count;
+                    sidekickMessageCount = msgs.Value.Count(m => m.CreatedUtc.ToLocalTime().Year == App.WrappedYear);
             }
             catch
             {
@@ -1595,7 +1595,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v2.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v3.json");
         }
         catch (Exception ex)
         {

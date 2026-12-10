@@ -1289,6 +1289,14 @@ public partial class Wrapped2026Window : Window
     {
         _slides.Clear();
         _slides.Add(new SlideEntry("welcome", SymbolRegular.Sparkle24, () => BuildWelcomeSlide(data), 0.56));
+
+        if (!HasYearData(data))
+        {
+            _slides.Add(new SlideEntry("empty_year", SymbolRegular.Clock24, () => BuildEmptyYearSlide(data), 0.4));
+            RebuildSlideDots();
+            return;
+        }
+
         _slides.Add(new SlideEntry("hero", SymbolRegular.Trophy24, () => BuildHeroStatSlide(data), 0.72));
 
         if (data.TopExperiences.Count > 0)
@@ -1533,6 +1541,90 @@ public partial class Wrapped2026Window : Window
     {
         if (_currentSlideIndex > 0)
             ShowSlide(_currentSlideIndex - 1, -1);
+    }
+
+    private static bool HasYearData(RobloxWrappedData data)
+    {
+        if (data.TotalHours2026 > 0 || data.TotalSessions2026 > 0)
+            return true;
+        if (data.Badges2026Count > 0 || data.Purchases2026Count > 0)
+            return true;
+        if (data.TopExperiences.Count > 0)
+            return true;
+        foreach (WrappedFriend friend in data.Squad)
+        {
+            if (friend.ChatMessages > 0 || friend.ChatConversations > 0)
+                return true;
+        }
+        return false;
+    }
+
+    private FrameworkElement BuildEmptyYearSlide(RobloxWrappedData data)
+    {
+        string[] lines =
+        {
+            $"Oops, looks like you had nothing for {App.WrappedYear}. LOL",
+            $"Zero. Zilch. Nada. {App.WrappedYear} said \"who dis?\"",
+            $"{App.WrappedYear} was a ghost town and you were the ghost.",
+            "No badges, no hours, no chats. Suspiciously quiet, honestly.",
+            $"Roblox checked the receipts and {App.WrappedYear} came back blank.",
+            "We looked everywhere. Even under the map. Nothing.",
+            $"{App.WrappedYear}? Never heard of her.",
+            "You really said \"touch grass\" and meant it, huh?",
+            "The year happened. You were apparently elsewhere.",
+            "Nothing to wrap, so here is this message instead. Congrats.",
+        };
+
+        string headline = lines[Random.Shared.Next(lines.Length)];
+        string subline = Random.Shared.Next(2) == 0
+            ? $"Go play something, then come back and refresh your {App.WrappedYear} Wrapped."
+            : $"Load up a game and give {App.WrappedYear} something to remember you by.";
+
+        StackPanel root = new()
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MaxWidth = 620,
+        };
+
+        SymbolIcon icon = new()
+        {
+            Symbol = SymbolRegular.Sparkle24,
+            FontSize = 54,
+            Foreground = CyanBrush,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 18),
+        };
+        root.Children.Add(icon);
+
+        Border tag = CreateTagPill($"WRAPPED {App.WrappedYear}", bright: true);
+        tag.HorizontalAlignment = HorizontalAlignment.Center;
+        tag.Margin = new Thickness(0, 0, 0, 16);
+        root.Children.Add(tag);
+
+        root.Children.Add(new TextBlock
+        {
+            Text = headline,
+            FontSize = 30,
+            FontWeight = FontWeights.Bold,
+            Foreground = TextPrimaryBrush,
+            TextAlignment = TextAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
+            MaxWidth = 600,
+            Margin = new Thickness(0, 0, 0, 14),
+        });
+
+        root.Children.Add(new TextBlock
+        {
+            Text = subline,
+            FontSize = 15,
+            Foreground = CyanSoftBrush,
+            TextAlignment = TextAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
+            MaxWidth = 560,
+        });
+
+        return root;
     }
 
     private FrameworkElement BuildWelcomeSlide(RobloxWrappedData data)
