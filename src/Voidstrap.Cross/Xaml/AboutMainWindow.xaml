@@ -62,11 +62,8 @@
           </ui:NavigationItem>
         </ui:NavigationStore.Items>
         <ui:NavigationStore.Footer>
-          <ui:NavigationItem x:Name="AboutLinksNavItem" Width="76" Margin="0" Tag="aboutlinks" Click="AboutLinksNavItem_Click">
-            <StackPanel>
-              <ui:SymbolIcon Margin="0,0,0,4" HorizontalAlignment="Center" Symbol="Link24" />
-              <TextBlock MinWidth="64" TextAlignment="Center" FontSize="10" Text="{x:Static resources:Strings.Common_Help}" />
-            </StackPanel>
+          <ui:NavigationItem x:Name="AboutLinksNavItem" Width="76" Margin="0" Icon="Link24" Tag="aboutlinks" PageTag="aboutlinks" Click="AboutLinksNavItem_Click">
+            <TextBlock MinWidth="64" TextAlignment="Center" FontSize="10" Text="{x:Static resources:Strings.Common_Help}" />
           </ui:NavigationItem>
         </ui:NavigationStore.Footer>
       </ui:NavigationStore>
