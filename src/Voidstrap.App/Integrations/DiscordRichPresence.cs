@@ -48,7 +48,7 @@ public partial class DiscordRichPresence : IDisposable
 
     private static readonly string? LaunchStatusFile = Environment.GetEnvironmentVariable("VOIDSTRAP_STATUS_FILE");
 
-    private static readonly ConcurrentDictionary<long, (string Name, DateTime Expires)> PlaceNames = new();
+    private static readonly ConcurrentDictionary<long, (string Name, string Creator, DateTime Expires)> PlaceNames = new();
 
     public static readonly Dictionary<string, (string Name, string Url)> IdleIconPresets = new Dictionary<string, (string, string)>(
         StringComparer.OrdinalIgnoreCase
@@ -977,7 +977,7 @@ public partial class DiscordRichPresence : IDisposable
         bool wantsPlaceIcon = App.Settings.Prop.GameIconChecked && string.IsNullOrWhiteSpace(App.Settings.Prop.UseCustomIcon);
         Task<(string key, string text)> smallImageTask = GetSmallImageAsync(activity, enrichmentToken);
         Task<string> placeIconTask = wantsPlaceIcon
-            ? FetchPlaceIconAsync(activity.PlaceId, enrichmentToken)
+            ? GetPlaceIconAsync(activity.PlaceId, enrichmentToken)
             : Task.FromResult(string.Empty);
         Task<string> placeNameTask = GetPlaceNameAsync(activity.PlaceId, gameToken);
         Task<UniverseDetails?> universeTask = FetchGameUniverseAsync(activity, gameToken);
@@ -1305,10 +1305,15 @@ public partial class DiscordRichPresence : IDisposable
 
     internal static async Task<string> GetPlaceNameAsync(long placeId, CancellationToken token)
     {
+        return (await GetPlaceDetailsAsync(placeId, token).ConfigureAwait(false)).Name;
+    }
+
+    internal static async Task<(string Name, string Creator)> GetPlaceDetailsAsync(long placeId, CancellationToken token)
+    {
         if (placeId <= 0)
-            return string.Empty;
+            return (string.Empty, string.Empty);
         if (PlaceNames.TryGetValue(placeId, out var cached) && cached.Expires > DateTime.UtcNow)
-            return cached.Name;
+            return (cached.Name, cached.Creator);
         try
         {
             string url = "https://games.roblox.com/v1/games/multiget-place-details?placeIds=" + placeId;
@@ -1321,21 +1326,22 @@ public partial class DiscordRichPresence : IDisposable
             request.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
             using HttpResponseMessage response = await App.HttpClient.SendAsync(request, timeout.Token).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
-                return string.Empty;
+                return (string.Empty, string.Empty);
             using Stream stream = await response.Content.ReadAsStreamAsync(timeout.Token).ConfigureAwait(false);
             using JsonDocument json = await JsonDocument.ParseAsync(stream, cancellationToken: timeout.Token).ConfigureAwait(false);
             string name = ReadPlaceName(json.RootElement);
-            if (!string.IsNullOrWhiteSpace(name))
-                StorePlaceName(placeId, name, DateTime.UtcNow.AddHours(6));
-            return name;
+            string creator = ReadPlaceCreator(json.RootElement);
+            if (!string.IsNullOrWhiteSpace(name) || !string.IsNullOrWhiteSpace(creator))
+                StorePlaceName(placeId, name, creator, DateTime.UtcNow.AddHours(6));
+            return (name, creator);
         }
         catch (OperationCanceledException)
         {
-            return string.Empty;
+            return (string.Empty, string.Empty);
         }
         catch
         {
-            return string.Empty;
+            return (string.Empty, string.Empty);
         }
     }
 
@@ -1355,12 +1361,28 @@ public partial class DiscordRichPresence : IDisposable
             : string.Empty;
     }
 
-    private static void StorePlaceName(long placeId, string name, DateTime expires)
+    internal static string ReadPlaceCreator(JsonElement root)
     {
-        PlaceNames[placeId] = (name, expires);
+        JsonElement data = root;
+        if (root.ValueKind == JsonValueKind.Object && !root.TryGetProperty("data", out data))
+            return string.Empty;
+        if (data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
+            return string.Empty;
+        JsonElement place = data[0];
+        return
+            place.ValueKind == JsonValueKind.Object
+            && place.TryGetProperty("builder", out JsonElement builder)
+            && builder.ValueKind == JsonValueKind.String
+            ? builder.GetString() ?? string.Empty
+            : string.Empty;
+    }
+
+    private static void StorePlaceName(long placeId, string name, string creator, DateTime expires)
+    {
+        PlaceNames[placeId] = (name, creator, expires);
         if (PlaceNames.Count <= 256)
             return;
-        foreach (KeyValuePair<long, (string Name, DateTime Expires)> entry in PlaceNames)
+        foreach (KeyValuePair<long, (string Name, string Creator, DateTime Expires)> entry in PlaceNames)
         {
             if (entry.Value.Expires <= DateTime.UtcNow || PlaceNames.Count > 256)
                 PlaceNames.TryRemove(entry.Key, out _);
@@ -1554,7 +1576,7 @@ public partial class DiscordRichPresence : IDisposable
 
     private static readonly Dictionary<long, string> _placeIconCache = new Dictionary<long, string>();
 
-    private async Task<string> FetchPlaceIconAsync(long placeId, CancellationToken token = default)
+    internal static async Task<string> GetPlaceIconAsync(long placeId, CancellationToken token = default)
     {
         if (placeId <= 0)
         {
@@ -1570,7 +1592,7 @@ public partial class DiscordRichPresence : IDisposable
         string resolved = string.Empty;
         try
         {
-            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeToken, token);
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(TimeSpan.FromSeconds(10L));
             ApiArrayResponse<ThumbnailResponse> response = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>(
                     "https://thumbnails.roblox.com/v1/places/gameicons?placeIds="

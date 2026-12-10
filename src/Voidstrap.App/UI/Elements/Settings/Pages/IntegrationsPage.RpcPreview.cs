@@ -1,12 +1,17 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Web;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Voidstrap.Integrations;
@@ -22,7 +27,6 @@ public partial class IntegrationsPage
     private const double PreviewIntervalMs = 500.0;
     private const long FallbackPlaceId = 189707L;
     private const string FallbackGameName = "Natural Disaster Survival";
-    private const string FallbackCreatorName = "Stickmasterluke";
     private const string VoidstrapImageKey = "voidstrap";
     private const string VoidstrapImageUri = "pack://application:,,,/Voidstrap.png";
 
@@ -53,7 +57,7 @@ public partial class IntegrationsPage
 
         public string Description { get; set; } = string.Empty;
 
-        public string Creator { get; set; } = FallbackCreatorName;
+        public string Creator { get; set; } = string.Empty;
 
         public bool Verified { get; set; }
 
@@ -118,41 +122,32 @@ public partial class IntegrationsPage
         try
         {
             PreviewGame resolved = await ReadMostRecentGameAsync().ConfigureAwait(true);
-            if (resolved.Activity.PlaceId > 0 && resolved.UniverseId != 0)
+            if (resolved.Activity.PlaceId > 0)
             {
-                string placeName = await DiscordRichPresence
-                    .GetPlaceNameAsync(resolved.Activity.PlaceId, CancellationToken.None)
+                (string placeName, string placeCreator) = await DiscordRichPresence
+                    .GetPlaceDetailsAsync(resolved.Activity.PlaceId, CancellationToken.None)
                     .ConfigureAwait(true);
                 if (!string.IsNullOrWhiteSpace(placeName))
                     resolved.Name = placeName;
+                if (!string.IsNullOrWhiteSpace(placeCreator))
+                    resolved.Creator = placeCreator;
             }
-            if (resolved.UniverseId != 0)
+            UniverseDetails? details = await LoadPreviewDetailsAsync(resolved).ConfigureAwait(true);
+            if (details?.Data != null)
             {
-                if (UniverseDetails.LoadFromCache(resolved.UniverseId) == null)
-                {
-                    try
-                    {
-                        await UniverseDetails.FetchSingle(resolved.UniverseId).ConfigureAwait(true);
-                    }
-                    catch (Exception ex)
-                    {
-                        App.Logger.WriteLine("IntegrationsPage", "Preview universe fetch failed: " + ex.Message);
-                    }
-                }
-                UniverseDetails? details = UniverseDetails.LoadFromCache(resolved.UniverseId);
-                if (details?.Data != null)
-                {
-                    if (string.Equals(resolved.Name, FallbackGameName, StringComparison.Ordinal))
-                        resolved.Name = string.IsNullOrWhiteSpace(details.Data.Name) ? "Private experience" : details.Data.Name;
-                    resolved.Description = details.Data.Description ?? string.Empty;
-                    resolved.Creator = details.Data.Creator?.Name ?? string.Empty;
-                    resolved.Verified = details.Data.Creator?.HasVerifiedBadge ?? false;
-                    if (!string.IsNullOrWhiteSpace(details.Thumbnail?.ImageUrl))
-                        resolved.IconUrl = details.Thumbnail.ImageUrl;
-                }
+                if (!string.IsNullOrWhiteSpace(details.Data.Name))
+                    resolved.Name = details.Data.Name;
+                resolved.Description = details.Data.Description ?? string.Empty;
+                if (!string.IsNullOrWhiteSpace(details.Data.Creator?.Name))
+                    resolved.Creator = details.Data.Creator.Name;
+                resolved.Verified = details.Data.Creator?.HasVerifiedBadge ?? false;
+                if (!string.IsNullOrWhiteSpace(details.Thumbnail?.ImageUrl))
+                    resolved.IconUrl = details.Thumbnail.ImageUrl;
             }
-            if (resolved.UniverseId == 0)
-                await ApplyFallbackGameAsync(resolved).ConfigureAwait(true);
+            if (string.IsNullOrWhiteSpace(resolved.IconUrl) && resolved.Activity.PlaceId > 0)
+                resolved.IconUrl = await DiscordRichPresence
+                    .GetPlaceIconAsync(resolved.Activity.PlaceId, CancellationToken.None)
+                    .ConfigureAwait(true);
             if (resolved.Activity.MachineAddressValid)
             {
                 try
@@ -195,37 +190,49 @@ public partial class IntegrationsPage
         }
     }
 
-    private static async Task ApplyFallbackGameAsync(PreviewGame target)
+    private static async Task<UniverseDetails?> LoadPreviewDetailsAsync(PreviewGame game)
     {
+        long mapped = await ResolvePreviewUniverseAsync(game.Activity.PlaceId).ConfigureAwait(false);
+        long universeId = mapped > 0 ? mapped : game.UniverseId;
+        UniverseDetails? details = await FetchPreviewDetailsAsync(universeId).ConfigureAwait(false);
+        if (details != null)
+            game.UniverseId = universeId;
+        return details;
+    }
+
+    private static async Task<long> ResolvePreviewUniverseAsync(long placeId)
+    {
+        if (placeId <= 0)
+            return 0;
+        if (UniverseDetails.TryGetUniverseForPlace(placeId, out long known))
+            return known;
         try
         {
-            string universeJson = await Voidstrap
-                .Utility.Http.GetString("https://apis.roblox.com/universes/v1/places/" + FallbackPlaceId + "/universe")
-                .ConfigureAwait(false);
-            using JsonDocument document = JsonDocument.Parse(universeJson);
-            if (!document.RootElement.TryGetProperty("universeId", out JsonElement idElement))
-                return;
-            long universeId = idElement.GetInt64();
-            if (universeId == 0)
-                return;
-            await UniverseDetails.FetchSingle(universeId).ConfigureAwait(false);
-            UniverseDetails? details = UniverseDetails.LoadFromCache(universeId);
-            if (details?.Data == null)
-                return;
-            target.UniverseId = universeId;
-            if (!string.IsNullOrWhiteSpace(details.Data.Name))
-                target.Name = details.Data.Name;
-            target.Description = details.Data.Description ?? string.Empty;
-            if (!string.IsNullOrWhiteSpace(details.Data.Creator?.Name))
-                target.Creator = details.Data.Creator.Name;
-            target.Verified = details.Data.Creator?.HasVerifiedBadge ?? false;
-            if (!string.IsNullOrWhiteSpace(details.Thumbnail?.ImageUrl))
-                target.IconUrl = details.Thumbnail.ImageUrl;
+            await UniverseDetails.ResolvePlacesToUniversesAsync(new[] { placeId }).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("IntegrationsPage", "Fallback game resolve failed: " + ex.Message);
+            App.Logger.WriteLine("IntegrationsPage", "Preview universe lookup failed: " + ex.Message);
         }
+        return UniverseDetails.TryGetUniverseForPlace(placeId, out long resolved) ? resolved : 0;
+    }
+
+    private static async Task<UniverseDetails?> FetchPreviewDetailsAsync(long universeId)
+    {
+        if (universeId <= 0)
+            return null;
+        UniverseDetails? details = UniverseDetails.LoadFromCache(universeId);
+        if (details != null)
+            return details;
+        try
+        {
+            await UniverseDetails.FetchSingle(universeId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("IntegrationsPage", "Preview universe fetch failed: " + ex.Message);
+        }
+        return UniverseDetails.LoadFromCache(universeId);
     }
 
     private static async Task<PreviewGame> ReadMostRecentGameAsync()
@@ -606,6 +613,8 @@ public partial class IntegrationsPage
                 Padding = new Thickness(12.0, 7.0, 12.0, 7.0),
                 Margin = new Thickness(0.0, i == 0 ? 0.0 : 6.0, 0.0, 0.0),
                 ToolTip = string.IsNullOrEmpty(button.Url) ? null : button.Url,
+                Cursor = string.IsNullOrEmpty(button.Url) ? Cursors.Arrow : Cursors.Hand,
+                Tag = button.Url,
             };
             host.SetResourceReference(Border.BackgroundProperty, "ControlFillColorSecondaryBrush");
             host.SetResourceReference(Border.BorderBrushProperty, "ControlElevationBorderBrush");
@@ -622,5 +631,62 @@ public partial class IntegrationsPage
             host.Child = label;
             RpcPreviewButtons.Children.Add(host);
         }
+    }
+
+    private void RpcPreviewButtons_Click(object sender, MouseButtonEventArgs e)
+    {
+        DependencyObject? node = e.OriginalSource as DependencyObject;
+        while (node != null && node is not Border)
+            node = VisualTreeHelper.GetParent(node);
+        if (node is not Border { Tag: string url } || string.IsNullOrWhiteSpace(url))
+            return;
+        e.Handled = true;
+        try
+        {
+            string? nativeJoin = BuildNativeJoinUri(url);
+            if (nativeJoin != null)
+            {
+                ProcessStartInfo startInfo = new(Paths.LaunchExecutable)
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WorkingDirectory = Path.GetDirectoryName(Paths.LaunchExecutable) ?? string.Empty,
+                };
+                startInfo.ArgumentList.Add("-player");
+                startInfo.ArgumentList.Add(nativeJoin);
+                Process.Start(startInfo);
+                return;
+            }
+            if (!Voidstrap.Utility.PlatformShell.TryOpenUrl(url))
+                App.Logger.WriteLine("IntegrationsPage", "Preview button link could not be opened: " + url);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("IntegrationsPage::RpcPreviewButtonsClick", ex);
+        }
+    }
+
+    private static string? BuildNativeJoinUri(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) || uri.Scheme != Uri.UriSchemeHttps)
+            return null;
+        bool robloxHost =
+            string.Equals(uri.Host, "www.roblox.com", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(uri.Host, "roblox.com", StringComparison.OrdinalIgnoreCase);
+        if (!robloxHost || !uri.AbsolutePath.StartsWith("/games/start", StringComparison.OrdinalIgnoreCase))
+            return null;
+        NameValueCollection query = HttpUtility.ParseQueryString(uri.Query);
+        string? placeId = query["placeId"];
+        if (string.IsNullOrWhiteSpace(placeId))
+            return null;
+        StringBuilder builder = new StringBuilder("roblox://experiences/start?placeId=");
+        builder.Append(Uri.EscapeDataString(placeId));
+        if (query["gameInstanceId"] is string jobId && jobId.Length > 0)
+            builder.Append("&gameInstanceId=").Append(Uri.EscapeDataString(jobId));
+        if (query["accessCode"] is string accessCode && accessCode.Length > 0)
+            builder.Append("&accessCode=").Append(Uri.EscapeDataString(accessCode));
+        if (query["launchData"] is string launchData && launchData.Length > 0)
+            builder.Append("&launchData=").Append(Uri.EscapeDataString(launchData));
+        return builder.ToString();
     }
 }

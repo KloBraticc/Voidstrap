@@ -134,7 +134,7 @@
                     <TextBlock x:Name="RpcPreviewElapsed" FontSize="13" FontWeight="Medium" Foreground="#3BA55D" />
                   </StackPanel>
                 </Grid>
-                <StackPanel x:Name="RpcPreviewButtons" Orientation="Vertical" Margin="0,10,0,0" />
+                <StackPanel x:Name="RpcPreviewButtons" Orientation="Vertical" Margin="0,10,0,0" MouseLeftButtonUp="RpcPreviewButtons_Click" />
               </StackPanel>
             </Border>
           <ui:CardExpander IsExpanded="False">
