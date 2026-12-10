@@ -133,6 +133,8 @@ namespace Voidstrap.UI.ViewModels.Settings
     {
         private const string LogIdent = "AccountManager";
 
+        private const string GameIconUrlFormat = "https://thumbnails.roblox.com/v1/games/icons?universeIds={0}&size=150x150&format=Png&isCircular=false";
+
         private readonly List<AccountRow> _all = new();
         private CancellationTokenSource _cts = new();
         private CancellationTokenSource? _detailCts;
@@ -150,6 +152,11 @@ namespace Voidstrap.UI.ViewModels.Settings
         private string _joined = "";
         private string _friends = "";
         private string _followers = "";
+        private string _recentGameName = "";
+        private string? _recentGameIconUrl;
+        private string _recentGamePlayedText = "";
+        private long _recentGamePlaceId;
+        private bool _recentGameLoaded;
 
         public AccountsViewModel()
         {
@@ -161,7 +168,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             VaultImportCommand = new RelayCommand(() => _ = VaultImportAsync());
             AddCurrentCommand = new RelayCommand(() => _ = AddCurrentAsync());
             SwitchCommand = new RelayCommand<AccountRow?>(row => _ = SwitchAsync(row ?? _selected, false));
-            SwitchAndPlayCommand = new RelayCommand(() => _ = SwitchAsync(_selected, true));
+            SwitchAndPlayCommand = new RelayCommand(() => _ = SwitchAsync(_selected, true, _recentGamePlaceId));
             RenewCommand = new RelayCommand(() => _ = SignInAsync(false));
             PinCommand = new RelayCommand(() => _ = TogglePinAsync());
             RemoveCommand = new RelayCommand(() => _ = RemoveAsync());
@@ -183,6 +190,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             UpdateOutfitCommand = new AsyncRelayCommand<OutfitRow?>(UpdateOutfitAsync);
             DeleteOutfitCommand = new AsyncRelayCommand<OutfitRow?>(DeleteOutfitAsync);
             SavedAccounts.Changed += OnStoreChanged;
+            PlaySessionLog.Recorded += OnSessionRecorded;
         }
 
         public ObservableCollection<AccountRow> Accounts { get; } = new();
@@ -257,6 +265,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 OnPropertyChanged(nameof(EmptyVisibility));
                 OnPropertyChanged(nameof(AvatarToolsVisibility));
                 OnPropertyChanged(nameof(EmptyText));
+                OnPropertyChanged(nameof(CanContinue));
+                OnPropertyChanged(nameof(RecentGameLoadingVisibility));
                 _ = LoadDetailsAsync(value);
             }
         }
@@ -291,6 +301,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 if (!SetProperty(ref _busy, value))
                     return;
                 OnPropertyChanged(nameof(CanSwitch));
+                OnPropertyChanged(nameof(CanContinue));
                 OnPropertyChanged(nameof(CanReorder));
                 OnPropertyChanged(nameof(StatusVisibility));
             }
@@ -345,6 +356,37 @@ namespace Voidstrap.UI.ViewModels.Settings
         public Visibility AvatarToolsVisibility => OutfitsVisibility;
 
         public Visibility OutfitEmptyVisibility => _outfitsLoaded && Outfits.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public string RecentGameName
+        {
+            get => _recentGameName;
+            private set => SetProperty(ref _recentGameName, value);
+        }
+
+        public string? RecentGameIconUrl
+        {
+            get => _recentGameIconUrl;
+            private set => SetProperty(ref _recentGameIconUrl, value);
+        }
+
+        public string RecentGamePlayedText
+        {
+            get => _recentGamePlayedText;
+            private set => SetProperty(ref _recentGamePlayedText, value);
+        }
+
+        public Visibility RecentGameVisibility =>
+            _recentGameLoaded && _recentGamePlaceId > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility RecentGameEmptyVisibility =>
+            _recentGameLoaded && _recentGamePlaceId == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility RecentGameLoadingVisibility =>
+            !_recentGameLoaded && _selected != null && _selected.Model.UserId > 0
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+        public bool CanContinue => CanSwitch && _recentGameLoaded;
 
         public bool CanPageOutfitsBack => _outfitOffset > 0;
 
@@ -404,6 +446,13 @@ namespace Voidstrap.UI.ViewModels.Settings
             if (_busy || _disposed)
                 return;
             Application.Current?.Dispatcher.BeginInvoke(new Action(() => MarkCurrent(SavedAccounts.Current?.UserId ?? 0)));
+        }
+
+        private void OnSessionRecorded(object? sender, long userId)
+        {
+            if (_disposed || _selected?.Model.UserId != userId)
+                return;
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() => _ = LoadRecentGameAsync(userId, _cts.Token)));
         }
 
         private void MarkCurrent(long userId)
@@ -639,11 +688,11 @@ namespace Voidstrap.UI.ViewModels.Settings
             }
         }
 
-        private async Task SwitchAsync(AccountRow? row, bool play)
+        private async Task SwitchAsync(AccountRow? row, bool play, long placeId = 0)
         {
             if (row == null || _busy || !SavedAccounts.SwitchingSupported)
                 return;
-            if (row.IsCurrent && !play)
+            if (row.IsCurrent && !play && placeId <= 0)
                 return;
             if (row.Model.Expired)
             {
@@ -663,7 +712,9 @@ namespace Voidstrap.UI.ViewModels.Settings
                     ApplyFilter();
                     Status = string.Format(Strings.Accounts_Status_Switched, row.Model.Username);
                 }
-                if (play)
+                if (placeId > 0)
+                    Voidstrap.UI.ViewModels.Pages.HomePageViewModel.LaunchPlace(placeId);
+                else if (play)
                     LaunchHandler.LaunchRoblox(LaunchMode.Player);
             }
             catch (System.IO.FileNotFoundException)
@@ -823,9 +874,18 @@ namespace Voidstrap.UI.ViewModels.Settings
             Outfits.Clear();
             _outfitOffset = 0;
             _outfitsLoaded = false;
+            _recentGameLoaded = false;
+            _recentGamePlaceId = 0;
+            RecentGameName = "";
+            RecentGameIconUrl = null;
+            RecentGamePlayedText = "";
             UpdateOutfitPage();
             OnPropertyChanged(nameof(OutfitsVisibility));
             OnPropertyChanged(nameof(OutfitEmptyVisibility));
+            OnPropertyChanged(nameof(RecentGameVisibility));
+            OnPropertyChanged(nameof(RecentGameEmptyVisibility));
+            OnPropertyChanged(nameof(RecentGameLoadingVisibility));
+            OnPropertyChanged(nameof(CanContinue));
             if (row == null || row.Model.UserId == 0)
                 return;
             _detailCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
@@ -856,6 +916,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     token
                 );
                 Task outfits = LoadOutfitsAsync(id, cookie, token);
+                Task recent = LoadRecentGameAsync(id, token);
                 await Task.WhenAll(robux, premium, user, friends, followers);
                 if (token.IsCancellationRequested)
                     return;
@@ -871,8 +932,74 @@ namespace Voidstrap.UI.ViewModels.Settings
                 Friends = ReadNumber(friends.Result.Body, "count") ?? none;
                 Followers = ReadNumber(followers.Result.Body, "count") ?? none;
                 await outfits;
+                await recent;
             }
             catch (OperationCanceledException) { }
+        }
+
+        private async Task LoadRecentGameAsync(long userId, CancellationToken token)
+        {
+            const string LOG_IDENT = "AccountsViewModel::LoadRecentGameAsync";
+            try
+            {
+                PlaySessionLog.Entry? last = await Task.Run(
+                    () => PlaySessionLog.ForAccount(userId).OrderByDescending(entry => entry.End).FirstOrDefault(),
+                    token);
+                if (token.IsCancellationRequested || _selected?.Model.UserId != userId)
+                    return;
+                if (last != null)
+                {
+                    _recentGamePlaceId = last.PlaceId;
+                    RecentGameName = string.IsNullOrWhiteSpace(last.Name) ? Strings.Common_NotAvailable : last.Name;
+                    RecentGamePlayedText = string.Format(
+                        Strings.Accounts_Continue_LastPlayed,
+                        last.EndUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
+                    );
+                }
+                _recentGameLoaded = true;
+                OnPropertyChanged(nameof(RecentGameVisibility));
+                OnPropertyChanged(nameof(RecentGameEmptyVisibility));
+                OnPropertyChanged(nameof(RecentGameLoadingVisibility));
+                OnPropertyChanged(nameof(CanContinue));
+                if (last?.UniverseId > 0)
+                {
+                    string? icon = await FetchGameIconAsync(last.UniverseId, token);
+                    if (!token.IsCancellationRequested && _selected?.Model.UserId == userId)
+                        RecentGameIconUrl = icon;
+                }
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "The recent game could not be loaded: " + ex.Message);
+            }
+        }
+
+        private static async Task<string?> FetchGameIconAsync(long universeId, CancellationToken token)
+        {
+            const string LOG_IDENT = "AccountsViewModel::FetchGameIconAsync";
+            try
+            {
+                string url = string.Format(CultureInfo.InvariantCulture, GameIconUrlFormat, universeId);
+                using JsonDocument doc = JsonDocument.Parse(await Http.GetString(url, token));
+                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                    return null;
+                foreach (JsonElement item in data.EnumerateArray())
+                {
+                    if (
+                        item.TryGetProperty("state", out JsonElement state)
+                        && state.GetString() == "Completed"
+                        && item.TryGetProperty("imageUrl", out JsonElement image)
+                    )
+                        return image.GetString();
+                }
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "The game icon could not be loaded: " + ex.Message);
+            }
+            return null;
         }
 
         private async Task LoadOutfitsAsync(long userId, string? cookie, CancellationToken token)
@@ -1134,6 +1261,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 return;
             _disposed = true;
             SavedAccounts.Changed -= OnStoreChanged;
+            PlaySessionLog.Recorded -= OnSessionRecorded;
             _detailCts?.Cancel();
             _detailCts?.Dispose();
             _cts.Cancel();

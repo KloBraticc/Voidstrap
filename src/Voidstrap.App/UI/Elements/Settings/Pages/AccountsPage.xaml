@@ -257,66 +257,92 @@
         </Border>
 
         <StackPanel Visibility="{Binding DetailVisibility}">
-          <Border Style="{StaticResource SectionCard}" Padding="16">
-            <StackPanel>
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Grid Width="72" Height="72">
-                  <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                  <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedAccount.AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
-                    <Image.Clip><EllipseGeometry Center="36,36" RadiusX="36" RadiusY="36" /></Image.Clip>
-                  </Image>
-                  <Ellipse Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="2" Visibility="{Binding SelectedAccount.CurrentVisibility}" />
+          <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource SectionCard}" Margin="0,0,10,0" Padding="16">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid Width="72" Height="72">
+                    <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                    <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedAccount.AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                      <Image.Clip><EllipseGeometry Center="36,36" RadiusX="36" RadiusY="36" /></Image.Clip>
+                    </Image>
+                    <Ellipse Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="2" Visibility="{Binding SelectedAccount.CurrentVisibility}" />
+                  </Grid>
+                  <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedAccount.Title}" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <WrapPanel Margin="0,3,0,0">
+                      <TextBlock Text="{Binding SelectedAccount.Handle}" FontSize="12.5" Margin="0,2,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                      <TextBlock Text="{Binding SelectedAccount.Model.UserId}" FontSize="12.5" Margin="10,2,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                      <ui:Button Appearance="Transparent" Margin="2,0,0,0" Padding="4,2" FontSize="12" Icon="Copy24" ToolTip="{resources:Loc Accounts_CopyId}" AutomationProperties.Name="{resources:Loc Accounts_CopyId}" Command="{Binding CopyIdCommand}" />
+                      <Border Margin="8,2,0,0" Padding="7,2" CornerRadius="4" VerticalAlignment="Center" Background="{DynamicResource AccentFillColorDefaultBrush}" Visibility="{Binding SelectedAccount.CurrentVisibility}" platform:LinuxTextGuard.PreserveCompactLayout="True">
+                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Text="{resources:Loc Accounts_Current}" />
+                      </Border>
+                    </WrapPanel>
+                  </StackPanel>
                 </Grid>
-                <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                <Border Height="1" Margin="0,14,0,12" Background="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_Joined}" />
+                    <TextBlock Style="{StaticResource MetaValue}" Text="{Binding Joined}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_Added}" />
+                    <TextBlock Style="{StaticResource MetaValue}" Text="{Binding SelectedAccount.AddedText}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_LastUsed}" />
+                    <TextBlock Style="{StaticResource MetaValue}" Text="{Binding SelectedAccount.LastUsedText}" />
+                  </StackPanel>
+                </Grid>
+                <ui:InfoBar Margin="0,12,0,0" IsOpen="True" IsClosable="False" Severity="Error" Message="{resources:Loc Accounts_ExpiredDetail}" Visibility="{Binding SelectedAccount.ExpiredVisibility}" />
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Width="270" Style="{StaticResource SectionCard}" Margin="0" Padding="14">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Accounts_Continue}" />
+                  <ui:ProgressRing Grid.Column="1" Width="12" Height="12" Margin="8,0,0,0" VerticalAlignment="Top" IsIndeterminate="True" Visibility="{Binding RecentGameLoadingVisibility}" />
+                </Grid>
+                <Border Margin="0,10,0,0" Padding="6" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" Visibility="{Binding RecentGameVisibility}">
                   <Grid>
                     <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Margin="0,0,6,0" Text="{Binding SelectedAccount.Title}" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                    <Border Grid.Column="1" Padding="7,2" CornerRadius="4" VerticalAlignment="Center" Background="{DynamicResource AccentFillColorDefaultBrush}" Visibility="{Binding SelectedAccount.CurrentVisibility}" platform:LinuxTextGuard.PreserveCompactLayout="True">
-                      <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Text="{resources:Loc Accounts_Current}" />
-                    </Border>
+                    <Grid Width="56" Height="56" util:RoundedClip.Radius="6">
+                      <Border Background="{DynamicResource ControlFillColorDefaultBrush}" />
+                      <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding RecentGameIconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                    </Grid>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                      <TextBlock FontSize="13.5" FontWeight="Medium" TextWrapping="Wrap" MaxHeight="36" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding RecentGameName}" />
+                      <TextBlock Margin="0,2,0,0" FontSize="11.5" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding RecentGamePlayedText}" />
+                    </StackPanel>
                   </Grid>
-                  <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                    <TextBlock Text="{Binding SelectedAccount.Handle}" FontSize="12.5" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <TextBlock Text="{Binding SelectedAccount.Model.UserId}" FontSize="12.5" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <ui:Button Appearance="Transparent" Margin="2,0,0,0" Padding="4,2" FontSize="12" Icon="Copy24" ToolTip="{resources:Loc Accounts_CopyId}" AutomationProperties.Name="{resources:Loc Accounts_CopyId}" Command="{Binding CopyIdCommand}" />
-                  </StackPanel>
-                </StackPanel>
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                  <ui:Button Appearance="Primary" Icon="Play24" Content="{resources:Loc Accounts_SwitchAndPlay}" IsEnabled="{Binding CanSwitch}" Command="{Binding SwitchAndPlayCommand}" />
-                  <ui:Button Margin="8,0,0,0" Appearance="Secondary" Icon="ArrowSwap24" Content="{resources:Loc Accounts_Switch}" IsEnabled="{Binding CanSwitch}" Command="{Binding SwitchCommand}" />
-                </StackPanel>
-              </Grid>
-              <Border Height="1" Margin="0,14,0,12" Background="{DynamicResource ControlStrokeColorDefaultBrush}" />
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <StackPanel>
-                  <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_Joined}" />
-                  <TextBlock Style="{StaticResource MetaValue}" Text="{Binding Joined}" />
-                </StackPanel>
-                <StackPanel Grid.Column="1">
-                  <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_Added}" />
-                  <TextBlock Style="{StaticResource MetaValue}" Text="{Binding SelectedAccount.AddedText}" />
-                </StackPanel>
-                <StackPanel Grid.Column="2">
-                  <TextBlock Style="{StaticResource MetaLabel}" Text="{resources:Loc Accounts_LastUsed}" />
-                  <TextBlock Style="{StaticResource MetaValue}" Text="{Binding SelectedAccount.LastUsedText}" />
-                </StackPanel>
-              </Grid>
-              <ui:InfoBar Margin="0,12,0,0" IsOpen="True" IsClosable="False" Severity="Error" Message="{resources:Loc Accounts_ExpiredDetail}" Visibility="{Binding SelectedAccount.ExpiredVisibility}" />
-            </StackPanel>
-          </Border>
+                </Border>
+                <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Accounts_Continue_Empty}" Visibility="{Binding RecentGameEmptyVisibility}" />
+                <ui:Button Margin="0,12,0,0" HorizontalAlignment="Stretch" Appearance="Primary" Icon="Play24" Content="{resources:Loc Accounts_SwitchAndPlay}" IsEnabled="{Binding CanContinue}" Command="{Binding SwitchAndPlayCommand}" />
+                <ui:Button Margin="0,6,0,0" HorizontalAlignment="Stretch" Appearance="Secondary" Icon="ArrowSwap24" Content="{resources:Loc Accounts_Switch}" IsEnabled="{Binding CanSwitch}" Command="{Binding SwitchCommand}" />
+              </StackPanel>
+            </Border>
+          </Grid>
 
           <Grid Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
