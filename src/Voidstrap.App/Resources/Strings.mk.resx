@@ -8036,6 +8036,15 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Увезете колаче</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Продолжи од местото каде што застана</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Нема неодамнешна игра за оваа сметка</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Последно играно {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Пребарајте сметки</value>
   </data>
@@ -11249,6 +11258,189 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>RiShade го извршува официјалниот ReShade како слој врз Roblox. Никогаш не вметнува ништо во клиентот на Roblox.
 
 Да се овозможи RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Се рестартира</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Рестартирањето не успеа</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Изберете слика за страничната лента</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Не е инсталирано</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Грешка со верзијата на Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Се вчитуваат изданија од GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Додадени знаменца: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Избрано: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Овој запис не може да се врати.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Нема знаменца за бришење.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Нема знаменца за копирање.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Нема знаменца за извоз.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Копирани {0} знаменца во клипбордот како Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Копирани {0} знаменца во клипбордот како групиран JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Копирани {0} знаменца во клипбордот како JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Зачувај JSON или TXT датотека</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Нема NVIDIA поставки за извоз.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Извези NVIDIA профил</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA профилот е успешно извезен.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Нема NVIDIA знаменца за ресетирање.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Копирани {0} знаменца во клипбордот како {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Не можеше да се пристапи до клипбордот: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Оваа датотека е преголема за преглед.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Не можеше да се вчита прегледот.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Изберете икона на апликацијата</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Изберете датотека за позадина</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Изберете звук за стартување</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Изберете слика за позадина</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Изберете нова локација за инсталација на Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Се вчитуваат модови од {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Каталогот не можеше да се достигне. Проверете ја врската и обидете се пак.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Овој мод е скриен затоа што не ги помина безбедносните проверки.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Овој мод не можеше да се отвори. Проверете ја врската и обидете се пак.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Увези комплет за курсорот</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Извези комплет за курсорот</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Се проверува</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Се проверува {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Достапно ажурирање</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Најнова верзија</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary работи само на x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Го вклучува Roblox Studio на Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Се подготвува</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Се презема {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Се отстранува</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Изберете каде да се инсталира {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Се преместува</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Најдете ја вашата VoidstrapClient папка</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Изберете папка на Rojo проект</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Изберете слики за анимација на вода</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Се стартува Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Изберете прилагоден звук за смрт</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Изберете позадина за почетната страница</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Изберете замена за {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Извези {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Непознато</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Преносот на соопштенија не можеше да се достигне.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Успешно заменето {0} во вашата Mods папка!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Не успеа замената на датотеката: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Извезено во {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} е подготвен за играње</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Ажурирај</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Статистика</value>

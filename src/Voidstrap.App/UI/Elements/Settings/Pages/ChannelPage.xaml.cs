@@ -166,13 +166,13 @@ public partial class ChannelPage : UiPage
                 string? bundle = Voidstrap.Utility.MacRobloxBundle.Find();
                 string? macVersion =
                     bundle == null ? null : await Task.Run(() => Voidstrap.Utility.MacRobloxBundle.ReadVersion(bundle), token);
-                RobloxVersionAPP.Header = macVersion != null ? "Roblox " + macVersion : "Not Installed";
+                RobloxVersionAPP.Header = macVersion != null ? "Roblox " + macVersion : Strings.Ui_NotInstalled;
                 return;
             }
             string path = Path.Combine(Voidstrap.Utility.RobloxLocalReset.Root, "LocalStorage");
             if (!Directory.Exists(path))
             {
-                RobloxVersionAPP.Header = "Not Installed";
+                RobloxVersionAPP.Header = Strings.Ui_NotInstalled;
                 return;
             }
             FileInfo[] candidates = Directory
@@ -184,7 +184,7 @@ public partial class ChannelPage : UiPage
                 .ToArray();
             if (candidates.Length == 0)
             {
-                RobloxVersionAPP.Header = "Not Installed";
+                RobloxVersionAPP.Header = Strings.Ui_NotInstalled;
                 return;
             }
             string signature = string.Join("|", candidates.Select(file => file.FullName + ":" + file.LastWriteTimeUtc.Ticks + ":" + file.Length));
@@ -216,7 +216,7 @@ public partial class ChannelPage : UiPage
             }
             else
             {
-                RobloxVersionAPP.Header = "Not Installed";
+                RobloxVersionAPP.Header = Strings.Ui_NotInstalled;
             }
             _versionSignature = signature;
             _versionHeader = RobloxVersionAPP.Header as string;
@@ -224,7 +224,7 @@ public partial class ChannelPage : UiPage
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex2)
         {
-            RobloxVersionAPP.Header = "Roblox Version Error: " + ex2.Message;
+            RobloxVersionAPP.Header = string.Format(Strings.Ui_RobloxVersionError, ex2.Message);
         }
     }
 

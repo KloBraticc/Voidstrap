@@ -8036,6 +8036,15 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>אַרייַנפיר אַ קיכל</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>ממשיך וואו דו האסט אויפגעהערט</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>קיין לעצטן שפיל פאר דעם חשבון</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>לעצט געשפילט {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>זוכן אַקאַונץ</value>
   </data>
@@ -11248,6 +11257,189 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>RiShade לויפֿט דעם אָפֿיציעלן ReShade ווי אַן איבערלייג איבער Roblox. ער שפּריצט קיינמאָל גאָרנישט אַרײַן אין דעם Roblox קליענט.
 
 אַקטיווירן RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>ריסטאַרטירט זיך</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>ריסטאַרט איז דורכגעפֿאַלן</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>קלײַבט אַ זײַטנבילד</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>נישט אינסטאַלירט</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox ווערסיע פֿעלער: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>לאָדט אַרויסלאָזן פֿון GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>צוגעגעבענע פֿלאַגס: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>אויסגעקליבן: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>דעם אַרײַנטראָג קען מען נישט אומקערן.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>עס זײַנען נישטאָ קיין פֿלאַגס צו מעקן.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>עס זײַנען נישטאָ קיין פֿלאַגס צו קאָפּירן.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>עס זײַנען נישטאָ קיין פֿלאַגס צו עקספּאָרטירן.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} פֿלאַגס זײַנען קאָפּירט געוואָרן אין קליפּבאָרד ווי Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} פֿלאַגס זײַנען קאָפּירט געוואָרן ווי גרופּירטע JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} פֿלאַגס זײַנען קאָפּירט געוואָרן ווי JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>אויפֿהיטן אַ JSON אָדער TXT טעקע</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>עס זײַנען נישטאָ קיין NVIDIA באַשטימונגען צו עקספּאָרטירן.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>עקספּאָרטירן NVIDIA פּראָפֿיל</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA פּראָפֿיל איז דערפֿאָלגרײַך עקספּאָרטירט געוואָרן.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>עס זײַנען נישטאָ קיין NVIDIA פֿלאַגס צוריקצושטעלן.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} פֿלאַגס זײַנען קאָפּירט געוואָרן ווי {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>מען קען נישט דערגרייכן דעם קליפּבאָרד: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>די טעקע איז צו גרויס פֿאַר אַ פֿאָרשמאַך.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>מען קען נישט לאָדן דעם פֿאָרשמאַך.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>קלײַבט אַ פּראָגראַם בילדל</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>קלײַבט אַ הינטערגרונט טעקע</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>קלײַבט אַ אָנהייב קלאַנג</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>קלײַבט אַ הינטערגרונט בילד</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>קלײַבט אַ נײַעם Voidstrap אינסטאַלאַציע אָרט</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>לאָדט מאָדס פֿון {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>מען קען נישט דערגרייכן דעם קאַטאַלאָג. פּרוּווט נאָך אַ מאָל.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>יענע מאָד איז פֿאַרבאָרגן געוואָרן ווײַל זי האָט נישט דורכגעמאַכט די זיכערהייט פּריפֿונגען.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>מען קען נישט עפֿענען יענע מאָד. פּרוּווט נאָך אַ מאָל.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>אימפּאָרטירן אַ קורסאָר סעט</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>עקספּאָרטירן אַ קורסאָר סעט</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>באַשטעטיקט</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>באַשטעטיקט {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>אַ דערהײַנטיקונג איז פֿאַראַן</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>אויסגעהאַלטן</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary לויפֿט נאָר אויף x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>לויפֿט Roblox Studio אויף Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>גרײַט זיך צו</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>לאָדט אַראָפּ {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>נעמט אַוועק</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>קלײַבט וווּ צו אינסטאַלירן {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>פֿאַרציט זיך</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>געפֿינט אײַער VoidstrapClient טעקע</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>קלײַבט אַ Rojo פּראָיעקט טעקע</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>קלײַבט וואַסער אַנימירונג בילדער</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap הייבט אָן</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>קלײַבט אַ ספּעציעלן טויט קלאַנג</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>קלײַבט דעם היימבלאַט הינטערגרונט</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>קלײַבט אַ פֿאַרבײַט פֿאַר {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>עקספּאָרטירן {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>אומבאַקאַנט</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>מען קען נישט דערגרייכן די מעלדונגען.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} איז דערפֿאָלגרײַך פֿאַרבײַט געוואָרן אין אײַער Mods טעקע!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>מען קען נישט פֿאַרבײַטן די טעקע: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>עקספּאָרטירט צו {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} איז גרייט צו שפּילן</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>דערהײַנטיקן</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>סטאַטיסטיק</value>

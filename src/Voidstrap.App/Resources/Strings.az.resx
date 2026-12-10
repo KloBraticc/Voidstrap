@@ -8036,6 +8036,15 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Kuki idxal edin</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Dayandığınız yerdən davam edin</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Bu hesab üçün son oyun yoxdur</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Son oynanılan {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Hesabları axtarın</value>
   </data>
@@ -11250,6 +11259,189 @@ RiShade aktiv edilsin?</value>
     <value>RiShade rəsmi ReShade-i Roblox-un üzərində örtük kimi işlədir. Roblox klientinə heç nə yeritmir.
 
 RiShade aktiv edilsin?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Yenidən başladılır</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Yenidən başlatma alınmadı</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Yan panel şəklini seçin</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Quraşdırılmayıb</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox versiya xətası: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHubdan buraxılışlar yüklənir</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Əlavə edilmiş bayraqlar: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Seçilmiş: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Bu giriş geri qaytarıla bilməz.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Silmək üçün bayraq yoxdur.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Kopyalamaq üçün bayraq yoxdur.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>İxrac etmək üçün bayraq yoxdur.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} bayraq Base64 kimi buferə kopyalandı.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} bayraq qruplaşdırılmış JSON kimi buferə kopyalandı.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} bayraq JSON kimi buferə kopyalandı.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON və ya TXT faylını saxla</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>İxrac etmək üçün NVIDIA ayarı yoxdur.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA profilini ixrac et</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profili uğurla ixrac edildi.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Sıfırlamaq üçün NVIDIA bayrağı yoxdur.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} bayraq {1} kimi buferə kopyalandı.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Buferə giriş alınmadı: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Bu fayl önizləmə üçün çox böyükdür.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Önizləmə yüklənə bilmədi.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Tətbiq ikonunu seçin</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Fon faylını seçin</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Başlatma səsini seçin</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Fon şəklini seçin</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Yeni Voidstrap quraşdırma yerini seçin</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Modlar {0} ünvanından yüklənir</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Kataloqa çatmaq mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Həmin mod təhlükəsizlik yoxlamalarından keçmədiyi üçün gizlədildi.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Həmin mod açıla bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Kursor dəstini idxal et</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Kursor dəstini ixrac et</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Yoxlanılır</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Yoxlanılır {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Yeniləmə mövcuddur</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Güncəldir</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary yalnız x86_64 Linuxda işləyir</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Roblox Studionu Linuxda işlədir</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Hazırlanır</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Yüklənir {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Silinir</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} harada quraşdırılacağını seçin</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Köçürülür</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient qovluğunuzu tapın</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo layihə qovluğunu seçin</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Su animasiyası şəkillərini seçin</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap başladılır</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Fərdi ölüm səsini seçin</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Ana səhifə fonunu seçin</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} üçün əvəz seçin</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ixrac et</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Naməlum</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Elanlar lentinə çatmaq mümkün olmadı.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} Mods qovluğunuzda uğurla əvəz edildi!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Faylı əvəz etmək alınmadı: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ünvanına ixrac edildi</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} oynamağa hazırdır</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Yenilə</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

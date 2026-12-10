@@ -8036,6 +8036,15 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>कुकी आयात करा</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>तुम्ही थांबलेल्या ठिकाणाहून पुढे चालू ठेवा</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>या खात्यासाठी अलीकडील खेळ नाही</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>शेवटचा खेळला {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>खाती शोधा</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade सुरू करायचे?</value>
     <value>RiShade अधिकृत ReShade ला Roblox वर ओव्हरले म्हणून चालवते. ते Roblox क्लायंटमध्ये कधीही काहीही इंजेक्ट करत नाही.
 
 RiShade सुरू करायचे?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>पुन्हा सुरू करत आहे</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>पुन्हा सुरू करणे अयशस्वी</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>साइडबार प्रतिमा निवडा</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>स्थापित नाही</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox आवृत्ती त्रुटी: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub वरून आवृत्त्या लोड होत आहेत</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>जोडलेले फ्लॅग: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>निवडलेले: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ही नोंद पूर्वस्थितीत आणता येत नाही.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>हटवण्यासाठी फ्लॅग नाहीत.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>कॉपी करण्यासाठी फ्लॅग नाहीत.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>निर्यात करण्यासाठी फ्लॅग नाहीत.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} फ्लॅग Base64 म्हणून क्लिपबोर्डवर कॉपी केले.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} फ्लॅग गटबद्ध JSON म्हणून क्लिपबोर्डवर कॉपी केले.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} फ्लॅग JSON म्हणून क्लिपबोर्डवर कॉपी केले.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON किंवा TXT फाइल जतन करा</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>निर्यात करण्यासाठी NVIDIA सेटिंग्ज नाहीत.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA प्रोफाइल निर्यात करा</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA प्रोफाइल यशस्वीरित्या निर्यात केले.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>रीसेट करण्यासाठी NVIDIA फ्लॅग नाहीत.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} फ्लॅग {1} म्हणून क्लिपबोर्डवर कॉपी केले.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>क्लिपबोर्डमध्ये प्रवेश करता आला नाही: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ही फाइल पूर्वावलोकनासाठी खूप मोठी आहे.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>पूर्वावलोकन लोड करता आले नाही.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>एप चिन्ह निवडा</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>पार्श्वभूमी फाइल निवडा</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>सुरुवातीचा आवाज निवडा</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>पार्श्वभूमी प्रतिमा निवडा</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap साठी नवीन स्थापना स्थान निवडा</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} वरून मॉड लोड होत आहेत</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>कॅटलॉगपर्यंत पोहोचता आले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>सुरक्षा तपासणीत उत्तीर्ण न झाल्यामुळे हा मॉड लपवला.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>हा मॉड उघडता आला नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>कर्सर संच आयात करा</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>कर्सर संच निर्यात करा</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>पडताळणी करत आहे</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>पडताळणी {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>अद्यतन उपलब्ध</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>अद्ययावत</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary फक्त x86_64 Linux वर चालते</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux वर Roblox Studio चालवते</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>तयारी करत आहे</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>डाउनलोड होत आहे {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>काढत आहे</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} कुठे स्थापित करायचे ते निवडा</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>हलवत आहे</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>तुमचा VoidstrapClient फोल्डर शोधा</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo प्रकल्प फोल्डर निवडा</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>पाणी अ‍ॅनिमेशन प्रतिमा निवडा</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap सुरू करत आहे</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>सानुकूल मृत्यू आवाज निवडा</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>मुख्यपृष्ठ पार्श्वभूमी निवडा</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} साठी पर्याय निवडा</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} निर्यात करा</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>अज्ञात</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>घोषणा फीडपर्यंत पोहोचता आले नाही.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>तुमच्या Mods फोल्डरमध्ये {0} यशस्वीरित्या बदलले!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>फाइल बदलता आली नाही: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} मध्ये निर्यात केले</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} खेळण्यासाठी तयार आहे</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>अद्यतन करा</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>आकडेवारी</value>

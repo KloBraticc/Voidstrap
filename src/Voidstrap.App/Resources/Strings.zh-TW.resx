@@ -8346,6 +8346,15 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>匯入 Cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>從上次停下的地方繼續</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>此帳號沒有最近玩的遊戲</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>上次遊玩 {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>搜尋帳號</value>
   </data>
@@ -11558,6 +11567,189 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>RiShade 以疊加層形式在 Roblox 上方執行官方 ReShade，絕不會向 Roblox 用戶端注入任何內容。
 
 啟用 RiShade？</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>正在重新啟動</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>重新啟動失敗</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>選擇側邊欄圖片</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox 版本錯誤：{0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>正在從 GitHub 載入版本</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>已新增的旗標：{0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>已選取：{0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>無法還原此項目。</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>沒有可刪除的旗標。</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>沒有可複製的旗標。</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>沒有可匯出的旗標。</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>已將 {0} 個旗標以 Base64 複製到剪貼簿。</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>已將 {0} 個旗標以分組 JSON 複製到剪貼簿。</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>已將 {0} 個旗標以 JSON 複製到剪貼簿。</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>儲存 JSON 或 TXT 檔案</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>沒有可匯出的 NVIDIA 設定。</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>匯出 NVIDIA 設定檔</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA 設定檔已成功匯出。</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>沒有可重設的 NVIDIA 旗標。</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>已將 {0} 個旗標以 {1} 複製到剪貼簿。</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>無法存取剪貼簿：{0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>此檔案太大，無法預覽。</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>無法載入預覽。</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>選擇應用程式圖示</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>選擇背景檔案</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>選擇啟動音效</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>選擇背景圖片</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>選擇新的 Voidstrap 安裝位置</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>正在從 {0} 載入模組</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>無法連線到目錄。請檢查網路連線後重試。</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>該模組未通過安全檢查，已被隱藏。</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>無法開啟該模組。請檢查網路連線後重試。</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>匯入游標組</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>匯出游標組</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>正在驗證</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>正在驗證 {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>已是最新</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary 只能在 x86_64 Linux 上執行</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>在 Linux 上執行 Roblox Studio</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>正在準備</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>正在下載 {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>正在移除</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>選擇 {0} 的安裝位置</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>正在移動</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>找到你的 VoidstrapClient 資料夾</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>選擇 Rojo 專案資料夾</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>選擇水面動畫圖片</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>正在啟動 Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>選擇自訂死亡音效</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>選擇首頁背景</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>選擇 {0} 的替代檔案</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>匯出 {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>無法連線到公告來源。</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>已在 Mods 資料夾中成功取代 {0}！</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>取代檔案失敗：{0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>已匯出到 {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} 已準備好開始遊戲</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>更新</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>統計</value>

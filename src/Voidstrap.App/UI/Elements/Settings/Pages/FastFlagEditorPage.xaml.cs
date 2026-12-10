@@ -580,7 +580,7 @@ public partial class FastFlagEditorPage : UiPage
     private void UpdateCounters()
     {
         int total = App.FastFlags.Prop.Count;
-        TotalFlagsTextBlock.Text = "Flags added: " + total;
+        TotalFlagsTextBlock.Text = string.Format(Strings.Ui_FlagsAdded, total);
     }
 
     private static Dictionary<string, string> SnapshotProp()
@@ -760,13 +760,13 @@ public partial class FastFlagEditorPage : UiPage
                 case FlagHistoryAction.Cleared:
                     if (entry.Snapshot == null)
                     {
-                        ShowInfoMessage("This entry cannot be reverted.");
+                        ShowInfoMessage(Strings.Ui_EntryCannotRevert);
                         return;
                     }
                     RestoreSnapshot(entry.Snapshot);
                     break;
                 default:
-                    ShowInfoMessage("This entry cannot be reverted.");
+                    ShowInfoMessage(Strings.Ui_EntryCannotRevert);
                     return;
             }
         }
@@ -1292,7 +1292,7 @@ public partial class FastFlagEditorPage : UiPage
     {
         if (App.FastFlags.Prop.Count == 0 && _allFlags.Count == 0)
         {
-            ShowInfoMessage("There are no flags to delete.");
+            ShowInfoMessage(Strings.Ui_NoFlagsToDelete);
             return;
         }
         if (
@@ -1346,7 +1346,7 @@ public partial class FastFlagEditorPage : UiPage
         Dictionary<string, object> prop = App.FastFlags.Prop;
         if (prop.Count == 0)
         {
-            ShowInfoMessage("There are no flags to copy.");
+            ShowInfoMessage(Strings.Ui_NoFlagsToCopy);
             return;
         }
 
@@ -1367,16 +1367,16 @@ public partial class FastFlagEditorPage : UiPage
                     );
                     string json = JsonSerializer.Serialize(payload, _indentedJson);
                     TrySetClipboard(Convert.ToBase64String(Encoding.UTF8.GetBytes(json)));
-                    ShowInfoMessage($"Copied {payload.Count} flags to the clipboard as Base64.");
+                    ShowInfoMessage(string.Format(Strings.Ui_CopiedBase64, payload.Count));
                     break;
                 }
             case Voidstrap.UI.Elements.Dialogs.CopyFlagsFormat.GroupedJson:
                 TrySetClipboard(BuildGroupedJson());
-                ShowInfoMessage($"Copied {prop.Count} flags to the clipboard as grouped JSON.");
+                ShowInfoMessage(string.Format(Strings.Ui_CopiedGroupedJson, prop.Count));
                 break;
             default:
                 TrySetClipboard(JsonSerializer.Serialize(prop, _indentedJson));
-                ShowInfoMessage($"Copied {prop.Count} flags to the clipboard as JSON.");
+                ShowInfoMessage(string.Format(Strings.Ui_CopiedJson, prop.Count));
                 break;
         }
     }
@@ -1430,7 +1430,7 @@ public partial class FastFlagEditorPage : UiPage
     {
         if (App.FastFlags.Prop.Count == 0)
         {
-            ShowInfoMessage("There are no flags to export.");
+            ShowInfoMessage(Strings.Ui_NoFlagsToExport);
             return;
         }
         SaveJSONToFile(BuildGroupedJson());
@@ -1441,7 +1441,7 @@ public partial class FastFlagEditorPage : UiPage
         SaveFileDialog saveFileDialog = new SaveFileDialog
         {
             Filter = "JSON files (*.json)|*.json|Text files (*.txt)|*.txt",
-            Title = "Save JSON or TXT File",
+            Title = Strings.Ui_SaveJsonOrTxt,
             FileName = "VoidstrapExport.json",
         };
         if (saveFileDialog.ShowDialog() != true)

@@ -8345,6 +8345,15 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importera en cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Fortsätt där du slutade</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Inget nyligen spelat spel för det här kontot</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Senast spelad {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Sök konton</value>
   </data>
@@ -11557,6 +11566,189 @@ Aktivera RiShade?</value>
     <value>RiShade kör det officiella ReShade som ett överlägg ovanpå Roblox. Det injicerar aldrig något i Roblox-klienten.
 
 Aktivera RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Startar om</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Omstarten misslyckades</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Välj sidofältsbild</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Inte installerad</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Fel på Roblox versionen: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Läser in utgåvor från GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flaggor tillagda: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Valda: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Den här posten kan inte ångras.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Det finns inga flaggor att ta bort.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Det finns inga flaggor att kopiera.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Det finns inga flaggor att exportera.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} flaggor kopierades till urklippet som Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} flaggor kopierades till urklippet som grupperad JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} flaggor kopierades till urklippet som JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Spara JSON eller TXT fil</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Det finns inga NVIDIA inställningar att exportera.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Exportera profil för NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Profilen för NVIDIA exporterades.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Det finns inga NVIDIA flaggor att återställa.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} flaggor kopierades till urklippet som {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Kunde inte komma åt urklippet: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Filen är för stor för förhandsvisning.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Kunde inte läsa in förhandsvisningen.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Välj en ikon för appen</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Välj bakgrundsfil</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Välj ett startljud</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Välj en bakgrundsbild</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Välj en ny installationsplats för Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Läser in moddar från {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Katalogen kunde inte nås. Kontrollera anslutningen och försök igen.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Den modden doldes eftersom den inte klarade säkerhetskontrollerna.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Den modden kunde inte öppnas. Kontrollera anslutningen och försök igen.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importera en marköruppsättning</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Exportera marköruppsättning</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Verifierar</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Verifierar {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Uppdatering tillgänglig</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Aktuell</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary körs bara på x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Kör Roblox Studio på Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Förbereder</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Laddar ner {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Tar bort</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Välj var {0} ska installeras</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Flyttar</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Hitta mappen VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Välj en projektmapp för Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Välj bilder för vattenanimering</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Startar Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Välj ett eget dödsljud</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Välj bakgrund för startsidan</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Välj ersättning för {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Exportera {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Okänd</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Aviseringsflödet kunde inte nås.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} ersattes i mappen Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Kunde inte ersätta filen: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exporterad till {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} är redo att spelas</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Uppdatera</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistik</value>

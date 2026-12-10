@@ -8036,6 +8036,15 @@ Ikuramo {0} MB. Niba wanze, ibyubatswe mubigereranyo birakoreshwa. Urashobora gu
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Kuzana kuki</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Komeza aho wahagarikiye</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Nta mukino wa vuba uhari kuri iyi konti</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Yakiniwe bwa nyuma {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Shakisha konti</value>
   </data>
@@ -11249,6 +11258,189 @@ Gufungura RiShade?</value>
     <value>RiShade ikoresha ReShade yemewe nk'igipfukisho hejuru ya Roblox. Ntijya yinjiza ikintu na kimwe muri porogaramu ya Roblox.
 
 Gufungura RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Turi gutangira bushya</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Gusubiramo ntibyakunze</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Hitamo ishusho y'urubavu</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ntabwo byashyizweho</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Ikosa ry'ubwoko bwa Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Turazana verisiyo ziva kuri GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Amabendera yongeweho: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Byatoranyijwe: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Iyi nyandiko ntishobora gusubizwa.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Nta mabendera yo gusiba.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Nta mabendera yo gukoporora.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Nta mabendera yo kohereza.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Amabendera {0} yakoporowe ku bubiko nka Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Amabendera {0} yakoporowe ku bubiko nka JSON itsinda.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Amabendera {0} yakoporowe ku bubiko nka JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Bika dosiye JSON cyangwa TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Nta igenamiterere rya NVIDIA ryo kohereza.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Ohereza umwirondoro wa NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Umwirondoro wa NVIDIA woherejwe neza.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Nta mabendera ya NVIDIA yo gusubiza.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Amabendera {0} yakoporowe ku bubiko nka {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ntibyakunze kubona ububiko: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Iyo dosiye ni nini cyane kugira ngo ibereherezwe.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ntibyakunze gutangiza ibereherezwa.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Hitamo ikon ya porogaramu</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Hitamo dosiye y'inyuma</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Hitamo ijwi ryo gutangira</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Hitamo ishusho y'inyuma</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Hitamo aho ushyira Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Turi kuzana mods ziva kuri {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Ibaruwa y'ibicuruzwa ntiyabonetse. Reba internet hanyuma ugerageze.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Iyo mod yahishwe kuko ntiyarenze igenzura ry'umutekano.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Iyo mod ntiyafunguwe. Reba internet hanyuma ugerageze.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Zana seti ya kurusu</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Ohereza seti ya kurusu</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Turagenzura</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Turagenzura {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Ihuzagihe ririyo</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ni rigezweho</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary ikora gusa kuri x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ituma Roblox Studio ikora kuri Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Turategura</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Turakura {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Turasiba</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Hitamo aho ushyira {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Turimuka</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Shakisha dosiye y'imbere ya VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Hitamo dosiye ya proje Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Hitamo amashusho y'urujya n'uruza rw'amazi</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Turatangiza Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Hitamo ijwi ry'urupfu ryihariye</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Hitamo inyuma y'urubuga rw'ahabanza</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Hitamo ibisimbura {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Ohereza {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Ntibizwi</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Ubutumwa bw'amakuru ntibwabonetse.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} yasimbuwe neza mu dosiye ya Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ntibyakunze gusimbura dosiye: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Byoherejwe kuri {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} yiteguye gukinwa</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Huzagiza</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Imibare</value>

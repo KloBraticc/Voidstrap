@@ -8019,7 +8019,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         _restartNotificationBusy = true;
         RestartNotificationAction.IsEnabled = false;
-        RestartNotificationAction.Content = "Restarting";
+        RestartNotificationAction.Content = Strings.Ui_Restarting;
 
         try
         {
@@ -8062,7 +8062,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void ShowRestartNotificationFailure(string message)
     {
         _restartNotificationBusy = false;
-        RestartNotificationTitle.Text = "Restart failed";
+        RestartNotificationTitle.Text = Strings.Ui_RestartFailed;
         RestartNotificationMessage.Text = message;
         RestartNotificationAction.Content = RestartNotificationService.Current?.ActionText ?? "Try again";
         RestartNotificationAction.IsEnabled = true;

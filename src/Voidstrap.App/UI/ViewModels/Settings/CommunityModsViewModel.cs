@@ -497,7 +497,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
 
         bool current = true;
         IsBusy = true;
-        StatusText = "Loading mods from " + SourceName;
+        StatusText = string.Format(Strings.Ui_LoadingModsFrom, SourceName);
         try
         {
             int next = _page;
@@ -547,7 +547,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             current = ReferenceEquals(Volatile.Read(ref _loadCancellation), cancellation);
             if (current)
             {
-                StatusText = "The catalog could not be reached. Check your connection and try again.";
+                StatusText = Strings.Ui_CatalogUnreachable;
             }
         }
         finally
@@ -701,7 +701,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
             if (detail == null)
             {
                 Mods.Remove(entry);
-                StatusText = "That mod was hidden because it did not pass the safety checks.";
+                StatusText = Strings.Ui_ModHiddenSafety;
                 OnPropertyChanged(nameof(EmptyVisibility));
                 return;
             }
@@ -733,7 +733,7 @@ public class CommunityModsViewModel : NotifyPropertyChangedViewModel, IDisposabl
         catch (Exception ex)
         {
             App.Logger.WriteLine(LogIdent, "The mod page could not be opened: " + ex.Message);
-            StatusText = "That mod could not be opened. Check your connection and try again.";
+            StatusText = Strings.Ui_ModOpenFailed;
         }
         finally
         {

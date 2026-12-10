@@ -8036,6 +8036,15 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Cookie файлын импорттаңыз</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Тоқтаған жерден жалғастыру</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Бұл тіркелгі үшін соңғы ойын жоқ</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Соңғы ойналған {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Есептік жазбаларды іздеу</value>
   </data>
@@ -11251,6 +11260,189 @@ RiShade қосылсын ба?</value>
     <value>RiShade ресми ReShade-ті Roblox үстінде қабаттама ретінде іске қосады. Ол Roblox клиентіне ешқашан ештеңе енгізбейді.
 
 RiShade қосылсын ба?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Қайта іске қосылуда</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Қайта іске қосу сәтсіз аяқталды</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Бүйір тақтасының суретін таңдаңыз</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Орнатылмаған</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox нұсқасының қатесі: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub шығарылымдары жүктелуде</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Қосылған флагтар: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Таңдалған: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Бұл жазбаны кері қайтару мүмкін емес.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Жоятын флаг жоқ.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Көшіретін флаг жоқ.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Экспорттайтын флаг жоқ.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} флаг Base64 ретінде алмасу буферіне көшірілді.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} флаг топталған JSON ретінде алмасу буферіне көшірілді.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} флаг JSON ретінде алмасу буферіне көшірілді.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON немесе TXT файлын сақтау</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Экспорттайтын NVIDIA параметрі жоқ.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA профилін экспорттау</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA профилі сәтті экспортталды.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Қалпына келтіретін NVIDIA флагы жоқ.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} флаг {1} ретінде алмасу буферіне көшірілді.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Алмасу буферіне қол жеткізу мүмкін болмады: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Бұл файл алдын ала қарау үшін тым үлкен.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Алдын ала қарауды жүктеу мүмкін болмады.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Қолданба белгішесін таңдаңыз</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Фон файлын таңдаңыз</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Іске қосу дыбысын таңдаңыз</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Фон суретін таңдаңыз</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap орнатылатын жаңа орынды таңдаңыз</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} ішінен модтар жүктелуде</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Каталогқа қосылу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Бұл мод қауіпсіздік тексеруінен өтпегендіктен жасырылды.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Бұл модты ашу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Курсор жинағын импорттау</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Курсор жинағын экспорттау</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Тексерілуде</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Тексерілуде {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Жаңарту қолжетімді</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Соңғы нұсқа</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary тек x86_64 Linux жүйесінде жұмыс істейді</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux жүйесінде Roblox Studio іске қосады</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Дайындалуда</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Жүктелуде {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Жойылуда</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} қайда орнатылатынын таңдаңыз</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Жылжытылуда</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient қалтаңызды табыңыз</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo жоба қалтасын таңдаңыз</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Су анимациясының суреттерін таңдаңыз</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap іске қосылуда</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Жеке өлім дыбысын таңдаңыз</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Басты бет фонын таңдаңыз</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} үшін алмастырма таңдаңыз</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} экспорттау</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Белгісіз</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Хабарландырулар таспасына қосылу мүмкін болмады.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Mods қалтаңызда {0} сәтті ауыстырылды!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Файлды ауыстыру мүмкін болмады: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ішіне экспортталды</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ойнауға дайын</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Жаңарту</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Статистика</value>

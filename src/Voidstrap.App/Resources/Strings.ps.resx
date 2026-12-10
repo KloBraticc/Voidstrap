@@ -8036,6 +8036,15 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>کوکی وارد کړئ</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>له هغه ځایه چې تاسو ودرېدلي وو دوام ورکړئ</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>د دې حساب لپاره وروستی لوبه نشته</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>وروستی لوبه {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>د حسابونو لټون</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade فعال شي؟</value>
     <value>RiShade رسمي ReShade د Roblox پر سر د پوښ په توګه چلوي. دا هېڅکله د Roblox پېرېدونکي ته څه نه ننباسي.
 
 RiShade فعال شي؟</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>بیا پیل کیږي</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>بیا پیل ناکام شو</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>د اړخ پټې انځور وټاکئ</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>نه دی نصب شوی</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>د Roblox نسخې تېروتنه: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>له GitHub څخه خپرونې بارېږي</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>فلګونه ورزیات شول: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>ټاکل شوی: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>دا ننوتنه بیرته نه شي کېدای.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>د ړنګولو لپاره هېڅ فلګ نشته.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>د کاپي کولو لپاره هېڅ فلګ نشته.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>د صادرولو لپاره هېڅ فلګ نشته.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} فلګونه د Base64 په توګه کاپي شول.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} فلګونه د ډلې شوي JSON په توګه کاپي شول.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} فلګونه د JSON په توګه کاپي شول.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON یا TXT دوتنه خوندي کړئ</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>د صادرولو لپاره هېڅ NVIDIA تنظیمات نشته.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>د NVIDIA پروفایل صادر کړئ</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>د NVIDIA پروفایل په بریالیتوب سره صادر شو.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>د بیا تنظیم لپاره هېڅ NVIDIA فلګ نشته.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} فلګونه د {1} په توګه کاپي شول.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>کلبورډ ته لاسرسی نشو: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>هغه دوتنه د مخکتنې لپاره ډېره لویه ده.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>مخکتنه پورته نشوه.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>د اپلیکیشن انځور وټاکئ</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>د شالید دوتنه وټاکئ</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>د پیل غږ وټاکئ</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>د شالید انځور وټاکئ</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>د Voidstrap لپاره نوی نصب ځای وټاکئ</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>له {0} څخه موډونه بارېږي</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>کتلاګ ته لاسرسی نشو. خپل اړیکه وګورئ او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>هغه موډ پټ شو ځکه چې د امنیت ازموینه یې پاس نه کړه.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>هغه موډ نه شو پرانیستل کېدای. اړیکه وګورئ او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>د کرسر ټولګه وارد کړئ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>د کرسر ټولګه صادر کړئ</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>تایید کیږي</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>تایید کیږي {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>تازه معلومات شته</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>تر ټولو نوی</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary یوازې په x86_64 Linux کار کوي</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>په Linux کې Roblox Studio چلوي</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>چمتووالی</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ډاونلوډ کیږي {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>لرې کیږي</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>وټاکئ چې {0} چېرته نصب شي</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>لېږدول کیږي</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>خپله VoidstrapClient پوښۍ ومومئ</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>د Rojo پروژې پوښۍ وټاکئ</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>د اوبو انیمیشن انځورونه وټاکئ</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap پیل کیږي</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>د مرګ ځانګړی غږ وټاکئ</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>د کور پاڼې شالید وټاکئ</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>د {0} لپاره بدیل وټاکئ</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} صادر کړئ</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>نامعلوم</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>د اعلانونو فید ته لاسرسی نشو.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>ستاسو د Mods پوښۍ کې {0} په بریالیتوب سره بدل شو!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>دوتنه بدله نشوه: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ته صادر شو</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} د لوبې لپاره چمتو دی</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>تازه کړئ</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>احصایې</value>

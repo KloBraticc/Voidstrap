@@ -8093,6 +8093,15 @@ It downloads {0} MB. If you decline, the built in estimate is used. You can chan
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Import a cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Continue where you left off</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>No recent game for this account</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Last played {0}</value>
+  </data>
   <data name="Accounts.Actions" xml:space="preserve">
     <value>Account actions</value>
   </data>
@@ -11451,6 +11460,189 @@ Enable RiShade?</value>
   </data>
   <data name="Stats.UnknownGame" xml:space="preserve">
     <value>Unknown game</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Restarting</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Restart failed</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Choose sidebar image</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox version error: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Loading releases from GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flags added: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Selected: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>This entry cannot be reverted.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>There are no flags to delete.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>There are no flags to copy.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>There are no flags to export.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Copied {0} flags to the clipboard as Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Copied {0} flags to the clipboard as grouped JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Copied {0} flags to the clipboard as JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Save JSON or TXT file</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>There are no NVIDIA settings to export.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Export NVIDIA profile</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profile exported successfully.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>There are no NVIDIA flags to reset.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Copied {0} flags to the clipboard as {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Could not access the clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>That file is too large to preview.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Could not load preview.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Choose an app icon</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Select background file</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Select a startup sound</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Select a background image</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Choose a new Voidstrap install location</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Loading mods from {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>The catalog could not be reached. Check your connection and try again.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>That mod was hidden because it did not pass the safety checks.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>That mod could not be opened. Check your connection and try again.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Import a cursor set</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Export cursor set</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Verifying</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Verifying {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary only runs on x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Runs Roblox Studio on Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Preparing</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Downloading {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Removing</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Choose where to install {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Moving</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Locate your VoidstrapClient folder</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Choose a Rojo project folder</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Choose water animation images</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Starting Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Select a custom death sound</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Choose homepage background</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Select replacement for {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Export {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>The announcements feed could not be reached.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Successfully replaced {0} in your Mods folder!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Failed to replace file: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exported to {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} is ready to play</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Update</value>
   </data>
   <data name="Ui.ReShade.Linux.Summary" xml:space="preserve">
     <value>Runs real ReShade shaders in Sober and Mocktail through Vulkan, with depth captured from Roblox's render passes.</value>

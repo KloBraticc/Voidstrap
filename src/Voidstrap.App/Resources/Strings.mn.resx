@@ -8036,6 +8036,15 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Күүки импортлох</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Зогссон газраас үргэлжлүүлэх</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Энэ бүртгэлд сүүлийн тоглоом байхгүй</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Сүүлд тоглосон {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Бүртгэл хайх</value>
   </data>
@@ -11251,6 +11260,189 @@ RiShade-ийг идэвхжүүлэх үү?</value>
     <value>RiShade нь албан ёсны ReShade-ийг Roblox-ийн дээр давхарга болгон ажиллуулна. Энэ нь Roblox клиент рүү юу ч оруулдаггүй.
 
 RiShade-ийг идэвхжүүлэх үү?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Дахин эхлүүлж байна</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Дахин эхлүүлэх амжилтгүй боллоо</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Хажуугийн зургийг сонгоно уу</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Суулгагдаагүй</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox хувилбарын алдаа: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub хувилбаруудыг ачаалж байна</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Нэмсэн флагууд: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Сонгосон: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Энэ бичлэгийг буцаах боломжгүй.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Устгах флаг байхгүй.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Хуулах флаг байхгүй.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Экспортлох флаг байхгүй.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} флагийг Base64 хэлбэрээр санах ойд хуулсан.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} флагийг бүлэглэсэн JSON хэлбэрээр санах ойд хуулсан.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} флагийг JSON хэлбэрээр санах ойд хуулсан.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON эсвэл TXT файл хадгалах</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Экспортлох NVIDIA тохиргоо байхгүй.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA профайлыг экспортлох</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA профайл амжилттай экспортлогдлоо.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Сэргээх NVIDIA флаг байхгүй.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} флагийг {1} хэлбэрээр санах ойд хуулсан.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Санах ойд хандах боломжгүй: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Энэ файл урьдчилан харахад хэт том байна.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Урьдчилан харахыг ачаалж чадсангүй.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Аппын дүрсийг сонгоно уу</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Арын дэвсгэр файлыг сонгоно уу</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Эхлэх дууг сонгоно уу</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Арын дүрсийг сонгоно уу</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap суулгах шинэ байршлыг сонгоно уу</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} хаягаас мод ачаалж байна</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Каталогт хандаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Энэ модыг аюулгүй байдлын шалгалтад тэнцээгүй тул нуусан.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Энэ модыг нээж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Курсорын багцыг импортлох</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Курсорын багцыг экспортлох</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Шалгаж байна</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Шалгаж байна {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Шинэчлэлт байна</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Хамгийн сүүлийн хувилбар</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary зөвхөн x86_64 Linux дээр ажиллана</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux дээр Roblox Studio ажиллуулна</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Бэлтгэж байна</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Татаж байна {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Устгаж байна</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} хаана суулгахыг сонгоно уу</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Зөөж байна</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient хавтсаа олоорой</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo төслийн хавтсыг сонгоно уу</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Усны хөдөлгөөний дүрсүүдийг сонгоно уу</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap эхэлж байна</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Өөрийн үхлийн дууг сонгоно уу</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Нүүр хуудасны арын дэвсгэрийг сонгоно уу</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} орлуулагчийг сонгоно уу</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} экспортлох</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Тодорхойгүй</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Зарлалын урсгалд хандаж чадсангүй.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Mods хавтсанд {0} амжилттай солигдлоо!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Файлыг солиж чадсангүй: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} руу экспортлогдлоо</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} тоглоход бэлэн</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Шинэчлэх</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Статистик</value>

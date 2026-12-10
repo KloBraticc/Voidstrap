@@ -8036,6 +8036,15 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>కుక్కీని దిగుమతి చేయండి</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>మీరు ఆపిన చోట నుండి కొనసాగించండి</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>ఈ ఖాతాకు ఇటీవలి ఆట లేదు</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>చివరిగా ఆడినది {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>ఖాతాలను శోధించండి</value>
   </data>
@@ -11248,6 +11257,189 @@ RiShade‌ను ప్రారంభించాలా?</value>
     <value>RiShade అధికారిక ReShade‌ను Roblox పైన ఓవర్‌లేగా నడుపుతుంది. ఇది Roblox క్లయింట్‌లోకి ఎప్పుడూ ఏదీ చొప్పించదు.
 
 RiShade‌ను ప్రారంభించాలా?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>పునఃప్రారంభిస్తోంది</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>పునఃప్రారంభం విఫలమైంది</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>సైడ్‌బార్ చిత్రాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేయబడలేదు</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox వెర్షన్ లోపం: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub నుండి విడుదలలను లోడ్ చేస్తోంది</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>జోడించిన ఫ్లాగ్‌లు: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>ఎంచుకున్నవి: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ఈ నమోదును తిరిగి మార్చలేరు.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>తొలగించడానికి ఫ్లాగ్‌లు ఏవీ లేవు.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>కాపీ చేయడానికి ఫ్లాగ్‌లు ఏవీ లేవు.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ఎగుమతి చేయడానికి ఫ్లాగ్‌లు ఏవీ లేవు.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} ఫ్లాగ్‌లు Base64 గా క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} ఫ్లాగ్‌లు సమూహపరచిన JSON గా క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} ఫ్లాగ్‌లు JSON గా క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON లేదా TXT ఫైల్‌ను సేవ్ చేయండి</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ఎగుమతి చేయడానికి NVIDIA సెట్టింగ్‌లు ఏవీ లేవు.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA ప్రొఫైల్‌ను ఎగుమతి చేయండి</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA ప్రొఫైల్ విజయవంతంగా ఎగుమతి చేయబడింది.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>రీసెట్ చేయడానికి NVIDIA ఫ్లాగ్‌లు ఏవీ లేవు.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} ఫ్లాగ్‌లు {1} గా క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>క్లిప్‌బోర్డ్‌ను యాక్సెస్ చేయలేకపోయాం: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ఆ ఫైల్ ప్రివ్యూ కోసం చాలా పెద్దది.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>ప్రివ్యూ లోడ్ చేయలేకపోయాం.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>యాప్ చిహ్నాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>నేపథ్య ఫైల్‌ను ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>ప్రారంభ ధ్వనిని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>నేపథ్య చిత్రాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>కొత్త Voidstrap ఇన్‌స్టాల్ స్థానాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} నుండి మాడ్‌లను లోడ్ చేస్తోంది</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>కేటలాగ్‌ను చేరుకోలేకపోయాం. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>భద్రతా తనిఖీలను దాటలేదు కాబట్టి ఆ మాడ్ దాచబడింది.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>ఆ మాడ్‌ను తెరవలేకపోయాం. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>కర్సర్ సెట్‌ను దిగుమతి చేయండి</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>కర్సర్ సెట్‌ను ఎగుమతి చేయండి</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>ధృవీకరిస్తోంది</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>ధృవీకరిస్తోంది {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>నవీకరణ అందుబాటులో ఉంది</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>నవీకరించబడింది</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary x86_64 Linux లో మాత్రమే పనిచేస్తుంది</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux లో Roblox Studio ను నడుపుతుంది</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>సిద్ధం చేస్తోంది</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>డౌన్‌లోడ్ చేస్తోంది {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>తొలగిస్తోంది</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ను ఎక్కడ ఇన్‌స్టాల్ చేయాలో ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>తరలిస్తోంది</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>మీ VoidstrapClient ఫోల్డర్‌ను కనుగొనండి</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo ప్రాజెక్ట్ ఫోల్డర్‌ను ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>నీటి యానిమేషన్ చిత్రాలను ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ను ప్రారంభిస్తోంది</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>అనుకూల మరణ ధ్వనిని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>హోమ్‌పేజీ నేపథ్యాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} కోసం ప్రత్యామ్నాయాన్ని ఎంచుకోండి</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ను ఎగుమతి చేయండి</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>తెలియదు</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>ప్రకటనల ఫీడ్‌ను చేరుకోలేకపోయాం.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>మీ మాడ్స్ ఫోల్డర్‌లో {0} విజయవంతంగా భర్తీ చేయబడింది!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ఫైల్‌ను భర్తీ చేయలేకపోయాం: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} కు ఎగుమతి చేయబడింది</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ఆడటానికి సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>నవీకరించండి</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>గణాంకాలు</value>

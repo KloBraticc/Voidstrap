@@ -422,7 +422,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
     {
         OpenFileDialog dialog = new OpenFileDialog
         {
-            Title = "Choose an app icon",
+            Title = Strings.Ui_ChooseAppIcon,
             Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.tga;*.ico|All files|*.*",
         };
         if (dialog.ShowDialog() != true)
@@ -1420,7 +1420,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
             Filter = Voidstrap.Utility.Platform.IsMacOS
                 ? "Background Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.mp4;*.m4v;*.mov"
                 : "Background Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.mp4;*.webm;*.avi;*.mov",
-            Title = "Select Background File",
+            Title = Strings.Ui_SelectBackgroundFile,
         };
         if (openFileDialog.ShowDialog() == true)
         {
@@ -1738,7 +1738,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
     {
         OpenFileDialog openFileDialog = new OpenFileDialog
         {
-            Title = "Select a Startup Sound",
+            Title = Strings.Ui_SelectStartupSound,
             Filter = "Audio Files|*.mp3;*.wav;*.ogg;*.flac;*.wma",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic),
         };
@@ -2101,7 +2101,7 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
     {
         OpenFileDialog openFileDialog = new OpenFileDialog
         {
-            Title = "Select a Background Image",
+            Title = Strings.Ui_SelectBackgroundImage,
             Filter = "Image Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
         };

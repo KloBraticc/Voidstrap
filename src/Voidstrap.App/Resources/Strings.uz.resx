@@ -8036,6 +8036,15 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Cookie faylini import qiling</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>To‘xtagan joyingizdan davom eting</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Bu hisob uchun yaqinda o‘ynalgan o‘yin yo‘q</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Oxirgi o‘ynalgan {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Hisoblarni qidirish</value>
   </data>
@@ -11250,6 +11259,189 @@ RiShade yoqilsinmi?</value>
     <value>RiShade rasmiy ReShade'ni Roblox ustida qatlam sifatida ishga tushiradi. U Roblox mijoziga hech qachon hech narsa kiritmaydi.
 
 RiShade yoqilsinmi?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Qayta ishga tushirilmoqda</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Qayta ishga tushirish muvaffaqiyatsiz</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Yon panel rasmini tanlang</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Oʻrnatilmagan</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox versiyasi xatosi: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHubdan nashrlar yuklanmoqda</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Qoʻshilgan flaglar: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Tanlangan: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Bu yozuvni qaytarib boʻlmaydi.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Oʻchirish uchun flag yoʻq.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Nusxalash uchun flag yoʻq.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Eksport qilish uchun flag yoʻq.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} flag Base64 sifatida vaqtinchalik xotiraga nusxalandi.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} flag guruhlangan JSON sifatida vaqtinchalik xotiraga nusxalandi.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} flag JSON sifatida vaqtinchalik xotiraga nusxalandi.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON yoki TXT faylini saqlash</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Eksport qilish uchun NVIDIA sozlamasi yoʻq.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA profilini eksport qilish</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profili muvaffaqiyatli eksport qilindi.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Tiklash uchun NVIDIA flagi yoʻq.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} flag {1} sifatida vaqtinchalik xotiraga nusxalandi.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Vaqtinchalik xotiraga kirish imkoni yoʻq: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Bu fayl oldindan koʻrish uchun juda katta.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Oldindan koʻrishni yuklab boʻlmadi.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Ilova belgisini tanlang</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Fon faylini tanlang</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Ishga tushish ovozini tanlang</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Fon rasmini tanlang</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap uchun yangi oʻrnatish joyini tanlang</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} dan modlar yuklanmoqda</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Katalogni ochib boʻlmadi. Ulanishni tekshirib qayta urinib koʻring.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Bu mod xavfsizlik tekshiruvlaridan oʻtmaganligi uchun yashirildi.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Bu modni ochib boʻlmadi. Ulanishni tekshirib qayta urinib koʻring.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Kursor toʻplamini import qilish</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Kursor toʻplamini eksport qilish</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Tekshirilmoqda</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Tekshirilmoqda {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Yangilanish mavjud</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Eng yangi</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary faqat x86_64 Linuxda ishlaydi</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linuxda Roblox Studio ishga tushiradi</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Tayyorlanmoqda</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Yuklab olinmoqda {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Olib tashlanmoqda</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ni qaerga oʻrnatishni tanlang</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Koʻchirilmoqda</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient jildingizni toping</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo loyiha jildini tanlang</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Suv animatsiyasi rasmlarini tanlang</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ishga tushirilmoqda</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Maxsus oʻlim ovozini tanlang</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Bosh sahifa fonini tanlang</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} uchun almashtiruvchi tanlang</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ni eksport qilish</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Nomaʼlum</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Eʼlonlar oqimiga ulanib boʻlmadi.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} Modlar jildingizda muvaffaqiyatli almashtirildi!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Faylni almashtirib boʻlmadi: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ga eksport qilindi</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} oʻynashga tayyor</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Yangilash</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

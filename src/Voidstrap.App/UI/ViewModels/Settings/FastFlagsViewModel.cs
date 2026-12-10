@@ -708,7 +708,7 @@ public class FastFlagsViewModel : NotifyPropertyChangedViewModel
     {
         Microsoft.Win32.OpenFileDialog dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Choose water animation images",
+            Title = Strings.Ui_ChooseWaterImages,
             Filter = "Images|*.png;*.jpg;*.jpeg;*.jfif;*.bmp;*.gif;*.webp;*.tif;*.tiff;*.tga;*.qoi|All files|*.*",
             Multiselect = true,
         };

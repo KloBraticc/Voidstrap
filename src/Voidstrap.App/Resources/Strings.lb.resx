@@ -8036,6 +8036,15 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Import e Cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Weiderdo, wou s de opgehalen hues</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Keen rezent Spill fir dëse Kont</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Lescht gespillt {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Sich Konte</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade aktivéieren?</value>
     <value>RiShade féiert den offiziellen ReShade als Overlay iwwer Roblox aus. Et injizéiert ni eppes an de Roblox-Client.
 
 RiShade aktivéieren?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Gëtt nei gestart</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Neistart ass feelgeschloen</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Wielt e Bild fir d'Säitleescht</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Net installéiert</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox Versiounsfehler: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Releasen aus GitHub ginn gelueden</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Fliggen dobäigesat: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Ausgewielt: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Dësen Eintrag kann net zréckgesat ginn.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Et ginn keng Fliggen ze läschen.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Et ginn keng Fliggen ze kopéieren.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Et ginn keng Fliggen z'exportéieren.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} Fligge goufen als Base64 an d'Zwillegeluecht kopéiert.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} Fligge goufen als gruppéierte JSON an d'Zwillegeluecht kopéiert.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} Fligge goufen als JSON an d'Zwillegeluecht kopéiert.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON oder TXT Datei späicheren</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Et ginn keng NVIDIA Astellungen z'exportéieren.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA Profil exportéieren</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA Profil gouf erfollegräich exportéiert.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Et ginn keng NVIDIA Fliggen ze resetten.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} Fligge goufen als {1} an d'Zwillegeluecht kopéiert.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>D Zwillegeluecht konnt net erreecht ginn: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Dës Datei ass ze grouss fir eng Virschau.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>D Virschau konnt net geluede ginn.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Wielt en App Ikon</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Wielt eng Hannergronddatei</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Wielt en Starttoun</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Wielt en Hannergrondbild</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Wielt eng nei Plaz fir Voidstrap z'installéieren</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Mods aus {0} ginn gelueden</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>De Katalog konnt net erreecht ginn. Kontrolléier deng Verbindung a probéier nach emol.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Dee Mod gouf verstoppt, well en d'Sécherheetschecken net bestanen huet.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Dee Mod konnt net opgemaach ginn. Kontrolléier deng Verbindung a probéier nach emol.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Cursorset importéieren</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Cursorset exportéieren</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Gëtt gepréift</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Gëtt gepréift {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Update verfügbar</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Op dem neiste Stand</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary leeft nëmmen op x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Start Roblox Studio op Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Gëtt preparéiert</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Gëtt erofgelueden {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Gëtt ewechgeholl</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Wielt wou {0} installéiert soll ginn</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Gëtt geréckelt</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Fann däin VoidstrapClient Dossier</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Wielt e Rojo Projekt Dossier</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Wielt Biller fir d'Waasseranimatioun</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap gëtt gestart</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Wielt en eegene Stierwton</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Wielt den Hannergrond vun der Startsäit</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Wielt en Ersatz fir {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} exportéieren</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Onbekannt</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Den Annoncenfeed konnt net erreecht ginn.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} gouf erfollegräich an dengem Mods Dossier ersat!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>D Datei konnt net ersat ginn: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exportéiert op {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ass prett ze spillen</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Aktualiséieren</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistiken</value>

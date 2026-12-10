@@ -8346,6 +8346,15 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Tuo eväste</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Jatka siitä mihin jäit</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Tällä tilillä ei ole äskettäistä peliä</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Viimeksi pelattu {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Hae tilejä</value>
   </data>
@@ -11558,6 +11567,189 @@ Otetaanko RiShade käyttöön?</value>
     <value>RiShade ajaa virallista ReShadea Robloxin päällä peittokuvana. Se ei koskaan syötä mitään Roblox-asiakasohjelmaan.
 
 Otetaanko RiShade käyttöön?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Käynnistetään uudelleen</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Uudelleenkäynnistys epäonnistui</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Valitse sivupalkin kuva</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ei asennettu</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox-version virhe: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ladataan julkaisuja GitHubista</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Lisätyt liput: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Valittu: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Tätä merkintää ei voi palauttaa.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Poistettavia lippuja ei ole.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Kopioitavia lippuja ei ole.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Vietäviä lippuja ei ole.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} lippua kopioitu leikepöydälle Base64-muodossa.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} lippua kopioitu leikepöydälle ryhmiteltynä JSON-muotona.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} lippua kopioitu leikepöydälle JSON-muodossa.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Tallenna JSON tai TXT tiedosto</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Vietäviä NVIDIA-asetuksia ei ole.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Vie NVIDIA-profiili</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA-profiili viety onnistuneesti.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Nollattavia NVIDIA-lippuja ei ole.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} lippua kopioitu leikepöydälle muodossa {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Leikepöydälle ei saatu yhteyttä: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Tiedosto on liian suuri esikatseluun.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Esikatselua ei voitu ladata.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Valitse sovelluskuvake</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Valitse taustatiedosto</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Valitse käynnistysääni</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Valitse taustakuva</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Valitse uusi Voidstrapin asennussijainti</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ladataan modeja sijainnista {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Luetteloon ei saatu yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Mod piilotettiin, koska se ei läpäissyt turvatarkistuksia.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Modia ei voitu avata. Tarkista verkkoyhteys ja yritä uudelleen.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Tuo kohdistinsarja</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Vie kohdistinsarja</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Tarkistetaan</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Tarkistetaan {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Päivitys saatavilla</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ajan tasalla</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary toimii vain Linux x86_64 järjestelmässä</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ajaa Roblox Studiota Linuxissa</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Valmistellaan</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ladataan {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Poistetaan</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Valitse, mihin {0} asennetaan</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Siirretään</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Etsi VoidstrapClient-kansiosi</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Valitse Rojo-projektin kansio</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Valitse veden animaatiokuvat</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Käynnistetään Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Valitse mukautettu kuolinääni</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Valitse etusivun tausta</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Valitse korvaava tiedosto kohteelle {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Vie {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Ilmoitusvirtaan ei saatu yhteyttä.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} korvattiin onnistuneesti Mods-kansiossasi!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Tiedoston korvaaminen epäonnistui: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Viety sijaintiin {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} on valmis pelattavaksi</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Päivitä</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Tilastot</value>

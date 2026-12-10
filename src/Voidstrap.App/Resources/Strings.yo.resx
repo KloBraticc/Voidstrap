@@ -8036,6 +8036,15 @@ O gba lati ayelujara {0} MB. Ti o ba kọ, iṣiro ti a ṣe sinu rẹ lo. O le 
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Ṣe agbewọle kuki kan</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Tẹsiwaju nibiti o ti duro</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Ko si ere aipẹ fun akọọlẹ yii</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Ti a ṣe ni igba ikẹhin {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Wa awọn akọọlẹ</value>
   </data>
@@ -11250,6 +11259,189 @@ Apeere:
     <value>RiShade ń ṣiṣẹ́ ReShade òṣìṣẹ́ gẹ́gẹ́ bí ìbòrí lórí Roblox. Kò fi ohunkóhun sínú oníbàárà Roblox rí.
 
 Ṣé kí a mú RiShade ṣiṣẹ́?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Ń tún bẹ̀rẹ̀</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Ìtúnbẹ̀rẹ̀ kùnà</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Yan àwòrán ẹ̀gbẹ́</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Kò tíì fi sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Àṣìṣe ẹ̀yà Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ń gbé àwọn ìtújáde wá láti GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Àwọn àmì tí a fi kún: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Ohun tí a yàn: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>A kò lè dá àkọsílẹ̀ yìí padà.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Kò sí àmì láti paarẹ́.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Kò sí àmì láti dàákọ.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Kò sí àmì láti tẹ̀ jáde.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>A dà àwọn àmì {0} sínú pátákó ẹ̀dà bí Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>A dà àwọn àmì {0} sínú pátákó ẹ̀dà bí JSON tí a kójọ.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>A dà àwọn àmì {0} sínú pátákó ẹ̀dà bí JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Fi fáìlì JSON tàbí TXT pamọ́</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Kò sí ètò NVIDIA láti tẹ̀ jáde.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Tẹ̀ pọ́rófáìlì NVIDIA jáde</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>A tẹ̀ pọ́rófáìlì NVIDIA jáde ní àṣeyọrí.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Kò sí àmì NVIDIA láti tún ṣètò.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>A dà àwọn àmì {0} sínú pátákó ẹ̀dà bí {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>A kò lè wọlé sí pátákó ẹ̀dà: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Fáìlì yìí tóbi jù fún àfihàn.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>A kò lè gbé àfihàn wá.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Yan àmì app</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Yan fáìlì ẹ̀yìn</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Yan ìró ìbẹ̀rẹ̀</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Yan àwòrán ẹ̀yìn</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Yan ibi tuntun fún fífi Voidstrap sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ń gbé àwọn mod wá láti {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>A kò lè dé ọ̀dọ̀ àkójọ. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>A fi mod yẹn pamọ́ nítorí kò kọjá àwọn àyẹ̀wò ààbò.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>A kò lè ṣí mod yẹn. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Gbé àkójọ kọ́sọ́ sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Tẹ̀ àkójọ kọ́sọ́ jáde</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ń ṣàyẹ̀wò</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ń ṣàyẹ̀wò {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Ìmúdójúìwọ̀n wà</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ó ti gbẹ̀yìn</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary ń ṣiṣẹ́ lórí Linux x86_64 nìkan</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ń ṣiṣẹ́ Roblox Studio lórí Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Ń múra sílẹ̀</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ń gbé kalẹ̀ {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Ń yọ kúrò</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Yan ibi tí wàá fi {0} sórí ẹ̀rọ</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Ń gbé lọ</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Wá fáìlì VoidstrapClient rẹ</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Yan fáìlì iṣẹ́ Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Yan àwọn àwòrán ìṣe omi</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Ń bẹ̀rẹ̀ Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Yan ìró ikú àkànṣe</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Yan ẹ̀yìn ojú ìwé ìbẹ̀rẹ̀</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Yan àyípò fún {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Tẹ̀ {0} jáde</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>A kò mọ̀</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>A kò lè dé ọ̀dọ̀ ìròyìn ìkéde.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>A yí {0} padà ní àṣeyọrí nínú fáìlì Mods rẹ!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>A kò lè yí fáìlì padà: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>A tẹ̀ jáde sí {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ti ṣetán fún ìṣeré</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Ṣe ìmúdójúìwọ̀n</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Àwọn ìṣirò</value>

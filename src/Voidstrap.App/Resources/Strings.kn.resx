@@ -8036,6 +8036,15 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>ಕುಕೀಯನ್ನು ಆಮದು ಮಾಡಿ</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>ನೀವು ನಿಲ್ಲಿಸಿದ ಸ್ಥಳದಿಂದ ಮುಂದುವರಿಸಿ</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>ಈ ಖಾತೆಗೆ ಇತ್ತೀಚಿನ ಆಟವಿಲ್ಲ</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>ಕೊನೆಯದಾಗಿ ಆಡಿದ್ದು {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>ಖಾತೆಗಳನ್ನು ಹುಡುಕಿ</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
     <value>RiShade ಅಧಿಕೃತ ReShade ಅನ್ನು Roblox ಮೇಲೆ ಓವರ್‌ಲೇ ಆಗಿ ಚಲಾಯಿಸುತ್ತದೆ. ಇದು Roblox ಕ್ಲೈಂಟ್‌ಗೆ ಎಂದಿಗೂ ಏನನ್ನೂ ಸೇರಿಸುವುದಿಲ್ಲ.
 
 RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>ಮರುಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>ಮರುಪ್ರಾರಂಭ ವಿಫಲವಾಯಿತು</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>ಸೈಡ್ಬಾರ್ ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox ಆವೃತ್ತಿ ದೋಷ: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub ನಿಂದ ಬಿಡುಗಡೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>ಸೇರಿಸಿದ ಫ್ಲ್ಯಾಗ್ಗಳು: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿದ್ದು: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ಈ ನಮೂದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗದು.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>ಅಳಿಸಲು ಫ್ಲ್ಯಾಗ್ಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>ನಕಲಿಸಲು ಫ್ಲ್ಯಾಗ್ಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ರಫ್ತು ಮಾಡಲು ಫ್ಲ್ಯಾಗ್ಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} ಫ್ಲ್ಯಾಗ್ಗಳನ್ನು Base64 ಆಗಿ ಕ್ಲಿಪ್ಬೋರ್ಡ್ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} ಫ್ಲ್ಯಾಗ್ಗಳನ್ನು ಗುಂಪು JSON ಆಗಿ ಕ್ಲಿಪ್ಬೋರ್ಡ್ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} ಫ್ಲ್ಯಾಗ್ಗಳನ್ನು JSON ಆಗಿ ಕ್ಲಿಪ್ಬೋರ್ಡ್ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON ಅಥವಾ TXT ಫೈಲ್ ಉಳಿಸಿ</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ರಫ್ತು ಮಾಡಲು NVIDIA ಸೆಟ್ಟಿಂಗ್ಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA ಪ್ರೊಫೈಲ್ ರಫ್ತು ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA ಪ್ರೊಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ರಫ್ತಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>ಮರುಹೊಂದಿಸಲು NVIDIA ಫ್ಲ್ಯಾಗ್ಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} ಫ್ಲ್ಯಾಗ್ಗಳನ್ನು {1} ಆಗಿ ಕ್ಲಿಪ್ಬೋರ್ಡ್ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>ಕ್ಲಿಪ್ಬೋರ್ಡ್ಗೆ ಪ್ರವೇಶಿಸಲಾಗಲಿಲ್ಲ: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ಈ ಫೈಲ್ ಮುನ್ನೋಟಕ್ಕೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>ಮುನ್ನೋಟ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>ಆ್ಯಪ್ ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>ಹಿನ್ನೆಲೆ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>ಪ್ರಾರಂಭ ಶಬ್ದ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>ಹಿನ್ನೆಲೆ ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap ಸ್ಥಾಪನೆಗೆ ಹೊಸ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} ನಿಂದ ಮಾಡ್ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>ಕ್ಯಾಟಲಾಗ್ ತಲುಪಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗದ ಕಾರಣ ಈ ಮಾಡ್ ಮರೆಮಾಡಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>ಈ ಮಾಡ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>ಕರ್ಸರ್ ಸೆಟ್ ಆಮದು ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>ಕರ್ಸರ್ ಸೆಟ್ ರಫ್ತು ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>ನವೀಕರಣ ಲಭ್ಯವಿದೆ</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>ಇತ್ತೀಚಿನದು</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary ಕೇವಲ x86_64 Linux ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux ನಲ್ಲಿ Roblox Studio ಚಲಾಯಿಸುತ್ತದೆ</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ಡೌನ್ಲೋಡ್ ಆಗುತ್ತಿದೆ {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>ತೆಗೆದುಹಾಕಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ಅನ್ನು ಎಲ್ಲಿ ಸ್ಥಾಪಿಸಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>ಸರಿಸಲಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>ನಿಮ್ಮ VoidstrapClient ಫೋಲ್ಡರ್ ಹುಡುಕಿ</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo ಯೋಜನೆ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>ನೀರಿನ ಅನಿಮೇಷನ್ ಚಿತ್ರಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಸಾವಿನ ಶಬ್ದ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ಮುಖಪುಟ ಹಿನ್ನೆಲೆ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} ಗೆ ಬದಲಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ರಫ್ತು ಮಾಡಿ</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>ಅಜ್ಞಾತ</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>ಪ್ರಕಟಣೆ ಫೀಡ್ ತಲುಪಲಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>ನಿಮ್ಮ Mods ಫೋಲ್ಡರ್ನಲ್ಲಿ {0} ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ಫೈಲ್ ಬದಲಾಯಿಸಲಾಗಲಿಲ್ಲ: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ಗೆ ರಫ್ತಾಗಿದೆ</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ಆಡಲು ಸಿದ್ಧವಾಗಿದೆ</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>ನವೀಕರಿಸಿ</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>ಅಂಕಿಅಂಶಗಳು</value>

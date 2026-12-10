@@ -346,7 +346,7 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         IBootstrapperDialog dialog = App.Settings.Prop.BootstrapperStyle.GetNew();
         dialog.CancelEnabled = true;
         dialog.ProgressStyle = System.Windows.Forms.ProgressBarStyle.Marquee;
-        dialog.Message = "Starting Voidstrap";
+        dialog.Message = Strings.Ui_StartingVoidstrap;
 
         var launchCts = new CancellationTokenSource();
         int cancelled = 0;

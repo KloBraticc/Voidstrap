@@ -8036,6 +8036,15 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>នាំចូលខូគី</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>បន្តពីកន្លែងដែលអ្នកឈប់</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>មិនមានហ្គេមថ្មីៗសម្រាប់គណនីនេះទេ</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>លេងចុងក្រោយ {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>ស្វែងរកគណនី</value>
   </data>
@@ -11249,6 +11258,189 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>RiShade ដំណើរការ ReShade ផ្លូវការជាស្រទាប់ពីលើ Roblox។ វាមិនដែលបញ្ចូលអ្វីទៅក្នុងកម្មវិធី Roblox ឡើយ។
 
 បើក RiShade ឬ?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>កំពុងចាប់ផ្ដើមឡើងវិញ</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>ការចាប់ផ្ដើមឡើងវិញបរាជ័យ</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>ជ្រើសរើសរូបភាពរបារចំហៀង</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>មិនបានដំឡើង</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>កំហុសកំណែ Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>កំពុងផ្ទុកការចេញផ្សាយពី GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>ស្លាកដែលបានបន្ថែម: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>បានជ្រើសរើស: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ធាតុនេះមិនអាចត្រឡប់វិញបានទេ។</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>មិនមានស្លាកត្រូវលុបទេ។</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>មិនមានស្លាកត្រូវចម្លងទេ។</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>មិនមានស្លាកត្រូវនាំចេញទេ។</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>ស្លាក {0} ត្រូវបានចម្លងទៅឃ្លាំងសម្រាប់ចម្លងជា Base64។</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>ស្លាក {0} ត្រូវបានចម្លងទៅឃ្លាំងសម្រាប់ចម្លងជា JSON បានដាក់ជាក្រុម។</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>ស្លាក {0} ត្រូវបានចម្លងទៅឃ្លាំងសម្រាប់ចម្លងជា JSON។</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>រក្សាទុកឯកសារ JSON ឬ TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>មិនមានការកំណត់ NVIDIA ត្រូវនាំចេញទេ។</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>នាំចេញប្រវត្តិរូប NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>ប្រវត្តិរូប NVIDIA ត្រូវបាននាំចេញដោយជោគជ័យ។</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>មិនមានស្លាក NVIDIA ត្រូវកំណត់ឡើងវិញទេ។</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>ស្លាក {0} ត្រូវបានចម្លងទៅឃ្លាំងសម្រាប់ចម្លងជា {1}។</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>មិនអាចចូលទៅឃ្លាំងសម្រាប់ចម្លងបានទេ: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ឯកសារនេះធំពេកសម្រាប់មើលជាមុន។</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>មិនអាចផ្ទុកការមើលជាមុនបានទេ។</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>ជ្រើសរើសរូបតំណាងកម្មវិធី</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>ជ្រើសរើសឯកសារផ្ទៃខាងក្រោយ</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>ជ្រើសរើសសំឡេងចាប់ផ្ដើម</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>ជ្រើសរើសរូបភាពផ្ទៃខាងក្រោយ</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>ជ្រើសរើសទីតាំងដំឡើង Voidstrap ថ្មី</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>កំពុងផ្ទុកម៉ូដពី {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>មិនអាចភ្ជាប់ទៅកាតាឡុកបានទេ។ ពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>ម៉ូដនេះត្រូវបានលាក់ ព្រោះមិនឆ្លងកាត់ការត្រួតពិនិត្យសុវត្ថិភាព។</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>មិនអាចបើកម៉ូដនេះបានទេ។ ពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>នាំចូលឈុតកឺស័រ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>នាំចេញឈុតកឺស័រ</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>កំពុងផ្ទៀងផ្ទាត់</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>កំពុងផ្ទៀងផ្ទាត់ {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>មានបច្ចុប្បន្នភាព</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>ចុងក្រោយបំផុត</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary ដំណើរការតែលើ x86_64 Linux ប៉ុណ្ណោះ</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>ដំណើរការ Roblox Studio នៅលើ Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>កំពុងរៀបចំ</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>កំពុងទាញយក {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>កំពុងដកចេញ</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>ជ្រើសរើសកន្លែងដំឡើង {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>កំពុងផ្លាស់ទី</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>រកថត VoidstrapClient របស់អ្នក</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>ជ្រើសរើសថតគម្រោង Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>ជ្រើសរើសរូបភាពចលនាទឹក</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>កំពុងចាប់ផ្ដើម Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>ជ្រើសរើសសំឡេងស្លាប់ផ្ទាល់ខ្លួន</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ជ្រើសរើសផ្ទៃខាងក្រោយទំព័រដើម</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>ជ្រើសរើសជំនួសសម្រាប់ {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>នាំចេញ {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>មិនស្គាល់</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>មិនអាចភ្ជាប់ទៅព័ត៌មានប្រកាសបានទេ។</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>បានជំនួស {0} ក្នុងថត Mods របស់អ្នកដោយជោគជ័យ!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>មិនអាចជំនួសឯកសារបានទេ: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>បាននាំចេញទៅ {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} រួចរាល់សម្រាប់លេង</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>ធ្វើបច្ចុប្បន្នភាព</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>ស្ថិតិ</value>

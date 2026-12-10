@@ -8036,6 +8036,15 @@ E khoasolla {0} MB. Haeba o hana, ho sebelisoa khakanyo e hahelletsoeng. U ka fe
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Kenya kuku</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Tsoela pele moo u emisitseng</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Ha ho papali ea haufinyane bakeng sa akhaonto ena</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>E bapalitsoeng la ho qetela {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Batla liakhaonto</value>
   </data>
@@ -11250,6 +11259,189 @@ Bulela RiShade?</value>
     <value>RiShade e tsamaisa ReShade ea semmuso joalo ka lera holim'a Roblox. Ha e kenye letho ho moreki oa Roblox.
 
 Bulela RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>E qala hape</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Ho qala hape ho hlolehile</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Khetha setshwantsho sa lehlakore</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ha e a kenngwa</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Phoso ya mofuta wa Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ho lata diphallelo ho tswa GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Difolaga di ekeditswe: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Ho kgethilwe: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Kena ena e ke ke ya busetswa.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Ha ho na difolaga tsa ho hlakola.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Ha ho na difolaga tsa ho kopitsa.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Ha ho na difolaga tsa ho romela.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Difolaga tse {0} di kopitsitswe e le Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Difolaga tse {0} di kopitsitswe e le JSON e hlophisitsweng.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Difolaga tse {0} di kopitsitswe e le JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Boloka faele ya JSON kapa TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Ha ho na diseting tsa NVIDIA tsa ho romela.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Romela profaele ya NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Profaele ya NVIDIA e rometswe ka katleho.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Ha ho na difolaga tsa NVIDIA tsa ho seta botjha.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Difolaga tse {0} di kopitsitswe e le {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ha ho kgonehe ho fihla clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Faele eo e kgolo haholo ho e sheba pele.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ha ho kgonehe ho lata ponelopele.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Khetha icon ya app</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Khetha faele ya bokamorao</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Khetha modumo wa ho qala</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Khetha setshwantsho sa bokamorao</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Khetha sebaka se setjha sa ho kenya Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ho lata mods ho tswa {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Kataloko e ke ke ya fihlellwa. Hlahloba khokahano mme o leke hape.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Mod eo e patilwe hobane e sa fetela ditlhatlhobo tsa polokeho.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Mod eo e ke ke ya bulwa. Hlahloba khokahano mme o leke hape.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Kenya sete ya cursor</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Romela sete ya cursor</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ho netefatsa</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ho netefatsa {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Ntlafatso e teng</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>E ntjha</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary e sebetsa feela ho x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>E tsamaisa Roblox Studio ho Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Ho lokisetsa</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ho lata {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Ho tlosa</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Khetha moo ho kengwang {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Ho falla</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Fumana foldara ya hao ya VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Khetha foldara ya projeke ya Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Khetha ditshwantsho tsa animation ya metsi</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Ho qala Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Khetha modumo wa lefu o ikgethileng</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Khetha bokamorao ba leqephe la hae</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Khetha sebaka sa {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Romela {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Ha e tsejwe</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Phallo ya ditsebiso e ke ke ya fihlellwa.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} e ntshitswe ka katleho foldareng ya Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ho ntsha faele ho hlolehile: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>E rometswe ho {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} e loketse ho bapalwa</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Ntlafatsa</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Lipalo</value>

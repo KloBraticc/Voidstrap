@@ -8036,6 +8036,15 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Kawemai he pihikete</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Haere tonu mai i te wāhi i mutu ai koe</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Kāore he kēmu hou mō tēnei pūkete</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>I tākaro whakamutunga {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Rapu kaute</value>
   </data>
@@ -11249,6 +11258,189 @@ Whakahohe i a RiShade?</value>
     <value>Ka whakahaere a RiShade i te ReShade ōkawa hei paparanga ki runga i a Roblox. Kāore rawa ia e kuhu i tētahi mea ki te kiritaki Roblox.
 
 Whakahohe i a RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Ka tīmata anō</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>I rahua te tīmata anō</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Kōwhiria te atahanga paetaha</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Kāore anō kia whakaurua</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Hapa putanga Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ka uta ana i ngā putanga mai i GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Ngā haki kua tāpirihia: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Kua tīpakohia: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Kāore e taea tēnei tāurunga te whakahoki.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Kāore he haki hei muku.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Kāore he haki hei tārua.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Kāore he haki hei kaweake.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>I tāruatia {0} haki ki te papatopenga hei Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>I tāruatia {0} haki ki te papatopenga hei JSON kua whakarōpūtia.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>I tāruatia {0} haki ki te papatopenga hei JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Tiakina te kōnae JSON, TXT rānei</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Kāore he tautuhinga NVIDIA hei kaweake.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Kawekea te kōtaha NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>I kaweake angitu te kōtaha NVIDIA.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Kāore he haki NVIDIA hei tautuhi anō.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>I tāruatia {0} haki ki te papatopenga hei {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Kāore i taea te uru atu ki te papatopenga: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>He nui rawa tēnei kōnae hei arokite.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Kāore i taea te uta te arokite.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Kōwhiria he ata mō te taupānga</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Kōwhiria he kōnae papamuri</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Kōwhiria he oro tīmatanga</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Kōwhiria he atahanga papamuri</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Kōwhiria he wāhi whakauru hou mō Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ka uta ana i ngā āpiti mai i {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Kāore i taea te toro atu ki te pukapuka. Tirohia tō hononga ka ngana anō.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>I huna tēnei āpiti nā te mea kāore i pahemo i ngā arotakenga haumaru.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Kāore i taea te huaki tēnei āpiti. Tirohia tō hononga ka ngana anō.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Kawea mai he huinga pehu</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Kawea atu he huinga pehu</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ka manatoko ana</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ka manatoko ana {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Kei te wātea he whakahōutanga</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Kua hōutia</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Ka rere a Rosemary i runga anake i x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ka whakahaere i Roblox Studio i runga Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Ka whakarite ana</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ka tikiake ana {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Ka tango ana</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Kōwhiria te wāhi hei whakauru i {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Ka nukenuke ana</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Kimihia tō kōpaki VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Kōwhiria he kōpaki kaupapa Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Kōwhiria he atahanga hākoritanga wai</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Ka tīmata ana a Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Kōwhiria he oro matenga ake</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Kōwhiria te papamuri o te whārangi kāinga</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Kōwhiria he whakakapi mō {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Kawekea {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Kāore e mōhiotia</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Kāore i taea te toro atu ki te rere pānui.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>I angitu te whakakapi i {0} i tō kōpaki Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Kāore i taea te whakakapi te kōnae: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>I kaweake ki {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Kua reri a Roblox {0} ki te tākaro</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Whakahōutia</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Tatauranga</value>

@@ -8036,6 +8036,15 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>ഒരു കുക്കി ഇറക്കുമതി ചെയ്യുക</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>നിങ്ങൾ നിർത്തിയിടത്ത് നിന്ന് തുടരുക</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>ഈ അക്കൗണ്ടിന് സമീപകാല ഗെയിമുകളില്ല</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>അവസാനം കളിച്ചത് {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>അക്കൗണ്ടുകൾ തിരയുക</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade ഓണാക്കണോ?</value>
     <value>RiShade ഔദ്യോഗിക ReShade-നെ Roblox-ന് മുകളിൽ ഓവർലേ ആയി പ്രവർത്തിപ്പിക്കുന്നു. ഇത് ഒരിക്കലും Roblox ക്ലയന്റിലേക്ക് ഒന്നും ചേർക്കുന്നില്ല.
 
 RiShade ഓണാക്കണോ?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>വീണ്ടും ആരംഭിക്കുന്നു</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>വീണ്ടും ആരംഭിക്കാനായില്ല</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>സൈഡ്ബാർ ചിത്രം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox പതിപ്പ് പിശക്: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub ൽ നിന്ന് റിലീസുകൾ ലോഡ് ചെയ്യുന്നു</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>ചേർത്ത ഫ്ലാഗുകൾ: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്തത്: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ഈ എൻട്രി പഴയപടിയാക്കാനാകില്ല.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>ഇല്ലാതാക്കാൻ ഫ്ലാഗുകളില്ല.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>പകർത്താൻ ഫ്ലാഗുകളില്ല.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>കയറ്റുമതി ചെയ്യാൻ ഫ്ലാഗുകളില്ല.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} ഫ്ലാഗുകൾ Base64 ആയി ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} ഫ്ലാഗുകൾ ഗ്രൂപ്പുചെയ്ത JSON ആയി ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} ഫ്ലാഗുകൾ JSON ആയി ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON അല്ലെങ്കിൽ TXT ഫയൽ സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>കയറ്റുമതി ചെയ്യാൻ NVIDIA ക്രമീകരണങ്ങളില്ല.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA പ്രൊഫൈൽ കയറ്റുമതി ചെയ്യുക</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA പ്രൊഫൈൽ വിജയകരമായി കയറ്റുമതി ചെയ്തു.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>പുനഃസജ്ജമാക്കാൻ NVIDIA ഫ്ലാഗുകളില്ല.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} ഫ്ലാഗുകൾ {1} ആയി ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>ക്ലിപ്ബോർഡിൽ പ്രവേശിക്കാനായില്ല: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ഈ ഫയൽ പ്രിവ്യൂ ചെയ്യാൻ വളരെ വലുതാണ്.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>പ്രിവ്യൂ ലോഡ് ചെയ്യാനായില്ല.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>ആപ്പ് ഐക്കൺ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>പശ്ചാത്തല ഫയൽ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>സ്റ്റാർട്ടപ്പ് ശബ്ദം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>പശ്ചാത്തല ചിത്രം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap ഇൻസ്റ്റാൾ ചെയ്യാനുള്ള പുതിയ സ്ഥലം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} ൽ നിന്ന് മോഡുകൾ ലോഡ് ചെയ്യുന്നു</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>കാറ്റലോഗിൽ എത്താനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>സുരക്ഷാ പരിശോധനയിൽ വിജയിച്ചില്ലാത്തതിനാൽ ഈ മോഡ് മറച്ചു.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>ഈ മോഡ് തുറക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>കർസർ സെറ്റ് ഇംപോർട്ട് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>കർസർ സെറ്റ് എക്സ്പോർട്ട് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>പരിശോധിക്കുന്നു</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>പരിശോധിക്കുന്നു {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>അപ്ഡേറ്റ് ലഭ്യമാണ്</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>ഏറ്റവും പുതിയത്</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary x86_64 Linux ൽ മാത്രം പ്രവർത്തിക്കുന്നു</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux ൽ Roblox Studio പ്രവർത്തിപ്പിക്കുന്നു</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>തയ്യാറാക്കുന്നു</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ഡൗൺലോഡ് ചെയ്യുന്നു {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>നീക്കം ചെയ്യുന്നു</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ഇൻസ്റ്റാൾ ചെയ്യേണ്ട സ്ഥലം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>നീക്കുന്നു</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>നിങ്ങളുടെ VoidstrapClient ഫോൾഡർ കണ്ടെത്തുക</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo പ്രോജക്റ്റ് ഫോൾഡർ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>വാട്ടർ ആനിമേഷൻ ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ആരംഭിക്കുന്നു</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>ഇഷ്ടാനുസൃത മരണശബ്ദം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ഹോംപേജ് പശ്ചാത്തലം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} ന് പകരമായി തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} എക്സ്പോർട്ട് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>അജ്ഞാതം</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>അറിയിപ്പ് ഫീഡിൽ എത്താനായില്ല.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>നിങ്ങളുടെ Mods ഫോൾഡറിൽ {0} വിജയകരമായി മാറ്റി!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ഫയൽ മാറ്റാനായില്ല: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ലേക്ക് എക്സ്പോർട്ട് ചെയ്തു</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} കളിക്കാൻ തയ്യാറാണ്</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>അപ്ഡേറ്റ് ചെയ്യുക</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>സ്ഥിതിവിവരക്കണക്കുകൾ</value>

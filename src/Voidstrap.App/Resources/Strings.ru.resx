@@ -8346,6 +8346,15 @@ Voidstrap не смог записать в папку рабочего стол
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Импортировать cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Продолжить с того места, где вы остановились</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Для этого аккаунта нет недавней игры</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Последняя игра {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Поиск аккаунтов</value>
   </data>
@@ -11559,6 +11568,189 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>RiShade запускает официальный ReShade как оверлей поверх Roblox. Он никогда ничего не внедряет в клиент Roblox.
 
 Включить RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Перезапуск</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Не удалось перезапустить</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Выберите изображение боковой панели</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Ошибка версии Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Загрузка выпусков с GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Добавлено флагов: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Выбрано: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Эту запись нельзя отменить.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Нет флагов для удаления.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Нет флагов для копирования.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Нет флагов для экспорта.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Скопировано флагов в буфер обмена как Base64: {0}.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Скопировано флагов в буфер обмена как сгруппированный JSON: {0}.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Скопировано флагов в буфер обмена как JSON: {0}.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Сохранить файл JSON или TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Нет настроек NVIDIA для экспорта.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Экспортировать профиль NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Профиль NVIDIA успешно экспортирован.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Нет флагов NVIDIA для сброса.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Скопировано флагов в буфер обмена как {1}: {0}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Нет доступа к буферу обмена: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Этот файл слишком велик для предпросмотра.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Не удалось загрузить предпросмотр.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Выберите значок приложения</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Выберите файл фона</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Выберите звук запуска</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Выберите изображение фона</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Выберите новое место установки Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Загрузка модов из {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Каталог недоступен. Проверьте подключение и повторите попытку.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Этот мод скрыт, потому что не прошёл проверку безопасности.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть этот мод. Проверьте подключение и повторите попытку.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Импортировать набор курсоров</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Экспортировать набор курсоров</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Проверка {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Доступно обновление</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Актуально</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary работает только на x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Запускает Roblox Studio на Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Подготовка</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Загрузка {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Удаление</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Выберите место установки {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Перемещение</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Найдите папку VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Выберите папку проекта Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Выберите изображения анимации воды</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Запуск Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Выберите свой звук смерти</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Выберите фон главной страницы</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Выберите замену для {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Экспортировать {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Лента объявлений недоступна.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} успешно заменён в папке Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Не удалось заменить файл: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Экспортировано в {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} готов к игре</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Обновить</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Статистика</value>

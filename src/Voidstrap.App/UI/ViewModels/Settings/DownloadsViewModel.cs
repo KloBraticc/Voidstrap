@@ -193,7 +193,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         modified.Add(file);
                 IsBusy = true;
                 Progress = 0;
-                StatusText = "Verifying";
+                StatusText = Strings.Ui_Verifying;
                 ProgressDetail = "Reading the install record";
                 RaiseAll();
                 _verifyCts = new CancellationTokenSource();
@@ -267,7 +267,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         {
                             Progress = total == 0 ? 100 : done * 100.0 / total;
                             ProgressDetail = $"Checked {done:N0} of {total:N0} files";
-                            StatusText = $"Verifying {Progress:0}%";
+                            StatusText = string.Format(Strings.Ui_VerifyingPercent, (int)Math.Round(Progress));
                             OnPropertyChanged(nameof(Progress));
                             OnPropertyChanged(nameof(ProgressDetail));
                             OnPropertyChanged(nameof(StatusText));
@@ -357,17 +357,17 @@ namespace Voidstrap.UI.ViewModels.Settings
                 {
                     if (!exeExists)
                     {
-                        StatusText = "Not installed";
+                        StatusText = Strings.Ui_NotInstalled;
                         PrimaryButtonText = "Install";
                     }
                     else if (UpdateAvailable)
                     {
-                        StatusText = "Update available";
-                        PrimaryButtonText = "Update";
+                        StatusText = Strings.Ui_UpdateAvailable;
+                        PrimaryButtonText = Strings.Ui_UpdateButton;
                     }
                     else
                     {
-                        StatusText = "Up to date";
+                        StatusText = Strings.Ui_UpToDate;
                         PrimaryButtonText = "Reinstall";
                     }
                 }
@@ -384,7 +384,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 LocationText = Voidstrap.Platform.Linux.LinuxRosemary.Root;
                 bool player = _launchMode == LaunchMode.Player;
                 if (!Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost)
-                    Subtitle = "Rosemary only runs on x86_64 Linux";
+                    Subtitle = Strings.Ui_RosemaryArchOnly;
                 else if (!runtime && Voidstrap.Utility.Platform.IsFreeBSD)
                     Subtitle = Strings.Menu_Rosemary_NotInstalledFreeBSD;
                 else if (!IsInstalled)
@@ -398,7 +398,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         + " through Rosemary "
                         + Voidstrap.Platform.Linux.LinuxRosemary.InstalledRuntimeVersion;
                 VersionText = robloxVersion ?? (IsInstalled ? "Installed" : "Not installed yet");
-                StatusText = IsInstalled ? "Installed" : "Not installed";
+                StatusText = IsInstalled ? "Installed" : Strings.Ui_NotInstalled;
                 PrimaryButtonText = IsInstalled ? "Update" : "Install";
                 SizeText = "";
                 OnPropertyChanged(nameof(Subtitle));
@@ -432,11 +432,11 @@ namespace Voidstrap.UI.ViewModels.Settings
                 else if (player)
                     Subtitle = robloxVersion is null
                         ? "Roblox is not downloaded yet, it downloads on your first launch"
-                        : "Roblox " + robloxVersion + " is ready to play";
+                        : string.Format(Strings.Ui_RobloxReadyToPlay, robloxVersion);
                 else
-                    Subtitle = "Runs Roblox Studio on Linux";
+                    Subtitle = Strings.Ui_RunsStudioOnLinux;
                 VersionText = robloxVersion ?? (IsInstalled ? "Installed" : "Not installed yet");
-                StatusText = IsInstalled ? "Installed" : "Not installed";
+                StatusText = IsInstalled ? "Installed" : Strings.Ui_NotInstalled;
                 PrimaryButtonText = IsInstalled ? "Installed" : "Install";
                 SizeText = "";
                 OnPropertyChanged(nameof(Subtitle));
@@ -477,7 +477,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                                     ? Strings.Ui_Downloads_Mocktail_Subtitle
                                     : installation.Capability.Reason;
                             else if (robloxVersion is not null)
-                                Subtitle = "Roblox " + robloxVersion + " is ready to play";
+                                Subtitle = string.Format(Strings.Ui_RobloxReadyToPlay, robloxVersion);
                             else
                                 Subtitle = Strings.Ui_Downloads_Mocktail_Subtitle;
                             SizeText = "";
@@ -556,8 +556,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _parent.SelectedItem = this;
                 IsBusy = true;
                 Progress = 0;
-                ProgressDetail = "Preparing...";
-                StatusText = "Preparing...";
+                ProgressDetail = Strings.Ui_Preparing;
+                StatusText = Strings.Ui_Preparing;
                 _parent.BeginActiveDownload(this, _binaryType);
                 RaiseAll();
 
@@ -621,7 +621,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                             Progress = info.Percent;
                             ProgressDetail =
                                 $"{FormatBytes(info.BytesDone)} of {FormatBytes(info.TotalBytes)}, {FormatSpeed(info.SpeedBytesPerSec)}, {info.PackagesDone}/{info.TotalPackages} packages";
-                            StatusText = $"Downloading {info.Percent:0}%";
+                            StatusText = string.Format(Strings.Ui_DownloadingPercent, (int)Math.Round(info.Percent));
                             OnPropertyChanged(nameof(Progress));
                             OnPropertyChanged(nameof(ProgressDetail));
                             OnPropertyChanged(nameof(StatusText));
@@ -658,7 +658,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _parent.SelectedItem = this;
                 IsBusy = true;
                 Progress = 0;
-                StatusText = forceReinstall ? "Repairing..." : "Preparing...";
+                StatusText = forceReinstall ? "Repairing..." : Strings.Ui_Preparing;
                 ProgressDetail = StatusText;
                 RaiseAll();
                 bool ok = false;
@@ -729,7 +729,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
 
                 IsBusy = true;
-                StatusText = "Removing";
+                StatusText = Strings.Ui_Removing;
                 ProgressDetail = StatusText;
                 RaiseAll();
                 try
@@ -799,7 +799,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 _parent.SelectedItem = this;
                 IsBusy = true;
                 Progress = 0;
-                StatusText = "Preparing...";
+                StatusText = Strings.Ui_Preparing;
                 ProgressDetail = StatusText;
                 RaiseAll();
                 bool ok = false;
@@ -926,7 +926,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     return;
                 }
                 IsBusy = true;
-                StatusText = "Removing";
+                StatusText = Strings.Ui_Removing;
                 RaiseAll();
                 try
                 {
@@ -1027,7 +1027,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     );
                     return;
                 }
-                var dialog = new OpenFolderDialog { Title = $"Choose where to install {Title}", Multiselect = false };
+                var dialog = new OpenFolderDialog { Title = string.Format(Strings.Ui_ChooseInstallFolder, Title), Multiselect = false };
                 if (dialog.ShowDialog() != true || string.IsNullOrWhiteSpace(dialog.FolderName))
                 {
                     _parent.EndOperation();
@@ -1058,7 +1058,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
 
                 IsBusy = true;
-                StatusText = "Moving";
+                StatusText = Strings.Ui_Moving;
                 RaiseAll();
                 try
                 {
@@ -1323,7 +1323,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     UpdateAvailable = false;
                 }
                 if (!IsBusy)
-                    StatusText = IsInstalled ? (UpdateAvailable ? "Update available" : "Installed") : "Not installed";
+                    StatusText = IsInstalled ? (UpdateAvailable ? Strings.Ui_UpdateAvailable : "Installed") : Strings.Ui_NotInstalled;
                 RaiseAll();
             }
 
@@ -1354,7 +1354,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         UpdateAvailable = true;
                         OnPropertyChanged(nameof(UpdateAvailable));
                         OnPropertyChanged(nameof(PrimaryButtonText));
-                        StatusText = "Update available";
+                        StatusText = Strings.Ui_UpdateAvailable;
                         OnPropertyChanged(nameof(StatusText));
                     }
                 }
@@ -1408,7 +1408,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     Frontend.ShowMessageBox("Wait for the current operation to finish.", MessageBoxImage.Warning);
                     return;
                 }
-                SetBusy(true, "Verifying");
+                SetBusy(true, Strings.Ui_Verifying);
                 _cts = new CancellationTokenSource();
                 CancellationToken token = _cts.Token;
                 InstallManifest.Result? result = null;
@@ -1604,7 +1604,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     _parent.EndOperation();
                     return;
                 }
-                SetBusy(true, "Removing");
+                SetBusy(true, Strings.Ui_Removing);
                 try
                 {
                     await ClassicClients.UninstallClientAsync(Code).ConfigureAwait(true);
@@ -1718,7 +1718,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             {
                 _install = Voidstrap.Integrations.SteamVr.Find();
                 if (!IsBusy)
-                    StatusText = IsInstalled ? "Up to date" : "Not installed";
+                    StatusText = IsInstalled ? Strings.Ui_UpToDate : Strings.Ui_NotInstalled;
                 RaiseAll();
             }
 
@@ -2011,7 +2011,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                         this,
                         new RobloxStudioData(),
                         "Vinegar",
-                        "Runs Roblox Studio on Linux",
+                        Strings.Ui_RunsStudioOnLinux,
                         "pack://application:,,,/Resources/VinegarIcon.png",
                         "WindowsStudio64",
                         LaunchMode.Studio,
@@ -2278,7 +2278,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private void LocateClassicSource()
         {
-            var dialog = new OpenFolderDialog { Title = "Locate your VoidstrapClient folder", Multiselect = false };
+            var dialog = new OpenFolderDialog { Title = Strings.Ui_LocateClientFolder, Multiselect = false };
             if (dialog.ShowDialog() != true || string.IsNullOrWhiteSpace(dialog.FolderName))
                 return;
             if (!ClassicClients.IsValidSource(dialog.FolderName))

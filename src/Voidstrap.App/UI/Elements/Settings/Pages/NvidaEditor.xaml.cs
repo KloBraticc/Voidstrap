@@ -305,8 +305,8 @@ public partial class NvidiaFFlagEditorPage : UiPage
         if (TotalFlagsTextBlock == null || SelectedFlagsTextBlock == null || DataGridRef == null)
             return;
 
-        TotalFlagsTextBlock.Text = "Flags added: " + Entries.Count.ToString(CultureInfo.InvariantCulture);
-        SelectedFlagsTextBlock.Text = "Selected: " + DataGridRef.SelectedItems.Count.ToString(CultureInfo.InvariantCulture);
+        TotalFlagsTextBlock.Text = string.Format(Strings.Ui_FlagsAdded, Entries.Count);
+        SelectedFlagsTextBlock.Text = string.Format(Strings.Ui_SelectedCount, DataGridRef.SelectedItems.Count);
     }
 
     private void UpdateEmptyState()
@@ -399,7 +399,7 @@ public partial class NvidiaFFlagEditorPage : UiPage
     {
         if (Entries.Count == 0)
         {
-            ShowInfoMessage("There are no flags to delete.");
+            ShowInfoMessage(Strings.Ui_NoFlagsToDelete);
             return;
         }
 
@@ -416,13 +416,13 @@ public partial class NvidiaFFlagEditorPage : UiPage
     {
         if (Entries.Count == 0)
         {
-            ShowInfoMessage("There are no NVIDIA settings to export.");
+            ShowInfoMessage(Strings.Ui_NoNvidiaSettingsToExport);
             return;
         }
 
         Microsoft.Win32.SaveFileDialog dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export NVIDIA Profile",
+            Title = Strings.Ui_ExportNvidiaProfile,
             Filter = "NVIDIA Profile (*.nip)|*.nip",
             FileName = "Voidstrap.nip",
         };
@@ -433,7 +433,7 @@ public partial class NvidiaFFlagEditorPage : UiPage
         try
         {
             NvidiaProfileManager.SaveToNip(dialog.FileName, Entries.ToList());
-            ShowInfoMessage("NVIDIA profile exported successfully.");
+            ShowInfoMessage(Strings.Ui_NvidiaProfileExported);
         }
         catch (Exception ex)
         {
@@ -445,7 +445,7 @@ public partial class NvidiaFFlagEditorPage : UiPage
     {
         if (Entries.Count == 0)
         {
-            ShowInfoMessage("There are no flags to copy.");
+            ShowInfoMessage(Strings.Ui_NoFlagsToCopy);
             return;
         }
 
@@ -481,11 +481,11 @@ public partial class NvidiaFFlagEditorPage : UiPage
             }
 
             if (Voidstrap.Utility.ClipboardService.SetText(payload))
-                ShowInfoMessage("Copied " + Entries.Count.ToString(CultureInfo.InvariantCulture) + " flags to the clipboard as " + format + ".");
+                ShowInfoMessage(string.Format(Strings.Ui_CopiedNvidia, Entries.Count, format));
         }
         catch (Exception ex)
         {
-            Frontend.ShowMessageBox("Could not access the clipboard: " + ex.Message, MessageBoxImage.Hand);
+            Frontend.ShowMessageBox(string.Format(Strings.Ui_ClipboardUnavailable, ex.Message), MessageBoxImage.Hand);
         }
     }
 
@@ -589,7 +589,7 @@ public partial class NvidiaFFlagEditorPage : UiPage
         bool driverAvailable = NvidiaProfileInspector.IsAvailable;
         if (Entries.Count == 0 && !driverAvailable)
         {
-            ShowInfoMessage("There are no NVIDIA flags to reset.");
+            ShowInfoMessage(Strings.Ui_NoNvidiaFlagsToReset);
             return;
         }
 

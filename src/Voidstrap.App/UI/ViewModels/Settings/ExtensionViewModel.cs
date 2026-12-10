@@ -564,7 +564,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         {
             try
             {
-                var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a Rojo project folder" };
+                var dialog = new Microsoft.Win32.OpenFolderDialog { Title = Strings.Ui_ChooseRojoFolder };
                 if (!string.IsNullOrWhiteSpace(RojoProjectPath) && Directory.Exists(RojoProjectPath))
                     dialog.InitialDirectory = RojoProjectPath;
                 if (dialog.ShowDialog() == true)

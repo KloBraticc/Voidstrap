@@ -8036,6 +8036,15 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>කුකියක් ආනයනය කරන්න</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>ඔබ නතර කළ තැන සිට දිගටම කරගෙන යන්න</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>මෙම ගිණුමට මෑත ක්‍රීඩාවක් නැත</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>අවසන් වරට ක්‍රීඩා කළේ {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>ගිණුම් සොයන්න</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade සබල කරන්නද?</value>
     <value>RiShade නිල ReShade, Roblox මත උඩැතිරියක් ලෙස ධාවනය කරයි. එය කිසිවිටෙක Roblox සේවාලාභියට කිසිවක් ඇතුළු නොකරයි.
 
 RiShade සබල කරන්නද?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>නැවත ආරම්භ වෙමින්</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>නැවත ආරම්භ කිරීම අසාර්ථක විය</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>පැති තීරු රූපය තෝරන්න</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>ස්ථාපනය කර නැත</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox අනුවාද දෝෂය: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub වෙතින් නිකුතු පූරණය වෙමින්</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>ෆ්ලැග් එකතු කරන ලදි: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>තෝරාගත්: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>මෙම පිටපත ආපසු හැරවිය නොහැක.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>මැකීමට ෆ්ලැග් නැත.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>පිටපත් කිරීමට ෆ්ලැග් නැත.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>අපනයනය කිරීමට ෆ්ලැග් නැත.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>ෆ්ලැග් {0} ක් Base64 ලෙස පසුරු පුවරුවට පිටපත් කරන ලදි.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>ෆ්ලැග් {0} ක් කාණ්ඩගත JSON ලෙස පසුරු පුවරුවට පිටපත් කරන ලදි.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>ෆ්ලැග් {0} ක් JSON ලෙස පසුරු පුවරුවට පිටපත් කරන ලදි.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON හෝ TXT ගොනුව සුරකින්න</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>අපනයනය කිරීමට NVIDIA සැකසුම් නැත.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA පැතිකඩ අපනයනය කරන්න</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA පැතිකඩ සාර්ථකව අපනයනය කරන ලදි.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>නැවත සැකසීමට NVIDIA ෆ්ලැග් නැත.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>ෆ්ලැග් {0} ක් {1} ලෙස පසුරු පුවරුවට පිටපත් කරන ලදි.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>පසුරු පුවරුවට ප්‍රවේශ විය නොහැක: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>එම ගොනුව පෙරදසුනට වඩා විශාලය.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>පෙරදසුන පූරණය කළ නොහැක.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>යෙදුම් නිරූපකයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>පසුබිම් ගොනුව තෝරන්න</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>ආරම්භක ශබ්දයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>පසුබිම් රූපයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap සඳහා නව ස්ථාපන ස්ථානයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} වෙතින් මොඩ් පූරණය වෙමින්</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>නාමාවලියට ප්‍රවේශ විය නොහැක. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>ආරක්ෂක පරීක්ෂාවන් සමත් නොවූ නිසා එම මොඩ් සඟවා ඇත.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>එම මොඩ් විවෘත කළ නොහැක. සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>කර්සර කට්ටලයක් ආදානය කරන්න</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>කර්සර කට්ටලය අපනයනය කරන්න</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>සත්‍යාපනය වෙමින්</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>සත්‍යාපනය වෙමින් {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>යාවත්කාලීනයක් ඇත</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>නවතමයි</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary ක්‍රියා කරන්නේ x86_64 Linux තුළ පමණි</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux තුළ Roblox Studio ධාවනය කරයි</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>සූදානම් වෙමින්</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>බාගත වෙමින් {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>ඉවත් කරමින්</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ස්ථාපනය කරන ස්ථානය තෝරන්න</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>ගෙන යමින්</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>ඔබේ VoidstrapClient ෆෝල්ඩරය සොයන්න</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo ව්‍යාපෘති ෆෝල්ඩරයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>ජල සජීවීකරණ රූප තෝරන්න</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ආරම්භ වෙමින්</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>අභිරුචි මරණ ශබ්දයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>මුල් පිටු පසුබිම තෝරන්න</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} සඳහා ප්‍රතිස්ථාපනයක් තෝරන්න</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} අපනයනය කරන්න</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>නොදන්නා</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>නිවේදන සංග්‍රහයට ප්‍රවේශ විය නොහැක.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>ඔබේ Mods ෆෝල්ඩරයේ {0} සාර්ථකව ප්‍රතිස්ථාපනය කරන ලදි!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ගොනුව ප්‍රතිස්ථාපනය කිරීම අසාර්ථක විය: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} වෙත අපනයනය කරන ලදි</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} සෙල්ලම් කිරීමට සූදානම්</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>යාවත්කාලීන කරන්න</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>සංඛ්‍යාලේඛන</value>

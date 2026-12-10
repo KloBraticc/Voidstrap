@@ -8036,6 +8036,15 @@ Dit laai {0} MB af. As jy weier, word die ingeboude skatting gebruik. Jy kan dit
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Voer 'n koekie in</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Gaan voort waar jy opgehou het</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Geen onlangse speletjie vir hierdie rekening nie</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Laas gespeel {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Soek rekeninge</value>
   </data>
@@ -11248,6 +11257,189 @@ Aktiveer RiShade?</value>
     <value>RiShade voer die amptelike ReShade as 'n oorleg bo-op Roblox uit. Dit spuit nooit iets in die Roblox-kliënt in nie.
 
 Aktiveer RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Herbegin</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Herbegin het misluk</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Kies sybalkbeeld</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Nie geïnstalleer nie</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox weergawe fout: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Laai vrystellings van GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Vlae bygevoeg: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Gekies: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Hierdie inskrywing kan nie teruggedraai word nie.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Daar is geen vlae om te verwyder nie.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Daar is geen vlae om te kopieer nie.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Daar is geen vlae om uit te voer nie.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} vlae is as Base64 na die knipbord gekopieer.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} vlae is as gegroepeerde JSON na die knipbord gekopieer.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} vlae is as JSON na die knipbord gekopieer.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Stoor JSON of TXT lêer</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Daar is geen NVIDIA instellings om uit te voer nie.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Voer NVIDIA profiel uit</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profiel is suksesvol uitgevoer.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Daar is geen NVIDIA vlae om terug te stel nie.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} vlae is as {1} na die knipbord gekopieer.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Kon nie die knipbord bereik nie: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Daardie lêer is te groot om te voorskou.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Kon nie die voorskou laai nie.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Kies n app ikoon</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Kies agtergrondlêer</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Kies n beginklank</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Kies n agtergrondbeeld</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Kies n nuwe Voidstrap installasieligging</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Laai mods van {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Die katalogus kon nie bereik word nie. Kyk jou verbinding en probeer weer.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Daardie mod is verberg omdat dit nie die veiligheidskontroles geslaag het nie.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Daardie mod kon nie oopgemaak word nie. Kyk jou verbinding en probeer weer.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Voer n wyserstel in</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Voer wyserstel uit</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Verifieer</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Verifieer {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Opdatering beskikbaar</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Op datum</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary werk net op x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Hardloop Roblox Studio op Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Berei voor</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Laai {0}% af</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Verwyder</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Kies waar om {0} te installeer</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Skuif</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Soek jou VoidstrapClient gids</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Kies n Rojo projekgids</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Kies wateranimasiebeelde</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Begin Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Kies n pasgemaakte doodklank</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Kies tuisblad agtergrond</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Kies vervanging vir {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Voer {0} uit</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Onbekend</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Die aankondigingsvoer kon nie bereik word nie.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} is suksesvol in jou Mods gids vervang!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Kon nie die lêer vervang nie: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Uitgevoer na {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} is gereed om te speel</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Opdateer</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistiek</value>

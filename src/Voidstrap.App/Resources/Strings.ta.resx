@@ -8036,6 +8036,15 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>குக்கீயை இறக்குமதி செய்</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>நீங்கள் நிறுத்திய இடத்திலிருந்து தொடரவும்</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>இந்தக் கணக்கிற்கு சமீபத்திய விளையாட்டு இல்லை</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>கடைசியாக விளையாடியது {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>கணக்குகளைத் தேடுங்கள்</value>
   </data>
@@ -11248,6 +11257,189 @@ RiShade-ஐ இயக்கவா?</value>
     <value>RiShade அதிகாரப்பூர்வ ReShade-ஐ Roblox-இன் மேல் மேலடுக்காக இயக்குகிறது. இது Roblox கிளையண்டில் எதையும் செலுத்துவதில்லை.
 
 RiShade-ஐ இயக்கவா?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>மறுதொடக்கம் செய்கிறது</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>மறுதொடக்கம் தோல்வியடைந்தது</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>பக்கப்பட்டை படத்தைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>நிறுவப்படவில்லை</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox பதிப்பு பிழை: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub இலிருந்து வெளியீடுகளை ஏற்றுகிறது</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>சேர்க்கப்பட்ட கொடிகள்: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>தேர்ந்தெடுக்கப்பட்டவை: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>இந்தப் பதிவை மீளமைக்க முடியாது.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>நீக்க கொடிகள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>நகலெடுக்க கொடிகள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ஏற்றுமதி செய்ய கொடிகள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} கொடிகள் Base64 ஆக பிடிப்புப் பலகைக்கு நகலெடுக்கப்பட்டன.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} கொடிகள் குழுவாக்கப்பட்ட JSON ஆக பிடிப்புப் பலகைக்கு நகலெடுக்கப்பட்டன.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} கொடிகள் JSON ஆக பிடிப்புப் பலகைக்கு நகலெடுக்கப்பட்டன.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON அல்லது TXT கோப்பைச் சேமிக்கவும்</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ஏற்றுமதி செய்ய NVIDIA அமைப்புகள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA சுயவிவரத்தை ஏற்றுமதி செய்</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA சுயவிவரம் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>மீட்டமைக்க NVIDIA கொடிகள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} கொடிகள் {1} ஆக பிடிப்புப் பலகைக்கு நகலெடுக்கப்பட்டன.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>பிடிப்புப் பலகையை அணுக முடியவில்லை: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>அந்தக் கோப்பு முன்னோட்டத்திற்கு மிகப் பெரியது.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>முன்னோட்டத்தை ஏற்ற முடியவில்லை.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>பயன்பாட்டு ஐகானைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>பின்னணிக் கோப்பைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>தொடக்க ஒலியைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>பின்னணிப் படத்தைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>புதிய Voidstrap நிறுவல் இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} இலிருந்து மோட்களை ஏற்றுகிறது</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>பட்டியலை அணுக முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>பாதுகாப்புச் சோதனைகளைக் கடக்காததால் அந்த மோட் மறைக்கப்பட்டது.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>அந்த மோடைத் திறக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>கர்சர் தொகுப்பை இறக்குமதி செய்</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>கர்சர் தொகுப்பை ஏற்றுமதி செய்</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>சரிபார்க்கிறது</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>சரிபார்க்கிறது {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>புதுப்பிப்பு உள்ளது</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>புதுப்பித்த நிலையில்</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary x86_64 Linux இல் மட்டுமே இயங்கும்</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux இல் Roblox Studio ஐ இயக்கும்</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>தயாராகிறது</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>பதிவிறக்குகிறது {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>நீக்குகிறது</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} ஐ எங்கு நிறுவுவது என்பதைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>நகர்த்துகிறது</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>உங்கள் VoidstrapClient கோப்பகத்தைக் கண்டறியவும்</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo திட்டக் கோப்பகத்தைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>நீர் அனிமேஷன் படங்களைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ஐத் தொடங்குகிறது</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>தனிப்பயன் இறப்பு ஒலியைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>முகப்புப் பின்னணியைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} க்கான மாற்றைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ஐ ஏற்றுமதி செய்</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>தெரியவில்லை</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>அறிவிப்பு ஊட்டத்தை அணுக முடியவில்லை.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>உங்கள் மோட்ஸ் கோப்பகத்தில் {0} வெற்றிகரமாக மாற்றப்பட்டது!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>கோப்பை மாற்ற முடியவில்லை: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} க்கு ஏற்றுமதி செய்யப்பட்டது</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} விளையாடத் தயார்</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>புதுப்பி</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>புள்ளிவிவரங்கள்</value>

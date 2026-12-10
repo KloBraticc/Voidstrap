@@ -274,7 +274,7 @@ public partial class ModsPage : UiPage
             FileInfo info = new FileInfo(file.FullPath);
             if (!info.Exists || info.Length <= 0 || info.Length > MaxPreviewFileBytes)
             {
-                ModPreviewPanel.ShowInfo("That file is too large to preview.");
+                ModPreviewPanel.ShowInfo(Strings.Ui_FileTooLargePreview);
                 return;
             }
             CancellationTokenSource current = new CancellationTokenSource();
@@ -292,7 +292,7 @@ public partial class ModsPage : UiPage
         catch (OperationCanceledException) { }
         catch
         {
-            ModPreviewPanel.ShowInfo("Couldn't load preview.");
+            ModPreviewPanel.ShowInfo(Strings.Ui_CouldNotLoadPreview);
         }
     }
 

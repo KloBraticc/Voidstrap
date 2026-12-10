@@ -8036,6 +8036,15 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Ngenisa ikhukhi</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Qhubeka lapho ugcine khona</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Awukho umdlalo wakamuva wale akhawunti</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Udlalwe okokugcina {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Sesha ama-akhawunti</value>
   </data>
@@ -11250,6 +11259,189 @@ Vula i-RiShade?</value>
     <value>I-RiShade isebenzisa i-ReShade esemthethweni njengongqimba phezu kwe-Roblox. Ayikaze ifake lutho kuklayenti le-Roblox.
 
 Vula i-RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Iyaqala kabusha</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Ukuqala kabusha kwehlulekile</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Khetha isithombe sohlangothi</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Akufakiwe</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Iphutha lenguqulo ye-Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ilayisha ukukhishwa kusuka ku-GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Amafulegi angeziwe: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Okukhethiwe: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Le ngeniso ayikwazi ukubuyiselwa.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Awekho amafulegi okususa.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Awekho amafulegi okukopisha.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Awekho amafulegi okukhipha.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Amafulegi angu-{0} akopishwe kubhodi lokunamathisela njenge-Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Amafulegi angu-{0} akopishwe njenge-JSON eqoqwe.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Amafulegi angu-{0} akopishwe njenge-JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Gcina ifayela le-JSON noma le-TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Azikho izilungiselelo ze-NVIDIA zokukhipha.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Khipha iphrofayili ye-NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Iphrofayili ye-NVIDIA ikhishwe ngempumelelo.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Awekho amafulegi e-NVIDIA okusetha kabusha.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Amafulegi angu-{0} akopishwe njenge-{1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ayikwazanga ukufinyelela ibhodi lokunamathisela: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Leli fayela likhulu kakhulu ukuba lingabukwa.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ayikwazanga ukulayisha umboniso.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Khetha isithonjana sohlelo</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Khetha ifayela lengemuva</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Khetha umsindo wokuqala</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Khetha isithombe sangemuva</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Khetha indawo entsha yokufaka i-Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ilayisha ama-mod kusuka {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Ikhathalogi ayifinyeleleki. Hlola uxhumano lwakho bese uzama futhi.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Leyo mod yafihlwa ngoba ayiphumelelanga izivivinyo zokuphepha.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Leyo mod ayikwazanga ukuvulwa. Hlola uxhumano lwakho bese uzama futhi.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Ngenisa isethi yekhursa</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Khipha isethi yekhursa</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Iyaqinisekisa</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Iyaqinisekisa {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Ukubuyekezwa kuyatholakala</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Isesikhathini samanje</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>I-Rosemary isebenza kuphela ku-Linux ye-x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Iqalisa i-Roblox Studio ku-Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Iyalungiselela</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Iyalanda {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Iyasusa</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Khetha lapho ofaka khona i-{0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Iyahambisa</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Thola ifolda yakho ye-VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Khetha ifolda yephrojekthi ye-Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Khetha izithombe zokunyakaza kwamanzi</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Iqala i-Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Khetha umsindo wokufa okhethekile</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Khetha ingemuva lekhasikhaya</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Khetha into ezothatha indawo ye-{0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Khipha i-{0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Akuwaziwa</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Izaziso azifinyeleleki.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>I-{0} ishintshwe ngempumelelo kufolda yakho yama-mod!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ayikwazanga ukushintsha ifayela: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Kukhishwe kuya ku-{0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>I-Roblox {0} isilungele ukudlalwa</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Buyekeza</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Izibalo</value>

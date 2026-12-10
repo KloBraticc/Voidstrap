@@ -8346,6 +8346,15 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Nhập cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Tiếp tục từ nơi bạn đã dừng</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Không có trò chơi gần đây cho tài khoản này</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Chơi lần cuối {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Tìm tài khoản</value>
   </data>
@@ -11558,6 +11567,189 @@ Bật RiShade?</value>
     <value>RiShade chạy ReShade chính thức dưới dạng lớp phủ bên trên Roblox. Nó không bao giờ chèn bất cứ thứ gì vào máy khách Roblox.
 
 Bật RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Đang khởi động lại</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Khởi động lại thất bại</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Chọn ảnh thanh bên</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Chưa cài đặt</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Lỗi phiên bản Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Đang tải các bản phát hành từ GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Cờ đã thêm: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Đã chọn: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Không thể hoàn tác mục này.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Không có cờ nào để xoá.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Không có cờ nào để sao chép.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Không có cờ nào để xuất.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Đã sao chép {0} cờ vào clipboard dưới dạng Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Đã sao chép {0} cờ vào clipboard dưới dạng JSON nhóm.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Đã sao chép {0} cờ vào clipboard dưới dạng JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Lưu tệp JSON hoặc TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Không có cài đặt NVIDIA nào để xuất.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Xuất hồ sơ NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Đã xuất hồ sơ NVIDIA thành công.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Không có cờ NVIDIA nào để đặt lại.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Đã sao chép {0} cờ vào clipboard dưới dạng {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Không truy cập được clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Tệp này quá lớn để xem trước.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Không tải được bản xem trước.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Chọn biểu tượng ứng dụng</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Chọn tệp nền</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Chọn âm thanh khởi động</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Chọn ảnh nền</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Chọn vị trí cài đặt Voidstrap mới</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Đang tải mod từ {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Không kết nối được danh mục. Kiểm tra kết nối và thử lại.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Mod đó đã bị ẩn vì không vượt qua kiểm tra an toàn.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Không mở được mod đó. Kiểm tra kết nối và thử lại.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Nhập bộ con trỏ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Xuất bộ con trỏ</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Đang xác minh</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Đang xác minh {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Có bản cập nhật</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Đã cập nhật</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary chỉ chạy trên Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Chạy Roblox Studio trên Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Đang chuẩn bị</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Đang tải xuống {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Đang gỡ bỏ</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Chọn nơi cài đặt {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Đang di chuyển</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Tìm thư mục VoidstrapClient của bạn</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Chọn thư mục dự án Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Chọn ảnh động nước</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Đang khởi động Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Chọn âm thanh chết tuỳ chỉnh</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Chọn nền trang chủ</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Chọn tệp thay thế cho {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Xuất {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Không rõ</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Không kết nối được nguồn thông báo.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Đã thay thế {0} trong thư mục Mods của bạn!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Không thay thế được tệp: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Đã xuất tới {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} sẵn sàng chơi</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Cập nhật</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Thống kê</value>

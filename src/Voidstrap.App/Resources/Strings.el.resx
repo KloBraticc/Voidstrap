@@ -8036,6 +8036,15 @@
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Εισαγάγετε ένα cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Συνέχισε από εκεί που σταμάτησες</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Κανένα πρόσφατο παιχνίδι για αυτόν τον λογαριασμό</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Τελευταία φορά παίχτηκε {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Αναζήτηση λογαριασμών</value>
   </data>
@@ -11248,6 +11257,189 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Το RiShade εκτελεί το επίσημο ReShade ως επικάλυψη πάνω από το Roblox. Δεν εισάγει ποτέ τίποτα στο πρόγραμμα-πελάτη του Roblox.
 
 Ενεργοποίηση RiShade;</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Γίνεται επανεκκίνηση</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Η επανεκκίνηση απέτυχε</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Επιλέξτε εικόνα πλαϊνής γραμμής</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Δεν είναι εγκατεστημένο</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Σφάλμα έκδοσης Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Φόρτωση εκδόσεων από το GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Προστέθηκαν σημαίες: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Επιλεγμένα: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Αυτή η καταχώριση δεν μπορεί να αναιρεθεί.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Δεν υπάρχουν σημαίες για διαγραφή.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Δεν υπάρχουν σημαίες για αντιγραφή.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Δεν υπάρχουν σημαίες για εξαγωγή.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Αντιγράφηκαν {0} σημαίες στο πρόχειρο ως Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Αντιγράφηκαν {0} σημαίες στο πρόχειρο ως ομαδοποιημένο JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Αντιγράφηκαν {0} σημαίες στο πρόχειρο ως JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Αποθήκευση αρχείου JSON ή TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Δεν υπάρχουν ρυθμίσεις NVIDIA για εξαγωγή.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Εξαγωγή προφίλ NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Το προφίλ NVIDIA εξήχθη με επιτυχία.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Δεν υπάρχουν σημαίες NVIDIA για επαναφορά.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Αντιγράφηκαν {0} σημαίες στο πρόχειρο ως {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η πρόσβαση στο πρόχειρο: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Το αρχείο είναι πολύ μεγάλο για προεπισκόπηση.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση της προεπισκόπησης.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Επιλέξτε εικονίδιο εφαρμογής</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Επιλέξτε αρχείο φόντου</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Επιλέξτε ήχο εκκίνησης</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Επιλέξτε εικόνα φόντου</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Επιλέξτε νέα θέση εγκατάστασης του Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Φόρτωση mods από {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Ο κατάλογος δεν είναι προσβάσιμος. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Αυτό το mod κρύφτηκε επειδή δεν πέρασε τους ελέγχους ασφαλείας.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα αυτού του mod. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Εισαγωγή σετ δείκτη</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Εξαγωγή σετ δείκτη</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Γίνεται επαλήθευση</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Γίνεται επαλήθευση {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Διαθέσιμη ενημέρωση</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ενημερωμένο</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Το Rosemary τρέχει μόνο σε x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Εκτελεί το Roblox Studio σε Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Γίνεται προετοιμασία</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Γίνεται λήψη {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Γίνεται αφαίρεση</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Επιλέξτε πού θα εγκατασταθεί το {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Γίνεται μετακίνηση</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Εντοπίστε τον φάκελο VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Επιλέξτε φάκελο έργου Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Επιλέξτε εικόνες κίνησης νερού</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Γίνεται εκκίνηση του Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Επιλέξτε προσαρμοσμένο ήχο θανάτου</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Επιλέξτε φόντο αρχικής σελίδας</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Επιλέξτε αντικατάσταση για {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Εξαγωγή {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Άγνωστο</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Η ροή ανακοινώσεων δεν είναι προσβάσιμη.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Το {0} αντικαταστάθηκε στον φάκελο Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Αποτυχία αντικατάστασης αρχείου: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Εξήχθη στο {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Το Roblox {0} είναι έτοιμο για παιχνίδι</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Ενημέρωση</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Στατιστικά</value>

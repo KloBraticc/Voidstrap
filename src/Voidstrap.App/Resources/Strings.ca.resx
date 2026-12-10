@@ -8036,6 +8036,15 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importa una galeta</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Continua on ho vas deixar</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Aquest compte no té cap joc recent</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Última partida {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Cerca comptes</value>
   </data>
@@ -11248,6 +11257,189 @@ Vols activar RiShade?</value>
     <value>RiShade executa el ReShade oficial com a superposició damunt de Roblox. Mai no injecta res al client de Roblox.
 
 Vols activar RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>S'està reiniciant</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>No s'ha pogut reiniciar</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Trieu una imatge de la barra lateral</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>No instal·lat</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Error de versió de Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>S'estan carregant les versions de GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Indicadors afegits: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Seleccionats: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Aquesta entrada no es pot revertir.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>No hi ha indicadors per suprimir.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>No hi ha indicadors per copiar.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>No hi ha indicadors per exportar.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>S'han copiat {0} indicadors al porta-retalls com a Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>S'han copiat {0} indicadors al porta-retalls com a JSON agrupat.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>S'han copiat {0} indicadors al porta-retalls com a JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Desa un fitxer JSON o TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>No hi ha configuració de NVIDIA per exportar.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Exporta el perfil de NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>El perfil de NVIDIA s'ha exportat correctament.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>No hi ha indicadors de NVIDIA per restablir.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>S'han copiat {0} indicadors al porta-retalls com a {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>No s'ha pogut accedir al porta-retalls: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Aquest fitxer és massa gran per previsualitzar-lo.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>No s'ha pogut carregar la previsualització.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Trieu una icona de l'aplicació</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Trieu un fitxer de fons</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Trieu un so d'inici</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Trieu una imatge de fons</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Trieu una ubicació nova per instal·lar Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>S'estan carregant mods de {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>No s'ha pogut arribar al catàleg. Comproveu la connexió i torneu-ho a provar.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Aquest mod s'ha ocultat perquè no ha superat les comprovacions de seguretat.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>No s'ha pogut obrir aquest mod. Comproveu la connexió i torneu-ho a provar.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importa un conjunt de cursor</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Exporta el conjunt de cursor</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>S'està verificant</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>S'està verificant {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Actualització disponible</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Actualitzat</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary només funciona a Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Executa Roblox Studio a Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>S'està preparant</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>S'està baixant {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>S'està eliminant</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Trieu on instal·lar {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>S'està movent</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Localitzeu la carpeta VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Trieu una carpeta de projecte Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Trieu imatges d'animació d'aigua</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>S'està iniciant Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Trieu un so de mort personalitzat</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Trieu el fons de la pàgina d'inici</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Trieu un substitut per a {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Exporta {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Desconegut</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>No s'ha pogut arribar al canal d'anuncis.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>S'ha substituït {0} correctament a la carpeta Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>No s'ha pogut substituir el fitxer: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exportat a {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} està llest per jugar</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Actualitza</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Estadístiques</value>

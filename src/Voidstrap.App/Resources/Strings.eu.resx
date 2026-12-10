@@ -8036,6 +8036,15 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Inportatu cookie bat</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Utzi zenuen lekutik jarraitu</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Ez dago joko berririk kontu honetan</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Azken jokaldia {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Bilatu kontuak</value>
   </data>
@@ -11248,6 +11257,189 @@ RiShade gaitu?</value>
     <value>RiShade-k ReShade ofiziala exekutatzen du Roblox-en gaineko geruza gisa. Ez du inoiz ezer txertatzen Roblox bezeroan.
 
 RiShade gaitu?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Berrabiarazten</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Berrabiarazteak huts egin du</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Aukeratu alboko barrako irudia</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ez dago instalatuta</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox bertsioaren errorea: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHubeko argitalpenak kargatzen</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Gehitutako banderak: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Hautatuta: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Sarrera hau ezin da desegin.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Ez dago ezabatzeko banderarik.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Ez dago kopiatzeko banderarik.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Ez dago esportatzeko banderarik.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} bandera arbelera kopiatu dira Base64 gisa.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} bandera arbelera kopiatu dira JSON taldekatu gisa.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} bandera arbelera kopiatu dira JSON gisa.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Gorde JSON edo TXT fitxategia</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Ez dago esportatzeko NVIDIA ezarpenik.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Esportatu NVIDIA profila</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profila ondo esportatu da.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Ez dago berrezartzeko NVIDIA banderarik.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} bandera arbelera kopiatu dira {1} gisa.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ezin izan da arbelera sartu: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Fitxategi hori handiegia da aurrebistarako.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ezin izan da aurrebista kargatu.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Aukeratu aplikazioaren ikonoa</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Aukeratu atzeko planoko fitxategia</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Aukeratu abio soinua</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Aukeratu atzeko planoko irudia</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Aukeratu Voidstrap instalatzeko kokapen berria</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Modak {0} helbidetik kargatzen</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Ezin izan da katalogora iritsi. Begiratu konexioa eta saiatu berriro.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Mod hori ezkutatu egin da segurtasun egiaztapenak gainditu ez dituelako.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Ezin izan da mod hori ireki. Begiratu konexioa eta saiatu berriro.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Inportatu kurtsore multzo bat</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Esportatu kurtsore multzoa</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Egiaztatzen</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Egiaztatzen {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Eguneratzea eskuragarri</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Eguneratuta</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary x86_64 Linuxen soilik ibiltzen da</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Roblox Studio Linuxen exekutatzen du</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Prestatzen</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>{0}% deskargatzen</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Kentzen</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Aukeratu {0} non instalatu</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Mugitzen</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Aurkitu zure VoidstrapClient karpeta</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Aukeratu Rojo proiektuaren karpeta</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Aukeratu ur animazioko irudiak</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap abiarazten</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Aukeratu heriotza soinu pertsonalizatua</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Aukeratu hasierako orriaren atzeko planoa</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Aukeratu {0} ordezkatzea</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Esportatu {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Ezezaguna</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Ezin izan da iragarkien jariora iritsi.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} ondo ordezkatu da zure Mods karpetan!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ezin izan da fitxategia ordezkatu: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} helbidera esportatuta</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} jolasteko prest dago</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Eguneratu</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Estatistikak</value>

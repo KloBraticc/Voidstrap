@@ -8036,6 +8036,15 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Ներմուծեք թխուկ</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Շարունակել այնտեղից, որտեղ կանգ եք առել</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Այս հաշվի համար վերջերս խաղ չկա</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Վերջին անգամ խաղացված {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Որոնել հաշիվներ</value>
   </data>
@@ -11249,6 +11258,189 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>RiShade-ը գործարկում է պաշտոնական ReShade-ը որպես ծածկույթ Roblox-ի վրա։ Այն երբեք ոչինչ չի ներարկում Roblox-ի հաճախորդում։
 
 Միացնե՞լ RiShade-ը։</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Վերագործարկվում է</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Վերագործարկումը ձախողվեց</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Ընտրեք կողային վահանակի պատկեր</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Տեղադրված չէ</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox տարբերակի սխալ՝ {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Թողարկումների բեռնում GitHub-ից</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Ավելացված դրոշներ՝ {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Ընտրված՝ {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Այս գրառումը հնարավոր չէ վերադարձնել։</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Ջնջելու դրոշներ չկան։</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Պատճենելու դրոշներ չկան։</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Արտահանելու դրոշներ չկան։</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} դրոշ պատճենվեց սեղմատախտակին որպես Base64։</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} դրոշ պատճենվեց սեղմատախտակին որպես խմբավորված JSON։</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} դրոշ պատճենվեց սեղմատախտակին որպես JSON։</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Պահել JSON կամ TXT ֆայլ</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Արտահանելու NVIDIA կարգավորումներ չկան։</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Արտահանել NVIDIA պրոֆիլ</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA պրոֆիլը հաջողությամբ արտահանվեց։</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Վերականգնելու NVIDIA դրոշներ չկան։</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} դրոշ պատճենվեց սեղմատախտակին որպես {1}։</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Սեղմատախտակին հասանելիություն չկա՝ {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Այս ֆայլը չափազանց մեծ է նախադիտման համար։</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Չհաջողվեց բեռնել նախադիտումը։</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Ընտրեք հավելվածի պատկերակ</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Ընտրեք ֆոնային ֆայլ</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Ընտրեք մեկնարկային ձայն</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Ընտրեք ֆոնային պատկեր</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Ընտրեք Voidstrap-ի տեղադրման նոր վայր</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Մոդերի բեռնում {0}-ից</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Կատալոգին հասանելիություն չկա։ Ստուգեք կապը և կրկին փորձեք։</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Այդ մոդը թաքցվեց, քանի որ չանցավ անվտանգության ստուգումները։</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Այդ մոդը չհաջողվեց բացել։ Ստուգեք կապը և կրկին փորձեք։</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Ներմուծել կուրսորների հավաքածու</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Արտահանել կուրսորների հավաքածու</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ստուգվում է</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ստուգվում է {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Թարմացումը հասանելի է</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Արդիացված է</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary-ն աշխատում է միայն Linux x86_64 համակարգում</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Աշխատացնում է Roblox Studio Linux համակարգում</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Պատրաստվում է</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ներբեռնվում է {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Հեռացվում է</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Ընտրեք, թե որտեղ տեղադրել {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Տեղափոխվում է</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Գտեք ձեր VoidstrapClient թղթապանակը</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Ընտրեք Rojo նախագծի թղթապանակ</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Ընտրեք ջրի անիմացիայի պատկերներ</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap-ը մեկնարկվում է</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Ընտրեք հատուկ մահվան ձայն</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Ընտրեք գլխավոր էջի ֆոնը</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Ընտրեք փոխարինող {0}-ի համար</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Արտահանել {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Անհայտ</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Հայտարարությունների հոսքին հասանելիություն չկա։</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0}-ը հաջողությամբ փոխարինվեց ձեր Mods թղթապանակում։</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ֆայլի փոխարինումը ձախողվեց՝ {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Արտահանվեց {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0}-ը պատրաստ է խաղալու</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Թարմացնել</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Վիճակագրություն</value>

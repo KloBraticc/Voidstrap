@@ -8036,6 +8036,15 @@ roralňyşlyk: {0}</value>
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Gutapjyk import ediň</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Duranyňyzdan dowam ediň</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Bu hasap üçin soňky oýun ýok</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Iň soňky oýnalan {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Hasaplary gözläň</value>
   </data>
@@ -11248,6 +11257,189 @@ RiShade açylsynmy?</value>
     <value>RiShade resmi ReShade-i Roblox-yň üstünde örtük hökmünde işledýär. Ol Roblox müşderisine hiç haçan hiç zat goşmaýar.
 
 RiShade açylsynmy?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Täzeden açylýar</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Täzeden açmak başartmady</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Gapdal paneliň suratyny saýlaň</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Gurnalyp goýulmady</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox wersiýa ýalňyşlygy: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub-dan çykyşlary ýüklenýär</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Goşulan flaglar: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Saýlanan: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Bu ýazgyny yza gaýtaryp bolmaýar.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Pozmaly flag ýok.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Göçürmeli flag ýok.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Eksport etmeli flag ýok.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} flag Base64 görnüşinde bufera göçürildi.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} flag toparlanan JSON görnüşinde bufera göçürildi.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} flag JSON görnüşinde bufera göçürildi.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON ýa-da TXT faýlyny saklaň</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Eksport etmeli NVIDIA sazlamasy ýok.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA profilini eksport et</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profili üstünlikli eksport edildi.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Täzeden düzmeli NVIDIA flagy ýok.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} flag {1} görnüşinde bufera göçürildi.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Bufera girip bolmady: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Bu faýl deslapky görnüş üçin örän uly.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Deslapky görnüşi ýükläp bolmady.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Programmanyň nyşanyny saýlaň</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Fon faýlyny saýlaň</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Başlangyç sesini saýlaň</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Fon suratyny saýlaň</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap üçin täze gurnalýan ýeri saýlaň</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} ýerinden modlary ýüklenýär</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Kataloga girip bolmady. Birikmäňizi barlap, gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Bu mod howpsuzlyk barlaglaryndan geçmänsoň gizlendi.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Bu mody açyp bolmady. Birikmäňizi barlap, gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Kursor toplumyny import et</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Kursor toplumyny eksport et</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Barlanýar</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Barlanýar {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Täzelenme bar</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Iň täze ýagdaýda</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary diňe x86_64 Linux-da işleýär</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux-da Roblox Studio işledýär</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Taýýarlanýar</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ýüklenýär {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Aýyrylýar</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} nirä gurmalydygyny saýlaň</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Geçirilýär</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient papkanyzy tapyň</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo taslama papkasyny saýlaň</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Suw animasiýa suratlaryny saýlaň</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap açylýar</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Ýörite ölüm sesini saýlaň</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Baş sahypanyň fonyny saýlaň</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} üçin çalşygy saýlaň</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} eksport et</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Näbelli</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Bildirişleriň akymyna girip bolmady.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} modlar papkaňyzda üstünlikli çalşyldy!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Faýly çalşyp bolmady: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} ýerine eksport edildi</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} oýnamaga taýýar</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Täzele</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

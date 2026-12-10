@@ -8036,6 +8036,15 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>کوکی درآمد کریں۔</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>جہاں آپ نے چھوڑا وہیں سے جاری رکھیں</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>اس اکاؤنٹ کے لیے کوئی حالیہ گیم نہیں</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>آخری بار کھیلا گیا {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>اکاؤنٹس تلاش کریں۔</value>
   </data>
@@ -11248,6 +11257,189 @@ RiShade فعال کریں؟</value>
     <value>RiShade آفیشل ReShade کو Roblox کے اوپر اوورلے کے طور پر چلاتا ہے۔ یہ Roblox کلائنٹ میں کبھی کچھ داخل نہیں کرتا۔
 
 RiShade فعال کریں؟</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>دوبارہ شروع ہو رہا ہے</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>دوبارہ شروع کرنا ناکام ہوا</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>سائیڈبار تصویر منتخب کریں</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>انسٹال نہیں ہے</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox ورژن خرابی: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub سے ریلیزیں لوڈ ہو رہی ہیں</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>شامل کردہ فلیگز: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>منتخب: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>اس اندراج کو واپس نہیں کیا جا سکتا۔</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>حذف کرنے کے لیے کوئی فلیگ نہیں ہے۔</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>کاپی کرنے کے لیے کوئی فلیگ نہیں ہے۔</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ایکسپورٹ کرنے کے لیے کوئی فلیگ نہیں ہے۔</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} فلیگز Base64 کے طور پر کلپ بورڈ پر کاپی ہو گئے۔</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} فلیگز گروپ شدہ JSON کے طور پر کلپ بورڈ پر کاپی ہو گئے۔</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} فلیگز JSON کے طور پر کلپ بورڈ پر کاپی ہو گئے۔</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON یا TXT فائل محفوظ کریں</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ایکسپورٹ کرنے کے لیے کوئی NVIDIA سیٹنگ نہیں ہے۔</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA پروفائل ایکسپورٹ کریں</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA پروفائل کامیابی سے ایکسپورٹ ہو گئی۔</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>ری سیٹ کرنے کے لیے کوئی NVIDIA فلیگ نہیں ہے۔</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} فلیگز {1} کے طور پر کلپ بورڈ پر کاپی ہو گئے۔</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>کلپ بورڈ تک رسائی نہیں ہو سکی: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>یہ فائل پیش نظارہ کے لیے بہت بڑی ہے۔</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>پیش نظارہ لوڈ نہیں ہو سکا۔</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>ایپ آئیکن منتخب کریں</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>پس منظر فائل منتخب کریں</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>اسٹارٹ اپ آواز منتخب کریں</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>پس منظر تصویر منتخب کریں</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap کی نئی انسٹال جگہ منتخب کریں</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} سے موڈز لوڈ ہو رہے ہیں</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>کیٹلاگ تک رسائی نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>وہ موڈ چھپا دیا گیا کیونکہ وہ حفاظتی جانچ پاس نہیں کر سکا۔</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>وہ موڈ کھولا نہیں جا سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>کرسر سیٹ درآمد کریں</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>کرسر سیٹ ایکسپورٹ کریں</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>تصدیق ہو رہی ہے</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>تصدیق ہو رہی ہے {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>اپ ڈیٹ دستیاب ہے</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>تازہ ترین</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary صرف x86_64 Linux پر چلتا ہے</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux پر Roblox Studio چلاتا ہے</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>تیاری ہو رہی ہے</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ڈاؤن لوڈ ہو رہا ہے {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>ہٹایا جا رہا ہے</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>منتخب کریں کہ {0} کہاں انسٹال کرنا ہے</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>منتقل ہو رہا ہے</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>اپنا VoidstrapClient فولڈر تلاش کریں</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo پروجیکٹ فولڈر منتخب کریں</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>پانی کی اینیمیشن تصاویر منتخب کریں</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap شروع ہو رہا ہے</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>اپنی مرضی کی موت کی آواز منتخب کریں</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ہوم پیج پس منظر منتخب کریں</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} کے لیے متبادل منتخب کریں</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ایکسپورٹ کریں</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>نامعلوم</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>اعلانات کا فیڈ حاصل نہیں ہو سکا۔</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} آپ کے Mods فولڈر میں کامیابی سے تبدیل ہو گیا!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>فائل تبدیل نہیں ہو سکی: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} میں ایکسپورٹ ہو گیا</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} کھیلنے کے لیے تیار ہے</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>اپ ڈیٹ کریں</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>اعداد و شمار</value>

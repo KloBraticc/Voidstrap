@@ -11,6 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Voidstrap.Resources;
 using Voidstrap.Utility;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
@@ -272,7 +273,7 @@ public partial class ExtensionPage : UiPage
             DetailReleases.ItemsSource = new List<ReleaseRow> { new ReleaseRow(asset.Name, "No version for this content", "") };
             return;
         }
-        DetailVersionsNote.Text = "Loading releases from GitHub";
+        DetailVersionsNote.Text = Strings.Ui_LoadingReleases;
         List<ReleaseRow> rows = new List<ReleaseRow>();
         bool loaded = false;
         try

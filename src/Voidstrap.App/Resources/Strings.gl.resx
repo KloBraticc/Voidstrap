@@ -8036,6 +8036,15 @@ Descarga {0} MB. Se rexeitas, utilízase a estimación integrada. Podes cambialo
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importar unha cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Continúa onde o deixaches</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Non hai ningún xogo recente para esta conta</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Xogado por última vez {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Busca contas</value>
   </data>
@@ -11249,6 +11258,189 @@ Activar RiShade?</value>
     <value>RiShade executa o ReShade oficial como superposición enriba de Roblox. Nunca inxecta nada no cliente de Roblox.
 
 Activar RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Reiniciando</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Erro ao reiniciar</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Escoller imaxe da barra lateral</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Non instalado</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Erro de versión de Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Cargando versións desde GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Opcións engadidas: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Seleccionado: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Esta entrada non se pode desfacer.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Non hai opcións para borrar.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Non hai opcións para copiar.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Non hai opcións para exportar.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Copiáronse {0} opcións ao portapapeis como Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Copiáronse {0} opcións ao portapapeis como JSON agrupado.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Copiáronse {0} opcións ao portapapeis como JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Gardar ficheiro JSON ou TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Non hai axustes de NVIDIA para exportar.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Exportar perfil de NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Perfil de NVIDIA exportado correctamente.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Non hai opcións de NVIDIA para restablecer.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Copiáronse {0} opcións ao portapapeis como {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Non se puido acceder ao portapapeis: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Este ficheiro é demasiado grande para a vista previa.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Non se puido cargar a vista previa.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Escoller unha icona da aplicación</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Seleccionar ficheiro de fondo</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Seleccionar un son de inicio</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Seleccionar unha imaxe de fondo</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Escoller un novo lugar de instalación de Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Cargando mods desde {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Non se puido acceder ao catálogo. Comproba a conexión e téntao de novo.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Ese mod ocultouse porque non pasou as comprobacións de seguridade.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Non se puido abrir ese mod. Comproba a conexión e téntao de novo.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importar un conxunto de cursores</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Exportar conxunto de cursores</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Verificando</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Verificando {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Actualización dispoñible</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary só se executa en Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Executa Roblox Studio en Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Preparando</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Descargando {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Eliminando</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Escoller onde instalar {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Movendo</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Localiza o teu cartafol VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Escoller un cartafol de proxecto Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Escoller imaxes de animación da auga</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Iniciando Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Seleccionar un son de morte personalizado</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Escoller o fondo da páxina de inicio</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Seleccionar un substituto para {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Exportar {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Descoñecido</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Non se puido acceder á fonte de anuncios.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} substituíuse correctamente no teu cartafol Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Non se puido substituír o ficheiro: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exportado a {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} está listo para xogar</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Actualizar</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Estatísticas</value>

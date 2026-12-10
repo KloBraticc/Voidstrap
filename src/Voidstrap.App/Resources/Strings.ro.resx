@@ -8346,6 +8346,15 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importă un cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Continuă de unde ai rămas</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Niciun joc recent pentru acest cont</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Jucat ultima dată {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Caută conturi</value>
   </data>
@@ -11559,6 +11568,189 @@ Activezi RiShade?</value>
     <value>RiShade rulează ReShade oficial ca suprapunere peste Roblox. Nu injectează niciodată nimic în clientul Roblox.
 
 Activezi RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Se repornește</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Repornirea a eșuat</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Alege imaginea barei laterale</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Neinstalat</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Eroare de versiune Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Se încarcă versiunile de pe GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flaguri adăugate: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Selectate: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Această intrare nu poate fi anulată.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Nu există flaguri de șters.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Nu există flaguri de copiat.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Nu există flaguri de exportat.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>S-au copiat {0} flaguri în clipboard ca Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>S-au copiat {0} flaguri în clipboard ca JSON grupat.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>S-au copiat {0} flaguri în clipboard ca JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Salvează fișier JSON sau TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Nu există setări NVIDIA de exportat.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Exportă profilul NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Profilul NVIDIA a fost exportat.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Nu există flaguri NVIDIA de resetat.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>S-au copiat {0} flaguri în clipboard ca {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Clipboardul nu este accesibil: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Fișierul este prea mare pentru previzualizare.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Previzualizarea nu a putut fi încărcată.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Alege o pictogramă pentru aplicație</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Selectează fișierul de fundal</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Selectează un sunet de pornire</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Selectează o imagine de fundal</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Alege o nouă locație de instalare pentru Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Se încarcă modurile din {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Catalogul nu a putut fi accesat. Verifică conexiunea și încearcă din nou.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Modul a fost ascuns deoarece nu a trecut verificările de siguranță.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Modul nu a putut fi deschis. Verifică conexiunea și încearcă din nou.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importă un set de cursoare</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Exportă setul de cursoare</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Se verifică</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Se verifică {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Actualizare disponibilă</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>La zi</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary rulează doar pe Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Rulează Roblox Studio pe Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Se pregătește</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Se descarcă {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Se elimină</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Alege unde să instalezi {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Se mută</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Găsește folderul VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Alege un folder de proiect Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Alege imaginile pentru animația apei</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Se pornește Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Selectează un sunet de moarte personalizat</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Alege fundalul paginii principale</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Selectează înlocuitor pentru {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Exportă {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Necunoscut</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Fluxul de anunțuri nu a putut fi accesat.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} a fost înlocuit în folderul Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Înlocuirea fișierului a eșuat: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Exportat în {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} este gata de joc</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Actualizează</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistici</value>

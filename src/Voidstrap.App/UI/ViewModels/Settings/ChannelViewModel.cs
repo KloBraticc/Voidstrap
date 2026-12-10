@@ -1600,7 +1600,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
 
     private void BrowseInstallLocation()
     {
-        OpenFolderDialog openFolderDialog = new OpenFolderDialog { Title = "Choose a new Voidstrap install location", Multiselect = false };
+        OpenFolderDialog openFolderDialog = new OpenFolderDialog { Title = Strings.Ui_ChooseInstallLocation, Multiselect = false };
         if (openFolderDialog.ShowDialog() == true && !string.IsNullOrWhiteSpace(openFolderDialog.FolderName))
         {
             InstallLocationText = MaskUserName(Path.Combine(openFolderDialog.FolderName, "Voidstrap"));

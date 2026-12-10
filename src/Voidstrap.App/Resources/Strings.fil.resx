@@ -8345,6 +8345,15 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Mag-import ng cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Magpatuloy kung saan ka tumigil</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Walang kamakailang laro para sa account na ito</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Huling nilaro {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Maghanap ng account</value>
   </data>
@@ -11557,6 +11566,189 @@ I-enable ang RiShade?</value>
     <value>Pinapatakbo ng RiShade ang opisyal na ReShade bilang overlay sa ibabaw ng Roblox. Hindi ito kailanman nag-iinject ng anuman sa Roblox client.
 
 I-enable ang RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Nire-restart</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Nabigo ang restart</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Pumili ng larawan ng sidebar</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Hindi naka-install</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Error sa bersyon ng Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Naglo-load ng mga release mula sa GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Mga flag na naidagdag: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Napili: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Hindi maibabalik ang entry na ito.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Walang flag na tatanggalin.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Walang flag na kokopyahin.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Walang flag na i-export.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} flag ang nakopya sa clipboard bilang Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} flag ang nakopya sa clipboard bilang naka-grupong JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} flag ang nakopya sa clipboard bilang JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>I-save ang JSON o TXT na file</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Walang setting ng NVIDIA na i-export.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>I-export ang profile ng NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Matagumpay na na-export ang profile ng NVIDIA.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Walang flag ng NVIDIA na i-reset.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} flag ang nakopya sa clipboard bilang {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Hindi ma-access ang clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Masyadong malaki ang file na ito para i-preview.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Hindi ma-load ang preview.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Pumili ng icon ng app</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Pumili ng background na file</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Pumili ng tunog sa pag-start</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Pumili ng background na larawan</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Pumili ng bagong lokasyon ng pag-install ng Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Naglo-load ng mga mod mula sa {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Hindi maabot ang catalog. Suriin ang koneksyon at subukang muli.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Naitago ang mod na iyon dahil hindi ito nakapasa sa mga pagsusuri sa kaligtasan.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Hindi mabuksan ang mod na iyon. Suriin ang koneksyon at subukang muli.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Mag-import ng cursor set</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>I-export ang cursor set</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Nagbe-verify</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Nagbe-verify {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>May available na update</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Napapanahon</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Gumagana lang ang Rosemary sa x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Nagpapatakbo ng Roblox Studio sa Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Naghahanda</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Nagda-download {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Tinatanggal</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Pumili kung saan i-install ang {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Inililipat</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Hanapin ang iyong VoidstrapClient folder</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Pumili ng folder ng Rojo project</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Pumili ng mga larawan ng animation ng tubig</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Sinisimulan ang Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Pumili ng custom na tunog ng pagkamatay</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Pumili ng background ng homepage</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Pumili ng kapalit para sa {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>I-export ang {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Hindi alam</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Hindi maabot ang feed ng mga anunsyo.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Matagumpay na napalitan ang {0} sa iyong Mods folder!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Nabigong palitan ang file: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Na-export sa {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Handa nang laruin ang Roblox {0}</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>I-update</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Istatistika</value>

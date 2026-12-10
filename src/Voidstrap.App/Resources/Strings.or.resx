@@ -8036,6 +8036,15 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>ଏକ କୁକି ଆମଦାନି କରନ୍ତୁ |</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>ଆପଣ ଯେଉଁଠାରେ ଛାଡିଛନ୍ତି ସେଠାରୁ ଜାରି ରଖନ୍ତୁ</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>ଏହି ଖାତା ପାଇଁ ନିକଟରେ କୌଣସି ଖେଳ ନାହିଁ</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>ଶେଷ ଖେଳିଥିଲେ {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>ଖାତା ଖୋଜ |</value>
   </data>
@@ -11249,6 +11258,189 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>RiShade ଅଫିସିଆଲ ReShade କୁ Roblox ଉପରେ ଓଭରଲେ ଭାବରେ ଚଲାଏ। ଏହା Roblox କ୍ଲାଏଣ୍ଟରେ କେବେ କିଛି ଇଞ୍ଜେକ୍ଟ କରେ ନାହିଁ।
 
 RiShade ସକ୍ଷମ କରିବେ?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>ପୁନଃ ଆରମ୍ଭ ହେଉଛି</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>ପୁନଃ ଆରମ୍ଭ ବିଫଳ ହେଲା</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>ସାଇଡବାର ଚିତ୍ର ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>ସ୍ଥାପିତ ହୋଇନାହିଁ</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox ସଂସ୍କରଣ ତ୍ରୁଟି: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub ରୁ ରିଲିଜ ଲୋଡ ହେଉଛି</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>ଫ୍ଲାଗ ଯୋଡା ହେଲା: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>ଚୟନିତ: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ଏହି ଏଣ୍ଟ୍ରି ଫେରାଇ ଆଣିବା ସମ୍ଭବ ନୁହେଁ।</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>ଡିଲିଟ କରିବାକୁ କୌଣସି ଫ୍ଲାଗ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>କପି କରିବାକୁ କୌଣସି ଫ୍ଲାଗ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ଏକ୍ସପୋର୍ଟ କରିବାକୁ କୌଣସି ଫ୍ଲାଗ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} ଟି ଫ୍ଲାଗ Base64 ଭାବରେ କ୍ଲିପବୋର୍ଡକୁ କପି ହେଲା।</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} ଟି ଫ୍ଲାଗ ଗ୍ରୁପ ହୋଇଥିବା JSON ଭାବରେ କ୍ଲିପବୋର୍ଡକୁ କପି ହେଲା।</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} ଟି ଫ୍ଲାଗ JSON ଭାବରେ କ୍ଲିପବୋର୍ଡକୁ କପି ହେଲା।</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON କିମ୍ବା TXT ଫାଇଲ ସେଭ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ଏକ୍ସପୋର୍ଟ କରିବାକୁ କୌଣସି NVIDIA ସେଟିଂ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA ପ୍ରୋଫାଇଲ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA ପ୍ରୋଫାଇଲ ସଫଳତାର ସହ ଏକ୍ସପୋର୍ଟ ହେଲା।</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>ରିସେଟ କରିବାକୁ କୌଣସି NVIDIA ଫ୍ଲାଗ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} ଟି ଫ୍ଲାଗ {1} ଭାବରେ କ୍ଲିପବୋର୍ଡକୁ କପି ହେଲା।</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>କ୍ଲିପବୋର୍ଡ ବ୍ୟବହାର କରିପାରିଲୁ ନାହିଁ: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ସେହି ଫାଇଲ ପ୍ରିଭ୍ୟୁ ପାଇଁ ଅତି ବଡ।</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>ପ୍ରିଭ୍ୟୁ ଲୋଡ କରିପାରିଲୁ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>ଏକ ଆପ ଆଇକନ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ଫାଇଲ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>ଷ୍ଟାର୍ଟଅପ ସାଉଣ୍ଡ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ଚିତ୍ର ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap ପାଇଁ ନୂଆ ଇନଷ୍ଟଲ ସ୍ଥାନ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} ରୁ ମଡ ଲୋଡ ହେଉଛି</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>କାଟାଲଗକୁ ପହଞ୍ଚିପାରିଲୁ ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>ସୁରକ୍ଷା ଯାଞ୍ଚରେ ପାସ ନ ହେବାରୁ ସେହି ମଡ ଲୁଚାଯାଇଛି।</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>ସେହି ମଡ ଖୋଲିପାରିଲୁ ନାହିଁ। ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>ଏକ କର୍ସର ସେଟ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>କର୍ସର ସେଟ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>ଯାଞ୍ଚ ହେଉଛି</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>ଯାଞ୍ଚ ହେଉଛି {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>ଅପଡେଟ ଉପଲବ୍ଧ</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>ସର୍ବଶେଷ</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary କେବଳ x86_64 Linux ରେ ଚାଲେ</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux ରେ Roblox Studio ଚଲାଏ</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>ପ୍ରସ୍ତୁତ ହେଉଛି</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ଡାଉନଲୋଡ ହେଉଛି {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>ହଟାଯାଉଛି</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} କୁ କେଉଁଠି ଇନଷ୍ଟଲ କରିବେ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>ସ୍ଥାନାନ୍ତର ହେଉଛି</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଫୋଲଡର VoidstrapClient ଖୋଜନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>ଏକ Rojo ପ୍ରୋଜେକ୍ଟ ଫୋଲଡର ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>ୱାଟର ଆନିମେସନ ଚିତ୍ର ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap ଆରମ୍ଭ ହେଉଛି</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>ଏକ କଷ୍ଟମ ଡେଥ ସାଉଣ୍ଡ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ହୋମପେଜ ବ୍ୟାକଗ୍ରାଉଣ୍ଡ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} ପାଇଁ ବଦଳ ବାଛନ୍ତୁ</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>ଅଜ୍ଞାତ</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>ଘୋଷଣା ଫିଡକୁ ପହଞ୍ଚିପାରିଲୁ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଫୋଲଡର Mods ରେ {0} ସଫଳତାର ସହ ବଦଳାଗଲା!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ଫାଇଲ ବଦଳାଇବାରେ ବିଫଳ: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} କୁ ଏକ୍ସପୋର୍ଟ ହେଲା</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ଖେଳିବା ପାଇଁ ପ୍ରସ୍ତୁତ</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>ଅପଡେଟ କରନ୍ତୁ</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>ପରିସଂଖ୍ୟାନ</value>

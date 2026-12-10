@@ -8346,6 +8346,15 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Cookie をインポート</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>前回の続きから</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>このアカウントの最近のゲームはありません</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>最終プレイ {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>アカウントを検索</value>
   </data>
@@ -11559,6 +11568,189 @@ RiShade を有効にしますか?</value>
     <value>RiShade は公式の ReShade を Roblox の上にオーバーレイとして実行します。Roblox クライアントには何も注入しません。
 
 RiShade を有効にしますか?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>再起動中</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>再起動に失敗しました</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>サイドバー画像を選択</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox のバージョンエラー: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>GitHub からリリースを読み込み中</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>追加したフラグ: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>選択中: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>この項目は元に戻せません。</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>削除するフラグがありません。</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>コピーするフラグがありません。</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>エクスポートするフラグがありません。</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} 件のフラグを Base64 としてクリップボードにコピーしました。</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} 件のフラグをグループ化した JSON としてクリップボードにコピーしました。</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} 件のフラグを JSON としてクリップボードにコピーしました。</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>JSON または TXT ファイルを保存</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>エクスポートする NVIDIA 設定がありません。</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA プロファイルをエクスポート</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA プロファイルをエクスポートしました。</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>リセットする NVIDIA フラグがありません。</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} 件のフラグを {1} としてクリップボードにコピーしました。</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>クリップボードにアクセスできませんでした: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>このファイルは大きすぎてプレビューできません。</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>プレビューを読み込めませんでした。</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>アプリアイコンを選択</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>背景ファイルを選択</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>起動音を選択</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>背景画像を選択</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Voidstrap の新しいインストール先を選択</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>{0} から MOD を読み込み中</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>カタログに接続できませんでした。接続を確認して再試行してください。</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>その MOD は安全確認に合格しなかったため非表示になりました。</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>その MOD を開けませんでした。接続を確認して再試行してください。</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>カーソルセットをインポート</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>カーソルセットをエクスポート</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>検証中</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>検証中 {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>更新があります</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>最新です</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary は x86_64 Linux でのみ動作します</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Linux で Roblox Studio を実行します</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>準備中</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>ダウンロード中 {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>削除中</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>{0} のインストール先を選択</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>移動中</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>VoidstrapClient フォルダーを選択してください</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Rojo プロジェクトのフォルダーを選択</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>水のアニメーション画像を選択</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap を起動中</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>カスタム死亡サウンドを選択</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>ホームページの背景を選択</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>{0} の代替を選択</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>{0} をエクスポート</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>お知らせのフィードに接続できませんでした。</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} を Mods フォルダー内で置き換えました。</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ファイルを置き換えられませんでした: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>{0} にエクスポートしました</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} をプレイできます</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>更新</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>統計</value>

@@ -8036,6 +8036,15 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importa cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Kompli minn fejn waqaft</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Dan il-kont m'għandux logħba reċenti</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Aħħar logħba {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Fittex kontijiet</value>
   </data>
@@ -11249,6 +11258,189 @@ Tixgħel RiShade?</value>
     <value>RiShade iħaddem ir-ReShade uffiċjali bħala saff fuq Roblox. Qatt ma jinjetta xejn fil-klijent ta' Roblox.
 
 Tixgħel RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Qed isir restart</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Ir-restart falla</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Agħżel immaġini tal-ġenb</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Mhux installat</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Żball tal-verżjoni ta' Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Qed jitgħabbu r-releases minn GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Bnadar miżjuda: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Magħżul: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Dan id-dħul ma jistax jiġi rrestawrat.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>M'hemmx bnadar biex titħassar.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>M'hemmx bnadar biex tikkopja.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>M'hemmx bnadar biex tesporta.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} bnadar ġew kopjati fil-clipboard bħala Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} bnadar ġew kopjati fil-clipboard bħala JSON miġbur.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} bnadar ġew kopjati fil-clipboard bħala JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Issejvja fajl JSON jew TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>M'hemmx settings NVIDIA biex tesporta.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Esporta profil NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Il-profil NVIDIA ġie esportat b'suċċess.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>M'hemmx bnadar NVIDIA biex tirrisettja.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} bnadar ġew kopjati fil-clipboard bħala {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ma setax jaċċessa l-clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Dan il-fajl huwa kbir wisq biex jidher.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ma setax jitgħabba l-ħarsa bil-quddiem.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Agħżel ikona tal-app</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Agħżel fajl tal-isfond</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Agħżel ħoss tal-bidu</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Agħżel immaġini tal-isfond</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Agħżel post ġdid għall-installazzjoni ta' Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Qed jitgħabbu l-mods minn {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Il-katalgu ma setax jintlaħaq. Iċċekkja l-konnessjoni u erġa' pprova.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Dan il-mod inħeba għax ma għaddiex mill-kontrolli tas-sigurtà.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Dan il-mod ma setax jinfetaħ. Iċċekkja l-konnessjoni u erġa' pprova.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importa sett tal-cursor</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Esporta sett tal-cursor</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Qed jivverifika</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Qed jivverifika {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Aġġornament disponibbli</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Aġġornat</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary taħdem biss fuq x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Iħaddem Roblox Studio fuq Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Qed jipprepara</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Qed jitniżżel {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Qed jitneħħa</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Agħżel fejn tinstalla {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Qed jiġi mċaqlaq</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Sib il-folder VoidstrapClient tiegħek</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Agħżel folder tal-proġett Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Agħżel immaġini tal-animazzjoni tal-ilma</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Qed jibda Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Agħżel ħoss tal-mewt personalizzat</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Agħżel l-isfond tal-paġna ewlenija</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Agħżel sostitut għal {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Esporta {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Mhux magħruf</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Il-feed tal-avviżi ma setax jintlaħaq.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>B'suċċess issostitwixxa {0} fil-folder Mods tiegħek!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Ma setax jissostitwixxi l-fajl: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Esportat għal {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} lest biex jintlagħab</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Aġġorna</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

@@ -8346,6 +8346,15 @@
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>استيراد ملف تعريف ارتباط</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>تابع من حيث توقفت</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>لا توجد لعبة حديثة لهذا الحساب</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>آخر لعب {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>البحث في الحسابات</value>
   </data>
@@ -11558,6 +11567,189 @@
     <value>يشغّل RiShade برنامج ReShade الرسمي كطبقة فوق Roblox. لا يحقن أي شيء في عميل Roblox أبدًا.
 
 هل تريد تفعيل RiShade؟</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>جارٍ إعادة التشغيل</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>فشلت إعادة التشغيل</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>اختر صورة الشريط الجانبي</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>غير مثبت</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>خطأ في إصدار Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>جارٍ تحميل الإصدارات من GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>الأعلام المضافة: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>المحدد: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>لا يمكن التراجع عن هذا الإدخال.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>لا توجد أعلام للحذف.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>لا توجد أعلام للنسخ.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>لا توجد أعلام للتصدير.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>تم نسخ {0} علمًا إلى الحافظة بصيغة Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>تم نسخ {0} علمًا إلى الحافظة بصيغة JSON مجمّعة.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>تم نسخ {0} علمًا إلى الحافظة بصيغة JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>حفظ ملف JSON أو TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>لا توجد إعدادات NVIDIA للتصدير.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>تصدير ملف NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>تم تصدير ملف NVIDIA بنجاح.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>لا توجد أعلام NVIDIA لإعادة تعيينها.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>تم نسخ {0} علمًا إلى الحافظة بصيغة {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>تعذر الوصول إلى الحافظة: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>هذا الملف كبير جدًا للمعاينة.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>تعذر تحميل المعاينة.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>اختر أيقونة التطبيق</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>اختر ملف الخلفية</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>اختر صوت بدء التشغيل</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>اختر صورة خلفية</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>اختر موقع تثبيت Voidstrap جديد</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>جارٍ تحميل الإضافات من {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى الكتالوج. تحقق من اتصالك وحاول مرة أخرى.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>تم إخفاء تلك الإضافة لأنها لم تجتز فحوصات الأمان.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>تعذر فتح تلك الإضافة. تحقق من اتصالك وحاول مرة أخرى.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>استيراد مجموعة مؤشر</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>تصدير مجموعة المؤشر</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>جارٍ التحقق</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>جارٍ التحقق {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>يتوفر تحديث</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>محدّث</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>تعمل Rosemary على x86_64 Linux فقط</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>تشغيل Roblox Studio على Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>جارٍ التحضير</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>جارٍ التنزيل {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>جارٍ الإزالة</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>اختر مكان تثبيت {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>جارٍ النقل</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>حدد مجلد VoidstrapClient الخاص بك</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>اختر مجلد مشروع Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>اختر صور حركة الماء</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>جارٍ تشغيل Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>اختر صوت موت مخصص</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>اختر خلفية الصفحة الرئيسية</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>اختر بديلاً لـ {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>تصدير {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى موجز الإعلانات.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>تم استبدال {0} بنجاح في مجلد Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>تعذر استبدال الملف: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>تم التصدير إلى {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} جاهز للعب</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>تحديث</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>الإحصائيات</value>

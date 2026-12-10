@@ -3601,7 +3601,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             Filter =
                 "Audio files|*.ogg;*.oga;*.wav;*.wave;*.mp3;*.mp2;*.mpa;*.flac;*.aac;*.m4a;*.mp4;*.wma;*.aif;*.aiff;*.aifc;*.opus;*.webm;*.3gp;*.3g2;*.ac3;*.amr|All files|*.*",
-            Title = "Select a Custom Death Sound",
+            Title = Strings.Ui_SelectDeathSound,
         };
 
         if (openFileDialog.ShowDialog() != true)
@@ -3883,7 +3883,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         {
             Microsoft.Win32.OpenFileDialog dialog = new()
             {
-                Title = "Choose homepage background",
+                Title = Strings.Ui_ChooseHomepageBackground,
                 Filter =
                     "All supported media|*.png;*.apng;*.jpg;*.jpeg;*.jpe;*.jfif;*.bmp;*.dib;*.gif;*.webp;*.tif;*.tiff;*.ico;*.wdp;*.jxr;*.hdp;*.tga;*.qoi;*.pbm;*.pgm;*.ppm;*.pnm;*.heic;*.heif;*.avif;*.mp4;*.m4v;*.webm;*.avi;*.mov;*.wmv;*.mpeg;*.mpg;*.mkv|All image files|*.*|Videos|*.mp4;*.m4v;*.webm;*.avi;*.mov;*.wmv;*.mpeg;*.mpg;*.mkv|All files|*.*",
             };
@@ -4967,7 +4967,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         Microsoft.Win32.OpenFileDialog openFileDialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Select replacement for " + SelectedModFile.Name,
+            Title = string.Format(Strings.Ui_SelectReplacementFor, SelectedModFile.Name),
             Filter = "Compatible files|*.png;*.jpg;*.jpeg;*.bmp;*.ogg;*.mp3;*.wav;*.mesh;*.rbxm;*.rbxmx;*.json|All files|*.*",
         };
         if (openFileDialog.ShowDialog() != true)
@@ -5015,12 +5015,12 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             {
                 File.Copy(openFileDialog.FileName, text, overwrite: true);
             }
-            Frontend.ShowMessageBox("Successfully replaced " + SelectedModFile.Name + " in your Mods folder!", MessageBoxImage.Asterisk);
+            Frontend.ShowMessageBox(string.Format(Strings.Ui_SuccessfullyReplaced, SelectedModFile.Name), MessageBoxImage.Asterisk);
             RefreshModFiles();
         }
         catch (Exception ex)
         {
-            Frontend.ShowMessageBox("Failed to replace file: " + ex.Message, MessageBoxImage.Hand);
+            Frontend.ShowMessageBox(string.Format(Strings.Ui_FailedToReplaceFile, ex.Message), MessageBoxImage.Hand);
         }
     }
 
@@ -5044,7 +5044,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export " + SelectedModFile.Name,
+            Title = string.Format(Strings.Ui_ExportFileTitle, SelectedModFile.Name),
             FileName = SelectedModFile.Name,
             Filter = "Original Type|*." + SelectedModFile.Type.ToLower() + "|All files|*.*",
         };
@@ -5055,7 +5055,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         try
         {
             File.Copy(SelectedModFile.FullPath, saveFileDialog.FileName, overwrite: true);
-            Frontend.ShowMessageBox("Exported to " + Path.GetFileName(saveFileDialog.FileName), MessageBoxImage.Asterisk);
+            Frontend.ShowMessageBox(string.Format(Strings.Ui_ExportedTo, Path.GetFileName(saveFileDialog.FileName)), MessageBoxImage.Asterisk);
         }
         catch (Exception ex)
         {
@@ -5208,7 +5208,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
         catch
         {
-            file.Status = "Unknown";
+            file.Status = Strings.Ui_Unknown;
         }
     }
 

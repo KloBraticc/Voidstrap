@@ -8036,6 +8036,15 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Ingiza kuki</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Endelea mahali ulipoishia</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Hakuna mchezo wa hivi karibuni kwa akaunti hii</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Ilichezwa mara ya mwisho {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Tafuta akaunti</value>
   </data>
@@ -11250,6 +11259,189 @@ Washa RiShade?</value>
     <value>RiShade huendesha ReShade rasmi kama tabaka juu ya Roblox. Kamwe haiingizi chochote kwenye programu ya Roblox.
 
 Washa RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Inaanzisha upya</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Kuanzisha upya kumeshindikana</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Chagua picha ya pembeni</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Haijasakinishwa</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Hitilafu ya toleo la Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Inapakia matoleo kutoka GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flagi zilizoongezwa: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Imechaguliwa: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Ingizo hili haliwezi kurudishwa.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Hakuna flagi za kufuta.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Hakuna flagi za kunakili.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Hakuna flagi za kuhamisha.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Flagi {0} zimenakiliwa kwenye ubao kama Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Flagi {0} zimenakiliwa kwenye ubao kama JSON iliyopangwa.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Flagi {0} zimenakiliwa kwenye ubao kama JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Hifadhi faili ya JSON au TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Hakuna mipangilio ya NVIDIA ya kuhamisha.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Hamisha wasifu wa NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Wasifu wa NVIDIA umehamishwa kwa mafanikio.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Hakuna flagi za NVIDIA za kuweka upya.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Flagi {0} zimenakiliwa kwenye ubao kama {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Imeshindwa kufikia ubao wa kunakili: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Faili hilo ni kubwa mno kwa onyesho la awali.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Imeshindwa kupakia onyesho la awali.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Chagua ikoni ya programu</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Chagua faili ya mandharinyuma</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Chagua sauti ya kuanza</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Chagua picha ya mandharinyuma</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Chagua mahali pengine pa kusakinisha Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Inapakia modi kutoka {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Katalogi haikufikiwa. Angalia muunganisho wako na ujaribu tena.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Modi hiyo ilifichwa kwa sababu haikupita ukaguzi wa usalama.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Modi hiyo haikuweza kufunguliwa. Angalia muunganisho wako na ujaribu tena.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Ingiza seti ya kielekezi</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Hamisha seti ya kielekezi</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Inathibitisha</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Inathibitisha {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Sasisho linapatikana</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Imesasishwa</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary hufanya kazi tu kwenye Linux ya x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Huendesha Roblox Studio kwenye Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Inaandaa</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Inapakua {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Inaondoa</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Chagua mahali pa kusakinisha {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Inahamisha</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Tafuta folda yako ya VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Chagua folda ya mradi wa Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Chagua picha za uhuishaji wa maji</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Inaanzisha Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Chagua sauti maalum ya kufa</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Chagua mandharinyuma ya ukurasa wa mwanzo</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Chagua badala ya {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Hamisha {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Haijulikani</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Mlisho wa matangazo haukufikiwa.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} imebadilishwa kwa mafanikio katika folda yako ya Modi!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Imeshindwa kubadilisha faili: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Imehamishwa hadi {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} iko tayari kuchezwa</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Sasisha</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Takwimu</value>

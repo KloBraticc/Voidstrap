@@ -8036,6 +8036,15 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importi kuketon</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Daŭrigi kie vi haltis</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Neniu lastatempa ludo por ĉi tiu konto</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Laste ludita {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Serĉu kontojn</value>
   </data>
@@ -11248,6 +11257,189 @@ Ekzemplo:
     <value>RiShade rulas la oficialan ReShade kiel surmetaĵon super Roblox. Ĝi neniam enigas ion ajn en la klienton de Roblox.
 
 Ŝalti RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Restartigado</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Restartigo malsukcesis</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Elektu flankan bildon</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ne instalita</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Eraro pri Roblox versio: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ŝargado de eldonoj el GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Aldonitaj flagoj: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Elektitaj: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Ĉi tiu ero ne povas esti malfarita.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Ne estas flagoj por forigi.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Ne estas flagoj por kopii.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Ne estas flagoj por eksporti.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Kopiitaj {0} flagoj al la tondujo kiel Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Kopiitaj {0} flagoj al la tondujo kiel grupigita JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Kopiitaj {0} flagoj al la tondujo kiel JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Konservi JSON aŭ TXT dosieron</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Ne estas NVIDIA agordoj por eksporti.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Eksporti NVIDIA profilon</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profilo sukcese eksportita.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Ne estas NVIDIA flagoj por restarigi.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Kopiitaj {0} flagoj al la tondujo kiel {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Ne eblis atingi la tondujon: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Ĉi tiu dosiero estas tro granda por antaŭrigardo.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Ne eblis ŝargi la antaŭrigardon.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Elektu aplikaĵan ikonon</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Elektu fonan dosieron</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Elektu startan sonon</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Elektu fonan bildon</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Elektu novan instaladan lokon por Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ŝargado de modoj el {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>La katalogo ne atingeblas. Kontrolu la konekton kaj provu denove.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Tiu modo estis kaŝita ĉar ĝi ne trapasis la sekurecajn kontrolojn.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Ne eblis malfermi tiun modon. Kontrolu la konekton kaj provu denove.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importi kursaranĝon</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Eksporti kursaranĝon</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Kontrolado</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Kontrolado {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Ĝisdatigo havebla</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ĝisdata</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary funkcias nur sur x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ruligas Roblox Studio sur Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Preparado</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Elŝutado {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Forigado</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Elektu kie instali {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Movado</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Trovu vian VoidstrapClient dosierujon</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Elektu Rojo projektan dosierujon</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Elektu bildojn por akva animacio</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Startigado de Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Elektu propran mortosonon</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Elektu fonon de la hejmpaĝo</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Elektu anstataŭaĵon por {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Eksporti {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Nekonata</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>La anoncfluo ne atingeblas.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} sukcese anstataŭigita en via Mods dosierujo!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Malsukcesis anstataŭigi dosieron: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Eksportita al {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} pretas ludi</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Ĝisdatigi</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistikoj</value>

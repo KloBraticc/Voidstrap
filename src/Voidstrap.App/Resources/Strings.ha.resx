@@ -8036,6 +8036,15 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Shigo da kuki</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Ci gaba daga inda ka tsaya</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Babu wani wasa na kwanan nan don wannan asusu</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>An buga wasa na ƙarshe {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Bincika asusun</value>
   </data>
@@ -11249,6 +11258,189 @@ A kunna RiShade?</value>
     <value>RiShade yana gudanar da ReShade na hukuma a matsayin abin rufe saman Roblox. Ba ya taɓa saka komai cikin abokin cinikin Roblox.
 
 A kunna RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Ana sake farawa</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Sake farawa ya kasa</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Zaɓi hoton gefen allo</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ba a shigar ba</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Kuskuren sigar Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ana loda fitarwa daga GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>An ƙara tutoci: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>An zaɓa: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Ba za a iya mayar da wannan shigar ba.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Babu tutocin da za a goge.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Babu tutocin da za a kwafa.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Babu tutocin da za a fitar.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>An kwafa tutoci {0} zuwa allon kwafi a matsayin Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>An kwafa tutoci {0} zuwa allon kwafi a matsayin JSON mai rukuni.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>An kwafa tutoci {0} zuwa allon kwafi a matsayin JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Ajiye fayil ɗin JSON ko TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Babu saitunan NVIDIA da za a fitar.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Fitar da bayanin NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>An fitar da bayanin NVIDIA cikin nasara.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Babu tutocin NVIDIA da za a sake saitawa.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>An kwafa tutoci {0} zuwa allon kwafi a matsayin {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>An kasa samun allon kwafi: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Wannan fayil ɗin ya yi girma da yawa don dubawa.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>An kasa loda dubawa.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Zaɓi gunkin manhaja</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Zaɓi fayil ɗin bango</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Zaɓi sautin farawa</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Zaɓi hoton bango</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Zaɓi sabon wurin shigar Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ana loda mods daga {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>An kasa isa kundin. Duba haɗin ka ka sake gwadawa.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>An ɓoye wannan mod saboda bai wuce gwajin tsaro ba.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>An kasa buɗe wannan mod. Duba haɗin ka ka sake gwadawa.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Shigo da saitin siginan kwamfuta</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Fitar da saitin siginan kwamfuta</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ana tabbatarwa</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ana tabbatarwa {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Akwai sabuntawa</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ya yi zamani</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary tana aiki ne kawai a Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Yana gudanar da Roblox Studio a Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Ana shiryawa</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ana saukewa {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Ana cirewa</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Zaɓi inda za a shigar da {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Ana matsawa</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Nemo babban fayil ɗin VoidstrapClient naka</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Zaɓi babban fayil ɗin aikin Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Zaɓi hotunan motsi na ruwa</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Ana fara Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Zaɓi sautin mutuwa na musamman</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Zaɓi bangon shafin gida</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Zaɓi wanda zai maye gurbin {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Fitar da {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Ba a sani ba</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>An kasa isa tushen sanarwar.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>An maye gurbin {0} cikin nasara a babban fayil ɗin Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>An kasa maye gurbin fayil: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>An fitar zuwa {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} yana shirye don wasa</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Sabunta</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Ƙididdiga</value>

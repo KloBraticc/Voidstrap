@@ -8036,6 +8036,15 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Manafatra cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Hanohy avy eo amin'ny nijanona ianao</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Tsy misy lalao vao haingana ho an'ity kaonty ity</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Lalao farany {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Mikaroka kaonty</value>
   </data>
@@ -11249,6 +11258,189 @@ Alefa ve ny RiShade?</value>
     <value>Mampandeha ny ReShade ofisialy ho sosona eo ambonin'ny Roblox ny RiShade. Tsy mampiditra na inona na inona ao amin'ny mpanjifa Roblox mihitsy izy.
 
 Alefa ve ny RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Miverina manomboka</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Tsy nahomby ny famerenana</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Safidio ny sary amin'ny sisiny</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Tsy napetraka</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Hadisoana amin'ny kinova Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Mampiditra ny famoahana avy amin'ny GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flago nampidirina: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Voafidy: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Tsy azo averina ity fidirana ity.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Tsy misy flago hamafana.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Tsy misy flago hadika.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Tsy misy flago havoaka.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Flago {0} nadika ho Base64 tao amin'ny clipboard.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Flago {0} nadika ho JSON voarindra tao amin'ny clipboard.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Flago {0} nadika ho JSON tao amin'ny clipboard.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Tehirizo ny rakitra JSON na TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Tsy misy fikirakirana NVIDIA havoaka.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Avoahy ny mombamomba NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Nivoaka soa aman tsara ny mombamomba NVIDIA.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Tsy misy flago NVIDIA haverina.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Flago {0} nadika ho {1} tao amin'ny clipboard.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Tsy afaka niditra ny clipboard: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Lehibe loatra ity rakitra ity hijerena mialoha.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Tsy afaka nampiditra ny fijerena mialoha.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Safidio ny saritaky ny fampiharana</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Safidio ny rakitra ambadika</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Safidio ny feo fanombohana</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Safidio ny sary ambadika</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Safidio ny toerana fametrahana Voidstrap vaovao</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Mampiditra mods avy amin'ny {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Tsy tratra ny katalaogy. Jereo ny fifandraisana ary andramo indray.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Nafenina io mod io satria tsy nahafeno ny fizahana fiarovana.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Tsy afaka nanokatra io mod io. Jereo ny fifandraisana ary andramo indray.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Ampidiro ny andiana cursor</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Avoahy ny andiana cursor</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Manamarina</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Manamarina {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Misy fanavaozana</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Vaovao indrindra</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary dia miasa amin'ny x86_64 Linux ihany</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Mampandeha Roblox Studio amin'ny Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Manomana</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Mampidina {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Manala</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Safidio izay ametrahana {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Mamindra</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Tadiavo ny lahatahiry VoidstrapClient anao</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Safidio ny lahatahiry tetikasa Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Safidio ny sarim pihetseham bototra</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Manomboka Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Safidio ny feo fahafatesana manokana</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Safidio ny ambadiky ny pejy fandraisana</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Safidio ny solon'ny {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Avoahy {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Tsy fantatra</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Tsy tratra ny fampitana fanambarana.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Nosoloina soa aman tsara tao amin'ny lahatahiry Mods anao ny {0}!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Tsy afaka nanolo ny rakitra: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Nivoaka ho {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Vonona hilalao ny Roblox {0}</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Havaozy</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Antontan'isa</value>

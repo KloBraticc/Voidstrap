@@ -8036,6 +8036,15 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>ქუქი-ფაილის იმპორტი</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>გააგრძელე იქიდან, სადაც შეჩერდი</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>ამ ანგარიშისთვის ბოლო თამაში არ არის</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>ბოლოს ნათამაშები {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>მოძებნეთ ანგარიშები</value>
   </data>
@@ -11249,6 +11258,189 @@ Uptime: {1}
     <value>RiShade უშვებს ოფიციალურ ReShade-ს Roblox-ის ზემოთ გადაფარვის სახით. ის არასოდეს არაფერს ნერგავს Roblox-ის კლიენტში.
 
 ჩაირთოს RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>გადატვირთვა</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>გადატვირთვა ვერ მოხერხდა</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>აირჩიეთ გვერდითი ზოლის სურათი</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>არ არის დაყენებული</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox-ის ვერსიის შეცდომა: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>გამოშვებების ჩატვირთვა GitHub-იდან</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>დამატებული ფლაგები: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>არჩეული: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>ამ ჩანაწერის დაბრუნება შეუძლებელია.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>წასაშლელი ფლაგები არ არის.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>კოპირებისთვის ფლაგები არ არის.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>ექსპორტისთვის ფლაგები არ არის.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} ფლაგი დაკოპირდა ბუფერში Base64-ად.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} ფლაგი დაკოპირდა ბუფერში დაჯგუფებულ JSON-ად.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} ფლაგი დაკოპირდა ბუფერში JSON-ად.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>შეინახეთ JSON ან TXT ფაილი</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>ექსპორტისთვის NVIDIA პარამეტრები არ არის.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>NVIDIA პროფილის ექსპორტი</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA პროფილი წარმატებით დაექსპორტდა.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>გასუფთავებისთვის NVIDIA ფლაგები არ არის.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} ფლაგი დაკოპირდა ბუფერში როგორც {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>ბუფერზე წვდომა ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>ეს ფაილი ძალიან დიდია გადახედვისთვის.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>გადახედვის ჩატვირთვა ვერ მოხერხდა.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>აირჩიეთ აპლიკაციის ხატულა</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>აირჩიეთ ფონის ფაილი</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>აირჩიეთ გაშვების ხმა</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>აირჩიეთ ფონის სურათი</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>აირჩიეთ Voidstrap-ის ახალი ინსტალაციის ადგილი</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>მოდების ჩატვირთვა {0}-იდან</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>კატალოგთან წვდომა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>ეს მოდი დამალულია, რადგან უსაფრთხოების შემოწმებები ვერ გაიარა.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>ეს მოდი ვერ გაიხსნა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>კურსორის ნაკრების იმპორტი</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>კურსორის ნაკრების ექსპორტი</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>მოწმდება</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>მოწმდება {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>ხელმისაწვდომია განახლება</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>განახლებულია</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary მუშაობს მხოლოდ Linux x86_64 სისტემაზე</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>უშვებს Roblox Studio Linux სისტემაზე</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>მზადდება</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>მიმდინარეობს ჩამოტვირთვა {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>მიმდინარეობს წაშლა</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>აირჩიეთ სად დააყენოთ {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>მიმდინარეობს გადატანა</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>იპოვეთ თქვენი VoidstrapClient საქაღალდე</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>აირჩიეთ Rojo პროექტის საქაღალდე</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>აირჩიეთ წყლის ანიმაციის სურათები</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Voidstrap იწყება</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>აირჩიეთ მორგებული სიკვდილის ხმა</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>აირჩიეთ მთავარი გვერდის ფონი</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>აირჩიეთ შემცვლელი {0}-ისთვის</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>ექსპორტი {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>უცნობი</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>განცხადებების არხთან წვდომა ვერ მოხერხდა.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} წარმატებით შეიცვალა თქვენს Mods საქაღალდეში!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>ფაილის შეცვლა ვერ მოხერხდა: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>დაექსპორტდა {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} მზადაა თამაშისთვის</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>განახლება</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>სტატისტიკა</value>

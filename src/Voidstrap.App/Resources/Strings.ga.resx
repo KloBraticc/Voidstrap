@@ -8036,6 +8036,15 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Iompórtáil fianán</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Lean ar aghaidh ón áit ar stop tú</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Níl aon chluiche le déanaí ag an gcuntas seo</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Imeartha go deireanach {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Cuardach cuntais</value>
   </data>
@@ -11249,6 +11258,189 @@ Cumasaigh RiShade?</value>
     <value>Ritheann RiShade an ReShade oifigiúil mar fhorleagan os cionn Roblox. Ní instealladh sé aon rud isteach i gcliant Roblox riamh.
 
 Cumasaigh RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Ag atosú</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Theip ar an atosú</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Roghnaigh íomhá an bharra taoibh</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Gan suiteáil</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Earráid leagan Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ag lódáil eisiúintí ó GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Bratuithe curtha leis: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Roghnaithe: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Ní féidir an iontráil seo a chur ar ais.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Níl aon bhratuithe le scriosadh.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Níl aon bhratuithe le cóipeáil.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Níl aon bhratuithe le honnmhairiú.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>Cóipeáladh {0} bratach chuig an ghearrthaisce mar Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>Cóipeáladh {0} bratach chuig an ghearrthaisce mar JSON grúpáilte.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>Cóipeáladh {0} bratach chuig an ghearrthaisce mar JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Sábháil comhad JSON nó TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Níl aon socrú NVIDIA le honnmhairiú.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Onnmhairigh próifíl NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Onnmhairíodh próifíl NVIDIA go rathúil.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Níl aon bhratuithe NVIDIA le hathshocrú.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>Cóipeáladh {0} bratach chuig an ghearrthaisce mar {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Níorbh fhéidir teacht ar an ghearrthaisce: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Tá an comhad seo rómhór le réamhamharc.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Níorbh fhéidir an réamhamharc a lódáil.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Roghnaigh deilbhín aipe</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Roghnaigh comhad cúlra</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Roghnaigh fuaim tosaithe</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Roghnaigh íomhá chúlra</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Roghnaigh suíomh suiteála nua do Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ag lódáil mods ó {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Níorbh fhéidir an catalóg a shroicheadh. Seiceáil do cheangal agus triail arís.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Folaíodh an mod sin mar nár éirigh leis na seiceálacha sábháilteachta.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an mod sin a oscailt. Seiceáil do cheangal agus triail arís.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Iompórtáil tacar cúrsóra</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Onnmhairigh tacar cúrsóra</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Ag fíorú</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Ag fíorú {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Nuashonrú ar fáil</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Suas chun dáta</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Ní ritheann Rosemary ach ar Linux x86_64</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ritheann Roblox Studio ar Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Ag ullmhú</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Ag íoslódáil {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Ag baint</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Roghnaigh cá háit le {0} a shuiteáil</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Ag bogadh</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Aimsigh do fhillteán VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Roghnaigh fillteán tionscadail Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Roghnaigh íomhánna beochana uisce</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Ag tosú Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Roghnaigh fuaim bháis shaincheaptha</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Roghnaigh cúlra an leathanaigh bhaile</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Roghnaigh ionadaí do {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Onnmhairigh {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Anaithnid</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Níorbh fhéidir teacht ar an bhfotha fógraí.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Athsholáthraíodh {0} go rathúil i d'fhillteán Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Theip ar athsholáthar an chomhaid: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Onnmhairithe chuig {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Tá Roblox {0} réidh le himirt</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Nuashonraigh</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Staitisticí</value>

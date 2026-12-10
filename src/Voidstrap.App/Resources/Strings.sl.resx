@@ -8036,6 +8036,15 @@ Prenese {0} MB. Če zavrnete, se uporabi vgrajena ocena. To lahko pozneje spreme
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Uvozite piškotek</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Nadaljuj tam, kjer si končal</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Za ta račun ni nedavne igre</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Nazadnje igrano {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Iskanje računov</value>
   </data>
@@ -11249,6 +11258,189 @@ Omogočim RiShade?</value>
     <value>RiShade zažene uradni ReShade kot prekrivni sloj nad Robloxom. V odjemalec Robloxa nikoli ničesar ne vstavi.
 
 Omogočim RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Znova se zaganja</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Znova zaganjanje ni uspelo</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Izberite sliko stranske vrstice</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Ni nameščeno</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Napaka različice Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Nalaganje izdaj iz GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Dodane zastavice: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Izbrano: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Tega vnosa ni mogoče razveljaviti.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Ni zastavic za brisanje.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Ni zastavic za kopiranje.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Ni zastavic za izvoz.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} zastavic kopiranih v odložišče kot Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} zastavic kopiranih v odložišče kot združen JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} zastavic kopiranih v odložišče kot JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Shrani datoteko JSON ali TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Ni nastavitev NVIDIA za izvoz.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Izvozi profil NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Profil NVIDIA je bil uspešno izvožen.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Ni zastavic NVIDIA za ponastavitev.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} zastavic kopiranih v odložišče kot {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Dostop do odložišča ni mogoč: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Ta datoteka je prevelika za predogled.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Predogleda ni bilo mogoče naložiti.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Izberite ikono aplikacije</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Izberite datoteko ozadja</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Izberite zvok zagona</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Izberite sliko ozadja</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Izberite novo mesto namestitve Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Nalaganje modov iz {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Kataloga ni bilo mogoče doseči. Preverite povezavo in poskusite znova.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Ta mod je bil skrit, ker ni prestal varnostnih preverjanj.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Tega moda ni bilo mogoče odpreti. Preverite povezavo in poskusite znova.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Uvozi nabor kazalcev</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Izvozi nabor kazalcev</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Preverjanje</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Preverjanje {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Na voljo je posodobitev</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Ažurno</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary deluje samo na x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Zažene Roblox Studio v Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Priprava</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Prenašanje {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Odstranjevanje</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Izberite, kam namestiti {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Premikanje</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Poiščite mapo VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Izberite mapo projekta Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Izberite slike animacije vode</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Zaganjanje Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Izberite zvok smrti po meri</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Izberite ozadje domače strani</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Izberite zamenjavo za {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Izvozi {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Neznano</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Vir obvestil ni dosegljiv.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} je bil uspešno zamenjan v mapi Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Datoteke ni bilo mogoče zamenjati: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Izvoženo v {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} je pripravljen za igro</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Posodobi</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

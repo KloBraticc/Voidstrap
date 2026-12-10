@@ -139,7 +139,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger.WriteException("RobloxNewsViewModel::LoadAsync", ex);
-                Status = "The announcements feed could not be reached.";
+                Status = Strings.Ui_AnnouncementsUnreachable;
             }
             finally
             {

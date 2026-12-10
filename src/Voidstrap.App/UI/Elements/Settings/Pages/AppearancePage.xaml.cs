@@ -10,6 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
 using Microsoft.Win32;
+using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
 using Voidstrap.UI.Elements.Controls;
 using Voidstrap.UI.Elements.Dialogs;
@@ -117,7 +118,7 @@ public partial class AppearancePage : UiPage
     {
         OpenFileDialog picker = new OpenFileDialog
         {
-            Title = "Choose sidebar image",
+            Title = Strings.Ui_ChooseSidebarImage,
             Filter = "Image files|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.ico;*.webp",
             CheckFileExists = true,
             Multiselect = false

@@ -8036,6 +8036,15 @@ Ai shkarkon {0} MB. Nëse refuzoni, përdoret vlerësimi i integruar. Këtë mun
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importoni një cookie</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Vazhdo nga ku e le</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Nuk ka lojë të fundit për këtë llogari</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Luajtur për herë të fundit {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Kërkoni llogaritë</value>
   </data>
@@ -11249,6 +11258,189 @@ Të aktivizohet RiShade?</value>
     <value>RiShade ekzekuton ReShade zyrtar si shtresë mbi Roblox. Nuk injekton kurrë asgjë në klientin e Roblox.
 
 Të aktivizohet RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Duke u rinisur</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Rinisja dështoi</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Zgjidh imazhin e shiritit anësor</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Nuk është instaluar</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Gabim i versionit Roblox: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Po ngarkohen publikimet nga GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Flamuj të shtuar: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Të zgjedhur: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Kjo hyrje nuk mund të kthehet.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Nuk ka flamuj për të fshirë.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Nuk ka flamuj për të kopjuar.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Nuk ka flamuj për të eksportuar.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} flamuj u kopjuan në clipboard si Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} flamuj u kopjuan në clipboard si JSON i grupuar.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} flamuj u kopjuan në clipboard si JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Ruaj skedar JSON ose TXT</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Nuk ka cilësime NVIDIA për të eksportuar.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Eksporto profilin NVIDIA</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>Profili NVIDIA u eksportua me sukses.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Nuk ka flamuj NVIDIA për të rishikuar.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} flamuj u kopjuan në clipboard si {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Clipboard-i nuk është i arritshëm: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Ky skedar është shumë i madh për parapamje.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Parapamja nuk mund të ngarkohej.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Zgjidh një ikonë aplikacioni</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Zgjidh skedarin e sfondit</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Zgjidh një tingull nisjeje</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Zgjidh një imazh sfondi</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Zgjidh një vend të ri instalimi për Voidstrap</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Po ngarkohen modat nga {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Katalogu nuk mund të arrihej. Kontrollo lidhjen dhe provo përsëri.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Ajo mod u fsheh sepse nuk kaloi kontrollet e sigurisë.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Ajo mod nuk mund të hapej. Kontrollo lidhjen dhe provo përsëri.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importo një grup kursorësh</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Eksporto grupin e kursorëve</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Po verifikohet</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Po verifikohet {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Përditësim i disponueshëm</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>I përditësuar</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary punon vetëm në x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Ekzekuton Roblox Studio në Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Po përgatitet</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Po shkarkohet {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Po hiqet</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Zgjidh ku të instalohet {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Po zhvendoset</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Gjej dosjen tënde VoidstrapClient</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Zgjidh një dosje projekti Rojo</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Zgjidh imazhet e animacionit të ujit</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Po nis Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Zgjidh një tingull vdekjeje të personalizuar</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Zgjidh sfondin e faqes kryesore</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Zgjidh zëvendësuesin për {0}</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Eksporto {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>I panjohur</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Kanali i njoftimeve nuk mund të arrihej.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>{0} u zëvendësua me sukses në dosjen Mods!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Zëvendësimi i skedarit dështoi: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>U eksportua në {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} është gati për lojë</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Përditëso</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

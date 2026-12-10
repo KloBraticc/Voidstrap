@@ -8036,6 +8036,15 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   <data name="Accounts.ImportCookie" xml:space="preserve">
     <value>Importēt sīkfailu</value>
   </data>
+  <data name="Accounts.Continue" xml:space="preserve">
+    <value>Turpināt no vietas, kur apstājāties</value>
+  </data>
+  <data name="Accounts.Continue.Empty" xml:space="preserve">
+    <value>Šim kontam nav nesena spēle</value>
+  </data>
+  <data name="Accounts.Continue.LastPlayed" xml:space="preserve">
+    <value>Pēdējo reizi spēlēts {0}</value>
+  </data>
   <data name="Accounts.Search" xml:space="preserve">
     <value>Meklēt kontus</value>
   </data>
@@ -11249,6 +11258,189 @@ Iespējot RiShade?</value>
     <value>RiShade palaiž oficiālo ReShade kā pārklājumu virs Roblox. Tas nekad neko neievada Roblox klientā.
 
 Iespējot RiShade?</value>
+  </data>
+  <data name="Ui.Restarting" xml:space="preserve">
+    <value>Restartē</value>
+  </data>
+  <data name="Ui.RestartFailed" xml:space="preserve">
+    <value>Restartēšana neizdevās</value>
+  </data>
+  <data name="Ui.ChooseSidebarImage" xml:space="preserve">
+    <value>Izvēlieties sānjoslas attēlu</value>
+  </data>
+  <data name="Ui.NotInstalled" xml:space="preserve">
+    <value>Nav instalēts</value>
+  </data>
+  <data name="Ui.RobloxVersionError" xml:space="preserve">
+    <value>Roblox versijas kļūda: {0}</value>
+  </data>
+  <data name="Ui.LoadingReleases" xml:space="preserve">
+    <value>Ielādē laidienus no GitHub</value>
+  </data>
+  <data name="Ui.FlagsAdded" xml:space="preserve">
+    <value>Pievienotas karodziņas: {0}</value>
+  </data>
+  <data name="Ui.SelectedCount" xml:space="preserve">
+    <value>Atlasīts: {0}</value>
+  </data>
+  <data name="Ui.EntryCannotRevert" xml:space="preserve">
+    <value>Šo ierakstu nevar atsaukt.</value>
+  </data>
+  <data name="Ui.NoFlagsToDelete" xml:space="preserve">
+    <value>Nav karodziņu, ko dzēst.</value>
+  </data>
+  <data name="Ui.NoFlagsToCopy" xml:space="preserve">
+    <value>Nav karodziņu, ko kopēt.</value>
+  </data>
+  <data name="Ui.NoFlagsToExport" xml:space="preserve">
+    <value>Nav karodziņu, ko eksportēt.</value>
+  </data>
+  <data name="Ui.CopiedBase64" xml:space="preserve">
+    <value>{0} karodziņas kopētas starpliktuvē kā Base64.</value>
+  </data>
+  <data name="Ui.CopiedGroupedJson" xml:space="preserve">
+    <value>{0} karodziņas kopētas starpliktuvē kā sagrupēts JSON.</value>
+  </data>
+  <data name="Ui.CopiedJson" xml:space="preserve">
+    <value>{0} karodziņas kopētas starpliktuvē kā JSON.</value>
+  </data>
+  <data name="Ui.SaveJsonOrTxt" xml:space="preserve">
+    <value>Saglabāt JSON vai TXT failu</value>
+  </data>
+  <data name="Ui.NoNvidiaSettingsToExport" xml:space="preserve">
+    <value>Nav NVIDIA iestatījumu, ko eksportēt.</value>
+  </data>
+  <data name="Ui.ExportNvidiaProfile" xml:space="preserve">
+    <value>Eksportēt NVIDIA profilu</value>
+  </data>
+  <data name="Ui.NvidiaProfileExported" xml:space="preserve">
+    <value>NVIDIA profils veiksmīgi eksportēts.</value>
+  </data>
+  <data name="Ui.NoNvidiaFlagsToReset" xml:space="preserve">
+    <value>Nav NVIDIA karodziņu, ko atiestatīt.</value>
+  </data>
+  <data name="Ui.CopiedNvidia" xml:space="preserve">
+    <value>{0} karodziņas kopētas starpliktuvē kā {1}.</value>
+  </data>
+  <data name="Ui.ClipboardUnavailable" xml:space="preserve">
+    <value>Nevarēja piekļūt starpliktuvei: {0}</value>
+  </data>
+  <data name="Ui.FileTooLargePreview" xml:space="preserve">
+    <value>Šis fails ir pārāk liels priekšskatījumam.</value>
+  </data>
+  <data name="Ui.CouldNotLoadPreview" xml:space="preserve">
+    <value>Nevarēja ielādēt priekšskatījumu.</value>
+  </data>
+  <data name="Ui.ChooseAppIcon" xml:space="preserve">
+    <value>Izvēlieties lietotnes ikonu</value>
+  </data>
+  <data name="Ui.SelectBackgroundFile" xml:space="preserve">
+    <value>Izvēlieties fona failu</value>
+  </data>
+  <data name="Ui.SelectStartupSound" xml:space="preserve">
+    <value>Izvēlieties palaišanas skaņu</value>
+  </data>
+  <data name="Ui.SelectBackgroundImage" xml:space="preserve">
+    <value>Izvēlieties fona attēlu</value>
+  </data>
+  <data name="Ui.ChooseInstallLocation" xml:space="preserve">
+    <value>Izvēlieties jaunu Voidstrap instalēšanas vietu</value>
+  </data>
+  <data name="Ui.LoadingModsFrom" xml:space="preserve">
+    <value>Ielādē modifikācijas no {0}</value>
+  </data>
+  <data name="Ui.CatalogUnreachable" xml:space="preserve">
+    <value>Katalogu nevarēja sasniegt. Pārbaudiet savienojumu un mēģiniet vēlreiz.</value>
+  </data>
+  <data name="Ui.ModHiddenSafety" xml:space="preserve">
+    <value>Šī modifikācija tika paslēpta, jo tā neizturēja drošības pārbaudes.</value>
+  </data>
+  <data name="Ui.ModOpenFailed" xml:space="preserve">
+    <value>Šo modifikāciju nevarēja atvērt. Pārbaudiet savienojumu un mēģiniet vēlreiz.</value>
+  </data>
+  <data name="Ui.ImportCursorSet" xml:space="preserve">
+    <value>Importēt kursora komplektu</value>
+  </data>
+  <data name="Ui.ExportCursorSet" xml:space="preserve">
+    <value>Eksportēt kursora komplektu</value>
+  </data>
+  <data name="Ui.Verifying" xml:space="preserve">
+    <value>Pārbauda</value>
+  </data>
+  <data name="Ui.VerifyingPercent" xml:space="preserve">
+    <value>Pārbauda {0}%</value>
+  </data>
+  <data name="Ui.UpdateAvailable" xml:space="preserve">
+    <value>Pieejams atjauninājums</value>
+  </data>
+  <data name="Ui.UpToDate" xml:space="preserve">
+    <value>Jaunākā versija</value>
+  </data>
+  <data name="Ui.RosemaryArchOnly" xml:space="preserve">
+    <value>Rosemary darbojas tikai uz x86_64 Linux</value>
+  </data>
+  <data name="Ui.RunsStudioOnLinux" xml:space="preserve">
+    <value>Palaidž Roblox Studio uz Linux</value>
+  </data>
+  <data name="Ui.Preparing" xml:space="preserve">
+    <value>Sagatavo</value>
+  </data>
+  <data name="Ui.DownloadingPercent" xml:space="preserve">
+    <value>Lejupielādē {0}%</value>
+  </data>
+  <data name="Ui.Removing" xml:space="preserve">
+    <value>Noņem</value>
+  </data>
+  <data name="Ui.ChooseInstallFolder" xml:space="preserve">
+    <value>Izvēlieties, kur instalēt {0}</value>
+  </data>
+  <data name="Ui.Moving" xml:space="preserve">
+    <value>Pārvieto</value>
+  </data>
+  <data name="Ui.LocateClientFolder" xml:space="preserve">
+    <value>Atrodiet savu VoidstrapClient mapi</value>
+  </data>
+  <data name="Ui.ChooseRojoFolder" xml:space="preserve">
+    <value>Izvēlieties Rojo projekta mapi</value>
+  </data>
+  <data name="Ui.ChooseWaterImages" xml:space="preserve">
+    <value>Izvēlieties ūdens animācijas attēlus</value>
+  </data>
+  <data name="Ui.StartingVoidstrap" xml:space="preserve">
+    <value>Palaiž Voidstrap</value>
+  </data>
+  <data name="Ui.SelectDeathSound" xml:space="preserve">
+    <value>Izvēlieties pielāgotu nāves skaņu</value>
+  </data>
+  <data name="Ui.ChooseHomepageBackground" xml:space="preserve">
+    <value>Izvēlieties sākumlapas fonu</value>
+  </data>
+  <data name="Ui.SelectReplacementFor" xml:space="preserve">
+    <value>Izvēlieties {0} aizstājēju</value>
+  </data>
+  <data name="Ui.ExportFileTitle" xml:space="preserve">
+    <value>Eksportēt {0}</value>
+  </data>
+  <data name="Ui.Unknown" xml:space="preserve">
+    <value>Nezināms</value>
+  </data>
+  <data name="Ui.AnnouncementsUnreachable" xml:space="preserve">
+    <value>Paziņojumu plūsmu nevarēja sasniegt.</value>
+  </data>
+  <data name="Ui.SuccessfullyReplaced" xml:space="preserve">
+    <value>Veiksmīgi aizstāts {0} jūsu Mods mapē!</value>
+  </data>
+  <data name="Ui.FailedToReplaceFile" xml:space="preserve">
+    <value>Neizdevās aizstāt failu: {0}</value>
+  </data>
+  <data name="Ui.ExportedTo" xml:space="preserve">
+    <value>Eksportēts uz {0}</value>
+  </data>
+  <data name="Ui.RobloxReadyToPlay" xml:space="preserve">
+    <value>Roblox {0} ir gatavs spēlēšanai</value>
+  </data>
+  <data name="Ui.UpdateButton" xml:space="preserve">
+    <value>Atjaunināt</value>
   </data>
   <data name="Stats.Title" xml:space="preserve">
     <value>Statistika</value>

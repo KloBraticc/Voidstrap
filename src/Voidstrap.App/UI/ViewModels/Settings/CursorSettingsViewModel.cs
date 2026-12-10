@@ -471,7 +471,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
     {
         Microsoft.Win32.OpenFileDialog dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Import a cursor set",
+            Title = Strings.Ui_ImportCursorSet,
             Filter = "Zip files (*.zip)|*.zip",
         };
         if (dialog.ShowDialog() != true)
@@ -489,7 +489,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             return;
         Microsoft.Win32.SaveFileDialog dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export cursor set",
+            Title = Strings.Ui_ExportCursorSet,
             FileName = name + ".zip",
             Filter = "Zip files (*.zip)|*.zip",
         };
