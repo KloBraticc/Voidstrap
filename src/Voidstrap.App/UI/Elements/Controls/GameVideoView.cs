@@ -279,7 +279,7 @@ public sealed class GameVideoView : ContentControl
             string source = Uri.EscapeDataString(Path.GetFileName(path));
             await File.WriteAllTextAsync(
                 Path.Combine(Path.GetDirectoryName(path)!, page),
-                "<!doctype html><html><body style=\"margin:0;background:#000000;overflow:hidden\">"
+                "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
                     + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:contain;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
                     + "</body></html>"
             );
