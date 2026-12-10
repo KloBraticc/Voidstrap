@@ -192,7 +192,7 @@ public static class GithubUpdater
                 LinuxInstallationKind.Flatpak => LinuxBundleInstaller.GetFlatpakAssetName(tag),
                 LinuxInstallationKind.Debian => LinuxBundleInstaller.GetDebianAssetName(tag),
                 LinuxInstallationKind.Rpm => LinuxBundleInstaller.GetRpmAssetName(tag),
-                LinuxInstallationKind.Arch => LinuxInstallationUpdates.ArchRecipeAssetName,
+                LinuxInstallationKind.Arch => LinuxBundleInstaller.GetArchAssetName(tag),
                 _ => null,
             };
         }
@@ -207,8 +207,16 @@ public static class GithubUpdater
         string? expected = GetLinuxAssetName(release.TagName ?? "", kind);
         if (expected is null)
             return null;
+        GithubReleaseAsset? asset = FindNamedLinuxAsset(release, expected);
+        if (asset == null && kind == LinuxInstallationKind.Arch)
+            asset = FindNamedLinuxAsset(release, LinuxInstallationUpdates.ArchRecipeAssetName);
+        return asset;
+    }
+
+    private static GithubReleaseAsset? FindNamedLinuxAsset(Voidstrap.Models.APIs.GitHub.GithubRelease release, string name)
+    {
         return release.Assets?.FirstOrDefault(asset =>
-            asset != null && string.Equals(asset.Name, expected, StringComparison.Ordinal) && IsInstallableAsset(asset)
+            asset != null && string.Equals(asset.Name, name, StringComparison.Ordinal) && IsInstallableAsset(asset)
         );
     }
 
@@ -477,7 +485,7 @@ public static class GithubUpdater
                     cancellationToken
                 )
                 .ConfigureAwait(false),
-            LinuxInstallationKind.Arch => await UpdateLinuxArch(
+            LinuxInstallationKind.Arch when string.Equals(asset.Name, LinuxInstallationUpdates.ArchRecipeAssetName, StringComparison.Ordinal) => await UpdateLinuxArch(
                     asset.BrowserDownloadUrl,
                     asset.Name,
                     digest,

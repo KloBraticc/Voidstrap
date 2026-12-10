@@ -296,6 +296,7 @@ public static partial class LinuxInstallationUpdates
 			LinuxInstallationKind.Flatpak => await InstallFlatpakAsync(processes, installation, fullPackagePath, cancellationToken).ConfigureAwait(false),
 			LinuxInstallationKind.Debian => await InstallDebianAsync(processes, fullPackagePath, cancellationToken).ConfigureAwait(false),
 			LinuxInstallationKind.Rpm => await InstallRpmAsync(processes, installation, fullPackagePath, cancellationToken).ConfigureAwait(false),
+			LinuxInstallationKind.Arch => await InstallArchAsync(processes, fullPackagePath, cancellationToken).ConfigureAwait(false),
 			_ => OperationResult.Fail("UnsupportedPackage", "The detected Linux installation cannot use this package")
 		};
 	}
@@ -491,6 +492,13 @@ public static partial class LinuxInstallationUpdates
 		if (!result.Succeeded || result.Value is not { ExitCode: 0 })
 			return FailureFromExecution("PackageUpdateFailed", "rpm-ostree could not stage the Voidstrap update", result);
 		return OperationResult.Fail(RestartRequiredCode, "The update is staged, restart the computer to finish installing it");
+	}
+
+	private static async Task<OperationResult> InstallArchAsync(IProcessService processes, string packagePath, CancellationToken cancellationToken)
+	{
+		List<ProcessCommand> commands = [];
+		AddElevatedCommand(processes, commands, "pacman", ["--upgrade", "--noconfirm", packagePath]);
+		return await ExecuteCommandsAsync(processes, commands, cancellationToken).ConfigureAwait(false);
 	}
 
 	public static async Task<OperationResult> InstallArchRecipeAsync(

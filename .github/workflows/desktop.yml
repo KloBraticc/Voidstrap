@@ -1004,11 +1004,66 @@ jobs:
         with:
           dotnet-version: 10.0.403
       - *dependency-cache
-      - run: sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y build-essential gcc-aarch64-linux-gnu binutils desktop-file-utils file
+      - run: sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y build-essential gcc-aarch64-linux-gnu binutils desktop-file-utils file libarchive-tools zstd
       - run: bash build/Packaging/Linux/package.sh ${{ matrix.rid }} '' ${{ matrix.format }} artifacts/packages
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ matrix.rid }}-${{ matrix.format }}
+          path: artifacts/packages
+
+  linux_arch_packages:
+    if: (github.event_name != 'workflow_dispatch' || !inputs.macos_overlay_only) && needs.scope.outputs.full == 'true'
+    needs: scope
+    name: Linux Arch package validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: 10.0.403
+      - *dependency-cache
+      - run: sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y build-essential gcc-aarch64-linux-gnu binutils desktop-file-utils file libarchive-tools zstd
+      - run: bash build/Packaging/Linux/package.sh linux-x64 '' arch artifacts/packages
+      - run: bash build/Packaging/Linux/package.sh linux-arm64 '' arch artifacts/packages
+      - name: Check the package metadata
+        run: |
+          version="$(sed -n 's:^[[:space:]]*<VoidstrapVersion>\(.*\)</VoidstrapVersion>[[:space:]]*$:\1:p' Directory.Build.props | head -n 1)"
+          x64="artifacts/packages/Voidstrap_${version}_x86_64.pkg.tar.zst"
+          arm64="artifacts/packages/Voidstrap_${version}_aarch64.pkg.tar.zst"
+          test -s "$x64"
+          test -s "$arm64"
+          bsdtar -xOf "$x64" .PKGINFO > "$RUNNER_TEMP/pkginfo"
+          grep -qx 'pkgname = voidstrap-bin' "$RUNNER_TEMP/pkginfo"
+          grep -qx "pkgver = ${version}-1" "$RUNNER_TEMP/pkginfo"
+          grep -qx 'arch = x86_64' "$RUNNER_TEMP/pkginfo"
+          grep -qx 'provides = voidstrap' "$RUNNER_TEMP/pkginfo"
+          bsdtar -tf "$x64" | grep -qx 'usr/bin/voidstrap'
+          bsdtar -tf "$x64" | grep -qx 'usr/lib/voidstrap/Voidstrap'
+          bsdtar -xOf "$arm64" .PKGINFO | grep -qx 'arch = aarch64'
+      - name: Install the package on Arch Linux
+        run: |
+          version="$(sed -n 's:^[[:space:]]*<VoidstrapVersion>\(.*\)</VoidstrapVersion>[[:space:]]*$:\1:p' Directory.Build.props | head -n 1)"
+          package="$PWD/artifacts/packages/Voidstrap_${version}_x86_64.pkg.tar.zst"
+          for attempt in 1 2 3 4 5; do
+            docker pull archlinux:base && break
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep $((attempt * 15))
+          done
+          docker run --rm -e LC_ALL=C -v "$package:/tmp/voidstrap.pkg.tar.zst:ro" archlinux:base bash -euc '
+            pacman -U --noconfirm --nodeps --nodeps /tmp/voidstrap.pkg.tar.zst
+            pacman -Qkk voidstrap-bin
+            test "$(readlink -f /usr/bin/voidstrap)" = /usr/lib/voidstrap/Voidstrap
+            test -x /usr/lib/voidstrap/Voidstrap
+            pacman -Qi voidstrap-bin | grep -qx "Provides.*voidstrap"
+            pacman -Qi voidstrap-bin | grep -qx "Conflicts With.*voidstrap"
+            pacman -U --noconfirm --nodeps --nodeps /tmp/voidstrap.pkg.tar.zst
+            pacman -Qkk voidstrap-bin
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-arch-packages
           path: artifacts/packages
 
   linux_rpm_packages:

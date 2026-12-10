@@ -178,10 +178,10 @@ The image library uses `cargo-zigbuild` for musl targets, cross compiling and ol
 
 **Release packages (optional)**
 
-To make `.tar.gz`, `.deb`, `.rpm`, `.AppImage` and `.flatpak` files, install [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/linux-overview) and the packaging tools. On Ubuntu or Debian:
+To make `.tar.gz`, `.deb`, `.rpm`, `.pkg.tar.zst`, `.AppImage` and `.flatpak` files, install [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/linux-overview) and the packaging tools. On Ubuntu or Debian:
 
 ```bash
-sudo apt-get install build-essential curl ca-certificates binutils dpkg rpm flatpak flatpak-builder
+sudo apt-get install build-essential curl ca-certificates binutils dpkg rpm flatpak flatpak-builder libarchive-tools zstd
 ```
 
 Then run:
@@ -194,6 +194,7 @@ Output: `PublishedBuilds/Linux`. The first run downloads AppImage tools, support
 
 * To build only an AppImage, replace `-LinuxPackages` with `-AppImage`. Keep `curl`, `ca-certificates`, `binutils` and `dpkg`. RPM and Flatpak tools are unnecessary.
 * Add `-SkipAppImage` to build the other packages without AppImage.
+* The `Voidstrap_<version>_<architecture>.pkg.tar.zst` files are Arch Linux packages. Install one with `sudo pacman -U`, and the app updates itself from the same package afterwards.
 * Select `linux-arm64`, `linux-musl-x64` or `linux-musl-arm64` with `-Only` for those targets. Musl targets produce only a `.tar.gz`.
 * Full packaging is attempted by default. `-LinuxPackages` fails if tools are missing. Otherwise, the script may fall back to a plain executable. Check the final notes.
 

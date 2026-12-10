@@ -30,20 +30,20 @@ if [ -z "$VERSION" ]; then
 fi
 
 case "$RID" in
-  linux-x64) DEB_ARCH="amd64"; RPM_ARCH="x86_64"; APPIMAGE_ARCH="x86_64" ;;
-  linux-arm64) DEB_ARCH="arm64"; RPM_ARCH="aarch64"; APPIMAGE_ARCH="aarch64" ;;
-  linux-musl-x64) DEB_ARCH="amd64"; RPM_ARCH="x86_64"; APPIMAGE_ARCH="x86_64" ;;
-  linux-musl-arm64) DEB_ARCH="arm64"; RPM_ARCH="aarch64"; APPIMAGE_ARCH="aarch64" ;;
+  linux-x64) DEB_ARCH="amd64"; RPM_ARCH="x86_64"; APPIMAGE_ARCH="x86_64"; PACMAN_ARCH="x86_64" ;;
+  linux-arm64) DEB_ARCH="arm64"; RPM_ARCH="aarch64"; APPIMAGE_ARCH="aarch64"; PACMAN_ARCH="aarch64" ;;
+  linux-musl-x64) DEB_ARCH="amd64"; RPM_ARCH="x86_64"; APPIMAGE_ARCH="x86_64"; PACMAN_ARCH="x86_64" ;;
+  linux-musl-arm64) DEB_ARCH="arm64"; RPM_ARCH="aarch64"; APPIMAGE_ARCH="aarch64"; PACMAN_ARCH="aarch64" ;;
   *) echo "Unsupported Linux runtime identifier"; exit 1 ;;
 esac
 
 case "$FORMAT" in
-  deb|rpm|appimage|tar) ;;
+  deb|rpm|arch|appimage|tar) ;;
   *) echo "Unsupported package format"; exit 1 ;;
 esac
 
 case "$RID:$FORMAT" in
-  linux-musl-x64:deb|linux-musl-x64:rpm|linux-musl-x64:appimage|linux-musl-arm64:deb|linux-musl-arm64:rpm|linux-musl-arm64:appimage)
+  linux-musl-x64:deb|linux-musl-x64:rpm|linux-musl-x64:arch|linux-musl-x64:appimage|linux-musl-arm64:deb|linux-musl-arm64:rpm|linux-musl-arm64:arch|linux-musl-arm64:appimage)
     echo "This package format requires a glibc runtime identifier"
     exit 1
     ;;
@@ -53,6 +53,10 @@ APPIMAGE_TOOL=""
 case "$FORMAT" in
   deb) command -v dpkg-deb >/dev/null 2>&1 || { echo "The Debian package tool is unavailable"; exit 1; } ;;
   rpm) command -v rpmbuild >/dev/null 2>&1 || { echo "The RPM package tool is unavailable"; exit 1; } ;;
+  arch)
+    command -v bsdtar >/dev/null 2>&1 || { echo "The Arch package tool is unavailable"; exit 1; }
+    command -v zstd >/dev/null 2>&1 || { echo "The zstd compressor is unavailable"; exit 1; }
+    ;;
   appimage)
     APPIMAGE_TOOL="${APPIMAGETOOL:-$(command -v appimagetool || true)}"
     [ -n "$APPIMAGE_TOOL" ] && [ -f "$APPIMAGE_TOOL" ] || { echo "The AppImage package tool is unavailable"; exit 1; }
@@ -70,6 +74,7 @@ OUTPUT="$(cd "$OUTPUT" && pwd)"
 case "$FORMAT" in
   deb) FINAL_TARGET="$OUTPUT/Voidstrap_${VERSION}_${DEB_ARCH}.deb" ;;
   rpm) FINAL_TARGET="$OUTPUT/Voidstrap_${VERSION}_${RPM_ARCH}.rpm" ;;
+  arch) FINAL_TARGET="$OUTPUT/Voidstrap_${VERSION}_${PACMAN_ARCH}.pkg.tar.zst" ;;
   appimage) FINAL_TARGET="$OUTPUT/Voidstrap_${VERSION}_${APPIMAGE_ARCH}.AppImage" ;;
   tar) FINAL_TARGET="$OUTPUT/Voidstrap_${VERSION}_${RID}.tar.gz" ;;
 esac
@@ -314,6 +319,126 @@ case "$FORMAT" in
     sed -e "s/@VERSION@/$VERSION/g" -e "s/@ARCH@/$RPM_ARCH/g" -e "s/@DATE@/$RPM_DATE/g" "$ROOT/build/Packaging/Linux/voidstrap.spec.in" > "$RPMROOT/SPECS/voidstrap.spec"
     rpmbuild --define "_topdir $RPMROOT" --define "_dbpath $RPMROOT/rpmdb" --target "$RPM_ARCH" -bb "$RPMROOT/SPECS/voidstrap.spec"
     cp "$RPMROOT/RPMS/$RPM_ARCH/voidstrap-$VERSION-1.$RPM_ARCH.rpm" "$TARGET"
+    ;;
+  arch)
+    TARGET="$STAGE/Voidstrap_${VERSION}_${PACMAN_ARCH}.pkg.tar.zst"
+    ROOTFS="$STAGE/arch"
+    mkdir -p "$ROOTFS/usr/lib/voidstrap" "$ROOTFS/usr/bin" "$ROOTFS/usr/share/applications" "$ROOTFS/usr/share/icons/hicolor/256x256/apps" "$ROOTFS/usr/share/metainfo" "$ROOTFS/usr/share/licenses/voidstrap-bin"
+    cp "$PUBLISH/Voidstrap" "$ROOTFS/usr/lib/voidstrap/Voidstrap"
+    if [ -f "$PUBLISH/Voidstrap.net11" ]; then
+      cp "$PUBLISH/Voidstrap.net11" "$ROOTFS/usr/lib/voidstrap/Voidstrap.net11"
+    fi
+    ln -s /usr/lib/voidstrap/Voidstrap "$ROOTFS/usr/bin/voidstrap"
+    cp "$DESKTOP_FILE" "$ROOTFS/usr/share/applications/$APPLICATION_ID.desktop"
+    cp "$ICON_FILE" "$ROOTFS/usr/share/icons/hicolor/256x256/apps/$APPLICATION_ID.png"
+    cp "$METAINFO_FILE" "$ROOTFS/usr/share/metainfo/$APPLICATION_ID.metainfo.xml"
+    cp "$LICENSE_FILE" "$ROOTFS/usr/share/licenses/voidstrap-bin/LICENSE"
+    cp "$PUBLISH/licenses/"* "$ROOTFS/usr/share/licenses/voidstrap-bin/"
+    chmod 755 "$ROOTFS/usr/lib/voidstrap/Voidstrap"
+    if [ -f "$ROOTFS/usr/lib/voidstrap/Voidstrap.net11" ]; then
+      chmod 755 "$ROOTFS/usr/lib/voidstrap/Voidstrap.net11"
+    fi
+    chmod 644 "$ROOTFS/usr/share/licenses/voidstrap-bin/"*
+    chmod -R go-w "$ROOTFS"
+    BUILD_DATE="${SOURCE_DATE_EPOCH:-$(date +%s)}"
+    case "$BUILD_DATE" in
+      ''|*[!0-9]*) BUILD_DATE="$(date +%s)" ;;
+    esac
+    INSTALLED_SIZE="$(du -sb "$ROOTFS" | cut -f1)"
+    cat > "$ROOTFS/.PKGINFO" <<PKGINFO
+pkgname = voidstrap-bin
+pkgbase = voidstrap-bin
+pkgver = $VERSION-1
+pkgdesc = Customize and launch Roblox through Sober on Linux
+url = https://github.com/KloBraticc/Voidstrap
+builddate = $BUILD_DATE
+packager = Voidstrap
+size = $INSTALLED_SIZE
+arch = $PACMAN_ARCH
+license = GPL-3.0-only
+license = MIT
+license = OFL-1.1
+license = CC-BY-4.0
+license = Apache-2.0
+license = BSD-2-Clause
+license = BSD-3-Clause
+license = Zlib
+license = Unicode-DFS-2016
+depend = glibc
+depend = gcc-libs
+depend = zlib
+depend = vulkan-icd-loader
+depend = vulkan-driver
+depend = libx11
+depend = libxext
+depend = libxrender
+depend = libxrandr
+depend = libxi
+depend = libxcursor
+depend = libxfixes
+depend = libice
+depend = libsm
+depend = fontconfig
+depend = freetype2
+depend = ttf-font
+depend = libxkbcommon
+depend = libxkbcommon-x11
+depend = wayland
+depend = dbus
+depend = libpulse
+depend = libglvnd
+depend = openssl
+depend = ca-certificates
+depend = flatpak
+depend = hicolor-icon-theme
+depend = xdg-utils
+depend = desktop-file-utils
+depend = glib2
+depend = libnotify
+depend = libsecret
+depend = gstreamer
+depend = gst-plugins-base
+depend = gst-plugins-good
+depend = gst-plugins-bad
+depend = gst-libav
+depend = webkit2gtk-4.1
+optdepend = vulkan-swrast: software rendering when no GPU Vulkan driver works
+optdepend = polkit: administrator authorization for system updates and host integrations
+optdepend = pipewire: Roblox audio session controls
+optdepend = wireplumber: Roblox audio session controls
+optdepend = xorg-xrandr: display refresh rate detection
+provides = voidstrap
+conflict = voidstrap
+PKGINFO
+    cat > "$ROOTFS/.INSTALL" <<'INSTALL'
+post_install() {
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database -q /usr/share/applications || true
+    fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+    fi
+}
+post_upgrade() {
+    post_install
+}
+post_remove() {
+    post_install
+}
+INSTALL
+    chmod 644 "$ROOTFS/.PKGINFO" "$ROOTFS/.INSTALL"
+    (
+      cd "$ROOTFS"
+      bsdtar --uid 0 --gid 0 --uname root --gname root --format=mtree --options='!all,use-set,type,uid,gid,mode,time,size,md5,sha256,link' -czf .MTREE --exclude .PKGINFO --exclude .INSTALL --exclude .MTREE .
+    )
+    UNCOMPRESSED="$STAGE/voidstrap.pkg.tar"
+    bsdtar --uid 0 --gid 0 --uname root --gname root -cf "$UNCOMPRESSED" -C "$ROOTFS" .PKGINFO .INSTALL .MTREE usr
+    zstd -T0 -19 -q -f -o "$TARGET" "$UNCOMPRESSED"
+    rm -f "$UNCOMPRESSED"
+    bsdtar -tf "$TARGET" > "$STAGE/arch-contents.txt"
+    grep -qx '.PKGINFO' "$STAGE/arch-contents.txt"
+    grep -qx 'usr/lib/voidstrap/Voidstrap' "$STAGE/arch-contents.txt"
+    grep -qx 'usr/bin/voidstrap' "$STAGE/arch-contents.txt"
     ;;
   appimage)
     TARGET="$STAGE/Voidstrap_${VERSION}_${APPIMAGE_ARCH}.AppImage"

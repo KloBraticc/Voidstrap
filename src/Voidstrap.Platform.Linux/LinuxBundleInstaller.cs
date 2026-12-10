@@ -126,6 +126,18 @@ public static partial class LinuxBundleInstaller
 		return $"Voidstrap_{version}_{architecture}.rpm";
 	}
 
+	public static string GetArchAssetName(string tag)
+	{
+		string version = ValidateReleaseTag(tag);
+		string architecture = RuntimeInformation.OSArchitecture switch
+		{
+			Architecture.X64 => "x86_64",
+			Architecture.Arm64 => "aarch64",
+			_ => throw new PlatformNotSupportedException("The current Linux architecture is unsupported")
+		};
+		return $"Voidstrap_{version}_{architecture}.pkg.tar.zst";
+	}
+
 	public static string GetFlatpakAssetName(string tag)
 	{
 		string version = ValidateReleaseTag(tag);

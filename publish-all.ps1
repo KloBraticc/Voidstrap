@@ -95,7 +95,7 @@ $WinProj   = [System.IO.Path]::GetFullPath((Join-Path $Root 'src/Voidstrap.App/V
 $CrossProj = [System.IO.Path]::GetFullPath((Join-Path $Root 'src/Voidstrap.Cross/Voidstrap.Cross.csproj'))
 $Sln       = [System.IO.Path]::GetFullPath((Join-Path $Root 'Voidstrap.sln'))
 $IsLinuxHost = [System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.Runtime.InteropServices.OSPlatform]::Linux)
-$LinuxPackagingTools = @('dpkg-deb', 'rpmbuild', 'flatpak', 'flatpak-builder')
+$LinuxPackagingTools = @('dpkg-deb', 'rpmbuild', 'flatpak', 'flatpak-builder', 'bsdtar', 'zstd')
 
 if ($Parallel -and $Sequential) {
     throw 'Parallel and Sequential cannot be selected together.'
@@ -1023,7 +1023,7 @@ function Start-TargetPackaging {
         $glibc = -not $rid.StartsWith('linux-musl-', [System.StringComparison]::Ordinal)
         $formats = @('tar')
         if ($glibc) {
-            $formats += 'deb', 'rpm'
+            $formats += 'deb', 'rpm', 'arch'
             if ($appImageTool) { $formats += 'appimage' }
         }
         $steps = @($formats | ForEach-Object { [pscustomobject]@{ Label = "$($Job.Target.Name) $_"; Arguments = @($context.LinuxScript, $rid, $version, $_, $outputPath, $executablePath) } })
@@ -2085,7 +2085,7 @@ if ($selectedLinuxTargets.Count -gt 0) {
     if ($wantLinuxPackages) {
         $plannedFormats = @('tar.gz')
         if ($glibcLinuxTargets.Count -gt 0) {
-            $plannedFormats += 'deb', 'rpm'
+            $plannedFormats += 'deb', 'rpm', 'pkg.tar.zst'
             if ($appImageTool) { $plannedFormats += 'AppImage' }
             $plannedFormats += 'Flatpak'
         }
