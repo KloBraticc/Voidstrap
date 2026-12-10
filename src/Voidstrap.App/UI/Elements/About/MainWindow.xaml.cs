@@ -60,4 +60,18 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Close();
     }
 
+    private void AboutLinksNavItem_Click(object sender, RoutedEventArgs e)
+    {
+        AboutLinksPopup.IsOpen = !AboutLinksPopup.IsOpen;
+    }
+
+    private void AboutLink_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button button && button.Tag is string url)
+        {
+            AboutLinksPopup.IsOpen = false;
+            Utilities.OpenWebLink(url);
+        }
+    }
+
 }
