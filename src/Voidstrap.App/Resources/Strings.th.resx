@@ -11784,4 +11784,46 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>เต็มจอ</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ Roblox หรือป้อนชื่อผู้ใช้เพื่อสร้าง {0} Wrapped</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ไม่พบผู้ใช้ Roblox รายนั้น ตรวจสอบชื่อผู้ใช้หรือ ID ผู้ใช้แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ไม่สามารถโหลดได้ในขณะนี้ ลองรีเฟรชหน้าเว็บหรือตรวจสอบการเชื่อมต่อของคุณ</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>กำลังรวบรวมเรื่องราว {0} Roblox ของคุณ...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วย Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>ป้อน Roblox @username หรือ ID</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>โหลด</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>ค้นหาบัญชี Roblox อื่น</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>เล่นซ้ำ</value>
+  </data>
 </root>

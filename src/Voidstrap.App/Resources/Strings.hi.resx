@@ -11475,4 +11475,46 @@ RiShade चालू करें?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>पूर्ण स्क्रीन</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox में साइन इन करें या अपना {0} Wrapped उत्पन्न करने के लिए एक उपयोगकर्ता नाम दर्ज करें।</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>वह Roblox उपयोगकर्ता नहीं मिल सका। उपयोगकर्ता नाम या उपयोगकर्ता आईडी जांचें और पुनः प्रयास करें।</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped अभी लोड नहीं हो सका। पृष्ठ को ताज़ा करने या अपना कनेक्शन जाँचने का प्रयास करें।</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>आपकी {0} Roblox कहानी एकत्रित की जा रही है...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox से साइन इन करें</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username या आईडी दर्ज करें</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>लोड करें</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>ताज़ा करें</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>दूसरा Roblox खाता देखें</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>फिर से चलाएँ</value>
+  </data>
 </root>

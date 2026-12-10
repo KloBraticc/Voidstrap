@@ -11784,4 +11784,46 @@ Bật RiShade?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>Toàn màn hình</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Đăng nhập vào Roblox hoặc nhập tên người dùng để tạo {0} Wrapped của bạn.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>Không thể tìm thấy người dùng Roblox đó. Hãy kiểm tra tên người dùng hoặc ID người dùng và thử lại.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped không thể tải ngay bây giờ. Hãy thử làm mới trang hoặc kiểm tra kết nối của bạn.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>Đang thu thập câu chuyện {0} Roblox của bạn...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Đăng nhập bằng Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Nhập Roblox @username hoặc ID</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>Tải</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>Tra cứu tài khoản Roblox khác</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>Phát lại</value>
+  </data>
 </root>

@@ -11476,4 +11476,46 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>Toʻliq ekran</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox hisobiga kiring yoki {0} Wrapped ni yaratish uchun foydalanuvchi nomini kiriting.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>Bu Roblox foydalanuvchi topilmadi. Foydalanuvchi nomi yoki foydalanuvchi identifikatorini tekshiring va qayta urinib ko'ring.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped hozir yuklashni tugata olmadi. Ulanishni yangilang yoki tekshiring.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>{0} Roblox hikoyangiz jamlanmoqda...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox bilan tizimga kiring</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username yoki ID kiriting</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>Yuklash</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>Yangilash</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>Boshqa Roblox hisobini qidiring</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>Oldingi</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>Keyingisi</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>Takrorlash</value>
+  </data>
 </root>

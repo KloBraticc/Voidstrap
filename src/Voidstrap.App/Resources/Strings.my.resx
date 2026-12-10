@@ -11474,4 +11474,46 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>မျက်နှာပြင်အပြည့်</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox သို့ အကောင့်ဝင်ပါ သို့မဟုတ် သင်၏ {0} Wrapped ကို ထုတ်လုပ်ရန် အသုံးပြုသူအမည်ကို ထည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ထို Roblox အသုံးပြုသူကို ရှာမတွေ့ပါ။ အသုံးပြုသူအမည် သို့မဟုတ် အသုံးပြုသူ ID ကိုစစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ယခု မတင်နိုင်ပါ။ စာမျက်နှာကို ပြန်လည်စတင်ကြည့်ပါ သို့မဟုတ် သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>သင်၏ {0} Roblox ဇာတ်လမ်းကို စုစည်းနေသည်...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox ဖြင့် ဝင်ရောက်ပါ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username သို့မဟုတ် ID ထည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>တင်ပါ</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>ပြန်လည်ဆန်းသစ်ပါ</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>အခြား Roblox အကောင့်ကို ရှာကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>အရင်</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>နောက်တစ်ခု</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>ပြန်ဖွင့်သည်။</value>
+  </data>
 </root>

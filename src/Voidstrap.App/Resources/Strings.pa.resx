@@ -11475,4 +11475,46 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>ਪੂਰਾ ਸਕਰੀਨ</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ ਜਾਂ ਆਪਣਾ {0} Wrapped ਬਣਾਉਣ ਲਈ ਇੱਕ ਉਪਭੋਗਤਾ ਨਾਮ ਦਰਜ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ਉਸ Roblox ਉਪਭੋਗਤਾ ਨੂੰ ਨਹੀਂ ਲੱਭ ਸਕਿਆ। ਉਪਭੋਗਤਾ ਨਾਮ ਜਾਂ ਉਪਭੋਗਤਾ ID ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ਹੁਣੇ ਲੋਡ ਕਰਨਾ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਆਪਣੇ ਕਨੈਕਸ਼ਨ ਨੂੰ ਤਾਜ਼ਾ ਕਰਨ ਜਾਂ ਜਾਂਚਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>ਤੁਹਾਡੀ {0} Roblox ਕਹਾਣੀ ਇਕੱਠੀ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username ਜਾਂ ID ਦਾਖਲ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>ਤਾਜ਼ਾ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>ਇੱਕ ਹੋਰ Roblox ਖਾਤਾ ਦੇਖੋ</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>ਪਿਛਲਾ</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>ਅਗਲਾ</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>ਰੀਪਲੇ</value>
+  </data>
 </root>

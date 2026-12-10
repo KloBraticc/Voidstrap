@@ -11475,4 +11475,46 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>പൂർണ്ണ സ്ക്രീൻ</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox എന്നതിലേക്ക് സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ നിങ്ങളുടെ {0} Wrapped സൃഷ്ടിക്കുന്നതിന് ഒരു ഉപയോക്തൃനാമം നൽകുക.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ആ Roblox ഉപയോക്താവിനെ കണ്ടെത്താൻ കഴിഞ്ഞില്ല. ഉപയോക്തൃനാമമോ ഉപയോക്തൃ ഐഡിയോ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ഇപ്പോൾ ലോഡ് ചെയ്യുന്നത് പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പുതുക്കുകയോ പരിശോധിക്കുകയോ ചെയ്യുക.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>നിങ്ങളുടെ {0} Roblox സ്റ്റോറി ശേഖരിക്കുന്നു...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username അല്ലെങ്കിൽ ഐഡി നൽകുക</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ലോഡ് ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>പുതുക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>മറ്റൊരു Roblox അക്കൗണ്ട് നോക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>മുമ്പത്തെ</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>അടുത്തത്</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>വീണ്ടും പ്ലേ ചെയ്യുക</value>
+  </data>
 </root>

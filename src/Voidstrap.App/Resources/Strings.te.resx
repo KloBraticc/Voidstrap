@@ -11474,4 +11474,46 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>పూర్తి స్క్రీన్</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>మీ {0} Wrappedని రూపొందించడానికి Robloxకి సైన్ ఇన్ చేయండి లేదా వినియోగదారు పేరును నమోదు చేయండి.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ఆ Roblox వినియోగదారుని కనుగొనడం సాధ్యపడలేదు. వినియోగదారు పేరు లేదా వినియోగదారు IDని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ప్రస్తుతం లోడ్ కాలేదు. పేజీని రిఫ్రెష్ చేయడానికి ప్రయత్నించండి లేదా మీ కనెక్షన్‌ని తనిఖీ చేయండి.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>మీ {0} Roblox కథనాన్ని సేకరిస్తోంది...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Robloxతో సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username లేదా IDని నమోదు చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>లోడ్ చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>రిఫ్రెష్ చేయండి</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>మరొక Roblox ఖాతాను వెతకండి</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>మునుపటి</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>తదుపరి</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>రీప్లే చేయండి</value>
+  </data>
 </root>

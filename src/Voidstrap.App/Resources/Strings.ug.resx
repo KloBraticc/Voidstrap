@@ -11474,4 +11474,46 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>تولۇق ئېكران</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox غا كىرىڭ ياكى ئىشلەتكۈچى نامىنى كىرگۈزۈڭ {0} Wrapped.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>Roblox ئىشلەتكۈچىنى تاپالمىدى. ئىشلەتكۈچى ئىسمى ياكى ئىشلەتكۈچى كىملىكىنى تەكشۈرۈپ قايتا سىناڭ.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ھازىر يۈكنى تاماملىيالمىدى. ئۇلىنىشىڭىزنى يېڭىلاپ ياكى تەكشۈرۈپ بېقىڭ.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>{0} Roblox ھېكايىڭىزنى توپلاش ...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox بىلەن كىرىڭ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username ياكى كىملىكنى كىرگۈزۈڭ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>يۈكلەش</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>يېڭىلاش</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>باشقا Roblox ھېساباتىنى ئىزدەڭ</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>ئالدىنقى</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>كېيىنكى</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>قايتا قويۇش</value>
+  </data>
 </root>

@@ -11474,4 +11474,46 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>முழுத்திரை</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox இல் உள்நுழையவும் அல்லது உங்கள் {0} Wrapped உருவாக்க பயனர்பெயரை உள்ளிடவும்.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>அந்த Roblox பயனரைக் கண்டுபிடிக்க முடியவில்லை. பயனர்பெயர் அல்லது பயனர் ஐடியைச் சரிபார்த்து, மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped இப்போது ஏற்றுவதை முடிக்க முடியவில்லை. உங்கள் இணைப்பைப் புதுப்பிக்க அல்லது சரிபார்க்க முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>உங்கள் {0} Roblox கதையைச் சேகரிக்கிறது...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Roblox உடன் உள்நுழைக</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username அல்லது ஐடியை உள்ளிடவும்</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ஏற்றவும்</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>புதுப்பிக்கவும்</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>மற்றொரு Roblox கணக்கைப் பார்க்கவும்</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>முந்தைய</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>அடுத்து</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>மீண்டும் விளையாடு</value>
+  </data>
 </root>

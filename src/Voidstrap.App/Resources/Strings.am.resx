@@ -11474,4 +11474,46 @@ RiShade ይንቃ?</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>ሙሉ ስክሪን</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>ወደ Roblox ይግቡ ወይም የእርስዎን {0} Wrapped ለመፍጠር የተጠቃሚ ስም ያስገቡ።</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ያንን Roblox ተጠቃሚ ማግኘት አልተቻለም። የተጠቃሚ ስም ወይም የተጠቃሚ መታወቂያውን ያረጋግጡ እና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ጭነቱን አሁን መጨረስ አልቻለም። ግንኙነትዎን ለማደስ ይሞክሩ ወይም ይፈትሹ።</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>የእርስዎን {0} Roblox ታሪክን በማሰባሰብ ላይ...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>በRoblox ይግቡ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username ወይም መታወቂያ ያስገቡ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ጫን</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>አድስ</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>ሌላ Roblox መለያ ይፈልጉ</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>ቀዳሚ</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>ቀጥሎ</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>እንደገና አጫውት።</value>
+  </data>
 </root>

@@ -11474,4 +11474,46 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>Πλήρης οθόνη</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Συνδεθείτε στο Roblox ή πληκτρολογήστε ένα όνομα χρήστη για να δημιουργήσετε το {0} Wrapped σας.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εύρεση αυτού του Roblox χρήστη. Ελέγξτε το όνομα χρήστη ή το αναγνωριστικό χρήστη και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped δεν μπόρεσε να ολοκληρώσει τη φόρτωση αυτή τη στιγμή. Δοκιμάστε να ανανεώσετε ή να ελέγξετε τη σύνδεσή σας.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>Συγκεντρώνουμε την {0} Roblox ιστορία σας...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>Συνδεθείτε με Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Εισαγάγετε Roblox @username ή αναγνωριστικό</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>Φόρτωση</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>Ανανέωση</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>Αναζητήστε έναν άλλο λογαριασμό Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>Προηγούμενος</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>Επόμενος</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>Ξαναπαίζω</value>
+  </data>
 </root>

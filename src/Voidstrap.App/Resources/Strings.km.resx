@@ -11475,4 +11475,46 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>ពេញអេក្រង់</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>ចូល Roblox ឬបញ្ចូលឈ្មោះអ្នកប្រើប្រាស់ដើម្បីបង្កើត {0} Wrapped របស់អ្នក។</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>មិន​អាច​រក​ឃើញ​អ្នក​ប្រើ Roblox នោះ​ទេ។ ពិនិត្យឈ្មោះអ្នកប្រើប្រាស់ ឬលេខសម្គាល់អ្នកប្រើប្រាស់ ហើយព្យាយាមម្តងទៀត។</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped មិនអាចបញ្ចប់ការផ្ទុកនៅពេលនេះបានទេ។ សាកល្បងផ្ទុកឡើងវិញ ឬពិនិត្យមើលការតភ្ជាប់របស់អ្នក។</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>ប្រមូលផ្តុំរឿង {0} Roblox របស់អ្នក...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>ចូលដោយប្រើ Roblox</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>បញ្ចូល Roblox @username ឬ ID</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ផ្ទុក</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>ធ្វើឱ្យស្រស់</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>រកមើលគណនី Roblox ផ្សេងទៀត។</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>មុន</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>បន្ទាប់</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>ចាក់ឡើងវិញ</value>
+  </data>
 </root>

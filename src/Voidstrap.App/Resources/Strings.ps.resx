@@ -11475,4 +11475,46 @@ RiShade فعال شي؟</value>
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>بشپړ سکرین</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>Roblox ته ننوتل یا د خپل {0} Wrapped پیدا کولو لپاره یو کارن نوم دننه کړئ.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>هغه Roblox کارن ونه موندل شو. د کارن نوم یا کارن ID وګورئ او بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped همدا اوس د بارولو بشپړولو توان نه لري. هڅه وکړئ خپل اړیکه تازه کړئ یا چک کړئ.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>ستاسو د {0} Roblox کیسه راټولول ...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>د Roblox سره ننوتل</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>Roblox @username یا ID داخل کړئ</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>بارول</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>تازه کړئ</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>یو بل Roblox حساب وګورئ</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>مخکینی</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>بل</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>بیا پلی کول</value>
+  </data>
 </root>

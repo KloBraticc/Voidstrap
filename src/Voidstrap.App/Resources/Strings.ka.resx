@@ -11475,4 +11475,46 @@ Uptime: {1}
   <data name="Ui.FastFlags.Preview.Fullscreen" xml:space="preserve">
     <value>სრული ეკრანი</value>
   </data>
+  <data name="Ui.Home.Wrapped2026" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.Title" xml:space="preserve">
+    <value>Voidstrap Wrapped {0}</value>
+  </data>
+  <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
+    <value>შედით Roblox-ში ან შეიყვანეთ მომხმარებლის სახელი თქვენი {0} Wrapped-ის გენერირებისთვის.</value>
+  </data>
+  <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
+    <value>ვერ ვიპოვე ის Roblox მომხმარებელი. შეამოწმეთ მომხმარებლის სახელი ან მომხმარებლის ID და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
+    <value>Roblox Wrapped ვერ დაასრულა ჩატვირთვა ახლავე. სცადეთ განაახლოთ ან შეამოწმოთ თქვენი კავშირი.</value>
+  </data>
+  <data name="Ui.Wrapped.Loading" xml:space="preserve">
+    <value>თქვენი {0} Roblox ამბის შეგროვება...</value>
+  </data>
+  <data name="Ui.Wrapped.SignIn" xml:space="preserve">
+    <value>შედით Roblox-ით</value>
+  </data>
+  <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
+    <value>შეიყვანეთ Roblox @username ან ID</value>
+  </data>
+  <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
+    <value>ჩატვირთვა</value>
+  </data>
+  <data name="Ui.Wrapped.RefreshTooltip" xml:space="preserve">
+    <value>განაახლეთ</value>
+  </data>
+  <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
+    <value>მოძებნეთ სხვა Roblox ანგარიში</value>
+  </data>
+  <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
+    <value>წინა</value>
+  </data>
+  <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
+    <value>შემდეგი</value>
+  </data>
+  <data name="Ui.Wrapped.Replay" xml:space="preserve">
+    <value>გამეორება</value>
+  </data>
 </root>
