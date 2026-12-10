@@ -1,4 +1,4 @@
-﻿<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.LibraryPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:vm="clr-namespace:Voidstrap.UI.ViewModels.Settings" Title="{resources:Loc Ui_Pages_Library}" ui:Breadcrumb.Header="{resources:Loc Ui_Pages_Library}" Scrollable="False" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.LibraryPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:vm="clr-namespace:Voidstrap.UI.ViewModels.Settings" Title="{resources:Loc Ui_Pages_Library}" ui:Breadcrumb.Header="{resources:Loc Ui_Pages_Library}" Scrollable="False" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
@@ -677,33 +677,50 @@
                 <Border Margin="0,4,0,0" HorizontalAlignment="Left" Padding="8,3" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{Binding SelectedGame.GenreVisibility}">
                   <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SelectedGame.Genre}" />
                 </Border>
-              <UniformGrid Margin="0,14,0,0" Columns="2">
-                    <StackPanel Margin="0,0,0,8">
-                      <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_LASTPLAYED}" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.LastPlayedDisplay}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,8">
-                      <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_PLAYTIME}" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.PlayTimeDisplay}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,8">
-                      <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Pages_PLAYINGNOW}" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.PlayingDisplay}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,8" ToolTip="{Binding SelectedGame.BadgeTooltip}">
-                      <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Library_Badges_Stat}" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.BadgeStatDisplay}" />
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,8">
-                      <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Library_SessionsPlayed}" TextWrapping="Wrap" />
-                      <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.SessionsPlayedDisplay}" />
-                    </StackPanel>
-                  </UniformGrid>
                 </StackPanel>
               </DockPanel>
             </Grid>
           </Border>
           <TextBlock Margin="2,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StatusText}" Visibility="{Binding StatusVisibility}" />
+          <Border Margin="0,12,0,0" Padding="0,10,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <UniformGrid Columns="5">
+              <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                <ui:SymbolIcon Symbol="CalendarLtr24" FontSize="16" Margin="0,1,6,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{resources:Loc Ui_Pages_LASTPLAYED}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.LastPlayedDisplay}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                <ui:SymbolIcon Symbol="Timer24" FontSize="16" Margin="0,1,6,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{resources:Loc Ui_Pages_PLAYTIME}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.PlayTimeDisplay}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                <ui:SymbolIcon Symbol="People24" FontSize="16" Margin="0,1,6,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{resources:Loc Ui_Pages_PLAYINGNOW}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.PlayingDisplay}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,10,0" ToolTip="{Binding SelectedGame.BadgeTooltip}">
+                <ui:SymbolIcon Symbol="Trophy24" FontSize="16" Margin="0,1,6,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{resources:Loc Library_Badges_Stat}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.BadgeStatDisplay}" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <ui:SymbolIcon Symbol="History24" FontSize="16" Margin="0,1,6,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" Text="{resources:Loc Library_SessionsPlayed}" />
+                  <TextBlock Margin="0,1,0,0" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding SelectedGame.SessionsPlayedDisplay}" />
+                </StackPanel>
+              </StackPanel>
+            </UniformGrid>
+          </Border>
           <TabControl Margin="0,14,0,0">
             <TabItem>
               <TabItem.Header>
