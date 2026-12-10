@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Voidstrap.Enums;
 using Voidstrap.UI.Elements.Base;
@@ -111,6 +112,12 @@ internal static class CornerStyle
                 Borders.RemoveAt(index);
                 continue;
             }
+            if (IsInsideSessionDock(border))
+            {
+                Apply(border, entry, 1.0);
+                Borders.RemoveAt(index);
+                continue;
+            }
             Apply(border, entry, scale);
         }
     }
@@ -118,6 +125,8 @@ internal static class CornerStyle
     private static void OnBorderSizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (sender is not Border border || border is Wpf.Ui.Controls.ClientAreaBorder || Tracked.TryGetValue(border, out _))
+            return;
+        if (IsInsideSessionDock(border))
             return;
         CornerRadius radius = border.CornerRadius;
         double largest = Math.Max(Math.Max(radius.TopLeft, radius.TopRight), Math.Max(radius.BottomLeft, radius.BottomRight));
@@ -132,6 +141,20 @@ internal static class CornerStyle
         double scale = ControlScale;
         if (scale != 1.0)
             Apply(border, entry, scale);
+    }
+
+    private static bool IsInsideSessionDock(DependencyObject node)
+    {
+        DependencyObject? current = node;
+        while (current != null)
+        {
+            if (current is Window window && window.GetType().Name == "SessionDock")
+                return true;
+            if (current is FrameworkElement framework && string.Equals(framework.Tag as string, "VsKeepCornerRadius", StringComparison.Ordinal))
+                return true;
+            current = VisualTreeHelper.GetParent(current);
+        }
+        return false;
     }
 
     private static void Apply(Border border, Entry entry, double scale)
