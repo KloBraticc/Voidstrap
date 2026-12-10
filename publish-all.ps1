@@ -341,6 +341,47 @@ function Get-MissingAndroidSigningProperties {
     return @($signingProperties | Where-Object { $name = $_; -not ($declared | Where-Object { $_ -match ('^\s*' + [regex]::Escape($name) + '\s*=') }) })
 }
 
+function Get-AndroidSigningProperty {
+    param([Parameter(Mandatory)] [string]$GradlePropertiesPath, [Parameter(Mandatory)] [string]$Name)
+
+    if (-not (Test-Path -LiteralPath $GradlePropertiesPath -PathType Leaf)) { return $null }
+    $pattern = '^\s*' + [regex]::Escape($Name) + '\s*='
+    $line = Get-Content -LiteralPath $GradlePropertiesPath | Where-Object { $_ -match $pattern } | Select-Object -Last 1
+    if (-not $line) { return $null }
+    return ($line -replace $pattern, '').Trim()
+}
+
+function Get-AndroidKeystoreError {
+    param([Parameter(Mandatory)] [string]$GradlePropertiesPath)
+
+    $missing = @(Get-MissingAndroidSigningProperties $GradlePropertiesPath)
+    if ($missing.Count -gt 0) {
+        return @"
+The Android release keystore is not configured, so the build would produce
+unsigned APKs that cannot be installed.
+
+Add these to $GradlePropertiesPath :
+  $($missing -join "`n  ")
+"@
+    }
+    $storeFile = Get-AndroidSigningProperty $GradlePropertiesPath 'voidstrap.storeFile'
+    $storePath = if ($storeFile -and -not [System.IO.Path]::IsPathRooted($storeFile)) {
+        Join-Path (Join-Path $Root 'android') (Join-Path 'app' $storeFile)
+    } else {
+        $storeFile
+    }
+    if ([string]::IsNullOrWhiteSpace($storeFile) -or -not (Test-Path -LiteralPath $storePath -PathType Leaf)) {
+        return @"
+The Android release keystore file was not found at:
+  $storePath
+
+Restore it from your backup, or correct voidstrap.storeFile in $GradlePropertiesPath,
+then run this script again.
+"@
+    }
+    return $null
+}
+
 function Test-AndroidToolchain {
     if (-not (Test-Path -LiteralPath (Join-Path $Root 'android') -PathType Container)) { return $false }
     try {
@@ -350,7 +391,7 @@ function Test-AndroidToolchain {
     } catch {
         return $false
     }
-    return @(Get-MissingAndroidSigningProperties (Get-AndroidGradlePropertiesPath)).Count -eq 0
+    return ($null -eq (Get-AndroidKeystoreError (Get-AndroidGradlePropertiesPath)))
 }
 
 $script:AndroidBuild = $null
@@ -369,16 +410,8 @@ function Start-AndroidBuild {
     $apkSigner = Resolve-ApkSigner $sdk
 
     $gradleProperties = Get-AndroidGradlePropertiesPath
-    $missing = @(Get-MissingAndroidSigningProperties $gradleProperties)
-    if ($missing.Count -gt 0) {
-        throw @"
-The Android release keystore is not configured, so the build would produce
-unsigned APKs that cannot be installed.
-
-Add these to $gradleProperties :
-  $($missing -join "`n  ")
-"@
-    }
+    $keystoreError = Get-AndroidKeystoreError $gradleProperties
+    if ($keystoreError) { throw $keystoreError }
 
     [System.IO.Directory]::CreateDirectory($ArtifactDir) | Out-Null
     $log = Join-Path $ArtifactDir 'android.log'
