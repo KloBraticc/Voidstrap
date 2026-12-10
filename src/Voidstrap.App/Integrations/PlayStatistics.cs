@@ -4,10 +4,6 @@ using System.Linq;
 
 namespace Voidstrap.Integrations;
 
-// Works out the numbers on the account Statistics page from the raw session
-// log. Back to back sessions (a teleport, a rejoin within a minute and a half)
-// count as one session, and playtime that crosses midnight is split between
-// the days it belongs to.
 public sealed class PlayStatistics
 {
     private static readonly TimeSpan JoinGap = TimeSpan.FromSeconds(90);
@@ -19,7 +15,6 @@ public sealed class PlayStatistics
 
     public sealed record GameTotal(long UniverseId, string Name, TimeSpan Time, int Joins);
 
-    private readonly IReadOnlyList<PlaySessionLog.Entry> _entries;
     private readonly Dictionary<DateTime, double> _minutesByDay = new();
     private readonly double[] _minutesByHour = new double[24];
     private readonly double[] _minutesByWeekday = new double[7];
@@ -45,9 +40,13 @@ public sealed class PlayStatistics
 
     public PlayStatistics(IReadOnlyList<PlaySessionLog.Entry> entries, DateTime today)
     {
-        _entries = entries;
+        List<PlaySessionLog.Entry> ordered = entries
+            .Where(entry => entry.End > entry.Start)
+            .OrderBy(entry => entry.Start)
+            .ToList();
+
         List<Session> sessions = new();
-        foreach (PlaySessionLog.Entry entry in entries.OrderBy(entry => entry.Start))
+        foreach (PlaySessionLog.Entry entry in ordered)
         {
             DateTime start = entry.StartUtc.LocalDateTime;
             DateTime end = entry.EndUtc.LocalDateTime;
@@ -60,17 +59,37 @@ public sealed class PlayStatistics
             {
                 sessions.Add(new Session(start, end));
             }
-            AddSpread(start, end);
         }
         Sessions = sessions;
-        Total = TimeSpan.FromTicks(sessions.Sum(session => session.Length.Ticks));
 
-        Games = entries
-            .GroupBy(entry => entry.UniverseId > 0 ? entry.UniverseId : -entry.PlaceId)
+        DateTime coveredEnd = DateTime.MinValue;
+        foreach (PlaySessionLog.Entry entry in ordered)
+        {
+            DateTime start = entry.StartUtc.LocalDateTime;
+            DateTime end = entry.EndUtc.LocalDateTime;
+            if (start < coveredEnd)
+                start = coveredEnd;
+            if (end > coveredEnd)
+                coveredEnd = end;
+            if (start >= end)
+                continue;
+            AddSpread(start, end);
+        }
+        Total = TimeSpan.FromMinutes(_minutesByDay.Values.Sum());
+
+        Dictionary<long, long> placeUniverse = new();
+        foreach (PlaySessionLog.Entry entry in ordered)
+        {
+            if (entry.PlaceId > 0 && entry.UniverseId > 0)
+                placeUniverse[entry.PlaceId] = entry.UniverseId;
+        }
+
+        Games = ordered
+            .GroupBy(entry => ResolveKey(entry, placeUniverse))
             .Select(group => new GameTotal(
                 group.Key,
                 group.OrderByDescending(entry => entry.End).Select(entry => entry.Name).FirstOrDefault(name => !string.IsNullOrWhiteSpace(name)) ?? string.Empty,
-                TimeSpan.FromSeconds(group.Sum(entry => entry.End - entry.Start)),
+                GameTime(group),
                 group.Count()))
             .OrderByDescending(game => game.Time)
             .ToList();
@@ -94,6 +113,34 @@ public sealed class PlayStatistics
         CurrentStreak = current;
     }
 
+    private static long ResolveKey(PlaySessionLog.Entry entry, Dictionary<long, long> placeUniverse)
+    {
+        if (entry.UniverseId > 0)
+            return entry.UniverseId;
+        if (entry.PlaceId > 0 && placeUniverse.TryGetValue(entry.PlaceId, out long universeId))
+            return universeId;
+        return -entry.PlaceId;
+    }
+
+    private static TimeSpan GameTime(IEnumerable<PlaySessionLog.Entry> group)
+    {
+        DateTime coveredEnd = DateTime.MinValue;
+        double minutes = 0;
+        foreach (PlaySessionLog.Entry entry in group.OrderBy(entry => entry.Start))
+        {
+            DateTime start = entry.StartUtc.LocalDateTime;
+            DateTime end = entry.EndUtc.LocalDateTime;
+            if (start < coveredEnd)
+                start = coveredEnd;
+            if (end > coveredEnd)
+                coveredEnd = end;
+            if (start >= end)
+                continue;
+            minutes += (end - start).TotalMinutes;
+        }
+        return TimeSpan.FromMinutes(minutes);
+    }
+
     private void AddSpread(DateTime start, DateTime end)
     {
         DateTime cursor = start;
@@ -115,7 +162,6 @@ public sealed class PlayStatistics
 
     public IReadOnlyList<double> MinutesByHour => _minutesByHour;
 
-    // Monday first.
     public IReadOnlyList<double> MinutesByWeekday => _minutesByWeekday;
 
     public IReadOnlyList<double> MinutesByMonth => _minutesByMonth;

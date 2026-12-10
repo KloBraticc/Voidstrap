@@ -26,6 +26,7 @@
         <Setter Property="Margin" Value="0,4,0,0" />
         <Setter Property="FontSize" Value="24" />
         <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
       </Style>
       <Style x:Key="CardTitle" TargetType="TextBlock">
@@ -60,49 +61,53 @@
           <RowDefinition Height="Auto" />
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Border Grid.ColumnSpan="2" Style="{StaticResource StatCard}">
+        <Border Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_TotalPlaytime}" />
-            <StackPanel Orientation="Horizontal">
-              <TextBlock x:Name="TotalText" Style="{StaticResource TileValue}" FontSize="28" />
-              <TextBlock x:Name="TotalSessionsText" Margin="10,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
+            <TextBlock x:Name="TotalText" Style="{StaticResource TileValue}" FontSize="28" />
+            <TextBlock x:Name="TotalSessionsText" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
           </StackPanel>
         </Border>
-        <Border Grid.Column="2" Style="{StaticResource StatCard}">
+        <Border Grid.Column="1" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_Sessions}" />
             <TextBlock x:Name="SessionsText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
-        <Border Grid.Column="3" Style="{StaticResource StatCard}">
+        <Border Grid.Column="2" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_AvgSession}" />
             <TextBlock x:Name="AverageText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
-        <Border Grid.Row="1" Style="{StaticResource StatCard}">
+        <Border Grid.Column="3" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_LongestSession}" />
             <TextBlock x:Name="LongestText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
-        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource StatCard}">
+        <Border Grid.Row="1" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_DayStreak}" />
             <TextBlock x:Name="StreakText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
-        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource StatCard}">
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_BestStreak}" />
             <TextBlock x:Name="BestStreakText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
-        <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource StatCard}">
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource StatCard}">
           <StackPanel>
             <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_DaysPlayed}" />
             <TextBlock x:Name="DaysPlayedText" Style="{StaticResource TileValue}" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource StatCard}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource TileLabel}" Text="{resources:Loc Stats_Games}" />
+            <TextBlock x:Name="GamesCountText" Style="{StaticResource TileValue}" />
           </StackPanel>
         </Border>
       </Grid>
@@ -120,7 +125,7 @@
             </StackPanel>
             <WrapPanel Grid.Column="1" VerticalAlignment="Top">
               <ui:Button x:Name="EarliestButton" Margin="0,0,4,4" Padding="8,4" Appearance="Secondary" Icon="ChevronDoubleLeft20" ToolTip="{resources:Loc Stats_Earlier}" Click="Earlier_Click" />
-              <ui:Button x:Name="LaterButton" Margin="0,0,12,4" Padding="8,4" Appearance="Secondary" Icon="ChevronRight20" ToolTip="{resources:Loc Stats_Later}" Click="Later_Click" />
+              <ui:Button x:Name="LaterButton" Margin="0,0,12,4" Padding="8,4" Appearance="Secondary" Icon="ChevronDoubleRight20" ToolTip="{resources:Loc Stats_Later}" Click="Later_Click" />
               <ui:Button x:Name="TwoWeeksButton" Margin="0,0,4,4" Padding="10,4" Content="{resources:Loc Stats_Range_TwoWeeks}" Tag="14" Click="Range_Click" />
               <ui:Button x:Name="MonthButton" Margin="0,0,4,4" Padding="10,4" Content="{resources:Loc Stats_Range_Month}" Tag="30" Click="Range_Click" />
               <ui:Button x:Name="ThreeMonthsButton" Margin="0,0,0,4" Padding="10,4" Content="{resources:Loc Stats_Range_ThreeMonths}" Tag="90" Click="Range_Click" />

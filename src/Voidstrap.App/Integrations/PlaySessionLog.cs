@@ -8,10 +8,6 @@ using Voidstrap.Utility;
 
 namespace Voidstrap.Integrations;
 
-// Keeps every finished game session per Roblox account (start, end, game) so
-// the account Statistics page can show playtime over time. ActivityWatcher
-// finishes sessions the same way on Windows, macOS and Linux, so this works on
-// every platform Voidstrap tracks activity on.
 public static class PlaySessionLog
 {
     private const int MaxStoreBytes = 32 * 1024 * 1024;
@@ -55,6 +51,8 @@ public static class PlaySessionLog
 
     public static void Record(ActivityData session)
     {
+        const string LOG_IDENT = "PlaySessionLog::Record";
+
         try
         {
             if (session.UserId <= 0 || session.PlaceId <= 0 || session.TimeJoined == default)
@@ -74,7 +72,11 @@ public static class PlaySessionLog
             };
             lock (Gate)
             {
-                StoreData data = ReadCore();
+                if (!TryReadCore(out StoreData data))
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "The play session was not saved because the session log could not be read");
+                    return;
+                }
                 string key = session.UserId.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 if (!data.Accounts.TryGetValue(key, out List<Entry>? entries))
                     data.Accounts[key] = entries = new List<Entry>();
@@ -87,7 +89,7 @@ public static class PlaySessionLog
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PlaySessionLog", "The play session could not be saved: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "The play session could not be saved: " + ex.Message);
         }
     }
 
@@ -97,27 +99,42 @@ public static class PlaySessionLog
             return Array.Empty<Entry>();
         lock (Gate)
         {
-            StoreData data = ReadCore();
+            if (!TryReadCore(out StoreData data))
+                return Array.Empty<Entry>();
             return data.Accounts.TryGetValue(userId.ToString(System.Globalization.CultureInfo.InvariantCulture), out List<Entry>? entries)
                 ? entries.Where(entry => entry.End > entry.Start).OrderBy(entry => entry.Start).ToList()
                 : Array.Empty<Entry>();
         }
     }
 
-    private static StoreData ReadCore()
+    private static bool TryReadCore(out StoreData data)
     {
+        const string LOG_IDENT = "PlaySessionLog::Read";
+
+        data = new StoreData();
         try
         {
-            if (!File.Exists(FilePath) || new FileInfo(FilePath).Length > MaxStoreBytes)
-                return new StoreData();
-            StoreData data = JsonFile.Deserialize<StoreData>(FilePath, JsonOptions.Tolerant, MaxStoreBytes);
-            data.Accounts ??= new Dictionary<string, List<Entry>>();
-            return data;
+            if (!File.Exists(FilePath))
+                return true;
+            if (new FileInfo(FilePath).Length > MaxStoreBytes)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The session log is larger than the supported size, so it was left untouched");
+                return false;
+            }
+            StoreData? loaded = JsonFile.Deserialize<StoreData>(FilePath, JsonOptions.Tolerant, MaxStoreBytes);
+            if (loaded == null)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The session log could not be read, so it was left untouched");
+                return false;
+            }
+            loaded.Accounts ??= new Dictionary<string, List<Entry>>();
+            data = loaded;
+            return true;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("PlaySessionLog", "The play session log could not be read: " + ex.Message);
-            return new StoreData();
+            App.Logger.WriteLine(LOG_IDENT, "The session log could not be read, so it was left untouched: " + ex.Message);
+            return false;
         }
     }
 }

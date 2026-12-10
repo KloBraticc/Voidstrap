@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Voidstrap.Integrations;
 using Voidstrap.Resources;
 using Voidstrap.UI.ViewModels.Settings;
-using Voidstrap.Utility;
 using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages
 {
     public partial class StatisticsPage : UiPage
     {
-        private const int MaxGames = 8;
+        private const string LOG_IDENT = "StatisticsPage";
 
         private readonly SavedAccount _account;
 
@@ -26,6 +26,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private string _pattern = "day";
 
+        private int _reloadGeneration;
+
+        private bool _released;
+
         public StatisticsPage(SavedAccount account)
         {
             _account = account;
@@ -35,10 +39,24 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             Unloaded += OnPageUnloaded;
         }
 
+        public void Release()
+        {
+            if (_released)
+                return;
+            _released = true;
+            _reloadGeneration++;
+            PlaySessionLog.Recorded -= OnRecorded;
+            Loaded -= OnPageLoaded;
+            Unloaded -= OnPageUnloaded;
+        }
+
         private void OnPageLoaded(object sender, RoutedEventArgs e)
         {
+            if (_released)
+                return;
+            PlaySessionLog.Recorded -= OnRecorded;
             PlaySessionLog.Recorded += OnRecorded;
-            Reload();
+            _ = ReloadAsync();
         }
 
         private void OnPageUnloaded(object sender, RoutedEventArgs e)
@@ -48,33 +66,52 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private void OnRecorded(object? sender, long userId)
         {
-            if (userId == _account.UserId)
-                Dispatcher.BeginInvoke(new System.Action(Reload));
+            if (userId != _account.UserId || _released)
+                return;
+            if (Dispatcher.HasShutdownStarted)
+                return;
+            Dispatcher.BeginInvoke(new System.Action(() => _ = ReloadAsync()));
         }
 
-        private void Reload()
+        private async Task ReloadAsync()
         {
+            int generation = ++_reloadGeneration;
+            long userId = _account.UserId;
+            PlayStatistics stats;
             try
             {
-                _stats = new PlayStatistics(PlaySessionLog.ForAccount(_account.UserId), System.DateTime.Now);
+                stats = await Task.Run(() => new PlayStatistics(PlaySessionLog.ForAccount(userId), System.DateTime.Now));
             }
             catch (System.Exception ex)
             {
-                App.Logger.WriteException("StatisticsPage::Reload", ex);
-                _stats = new PlayStatistics(System.Array.Empty<PlaySessionLog.Entry>(), System.DateTime.Now);
+                App.Logger.WriteException(LOG_IDENT + "::ReloadAsync", ex);
+                stats = new PlayStatistics(System.Array.Empty<PlaySessionLog.Entry>(), System.DateTime.Now);
             }
+
+            if (generation != _reloadGeneration || _released || Dispatcher.HasShutdownStarted)
+                return;
+
+            _stats = stats;
+            Apply();
+        }
+
+        private void Apply()
+        {
+            if (_stats == null)
+                return;
 
             bool empty = _stats.Sessions.Count == 0;
             EmptyBar.IsOpen = empty;
             EmptyBar.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
             TotalText.Text = Duration(_stats.Total);
-            TotalSessionsText.Text = string.Format(Strings.Stats_OverSessions, _stats.Sessions.Count);
+            TotalSessionsText.Text = OverSessionsText(_stats.Sessions.Count);
             SessionsText.Text = _stats.Sessions.Count.ToString(CultureInfo.CurrentCulture);
             AverageText.Text = Duration(_stats.Average);
             LongestText.Text = Duration(_stats.Longest);
             StreakText.Text = string.Format(Strings.Stats_Days, _stats.CurrentStreak);
             BestStreakText.Text = string.Format(Strings.Stats_Days, _stats.BestStreak);
             DaysPlayedText.Text = _stats.DaysPlayed.ToString(CultureInfo.CurrentCulture);
+            GamesCountText.Text = _stats.Games.Count.ToString(CultureInfo.CurrentCulture);
 
             DrawDaily();
             DrawPattern();
@@ -84,13 +121,46 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         public static string Duration(System.TimeSpan time)
         {
-            if (time.TotalMinutes < 1)
+            if (time <= System.TimeSpan.Zero)
                 return string.Format(Strings.Stats_Duration_Minutes, 0);
+            if (time.TotalMinutes < 1)
+                return Strings.Stats_Duration_UnderMinute;
             if (time.TotalHours < 1)
                 return string.Format(Strings.Stats_Duration_Minutes, (int)time.TotalMinutes);
             if (time.TotalHours < 100)
                 return string.Format(Strings.Stats_Duration_HoursMinutes, (int)time.TotalHours, time.Minutes);
             return string.Format(Strings.Stats_Duration_Hours, (int)time.TotalHours);
+        }
+
+        private static string ShortDuration(System.TimeSpan time)
+        {
+            if (time.TotalMinutes < 60)
+                return string.Format(Strings.Stats_Duration_Minutes, (int)time.TotalMinutes);
+            return string.Format(Strings.Stats_Duration_Hours, (int)time.TotalHours);
+        }
+
+        private static string OverSessionsText(int sessions)
+        {
+            return sessions == 1 ? Strings.Stats_OverSessions_One : string.Format(Strings.Stats_OverSessions, sessions);
+        }
+
+        private static string LengthText(int sessions)
+        {
+            return sessions == 1 ? Strings.Stats_SessionLength_Description_One : string.Format(Strings.Stats_SessionLength_Description, sessions);
+        }
+
+        private static string JoinsText(int joins)
+        {
+            return joins == 1 ? Strings.Stats_Join : string.Format(Strings.Stats_Joins, joins);
+        }
+
+        private static string GamesDescription(int games, int joins)
+        {
+            if (games == 1)
+                return string.Format(Strings.Stats_Games_Description_One, JoinsText(joins));
+            if (joins == 1)
+                return string.Format(Strings.Stats_Games_Description_OneJoin, games);
+            return string.Format(Strings.Stats_Games_Description, games, joins);
         }
 
         private void DrawDaily()
@@ -111,7 +181,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 bars.Add((i % labelEvery == 0 ? date : string.Empty, minutes, date + " · " + Duration(System.TimeSpan.FromMinutes(minutes))));
             }
             DailySubtitle.Text = Duration(System.TimeSpan.FromMinutes(total)) + " · "
-                + first.ToString("MMM d", CultureInfo.CurrentCulture) + " – " + last.ToString("MMM d", CultureInfo.CurrentCulture);
+                + string.Format(
+                    Strings.Stats_Range_To,
+                    first.ToString("MMM d", CultureInfo.CurrentCulture),
+                    last.ToString("MMM d", CultureInfo.CurrentCulture));
             DrawBars(DailyChart, bars);
             SetSelected(TwoWeeksButton, _rangeDays == 14);
             SetSelected(MonthButton, _rangeDays == 30);
@@ -167,15 +240,17 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             List<(string, double, string)> bars = new();
             for (int i = 0; i < buckets.Length; i++)
             {
-                string label = i == 0
-                    ? "<" + Duration(buckets[0].Up)
-                    : i == buckets.Length - 1
-                        ? Duration(buckets[i - 1].Up) + "+"
-                        : Duration(buckets[i - 1].Up) + "–" + Duration(buckets[i].Up);
+                string label;
+                if (i == 0)
+                    label = string.Format(Strings.Stats_Length_LessThan, ShortDuration(buckets[0].Up));
+                else if (i == buckets.Length - 1)
+                    label = string.Format(Strings.Stats_Length_MoreThan, ShortDuration(buckets[i - 1].Up));
+                else
+                    label = string.Format(Strings.Stats_Length_Between, ShortDuration(buckets[i - 1].Up), ShortDuration(buckets[i].Up));
                 bars.Add((label, counts[i], label + " · " + counts[i].ToString(CultureInfo.CurrentCulture)));
             }
-            LengthSubtitle.Text = string.Format(Strings.Stats_SessionLength_Description, _stats.Sessions.Count);
-            DrawBars(LengthChart, bars, countAxis: true);
+            LengthSubtitle.Text = LengthText(_stats.Sessions.Count);
+            DrawBars(LengthChart, bars, countAxis: true, wrapLabels: true);
         }
 
         private void DrawGames()
@@ -184,36 +259,43 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             GamesList.Children.Clear();
             IReadOnlyList<PlayStatistics.GameTotal> games = _stats.Games;
-            GamesSubtitle.Text = string.Format(Strings.Stats_Games_Description, games.Count, games.Sum(game => game.Joins));
+            GamesSubtitle.Text = GamesDescription(games.Count, games.Sum(game => game.Joins));
             double longest = games.Count == 0 ? 1 : System.Math.Max(1, games[0].Time.TotalMinutes);
-            foreach (PlayStatistics.GameTotal game in games.Take(MaxGames))
+            foreach (PlayStatistics.GameTotal game in games)
             {
                 Grid row = new() { Margin = new Thickness(0, 0, 0, 10) };
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
-                TextBlock name = new()
+                string name = string.IsNullOrWhiteSpace(game.Name) ? Strings.Stats_UnknownGame : game.Name;
+                TextBlock label = new()
                 {
-                    Text = string.IsNullOrWhiteSpace(game.Name) ? "—" : game.Name,
+                    Text = name,
                     FontSize = 13,
                     VerticalAlignment = VerticalAlignment.Center,
                     TextTrimming = TextTrimming.CharacterEllipsis,
                     Margin = new Thickness(0, 0, 12, 0),
-                    ToolTip = game.Name,
+                    ToolTip = name,
                 };
-                name.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
+                label.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
                 Grid track = new() { Height = 10, VerticalAlignment = VerticalAlignment.Center };
                 Border back = new() { CornerRadius = new CornerRadius(5) };
                 back.SetResourceReference(Border.BackgroundProperty, "ControlFillColorSecondaryBrush");
-                Border fill = new() { CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left };
+                Border fill = new() { CornerRadius = new CornerRadius(5) };
                 fill.SetResourceReference(Border.BackgroundProperty, "SystemAccentColorPrimaryBrush");
-                double share = game.Time.TotalMinutes / longest;
-                track.SizeChanged += (_, args) => fill.Width = System.Math.Max(4, args.NewSize.Width * share);
+                double share = longest <= 0 ? 0 : game.Time.TotalMinutes / longest;
+                share = System.Math.Clamp(share, 0, 1);
+                if (share > 0 && share < 0.01)
+                    share = 0.01;
+                track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - share, GridUnitType.Star) });
+                track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });
+                Grid.SetColumnSpan(back, 2);
+                Grid.SetColumn(fill, 1);
                 track.Children.Add(back);
                 track.Children.Add(fill);
                 TextBlock time = new()
                 {
-                    Text = Duration(game.Time) + " · " + string.Format(Strings.Stats_Joins, game.Joins),
+                    Text = Duration(game.Time) + " · " + JoinsText(game.Joins),
                     FontSize = 12,
                     TextAlignment = TextAlignment.Right,
                     VerticalAlignment = VerticalAlignment.Center,
@@ -221,14 +303,14 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 time.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
                 Grid.SetColumn(track, 1);
                 Grid.SetColumn(time, 2);
-                row.Children.Add(name);
+                row.Children.Add(label);
                 row.Children.Add(track);
                 row.Children.Add(time);
                 GamesList.Children.Add(row);
             }
         }
 
-        private static void DrawBars(Grid host, IReadOnlyList<(string Label, double Value, string Tip)> bars, bool countAxis = false)
+        private static void DrawBars(Grid host, IReadOnlyList<(string Label, double Value, string Tip)> bars, bool countAxis = false, bool wrapLabels = false)
         {
             host.Children.Clear();
             host.ColumnDefinitions.Clear();
@@ -239,7 +321,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             double max = bars.Count == 0 ? 0 : bars.Max(bar => bar.Value);
 
             DockPanel axisPanel = new() { LastChildFill = false, Margin = new Thickness(0, 0, 8, 0) };
-            TextBlock top = AxisText(max <= 0 ? "" : countAxis ? ((int)max).ToString(CultureInfo.CurrentCulture) : Duration(System.TimeSpan.FromMinutes(max)));
+            TextBlock top = AxisText(max <= 0 ? string.Empty : countAxis ? ((int)max).ToString(CultureInfo.CurrentCulture) : Duration(System.TimeSpan.FromMinutes(max)));
             TextBlock bottom = AxisText(countAxis ? "0" : Duration(System.TimeSpan.Zero));
             DockPanel.SetDock(top, Dock.Top);
             DockPanel.SetDock(bottom, Dock.Bottom);
@@ -254,10 +336,15 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 Grid slot = new() { Background = Brushes.Transparent, ToolTip = tip, Margin = new Thickness(2, 0, 2, 0) };
                 Border track = new() { CornerRadius = new CornerRadius(3), Opacity = 0.35 };
                 track.SetResourceReference(Border.BackgroundProperty, "ControlFillColorSecondaryBrush");
-                Border bar = new() { CornerRadius = new CornerRadius(3), VerticalAlignment = VerticalAlignment.Bottom, MaxWidth = 34 };
+                Border bar = new() { CornerRadius = new CornerRadius(3), MaxWidth = 34, VerticalAlignment = VerticalAlignment.Stretch };
                 bar.SetResourceReference(Border.BackgroundProperty, "SystemAccentColorPrimaryBrush");
-                double share = max <= 0 ? 0 : value / max;
-                slot.SizeChanged += (_, args) => bar.Height = value <= 0 ? 0 : System.Math.Max(3, args.NewSize.Height * share);
+                double share = max <= 0 ? 0 : System.Math.Clamp(value / max, 0, 1);
+                if (share > 0 && share < 0.02)
+                    share = 0.02;
+                slot.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1 - share, GridUnitType.Star) });
+                slot.RowDefinitions.Add(new RowDefinition { Height = new GridLength(share, GridUnitType.Star) });
+                Grid.SetRowSpan(track, 2);
+                Grid.SetRow(bar, 1);
                 slot.Children.Add(track);
                 slot.Children.Add(bar);
                 Grid.SetColumn(slot, i + 1);
@@ -265,8 +352,17 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
                 TextBlock text = AxisText(label);
                 text.HorizontalAlignment = HorizontalAlignment.Center;
+                text.TextAlignment = TextAlignment.Center;
                 text.Margin = new Thickness(0, 6, 0, 0);
-                text.TextTrimming = TextTrimming.None;
+                if (wrapLabels)
+                {
+                    text.TextWrapping = TextWrapping.Wrap;
+                    text.MaxWidth = 64;
+                }
+                else
+                {
+                    text.TextTrimming = TextTrimming.None;
+                }
                 Grid.SetColumn(text, i + 1);
                 Grid.SetRow(text, 1);
                 host.Children.Add(text);

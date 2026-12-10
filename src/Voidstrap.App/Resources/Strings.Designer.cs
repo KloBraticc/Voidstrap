@@ -270,6 +270,17 @@ namespace Voidstrap.Resources {
         public static string Stats_Duration_Minutes => ResourceManager.GetString("Stats.Duration.Minutes", resourceCulture);
         public static string Stats_Duration_HoursMinutes => ResourceManager.GetString("Stats.Duration.HoursMinutes", resourceCulture);
         public static string Stats_Duration_Hours => ResourceManager.GetString("Stats.Duration.Hours", resourceCulture);
+        public static string Stats_Duration_UnderMinute => ResourceManager.GetString("Stats.Duration.UnderMinute", resourceCulture);
+        public static string Stats_OverSessions_One => ResourceManager.GetString("Stats.OverSessions.One", resourceCulture);
+        public static string Stats_SessionLength_Description_One => ResourceManager.GetString("Stats.SessionLength.Description.One", resourceCulture);
+        public static string Stats_Games_Description_One => ResourceManager.GetString("Stats.Games.Description.One", resourceCulture);
+        public static string Stats_Games_Description_OneJoin => ResourceManager.GetString("Stats.Games.Description.OneJoin", resourceCulture);
+        public static string Stats_Join => ResourceManager.GetString("Stats.Join", resourceCulture);
+        public static string Stats_Range_To => ResourceManager.GetString("Stats.Range.To", resourceCulture);
+        public static string Stats_Length_LessThan => ResourceManager.GetString("Stats.Length.LessThan", resourceCulture);
+        public static string Stats_Length_Between => ResourceManager.GetString("Stats.Length.Between", resourceCulture);
+        public static string Stats_Length_MoreThan => ResourceManager.GetString("Stats.Length.MoreThan", resourceCulture);
+        public static string Stats_UnknownGame => ResourceManager.GetString("Stats.UnknownGame", resourceCulture);
         public static string Ui_ReShade_Linux_Summary => ResourceManager.GetString("Ui.ReShade.Linux.Summary", resourceCulture);
         public static string Ui_ReShade_Linux_Description => ResourceManager.GetString("Ui.ReShade.Linux.Description", resourceCulture);
         public static string Ui_ReShade_Linux_Usage => ResourceManager.GetString("Ui.ReShade.Linux.Usage", resourceCulture);
