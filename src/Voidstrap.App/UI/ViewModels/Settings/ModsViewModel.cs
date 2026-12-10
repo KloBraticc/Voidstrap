@@ -1443,7 +1443,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     }
 
     public bool KeystrokesKeyboardIsCustom =>
-        string.Equals(SelectedKeystrokesKeyboardSoundPack, "Custom", StringComparison.OrdinalIgnoreCase);
+        KeystrokesKeyboardSound && string.Equals(SelectedKeystrokesKeyboardSoundPack, "Custom", StringComparison.OrdinalIgnoreCase);
 
     public bool KeystrokesKeyboardSound
     {
@@ -1455,6 +1455,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.KeystrokesKeyboardSound = value;
             App.Settings.SaveDeferred();
             OnPropertyChanged();
+            OnPropertyChanged(nameof(KeystrokesKeyboardIsCustom));
         }
     }
 
@@ -1539,7 +1540,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
-    public bool KeystrokesMouseIsCustom => string.Equals(SelectedKeystrokesMouseSoundPack, "Custom", StringComparison.OrdinalIgnoreCase);
+    public bool KeystrokesMouseIsCustom => KeystrokesMouseSound && string.Equals(SelectedKeystrokesMouseSoundPack, "Custom", StringComparison.OrdinalIgnoreCase);
 
     public bool KeystrokesMouseSound
     {
@@ -1551,6 +1552,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.KeystrokesMouseSound = value;
             App.Settings.SaveDeferred();
             OnPropertyChanged();
+            OnPropertyChanged(nameof(KeystrokesMouseIsCustom));
         }
     }
 
