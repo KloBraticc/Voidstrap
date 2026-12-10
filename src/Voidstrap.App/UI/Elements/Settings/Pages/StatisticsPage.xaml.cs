@@ -1,13 +1,8 @@
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Voidstrap.Integrations;
-using Voidstrap.Resources;
-using Voidstrap.UI.ViewModels.Settings;
+using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Settings.Pages
@@ -15,6 +10,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
     public partial class StatisticsPage : UiPage
     {
         private const string LOG_IDENT = "StatisticsPage";
+
+        private const int GameIconBatchSize = 100;
+
+        private const int GameIconCacheLimit = 512;
+
+        private const string GameIconUrlFormat = "https://thumbnails.roblox.com/v1/games/icons?universeIds={0}&size=150x150&format=Png&isCircular=false";
 
         private readonly SavedAccount _account;
 
@@ -28,7 +29,15 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private int _reloadGeneration;
 
+        private int _iconGeneration;
+
+        private CancellationTokenSource? _iconCts;
+
         private bool _released;
+
+        private static readonly Dictionary<long, string> GameIconUrls = new();
+
+        private static readonly object GameIconGate = new();
 
         public StatisticsPage(SavedAccount account)
         {
@@ -45,6 +54,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             _released = true;
             _reloadGeneration++;
+            _iconGeneration++;
+            _iconCts?.Cancel();
+            _iconCts?.Dispose();
+            _iconCts = null;
             PlaySessionLog.Recorded -= OnRecorded;
             Loaded -= OnPageLoaded;
             Unloaded -= OnPageUnloaded;
@@ -56,12 +69,16 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             PlaySessionLog.Recorded -= OnRecorded;
             PlaySessionLog.Recorded += OnRecorded;
+            _iconCts?.Dispose();
+            _iconCts = new CancellationTokenSource();
             _ = ReloadAsync();
         }
 
         private void OnPageUnloaded(object sender, RoutedEventArgs e)
         {
             PlaySessionLog.Recorded -= OnRecorded;
+            _iconGeneration++;
+            _iconCts?.Cancel();
         }
 
         private void OnRecorded(object? sender, long userId)
@@ -261,12 +278,42 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             IReadOnlyList<PlayStatistics.GameTotal> games = _stats.Games;
             GamesSubtitle.Text = GamesDescription(games.Count, games.Sum(game => game.Joins));
             double longest = games.Count == 0 ? 1 : System.Math.Max(1, games[0].Time.TotalMinutes);
+            int iconGeneration = ++_iconGeneration;
+            Dictionary<long, Grid> iconHosts = new();
             foreach (PlayStatistics.GameTotal game in games)
             {
                 Grid row = new() { Margin = new Thickness(0, 0, 0, 10) };
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) });
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+                Grid icon = new()
+                {
+                    Width = 28,
+                    Height = 28,
+                    Margin = new Thickness(0, 0, 10, 0),
+                    VerticalAlignment = VerticalAlignment.Center,
+                };
+                if (game.UniverseId > 0)
+                {
+                    icon.SetResourceReference(Panel.BackgroundProperty, "ControlFillColorSecondaryBrush");
+                    RoundedClip.SetRadius(icon, 6);
+                    iconHosts[game.UniverseId] = icon;
+                    if (TryGetGameIconUrl(game.UniverseId, out string? cached) && cached is { Length: > 0 })
+                        AddGameIcon(icon, cached);
+                }
+                else
+                {
+                    SymbolIcon glyph = new()
+                    {
+                        Symbol = SymbolRegular.Games24,
+                        FontSize = 14,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                    };
+                    glyph.SetResourceReference(Control.ForegroundProperty, "TextFillColorTertiaryBrush");
+                    icon.Children.Add(glyph);
+                }
                 string name = string.IsNullOrWhiteSpace(game.Name) ? Strings.Stats_UnknownGame : game.Name;
                 TextBlock label = new()
                 {
@@ -301,12 +348,107 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     VerticalAlignment = VerticalAlignment.Center,
                 };
                 time.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
-                Grid.SetColumn(track, 1);
-                Grid.SetColumn(time, 2);
+                Grid.SetColumn(label, 1);
+                Grid.SetColumn(track, 2);
+                Grid.SetColumn(time, 3);
+                row.Children.Add(icon);
                 row.Children.Add(label);
                 row.Children.Add(track);
                 row.Children.Add(time);
                 GamesList.Children.Add(row);
+            }
+            if (iconHosts.Count > 0)
+                _ = LoadGameIconsAsync(iconHosts, iconGeneration);
+        }
+
+        private async Task LoadGameIconsAsync(Dictionary<long, Grid> hosts, int generation)
+        {
+            CancellationToken token = _iconCts?.Token ?? CancellationToken.None;
+            List<long> missing = hosts.Keys.Where(id => !TryGetGameIconUrl(id, out _)).ToList();
+            await FetchGameIconsAsync(missing, token);
+            if (!token.IsCancellationRequested)
+            {
+                List<long> pending = hosts.Keys.Where(id => !TryGetGameIconUrl(id, out _)).ToList();
+                if (pending.Count > 0)
+                {
+                    try
+                    {
+                        await Task.Delay(1500, token);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        return;
+                    }
+                    await FetchGameIconsAsync(pending, token);
+                }
+            }
+            if (token.IsCancellationRequested || generation != _iconGeneration || _released || Dispatcher.HasShutdownStarted)
+                return;
+            foreach ((long universeId, Grid host) in hosts)
+            {
+                if (TryGetGameIconUrl(universeId, out string? url) && url is { Length: > 0 })
+                    AddGameIcon(host, url);
+            }
+        }
+
+        private static async Task FetchGameIconsAsync(List<long> universeIds, CancellationToken token)
+        {
+            const string LOG_IDENT = "StatisticsPage::FetchGameIconsAsync";
+            for (int i = 0; i < universeIds.Count; i += GameIconBatchSize)
+            {
+                if (token.IsCancellationRequested)
+                    return;
+                List<long> chunk = universeIds.GetRange(i, System.Math.Min(GameIconBatchSize, universeIds.Count - i));
+                try
+                {
+                    string url = string.Format(CultureInfo.InvariantCulture, GameIconUrlFormat, string.Join(",", chunk));
+                    using JsonDocument doc = JsonDocument.Parse(await Http.GetString(url, token));
+                    if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                        continue;
+                    foreach (JsonElement item in data.EnumerateArray())
+                    {
+                        long id = item.TryGetProperty("targetId", out JsonElement target) && target.TryGetInt64(out long value) ? value : 0;
+                        if (id <= 0)
+                            continue;
+                        string state = item.TryGetProperty("state", out JsonElement stateElement) ? stateElement.GetString() ?? "" : "";
+                        string image = item.TryGetProperty("imageUrl", out JsonElement imageElement) ? imageElement.GetString() ?? "" : "";
+                        if (state == "Completed")
+                            RememberGameIcon(id, image);
+                    }
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+        }
+
+        private static void AddGameIcon(Grid host, string url)
+        {
+            if (host.Children.Count > 0)
+                return;
+            Image image = new() { Stretch = Stretch.UniformToFill };
+            DynamicRenderSystem.SetLazyImageSource(image, url);
+            host.Children.Add(image);
+        }
+
+        private static bool TryGetGameIconUrl(long universeId, out string? url)
+        {
+            lock (GameIconGate)
+                return GameIconUrls.TryGetValue(universeId, out url);
+        }
+
+        private static void RememberGameIcon(long universeId, string url)
+        {
+            lock (GameIconGate)
+            {
+                if (GameIconUrls.Count >= GameIconCacheLimit)
+                    GameIconUrls.Clear();
+                GameIconUrls[universeId] = url;
             }
         }
 
@@ -378,7 +520,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private static void SetSelected(Wpf.Ui.Controls.Button button, bool selected)
         {
-            button.Appearance = selected ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Secondary;
+            button.Appearance = selected ? ControlAppearance.Primary : ControlAppearance.Secondary;
         }
 
         private void Range_Click(object sender, RoutedEventArgs e)
