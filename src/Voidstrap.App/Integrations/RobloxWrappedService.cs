@@ -972,22 +972,16 @@ internal static class RobloxWrappedService
             parts.Add(byCreator);
 
         string primary;
-        if (c.Hours2026 >= 0.2 && c.Badges2026 > 0)
-        {
-            primary = $"{c.Hours2026:0.#}h";
-            parts.Add($"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")} in {App.WrappedYear}");
-        }
-        else if (c.Badges2026 > 0)
+        if (c.Badges2026 > 0)
         {
             primary = $"{c.Badges2026} {(c.Badges2026 == 1 ? "badge" : "badges")}";
             if (c.LikePercent >= 0)
                 parts.Add($"{c.LikePercent}% liked");
         }
-        else if (c.Hours2026 >= 0.1)
+        else if (c.Sessions2026 > 0)
         {
-            primary = $"{c.Hours2026:0.#}h";
-            if (c.Sessions2026 > 0)
-                parts.Add($"{c.Sessions2026} {(c.Sessions2026 == 1 ? "session" : "sessions")}");
+            primary = c.LikePercent >= 0 ? $"{c.LikePercent}% liked" : "Played";
+            parts.Add($"{c.Sessions2026} {(c.Sessions2026 == 1 ? "session" : "sessions")}");
         }
         else if (c.InContinue)
         {
@@ -1601,7 +1595,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear}-{userId.ToString(CultureInfo.InvariantCulture)}-v2.json");
         }
         catch (Exception ex)
         {
