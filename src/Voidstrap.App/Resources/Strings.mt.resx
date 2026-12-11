@@ -355,7 +355,7 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
     <value>Ħlief</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Preżenza Sinjuri</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Għajnuna</value>
@@ -726,7 +726,7 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
     <value>Grazzi Speċjali</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Furketta Corestrap.</value>
+    <value>Corestrap Fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServerDiscord</value>
@@ -2260,7 +2260,7 @@ X'tixtieq tagħmel?</value>
     <value>Is-settings inbidlu</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Tkeċċi</value>
+    <value>Agħlaq</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Ibda mill-ġdid Voidstrap biex tapplika din il-bidla.</value>
@@ -3376,7 +3376,7 @@ X'tixtieq tagħmel?</value>
     <value>Liema datacenter</value>
   </data>
   <data name="Ui.Bootstrapper.ClickAPinToPickA" xml:space="preserve">
-    <value>Ikklikkja pin biex tagħżel datacenter. Drag to pan, iscroll to zoom, hover għad-dettalji.</value>
+    <value>Ikklikkja pin biex tagħżel datacenter. Iddreggja biex tippanja, iscroll biex tikber, poġġi l-mouse fuq għad-dettalji.</value>
   </data>
   <data name="Ui.Bootstrapper.PreferredDatacenter" xml:space="preserve">
     <value>Datacenter preferut</value>
@@ -6567,7 +6567,7 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Klin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ikkonfigura kif Rosemary imexxi l-verżjonijiet macOS ta ' Roblox u Roblox Studio fuq Linux.</value>
@@ -10796,5 +10796,185 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Żewġ sħab biss li qed jesperjenzaw l-aqwa xogħol f'tim.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kont azzjonijiet</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Neħħi minn Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Dan iħassar il-login salvat minn Voidstrap. Il-kont Roblox tiegħek ma nbidilx.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transazzjonijiet</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Ara kull xiri, bejgħ u ħlas ta' Robux fuq dan il-kont.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transazzjonijiet</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Attività Robux għal dan il-kont</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Iftaħ fuq Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tip ta' transazzjoni</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Firxa tad-data</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>It-totali jsegwu l-firxa tad-data, il-lista ssegwi t-tip.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Xiri</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Bejgħ</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Xiri Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Ħlasijiet tal-grupp</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Ħlasijiet tal-premium</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Trasferimenti Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Snajja</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Skambju tal-Iżviluppaturi</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Bejgħ affiljat</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Kummissjonijiet</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Ad tonfoq</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Rifużjonijiet</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Illum</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>L-aħħar 7 ijiem</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>L-aħħar 30 jum</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Is-sena li għaddiet</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux deħlin</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ħierġa</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux pendenti</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux minn bejgħ li Roblox għadu qed jipproċessa.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>L-ebda attività f'din il-firxa.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>L-ebda transazzjoni għal dan it-tip fuq dan il-kont.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Li juru {0} tranżazzjonijiet</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>It-tranżazzjonijiet kollha {0}</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Li juru l-aktar {0} transazzjonijiet ġodda. Agħżel tip biex tnaqqas il-lista.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Pendenti</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Uri aktar</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Dan il-kont m'għandux login salvat. Żidha mill-ġdid fil Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ma aċċettax dan il-login salvat. Idħol mill-ġdid f'Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox qed jillimita t-talbiet bħalissa. Erġa' pprova f'minuta.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>It-tranżazzjonijiet ma setgħux jitgħabbew. Erġa' pprova fi ftit mument.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Stipendji premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Bejgħ ta' oġġetti</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Xiri Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Stipendji premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Ħlasijiet tal-premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Ħlasijiet tal-primjum tal-grupp</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Ħlasijiet tal-grupp</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Qligħ tal-kummerċ</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Bejgħ affiljat</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Dħul mill-reklami</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Xiri</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Spejjeż tal-kummerċ</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Ad tonfoq</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Skambju tal-Iżviluppaturi</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Dħul mill-reklami tal-grupp</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Ħlasijiet ta' ingaġġ</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Ħlasijiet tal-ingaġġ tal-grupp</value>
   </data>
 </root>

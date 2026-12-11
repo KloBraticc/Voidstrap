@@ -1139,7 +1139,7 @@ Vše, co je zamčené nebo používané, se automaticky vyčistí, jakmile se uv
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Nejprve zkontrolujte [Voidstrapovou Wiki]({0}), jestli náhodou váš problém nebyl již vyřešen.
 
-Pokud ne, pak prosím nahlaste tento error správcům této forky. NENAHLAŠUJTE tuto chybu do GitHub repozitáře Voidstrapu, protože toto je neoficiální build.</value>
+Pokud ne, pak prosím nahlaste tento error správcům tohoto forku. NENAHLAŠUJTE tuto chybu do GitHub repozitáře Voidstrapu, protože toto je neoficiální build.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -2542,7 +2542,7 @@ Co chcete udělat?</value>
     <value>Pomocí tohoto tlačítka můžete postranní panel sbalit na ikony nebo jej rozbalit a zobrazit názvy stránek.</value>
   </data>
   <data name="Tutorial.Library" xml:space="preserve">
-    <value>Knihovna seskupuje vaše uložené a nedávno hrané hry Roblox. Otevřete jej z nabídky Stránky v horní liště.</value>
+    <value>Knihovna seskupuje vaše uložené a nedávno hrané hry Roblox. Otevřete ji z nabídky Stránky v horní liště.</value>
   </data>
   <data name="Tutorial.Mods" xml:space="preserve">
     <value>Voidstrap Mods vám umožní procházet komunitní mody. Pro návrat sem použijte nabídku Stránky v horní liště.</value>
@@ -3403,7 +3403,7 @@ Co chcete udělat?</value>
     <value>Jak plné čtverce vypadají</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Svorníky</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Vzor studs na dílech</value>
@@ -3640,7 +3640,7 @@ Co chcete udělat?</value>
     <value>Nikdy nenechat Voidstrap vybírat server pro tuto hru</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>ID místa</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Znovu nechat Voidstrap vybírat servery pro tuto hru</value>
@@ -3664,7 +3664,7 @@ Co chcete udělat?</value>
     <value>Voidstrap přestane zkoušet po tomto počtu opětovných připojení, aby se nikdy nezacyklil.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Připojte se k API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Který koncový bod připojení Roblox se Voidstrap ptá na umístění serverů. Měňte jen tehdy, když připojování přestane fungovat.</value>
@@ -3874,7 +3874,7 @@ Co chcete udělat?</value>
     <value>Zavřít při opuštění té hry</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID místa</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Umístění instalace</value>
@@ -4609,7 +4609,7 @@ Co chcete udělat?</value>
     <value>Relace </value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Chatovat s přáteli</value>
@@ -5098,7 +5098,7 @@ Co chcete udělat?</value>
     <value>Přepsání, která ovlivňují chování GPU a funkce ovladače.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>BAR s možností změny velikosti</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Umožní CPU na podporovaných systémech přístup k celé paměti GPU.</value>
@@ -5212,7 +5212,7 @@ Co chcete udělat?</value>
     <value>Spravujte své FastFlags. Zaškrtnutí v Preset znamená, že je flag dostupný v nastavení FFlag, křížek znamená, že není.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Přednastaveno</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Přejděte do nastavení FFlag a přidejte Preset FFlags.</value>
@@ -5500,7 +5500,7 @@ Co chcete udělat?</value>
     <value>Aktivní</value>
   </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Chat</value>
+    <value>Povídání</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Načítání vašich chatů</value>
@@ -6873,7 +6873,7 @@ Chyba: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rozmarýn</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Nastavte, jak Rosemary spouští verze Roblox a Roblox Studio pro macOS v systému Linux.</value>
@@ -7334,7 +7334,7 @@ Pošlete tento soubor tomu, kdo vám pomáhá. Osobní údaje, jako je uživatel
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Pojistné</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Přátelé</value>
@@ -7872,7 +7872,7 @@ Módy Voidstrap mohou měnit fungování aplikace Voidstrap i její nastavení. 
     <value>Nový soubor</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts nebo pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Smazat soubor</value>
@@ -8764,7 +8764,7 @@ Povolit?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importovat nastavení</value>
@@ -10082,7 +10082,7 @@ Vyberte jinou složku a zkuste to znovu.</value>
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Příznaky NVIDIA</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Vyvážené, doporučené</value>
@@ -10527,7 +10527,7 @@ Zapnout RiShade?</value>
     <value>2T</value>
   </data>
   <data name="Stats.Range.Month" xml:space="preserve">
-    <value>1M</value>
+    <value>1 mil</value>
   </data>
   <data name="Stats.Range.ThreeMonths" xml:space="preserve">
     <value>3M</value>
@@ -11101,5 +11101,185 @@ Zapnout RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Jen dva kamarádi zažívají špičkovou týmovou práci.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Akce účtu</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Odstraňte z Voidstrapu</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Tím se smaže uložené přihlášení z Voidstrapu. Váš účet Roblox se nezměnil.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transakce</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Podívejte se na každý nákup, prodej a výplatu Robux na tomto účtu.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transakce</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Aktivita Robux pro tento účet</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Otevřít na Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Typ transakce</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Období</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Součty se řídí obdobím, seznam podle typu.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Nákupy</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Prodej</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux nákupy</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Skupinové výplaty</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Prémiové výplaty</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Převody Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Obchody</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate prodej</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>provize</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Výdaje na reklamu</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Vrácení peněz</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Posledních 7 dní</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Posledních 30 dní</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Minulý rok</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Příchozí Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Odchozí Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Čeká na Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux z prodejů, které Roblox stále zpracovává.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Žádná aktivita v tomto rozsahu.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivita</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Na tomto účtu nejsou žádné transakce pro tento typ.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Zobrazeno {0} transakcí</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Všechny transakce {0}</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Zobrazují se nejnovější transakce {0}. Výběrem typu zúžíte seznam.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Čeká na vyřízení</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Zobrazit více</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Tento účet nemá žádné uložené přihlašovací údaje. Přidejte jej znovu ve Správci účtů.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox toto uložené přihlášení nepřijal. Znovu se přihlaste do Správce účtů.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox právě omezuje požadavky. Zkuste to znovu za minutu.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transakce se nepodařilo načíst. Zkuste to znovu za chvíli.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Prémiové stipendia</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Prodej zboží</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux nákupy</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Prémiové stipendia</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Prémiové výplaty</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Skupinové výplaty pojistného</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Skupinové výplaty</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Výdělky z obchodu</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate prodej</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Tržby z reklamy</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Nákupy</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Obchodní náklady</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Výdaje na reklamu</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Skupinové příjmy z reklamy</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Výplaty za zapojení</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Skupinové platby za zapojení</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

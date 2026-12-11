@@ -7861,7 +7861,7 @@ Voidstrap mods can change how Voidstrap works and change its settings. Only turn
     <value>Run tests</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteModPrompt" xml:space="preserve">
-    <value>Delete the Voidstrap mod &quot;{0}&quot; and all of its files?</value>
+    <value>Delete the Voidstrap mod "{0}" and all of its files?</value>
   </data>
   <data name="Ui.VoidstrapMods.EditorTitle" xml:space="preserve">
     <value>Mod editor: {0}</value>
@@ -7894,7 +7894,7 @@ Voidstrap mods can change how Voidstrap works and change its settings. Only turn
     <value>Enter a mod name using lowercase letters and digits.</value>
   </data>
   <data name="Ui.VoidstrapMods.AlreadyExistsMessage" xml:space="preserve">
-    <value>A mod named &quot;{0}&quot; already exists.</value>
+    <value>A mod named "{0}" already exists.</value>
   </data>
   <data name="Ui.VoidstrapMods.Import" xml:space="preserve">
     <value>Import</value>
@@ -7928,7 +7928,7 @@ Voidstrap mods can change how Voidstrap works and change its settings. Only turn
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportReplacePrompt" xml:space="preserve">
-    <value>A mod named &quot;{0}&quot; is already installed. Replace it with the imported one?</value>
+    <value>A mod named "{0}" is already installed. Replace it with the imported one?</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportFailed" xml:space="preserve">
     <value>The mod could not be exported:
@@ -7995,14 +7995,14 @@ Voidstrap mods can change how Voidstrap works and change its settings. Only turn
     <value>Works offline</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstallPrompt" xml:space="preserve">
-    <value>Install &quot;{0}&quot; {1} by @{2}?
+    <value>Install "{0}" {1} by @{2}?
 
 {3}
 
 Voidstrap checks every file against the library before installing it, and asks before turning the mod on.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstallFailed" xml:space="preserve">
-    <value>&quot;{0}&quot; could not be installed:
+    <value>"{0}" could not be installed:
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.SignIn" xml:space="preserve">
@@ -8127,7 +8127,7 @@ Voidstrap checks every file against the library before installing it, and asks b
     <value>Only automated checks looked at this mod. Install it only if you trust the author.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
-    <value>&quot;{0}&quot; {1} by @{2} is not verified.
+    <value>"{0}" {1} by @{2} is not verified.
 
 Do NOT install it unless you trust @{2}. Only automated checks looked at this mod, nobody has personally confirmed it is safe.
 
@@ -11107,5 +11107,185 @@ Enable RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Just two pals experiencing peak teamwork.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Account actions</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Remove from Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>This deletes the saved login from Voidstrap. Your Roblox account is not changed.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>See every Robux purchase, sale and payout on this account.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux activity for this account</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Open on Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Type of transaction</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Date range</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totals follow the date range, the list follows the type.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Purchases</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux purchases</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Group payouts</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium payouts</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux transfers</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Trades</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate sales</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Commissions</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Ad spend</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Refunds</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Past 7 days</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Past 30 days</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Past year</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Incoming Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Outgoing Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Pending Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux from sales that Roblox is still processing.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>No activity in this range.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>No transactions for this type on this account.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Showing {0} transactions</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>All {0} transactions</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Showing the newest {0} transactions. Pick a type to narrow the list.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Show more</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>This account has no saved login. Add it again in Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox did not accept this saved login. Sign in again in Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox is limiting requests right now. Try again in a minute.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transactions could not be loaded. Try again in a moment.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium stipends</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Sales of goods</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux purchases</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium stipends</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium payouts</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Group premium payouts</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Group payouts</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Trade earnings</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate sales</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Ad revenue</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Purchases</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Trade costs</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Ad spend</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Group ad revenue</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Engagement payouts</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Group engagement payouts</value>
   </data>
 </root>

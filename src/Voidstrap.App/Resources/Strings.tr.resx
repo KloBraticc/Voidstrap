@@ -548,7 +548,7 @@ Ardından Windows sizden sertifikanın silinmesini onaylamanızı isteyecek. Tem
 Değilse, lütfen bu sorunu oluşturulan kayıt dosyasının bir kopyasıyla birlikte [GitHub sorunu]({1}) aracılığıyla bildirin.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Voidstrap Istisnası</value>
+    <value>Voidstrap İstisnası</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Özel</value>
@@ -2409,7 +2409,7 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
     <value>SwiftTunnel yüklü değil. Önce Uzantılar bölümünden yükleyin</value>
   </data>
   <data name="SwiftTunnel.Missing" xml:space="preserve">
-    <value>SwiftTunnel kayıtlı ancak uygulama dosyaları eksik. Onarmak için kaldırıp yeniden yükleyin</value>
+    <value>SwiftTunnel kayıtlı ancak uygulama dosyaları eksik. Onarmak için kaldırıp yeniden yükleyin.</value>
   </data>
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve">
     <value>En son SwiftTunnel sürümünde bu bilgisayar için doğrulanmış bir Windows yükleyicisi yok</value>
@@ -3376,7 +3376,7 @@ Ne yapmak istersiniz?</value>
     <value>Çim mesafesi</value>
   </data>
   <data name="Ui.FastFlags.Min" xml:space="preserve">
-    <value>Min</value>
+    <value>Min.</value>
   </data>
   <data name="Ui.FastFlags.Max" xml:space="preserve">
     <value>Maks</value>
@@ -3412,7 +3412,7 @@ Ne yapmak istersiniz?</value>
     <value>Karelerin ne kadar dolu göründüğü</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Çıtçıt</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Parçalardaki studs deseni</value>
@@ -3568,7 +3568,7 @@ Ne yapmak istersiniz?</value>
     <value>Roblox odakta değilken kaynakları azalt</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Voidstrap Çöpçatan</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Etkinleştir</value>
@@ -3649,7 +3649,7 @@ Ne yapmak istersiniz?</value>
     <value>Bu oyun için Voidstrap'in asla sunucu seçmesine izin verme</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Yer kimliği</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Bu oyun için Voidstrap'in yeniden sunucu seçmesine izin ver</value>
@@ -3673,7 +3673,7 @@ Ne yapmak istersiniz?</value>
     <value>Voidstrap asla döngüye girmemek için bu kadar yeniden bağlanmadan sonra denemeyi bırakır.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>API'ye katılın</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Voidstrap'in sunucu konumlarını sorduğu Roblox katılım uç noktası. Yalnızca katılımlar çalışmayı bırakırsa değiştirin.</value>
@@ -3883,7 +3883,7 @@ Ne yapmak istersiniz?</value>
     <value>O oyundan çıkınca kapat</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Yer kimliği</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Kurulum konumu</value>
@@ -4441,7 +4441,7 @@ Ne yapmak istersiniz?</value>
     <value>Hareket tutmasını azaltmak için vinyeti etkinleştir.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Mikro Profilleyici</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Roblox mikro profil oluşturucu sunucusunu etkinleştir.</value>
@@ -4843,7 +4843,7 @@ Ne yapmak istersiniz?</value>
     <value>Wine'ın Studio için kullandığı grafik arka ucu. DXVK çoğu sisteme uyar.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Vahşi Oyun Modu</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Studio çalışırken sistemi ayarlaması için GameMode'a istekte bulunur.</value>
@@ -5107,7 +5107,7 @@ Ne yapmak istersiniz?</value>
     <value>GPU davranışını ve sürücü özelliklerini etkileyen geçersiz kılmalar.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>Yeniden Boyutlandırılabilir BAR</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Desteklenen sistemlerde CPU'nun GPU belleğinin tamamına erişmesini sağlar.</value>
@@ -5221,7 +5221,7 @@ Ne yapmak istersiniz?</value>
     <value>FastFlags ayarlarınızı yönetin. Preset sütunundaki onay işareti bayrağın FFlag ayarlarında bulunduğunu, çarpı ise bulunmadığını gösterir.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Ön ayar</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Preset FFlags eklemek için FFlag ayarlarına gidin.</value>
@@ -5347,7 +5347,7 @@ Ne yapmak istersiniz?</value>
     <value>Bilgi</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FFbayraklar</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Oynama süresi</value>
@@ -6036,7 +6036,7 @@ Hata: {0}</value>
     <value>Uygulamalar menüsü</value>
   </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
-    <value>RoReview</value>
+    <value>Roİnceleme</value>
   </data>
   <data name="Ui.Session.Review" xml:space="preserve">
     <value>inceleme</value>
@@ -6570,7 +6570,7 @@ Hata: {0}</value>
     <value>Stüdyo</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Html" xml:space="preserve">
-    <value>HTML</value>
+    <value>HTML'</value>
   </data>
   <data name="Common.Save" xml:space="preserve">
     <value>Kaydet</value>
@@ -6870,10 +6870,10 @@ Hata: {0}</value>
     <value>Roblox'u Linux'ta Mocktail ile çalıştırır.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>kokteyl</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Biberiye</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary'nin Roblox ve Roblox Studio'nun macOS sürümlerini Linux'ta nasıl çalıştıracağını ayarlayın.</value>
@@ -7331,10 +7331,10 @@ Bu dosyayı size yardım eden kişiye gönderin. Bilgisayar kullanıcı adınız
     <value>Oturum süresi doldu</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>Robux'lar</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>prim</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Arkadaşlar</value>
@@ -7872,7 +7872,7 @@ Voidstrap modları Voidstrap'in çalışma şeklini ve ayarlarını değiştireb
     <value>Yeni dosya</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts veya pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Dosyayı sil</value>
@@ -8764,7 +8764,7 @@ Voidstrap programları, diğer klasörleri ve Roblox oturumunuzu engeller, ancak
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox Stüdyosu</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Ayarları içe aktar</value>
@@ -9438,7 +9438,7 @@ SteamVR şimdi kurulsun mu?</value>
     <value>Özel Sunucu</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>$ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Denetleyici</value>
@@ -9819,7 +9819,7 @@ SteamVR şimdi kurulsun mu?</value>
     <value>Maksimum</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>Bilgisayar (Windows 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>Mobil (Pixel 7)</value>
@@ -9899,7 +9899,7 @@ Farklı bir klasör seçip tekrar deneyin.</value>
     <value>Roblox henüz Sober içine indirilmedi. İlk başlatmanızda indirilir veya şimdi indirin</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Roblox'i indirmek için Sober açılıyor</value>
+    <value>Roblox'u indirmek için Sober açılıyor</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
     <value>Roblox indirmeyi tamamlamadı. Sober penceresinde kurulumu tamamlayıp tekrar deneyin</value>
@@ -10079,10 +10079,10 @@ Farklı bir klasör seçip tekrar deneyin.</value>
     <value>İşleme...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Roblox FF Bayrakları</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FF Bayrakları</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Dengeli, Önerilen</value>
@@ -11101,5 +11101,185 @@ RiShade etkinleştirilsin mi?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Ekip çalışmasının zirvesini yaşayan sadece iki arkadaş.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Hesap işlemleri</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap'tan kaldır</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Bu, kayıtlı oturum açma bilgilerini Voidstrap'ten siler. Roblox hesabınız değişmedi.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Bu hesaptaki her Robux satın alımını, satışını ve ödemesini görün.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Bu hesap için Robux etkinliği</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox'ta aç</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>İşlem türü</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Tarih aralığı</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Toplamlar tarih aralığını, liste ise türü takip eder.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Satın almalar</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Satış</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux satın alımları</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grup ödemeleri</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Prim ödemeleri</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux transferleri</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Geliştirici Değişimi</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Bağlı kuruluş satışları</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komisyonlar</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Reklam harcaması</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Geri ödemeler</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Son 7 gün</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Son 30 gün</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Geçen yıl</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Gelen Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Giden Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux bekleniyor</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox'un hâlâ işlemekte olduğu satışlardan Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Bu aralıkta etkinlik yok.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Bu hesapta bu türde işlem yok.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} işlem gösteriliyor</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Tüm {0} işlemler</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>En yeni {0} işlemleri gösteriliyor. Listeyi daraltmak için bir tür seçin.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Askıda olması</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Daha fazlasını göster</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Bu hesabın kayıtlı giriş bilgisi yok. Hesap Yöneticisi'ne tekrar ekleyin.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox bu kayıtlı girişi kabul etmedi. Hesap Yöneticisi'nde tekrar oturum açın.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox şu anda istekleri sınırlıyor. Bir dakika sonra tekrar deneyin.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>İşlemler yüklenemedi. Birazdan tekrar deneyin.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Prim bursları</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Mal satışı</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux satın alımları</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Prim bursları</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Prim ödemeleri</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grup primi ödemeleri</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grup ödemeleri</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Ticari kazançlar</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Bağlı kuruluş satışları</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Reklam geliri</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Satın almalar</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Ticaret maliyetleri</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Reklam harcaması</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Geliştirici Değişimi</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Grup reklam geliri</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Etkileşim ödemeleri</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Grup katılımı ödemeleri</value>
   </data>
 </root>

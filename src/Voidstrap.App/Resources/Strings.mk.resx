@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap не можеше да го отстрани преостанатото рутирање на AssetWarp од датотеката за домаќини Windows . Roblox нема да може да вчита текстури или други средства додека не се отстрани. Стартувај гоVoidstrap како администратор за да го исчистиш.</value>
+    <value>Voidstrap не можеше да го отстрани преостанатото рутирање на AssetWarp од датотеката за домаќини Windows. Roblox нема да може да вчита текстури или други средства додека не се отстрани. Стартувај гоVoidstrap како администратор за да го исчистиш.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox ги закрпи Fleasion и AssetWarp, па тие повеќе не работат. Voidstrap сега отстранува сè што AssetWarp остана на вашиот систем, вклучувајќи ги неговите конфигурации, кешот и безбедносниот сертификат.
@@ -334,7 +334,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Roblox моментално работи, но мора да се затвори пред да се деинсталира Voidstrap. Дали сакате да го затворитеRoblox сега?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox бара употреба на компоненти на Windows Media Foundation. Се чини дека ви недостасуваат, веројатно затоа што користите N-издание на Windows . Прво инсталирајте ги, а потоа стартувајте гоRoblox .</value>
+    <value>Roblox бара употреба на компоненти на Windows Media Foundation. Се чини дека ви недостасуваат, веројатно затоа што користите N-издание на Windows. Прво инсталирајте ги, а потоа стартувајте гоRoblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Додадете сингл</value>
@@ -355,7 +355,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Зачувај</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Раздор Богато присуство</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Помош</value>
@@ -590,7 +590,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Наследство (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Виста (2008 - 2011)</value>
@@ -701,7 +701,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Сина</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Празнич</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap е надграден во нова верзија</value>
@@ -760,7 +760,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Сите датотеки</value>
   </data>
   <data name="Menu.AlreadyRunning.Caption" xml:space="preserve">
-    <value>Имајте предвид дека не сите ваши промени ќе важат веднаш додека не ги затворите сите моментално отворени примероци на Roblox .</value>
+    <value>Имајте предвид дека не сите ваши промени ќе важат веднаш додека не ги затворите сите моментално отворени примероци на Roblox.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap веќе работи</value>
@@ -784,7 +784,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Наслов</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>Конфигурирајте како треба да изгледа Voidstrap .</value>
+    <value>Конфигурирајте како треба да изгледа Voidstrap.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>Глобална тема</value>
@@ -870,12 +870,12 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Дали знаете што правите?</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>Fast Flags се исклучително моќни, бидејќи тие се наменети да ги користат само инженерите на Roblox . Иако тие можат да бидат многу корисни, рачното конфигурирање може да предизвика сериозни проблеми со стабилноста и функционалноста. НЕ користете го уредникот ако не сте сигурни што правите.
+    <value>Fast Flags се исклучително моќни, бидејќи тие се наменети да ги користат само инженерите на Roblox. Иако тие можат да бидат многу корисни, рачното конфигурирање може да предизвика сериозни проблеми со стабилноста и функционалноста. НЕ користете го уредникот ако не сте сигурни што правите.
 
 НЕ користете го ова за да внесувате големи „списоци со знамиња“ направени од други луѓе кои ветуваат подобрување на перформансите или слично. Тие се предмет на гореспоменатите прашања и ќе ви направат проблеми бидејќи нема да бидете целосно свесни што менуваат. Ако сакавте да го направите тоа, вратете се назад.</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>Контролирајте како се конфигурирани специфичните параметри и карактеристики на моторот Roblox .</value>
+    <value>Контролирајте како се конфигурирани специфичните параметри и карактеристики на моторот Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox го намалува квалитетот на прикажување во зависност од тоа како вашиот екран е намален во Windows.</value>
@@ -884,7 +884,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Зачувајте го квалитетот на прикажување со скалирање на екранот</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>Брзи знамиња</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>Датотеки со фонтови</value>
@@ -933,7 +933,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Автоматско затворање кога Roblox се затвора</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>Овде, можете автоматски да стартувате други програми со Roblox .</value>
+    <value>Овде, можете автоматски да стартувате други програми со Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>Стартувајте Аргументи</value>
@@ -966,7 +966,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Овозможете следење активност</value>
   </data>
   <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
-    <value>Оваа функција бара да се овозможи следење активност и да се инсталира и работи апликацијата за десктоп Discord . [Дознајте повеќе]({0}).</value>
+    <value>Оваа функција бара да се овозможи следење активност и да се инсталира и работи апликацијата за десктоп Discord. [Дознајте повеќе]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
     <value>Играта Roblox што ја играте ќе се прикаже на вашиот Discord профил. [Не работи?] ({0})</value>
@@ -984,7 +984,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Интеграции</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Управувајте и применувајте модови на датотеки на клиентот на играта Roblox .</value>
+    <value>Управувајте и применувајте модови на датотеки на клиентот на играта Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Видете информации за управување и креирање модови.</value>
@@ -997,7 +997,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Отворете ја папката Mods</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Изберете кој тип на емотикони треба да користи Roblox .</value>
+    <value>Изберете кој тип на емотикони треба да користи Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Претпочитан тип на емотикони</value>
@@ -1164,7 +1164,7 @@ Windows ќе побара од вас да го потврдите бришењ�
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap е инсталиран! 
  
-Roblox ќе се инсталира кога ќе го стартувате соVoidstrap за прв пат. Пред тоа, можеби ќе сакате да ги прилагодите поставките наVoidstrap . 
+Roblox ќе се инсталира кога ќе го стартувате соVoidstrap за прв пат. Пред тоа, можеби ќе сакате да ги прилагодите поставките наVoidstrap. 
  
 Не користете ја кратенката „Roblox Player“Voidstrap нема да работи со неа. АкоVoidstrap не се појави при стартување од веб-локацијата, отворете гоRoblox соVoidstrap еднаш од работната површина за да го поправите. 
  
@@ -1186,7 +1186,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Деинсталирајте го Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Деинсталирањето на Voidstrap ќе го отстрани од вашиот систем и ќе го врати стандардниот фрлач на Roblox , ако сè уште е инсталиран. 
+    <value>Деинсталирањето на Voidstrap ќе го отстрани од вашиот систем и ќе го врати стандардниот фрлач на Roblox, ако сè уште е инсталиран. 
  
 Сè што е заклучено или во употреба ќе се исчисти автоматски откако ќе се ослободи.</value>
   </data>
@@ -1208,7 +1208,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Прво проверете го [Voidstrap Wiki]({0}) за да видите дали овој проблем веќе е решен со поправка.
 
-Ако не, тогаш ве молиме пријавете го овој исклучок до одржувачите на оваа вилушка. НЕ пријавувајте го ова за проблемите со GitHub наVoidstrap , бидејќи ова е неофицијална верзија.</value>
+Ако не, тогаш ве молиме пријавете го овој исклучок до одржувачите на оваа вилушка. НЕ пријавувајте го ова за проблемите со GitHub наVoidstrap, бидејќи ова е неофицијална верзија.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1319,7 +1319,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Ви овозможува да го користите опсегот на Roblox икони на Voidstrapза вашите кратенки. [Погледнете како.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap не може да пишува во регистарот Windows . Антивирус веројатно се меша и предизвикува проблеми. Ве молиме проверете за да бидете сигурни дека нема нешто што би ја ограничило работата наVoidstrap .</value>
+    <value>Voidstrap не може да пишува во регистарот Windows. Антивирус веројатно се меша и предизвикува проблеми. Ве молиме проверете за да бидете сигурни дека нема нешто што би ја ограничило работата наVoidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Ресетирајте сè на стандардно</value>
@@ -1353,13 +1353,13 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Вулкан</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Вчитај</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Откажување на надградбата на Roblox .</value>
+    <value>Откажување на надградбата на Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Канал</value>
@@ -1403,7 +1403,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Студио</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Роблокс студио</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Дневници на играчи</value>
@@ -1428,7 +1428,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Стартувањето не успеа поради исчезнатиот клиент.
-Ве молиме овозможете надградби на Roblox .</value>
+Ве молиме овозможете надградби на Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Дневници на играчи</value>
@@ -1455,19 +1455,19 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Копирај текст</value>
   </data>
   <data name="Menu.Channel.HWAccel.DisableRestart" xml:space="preserve">
-    <value>Хардверското забрзување ќе биде оневозможено следниот пат кога ќе започне Voidstrap .</value>
+    <value>Хардверското забрзување ќе биде оневозможено следниот пат кога ќе започне Voidstrap.</value>
   </data>
   <data name="Menu.Channel.HWAccel.EnableRestart" xml:space="preserve">
-    <value>Хардверското забрзување ќе биде повторно овозможено следниот пат кога ќе започне Voidstrap .</value>
+    <value>Хардверското забрзување ќе биде повторно овозможено следниот пат кога ќе започне Voidstrap.</value>
   </data>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Најнови ажурирања и објави</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Трезен</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
-    <value>Конфигурирајте ги Linux работните времиња со Voidstrap го лансира Roblox . Sober го води плеерот, Vinegar го води Studio. Voidstrap ги менува само опциите што експлицитно ги отфрлате.</value>
+    <value>Конфигурирајте ги Linux работните времиња со Voidstrap го лансира Roblox. Sober го води плеерот, Vinegar го води Studio. Voidstrap ги менува само опциите што експлицитно ги отфрлате.</value>
   </data>
   <data name="Menu.Sober.Default" xml:space="preserve">
     <value>Користете стандардно Sober</value>
@@ -1491,7 +1491,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Дозволи дозвола за игра</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>Дозволува Sober да бара пристап до поврзаните подлоги за игри. Промените на дозволите можеби ќе треба уште едно лансирање на Sober .</value>
+    <value>Дозволува Sober да бара пристап до поврзаните подлоги за игри. Промените на дозволите можеби ќе треба уште едно лансирање на Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>Затвори на одмор</value>
@@ -1515,7 +1515,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Мобилен почетен екран</value>
   </data>
   <data name="Menu.Sober.MobileHome.Description" xml:space="preserve">
-    <value>Го користи почетниот екран во стилот на мобилниот Roblox .</value>
+    <value>Го користи почетниот екран во стилот на мобилниот Roblox.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Title" xml:space="preserve">
     <value>Режим за оптимизација на графика</value>
@@ -1551,7 +1551,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Искуство со конзола</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>Го користи искуството во стилот на конзолата Roblox .</value>
+    <value>Го користи искуството во стилот на конзолата Roblox.</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>Складирање на тајната служба</value>
@@ -1593,7 +1593,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Исчистете го фонтот</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>Користи поостро рендерирање на текст по рестартирање на Voidstrap .</value>
+    <value>Користи поостро рендерирање на текст по рестартирање на Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>Прилагодена позадина</value>
@@ -1620,7 +1620,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Заднина на прозорецот</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Изберете го материјалот прикажан зад прозорците Voidstrap .</value>
+    <value>Изберете го материјалот прикажан зад прозорците Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Зумирање на страницата</value>
@@ -1634,19 +1634,19 @@ Roblox ќе се инсталира кога ќе го стартувате со
   <data name="Vng.Warning" xml:space="preserve">
     <value>СТОП: ПРОЧИТАЈ ПРЕД ПРОДОЛЖИТЕЛНИ
 
-Најавувањето на Roblox VNG за прв пат ја мигрира вашата сметка во VNG . Roblox наведува дека повеќе нема да можете да ја користите таа сметка во глобалната апликација Roblox .
+Најавувањето на Roblox VNG за прв пат ја мигрира вашата сметка во VNG. Roblox наведува дека повеќе нема да можете да ја користите таа сметка во глобалната апликација Roblox.
 
 Третирајте ја оваа миграција на сметката како трајна. Voidstrap не може да го врати назад. Деинсталирањето на VNG или оневозможувањето на оваа опција не го враќа глобалниот пристап до сметката. Ќе важат сметката VNG и регионалните ограничувања.
 
 Самото преземање на датотеките не ја мигрира вашата сметка. Најавувањето или стартувањето со постоечка сметка може да ја изложи таа сметка на миграција.
 
-Продолжете само ако прифатите да го изгубите глобалниот пристап до апликацијата за која било сметка што ја користите со VNG . Копчето Да се отклучува по десет секунди.</value>
+Продолжете само ако прифатите да го изгубите глобалниот пристап до апликацијата за која било сметка што ја користите со VNG. Копчето Да се отклучува по десет секунди.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>Дали си сигурен?</value>
   </data>
   <data name="Vng.Agreement" xml:space="preserve">
-    <value>Конечно предупредување: најавувањето на Roblox VNG може трајно да ја мигрира вашата сметка и да го отстрани пристапот до глобалната апликација Roblox . Voidstrap не може да го промени ова.
+    <value>Конечно предупредување: најавувањето на Roblox VNG може трајно да ја мигрира вашата сметка и да го отстрани пристапот до глобалната апликација Roblox. Voidstrap не може да го промени ова.
 
 Напишете ја точната фраза прикажана подолу за да ги прифатите овие ограничувања и да продолжите.</value>
   </data>
@@ -1834,7 +1834,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Вкрстеното вкрстување е конфигурирано, но во овој процес не беше пронајден ниту прозорец за вкрстување, ниту активен композитор.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Статистиката е конфигурирана, но не беше пронајден прозорец за статистика во овој процес. Ова не утврдува неуспех во создавањето или исклучува друг процес на Voidstrap .</value>
+    <value>Статистиката е конфигурирана, но не беше пронајден прозорец за статистика во овој процес. Ова не утврдува неуспех во создавањето или исклучува друг процес на Voidstrap.</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>Клиент без граници го покрива својот монитор</value>
@@ -1852,7 +1852,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>бр</value>
   </data>
   <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>Не беше измерен употреблив клиентски правоаголник Roblox . Roblox може да биде затворен, минимизиран, скриен, стартуван или недостапен.</value>
+    <value>Не беше измерен употреблив клиентски правоаголник Roblox. Roblox може да биде затворен, минимизиран, скриен, стартуван или недостапен.</value>
   </data>
   <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
     <value>Не беа пронајдени преклопени прозорци во овој процес.</value>
@@ -1879,7 +1879,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Се зема примерок од {0:HH:mm:ss.fff zzz}, се освежува секоја секунда и се менува на прозорецот</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Овие читања го опишуваат овој процес на Voidstrap . Windows во сопственост на друг процес можеби не е наведен.</value>
+    <value>Овие читања го опишуваат овој процес на Voidstrap. Windows во сопственост на друг процес можеби не е наведен.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Преклопување на статистика</value>
@@ -2103,19 +2103,19 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>{0:N0} во игра</value>
   </data>
   <data name="ServerInfo.Hint.Updated" xml:space="preserve">
-    <value>Ажурирано пред {0} .</value>
+    <value>Ажурирано пред {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimited" xml:space="preserve">
     <value>Roblox го ограничува пребарувањето на серверот, обидете се повторно во {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
-    <value>Roblox го ограничува пребарувањето на серверот. Се прикажува броењето од пред {0} , повторно се ажурира во {1}.</value>
+    <value>Roblox го ограничува пребарувањето на серверот. Се прикажува броењето од пред {0}, повторно се ажурира во {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Овој сервер не е во делот на списокот со јавни сервери за споделување на Roblox , проверувајќи повторно во {0}.</value>
+    <value>Овој сервер не е во делот на списокот со јавни сервери за споделување на Roblox, проверувајќи повторно во {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
-    <value>Последен пат виден пред {0} . Овој сервер не е во делот на списокот со јавни сервери што ги споделува Roblox во моментов.</value>
+    <value>Последен пат виден пред {0}. Овој сервер не е во делот на списокот со јавни сервери што ги споделува Roblox во моментов.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateNotListed" xml:space="preserve">
     <value>Овој приватен сервер не е во списокот со сервери што може да го види вашата сметка, така што бројот на неговите играчи не може да се прочита.</value>
@@ -2130,7 +2130,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Не можев да стигнам до Roblox, обидете се повторно во {0}.</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
-    <value>Не може да се достигне Roblox. Се прикажува броењето од пред {0} , обидете се повторно во {1}.</value>
+    <value>Не може да се достигне Roblox. Се прикажува броењето од пред {0}, обидете се повторно во {1}.</value>
   </data>
   <data name="ServerInfo.Hint.Full" xml:space="preserve">
     <value>Овој сервер е полн. Roblox ги остава целосните сервери надвор од списокот со јавни сервери, така што броењето се прикажува како полно додека не се отвори место.</value>
@@ -2166,14 +2166,14 @@ Roblox ќе се инсталира кога ќе го стартувате со
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>Профилот не може да се примени и претходните поставки не може да се вратат.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Заменете го зачуваниот профил „{0}“ со вашите тековни поставки?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>Зачуван „{0}“</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Примени „{0}“? Ова ги заменува вашите тековни поставки за Voidstrap и FastFlags, а потоа повторно ги отвора поставките за Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Примени „{0}“? Ова ги заменува вашите тековни поставки за Voidstrap и FastFlags, а потоа повторно ги отвора поставките за Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Профилот беше применет. Рестартирајте го Voidstrap за да ги освежите сите страници за поставки.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Рестартирајте сега</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Да се избрише зачуваниот профил „{0}“? Вашите моментални поставки ќе останат такви какви што се.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>Избришано „{0}“.</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>Дејството на профилот не може да се заврши: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>Профили на глобални поставки</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Примени „{0}“? Ова ги заменува вашите тековни глобални поставки за Roblox . Повторно придружете се на Roblox за да ја видите секоја промена.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Примени „{0}“? Ова ги заменува вашите тековни глобални поставки за Roblox. Повторно придружете се на Roblox за да ја видите секоја промена.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>Применето „{0}“</value></data>
   <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Датотеката за поставки Roblox не може да се запише. Затворете го Roblox и обидете се повторно.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Насочете го сообраќајот Roblox преку SwiftTunnel додека другите апликации ја користат вашата нормална врска</value></data>
@@ -2189,10 +2189,10 @@ Roblox ќе се инсталира кога ќе го стартувате со
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>Се презема SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Не може да се отвори поставувањето на SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>ПоставувањетоSwiftTunnel го врати кодот {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Не може да се заврши акцијата SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Записот за деинсталирање на SwiftTunnel е нецелосен. Отстранете го SwiftTunnel од поставките за Windows , наместо тоа, апликациите</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Не може да се заврши акцијата SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Записот за деинсталирање на SwiftTunnel е нецелосен. Отстранете го SwiftTunnel од поставките за Windows, наместо тоа, апликациите</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel не можеше да ги врати мрежните поставки. Неговите датотеки беа чувани за да може повторно да се обиде да се исчисти</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Целосно да се отстрани SwiftTunnel ? Прво се обновуваат мрежниот двигател и системските поставки, а потоа се деинсталира SwiftTunnel . Откако ќе започне, не може да се откаже.</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Целосно да се отстрани SwiftTunnel? Прво се обновуваат мрежниот двигател и системските поставки, а потоа се деинсталира SwiftTunnel. Откако ќе започне, не може да се откаже.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>Отстранувањето наSwiftTunnel не може да заврши. Затворете гоSwiftTunnel и обидете се повторно со администраторски пристап</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel е инсталиран во споделена или непрепознатлива папка. Преместете го во сопствената папкаSwiftTunnel пред да го користите целосно отстранување</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel не е инсталиран. Прво инсталирајте го од Екстензии</value></data>
@@ -2287,7 +2287,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Сите сте фатени</value>
   </data>
   <data name="Ui.Main.NotificationsEmpty" xml:space="preserve">
-    <value>Овде се појавуваат падови, грешки и важни ажурирања од Voidstrap .</value>
+    <value>Овде се појавуваат падови, грешки и важни ажурирања од Voidstrap.</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Напред</value>
@@ -2443,7 +2443,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Слика во позадина</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Увезете слика, видео или GIF како позадина на Voidstrap .</value>
+    <value>Увезете слика, видео или GIF како позадина на Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Поставете од осветлувањето на сликата при увоз. Можете да го промените потоа.</value>
@@ -2455,7 +2455,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Прикажи позадина насекаде</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>Ја користи позадината зад секој прозорец Voidstrap , не само за главниот.</value>
+    <value>Ја користи позадината зад секој прозорец Voidstrap, не само за главниот.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Снег</value>
@@ -2473,7 +2473,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Агли на прозорците</value>
   </data>
   <data name="Ui.Appearance.WindowCornersDescription" xml:space="preserve">
-    <value>Колку се заоблени аглите на секој прозорец Voidstrap .</value>
+    <value>Колку се заоблени аглите на секој прозорец Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.CornerRoundness" xml:space="preserve">
     <value>Заобленост на аголот</value>
@@ -2497,7 +2497,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Заднина на прозорецот</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>Изберете го материјалот зад прозорците Voidstrap .</value>
+    <value>Изберете го материјалот зад прозорците Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>Фонт за апликација</value>
@@ -2644,10 +2644,10 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Истражувач на модови</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Приказ и управување со датотеки во вашата инсталација Roblox .</value>
+    <value>Приказ и управување со датотеки во вашата инсталација Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Изберете дали вашите модови се применуваат на плеерот Roblox , Roblox Studioили и двата.</value>
+    <value>Изберете дали вашите модови се применуваат на плеерот Roblox, Roblox Studioили и двата.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Примени модови на</value>
@@ -2659,7 +2659,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Стил на курсорот</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Користете го курсорот Roblox , вграден стил или ваши сопствени слики.</value>
+    <value>Користете го курсорот Roblox, вграден стил или ваши сопствени слики.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Прилагоден курсор</value>
@@ -2722,7 +2722,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Сокријте ја секоја икона CoreGui</value>
   </data>
   <data name="Ui.Mods.BlanksTheRemainingRobloxInterfaceArt" xml:space="preserve">
-    <value>Ја брише преостанатата уметност на интерфејсот Roblox . Заклучено додека е вклучена старата горна лента.</value>
+    <value>Ја брише преостанатата уметност на интерфејсот Roblox. Заклучено додека е вклучена старата горна лента.</value>
   </data>
   <data name="Ui.Mods.Sounds" xml:space="preserve">
     <value>Звуци</value>
@@ -2746,7 +2746,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Менаџер на Skybox</value>
   </data>
   <data name="Ui.Mods.ChooseASkyboxOnceVoidstrapDownloads" xml:space="preserve">
-    <value>Изберете skybox еднаш. Voidstrap го презема и безбедно го применува кога ќе започне Roblox .</value>
+    <value>Изберете skybox еднаш. Voidstrap го презема и безбедно го применува кога ќе започне Roblox.</value>
   </data>
   <data name="Ui.Mods.CustomSkybox" xml:space="preserve">
     <value>Прилагодено skybox</value>
@@ -3061,7 +3061,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Зачувај како датотека</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Прелистајте ги средствата на Roblox , прегледувајте датотеки и креирајте замени за модови.</value>
+    <value>Прелистајте ги средствата на Roblox, прегледувајте датотеки и креирајте замени за модови.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Затворете го Mod Explorer</value>
@@ -3103,7 +3103,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Најдете модови</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Изберете дали вашиот Fast Flags ќе се применува на плеерот Roblox , Roblox Studioили и двата.</value>
+    <value>Изберете дали вашиот Fast Flags ќе се применува на плеерот Roblox, Roblox Studioили и двата.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Примени Fast Flags на</value>
@@ -3154,7 +3154,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Прилагодете го квалитетот на текстурите. Повисоките нивоа го зголемуваат квалитетот.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>Го контролира растојанието за прикажување на тревата во игрите Roblox . Поставете ги двете вредности на 0 за да ја оневозможите тревата.</value>
+    <value>Го контролира растојанието за прикажување на тревата во игрите Roblox. Поставете ги двете вредности на 0 за да ја оневозможите тревата.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Растојание на трева</value>
@@ -3256,7 +3256,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Големина на текстурата на теренот</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>1x е нормалната големина на Roblox , пониската е поголема и поматна</value>
+    <value>1x е нормалната големина на Roblox, пониската е поголема и поматна</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>Повторно криење на теренот</value>
@@ -3268,7 +3268,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>NVIDIA FFlags се само за напредни корисници</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Овие поставки го менуваат профилот на двигателот на NVIDIA со кој работи Roblox . Погрешната вредност може да го намали вашиот FPS, да додаде доцнење на внесувањето, да предизвика пелтечење, визуелни дефекти или падови, па дури и да го спречи стартувањето на Roblox . Промените се зачувани во драјверот за NVIDIA , така што остануваат откако ќе го затворите или деинсталирате Voidstrap.</value>
+    <value>Овие поставки го менуваат профилот на двигателот на NVIDIA со кој работи Roblox. Погрешната вредност може да го намали вашиот FPS, да додаде доцнење на внесувањето, да предизвика пелтечење, визуелни дефекти или падови, па дури и да го спречи стартувањето на Roblox. Промените се зачувани во драјверот за NVIDIA, така што остануваат откако ќе го затворите или деинсталирате Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>За да ги вратите, отворете го Напредниот уредник и користете Reset NIP, што ги враќа сите поставки за NVIDIA за Roblox на стандардните вредности на возачот. Само ако не можете да ги ресетирате овде, ажурирајте ги или повторно инсталирајте ги драјверите за NVIDIA за да ги вратите стандардните.</value>
@@ -3472,7 +3472,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Потребен е XWayland на Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Насловот, името на играта, иконата на играта и информациите за серверот се применуваат само на Wayland кога е вклучено Run Roblox преку XWayland на страницата Sober .</value>
+    <value>Насловот, името на играта, иконата на играта и информациите за серверот се применуваат само на Wayland кога е вклучено Run Roblox преку XWayland на страницата Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Оставете празно за да ги задржите насловите Roblox сетови</value>
@@ -3520,7 +3520,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>RPC Напредно</value>
   </data>
   <data name="Ui.Integrations.ChooseWhatDiscordShows" xml:space="preserve">
-    <value>Изберете што покажува Discord .</value>
+    <value>Изберете што покажува Discord.</value>
   </data>
   <data name="Ui.Integrations.GameName" xml:space="preserve">
     <value>Име на играта</value>
@@ -3577,7 +3577,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Блокатор на телеметрија</value>
   </data>
   <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блокирајте ја телеметријата Roblox . Администраторски пристап е потребен еднаш.</value>
+    <value>Блокирајте ја телеметријата Roblox. Администраторски пристап е потребен еднаш.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>ОтклучувачFPS</value>
@@ -3673,7 +3673,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Инсталирајте локација</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>Преместете се каде што е инсталиран Voidstrap . Апликацијата автоматски се рестартира кога ќе заврши.</value>
+    <value>Преместете се каде што е инсталиран Voidstrap. Апликацијата автоматски се рестартира кога ќе заврши.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>Прелистајте...</value>
@@ -3688,7 +3688,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Стартувајте го Roblox без Voidstrap</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>Приклучувањето на игра од вашиот прелистувач директно го отвора Roblox , а стартувањето од Voidstrap го затвора штом ќе започне Roblox . Преклопувањата и секоја друга функција во играта Voidstrap престануваат да работат.</value>
+    <value>Приклучувањето на игра од вашиот прелистувач директно го отвора Roblox, а стартувањето од Voidstrap го затвора штом ќе започне Roblox. Преклопувањата и секоја друга функција во играта Voidstrap престануваат да работат.</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Идентификувајте</value>
@@ -3703,7 +3703,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Менувач на резолуција (во игра)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>Се применува на избраниот монитор додека сте во игра Roblox , а потоа ја враќа претходната резолуција кога ќе заминете.</value>
+    <value>Се применува на избраниот монитор додека сте во игра Roblox, а потоа ја враќа претходната резолуција кога ќе заминете.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>Аплицирајте само за одреден PlaceId</value>
@@ -3796,7 +3796,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Доцна (откажи се)</value>
   </data>
   <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Ја задржува верзијата што ја имате 1 ден по секое ажурирање на Roblox , така што прво ќе се поправат раните грешки, а потоа ќе се ажурираат сами. Недостасува или прекината инсталација секогаш се ажурира веднаш</value>
+    <value>Ја задржува верзијата што ја имате 1 ден по секое ажурирање на Roblox, така што прво ќе се поправат раните грешки, а потоа ќе се ажурираат сами. Недостасува или прекината инсталација секогаш се ажурира веднаш</value>
   </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Режим на ефикасност</value>
@@ -3835,7 +3835,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Рендерер заднина</value>
   </data>
   <data name="Ui.Channel.ChoosesTheGraphicsBackendVoidstrapDraws" xml:space="preserve">
-    <value>Го избира графичкиот заден дел со кој се црта Voidstrap . Автоматски го избира најбрзиот што го поддржува вашиот систем. Промената на ова стапува на сила следниот пат кога ќе започне Voidstrap .</value>
+    <value>Го избира графичкиот заден дел со кој се црта Voidstrap. Автоматски го избира најбрзиот што го поддржува вашиот систем. Промената на ова стапува на сила следниот пат кога ќе започне Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
     <value>Преклопување</value>
@@ -3859,7 +3859,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Известување за тестирање</value>
   </data>
   <data name="Ui.SessionNotify.ThisIsHowVoidstrapNotificationsLook" xml:space="preserve">
-    <value>Вака изгледаат известувањата за Voidstrap .</value>
+    <value>Вака изгледаат известувањата за Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.SendATestNotification" xml:space="preserve">
     <value>Испратете известување за тест</value>
@@ -4228,7 +4228,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Микропрофилер</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
-    <value>Овозможи сервер за микропрофилирање Roblox .</value>
+    <value>Овозможи сервер за микропрофилирање Roblox.</value>
   </data>
   <data name="Ui.Gbs.OnScreenProfiler" xml:space="preserve">
     <value>Профил на екранот</value>
@@ -4915,7 +4915,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Ограничување на стапката на рамка на апликација во заднина</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Ја ограничува максималната стапка на слики кога апликацијата работи во заднина за да ја намали употребата на GPU и CPU .</value>
+    <value>Ја ограничува максималната стапка на слики кога апликацијата работи во заднина за да ја намали употребата на GPU и CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Режими со ниска латентност</value>
@@ -5149,7 +5149,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Известувања од трета страна</value>
   </data>
   <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Овој софтвер содржи изворен код обезбеден од корпорацијата NVIDIA . Генерирањето рамки ја користи библиотеката NVIDIA Optical Flow SDK FRUC на поддржани NVIDIA графички процесори.</value>
+    <value>Овој софтвер содржи изворен код обезбеден од корпорацијата NVIDIA. Генерирањето рамки ја користи библиотеката NVIDIA Optical Flow SDK FRUC на поддржани NVIDIA графички процесори.</value>
   </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Класичната опција за горната лента обновува два режима на заедницата. Горната лента и менито за игри од 2014 до 2015 година, уметничките дела и однесувањето доаѓаат од „2014 2015 Topbar and Menu (Improvised GUI)“ од HockuTM. Сокривањето на модерната горна лента користи "NoGuiRBX, Hide TopBar!" од Ајншајн. И двете се користат со благодарност под нивните услови на Creative Commons BY NC ND 4.0, нивните датотеки се преземаат директно од GameBanana наместо во пакет, и ниту еден автор не е поврзан со Voidstrap.</value>
@@ -5542,7 +5542,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Се вчитуваат известувања</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>Ви благодариме на сите што помагаат да продолжи Voidstrap .</value>
+    <value>Ви благодариме на сите што помагаат да продолжи Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>Специјални луѓе</value>
@@ -5691,7 +5691,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Немате приватни сервери за оваа игра.</value>
   </data>
   <data name="Ui.ModGen.LastGenerated" xml:space="preserve">
-    <value>Последно генерирана {0}. Се обновува кога се ажурира Roblox .</value>
+    <value>Последно генерирана {0}. Се обновува кога се ажурира Roblox.</value>
   </data>
   <data name="Ui.ModGen.RegenerateMod" xml:space="preserve">
     <value>Регенерирај мод</value>
@@ -5709,7 +5709,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Парче од вистински лист со икони</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Иконите со име{0} беа прочитани од оваа верзија на Roblox .</value>
+    <value>Иконите со име{0} беа прочитани од оваа верзија на Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>Распоредот на иконите не може да се прочита од оваа верзија, па наместо тоа, иконите се наоѓаат од листовите.</value>
@@ -5784,7 +5784,7 @@ Roblox ќе се преземе кога ќе го стартувате прек
     <value>Се чека да заврши модот што веќе се генерира</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Заднината на почетната страница има потреба од пристап до снимање на екран на macOS за да го види почетниот екран на Roblox . Дозволете Voidstrap во системски поставки, приватност и безбедност, снимање на екран, а потоа рестартирајте го Voidstrap . Го чита само прозорецот Roblox и никогаш не снима или зачувува ништо.</value>
+    <value>Заднината на почетната страница има потреба од пристап до снимање на екран на macOS за да го види почетниот екран на Roblox. Дозволете Voidstrap во системски поставки, приватност и безбедност, снимање на екран, а потоа рестартирајте го Voidstrap. Го чита само прозорецот Roblox и никогаш не снима или зачувува ништо.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Мод страници</value>
@@ -6114,7 +6114,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Рекорд на почетокот на играта</value>
   </data>
   <data name="Ui.Clipper.RecordOnGameStartHint" xml:space="preserve">
-    <value>Автоматски започнете со снимање кога ќе започне сесијата на играта Roblox .</value>
+    <value>Автоматски започнете со снимање кога ќе започне сесијата на играта Roblox.</value>
   </data>
   <data name="Ui.Clipper.RedBorder" xml:space="preserve">
     <value>Граница на црвениот екран</value>
@@ -6129,7 +6129,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Видео квалитет</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Претходно поставената брзина на битови што ја користи хардверскиот енкодер GPU .</value>
+    <value>Претходно поставената брзина на битови што ја користи хардверскиот енкодер GPU.</value>
   </data>
   <data name="Ui.Clipper.QualityLow" xml:space="preserve">
     <value>Ниско (8 Mbps)</value>
@@ -6174,7 +6174,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Кодек на енкодер</value>
   </data>
   <data name="Ui.Clipper.CodecHint" xml:space="preserve">
-    <value>Формат на енкодер за хардвер GPU .</value>
+    <value>Формат на енкодер за хардвер GPU.</value>
   </data>
   <data name="Ui.Clipper.GameAudio" xml:space="preserve">
     <value>Снимајте аудио од играта</value>
@@ -6540,7 +6540,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>RiShade сега го извршува официјалниот ReShade како преклоп на врвот на Roblox. Вашите шејдери и претходно поставувања се применуваат на секоја рамка и никогаш ништо не се вбризгува во клиентот Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Вклучете го во Екстензии, а потоа притиснете Дома во играта за да го отворите менито ReShade . Претпоставките на кои им е потребна длабочина добиваат една проценета на вашиот компјутер, а сликите од екранот изгледаат подобро од кога било.</value>
+    <value>Вклучете го во Екстензии, а потоа притиснете Дома во играта за да го отворите менито ReShade. Претпоставките на кои им е потребна длабочина добиваат една проценета на вашиот компјутер, а сликите од екранот изгледаат подобро од кога било.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Отворете во Екстензии</value>
@@ -6564,10 +6564,10 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Го извршува Roblox на Linux преку Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Моктел</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Рузмарин</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Конфигурирајте како Rosemary ги извршува верзиите macOS на Roblox и Roblox Studio на Linux.</value>
@@ -6657,7 +6657,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Користете OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>Го крие Vulkan од Rosemary , така што Roblox го користи својот рендерер OpenGL . Пробајте го ова ако играта не покажува ништо.</value>
+    <value>Го крие Vulkan од Rosemary, така што Roblox го користи својот рендерер OpenGL. Пробајте го ова ако играта не покажува ништо.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>Rosemary е нов и сè уште експериментален.</value>
@@ -6666,7 +6666,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Прикажи ги омилените Roblox во библиотеката</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>Ги додава игрите што ви се омилени на Roblox во вашата библиотека Voidstrap .</value>
+    <value>Ги додава игрите што ви се омилени на Roblox во вашата библиотека Voidstrap.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>Предупредувања за ажурирање на омилената игра</value>
@@ -6770,7 +6770,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Еквилајзер</value>
   </data>
   <data name="Ui.Sound.Equalizer.Description" xml:space="preserve">
-    <value>Обликувајте како звучи Roblox преку филтерот PipeWire. Засегнат е само Roblox .</value>
+    <value>Обликувајте како звучи Roblox преку филтерот PipeWire. Засегнат е само Roblox.</value>
   </data>
   <data name="Ui.Sound.Equalizer.Off" xml:space="preserve">
     <value>Исклучено</value>
@@ -6896,7 +6896,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Да се отстрани {0} од Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Најпрво најавете се на Roblox . Приклучоците се преземаат со вашата сметка Roblox .</value>
+    <value>Најпрво најавете се на Roblox. Приклучоците се преземаат со вашата сметка Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Овој приклучок се плаќа. Прво купете го во Creator Store.</value>
@@ -6905,7 +6905,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Roblox не можеше да го испрати овој приклучок во моментов. Обидете се повторно подоцна.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Таа датотека не е приклучок Roblox Studio .</value>
+    <value>Таа датотека не е приклучок Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Во моментов не можеше да се пристапи до Creator Store.</value>
@@ -7115,7 +7115,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Никој</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Пријавете се или регистрирајте се во прозорецот Roblox . Voidstrap ја зачувува сметката веднаш штом ќе се најавите.</value>
+    <value>Пријавете се или регистрирајте се во прозорецот Roblox. Voidstrap ја зачувува сметката веднаш штом ќе се најавите.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Нема инсталирани карти</value>
@@ -7226,7 +7226,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Датотеката на приклучокот мора да биде помала од 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Таа датотека не е датотека за приклучок Roblox .</value>
+    <value>Таа датотека не е датотека за приклучок Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Името мора да биде од 3 до 50 знаци.</value>
@@ -7316,7 +7316,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Поврзан со {0}. Рестартирајте го {0}за да го вчита Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Не може да се поврзе со {0}. Нејзината конфигурациска датотека може да биде оштетена, видете во дневникот на Voidstrap .</value>
+    <value>Не може да се поврзе со {0}. Нејзината конфигурациска датотека може да биде оштетена, видете во дневникот на Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Го копираше поставувањето. Залепете го во поставките за MCP на вашата апликација за вештачка интелигенција.</value>
@@ -7634,7 +7634,7 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Панче со бројач и копчиња за брза навигација.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>Додава своја страница на страничната лента Voidstrap .</value>
+    <value>Додава своја страница на страничната лента Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>Ја обои целата апликација и го менува зумот и банерите во живо.</value>
@@ -7822,7 +7822,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} од @{2} не е потврден.
 
-НЕ го инсталирајте освен ако не му верувате на @{2} . Само автоматски проверки го погледнаа овој мод, никој лично не потврди дека е безбеден. Сепак, инсталирајте го
+НЕ го инсталирајте освен ако не му верувате на @{2}. Само автоматски проверки го погледнаа овој мод, никој лично не потврди дека е безбеден. Сепак, инсталирајте го
 
 {3}
 
@@ -7844,7 +7844,7 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Деинсталирајте</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Овој мод бара да се користи вашата сметка Roblox . Voidstrap ги испраќа своите барања до Roblox за него, така што модот никогаш не го гледа вашето колаче за најавување и не може да го испрати никаде. Може само да чита информации, а не да купува, тргува или менува поставки. Дозволете го ова само ако му верувате на модот.</value>
+    <value>Овој мод бара да се користи вашата сметка Roblox. Voidstrap ги испраќа своите барања до Roblox за него, така што модот никогаш не го гледа вашето колаче за најавување и не може да го испрати никаде. Може само да чита информации, а не да купува, тргува или менува поставки. Дозволете го ова само ако му верувате на модот.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Ја користи вашата сметка Roblox (само за читање, никогаш не го гледа вашето најавување)</value>
@@ -7967,7 +7967,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Овој мод бара дополнителна енергија. Може да работи со сопствен код во Voidstrap, да чува датотеки во сопствената папка или да отвора веб-прозорци.
 
- Voidstrapблокира програми, други папки и вашето најавување на Roblox , но никаква заштита не е совршена. Продолжете само ако целосно верувате кој го направил овој мод. Ќе бидете прашани повторно кога и да се промени модот.
+ Voidstrapблокира програми, други папки и вашето најавување на Roblox, но никаква заштита не е совршена. Продолжете само ако целосно верувате кој го направил овој мод. Ќе бидете прашани повторно кога и да се промени модот.
 
 Дозволете?</value>
   </data>
@@ -8456,10 +8456,10 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Ниеден мод не одговара на пребарувањето</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>Роблокс</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Роблокс студио</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Увези поставки</value>
@@ -10796,5 +10796,185 @@ Voidstrap ја проверува секоја датотека во библи�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Само двајца пријатели доживуваат врвна тимска работа.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Дејства на сметката</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Отстрани од Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ова го брише зачуваното најавување од Voidstrap. Вашата сметка на Roblox не е променета.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Трансакции</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Погледнете го секое купување, продажба и исплата на Robux на оваа сметка.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Трансакции</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Активност на Robux за оваа сметка</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Отворете на Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Вид на трансакција</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Опсег на датуми</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Збирките го следат опсегот на датуми, списокот го следи типот.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Набавки</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Продажба</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Купувања на Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Групни исплати</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Премиум исплати</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Робукс трансфери</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Занаети</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Размена на програмери</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Филијалата на продажба</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Комисии</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Трошење за реклами</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Рефундирање</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Денес</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Изминативе 7 дена</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Изминати 30 дена</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Минатата година</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Дојдовен Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Појдовен Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Во очекување на Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux од продажбата што Roblox сè уште ја обработува.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Нема активност во овој опсег.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Активност</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Нема трансакции за овој тип на оваа сметка.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Се прикажуваат {0} трансакции</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Сите трансакции на {0}</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Се прикажуваат најновите трансакции со {0}. Изберете тип за да ја стесните листата.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Во очекување</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Прикажи повеќе</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Оваа сметка нема зачувано најавување. Додајте го повторно во Управувач со сметки.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox не го прифати ова зачувано најавување. Најавете се повторно во Управувач со сметки.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ги ограничува барањата во моментов. Обидете се повторно за една минута.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Трансакциите не може да се вчитаат. Обидете се повторно за момент.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Премиум стипендии</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Продажба на стоки</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Купувања на Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Премиум стипендии</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Премиум исплати</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Групни премиум исплати</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Групни исплати</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Заработка од трговија</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Филијалата на продажба</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Приходи од реклами</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Набавки</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Трошоци за трговија</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Трошење за реклами</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Размена на програмери</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Групни приходи од реклами</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Исплати за ангажман</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Исплати на групни ангажмани</value>
   </data>
 </root>

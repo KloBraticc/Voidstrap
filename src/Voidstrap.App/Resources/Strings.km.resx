@@ -355,7 +355,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>រក្សាទុក</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord វត្តមានសម្បូរបែប</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ជំនួយ</value>
@@ -590,7 +590,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>កេរ្តិ៍ដំណែល (២០១១ - ២០១៤)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>លំនាំដើម (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>វីនដូ 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>វីនដូ 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>វីនដូ 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>ឆ្នាំ 2015 (V1)</value>
@@ -647,10 +647,10 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>Voxel (ដំណាក់កាលទី 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>Direct3D ១០</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>Direct3D ១១</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>ម៉ាស៊ីនមេឯកជន</value>
@@ -701,7 +701,7 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
     <value>ខៀវ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ខោទ្រនាប់</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ត្រូវបានដំឡើងកំណែទៅកំណែថ្មី។</value>
@@ -1353,7 +1353,7 @@ Roblox នឹងដំឡើងនៅពេលអ្នកបើកវាជា�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>វុលកាន</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ផ្ទុក</value>
@@ -1403,7 +1403,7 @@ Roblox នឹងដំឡើងនៅពេលអ្នកបើកវាជា�
     <value>ស្ទូឌីយោ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ស្ទូឌីយោ Roblox</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>កំណត់ហេតុអ្នកលេង</value>
@@ -1464,7 +1464,7 @@ Roblox នឹងដំឡើងនៅពេលអ្នកបើកវាជា�
     <value>បច្ចុប្បន្នភាព និងសេចក្តីប្រកាសចុងក្រោយបំផុត។</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ស្ងប់ស្ងាត់</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>កំណត់រចនាសម្ព័ន្ធពេលវេលាដំណើរការ Linux Voidstrap បើកដំណើរការ Roblox ជាមួយ។ Sober ដំណើរការអ្នកលេង Vinegar ដំណើរការស្ទូឌីយោ។ Voidstrap ផ្លាស់ប្តូរតែជម្រើសដែលអ្នកបដិសេធយ៉ាងច្បាស់។</value>
@@ -1476,7 +1476,7 @@ Roblox នឹងដំឡើងនៅពេលអ្នកបើកវាជា�
     <value>បានបើក</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ពិការ</value>
+    <value>បានបិទ</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>វគ្គ និងសកម្មភាព</value>
@@ -6567,7 +6567,7 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>រ៉ូស្មែរី</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>កំណត់រចនាសម្ព័ន្ធរបៀបដែល Rosemary ដំណើរការកំណែ macOS នៃ Roblox និង Roblox Studio នៅលើ Linux។</value>
@@ -8459,7 +8459,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ស្ទូឌីយោ Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>នាំចូលការកំណត់</value>
@@ -10796,5 +10796,185 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>មានតែមិត្តពីរនាក់ប៉ុណ្ណោះដែលមានបទពិសោធន៍ការងារជាក្រុមខ្ពស់បំផុត។</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>សកម្មភាពគណនី</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>យកចេញពី Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>វាលុបការចូលដែលបានរក្សាទុកពី Voidstrap។ គណនី Roblox របស់អ្នកមិនត្រូវបានផ្លាស់ប្តូរទេ។</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>ប្រតិបត្តិការ</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>មើលរាល់ការទិញ ការលក់ និងការទូទាត់ Robux នៅលើគណនីនេះ។</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>ប្រតិបត្តិការ</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>សកម្មភាព Robux សម្រាប់គណនីនេះ។</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>បើកនៅលើ Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>ប្រភេទនៃប្រតិបត្តិការ</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>ជួរកាលបរិច្ឆេទ</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>សរុបធ្វើតាមជួរកាលបរិច្ឆេទ បញ្ជីធ្វើតាមប្រភេទ។</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ការទិញ</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>ការលក់</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ការទិញ Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>ការទូទាត់ជាក្រុម</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>ការទូទាត់បុព្វលាភ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>ការផ្ទេរ Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ការផ្លាស់ប្តូរអ្នកអភិវឌ្ឍន៍</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>សាខាលក់</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>គណៈកម្មការ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ចំណាយលើការផ្សាយពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>សងប្រាក់វិញ។</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ថ្ងៃនេះ</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 ថ្ងៃកន្លងទៅ</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 ថ្ងៃកន្លងទៅ</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ឆ្នាំមុន</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux ចូល</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ចេញ</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>កំពុងរង់ចាំ Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux ពីការលក់ដែល Roblox នៅតែដំណើរការ។</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>មិនមានសកម្មភាពនៅក្នុងជួរនេះទេ។</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>សកម្មភាព</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>មិនមានប្រតិបត្តិការសម្រាប់ប្រភេទនេះនៅលើគណនីនេះទេ។</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>បង្ហាញប្រតិបត្តិការ {0}</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>ប្រតិបត្តិការ {0} ទាំងអស់។</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>បង្ហាញប្រតិបត្តិការ {0} ថ្មីបំផុត។ ជ្រើសរើសប្រភេទដើម្បីបង្រួមបញ្ជី។</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>កំពុងរង់ចាំ</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>បង្ហាញច្រើនទៀត</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>គណនីនេះមិនមានការចូលដែលបានរក្សាទុកទេ។ បញ្ចូលវាម្តងទៀតនៅក្នុងកម្មវិធីគ្រប់គ្រងគណនី។</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox មិនទទួលយកការចូលដែលបានរក្សាទុកនេះទេ។ ចូលម្តងទៀតនៅក្នុងកម្មវិធីគ្រប់គ្រងគណនី។</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox កំពុងកំណត់សំណើឥឡូវនេះ។ ព្យាយាមម្តងទៀតក្នុងរយៈពេលមួយនាទី។</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ប្រតិបត្តិការមិនអាចផ្ទុកបានទេ។ ព្យាយាមម្តងទៀតក្នុងពេលបន្តិចទៀត។</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>ប្រាក់ឧបត្ថម្ភពិសេស</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>ការលក់ទំនិញ</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ការទិញ Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>ប្រាក់ឧបត្ថម្ភពិសេស</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>ការទូទាត់បុព្វលាភ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>ការទូទាត់បុព្វលាភជាក្រុម</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>ការទូទាត់ជាក្រុម</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>ប្រាក់ចំណូលពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>សាខាលក់</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ចំណូលពីការផ្សាយពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ការទិញ</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>ការចំណាយលើពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ចំណាយលើការផ្សាយពាណិជ្ជកម្ម</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ការផ្លាស់ប្តូរអ្នកអភិវឌ្ឍន៍</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>ប្រាក់ចំណូលពីការផ្សាយពាណិជ្ជកម្មជាក្រុម</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>ការទូទាត់នៃការភ្ជាប់ពាក្យ</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>ការទូទាត់ការចូលរួមជាក្រុម</value>
   </data>
 </root>

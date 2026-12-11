@@ -355,7 +355,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ບັນທຶກ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>ຄວາມຂັດແຍ້ງທີ່ອຸດົມສົມບູນ</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ຊ່ວຍເຫຼືອ</value>
@@ -701,7 +701,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ສີຟ້າ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ເຊືອກຜູກ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ໄດ້ຮັບການອັບເກຣດເປັນເວີຊັ່ນໃໝ່</value>
@@ -1353,7 +1353,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ວັລຄານ</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ໂຫຼດ</value>
@@ -1464,7 +1464,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
     <value>ອັບເດດ ແລະປະກາດຫຼ້າສຸດ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ມີສະຕິ</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>ຕັ້ງຄ່າ Linux runtimes Voidstrap ເປີດຕົວ Roblox ກັບ. Sober ແລ່ນເຄື່ອງຫຼິ້ນ, Vinegar ແລ່ນ Studio. Voidstrap ປ່ຽນແປງພຽງແຕ່ທາງເລືອກທີ່ທ່ານລົບລ້າງຢ່າງຈະແຈ້ງ.</value>
@@ -1476,7 +1476,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
     <value>ເປີດໃຊ້ແລ້ວ</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>ຄົນພິການ</value>
+    <value>ປິດໃຊ້</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ກອງປະຊຸມແລະກິດຈະກໍາ</value>
@@ -1651,7 +1651,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
 ພິມປະໂຫຍກທີ່ແນ່ນອນທີ່ສະແດງຂ້າງລຸ່ມນີ້ເພື່ອຍອມຮັບຂໍ້ຈໍາກັດເຫຼົ່ານີ້ແລະສືບຕໍ່.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}ວິ)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7488,7 +7488,7 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
  Voidstrap mods ສາມາດປ່ຽນວິທີການເຮັດວຽກຂອງ Voidstrap ແລະປ່ຽນການຕັ້ງຄ່າຂອງມັນ. ພຽງແຕ່ເປີດໃຊ້ mods ທີ່ທ່ານໄວ້ວາງໃຈ.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>Voidstrap mods</value>
+    <value>mods Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>ບໍ່ມີ mod Voidstrap ໄດ້ເປີດ pane ເທື່ອ. ເອົາ mods ໃນໂຟເດີ mods ແລະພວກມັນໂຫລດອັດຕະໂນມັດ.</value>
@@ -9085,7 +9085,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
     <value>ເປີດ Voidstrap ຄືນຫຼັງຈາກປິດ Roblox</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
-    <value>GNU GPL 3.0 License</value>
+    <value>ໃບອະນຸຍາດ GNU GPL 3.0</value>
   </data>
   <data name="Menu.SaveAndLaunchStudio" xml:space="preserve">
     <value>ບັນທຶກແລະເປີດຕົວ Studio</value>
@@ -10796,5 +10796,185 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>ພຽງ​ແຕ່​ສອງ​ຫມູ່​ເພື່ອນ​ປະ​ສົບ​ການ​ເຮັດ​ວຽກ​ເປັນ​ທີມ​ສູງ​ສຸດ​.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ການປະຕິບັດບັນຊີ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>ເອົາອອກຈາກ Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>ນີ້ຈະລຶບການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ຈາກ Voidstrap. ບັນຊີ Roblox ຂອງທ່ານບໍ່ມີການປ່ຽນແປງ.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>ທຸລະກໍາ</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>ເບິ່ງທຸກການຊື້, ຂາຍ ແລະຈ່າຍ Robux ໃນບັນຊີນີ້.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>ທຸລະກໍາ</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>ການເຄື່ອນໄຫວ Robux ສໍາລັບບັນຊີນີ້</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>ເປີດຢູ່ Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>ປະເພດຂອງທຸລະກໍາ</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>ຊ່ວງວັນທີ</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>ຈໍານວນທັງຫມົດປະຕິບັດຕາມຊ່ວງວັນທີ, ບັນຊີລາຍຊື່ປະຕິບັດຕາມປະເພດ.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ການຊື້</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>ການຂາຍ</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ການຊື້ Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>ການຈ່າຍເງິນກຸ່ມ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>ການຈ່າຍເງິນພຣີມຽມ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>ການໂອນ Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ການຄ້າ</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ການແລກປ່ຽນນັກພັດທະນາ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>ສາຂາການຂາຍ</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>ຄະນະກໍາມະການ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ໂຄສະນາ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ການຄືນເງິນ</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ມື້ນີ້</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 ມື້ທີ່ຜ່ານມາ</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 ມື້ທີ່ຜ່ານມາ</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ປີທີ່ຜ່ານມາ</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux ເຂົ້າມາ</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ຂາອອກ</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux ລໍຖ້າຢູ່</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux ຈາກການຂາຍທີ່ Roblox ຍັງດໍາເນີນການ.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>ບໍ່ມີການເຄື່ອນໄຫວຢູ່ໃນຂອບເຂດນີ້.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>ກິດຈະກໍາ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>ບໍ່ມີທຸລະກໍາສໍາລັບປະເພດນີ້ຢູ່ໃນບັນຊີນີ້.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>ກຳລັງສະແດງທຸລະກຳ {0}</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>ທຸລະກຳທັງໝົດ {0} ລາຍການ</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ກຳລັງສະແດງທຸລະກຳ {0} ໃໝ່ຫຼ້າສຸດ. ເລືອກປະເພດເພື່ອຈຳກັດລາຍຊື່.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>ລໍຖ້າຢູ່</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>ສະແດງເພີ່ມເຕີມ</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ບັນຊີນີ້ບໍ່ມີການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້. ເພີ່ມມັນອີກຄັ້ງໃນຕົວຈັດການບັນຊີ.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ບໍ່ຍອມຮັບການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້ນີ້. ເຂົ້າສູ່ລະບົບອີກຄັ້ງໃນຕົວຈັດການບັນຊີ.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ກໍາລັງຈໍາກັດການຮ້ອງຂໍໃນປັດຈຸບັນ. ກະລຸນາລອງໃໝ່ໃນອີກໜຶ່ງນາທີ.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ບໍ່ສາມາດໂຫຼດທຸລະກຳໄດ້. ກະລຸນາລອງໃໝ່ໃນອີກຈັກໜ່ອຍ.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>ເງິນອຸດໜູນພຣີມຽມ</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>ການຂາຍສິນຄ້າ</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ການຊື້ Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>ເງິນອຸດໜູນພຣີມຽມ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>ການຈ່າຍເງິນພຣີມຽມ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>ການຈ່າຍເງິນຄ່ານິຍົມກຸ່ມ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>ການຈ່າຍເງິນກຸ່ມ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>ລາຍໄດ້ຈາກການຄ້າ</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>ສາຂາການຂາຍ</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ລາຍໄດ້ໂຄສະນາ</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ການຊື້</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>ຄ່າໃຊ້ຈ່າຍໃນການຄ້າ</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ໂຄສະນາ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ການແລກປ່ຽນນັກພັດທະນາ</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>ລາຍໄດ້ໂຄສະນາກຸ່ມ</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>ການ​ຈ່າຍ​ເງິນ​ການ​ພົວ​ພັນ​</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>ການຈ່າຍເງິນການມີສ່ວນຮ່ວມຂອງກຸ່ມ</value>
   </data>
 </root>

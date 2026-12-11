@@ -3418,7 +3418,7 @@ Bạn muốn làm gì?</value>
     <value>Ô vuông trông đặc đến mức nào</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>đinh tán</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Họa tiết studs trên các khối</value>
@@ -3574,7 +3574,7 @@ Bạn muốn làm gì?</value>
     <value>Giảm tài nguyên khi Roblox không được chọn</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Người mai mối Voidtrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Bật</value>
@@ -3655,7 +3655,7 @@ Bạn muốn làm gì?</value>
     <value>Không bao giờ để Voidstrap chọn máy chủ cho trò chơi này</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Mã địa điểm</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Để Voidstrap chọn máy chủ cho trò chơi này trở lại</value>
@@ -3679,7 +3679,7 @@ Bạn muốn làm gì?</value>
     <value>Voidstrap ngừng thử sau số lần kết nối lại này để không bao giờ bị lặp.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Tham gia API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Điểm cuối tham gia Roblox mà Voidstrap hỏi vị trí máy chủ. Chỉ đổi nếu việc tham gia ngừng hoạt động.</value>
@@ -3889,7 +3889,7 @@ Bạn muốn làm gì?</value>
     <value>Đóng khi rời trò chơi đó</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID địa điểm</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Vị trí cài đặt</value>
@@ -3943,7 +3943,7 @@ Bạn muốn làm gì?</value>
     <value>Hiển thị Discord RPC của Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>RPC Voidtrap</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Khôi phục cài đặt gốc</value>
@@ -4447,7 +4447,7 @@ Bạn muốn làm gì?</value>
     <value>Bật viền tối để giảm say chuyển động.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Trình hồ sơ vi mô</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Bật máy chủ microprofiler của Roblox.</value>
@@ -4849,7 +4849,7 @@ Bạn muốn làm gì?</value>
     <value>Nền tảng đồ họa Wine dùng cho Studio. DXVK phù hợp với hầu hết hệ thống.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Chế độ trò chơi hoang dã</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Yêu cầu GameMode tinh chỉnh hệ thống khi Studio đang chạy.</value>
@@ -5113,7 +5113,7 @@ Bạn muốn làm gì?</value>
     <value>Các ghi đè ảnh hưởng đến hành vi GPU và tính năng trình điều khiển.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>THANH có thể thay đổi kích thước</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Cho phép CPU truy cập toàn bộ bộ nhớ GPU trên hệ thống được hỗ trợ.</value>
@@ -5227,7 +5227,7 @@ Bạn muốn làm gì?</value>
     <value>Quản lý FastFlags của bạn. Dấu tích ở Preset nghĩa là flag có trong cài đặt FFlag, dấu chéo nghĩa là không.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>cài sẵn</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Đi tới cài đặt FFlag để thêm FFlag Preset.</value>
@@ -5353,7 +5353,7 @@ Bạn muốn làm gì?</value>
     <value>Thông tin</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Cờ F</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Thời gian chơi</value>
@@ -5752,7 +5752,7 @@ Bạn muốn làm gì?</value>
     <value>Dán Base64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? không thể kết nối với ?</value>
+    <value>? không thể kết nối với?</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>Xem trước con trỏ</value>
@@ -6573,7 +6573,7 @@ Lỗi: {0}</value>
     <value>Giấy phép Apache 2.0</value>
   </data>
   <data name="Enums.ModApplyTarget.Studio" xml:space="preserve">
-    <value>Studio</value>
+    <value>Phòng thu</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Html" xml:space="preserve">
     <value>HTML</value>
@@ -6633,13 +6633,13 @@ Lỗi: {0}</value>
     <value>Hướng dẫn phiên bản</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
-    <value>Studio</value>
+    <value>Phòng thu</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
     <value>Studio Roblox</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Tỉnh táo</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7307,7 +7307,7 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
     <value>Chuyển tài khoản cần Sober. Rosemary dùng thông tin đăng nhập riêng, vì vậy hãy chuyển sang Sober để dùng các tài khoản đã lưu.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Dán cookie .ROBLOSECURITY</value>
+    <value>Dán cookie.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Chưa có tài khoản nào được lưu. Thêm một tài khoản để chuyển đổi chỉ với một cú nhấp.</value>
@@ -7334,7 +7334,7 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Phần thưởng</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Bạn bè</value>
@@ -7526,7 +7526,7 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
     <value>Hãy chọn tệp plugin trước.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Chỉ có thể xuất bản tệp plugin .rbxm và .rbxmx.</value>
+    <value>Chỉ có thể xuất bản tệp plugin.rbxm và.rbxmx.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Tệp plugin phải nhỏ hơn 50 MB.</value>
@@ -7872,7 +7872,7 @@ Mod Voidstrap có thể thay đổi cách Voidstrap hoạt động và thay đ�
     <value>Tệp mới</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts hoặc pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Xóa tệp</value>
@@ -7899,10 +7899,10 @@ Mod Voidstrap có thể thay đổi cách Voidstrap hoạt động và thay đ�
     <value>Nhập</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Cài đặt mod từ tệp .vsmod hoặc .zip. Bạn cũng có thể thả tệp vào trang này.</value>
+    <value>Cài đặt mod từ tệp.vsmod hoặc.zip. Bạn cũng có thể thả tệp vào trang này.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Xuất mod này thành tệp .vsmod để chia sẻ</value>
+    <value>Xuất mod này thành tệp.vsmod để chia sẻ</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Đổi biểu tượng</value>
@@ -8764,7 +8764,7 @@ Cho phép?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Nhập cài đặt</value>
@@ -8785,7 +8785,7 @@ Cho phép?</value>
     <value>Không tìm thấy, bạn có thể tự chọn tệp</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Môi trường thực thi .NET</value>
+    <value>Môi trường thực thi.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -9819,7 +9819,7 @@ Cài đặt SteamVR ngay bây giờ?</value>
     <value>Tối đa</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>Máy tính (Windows 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>Di động (Pixel 7)</value>
@@ -10079,10 +10079,10 @@ Hãy chọn một thư mục khác và thử lại.</value>
     <value>Xử lý...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Cờ Roblox</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Cờ NVIDIA FF</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Cân bằng, Khuyến nghị</value>
@@ -10716,7 +10716,7 @@ Bật RiShade?</value>
     <value>Trước</value>
   </data>
   <data name="Ui.FastFlags.Preview.After" xml:space="preserve">
-    <value>Sau đó</value>
+    <value>Sau</value>
   </data>
   <data name="Ui.FastFlags.Preview.Downloading" xml:space="preserve">
     <value>Đang tải xuống trình kết xuất xem trước</value>
@@ -10737,7 +10737,7 @@ Bật RiShade?</value>
     <value>Dây Voidtrap được bọc {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Dây quấn bọc {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Đăng nhập vào Roblox hoặc nhập tên người dùng để tạo {0} Wrapped của bạn.</value>
@@ -11101,5 +11101,185 @@ Bật RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Chỉ có hai người bạn trải qua tinh thần đồng đội đỉnh cao.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Hành động tài khoản</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Xóa khỏi Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Việc này sẽ xóa thông tin đăng nhập đã lưu khỏi Voidstrap. Tài khoản Roblox của bạn không bị thay đổi.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Giao dịch</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Xem mọi giao dịch mua, bán và thanh toán Robux trên tài khoản này.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Giao dịch</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Hoạt động Robux cho tài khoản này</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Mở trên Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Loại giao dịch</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Phạm vi ngày</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Tổng số theo phạm vi ngày, danh sách theo loại.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Mua hàng</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Việc bán hàng</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Mua Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Xuất chi nhóm</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Các khoản thanh toán cao cấp</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Chuyển khoản Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Giao dịch</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Trao đổi nhà phát triển</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Bán hàng liên kết</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Hoa hồng</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Chi tiêu quảng cáo</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Hoàn tiền</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 ngày qua</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 ngày qua</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Năm qua</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux đến</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux gửi đi</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux đang chờ xử lý</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux từ doanh số bán hàng mà Roblox vẫn đang xử lý.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Không có hoạt động trong phạm vi này.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Không có giao dịch cho loại này trên tài khoản này.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Hiển thị {0} giao dịch</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Tất cả {0} giao dịch</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Hiển thị các giao dịch {0} mới nhất. Chọn một loại để thu hẹp danh sách.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Chưa giải quyết</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Hiển thị thêm</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Tài khoản này không có thông tin đăng nhập được lưu. Thêm lại nó trong Trình quản lý tài khoản.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox không chấp nhận thông tin đăng nhập đã lưu này. Đăng nhập lại trong Trình quản lý tài khoản.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox hiện đang giới hạn yêu cầu. Hãy thử lại sau một phút.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Không thể tải giao dịch. Hãy thử lại sau giây lát.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>tiền trợ cấp cao cấp</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Bán hàng hóa</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Mua Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>tiền trợ cấp cao cấp</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Các khoản thanh toán cao cấp</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Thanh toán phí bảo hiểm nhóm</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Xuất chi nhóm</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Thu nhập giao dịch</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Bán hàng liên kết</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Doanh thu quảng cáo</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Mua hàng</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Chi phí thương mại</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Chi tiêu quảng cáo</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Trao đổi nhà phát triển</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Doanh thu quảng cáo nhóm</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Thanh toán tương tác</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Các khoản thanh toán tham gia nhóm</value>
   </data>
 </root>

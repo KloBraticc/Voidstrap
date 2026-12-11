@@ -3643,7 +3643,7 @@ Mitä haluat tehdä?</value>
     <value>Älä koskaan anna Voidstrapin valita palvelinta tälle pelille</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Paikka id</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Anna Voidstrapin taas valita palvelimet tälle pelille</value>
@@ -3667,7 +3667,7 @@ Mitä haluat tehdä?</value>
     <value>Voidstrap lopettaa yrittämisen näin monen uudelleenyhdistyksen jälkeen, jotta se ei koskaan jää silmukkaan.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Liity APIin</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Mitä Robloxin liittymisrajapintaa Voidstrap käyttää palvelinten sijaintien selvittämiseen. Muuta vain, jos liittyminen lakkaa toimimasta.</value>
@@ -3877,7 +3877,7 @@ Mitä haluat tehdä?</value>
     <value>Sulje, kun poistut pelistä</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Paikan tunnus</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Asennuspaikka</value>
@@ -4435,7 +4435,7 @@ Mitä haluat tehdä?</value>
     <value>Ota vinjetti käyttöön matkapahoinvoinnin vähentämiseksi.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Mikroprofiili</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Ota Robloxin mikroprofiloijan palvelin käyttöön.</value>
@@ -4837,7 +4837,7 @@ Mitä haluat tehdä?</value>
     <value>Grafiikkatausta, jota Wine käyttää Studiolle. DXVK sopii useimmille järjestelmille.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Villi pelitila</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Pyytää GameModea säätämään järjestelmää Studion ollessa käynnissä.</value>
@@ -5101,7 +5101,7 @@ Mitä haluat tehdä?</value>
     <value>Ohitukset, jotka vaikuttavat GPU:n toimintaan ja ajurin ominaisuuksiin.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>Muutettava palkki</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Antaa CPU:n käyttää koko GPU-muistia tuetuissa järjestelmissä.</value>
@@ -5215,7 +5215,7 @@ Mitä haluat tehdä?</value>
     <value>Hallitse FastFlagejasi. Valintamerkki Preset-sarakkeessa tarkoittaa, että lippu on saatavilla FFlag-asetuksissa, ja risti, ettei ole.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Esiasetus</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Lisää Preset-FFlageja FFlag-asetuksista.</value>
@@ -5341,7 +5341,7 @@ Mitä haluat tehdä?</value>
     <value>Tiedot</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FFlagit</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Peliaika</value>
@@ -6873,7 +6873,7 @@ Virhe: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rosmariini</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Määritä, miten Rosemary suorittaa Robloxin ja Roblox Studion macOS-versioita Linuxissa.</value>
@@ -7872,7 +7872,7 @@ Voidstrap-modit voivat muuttaa Voidstrapin toimintaa ja sen asetuksia. Ota käyt
     <value>Uusi tiedosto</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts tai pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Poista tiedosto</value>
@@ -9983,7 +9983,7 @@ Valitse toinen kansio ja yritä uudelleen.</value>
     <value>Taaksepäin olevien diagonaalien jyrkkyys (S+A, S+D). Alempi = enemmän sivuttain, korkeampi = enemmän taaksepäin.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Response &amp; SOCD</value>
+    <value>Vastaus ja SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Herkkyys</value>
@@ -10079,10 +10079,10 @@ Valitse toinen kansio ja yritä uudelleen.</value>
     <value>Käsitellään...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Roblox FFlagit</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FFlagit</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Tasapainoinen, suositeltava</value>
@@ -11101,5 +11101,185 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Vain kaksi kaveria kokevat huippuluokan tiimityötä.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Tilitoiminnot</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Poista Voidstrapista</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Tämä poistaa tallennetun kirjautumisen Voidstrapista. Roblox-tilisi ei ole muuttunut.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Tapahtumat</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Katso kaikki Robuxin ostot, myynnit ja maksut tällä tilillä.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Tapahtumat</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-toiminta tälle tilille</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Avaa Robloxissa</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tapahtuman tyyppi</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Ajanjakso</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Summat seuraavat ajanjaksoa, luettelo seuraa tyyppiä.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Ostokset</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Myynti</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robuxin ostot</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Ryhmämaksut</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium-maksut</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux siirrot</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Kaupat</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate myynti</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>palkkiot</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Mainoskulut</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Hyvitykset</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Viimeiset 7 päivää</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Viimeiset 30 päivää</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Viime vuosi</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Saapuva Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Lähtevä Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Odottaa Robuxia</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux myynnistä, jota Roblox edelleen käsittelee.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ei toimintaa tällä alueella.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Toiminta</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Tällä tilillä ei ole tämäntyyppisiä tapahtumia.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Näytetään {0} tapahtumaa</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Kaikki {0} tapahtumaa</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Näytetään uusimmat {0} tapahtumaa. Rajaa luetteloa valitsemalla tyyppi.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Odottaa</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Näytä lisää</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Tällä tilillä ei ole tallennettua kirjautumistunnusta. Lisää se uudelleen tilihallinnassa.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ei hyväksynyt tätä tallennettua kirjautumista. Kirjaudu uudelleen sisään tilihallinnassa.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox rajoittaa pyyntöjä juuri nyt. Yritä uudelleen hetken kuluttua.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Tapahtumia ei voitu ladata. Yritä hetken kuluttua uudelleen.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium-stipendit</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Tavaroiden myynti</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robuxin ostot</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium-stipendit</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium-maksut</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Ryhmäpalkkiot</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Ryhmämaksut</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Kaupan tulot</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate myynti</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Mainostulot</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Ostokset</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Kaupan kustannukset</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Mainoskulut</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Ryhmän mainostulot</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Sitoutumismaksut</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Ryhmän sitouttamismaksut</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

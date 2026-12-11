@@ -355,7 +355,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>సేవ్ చేయండి</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>డిస్కార్డ్ రిచ్ ప్రెజెన్స్</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>సహాయం</value>
@@ -590,7 +590,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>లెగసీ (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>రోబ్లాక్స్ (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>విస్టా (2008 - 2011)</value>
@@ -647,10 +647,10 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>వోక్సెల్ (దశ 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>డైరెక్ట్3డి 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>డైరెక్ట్3డి 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>ప్రైవేట్ సర్వర్</value>
@@ -701,7 +701,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>నీలం</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>వాయిడ్‌స్ట్రాప్</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap కొత్త వెర్షన్కి అప్గ్రేడ్ చేయబడింది</value>
@@ -884,7 +884,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>ప్రదర్శన స్కేలింగ్తో రెండరింగ్ నాణ్యతను సంరక్షించండి</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>ఫాస్ట్ ఫ్లాగ్స్</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>ఫాంట్ ఫైల్స్</value>
@@ -1353,7 +1353,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>వల్కన్</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>లోడ్ చేయండి</value>
@@ -1403,7 +1403,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>స్టూడియో</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>రోబ్లాక్స్ స్టూడియో</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ప్లేయర్ లాగ్లు</value>
@@ -1464,7 +1464,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>తాజా నవీకరణలు మరియు ప్రకటనలు</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>హుందాగా</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux రన్టైమ్లను Voidstrap ప్రారంభించిన Roblox ని కాన్ఫిగర్ చేయండి. Sober ప్లేయర్ని నడుపుతుంది, Vinegar స్టూడియోని నడుపుతుంది. Voidstrap మీరు స్పష్టంగా భర్తీ చేసే ఎంపికలను మాత్రమే మారుస్తుంది.</value>
@@ -1651,10 +1651,10 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
 ఈ పరిమితులను ఆమోదించడానికి మరియు కొనసాగించడానికి దిగువ చూపిన ఖచ్చితమైన పదబంధాన్ని టైప్ చేయండి.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}సె)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>రోబ్లాక్స్ VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>వియత్నాం ప్లేయర్ క్లయింట్. సైన్ ఇన్ చేయడం వలన మీ ఖాతా మారుతుంది మరియు గ్లోబల్ యాప్ యాక్సెస్ని తీసివేస్తుంది.</value>
@@ -6564,10 +6564,10 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
     <value>Mocktail ద్వారా Linuxలో Robloxను నడుపుతుంది.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>మాక్‌టెయిల్</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>రోజ్మేరీ</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxలో Roblox మరియు Roblox Studio యొక్క macOS వెర్షన్లను ఎలా అమలు చేస్తుందో కాన్ఫిగర్ చేయండి.</value>
@@ -8455,10 +8455,10 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>మీ శోధనకు సరిపోలే మోడ్‌లు లేవు</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>రోబ్లాక్స్</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>రోబ్లాక్స్ స్టూడియో</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>సెట్టింగ్‌లను దిగుమతి చేయండి</value>
@@ -8482,7 +8482,7 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>.NET రన్‌టైమ్</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>.నెట్ {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>యాప్‌ను ఎంచుకోండి</value>
@@ -8805,7 +8805,7 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>పూర్తి స్క్రీన్‌లో మీ మౌస్ స్క్రీన్ పైభాగానికి చేరినప్పుడు Roblox టైటిల్ బార్ కిందికి జారకుండా ఆపుతుంది.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>రోబ్లాక్స్ VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR ద్వారా మీ హెడ్‌సెట్‌లో Roblox ప్లే చేయండి</value>
@@ -9773,10 +9773,10 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>ప్రాసెస్ చేస్తోంది...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>రోబ్లాక్స్ ఫ్లాగ్స్</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA ఫ్లాగ్‌లు</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>సమతుల్యం, సిఫార్సు చేయబడింది</value>
@@ -10795,5 +10795,185 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>కేవలం ఇద్దరు స్నేహితులు గరిష్ట జట్టుకృషిని అనుభవిస్తున్నారు.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ఖాతా చర్యలు</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap నుండి తీసివేయండి</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>ఇది Voidstrap నుండి సేవ్ చేయబడిన లాగిన్‌ను తొలగిస్తుంది. మీ Roblox ఖాతా మార్చబడలేదు.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>లావాదేవీలు</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>ఈ ఖాతాలో ప్రతి Robux కొనుగోలు, విక్రయం మరియు చెల్లింపులను చూడండి.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>లావాదేవీలు</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>ఈ ఖాతా కోసం Robux కార్యాచరణ</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Robloxలో తెరవండి</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>లావాదేవీ రకం</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>తేదీ పరిధి</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>మొత్తాలు తేదీ పరిధిని అనుసరిస్తాయి, జాబితా రకాన్ని అనుసరిస్తుంది.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>కొనుగోళ్లు</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>అమ్మకాలు</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>రోబక్స్ కొనుగోళ్లు</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>సమూహ చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>ప్రీమియం చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>రోబక్స్ బదిలీలు</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>వ్యాపారాలు</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>డెవలపర్ ఎక్స్ఛేంజ్</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>అనుబంధ విక్రయాలు</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>కమీషన్లు</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ప్రకటన ఖర్చు</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>వాపసు</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ఈరోజు</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>గత 7 రోజులు</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>గత 30 రోజులు</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>గత సంవత్సరం</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ఇన్‌కమింగ్ రోబక్స్</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>అవుట్‌గోయింగ్ రోబక్స్</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>పెండింగ్‌లో ఉన్న Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox ఇప్పటికీ ప్రాసెస్ చేస్తున్న విక్రయాల నుండి Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>ఈ పరిధిలో కార్యాచరణ లేదు.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>కార్యాచరణ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>ఈ ఖాతాలో ఈ రకమైన లావాదేవీలు లేవు.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} లావాదేవీలను చూపుతోంది</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>అన్ని {0} లావాదేవీలు</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>సరికొత్త {0} లావాదేవీలను చూపుతోంది. జాబితాను తగ్గించడానికి ఒక రకాన్ని ఎంచుకోండి.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>పెండింగ్‌లో ఉంది</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>మరింత చూపించు</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ఈ ఖాతాలో సేవ్ చేయబడిన లాగిన్ లేదు. ఖాతా మేనేజర్‌లో దీన్ని మళ్లీ జోడించండి.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>ఈ సేవ్ చేసిన లాగిన్‌ని Roblox అంగీకరించలేదు. ఖాతా మేనేజర్‌లో మళ్లీ సైన్ ఇన్ చేయండి.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ప్రస్తుతం అభ్యర్థనలను పరిమితం చేస్తోంది. ఒక నిమిషంలో మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>లావాదేవీలను లోడ్ చేయడం సాధ్యపడలేదు. క్షణంలో మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>ప్రీమియం స్టైపెండ్‌లు</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>వస్తువుల అమ్మకాలు</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>రోబక్స్ కొనుగోళ్లు</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>ప్రీమియం స్టైపెండ్‌లు</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>ప్రీమియం చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>గ్రూప్ ప్రీమియం చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>సమూహ చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>వాణిజ్య ఆదాయాలు</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>అనుబంధ విక్రయాలు</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ప్రకటన రాబడి</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>కొనుగోళ్లు</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>వాణిజ్య ఖర్చులు</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ప్రకటన ఖర్చు</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>డెవలపర్ ఎక్స్ఛేంజ్</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>సమూహం ప్రకటన ఆదాయం</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>ఎంగేజ్‌మెంట్ చెల్లింపులు</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>గ్రూప్ ఎంగేజ్‌మెంట్ చెల్లింపులు</value>
   </data>
 </root>

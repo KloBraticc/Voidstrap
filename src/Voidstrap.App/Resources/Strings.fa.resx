@@ -3448,7 +3448,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>مربع‌ها چقدر توپر به نظر می‌رسند</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>گل میخ</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>الگوی studs روی قطعات</value>
@@ -3604,7 +3604,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>کاهش منابع وقتی Roblox در فوکوس نیست</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>مچ‌میکر Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>فعال کردن</value>
@@ -3685,7 +3685,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>هرگز اجازه نده Voidstrap برای این بازی سرور انتخاب کند</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>شناسه مکان</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>دوباره اجازه بده Voidstrap برای این بازی سرور انتخاب کند</value>
@@ -3709,7 +3709,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>Voidstrap پس از این تعداد اتصال مجدد دست از تلاش برمی‌دارد تا هرگز در حلقه نیفتد.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>به API بپیوندید</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>نقطه پایانی پیوستن Roblox که Voidstrap مکان سرورها را از آن می‌پرسد. فقط اگر پیوستن کار نکرد تغییر دهید.</value>
@@ -3919,7 +3919,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>بستن هنگام ترک آن بازی</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>شناسه مکان</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>محل نصب</value>
@@ -4867,7 +4867,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>FastFlags ویرایشگر را در پیکربندی Studio در Vinegar می‌نویسد.</value>
   </data>
   <data name="Ui.Misc.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>حضور غنی Discord</value>
   </data>
   <data name="Ui.Misc.LetsVinegarShowYourStudioSession" xml:space="preserve">
     <value>به Vinegar اجازه می‌دهد نشست Studio شما را در Discord نشان دهد.</value>
@@ -4879,7 +4879,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>پشتیبان گرافیکی که Wine برای Studio استفاده می‌کند. DXVK برای بیشتر سیستم‌ها مناسب است.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>حالت بازی Feral</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>از GameMode می‌خواهد تا هنگام اجرای Studio سیستم را تنظیم کند.</value>
@@ -5143,7 +5143,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>بازنویسی‌هایی که بر رفتار GPU و قابلیت‌های درایور اثر می‌گذارند.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>نوار قابل تغییر اندازه</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>در سیستم‌های پشتیبانی‌شده به CPU اجازه دسترسی به کل حافظه GPU را می‌دهد.</value>
@@ -5257,7 +5257,7 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
     <value>FastFlags خود را مدیریت کنید. تیک در Preset یعنی پرچم در تنظیمات FFlag موجود است و ضربدر یعنی موجود نیست.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>از پیش تعیین شده</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>برای افزودن FFlags از Preset به تنظیمات FFlag بروید.</value>
@@ -6870,10 +6870,10 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>Roblox را در Linux با Mocktail اجرا می‌کند.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>موکتل</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>رزماری</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>تنظیم کنید Rosemary چگونه نسخه‌های macOS بازی Roblox و Roblox Studio را در Linux اجرا کند.</value>
@@ -7334,7 +7334,7 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>حق بیمه</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>دوستان</value>
@@ -7872,7 +7872,7 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>فایل جدید</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts یا pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>حذف فایل</value>
@@ -8761,10 +8761,10 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
     <value>هیچ مادی با جستجوی شما مطابقت ندارد</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>روبلوکس</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>استودیو Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>وارد کردن تنظیمات</value>
@@ -8788,7 +8788,7 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
     <value>محیط اجرای .NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>دات نت {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>انتخاب برنامه</value>
@@ -11046,7 +11046,7 @@ RiShade فعال شود؟</value>
     <value>در سراسر جلسات {0} در روزهای فعال {1} در {2}.</value>
   </data>
   <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
-    <value>{0} DAY Streak</value>
+    <value>{0} روز پیوسته</value>
   </data>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} زمان پخش</value>
@@ -11101,5 +11101,185 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>فقط دو دوست اوج کار تیمی را تجربه می کنند.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>اقدامات حساب</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>از Voidstrap حذف کنید</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>با این کار ورود ذخیره شده از Voidstrap حذف می شود. حساب Roblox شما تغییر نکرده است.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>معاملات</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>هر خرید، فروش و پرداخت Robux را در این حساب مشاهده کنید.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>معاملات</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>فعالیت Robux برای این حساب</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>روی Roblox باز کنید</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>نوع معامله</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>محدوده تاریخ</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>مجموع ها از محدوده تاریخ پیروی می کنند، لیست از نوع پیروی می کند.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>خریدها</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>فروش</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>خرید Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>پرداخت های گروهی</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>پرداخت های حق بیمه</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>نقل و انتقالات Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>معاملات</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>تبادل توسعه دهندگان</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>فروش وابسته</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>کمیسیون ها</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>هزینه تبلیغات</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>بازپرداخت</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 روز گذشته</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 روز گذشته</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>سال گذشته</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux ورودی</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux خروجی</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux در انتظار</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux از فروش هایی که Roblox هنوز در حال پردازش است.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>هیچ فعالیتی در این محدوده وجود ندارد.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>فعالیت</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>هیچ تراکنشی برای این نوع در این حساب وجود ندارد.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>نمایش {0} تراکنش</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>همه {0} تراکنش ها</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>نمایش جدیدترین تراکنش های {0}. یک نوع را برای محدود کردن لیست انتخاب کنید.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>نمایش بیشتر</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>این حساب هیچ ورود ذخیره شده ای ندارد. دوباره آن را در Account Manager اضافه کنید.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox این ورود ذخیره شده را نپذیرفت. دوباره وارد حساب مدیریت شوید.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox در حال حاضر درخواست ها را محدود می کند. یک دقیقه دیگر دوباره امتحان کنید.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>تراکنش ها بارگیری نشدند. یک لحظه دیگر دوباره امتحان کنید.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>کمک هزینه های حق بیمه</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>فروش کالا</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>خرید Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>کمک هزینه های حق بیمه</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>پرداخت های حق بیمه</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>پرداخت های حق بیمه گروهی</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>پرداخت های گروهی</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>درآمدهای تجاری</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>فروش وابسته</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>درآمد تبلیغات</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>خریدها</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>هزینه های تجارت</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>هزینه تبلیغات</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>تبادل توسعه دهندگان</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>درآمد تبلیغات گروهی</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>پرداخت های نامزدی</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>پرداخت های مشارکت گروهی</value>
   </data>
 </root>

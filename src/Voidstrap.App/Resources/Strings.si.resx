@@ -355,7 +355,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>සුරකින්න</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>අසමගිය පොහොසත් පැමිණීම</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>උදව්</value>
@@ -590,7 +590,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>ලෙගසි (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>රොබ්ලොක්ස් (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>විස්ටා (2008 - 2011)</value>
@@ -602,7 +602,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>2013 (කෝණික)</value>
   </data>
   <data name="Enums.CursorType.FPSCursor" xml:space="preserve">
-    <value>FPSCcursor</value>
+    <value>FPSCursor</value>
   </data>
   <data name="Enums.CursorType.StoofsCursor" xml:space="preserve">
     <value>StoofsCursor</value>
@@ -620,10 +620,10 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>Windows 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>වින්ඩෝස් 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>වින්ඩෝස් 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -884,7 +884,7 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>සංදර්ශක පරිමාණය සමඟ විදැහුම්කරණයේ ගුණත්වය ආරක්ෂා කරන්න</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>වේගවත් කොඩි</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>අකුරු ගොනු</value>
@@ -1403,7 +1403,7 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
     <value>චිත්රාගාරය</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>රොබ්ලොක්ස් ස්ටුඩියෝ</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ක්‍රීඩක ලොග</value>
@@ -1464,7 +1464,7 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
     <value>නවතම යාවත්කාලීන සහ නිවේදන</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>සන්සුන්</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ධාවන කාල Voidstrap දියත් කරන Roblox සමඟ වින්‍යාස කරන්න. Sober ප්ලේයරය ධාවනය කරයි, Vinegar ස්ටුඩියෝ ධාවනය කරයි. Voidstrap ඔබ පැහැදිලිවම අභිබවා යන විකල්ප පමණක් වෙනස් කරයි.</value>
@@ -1651,10 +1651,10 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
 මෙම සීමා කිරීම් පිළිගෙන ඉදිරියට යාමට පහත පෙන්වා ඇති නියම වාක්‍ය ඛණ්ඩය ටයිප් කරන්න.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}ත)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>රොබ්ලොක්ස් වීඑන්ජී</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>වියට්නාම් ක්‍රීඩක සේවාදායකයා. පුරනය වීම ඔබගේ ගිණුම සංක්‍රමණය වන අතර ගෝලීය යෙදුම් ප්‍රවේශය ඉවත් කරයි.</value>
@@ -6564,10 +6564,10 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
     <value>Mocktail හරහා Linux මත Roblox ධාවනය කරයි.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>මොක්ටේල්</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>රෝස්මරී</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxහි Roblox සහ Roblox Studio හි macOS අනුවාද ධාවනය කරන ආකාරය වින්‍යාස කරන්න.</value>
@@ -8456,10 +8456,10 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>ඔබේ සෙවුමට ගැළපෙන මොඩ් නැත</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>රොබ්ලොක්ස්</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>රොබ්ලොක්ස් ස්ටුඩියෝ</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>සැකසුම් ආයාත කරන්න</value>
@@ -8806,7 +8806,7 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>පූර්ණ තිරයේදී ඔබේ මූසිකය තිරයේ ඉහළට ළඟා වූ විට Roblox මාතෘකා තීරුව පහළට ලිස්සා ඒම නවත්වයි.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>රොබ්ලොක්ස් වීආර්</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR හරහා ඔබේ හෙඩ්සෙට් එකේ Roblox වාදනය කරන්න</value>
@@ -9774,10 +9774,10 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
     <value>සකසමින්...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>රොබ්ලොක්ස් එෆ් කොඩි</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA කොඩි</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>සමබර, නිර්දේශිත</value>
@@ -10796,5 +10796,185 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>මිතුරන් දෙදෙනෙකු පමණක් උපරිම කණ්ඩායම් වැඩ අත්විඳිති.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ගිණුම් ක්රියා</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap වෙතින් ඉවත් කරන්න</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>මෙය Voidstrap වෙතින් සුරකින ලද පිවිසුම මකා දමයි. ඔබගේ Roblox ගිණුම වෙනස් නොවේ.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>ගනුදෙනු</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>මෙම ගිණුමේ සෑම Robux මිලදී ගැනීම්, විකිණීම සහ ගෙවීම් බලන්න.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>ගනුදෙනු</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>මෙම ගිණුම සඳහා Robux ක්‍රියාකාරකම්</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox මත විවෘත කරන්න</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>ගනුදෙනු වර්ගය</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>දින පරාසය</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>එකතුව දින පරාසය අනුගමනය කරයි, ලැයිස්තුව වර්ගය අනුගමනය කරයි.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>මිලදී ගැනීම්</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>විකුණුම්</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux මිලදී ගැනීම්</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>කණ්ඩායම් ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>වාරික ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>රොබක්ස් මාරු කිරීම්</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>වෙළඳාම්</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>සංවර්ධක හුවමාරුව</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>අනුබද්ධ විකුණුම්</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>කොමිෂන් සභා</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>දැන්වීම් වියදම්</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ආපසු ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>අද</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>පසුගිය දින 7</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>පසුගිය දින 30</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>පසුගිය වසර</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>එන Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>පිටතට යන Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>පොරොත්තු Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox තවමත් සකසමින් සිටින විකුණුම් වලින් Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>මෙම පරාසය තුළ ක්‍රියාකාරකම් නොමැත.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>ක්රියාකාරිත්වය</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>මෙම ගිණුමේ මෙම වර්ගය සඳහා ගනුදෙනු නොමැත.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>ගනුදෙනු {0}ක් පෙන්වමින්</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>සියලුම {0} ගනුදෙනු</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>නවතම {0} ගනුදෙනු පෙන්වමින්. ලැයිස්තුව පටු කිරීමට වර්ගයක් තෝරන්න.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>පොරොත්තුවෙන්</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>තවත් පෙන්වන්න</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>මෙම ගිණුමට සුරකින ලද පිවිසුමක් නොමැත. ගිණුම් කළමනාකරු තුළ එය නැවත එක් කරන්න.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox මෙම සුරැකි පිවිසුම පිළිගත්තේ නැත. ගිණුම් කළමනාකරු තුළ නැවත පුරනය වන්න.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox දැන් ඉල්ලීම් සීමා කරයි. විනාඩියකින් නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ගනුදෙනු පූරණය කළ නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>වාරික දීමනා</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>භාණ්ඩ විකිණීම</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux මිලදී ගැනීම්</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>වාරික දීමනා</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>වාරික ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>කණ්ඩායම් වාරික ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>කණ්ඩායම් ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>වෙළඳ ඉපැයීම්</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>අනුබද්ධ විකුණුම්</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>දැන්වීම් ආදායම</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>මිලදී ගැනීම්</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>වෙළඳ වියදම්</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>දැන්වීම් වියදම්</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>සංවර්ධක හුවමාරුව</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>කණ්ඩායම් දැන්වීම් ආදායම</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>නියැලීමේ ගෙවීම්</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>කණ්ඩායම් නියැලීමේ ගෙවීම්</value>
   </data>
 </root>

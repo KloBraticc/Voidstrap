@@ -334,7 +334,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>Roblox ამჟამად მუშაობს, მაგრამ უნდა დაიხუროს Voidstrap-ის დეინსტალაციამდე. გსურთ დახუროთRoblox ახლა?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox მოითხოვს Windows მედია ფონდის კომპონენტების გამოყენებას. თქვენ, როგორც ჩანს, გაკლიათ ისინი, სავარაუდოდ იმიტომ, რომ იყენებთ Windows N გამოცემას. გთხოვთ, ჯერ დააინსტალიროთ ისინი და შემდეგ გაუშვითRoblox .</value>
+    <value>Roblox მოითხოვს Windows მედია ფონდის კომპონენტების გამოყენებას. თქვენ, როგორც ჩანს, გაკლიათ ისინი, სავარაუდოდ იმიტომ, რომ იყენებთ Windows N გამოცემას. გთხოვთ, ჯერ დააინსტალიროთ ისინი და შემდეგ გაუშვითRoblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>დაამატეთ სინგლი</value>
@@ -355,7 +355,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>შენახვა</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>უთანხმოება მდიდარი ყოფნა</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>დახმარება</value>
@@ -590,7 +590,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>მემკვიდრეობა (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -726,7 +726,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>განსაკუთრებული მადლობა</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap ჩანგალი.</value>
+    <value>Corestrap ფორკი.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord სერვერი</value>
@@ -772,7 +772,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>სხვა სხვადასხვა კონფიგურირებადი პარამეტრების კონფიგურაცია.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>უნდა იყოს მრავალ ზომის .ico ფაილი ზომით 16px-დან 128px-მდე. დააყენეთ ხატულა, როგორც „მორგებული“ მის გამოსაყენებლად.</value>
+    <value>უნდა იყოს მრავალ ზომის.ico ფაილი ზომით 16px-დან 128px-მდე. დააყენეთ ხატულა, როგორც „მორგებული“ მის გამოსაყენებლად.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>მორგებული ხატულა</value>
@@ -784,7 +784,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>სათაური</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>დააკონფიგურირეთ როგორ უნდა გამოიყურებოდეს Voidstrap .</value>
+    <value>დააკონფიგურირეთ როგორ უნდა გამოიყურებოდეს Voidstrap.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>გლობალური თემა</value>
@@ -884,7 +884,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>შეინარჩუნეთ რენდერის ხარისხი ეკრანის მასშტაბით</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>სწრაფი დროშები</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>შრიფტის ფაილები</value>
@@ -997,7 +997,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>გახსენით Mods საქაღალდე</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>აირჩიეთ, რომელი ტიპის emoji უნდა გამოიყენოს Roblox .</value>
+    <value>აირჩიეთ, რომელი ტიპის emoji უნდა გამოიყენოს Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>სასურველი emoji ტიპი</value>
@@ -1353,7 +1353,7 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ვულკანი</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ჩატვირთვა</value>
@@ -1464,7 +1464,7 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>უახლესი განახლებები და განცხადებები</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ფხიზელი</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux-ის კონფიგურაცია Voidstrap აწარმოებს Roblox-ს. Sober მართავს მოთამაშეს, Vinegar მართავს Studio. Voidstrap ცვლის მხოლოდ იმ ვარიანტებს, რომლებსაც აშკარად უგულებელყოფთ.</value>
@@ -1879,7 +1879,7 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>ნიმუში {0:HH:mm:ss.fff zzz}, განახლება ყოველ წამს და ფანჯრის ცვლილებები</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>ეს წაკითხვები აღწერს ამ Voidstrap პროცესს. Windows , რომელიც ეკუთვნის სხვა პროცესს, შეიძლება არ იყოს ჩამოთვლილი.</value>
+    <value>ეს წაკითხვები აღწერს ამ Voidstrap პროცესს. Windows, რომელიც ეკუთვნის სხვა პროცესს, შეიძლება არ იყოს ჩამოთვლილი.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>სტატისტიკის გადაფარვა</value>
@@ -1931,7 +1931,7 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>დატვირთული</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>მიუწვდომელია</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>მომლოდინე</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} უნიკალური სახელები ჩატვირთულია {2} წყაროებიდან {1} . იხილეთ მონაცემთა წყაროები დეტალებისთვის.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} უნიკალური სახელები ჩატვირთულია {2} წყაროებიდან {1}. იხილეთ მონაცემთა წყაროები დეტალებისთვის.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>წყაროს ჩატვირთვა ვერ მოხერხდა. იხილეთ ჟურნალი დეტალებისთვის.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>დროშა JSON უნდა შეიცავდეს ობიექტს.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>წყარომ არ დააბრუნა დროშის აღიარებული სახელები.</value></data>
@@ -2173,7 +2173,7 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>წაშლილია "{0}".</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>პროფილის მოქმედება ვერ შესრულდა: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>გლობალური პარამეტრების პროფილები</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>გამოიყენო "{0}"? ეს ცვლის თქვენს მიმდინარე Roblox გლობალურ პარამეტრებს. ხელახლა შემოუერთდით Roblox , რომ ნახოთ ყველა ცვლილება.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>გამოიყენო "{0}"? ეს ცვლის თქვენს მიმდინარე Roblox გლობალურ პარამეტრებს. ხელახლა შემოუერთდით Roblox, რომ ნახოთ ყველა ცვლილება.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>გამოყენებულია "{0}"</value></data>
   <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Roblox პარამეტრების ფაილის ჩაწერა ვერ მოხერხდა. დახურეთ Roblox და სცადეთ ხელახლა.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>გაატარეთ Roblox ტრაფიკი SwiftTunnel -ის მეშვეობით, ხოლო სხვა აპები თქვენს ჩვეულებრივ კავშირს იყენებენ</value></data>
@@ -3268,7 +3268,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>NVIDIA FFlags განკუთვნილია მხოლოდ მოწინავე მომხმარებლებისთვის</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>ეს პარამეტრები ცვლის NVIDIA დრაივერის პროფილს, რომლითაც მუშაობს Roblox . არასწორმა მნიშვნელობამ შეიძლება შეამციროს თქვენი FPS, დაამატოს შეყვანის შეფერხება, გამოიწვიოს დაბნეულობა, ვიზუალური ხარვეზები ან ავარია და შეიძლება შეაჩეროს Roblox-ის დაწყებაც კი. ცვლილებები ინახება თქვენს NVIDIA დრაივერში, ასე რომ ისინი დარჩება Voidstrap-ის დახურვის ან დეინსტალაციის შემდეგ.</value>
+    <value>ეს პარამეტრები ცვლის NVIDIA დრაივერის პროფილს, რომლითაც მუშაობს Roblox. არასწორმა მნიშვნელობამ შეიძლება შეამციროს თქვენი FPS, დაამატოს შეყვანის შეფერხება, გამოიწვიოს დაბნეულობა, ვიზუალური ხარვეზები ან ავარია და შეიძლება შეაჩეროს Roblox-ის დაწყებაც კი. ცვლილებები ინახება თქვენს NVIDIA დრაივერში, ასე რომ ისინი დარჩება Voidstrap-ის დახურვის ან დეინსტალაციის შემდეგ.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>მათ გასაუქმებლად, გახსენით Advanced Editor და გამოიყენეთ Reset NIP, რომელიც აბრუნებს Roblox-ის ყველა NVIDIA პარამეტრს დრაივერის ნაგულისხმევად. მხოლოდ იმ შემთხვევაში, თუ მათ აქ ვერ გადატვირთავთ, განაახლეთ ან ხელახლა დააინსტალირეთ თქვენი NVIDIA დრაივერები ნაგულისხმევი პარამეტრების აღსადგენად.</value>
@@ -3673,7 +3673,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>დააინსტალირე ადგილმდებარეობა</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>გადაიტანეთ იქ, სადაც დაყენებულია Voidstrap . აპი ავტომატურად გადაიტვირთება დასრულების შემდეგ.</value>
+    <value>გადაიტანეთ იქ, სადაც დაყენებულია Voidstrap. აპი ავტომატურად გადაიტვირთება დასრულების შემდეგ.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>დათვალიერება...</value>
@@ -3835,7 +3835,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>Renderer backend</value>
   </data>
   <data name="Ui.Channel.ChoosesTheGraphicsBackendVoidstrapDraws" xml:space="preserve">
-    <value>ირჩევს გრაფიკული საყრდენი Voidstrap , რომლითაც თავად ხატავს. ავტომატურად ირჩევს ყველაზე სწრაფს, რომელსაც თქვენი სისტემა უჭერს მხარს. ამის შეცვლა ძალაში შედის Voidstrap-ის დაწყების შემდეგ.</value>
+    <value>ირჩევს გრაფიკული საყრდენი Voidstrap, რომლითაც თავად ხატავს. ავტომატურად ირჩევს ყველაზე სწრაფს, რომელსაც თქვენი სისტემა უჭერს მხარს. ამის შეცვლა ძალაში შედის Voidstrap-ის დაწყების შემდეგ.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
     <value>გადაფარვა</value>
@@ -4351,7 +4351,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>დახურვა (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>რჩევა: დაიწყეთ !yt, !w, !rbx ან !dev-ით, რომ დაუყოვნებლივ მოძებნოთ ეს საიტი</value>
+    <value>რჩევა: დაიწყეთ!yt,!w,!rbx ან!dev-ით, რომ დაუყოვნებლივ მოძებნოთ ეს საიტი</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>ბრაუზერის გაშვება</value>
@@ -4573,7 +4573,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>გახსენით სხვა რედაქტორში</value>
   </data>
   <data name="Ui.Misc.SavingThereUpdatesVoidstrapRightAway" xml:space="preserve">
-    <value>იქ შენახვა დაუყოვნებლივ განახლდება Voidstrap .</value>
+    <value>იქ შენახვა დაუყოვნებლივ განახლდება Voidstrap.</value>
   </data>
   <data name="Ui.Misc.SearchOptions" xml:space="preserve">
     <value>ძიების პარამეტრები</value>
@@ -5026,7 +5026,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>დასაწყებად დაამატეთ NVIDIA პარამეტრი.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>ექსპორტი .NIP</value>
+    <value>ექსპორტი.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>დროშების კოპირება</value>
@@ -5784,7 +5784,7 @@ Roblox ჩამოიტვირთება, როდესაც მას 
     <value>ველოდები მოდიფიკაციის დასრულებას, რომელიც უკვე გენერირებულია</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>საწყისი გვერდის ფონს სჭირდება წვდომა ეკრანის ჩანაწერზე macOS-ზე Roblox საწყისი ეკრანის სანახავად. დაუშვით Voidstrap სისტემის პარამეტრებში, კონფიდენციალურობასა და უსაფრთხოებაში, ეკრანის ჩაწერაში, შემდეგ გადატვირთეთ Voidstrap . ის მხოლოდ კითხულობს Roblox ფანჯარას და არასოდეს ჩაწერს ან ინახავს არაფერს.</value>
+    <value>საწყისი გვერდის ფონს სჭირდება წვდომა ეკრანის ჩანაწერზე macOS-ზე Roblox საწყისი ეკრანის სანახავად. დაუშვით Voidstrap სისტემის პარამეტრებში, კონფიდენციალურობასა და უსაფრთხოებაში, ეკრანის ჩაწერაში, შემდეგ გადატვირთეთ Voidstrap. ის მხოლოდ კითხულობს Roblox ფანჯარას და არასოდეს ჩაწერს ან ინახავს არაფერს.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>მოდიფიკაციის გვერდები</value>
@@ -6564,10 +6564,10 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>Roblox-ს Linux-ზე Mocktail-ის მეშვეობით უშვებს.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>მოქტეილი</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>როზმარინი</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>დააკონფიგურირეთ, როგორ გაუშვებს Rosemary Roblox-ისა და Roblox Studio -ის macOS ვერსიებს Linux-ზე.</value>
@@ -6755,7 +6755,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>გამომავალი მოწყობილობა</value>
   </data>
   <data name="Ui.Sound.OutputDevice.Description" xml:space="preserve">
-    <value>გაგზავნეთ Roblox აუდიო სხვა დინამიკზე ან ყურსასმენზე, ვიდრე დანარჩენ კომპიუტერზე. გადატვირთეთ Roblox , თუ ის განაგრძობს ძველ მოწყობილობას.</value>
+    <value>გაგზავნეთ Roblox აუდიო სხვა დინამიკზე ან ყურსასმენზე, ვიდრე დანარჩენ კომპიუტერზე. გადატვირთეთ Roblox, თუ ის განაგრძობს ძველ მოწყობილობას.</value>
   </data>
   <data name="Ui.Sound.SystemDefault" xml:space="preserve">
     <value>სისტემის ნაგულისხმევი</value>
@@ -7001,7 +7001,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>ანგარიშების გადართვას სჭირდება Sober. Rosemary ინარჩუნებს საკუთარ შესვლას, ამიტომ გადადით Sober-ზე შენახული ანგარიშების გამოსაყენებლად.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>ჩასვით .ROBLOSECURITY ქუქი</value>
+    <value>ჩასვით.ROBLOSECURITY ქუქი</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>შენახული ანგარიშები ჯერ არ არის. დაამატეთ ერთი ანგარიშებს შორის გადართვის ერთი დაწკაპუნებით.</value>
@@ -7220,7 +7220,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>ჯერ აირჩიეთ მოდულის ფაილი.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>შესაძლებელია მხოლოდ .rbxm და .rbxmx დანამატის ფაილების გამოქვეყნება.</value>
+    <value>შესაძლებელია მხოლოდ.rbxm და.rbxmx დანამატის ფაილების გამოქვეყნება.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>მოდულის ფაილი უნდა იყოს 50 მბ-ზე ნაკლები.</value>
@@ -7593,10 +7593,10 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>იმპორტი</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>დააინსტალირეთ mod .vsmod ან .zip ფაილიდან. თქვენ ასევე შეგიძლიათ გადააგდოთ ფაილი ამ გვერდზე.</value>
+    <value>დააინსტალირეთ mod.vsmod ან.zip ფაილიდან. თქვენ ასევე შეგიძლიათ გადააგდოთ ფაილი ამ გვერდზე.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>ამ მოდიფიკაციის ექსპორტი .vsmod ფაილის გასაზიარებლად</value>
+    <value>ამ მოდიფიკაციის ექსპორტი.vsmod ფაილის გასაზიარებლად</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>ხატის შეცვლა</value>
@@ -7605,7 +7605,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>ხატულა</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>აირჩიეთ .ico</value>
+    <value>აირჩიეთ.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>ხატულა ფაილები (*.ico)|*.ico</value>
@@ -7614,7 +7614,7 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>Voidstrap მოდიფიკაციები (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>ეს ფაილი არ არის სწორი .ico ხატულა.</value>
+    <value>ეს ფაილი არ არის სწორი.ico ხატულა.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} იმპორტი ვერ მოხერხდა:
@@ -7822,7 +7822,7 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} by @{2} არ არის დამოწმებული.
 
-არ დააინსტალიროთ, თუ არ ენდობით @{2} . ამ მოდს მხოლოდ ავტომატური შემოწმებები უყურებდა, პირადად არავის დაუდასტურებია, რომ ის უსაფრთხოა.
+არ დააინსტალიროთ, თუ არ ენდობით @{2}. ამ მოდს მხოლოდ ავტომატური შემოწმებები უყურებდა, პირადად არავის დაუდასტურებია, რომ ის უსაფრთხოა.
 
 {3}
 
@@ -8456,7 +8456,7 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
     <value>თქვენს ძიებას არცერთი მოდი არ ემთხვევა</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>რობლოქსი</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
     <value>Roblox Studio</value>
@@ -10796,5 +10796,185 @@ Uptime: {1}
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>მხოლოდ ორი მეგობარი განიცდის გუნდურ მუშაობას.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ანგარიშის მოქმედებები</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>ამოღება Voidstrap-დან</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>ეს წაშლის შენახულ შესვლას Voidstrap-დან. თქვენი Roblox ანგარიში არ შეცვლილა.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>გარიგებები</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>იხილეთ Robux-ის ყველა შეძენა, გაყიდვა და გადახდა ამ ანგარიშზე.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>გარიგებები</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux აქტივობა ამ ანგარიშისთვის</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>გახსენით Roblox-ზე</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>გარიგების ტიპი</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>თარიღის დიაპაზონი</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>ჯამები მიჰყვება თარიღის დიაპაზონს, სია მიჰყვება ტიპს.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>შესყიდვები</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>გაყიდვები</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux შესყიდვები</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>ჯგუფური გადახდები</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>პრემიუმ გადახდები</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>რობუქსის გადარიცხვები</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ვაჭრობს</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>დეველოპერის გაცვლა</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>შვილობილი გაყიდვები</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>კომისიები</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>რეკლამის დახარჯვა</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>თანხის დაბრუნება</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>დღეს</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>გასული 7 დღე</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>გასული 30 დღე</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>გასული წელი</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>შემომავალი Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>გამავალი Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>მომლოდინე Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux გაყიდვებიდან, რომელსაც Roblox ჯერ კიდევ ამუშავებს.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>არანაირი აქტივობა ამ დიაპაზონში.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>აქტივობა</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>ამ ტიპის ტრანზაქციები ამ ანგარიშზე არ არის.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>ნაჩვენებია {0} ტრანზაქცია</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>ყველა {0} ტრანზაქცია</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ნაჩვენებია უახლესი {0} ტრანზაქცია. აირჩიეთ ტიპი სიის შესამცირებლად.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>მომლოდინე</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>მეტის ჩვენება</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ამ ანგარიშს არ აქვს შენახული შესვლა. კვლავ დაამატეთ იგი ანგარიშის მენეჯერში.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox-მა არ მიიღო ეს შენახული შესვლა. ხელახლა შედით ანგარიშის მენეჯერში.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ახლა ზღუდავს მოთხოვნებს. სცადეთ ხელახლა ერთ წუთში.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ტრანზაქციების ჩატვირთვა ვერ მოხერხდა. სცადეთ ხელახლა რამდენიმე წუთში.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>პრემიუმ სტიპენდიები</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>საქონლის გაყიდვები</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux შესყიდვები</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>პრემიუმ სტიპენდიები</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>პრემიუმ გადახდები</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>ჯგუფური პრემიის გადახდა</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>ჯგუფური გადახდები</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>სავაჭრო მოგება</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>შვილობილი გაყიდვები</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>სარეკლამო შემოსავალი</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>შესყიდვები</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>სავაჭრო ხარჯები</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>რეკლამის დახარჯვა</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>დეველოპერის გაცვლა</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>ჯგუფური რეკლამის შემოსავალი</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>ჩართულობის გადახდა</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>ჯგუფური ჩართულობის გადახდა</value>
   </data>
 </root>

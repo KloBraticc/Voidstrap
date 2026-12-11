@@ -355,7 +355,7 @@ Windows sal jou vra om die uitvee van die sertifikaat volgende te bevestig. Klik
     <value>Stoor</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Onenigheid Ryk Teenwoordigheid</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Help</value>
@@ -726,7 +726,7 @@ Wil jy jou huidige geïnstalleerde weergawe opgradeer?</value>
     <value>Spesiale Dankie</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>'n Corestrap-vurk.</value>
+    <value>'n Corestrap-fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord bediener</value>
@@ -1464,7 +1464,7 @@ Aktiveer asseblief Roblox-opgraderings.</value>
     <value>Jongste opdaterings en aankondigings</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Nugter</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Stel die Linux looptye Voidstrap loods Roblox met. Sober bestuur die speler, Vinegar bestuur Studio. Voidstrap verander slegs opsies wat jy eksplisiet ignoreer.</value>
@@ -6567,7 +6567,7 @@ Fout: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Roosmaryn</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Stel op hoe Rosemary die macOS-weergawes van Roblox en Roblox Studio op Linuxlaat loop.</value>
@@ -7346,7 +7346,7 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
     <value>Stoor {0}</value>
   </data>
   <data name="Ui.Mcp.Activity.Opening" xml:space="preserve">
-    <value>Opening {0}</value>
+    <value>Maak oop {0}</value>
   </data>
   <data name="Ui.Mcp.Activity.Launching" xml:space="preserve">
     <value>Begin Roblox</value>
@@ -8703,7 +8703,7 @@ Spelers: {2}</value>
     <value>Proporsies</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Emosies</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Pas bykomstighede aan</value>
@@ -10795,5 +10795,185 @@ Aktiveer RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Net twee pelle ervaar top spanwerk.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Rekeningaksies</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Verwyder uit Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Dit vee die gestoorde aanmelding van Voidstrap uit. Jou Roblox-rekening word nie verander nie.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaksies</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Sien elke Robux-aankoop, -verkope en -uitbetaling op hierdie rekening.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaksies</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-aktiwiteit vir hierdie rekening</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Maak oop op Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tipe transaksie</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datumreeks</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totale volg die datumreeks, die lys volg die tipe.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Aankope</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Verkope</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux aankope</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Groep uitbetalings</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium uitbetalings</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux-oordragte</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Ambagte</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Ontwikkelaaruitruil</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Geaffilieerde verkope</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Kommissies</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Advertensiebesteding</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Terugbetalings</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Vandag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Afgelope 7 dae</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Afgelope 30 dae</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Verlede jaar</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Inkomende Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Uitgaande Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Hangende Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux van verkope wat Roblox nog verwerk.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Geen aktiwiteit in hierdie reeks nie.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktiwiteit</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Geen transaksies vir hierdie tipe op hierdie rekening nie.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Wys tans {0} transaksies</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Alle {0} transaksies</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Wys tans die nuutste {0} transaksies. Kies 'n tipe om die lys te verklein.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Hangende</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Wys meer</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Hierdie rekening het geen gestoorde aanmelding nie. Voeg dit weer by Rekeningbestuurder.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox het nie hierdie gestoorde aanmelding aanvaar nie. Meld weer aan by Rekeningbestuurder.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox beperk versoeke op die oomblik. Probeer weer oor 'n minuut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transaksies kon nie gelaai word nie. Probeer oor 'n oomblik weer.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premie toelaes</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Verkope van goedere</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux aankope</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premie toelaes</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium uitbetalings</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Groeppremie-uitbetalings</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Groep uitbetalings</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handel verdienste</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Geaffilieerde verkope</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Advertensie-inkomste</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Aankope</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handelskoste</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Advertensiebesteding</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Ontwikkelaaruitruil</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Groepadvertensie-inkomste</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Verlowingsuitbetalings</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Groepbetrokkenheidsuitbetalings</value>
   </data>
 </root>

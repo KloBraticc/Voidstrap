@@ -118,18 +118,18 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap nevarēja noņemt atlikušo AssetWarp maršrutēšanu no Windows saimniekdatora faila. Roblox nevarēs ielādēt tekstūras vai citus līdzekļus, kamēr tas netiks noņemts. PalaidietVoidstrap kā administratoru, lai to notīrītu.</value>
+    <value>Voidstrap nevarēja noņemt atlikušo AssetWarp maršrutēšanu no Windows saimniekdatora faila. Roblox nevarēs ielādēt tekstūras vai citus līdzekļus, kamēr tas netiks noņemts. Palaidiet Voidstrap kā administratoru, lai to notīrītu.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox ir izlabojis Fleasion un AssetWarp, tāpēc tie vairs nedarbojas. Voidstrap tagad noņem visu jūsu sistēmā atstāto AssetWarp saturu, tostarp tās konfigurācijas, kešatmiņu un drošības sertifikātu.
 
-Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, lai pabeigtu tīrīšanu, laiRoblox turpinātu darboties kā parasti.</value>
+Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, lai pabeigtu tīrīšanu, lai Roblox turpinātu darboties kā parasti.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox pašlaik darbojas, un, palaižot citu gadījumu, tas tiks aizvērts. Vai tiešām vēlaties turpināt palaišanu?</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
-    <value>Pirms atinstalēšanas vispirms jāinstalē Voidstrap .</value>
+    <value>Pirms atinstalēšanas vispirms jāinstalē Voidstrap.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
     <value>Voidstrap nav pietiekami daudz vietas diskā, lai lejupielādētu un instalētu Roblox. Lūdzu, atbrīvojiet vietu diskā un mēģiniet vēlreiz.</value>
@@ -331,10 +331,10 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
     <value>Voidstrap ir veiksmīgi atinstalēts</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox pašlaik darbojas, taču pirms Voidstrapatinstalēšanas tas ir jāaizver. Vai vēlaties aizvērtRoblox tagad?</value>
+    <value>Roblox pašlaik darbojas, taču pirms Voidstrap atinstalēšanas tas ir jāaizver. Vai vēlaties aizvērt Roblox tagad?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox ir nepieciešams izmantot Windows Media Foundation komponentus. Šķiet, ka jums tās trūkst, iespējams, tāpēc, ka izmantojat Windows N izdevumu. Lūdzu, vispirms instalējiet tos un pēc tam palaidietRoblox .</value>
+    <value>Roblox ir nepieciešams izmantot Windows Media Foundation komponentus. Šķiet, ka jums tās trūkst, iespējams, tāpēc, ka izmantojat Windows N izdevumu. Lūdzu, vispirms instalējiet tos un pēc tam palaidiet Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Pievienot singlu</value>
@@ -355,7 +355,7 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
     <value>Saglabāt</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Nesaskaņu bagāta klātbūtne</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Palīdzība</value>
@@ -617,13 +617,13 @@ Ja nē, lūdzu, ziņojiet par šo izņēmumu, izmantojot [GitHub problēmu]({1})
     <value>Noklusējums (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>Windows 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>Windows 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>Windows 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -647,7 +647,7 @@ Ja nē, lūdzu, ziņojiet par šo izņēmumu, izmantojot [GitHub problēmu]({1})
     <value>Voxel (1. fāze)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>Direct3D 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
     <value>Direct3D 11</value>
@@ -817,7 +817,7 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
     <value>Konfigurējiet, kas Voidstrap jādara, palaižot Roblox.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
-    <value>Nākamajā palaišanas reizēRoblox tiks instalēts no jauna.</value>
+    <value>Nākamajā palaišanas reizē Roblox tiks instalēts no jauna.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Piespiedu Roblox pārinstalēšana</value>
@@ -845,7 +845,7 @@ Ir {0} pretrunīgas karoga definīcijas:
     <value>Eksportējiet JSON</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
-    <value>Ievadītais JSON , šķiet, nav derīgs. Lūdzu, vēlreiz pārbaudiet to un mēģiniet vēlreiz.
+    <value>Ievadītais JSON, šķiet, nav derīgs. Lūdzu, vēlreiz pārbaudiet to un mēģiniet vēlreiz.
 
 Vairāk informācijas:
 {0}</value>
@@ -896,7 +896,7 @@ NELIETOJIET šo, lai importētu lielus citu personu izveidotus “karogu sarakst
     <value>Voidstrap šeit nevar instalēt. Lūdzu, izvēlieties citu atrašanās vietu vai izmantojiet noklusējuma atrašanās vietu, noklikšķinot uz atiestatīšanas pogas.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Mape, kurā izvēlējāties instalēt Voidstrap , jau pastāv, un tā NAV tukša. Ir ļoti ieteicams Voidstrap instalēt savā neatkarīgajā mapē.
+    <value>Mape, kurā izvēlējāties instalēt Voidstrap, jau pastāv, un tā NAV tukša. Ir ļoti ieteicams Voidstrap instalēt savā neatkarīgajā mapē.
 
 Ieteicams mainīt uz šādu atrašanās vietu:
 {0}
@@ -933,7 +933,7 @@ Izvēloties “Nē”, šis brīdinājums tiks ignorēts un tiks turpināta inst
     <value>Automātiski aizveras, kad Roblox aizveras</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>Šeit jūs varat automātiski palaist citas programmas ar Roblox .</value>
+    <value>Šeit jūs varat automātiski palaist citas programmas ar Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>Palaidiet argumentus</value>
@@ -997,7 +997,7 @@ Izvēloties “Nē”, šis brīdinājums tiks ignorēts un tiks turpināta inst
     <value>Atveriet moduļu mapi</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Izvēlieties, kāda veida emocijzīmes izmantot Roblox .</value>
+    <value>Izvēlieties, kāda veida emocijzīmes izmantot Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Vēlamais emocijzīmju veids</value>
@@ -1140,14 +1140,14 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Paldies, ka lejupielādējāt Voidstrap.
 
-Šis instalēšanas process būs ātrs un vienkāršs, un pēc instalēšanas varēsiet konfigurēt jebkuru no Voidstrapiestatījumiem.</value>
+Šis instalēšanas process būs ātrs un vienkāršs, un pēc instalēšanas varēsiet konfigurēt jebkuru no Voidstrap iestatījumiem.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Izvēlieties, kur instalēt</value>
   </data>
   <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Šim ceļam tiks uzstādīts arīRoblox . Mainiet šo, ja vēlaties instalēt visas spēles atsevišķā diskā. Pretējā gadījumā ieteicams to paturēt tādu, kāds tas ir.</value>
+    <value>Šim ceļam tiks uzstādīts arī Roblox. Mainiet šo, ja vēlaties instalēt visas spēles atsevišķā diskā. Pretējā gadījumā ieteicams to paturēt tādu, kāds tas ir.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Atrasti esošie dati. Jūsu modifikācijas un iestatījumi tiks atjaunoti.</value>
@@ -1164,14 +1164,14 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap ir instalēts! 
  
-Roblox tiks instalēts, kad pirmo reizi palaižat to arVoidstrap . Pirms tam, iespējams, vēlēsities pielāgotVoidstrap iestatījumus. 
+Roblox tiks instalēts, kad pirmo reizi palaižat to ar Voidstrap. Pirms tam, iespējams, vēlēsities pielāgot Voidstrap iestatījumus. 
  
-Neizmantojiet "Roblox Player" saīsniVoidstrap ar to nedarbosies. JaVoidstrap neparādās, palaižot no vietnes, atverietRoblox arVoidstrap vienreiz no darbvirsmas, lai to labotu. 
+Neizmantojiet "Roblox Player" saīsni Voidstrap ar to nedarbosies. Ja Voidstrap neparādās, palaižot no vietnes, atveriet Roblox ar Voidstrap vienreiz no darbvirsmas, lai to labotu. 
  
 Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>Konfigurējiet Voidstrapiestatījumus</value>
+    <value>Konfigurējiet Voidstrap iestatījumus</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>Pielāgojiet visām tā piedāvātajām funkcijām</value>
@@ -1186,7 +1186,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Atinstalējiet Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Atinstalējot Voidstrap , tas tiks noņemts no jūsu sistēmas un tiks atjaunots noklusējuma Roblox palaidējs, ja tas joprojām ir instalēts. 
+    <value>Atinstalējot Voidstrap, tas tiks noņemts no jūsu sistēmas un tiks atjaunots noklusējuma Roblox palaidējs, ja tas joprojām ir instalēts. 
  
 Viss, kas ir bloķēts vai tiek lietots, tiks automātiski iztīrīts, tiklīdz tas tiks atbrīvots.</value>
   </data>
@@ -1194,7 +1194,7 @@ Viss, kas ir bloķēts vai tiek lietots, tiks automātiski iztīrīts, tiklīdz 
     <value>Saglabāt manus iestatījumus un modifikācijas</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>Tie tiks saglabāti vietā, kur tika instalēts Voidstrap , un pēc atkārtotas instalēšanas tie tiks automātiski atjaunoti.</value>
+    <value>Tie tiks saglabāti vietā, kur tika instalēts Voidstrap, un pēc atkārtotas instalēšanas tie tiks automātiski atjaunoti.</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>Atinstalēt</value>
@@ -1208,7 +1208,7 @@ Viss, kas ir bloķēts vai tiek lietots, tiks automātiski iztīrīts, tiklīdz 
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Vispirms pārbaudiet [Voidstrap Wiki]({0}), lai redzētu, vai šī problēma jau ir novērsta ar labojumu.
 
-Ja nē, lūdzu, ziņojiet par šo izņēmumu šīs dakšas uzturētājiem. NEziņojiet par toVoidstrap GitHub problēmām, jo šī ir neoficiāla versija.</value>
+Ja nē, lūdzu, ziņojiet par šo izņēmumu šīs dakšas uzturētājiem. NEziņojiet par to Voidstrap GitHub problēmām, jo šī ir neoficiāla versija.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1298,7 +1298,7 @@ Lūdzu, manuāli izdzēsiet Voidstrap.exe no instalēšanas vietas vai mēģinie
     <value>Konfigurējiet lietojumprogrammas parametrus, piemēram, DPI mērogošanas darbību un [pilnekrāna optimizācijas] ({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox vēl nav instalēts. Pirms mēģināt izmantot šo opciju, lūdzu, vismaz vienu reizi palaidietRoblox , izmantojot Voidstrap .</value>
+    <value>Roblox vēl nav instalēts. Pirms mēģināt izmantot šo opciju, lūdzu, vismaz vienu reizi palaidiet Roblox, izmantojot Voidstrap.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Vai tiešām vēlaties atcelt instalēšanu?</value>
@@ -1319,7 +1319,7 @@ Lūdzu, manuāli izdzēsiet Voidstrap.exe no instalēšanas vietas vai mēģinie
     <value>Ļauj īsinājumtaustiņiem izmantot Voidstrap Roblox ikonu klāstu. [Skatiet, kā.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap nevar rakstīt Windows reģistrā. Iespējams, ka pretvīruss traucē un rada problēmas. Lūdzu, pārbaudiet, vai nav nekā, kas ierobežotuVoidstrap darbību.</value>
+    <value>Voidstrap nevar rakstīt Windows reģistrā. Iespējams, ka pretvīruss traucē un rada problēmas. Lūdzu, pārbaudiet, vai nav nekā, kas ierobežotu Voidstrap darbību.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Atiestatiet visu uz noklusējuma iestatījumiem</value>
@@ -1334,7 +1334,7 @@ Lūdzu, manuāli izdzēsiet Voidstrap.exe no instalēšanas vietas vai mēģinie
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
     <value>Pārbaudes režīms atvieglo iteratīvu pārbaudi, kā jūsu iestatījumi ietekmē Roblox. 
  
-Kad tas ir iespējots, tas automātiski palaiž Robloxpēc iestatījumu aizvēršanas un atkārtoti atvērs iestatījumus pēc Robloxaizvēršanas ciklā, līdz to atspējosit. 
+Kad tas ir iespējots, tas automātiski palaiž Roblox pēc iestatījumu aizvēršanas un atkārtoti atvērs iestatījumus pēc Robloxaizvēršanas ciklā, līdz to atspējosit. 
  
 Vai vēlaties iespējot testa režīmu?</value>
   </data>
@@ -1353,7 +1353,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Vulkāns</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ielādēt</value>
@@ -1382,7 +1382,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
-    <value>Mainiet Roblox un Voidstrapizvietošanas un instalēšanas iestatījumus.</value>
+    <value>Mainiet Roblox un Voidstrap izvietošanas un instalēšanas iestatījumus.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versija</value>
@@ -1403,7 +1403,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>Studija</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox studija</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Spēlētāju žurnāli</value>
@@ -1455,16 +1455,16 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
     <value>Kopēt tekstu</value>
   </data>
   <data name="Menu.Channel.HWAccel.DisableRestart" xml:space="preserve">
-    <value>Nākamreiz startējot Voidstrap , aparatūras paātrinājums tiks atspējots.</value>
+    <value>Nākamreiz startējot Voidstrap, aparatūras paātrinājums tiks atspējots.</value>
   </data>
   <data name="Menu.Channel.HWAccel.EnableRestart" xml:space="preserve">
-    <value>Aparatūras paātrinājums tiks atkārtoti iespējots nākamreiz, kad startēs Voidstrap .</value>
+    <value>Aparatūras paātrinājums tiks atkārtoti iespējots nākamreiz, kad startēs Voidstrap.</value>
   </data>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Jaunākie atjauninājumi un paziņojumi</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Prātīgs</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux izpildlaika konfigurēšana Voidstrap palaiž Roblox ar. Sober vada atskaņotāju, Vinegar vada Studio. Voidstrap maina tikai tās opcijas, kuras jūs nepārprotami ignorējat.</value>
@@ -1563,7 +1563,7 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
     <value>OpenGL renderētājs</value>
   </data>
   <data name="Menu.Sober.OpenGl.Description" xml:space="preserve">
-    <value>Sobernoklusējuma grafikas aizmugursistēmas vietā izmanto OpenGL .</value>
+    <value>Sobernoklusējuma grafikas aizmugursistēmas vietā izmanto OpenGL.</value>
   </data>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fons un lietotāja saskarne</value>
@@ -1634,13 +1634,13 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>PĀRTRAUKT: IZLASIET PIRMS TURPINĀT
 
-Piesakoties Roblox VNG pirmo reizi, jūsu konts tiek migrēts uz VNG . Roblox norāda, ka jūs vairs nevarēsit izmantot šo kontu globālajā Roblox lietotnē.
+Piesakoties Roblox VNG pirmo reizi, jūsu konts tiek migrēts uz VNG. Roblox norāda, ka jūs vairs nevarēsit izmantot šo kontu globālajā Roblox lietotnē.
 
 Uztvert šo konta migrāciju kā pastāvīgu. Voidstrap nevar to mainīt. VNG atinstalēšana vai šīs opcijas atspējošana neatjauno globālo konta piekļuvi. Tiks piemēroti VNG konta un reģionālie ierobežojumi.
 
 Failu lejupielāde vien nemigrē jūsu kontu. Pierakstoties vai palaižot esošu kontu, šis konts var tikt migrēts.
 
-Turpiniet tikai tad, ja piekrītat globālās lietotņu piekļuves zaudēšanai jebkuram kontam, ko izmantojat ar VNG . Poga Jā tiek atbloķēta pēc desmit sekundēm.</value>
+Turpiniet tikai tad, ja piekrītat globālās lietotņu piekļuves zaudēšanai jebkuram kontam, ko izmantojat ar VNG. Poga Jā tiek atbloķēta pēc desmit sekundēm.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>Vai esat pārliecināts?</value>
@@ -1651,7 +1651,7 @@ Turpiniet tikai tad, ja piekrītat globālās lietotņu piekļuves zaudēšanai 
 Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un turpinātu.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1879,7 +1879,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
     <value>Izlasīts {0:HH:mm:ss.fff zzz}, atsvaidzināts katru sekundi un logu maiņas laikā</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Šie rādījumi apraksta šo Voidstrap procesu. Windows , kas pieder citam procesam, var nebūt sarakstā.</value>
+    <value>Šie rādījumi apraksta šo Voidstrap procesu. Windows, kas pieder citam procesam, var nebūt sarakstā.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Statistikas pārklājums</value>
@@ -1931,7 +1931,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>Ielādēts</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>Nav pieejams</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>Gaida</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} unikālie nosaukumi, kas ielādēti no {2} avotiem {1} . Plašāku informāciju skatiet sadaļā Datu avoti.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} unikālie nosaukumi, kas ielādēti no {2} avotiem {1}. Plašāku informāciju skatiet sadaļā Datu avoti.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>Avota ielāde neizdevās. Sīkāku informāciju skatiet žurnālā.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>Karogā JSON ir jābūt objektam.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>Avots neatgrieza atpazītus karogu nosaukumus.</value></data>
@@ -2041,7 +2041,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
     <value>Rādīt lietotņu paziņojumus.</value>
   </data>
   <data name="Bootstrapper.Uninstall.NvidiaFailed" xml:space="preserve">
-    <value>NVIDIA tīrīšana neizdevās. Tik un tā atinstalēt? Visi atlikušieNVIDIA iestatījumi tiks piemēroti.
+    <value>NVIDIA tīrīšana neizdevās. Tik un tā atinstalēt? Visi atlikušie NVIDIA iestatījumi tiks piemēroti.
 
 {0}</value>
   </data>
@@ -2103,13 +2103,13 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
     <value>{0:N0} spēlē</value>
   </data>
   <data name="ServerInfo.Hint.Updated" xml:space="preserve">
-    <value>Atjaunināts pirms {0} .</value>
+    <value>Atjaunināts pirms {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimited" xml:space="preserve">
     <value>Roblox ierobežo servera meklēšanu, mēģinot vēlreiz lietotnē {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
-    <value>Roblox ierobežo servera meklēšanu. Tiek rādīts skaits pirms {0} , atkal tiek atjaunināts {1}.</value>
+    <value>Roblox ierobežo servera meklēšanu. Tiek rādīts skaits pirms {0}, atkal tiek atjaunināts {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
     <value>Šis serveris neatrodas publiskā serveru saraksta Roblox koplietošanas daļā, tiek pārbaudīts vēlreiz {0}.</value>
@@ -2121,7 +2121,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
     <value>Šis privātais serveris nav serveru sarakstā, ko var redzēt jūsu konts, tāpēc tā spēlētāju skaitu nevar nolasīt.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox koplieto privāto servera spēlētāju skaitu tikai ar pierakstītu kontu. Lai to skatītu, pierakstietiesRoblox pakalpojumā Voidstrap .</value>
+    <value>Roblox koplieto privāto servera spēlētāju skaitu tikai ar pierakstītu kontu. Lai to skatītu, pierakstieties Roblox pakalpojumā Voidstrap.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox neuzskaita rezervētos serverus, kas tiek izmantoti teleportēšanai un ballītēm, tāpēc to spēlētāju skaitu nevar nolasīt.</value>
@@ -2130,7 +2130,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
     <value>Nevarēja sasniegt Roblox, mēģinot vēlreiz {0}.</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
-    <value>Nevarēja sasniegt Roblox. Tiek rādīts skaits pirms {0} , mēģinot vēlreiz lietotnē {1}.</value>
+    <value>Nevarēja sasniegt Roblox. Tiek rādīts skaits pirms {0}, mēģinot vēlreiz lietotnē {1}.</value>
   </data>
   <data name="ServerInfo.Hint.Full" xml:space="preserve">
     <value>Šis serveris ir pilns. Roblox atstāj pilnus serverus ārpus publiskā serveru saraksta, tāpēc skaits tiek rādīts kā pilns, līdz tiek atvērta vieta.</value>
@@ -2167,16 +2167,16 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Vai aizstāt saglabāto profilu "{0}" ar pašreizējiem iestatījumiem?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>Saglabāts "{0}"</value></data>
   <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Vai lietot "{0}"? Tas aizstāj jūsu pašreizējos Voidstrap iestatījumus un FastFlags, pēc tam atkārtoti atver Voidstrap iestatījumus.</value></data>
-  <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Profils tika lietots. Restartējiet Voidstrap , lai atsvaidzinātu visas iestatījumu lapas.</value></data>
+  <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Profils tika lietots. Restartējiet Voidstrap, lai atsvaidzinātu visas iestatījumu lapas.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Restartējiet tūlīt</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Vai dzēst saglabāto profilu "{0}"? Jūsu pašreizējie iestatījumi paliks tādi, kādi tie ir.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>Izdzēsts "{0}".</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>Profila darbību nevarēja pabeigt: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>Globālo iestatījumu profili</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Vai lietot "{0}"? Tas aizstāj jūsu pašreizējos Roblox globālos iestatījumus. Atkārtoti pievienojieties Roblox , lai redzētu visas izmaiņas.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Vai lietot "{0}"? Tas aizstāj jūsu pašreizējos Roblox globālos iestatījumus. Atkārtoti pievienojieties Roblox, lai redzētu visas izmaiņas.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>Lietots "{0}"</value></data>
   <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Roblox iestatījumu failu nevarēja uzrakstīt. Aizveriet Roblox un mēģiniet vēlreiz.</value></data>
-  <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Maršrutējiet Roblox trafiku caur SwiftTunnel , kamēr citas lietotnes izmanto jūsu parasto savienojumu</value></data>
+  <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Maršrutējiet Roblox trafiku caur SwiftTunnel, kamēr citas lietotnes izmanto jūsu parasto savienojumu</value></data>
   <data name="SwiftTunnel.Description" xml:space="preserve"><value>SwiftTunnel ir Windows spēļu savienojuma optimizētājs ar dalītu tunelēšanu un reģionālo releju izvēli</value></data>
   <data name="SwiftTunnel.Setup" xml:space="preserve"><value>Instalēšana lejupielādē jaunāko oficiālo SwiftTunnel versiju un pēc iestatīšanas atver darbvirsmas lietotni. Pierakstieties un izvēlieties savu savienojumu tur. Tīkla optimizācijai var būt nepieciešama administratora piekļuve</value></data>
   <data name="SwiftTunnel.Network" xml:space="preserve"><value>Tīkls</value></data>
@@ -2192,7 +2192,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="SwiftTunnel.Error" xml:space="preserve"><value>Nevarēja pabeigt SwiftTunnel darbību: {0}</value></data>
   <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>SwiftTunnel atinstalēšanas ieraksts ir nepilnīgs. Tā vietā noņemiet SwiftTunnel no Windows iestatījumiem, lietotnēm</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel nevarēja atjaunot tīkla iestatījumus. Tās faili tika saglabāti, lai varētu mēģināt tīrīt vēlreiz</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Vai pilnībā noņemt SwiftTunnel ? Vispirms tiek atjaunots tā tīkla draiveris un sistēmas iestatījumi, pēc tam SwiftTunnel tiek atinstalēts. Kad tas sākas, to nevar atcelt.</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Vai pilnībā noņemt SwiftTunnel? Vispirms tiek atjaunots tā tīkla draiveris un sistēmas iestatījumi, pēc tam SwiftTunnel tiek atinstalēts. Kad tas sākas, to nevar atcelt.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>SwiftTunnel noņemšanu nevarēja pabeigt. AizverietSwiftTunnel un mēģiniet vēlreiz ar administratora piekļuvi</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel ir instalēts koplietotā vai neatpazītā mapē. Pirms pilnīgas noņemšanas pārvietojiet to uz savuSwiftTunnel mapi</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel nav instalēts. Vispirms instalējiet to no paplašinājumiem</value></data>
@@ -2207,7 +2207,7 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap ir gatavs.
 
-Roblox tiks lejupielādēts, kad pirmo reizi palaižat to caurVoidstrap . Pirms palaišanas varat pielāgot iestatījumus.
+Roblox tiks lejupielādēts, kad pirmo reizi palaižat to caur Voidstrap. Pirms palaišanas varat pielāgot iestatījumus.
 
 Ko jūs vēlētos darīt?</value>
   </data>
@@ -2263,7 +2263,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Atlaist</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
-    <value>Restartējiet Voidstrap , lai lietotu šīs izmaiņas.</value>
+    <value>Restartējiet Voidstrap, lai lietotu šīs izmaiņas.</value>
   </data>
   <data name="Ui.Main.SavedAndLaunched" xml:space="preserve">
     <value>Voidstrap saglabāts un palaists Roblox!</value>
@@ -2503,7 +2503,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Lietojumprogrammas fonts</value>
   </data>
   <data name="Ui.Appearance.AppFontDescription" xml:space="preserve">
-    <value>Mainiet visā Voidstrapizmantoto fontu.</value>
+    <value>Mainiet visā Voidstrap izmantoto fontu.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
     <value>Izvēlieties fontu...</value>
@@ -2647,7 +2647,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Skatiet un pārvaldiet failus savā Roblox instalācijā.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Izvēlieties, vai jūsu modifikācijas tiek lietotas atskaņotājam Roblox , Roblox Studiovai abiem.</value>
+    <value>Izvēlieties, vai jūsu modifikācijas tiek lietotas atskaņotājam Roblox, Roblox Studiovai abiem.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Lietot modifikācijas uz</value>
@@ -3034,7 +3034,7 @@ Ko jūs vēlētos darīt?</value>
     <value>GIF saite</value>
   </data>
   <data name="Ui.Mods.AnimatedGifUrlToUseAs" xml:space="preserve">
-    <value>Animēts GIF URL , ko izmantot kā krustpunktu.</value>
+    <value>Animēts GIF URL, ko izmantot kā krustpunktu.</value>
   </data>
   <data name="Ui.Mods.FillAndOutline" xml:space="preserve">
     <value>Aizpildiet un iezīmējiet kontūru.</value>
@@ -3115,7 +3115,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Kategorija</value>
   </data>
   <data name="Ui.FastFlags.ReducesOrScalesGrassMovementIn" xml:space="preserve">
-    <value>Samazina vai mērogo zāles kustību Roblox , lai nodrošinātu veiktspēju vai vizuālo komfortu.</value>
+    <value>Samazina vai mērogo zāles kustību Roblox, lai nodrošinātu veiktspēju vai vizuālo komfortu.</value>
   </data>
   <data name="Ui.FastFlags.GrassMovementFactor" xml:space="preserve">
     <value>Zāles kustības faktors</value>
@@ -3166,7 +3166,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Maks</value>
   </data>
   <data name="Ui.FastFlags.ConfigureTheRenderingApiForRoblox" xml:space="preserve">
-    <value>Konfigurējiet Robloxrenderēšanas api. Nospiediet Alt Enter, pārejot uz pilnekrāna režīmu, ja izmantojat Direct3D. Iestatīšana uz Vulkan var izraisīt dažas kļūdas!.</value>
+    <value>Konfigurējiet Roblox renderēšanas api. Nospiediet Alt Enter, pārejot uz pilnekrāna režīmu, ja izmantojat Direct3D. Iestatīšana uz Vulkan var izraisīt dažas kļūdas!.</value>
   </data>
   <data name="Ui.FastFlags.RenderingMode" xml:space="preserve">
     <value>Renderēšanas režīms</value>
@@ -3181,7 +3181,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Lietot profilu</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>Šīs opcijas apmaina tikai dažus Robloxiebūvētos tekstūras failus, piemēram, daļiņas, tapas, reljefu un ūdeni. Lielākā daļa spēļu izmanto savas tekstūras un efektus, tāpēc jūs, iespējams, nepamanīsit lielu atšķirību.</value>
+    <value>Šīs opcijas apmaina tikai dažus Roblox iebūvētos tekstūras failus, piemēram, daļiņas, tapas, reljefu un ūdeni. Lielākā daļa spēļu izmanto savas tekstūras un efektus, tāpēc jūs, iespējams, nepamanīsit lielu atšķirību.</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>Daļiņas</value>
@@ -3268,7 +3268,7 @@ Ko jūs vēlētos darīt?</value>
     <value>NVIDIA FFlag ir paredzēti tikai pieredzējušiem lietotājiem</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Šie iestatījumi maina NVIDIA draivera profilu, ar kuru Roblox darbojas. Nepareiza vērtība var pazemināt FPS, pievienot ievades aizkavi, izraisīt stostīšanos, vizuālus traucējumus vai avārijas un pat apturēt Roblox palaišanu. Izmaiņas tiek saglabātas jūsu NVIDIA draiverī, tāpēc tās paliek pēc Voidstrapaizvēršanas vai atinstalēšanas.</value>
+    <value>Šie iestatījumi maina NVIDIA draivera profilu, ar kuru Roblox darbojas. Nepareiza vērtība var pazemināt FPS, pievienot ievades aizkavi, izraisīt stostīšanos, vizuālus traucējumus vai avārijas un pat apturēt Roblox palaišanu. Izmaiņas tiek saglabātas jūsu NVIDIA draiverī, tāpēc tās paliek pēc Voidstrap aizvēršanas vai atinstalēšanas.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Lai tos atsauktu, atveriet uzlaboto redaktoru un izmantojiet Reset NIP, kas katram NVIDIA iestatījumam Roblox atgriež draivera noklusējuma iestatījumus. Tikai tad, ja nevarat tos atiestatīt šeit, atjauniniet vai atkārtoti instalējiet savus NVIDIA draiverus, lai atjaunotu noklusējuma iestatījumus.</value>
@@ -3286,7 +3286,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Atspējot RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Aizver RobloxCrashHandler pēc tam, kad Robloxir droši pabeidzis startēšanu</value>
+    <value>Aizver RobloxCrashHandler pēc tam, kad Roblox ir droši pabeidzis startēšanu</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>TASX optimizācija</value>
@@ -3331,7 +3331,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Notīriet Roblox kešatmiņu</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>Dzēš visus failus Robloxkešatmiņas direktorijās, lai atbrīvotu vietu diskā. Pēc tam spēles īslaicīgi tiks ielādētas lēnāk!</value>
+    <value>Dzēš visus failus Roblox kešatmiņas direktorijās, lai atbrīvotu vietu diskā. Pēc tam spēles īslaicīgi tiks ielādētas lēnāk!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Tīrs</value>
@@ -3472,7 +3472,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Nepieciešams XWayland uz Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Nosaukums, spēles nosaukums, spēles ikona un servera informācija attiecas tikai uz Wayland , kad Sober lapā ir ieslēgta opcija Palaist Roblox līdz XWayland .</value>
+    <value>Nosaukums, spēles nosaukums, spēles ikona un servera informācija attiecas tikai uz Wayland, kad Sober lapā ir ieslēgta opcija Palaist Roblox līdz XWayland.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Atstājiet tukšu, lai saglabātu nosaukumu Roblox komplekti</value>
@@ -3496,7 +3496,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Virsraksta joslā parāda servera reģionu un spēlētāju skaitu</value>
   </data>
   <data name="Ui.Bootstrapper.BackdropMaterialToRobloxSWindow" xml:space="preserve">
-    <value>Fona materiāls Robloxloga rāmim. Nepieciešams Windows 11</value>
+    <value>Fona materiāls Roblox loga rāmim. Nepieciešams Windows 11</value>
   </data>
   <data name="Ui.Integrations.Activity" xml:space="preserve">
     <value>Aktivitāte</value>
@@ -3613,7 +3613,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Ierīcē LinuxSnap Tap pārņem tastatūru tikai tad, kad Sober ir fokusēts, un atdod to atpakaļ, kad pārslēdzaties. Sober sākas ar X11, kamēr ir ieslēgts Snap Tap, lai Voidstrap varētu noteikt, kad tas ir fokusēts.</value>
   </data>
   <data name="Ui.Integrations.OnMacOSAllowAccessibilityAccessFor" xml:space="preserve">
-    <value>Ierīcē macOSatļaujiet Voidstrappiekļuvi pieejamībai. Snap Tap seko jūsu tastatūras izkārtojumam, maina pārī savienotos taustiņus tikai tad, kad Roblox ir fokusēts, un atjauno normālu ievadi, kad to izslēdzat vai izslēdzat.</value>
+    <value>Ierīcē macOS atļaujiet Voidstrappiekļuvi pieejamībai. Snap Tap seko jūsu tastatūras izkārtojumam, maina pārī savienotos taustiņus tikai tad, kad Roblox ir fokusēts, un atjauno normālu ievadi, kad to izslēdzat vai izslēdzat.</value>
   </data>
   <data name="Ui.Integrations.StartupAndTray" xml:space="preserve">
     <value>Iedarbināšana un paplāte</value>
@@ -3631,7 +3631,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Palaist startēšanas laikā</value>
   </data>
   <data name="Ui.Integrations.LaunchRobloxWhenYouSignIn" xml:space="preserve">
-    <value>Palaidiet Roblox , kad pierakstāties pakalpojumā Windows.</value>
+    <value>Palaidiet Roblox, kad pierakstāties pakalpojumā Windows.</value>
   </data>
   <data name="Ui.Integrations.SteamLibrary" xml:space="preserve">
     <value>Steam bibliotēka</value>
@@ -3673,7 +3673,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Instalēšanas vieta</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>Pārvietojieties uz vietu, kur ir instalēts Voidstrap . Lietotne tiek automātiski restartēta, kad tā ir pabeigta.</value>
+    <value>Pārvietojieties uz vietu, kur ir instalēts Voidstrap. Lietotne tiek automātiski restartēta, kad tā ir pabeigta.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>Pārlūkot...</value>
@@ -3688,7 +3688,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Palaidiet Roblox bez Voidstrap</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>Pievienojoties spēlei no pārlūkprogrammas, Roblox tiek atvērts tieši, un, palaižot spēli no Voidstrap , tas tiek aizvērts, tiklīdz Roblox tiek palaists. Pārklājumi un visas citas spēles Voidstrap funkcijas pārstāj darboties.</value>
+    <value>Pievienojoties spēlei no pārlūkprogrammas, Roblox tiek atvērts tieši, un, palaižot spēli no Voidstrap, tas tiek aizvērts, tiklīdz Roblox tiek palaists. Pārklājumi un visas citas spēles Voidstrap funkcijas pārstāj darboties.</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identificēt</value>
@@ -3715,7 +3715,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Aparatūras paātrinājums</value>
   </data>
   <data name="Ui.Channel.UsesTheGPUToRenderVoidstrap" xml:space="preserve">
-    <value>Izmanto GPU , lai renderētu Voidstrap. Izslēdziet to, lai nodrošinātu saderību vai samazinātu video atmiņas lietojumu.</value>
+    <value>Izmanto GPU, lai renderētu Voidstrap. Izslēdziet to, lai nodrošinātu saderību vai samazinātu video atmiņas lietojumu.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
     <value>Parāda Voidstraps discord RPC.</value>
@@ -3790,7 +3790,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Agri (izvēlēties)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Vispirms pārbauda paša Robloxversijas serveri, tāpēc jauns atjauninājums tiek paņemts brīdī, kad tas sāk darboties, nevis gaidīt kešatmiņā saglabāto kopiju.</value>
+    <value>Vispirms pārbauda paša Roblox versijas serveri, tāpēc jauns atjauninājums tiek paņemts brīdī, kad tas sāk darboties, nevis gaidīt kešatmiņā saglabāto kopiju.</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>Vēlu (atteikties)</value>
@@ -3976,7 +3976,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Mod ģenerators</value>
   </data>
   <data name="Ui.ModGen.RecolourRobloxSMenuAndTop" xml:space="preserve">
-    <value>Pārkrāsojiet Robloxizvēlni un augšējās joslas ikonas, pēc tam saglabājiet to kā modifikāciju.</value>
+    <value>Pārkrāsojiet Roblox izvēlni un augšējās joslas ikonas, pēc tam saglabājiet to kā modifikāciju.</value>
   </data>
   <data name="Ui.ModGen.Original" xml:space="preserve">
     <value>Oriģināls</value>
@@ -4069,7 +4069,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Ģenerēt mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Tie ir Robloxspēles iestatījumos</value>
+    <value>Tie ir Roblox spēles iestatījumos</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Atiestatīt uz noklusējuma iestatījumiem</value>
@@ -4645,7 +4645,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Automātiski pilnekrāna režīmā</value>
   </data>
   <data name="Ui.Misc.PutsRobloxIntoFullscreenWhenIt" xml:space="preserve">
-    <value>Atverot Roblox , tiek iestatīts pilnekrāna režīms.</value>
+    <value>Atverot Roblox, tiek iestatīts pilnekrāna režīms.</value>
   </data>
   <data name="Ui.Misc.Sharpness" xml:space="preserve">
     <value>Asums</value>
@@ -4711,7 +4711,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Vīna sakne</value>
   </data>
   <data name="Ui.Misc.PathToTheWineBuildVinegar" xml:space="preserve">
-    <value>Jāizmanto ceļš uz Wine būvējumu Vinegar . Atstājiet tukšu komplektā iekļautajam.</value>
+    <value>Jāizmanto ceļš uz Wine būvējumu Vinegar. Atstājiet tukšu komplektā iekļautajam.</value>
   </data>
   <data name="Ui.Misc.Bundled" xml:space="preserve">
     <value>Komplektā</value>
@@ -4741,7 +4741,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Pievienojiet šo spēli savai bibliotēkai</value>
   </data>
   <data name="Ui.Pages.YourLibraryIsEmptyPlayA" xml:space="preserve">
-    <value>Jūsu bibliotēka ir tukša. Spēlējiet spēli, izmantojot Voidstrap , vai pievienojiet to, izmantojot PlaceId no sānjoslas.</value>
+    <value>Jūsu bibliotēka ir tukša. Spēlējiet spēli, izmantojot Voidstrap, vai pievienojiet to, izmantojot PlaceId no sānjoslas.</value>
   </data>
   <data name="Ui.Pages.Events" xml:space="preserve">
     <value>Pasākumi</value>
@@ -5170,7 +5170,7 @@ Ko jūs vēlētos darīt?</value>
     <value>Mod ģenerators</value>
   </data>
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
-    <value>Mod ģenerators Voidstrap , ko izveidoja Meddsam un SquireDot.</value>
+    <value>Mod ģenerators Voidstrap, ko izveidoja Meddsam un SquireDot.</value>
   </data>
   <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
     <value>Vai neredzat pārklājumus?</value>
@@ -5667,7 +5667,7 @@ Vai mēģināt noņemt vēlreiz?</value>
     <value>Šai spēlei vēl nav emblēmu.</value>
   </data>
   <data name="Library.Badges.SignedOut" xml:space="preserve">
-    <value>Pierakstieties Roblox , lai redzētu, kuras emblēmas esat nopelnījis.</value>
+    <value>Pierakstieties Roblox, lai redzētu, kuras emblēmas esat nopelnījis.</value>
   </data>
   <data name="Library.Badges.Failed" xml:space="preserve">
     <value>Emblēmas pašlaik nevarēja ielādēt. Vēlāk mēģiniet vēlreiz.</value>
@@ -5682,7 +5682,7 @@ Vai mēģināt noņemt vēlreiz?</value>
     <value>Notiek privāto serveru ielāde</value>
   </data>
   <data name="Library.Servers.PrivateSignedOut" xml:space="preserve">
-    <value>Pierakstieties Roblox , lai skatītu savus privātos serverus.</value>
+    <value>Pierakstieties Roblox, lai skatītu savus privātos serverus.</value>
   </data>
   <data name="Library.Servers.PrivateUnavailable" xml:space="preserve">
     <value>Pašlaik nevarēja ielādēt privātos serverus.</value>
@@ -5784,7 +5784,7 @@ Vai mēģināt noņemt vēlreiz?</value>
     <value>Gaida, līdz beigsies modifikācija, kas jau tiek ģenerēta</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Lai redzētu Roblox sākuma ekrānu, sākumlapas fonam ir nepieciešama ekrāna ierakstīšanas piekļuve ierīcē macOS . Atļaujiet Voidstrap sadaļā Sistēmas iestatījumi, Privātums un drošība, Ekrāna ierakstīšana, pēc tam restartējiet Voidstrap . Tas nolasa tikai Roblox logu un nekad neko neieraksta un nesaglabā.</value>
+    <value>Lai redzētu Roblox sākuma ekrānu, sākumlapas fonam ir nepieciešama ekrāna ierakstīšanas piekļuve ierīcē macOS. Atļaujiet Voidstrap sadaļā Sistēmas iestatījumi, Privātums un drošība, Ekrāna ierakstīšana, pēc tam restartējiet Voidstrap. Tas nolasa tikai Roblox logu un nekad neko neieraksta un nesaglabā.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Mod lapas</value>
@@ -6276,7 +6276,7 @@ Kļūda: {0}</value>
     <value>Gatavs ierakstīšanai</value>
   </data>
   <data name="Ui.Clipper.StatusReadyRecordSub" xml:space="preserve">
-    <value>Noklikšķiniet uz Sākt ierakstīšanu vai nospiediet {0} , lai ierakstītu.</value>
+    <value>Noklikšķiniet uz Sākt ierakstīšanu vai nospiediet {0}, lai ierakstītu.</value>
   </data>
   <data name="Ui.Clipper.StatusClipReady" xml:space="preserve">
     <value>Klipu buferis gatavs</value>
@@ -6537,7 +6537,7 @@ Kļūda: {0}</value>
     <value>RiShade V2 ir klāt</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade tagad izmanto oficiālo ReShade kā pārklājumu virs Roblox. Jūsu ēnotāji un sākotnējie iestatījumi attiecas uz katru kadru, un Robloxklientā nekas netiek ievadīts.</value>
+    <value>RiShade tagad izmanto oficiālo ReShade kā pārklājumu virs Roblox. Jūsu ēnotāji un sākotnējie iestatījumi attiecas uz katru kadru, un Roblox klientā nekas netiek ievadīts.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
     <value>Ieslēdziet to sadaļā Paplašinājumi, pēc tam spēlē nospiediet Sākums, lai atvērtu ReShade izvēlni. Sākotnējie iestatījumi, kuriem nepieciešams dziļums, tiek aprēķināti jūsu datorā, un ekrānuzņēmumi izskatās labāk nekā jebkad agrāk.</value>
@@ -6567,7 +6567,7 @@ Kļūda: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rozmarīns</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfigurējiet, kā Rosemary palaiž Roblox un Roblox Studio macOS versijas uz Linux.</value>
@@ -6576,7 +6576,7 @@ Kļūda: {0}</value>
     <value>Rosemary {0} ir instalēts</value>
   </data>
   <data name="Menu.Rosemary.NotInstalled" xml:space="preserve">
-    <value>Vēl nav instalēts, Voidstrap instalē Rosemary , kad palaižat</value>
+    <value>Vēl nav instalēts, Voidstrap instalē Rosemary, kad palaižat</value>
   </data>
   <data name="Menu.Rosemary.RobloxInstalled" xml:space="preserve">
     <value>macOS Roblox {0} ir gatavs</value>
@@ -6657,7 +6657,7 @@ Kļūda: {0}</value>
     <value>Izmantojiet OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>Slēpj Vulkan no Rosemary , tāpēc Roblox izmanto savu OpenGL renderētāju. Izmēģiniet šo, ja spēle neko nerāda.</value>
+    <value>Slēpj Vulkan no Rosemary, tāpēc Roblox izmanto savu OpenGL renderētāju. Izmēģiniet šo, ja spēle neko nerāda.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>Rosemary ir jauns un joprojām ir eksperimentāls.</value>
@@ -6672,13 +6672,13 @@ Kļūda: {0}</value>
     <value>Brīdinājumi par iecienītāko spēļu atjauninājumiem</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Description" xml:space="preserve">
-    <value>Nosūta paziņojumu, kad spēle, kuru iecienījāt Roblox , saņem atjauninājumu.</value>
+    <value>Nosūta paziņojumu, kad spēle, kuru iecienījāt Roblox, saņem atjauninājumu.</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Title" xml:space="preserve">
     <value>{0} tika atjaunināts</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Text" xml:space="preserve">
-    <value>Spēlei, kuru iecienījāt Roblox , ir jauns atjauninājums.</value>
+    <value>Spēlei, kuru iecienījāt Roblox, ir jauns atjauninājums.</value>
   </data>
   <data name="Ui.Integrations.FriendsAndFavorites.Title" xml:space="preserve">
     <value>Draugi un mīļākie</value>
@@ -6704,7 +6704,7 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Notiek jūsu privāto serveru ielāde</value>
   </data>
   <data name="PrivateServers.SignIn" xml:space="preserve">
-    <value>Pierakstieties Roblox pakalpojumā Voidstrap , lai skatītu savus privātos serverus.</value>
+    <value>Pierakstieties Roblox pakalpojumā Voidstrap, lai skatītu savus privātos serverus.</value>
   </data>
   <data name="PrivateServers.Failed" xml:space="preserve">
     <value>Roblox nenosūtīja jūsu privātos serverus. Pēc brīža mēģiniet vēlreiz.</value>
@@ -6755,7 +6755,7 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Izvades ierīce</value>
   </data>
   <data name="Ui.Sound.OutputDevice.Description" xml:space="preserve">
-    <value>Nosūtiet Roblox audio uz citu skaļruni vai austiņām nekā pārējā datora. Restartējiet Roblox , ja tā turpina izmantot veco ierīci.</value>
+    <value>Nosūtiet Roblox audio uz citu skaļruni vai austiņām nekā pārējā datora. Restartējiet Roblox, ja tā turpina izmantot veco ierīci.</value>
   </data>
   <data name="Ui.Sound.SystemDefault" xml:space="preserve">
     <value>Sistēmas noklusējums</value>
@@ -6770,7 +6770,7 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Ekvalaizers</value>
   </data>
   <data name="Ui.Sound.Equalizer.Description" xml:space="preserve">
-    <value>Veidojiet, kā Roblox skan, izmantojot PipeWire filtru. Tiek ietekmēts tikai Roblox .</value>
+    <value>Veidojiet, kā Roblox skan, izmantojot PipeWire filtru. Tiek ietekmēts tikai Roblox.</value>
   </data>
   <data name="Ui.Sound.Equalizer.Off" xml:space="preserve">
     <value>Izslēgts</value>
@@ -6887,16 +6887,16 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Instalēšana</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InstalledRestart" xml:space="preserve">
-    <value>Uzstādīts. Restartējiet Roblox Studio , lai to ielādētu.</value>
+    <value>Uzstādīts. Restartējiet Roblox Studio, lai to ielādētu.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemovedRestart" xml:space="preserve">
-    <value>Noņemts. Restartējiet Roblox Studio , lai to izlādētu.</value>
+    <value>Noņemts. Restartējiet Roblox Studio, lai to izlādētu.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemoveConfirm" xml:space="preserve">
     <value>Vai noņemt {0} no Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Vispirms pierakstieties Roblox . Spraudņi tiek lejupielādēti, izmantojot jūsu Roblox kontu.</value>
+    <value>Vispirms pierakstieties Roblox. Spraudņi tiek lejupielādēti, izmantojot jūsu Roblox kontu.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Šis spraudnis ir apmaksāts. Vispirms iegādājieties to Creator Store.</value>
@@ -7163,7 +7163,7 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Atsauksmes pašlaik nevarēja ielādēt.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.SignIn" xml:space="preserve">
-    <value>Pierakstieties Roblox pakalpojumā Voidstrap , lai atzīmētu spraudņus ar Patīk, pārskatītu un publicētu tos.</value>
+    <value>Pierakstieties Roblox pakalpojumā Voidstrap, lai atzīmētu spraudņus ar Patīk, pārskatītu un publicētu tos.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.ReviewPosted" xml:space="preserve">
     <value>Jūsu atsauksme tika publicēta.</value>
@@ -7349,13 +7349,13 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>{0}atvēršana</value>
   </data>
   <data name="Ui.Mcp.Activity.Launching" xml:space="preserve">
-    <value>Robloxpalaišana</value>
+    <value>Roblox palaišana</value>
   </data>
   <data name="Ui.Mcp.Activity.Undoing" xml:space="preserve">
     <value>Tiek atsaukta pēdējā izmaiņa</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Voidstrappašreizējais stāvoklis</value>
+    <value>Voidstrap pašreizējais stāvoklis</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>iestatījumus</value>
@@ -7512,7 +7512,7 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
     <value>Izveidojiet Voidstrap mod</value>
   </data>
   <data name="Ui.VoidstrapMods.CreateSubtitle" xml:space="preserve">
-    <value>Izvēlieties veidni, ievadiet nosaukumu un nekavējoties sāciet pielāgot Voidstrap .</value>
+    <value>Izvēlieties veidni, ievadiet nosaukumu un nekavējoties sāciet pielāgot Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateLabel" xml:space="preserve">
     <value>Startera veidne</value>
@@ -7708,7 +7708,7 @@ Voidstrap pirms instalēšanas pārbauda katru failu atbilstību bibliotēkā un
     <value>Jūs gatavojaties izrakstīties no Voidstrap (@{0}). Vai tiešām vēlaties turpināt?</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInHint" xml:space="preserve">
-    <value>Pierakstieties ar GitHub , lai publicētu savus modifikācijas. Moduļu instalēšanai nav nepieciešams konts.</value>
+    <value>Pierakstieties ar GitHub, lai publicētu savus modifikācijas. Moduļu instalēšanai nav nepieciešams konts.</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishingNotSetUp" xml:space="preserve">
     <value>Šajā būvniecībā publicēšana vēl nav iestatīta. Jūs joprojām varat instalēt modifikācijas no bibliotēkas.</value>
@@ -7717,7 +7717,7 @@ Voidstrap pirms instalēšanas pārbauda katru failu atbilstību bibliotēkā un
     <value>Pierakstieties ar GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Atveriet GitHub, ievadiet šo kodu un apstipriniet Voidstrap. Voidstrappieprasa tikai piekļuvi jūsu publiskajām krātuvēm, lai tas varētu atvērt jūsu vietā izvilkšanas pieprasījumus.</value>
+    <value>Atveriet GitHub, ievadiet šo kodu un apstipriniet Voidstrap. Voidstrap pieprasa tikai piekļuvi jūsu publiskajām krātuvēm, lai tas varētu atvērt jūsu vietā izvilkšanas pieprasījumus.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Kopēt kodu</value>
@@ -7822,7 +7822,7 @@ Voidstrap pirms instalēšanas pārbauda katru failu atbilstību bibliotēkā un
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>{0} {1} by @{2} nav pārbaudīts.
 
-NEinstalējiet to, ja neuzticaties @{2} . Šo modi aplūkoja tikai automātiskās pārbaudes, neviens personīgi nav apstiprinājis, ka tas ir drošs.
+NEinstalējiet to, ja neuzticaties @{2}. Šo modi aplūkoja tikai automātiskās pārbaudes, neviens personīgi nav apstiprinājis, ka tas ir drošs.
 
 {3}
 
@@ -7844,7 +7844,7 @@ Vai tomēr instalēt?</value>
     <value>Atinstalēt</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Šī moda prasa izmantot jūsu Roblox kontu. Voidstrap nosūta savus pieprasījumus Roblox , tāpēc mod nekad neredz jūsu pieteikšanās sīkfailu un nevar to nekur nosūtīt. Tas var tikai lasīt informāciju, nevis pirkt, tirgot vai mainīt iestatījumus. Atļaujiet to tikai tad, ja uzticaties mod.</value>
+    <value>Šī moda prasa izmantot jūsu Roblox kontu. Voidstrap nosūta savus pieprasījumus Roblox, tāpēc mod nekad neredz jūsu pieteikšanās sīkfailu un nevar to nekur nosūtīt. Tas var tikai lasīt informāciju, nevis pirkt, tirgot vai mainīt iestatījumus. Atļaujiet to tikai tad, ja uzticaties mod.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Izmanto jūsu Roblox kontu (tikai lasāms, nekad neredz jūsu pieteikumvārdu)</value>
@@ -7857,7 +7857,7 @@ Vai tomēr instalēt?</value>
 
 {0}
 
-Modifikāciju pārklāšanās var likt Roblox izskatīties vai izturēties dīvaini, taču tas nevar izraisīt Voidstrapavāriju. Izslēdziet vienu no tiem, ja šķiet, ka kaut kas nav kārtībā.</value>
+Modifikāciju pārklāšanās var likt Roblox izskatīties vai izturēties dīvaini, taču tas nevar izraisīt Voidstrap avāriju. Izslēdziet vienu no tiem, ja šķiet, ka kaut kas nav kārtībā.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>Mod iestatījumi</value>
@@ -7967,7 +7967,7 @@ Modifikāciju pārklāšanās var likt Roblox izskatīties vai izturēties dīva
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Šim modelim ir nepieciešama papildu jauda. Tas var palaist savu kodu Voidstrap, saglabāt failus savā mapē vai atvērt tīmekļa logus.
 
- Voidstrapbloķē programmas, citas mapes un jūsu Roblox pieteikšanos, taču neviena aizsardzība nav perfekta. Turpiniet tikai tad, ja pilnībā uzticaties šī modifikācijas autoram. Jums tiks jautāts vēlreiz, kad modifikācija mainīsies.
+ Voidstrap bloķē programmas, citas mapes un jūsu Roblox pieteikšanos, taču neviena aizsardzība nav perfekta. Turpiniet tikai tad, ja pilnībā uzticaties šī modifikācijas autoram. Jums tiks jautāts vēlreiz, kad modifikācija mainīsies.
 
 Vai atļaut?</value>
   </data>
@@ -8087,7 +8087,7 @@ Vai atļaut?</value>
     <value>Nekas nav ierakstīts</value>
   </data>
   <data name="Library.Minutes" xml:space="preserve">
-    <value>{0} min</value>
+    <value>{0} min</value>
   </data>
   <data name="Library.Hours" xml:space="preserve">
     <value>{0} h</value>
@@ -8459,7 +8459,7 @@ Vai atļaut?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox studija</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importēt iestatījumus</value>
@@ -10222,10 +10222,10 @@ Iespējot RiShade?</value>
     <value>2N</value>
   </data>
   <data name="Stats.Range.Month" xml:space="preserve">
-    <value>1M</value>
+    <value>1 miljons</value>
   </data>
   <data name="Stats.Range.ThreeMonths" xml:space="preserve">
-    <value>3M</value>
+    <value>3 miljoni</value>
   </data>
   <data name="Stats.Patterns" xml:space="preserve">
     <value>Spēles paradumi</value>
@@ -10796,5 +10796,185 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Tikai divi draugi piedzīvo izcilu komandas darbu.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Konta darbības</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Noņemt no Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Tas izdzēš saglabāto pieteikšanos no Voidstrap. Jūsu Roblox konts nav mainīts.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Darījumi</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Skatiet katru Robux pirkumu, pārdošanu un izmaksu šajā kontā.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Darījumi</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux darbība šim kontam</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Atvērt vietnē Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Darījuma veids</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datumu diapazons</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Kopējās summas seko datumu diapazonam, saraksts seko veidam.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Pirkumi</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Pārdošana</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux pirkumi</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grupas izmaksas</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium izmaksas</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux pārskaitījumi</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Tirgojas</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Izstrādātāju apmaiņa</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Filiāles pārdošana</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komisijas</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Reklāmas izdevumi</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Atmaksas</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Šodien</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Pēdējās 7 dienas</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Pēdējās 30 dienas</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Pagājušais gads</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Ienākošais Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Izejošais Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Gaida Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux no pārdošanas, ko Roblox joprojām apstrādā.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Šajā diapazonā nav darbību.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitāte</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Šajā kontā šāda veida darījumi nav veikti.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Rāda {0} darījumus</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Visi {0} darījumi</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Tiek rādīti jaunākie {0} darījumi. Izvēlieties veidu, lai sašaurinātu sarakstu.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Gaida</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Rādīt vairāk</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Šim kontam nav saglabāta pieteikšanās. Pievienojiet to vēlreiz konta pārvaldniekā.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox nepieņēma šo saglabāto pieteikšanos. Pierakstieties vēlreiz konta pārvaldniekā.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox šobrīd ierobežo pieprasījumus. Mēģiniet vēlreiz pēc minūtes.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Darījumus nevarēja ielādēt. Pēc brīža mēģiniet vēlreiz.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium stipendijas</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Preču pārdošana</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux pirkumi</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium stipendijas</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium izmaksas</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupas prēmiju izmaksas</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grupas izmaksas</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Tirdzniecības ieņēmumi</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Filiāles pārdošana</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Ieņēmumi no reklāmām</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Pirkumi</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Tirdzniecības izmaksas</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Reklāmas izdevumi</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Izstrādātāju apmaiņa</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Grupas reklāmu ieņēmumi</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Iesaistīšanās izmaksas</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Grupas iesaistes izmaksas</value>
   </data>
 </root>

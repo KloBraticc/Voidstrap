@@ -135,20 +135,20 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>Voidstrap نىڭ Robloxنى چۈشۈرۈش ۋە قاچىلاشقا يېتەرلىك دىسكا بوشلۇقى يوق. بەزى دىسكا بوشلۇقىنى بوشىتىپ قايتا سىناڭ.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>Voidstrap ئۆزگەرتىشنى قوللىنىش ...</value>
+    <value>Voidstrap ئۆزگەرتىشنى قوللىنىش...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
-    <value>{product}نى تەڭشەش ...</value>
+    <value>{product}نى تەڭشەش...</value>
   </data>
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
-    <value>Robloxغا ئۇلاش ...</value>
+    <value>Robloxغا ئۇلاش...</value>
   </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
-    <value>{product}نى باشلاش ...</value>
+    <value>{product}نى باشلاش...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
-    <value>باشقا ئەھۋاللارنى ساقلاش ...</value>
+    <value>باشقا ئەھۋاللارنى ساقلاش...</value>
   </data>
   <data name="Menu.About.Licenses.Apache" xml:space="preserve">
     <value>Apache ئىجازەتنامىسى 2.0</value>
@@ -355,7 +355,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>ساقلاش</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>قالايمىقانچىلىقنىڭ مەۋجۇتلۇقى</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ياردەم</value>
@@ -566,7 +566,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>Voidstrap مۇستەسنا</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>ئىختىيارىي</value>
   </data>
   <data name="Enums.BootstrapperIcon.IconEarly2015" xml:space="preserve">
     <value>2015-يىلىنىڭ بېشىدا</value>
@@ -590,7 +590,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>مىراس (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -726,7 +726,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>ئالاھىدە رەھمەت</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap Fork.</value>
+    <value>Corestrap فوركى.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord مۇلازىمېتىرى</value>
@@ -772,7 +772,7 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>باشقا ھەرخىل خاسلاشتۇرغىلى بولىدىغان تاللاشلارنى سەپلەڭ.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>چوقۇم 16px دىن 128px غىچە چوڭلۇقتىكى .ico ھۆججىتى بولۇشى كېرەك. سىنبەلگىنى «Custom» قىلىپ تەڭشەڭ.</value>
+    <value>چوقۇم 16px دىن 128px غىچە چوڭلۇقتىكى.ico ھۆججىتى بولۇشى كېرەك. سىنبەلگىنى «Custom» قىلىپ تەڭشەڭ.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>ئىختىيارى سىنبەلگە</value>
@@ -1263,7 +1263,7 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
     <value>تور خاتالىقى سەۋەبىدىن سانلىق مەلۇماتلارنى يۈكلىيەلمىدى.</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
-    <value>يۈكلەۋاتىدۇ ، ساقلاپ تۇرۇڭ ...</value>
+    <value>يۈكلەۋاتىدۇ ، ساقلاپ تۇرۇڭ...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap قوللىغۇچىلىرى</value>
@@ -1464,7 +1464,7 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
     <value>ئەڭ يېڭى يېڭىلانمىلار ۋە ئېلانلار</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>سەبىر</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ئىجرا ۋاقتىنى سەپلەڭ Voidstrap بىلەن Roblox قويۇپ بېرىدۇ. Sober قويغۇچنى باشقۇرىدۇ ، Vinegar ستۇدىيەنى باشقۇرىدۇ. Voidstrap پەقەت سىز ئوچۇق-ئاشكارە قاپلىغان تاللاشلارنىلا ئۆزگەرتىدۇ.</value>
@@ -1651,7 +1651,7 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
 بۇ چەكلىمىلەرنى قوبۇل قىلىش ۋە داۋاملاشتۇرۇش ئۈچۈن تۆۋەندە كۆرسىتىلگەن ئېنىق جۈملىنى كىرگۈزۈڭ.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1693,10 +1693,10 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
     <value>ئەسلىگە كەلتۈرۈش</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Windows تور ماسلاشتۇرغۇچلىرىنى ئوقۇش ...</value>
+    <value>Windows تور ماسلاشتۇرغۇچلىرىنى ئوقۇش...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
-    <value>باشقۇرغۇچىنىڭ تەستىقىنى ساقلاش ۋە MTUنى قوللىنىش ...</value>
+    <value>باشقۇرغۇچىنىڭ تەستىقىنى ساقلاش ۋە MTUنى قوللىنىش...</value>
   </data>
   <data name="Mtu.AdapterUnavailable" xml:space="preserve">
     <value>تاللانغان ماسلاشتۇرغۇچنى ئىشلەتكىلى بولمايدۇ. ماسلاشتۇرغۇچنى يېڭىلاپ تاللاڭ.</value>
@@ -1958,7 +1958,7 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="FlagSearch.Label7" xml:space="preserve"><value>نەق مەيدان ئىزدەش</value></data>
   <data name="FlagSearch.Label8" xml:space="preserve"><value>نەق مەيدان بايراق ئىزدەش</value></data>
   <data name="FlagSearch.Label9" xml:space="preserve"><value>تولۇق ئىسىم ياكى ئاچقۇچلۇق سۆزلەرنى ئىزدەڭ. ئېنىق مۇسابىقە ئالدى بىلەن كۆرۈنىدۇ. ئېكىسپورت بارلىق ماس كېلىدىغان قىممەتلەرنى ئۆز ئىچىگە ئالىدۇ.</value></data>
-  <data name="FlagSearch.Label10" xml:space="preserve"><value>بايراق ئىسمى ياكى ئاچقۇچلۇق سۆزنى كىرگۈزۈڭ ...</value></data>
+  <data name="FlagSearch.Label10" xml:space="preserve"><value>بايراق ئىسمى ياكى ئاچقۇچلۇق سۆزنى كىرگۈزۈڭ...</value></data>
   <data name="FlagSearch.Label11" xml:space="preserve"><value>چىقىرىش نەتىجىسى</value></data>
   <data name="FlagSearch.Label12" xml:space="preserve"><value>بارلىق قىممەتلەر</value></data>
   <data name="FlagSearch.Label13" xml:space="preserve"><value>ھەقىقىي قىممەت</value></data>
@@ -2142,7 +2142,7 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>ئۇنىڭ ئورۇنلىرىنى ئاپتوماتىك يۈكلەش ئۈچۈن ئويۇن كىملىكىنى كىرگۈزۈڭ.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>بۇ بەتكۈچنى قايتا سىناڭ.</value></data>
   <data name="Shortcuts.SubplaceInvalidId" xml:space="preserve"><value>ئىناۋەتلىك رەقەملىك ئويۇن كىملىكىنى كىرگۈزۈڭ.</value></data>
-  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>ئورۇنلارنى يۈكلەۋاتىدۇ ...</value></data>
+  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>ئورۇنلارنى يۈكلەۋاتىدۇ...</value></data>
   <data name="Shortcuts.SubplaceEmpty" xml:space="preserve"><value>بۇ تەجرىبىنىڭ تىزىملىكتىكى ئورۇنلىرى يوق.</value></data>
   <data name="Shortcuts.SubplaceChoose" xml:space="preserve"><value>تۆۋەندىكى ئورۇننى تاللاڭ.</value></data>
   <data name="Shortcuts.SubplaceTimeout" xml:space="preserve"><value>تەلەپ ۋاقتى توشتى. بۇ بەتكۈچنى قايتا سىناڭ.</value></data>
@@ -2260,7 +2260,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>تەڭشەك ئۆزگەرتىلدى</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>خىزمەتتىن ھەيدەش</value>
+    <value>تاقاش</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>بۇ ئۆزگەرتىشنى قوللىنىش ئۈچۈن Voidstrap نى قايتا قوزغىتىڭ.</value>
@@ -2395,7 +2395,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>رازمېرىنى سۆرەپ ، قايتا چېكىش ئۈچۈن قوش چېكىڭ</value>
   </data>
   <data name="Ui.Main.SearchPlaceholder" xml:space="preserve">
-    <value>ئىزدەش ...</value>
+    <value>ئىزدەش...</value>
   </data>
   <data name="Ui.Main.ZoomOut" xml:space="preserve">
     <value>چوڭايتىڭ</value>
@@ -2506,7 +2506,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>Voidstrapنىڭ ھەممىسىدە ئىشلىتىلگەن خەت نۇسخىسىنى ئۆزگەرتىڭ.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
-    <value>خەت نۇسخىسىنى تاللاڭ ...</value>
+    <value>خەت نۇسخىسىنى تاللاڭ...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
     <value>Discord ھالەت تىلى</value>
@@ -2734,7 +2734,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>ئۆلۈم ئاۋازىنى ئۆزىڭىزنىڭ ئاۋازى بىلەن ئالماشتۇرىدۇ.</value>
   </data>
   <data name="Ui.Mods.ChooseSound" xml:space="preserve">
-    <value>ئاۋازنى تاللاڭ ...</value>
+    <value>ئاۋازنى تاللاڭ...</value>
   </data>
   <data name="Ui.Mods.RemoveCustomDeathSound" xml:space="preserve">
     <value>ئىختىيارى ئۆلۈم ئاۋازىنى ئۆچۈرۈڭ</value>
@@ -2875,7 +2875,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>تىزىملىكنى يېڭىلاڭ</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
-    <value>ئىزدەش ھالىتى ...</value>
+    <value>ئىزدەش ھالىتى...</value>
   </data>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Mod نى قوشۇڭ</value>
@@ -3676,7 +3676,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>Voidstrap قاچىلانغان ئورۇنغا يۆتكەڭ. بۇ دېتال تاماملانغاندىن كېيىن ئاپتوماتىك قايتا قوزغىلىدۇ.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
-    <value>كۆرۈش ...</value>
+    <value>كۆرۈش...</value>
   </data>
   <data name="Ui.Channel.IncludePreReleaseVersions" xml:space="preserve">
     <value>ئالدىن تارقىتىلغان نەشرىنى ئۆز ئىچىگە ئالىدۇ</value>
@@ -4351,7 +4351,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>Close (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>كۆرسەتمە: باشلاڭ! Yt ,! W ,! Rbx ياكى! Dev ئۇ تور بەتنى دەرھال ئىزدەش</value>
+    <value>كۆرسەتمە: باشلاڭ! Yt,! W,! Rbx ياكى! Dev ئۇ تور بەتنى دەرھال ئىزدەش</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>توركۆرگۈنى قوزغىتىش</value>
@@ -4471,10 +4471,10 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>ھازىرچە ھېچقانداق باھا يوق</value>
   </data>
   <data name="Ui.Session.WriteReview" xml:space="preserve">
-    <value>ئوبزور يېزىڭ ...</value>
+    <value>ئوبزور يېزىڭ...</value>
   </data>
   <data name="Ui.Session.SigningIn" xml:space="preserve">
-    <value>تىزىملىتىپ كىرىش ...</value>
+    <value>تىزىملىتىپ كىرىش...</value>
   </data>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>سەن</value>
@@ -5026,7 +5026,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>باشلاش ئۈچۈن NVIDIA تەڭشىكى قوشۇڭ.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>چىقىرىش .NIP</value>
+    <value>چىقىرىش.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>بايراقنى كۆچۈرۈڭ</value>
@@ -5077,7 +5077,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>ھەممىنى تازىلاش</value>
   </data>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
-    <value>ئويۇن ئىسمى ، ئىجادچىسى ياكى ئورۇن كىملىكى بويىچە ئىزدەڭ ...</value>
+    <value>ئويۇن ئىسمى ، ئىجادچىسى ياكى ئورۇن كىملىكى بويىچە ئىزدەڭ...</value>
   </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>قاچىلاندى</value>
@@ -5212,7 +5212,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>رەڭ تېمپېراتۇرىسى</value>
   </data>
   <data name="Ui.Misc2.SearchLibraryByTitleArtistOr" xml:space="preserve">
-    <value>ماۋزۇ ، سەنئەتكار ياكى تىپى بويىچە كۈتۈپخانىنى ئىزدەڭ ...</value>
+    <value>ماۋزۇ ، سەنئەتكار ياكى تىپى بويىچە كۈتۈپخانىنى ئىزدەڭ...</value>
   </data>
   <data name="Ui.Misc2.RemoveTrack" xml:space="preserve">
     <value>ئىزنى ئۆچۈرۈڭ</value>
@@ -5335,7 +5335,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>كۆرسەتمە: بۇ سۈزۈكلۈكنى ساقلاش بىلەن بىللە رەسىمنى رەڭلەندۈرىدۇ.</value>
   </data>
   <data name="Ui.Misc2.Loading" xml:space="preserve">
-    <value>Loading ...</value>
+    <value>Loading...</value>
   </data>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>ئاكتىپ</value>
@@ -5437,7 +5437,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>تور كۆرگۈڭىزدە ئېلان جەدۋىلىنى ئېچىڭ</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>ئەڭ يېڭى Roblox ئېلانلىرىنى يۈكلەۋاتىدۇ ...</value>
+    <value>ئەڭ يېڭى Roblox ئېلانلىرىنى يۈكلەۋاتىدۇ...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>مۇلازىمېتىرنى چۈشۈرۈڭ</value>
@@ -5467,7 +5467,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>ھازىر بار بولغان بارلىق ئورۇنلاشتۇرۇش يوللىرىنى كۆرۈڭ ۋە تاللاڭ.</value>
   </data>
   <data name="Ui.Misc2.LoadingChannels" xml:space="preserve">
-    <value>قاناللارنى يۈكلەۋاتىدۇ ...</value>
+    <value>قاناللارنى يۈكلەۋاتىدۇ...</value>
   </data>
   <data name="Ui.Misc2.ChannelName" xml:space="preserve">
     <value>قانال نامى</value>
@@ -5500,7 +5500,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>تارقىتىلدى</value>
   </data>
   <data name="Ui.Misc2.SearchReleases" xml:space="preserve">
-    <value>ئىزدەش ئېلانلىرى ...</value>
+    <value>ئىزدەش ئېلانلىرى...</value>
   </data>
   <data name="Ui.Misc2.PreRelease" xml:space="preserve">
     <value>قويۇپ بېرىش</value>
@@ -5787,7 +5787,7 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
     <value>باش بەت تەگلىكى Roblox نىڭ باش ئېكرانىنى كۆرۈش ئۈچۈن macOS دىكى ئېكران خاتىرىلەش ھوقۇقىغا موھتاج. سىستېما تەڭشىكى ، مەخپىيەتلىك ۋە بىخەتەرلىك ، ئېكران خاتىرىسىدە Voidstrap غا يول قويۇڭ ، ئاندىن Voidstrap نى قايتا قوزغىتىڭ. ئۇ پەقەت Roblox كۆزنىكىنى ئوقۇيدۇ ، ھېچنىمىنى خاتىرىلىمەيدۇ ياكى ساقلىمايدۇ.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
-    <value>مودېل بەتلەر</value>
+    <value>مود بەتلەر</value>
   </data>
   <data name="Ui.Main.PalettePages" xml:space="preserve">
     <value>بەتلەر</value>
@@ -6237,7 +6237,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>Ctrl ، Alt ، Shift نى ئۆز ئىچىگە ئالىدۇ ياكى F1 دىن F12 غىچە ئىقتىدار كۇنۇپكىسىنى ئىشلىتىڭ.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
-    <value>كۇنۇپكىلارنى بېسىڭ ...</value>
+    <value>كۇنۇپكىلارنى بېسىڭ...</value>
   </data>
   <data name="Ui.Clipper.Reset" xml:space="preserve">
     <value>ئەسلىگە قايتۇرۇش</value>
@@ -6252,7 +6252,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>Clip نى ساقلاش</value>
   </data>
   <data name="Ui.Clipper.Saving" xml:space="preserve">
-    <value>تېجەش ...</value>
+    <value>تېجەش...</value>
   </data>
   <data name="Ui.Clipper.SaveFailed" xml:space="preserve">
     <value>قىستۇرمىنى ساقلىيالمىدى.</value>
@@ -6267,7 +6267,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ۋىكليۇچاتېلنى ئېچىڭ ياكى خاتىرىلەشنى باشلاش نى چېكىڭ.</value>
   </data>
   <data name="Ui.Clipper.StatusPreparingEncoder" xml:space="preserve">
-    <value>قاتتىق دېتال سىن كودلىغۇچ تەييارلاش ...</value>
+    <value>قاتتىق دېتال سىن كودلىغۇچ تەييارلاش...</value>
   </data>
   <data name="Ui.Clipper.StatusRecording" xml:space="preserve">
     <value>خاتىرىلەش</value>
@@ -6282,10 +6282,10 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>پارچە ۋاقىتلىق ساقلىغۇچى تەييار</value>
   </data>
   <data name="Ui.Clipper.StatusStarting" xml:space="preserve">
-    <value>تۇتۇشنى باشلاش ...</value>
+    <value>تۇتۇشنى باشلاش...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>GPU تۇتۇش تۇرۇبىسىنى قوزغىتىش ...</value>
+    <value>GPU تۇتۇش تۇرۇبىسىنى قوزغىتىش...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>ساقلانغان قىستۇرمىلار</value>
@@ -7016,7 +7016,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ئالماشتۇرۇش ۋە ئويناش</value>
   </data>
   <data name="Accounts.Switch" xml:space="preserve">
-    <value>Switch</value>
+    <value>ئالماشتۇرۇش</value>
   </data>
   <data name="Accounts.ExpiredDetail" xml:space="preserve">
     <value>بۇ يىغىننىڭ ۋاقتى توشتى. بۇ ھېساباتنى داۋاملىق ئىشلىتىش ئۈچۈن قايتا كىرىڭ.</value>
@@ -7211,7 +7211,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>Publish</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishWorking" xml:space="preserve">
-    <value>نەشر قىلىش ...</value>
+    <value>نەشر قىلىش...</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishDone" xml:space="preserve">
     <value>ئېلان قىلىندى ، قىستۇرما كىملىكى {0}.</value>
@@ -7220,7 +7220,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ئالدى بىلەن قىستۇرما ھۆججىتىنى تاللاڭ.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>پەقەت .rbxm ۋە .rbxmx قىستۇرما ھۆججەتلىرىنىلا ئېلان قىلغىلى بولىدۇ.</value>
+    <value>پەقەت.rbxm ۋە.rbxmx قىستۇرما ھۆججەتلىرىنىلا ئېلان قىلغىلى بولىدۇ.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>قىستۇرما ھۆججىتى چوقۇم 50 MB دىن تۆۋەن بولۇشى كېرەك.</value>
@@ -7262,7 +7262,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ئەسلىگە كەلتۈرۈش</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>Roblox قۇرغان سىنبەلگىلەرنى ئوقۇش ...</value>
+    <value>Roblox قۇرغان سىنبەلگىلەرنى ئوقۇش...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>سىنبەلگىلەرنى ئوقۇغىلى بولمىدى. Roblox نى بىر قېتىم قوزغىتىڭ ، ئاندىن قايتا سىناڭ.</value>
@@ -7310,7 +7310,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ئۇلاڭ</value>
   </data>
   <data name="Ui.Mcp.Connecting" xml:space="preserve">
-    <value>ئۇلىنىش ...</value>
+    <value>ئۇلىنىش...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
     <value>{0}غا ئۇلاندى. {0}نى قايتا قوزغىتىڭ ، شۇڭا ئۇ Voidstrapنى يۈكلەيدۇ.</value>
@@ -7454,7 +7454,7 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>سىنبەلگە ۋە رەسىم ھۆججىتى|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>ئىزدەش ...</value>
+    <value>ئىزدەش...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>ھېچقانداق ئويۇن تېپىلمىدى.</value>
@@ -7593,10 +7593,10 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>ئەكىرىش</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>.Vsmod ياكى .zip ھۆججىتىدىن مودېل ئورنىتىڭ. ھۆججەتنى بۇ بەتكە تاشلىسىڭىزمۇ بولىدۇ.</value>
+    <value>.Vsmod ياكى.zip ھۆججىتىدىن مودېل ئورنىتىڭ. ھۆججەتنى بۇ بەتكە تاشلىسىڭىزمۇ بولىدۇ.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>بۇ مودېلنى ئورتاقلىشىش ئۈچۈن .vsmod ھۆججىتى قىلىپ چىقىرىڭ</value>
+    <value>بۇ مودېلنى ئورتاقلىشىش ئۈچۈن.vsmod ھۆججىتى قىلىپ چىقىرىڭ</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>سىنبەلگىنى ئۆزگەرتىش</value>
@@ -7608,13 +7608,13 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
     <value>.Ico نى تاللاڭ</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
-    <value>سىنبەلگە ھۆججىتى (* .ico)|*.ico</value>
+    <value>سىنبەلگە ھۆججىتى (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Voidstrap مودېلى (* .vsmod, * .zip)|*.vsmod;*.zip</value>
+    <value>Voidstrap مودېلى (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>ئۇ ھۆججەت ئىناۋەتلىك .ico سىنبەلگىسى ئەمەس.</value>
+    <value>ئۇ ھۆججەت ئىناۋەتلىك.ico سىنبەلگىسى ئەمەس.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} نى ئەكىرىشكە بولمايدۇ:
@@ -9132,7 +9132,7 @@ Uptime: {1}
     <value>شەخسىي مۇلازىمېتىر</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>R $ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>كونتروللىغۇچ</value>
@@ -9572,13 +9572,13 @@ Uptime: {1}
     <value>چۈشۈرۈلدى</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Sober نى تەكشۈرۈش ...</value>
+    <value>Sober نى تەكشۈرۈش...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>Roblox نى تەكشۈرۈش ...</value>
+    <value>Roblox نى تەكشۈرۈش...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>Sober نى قاچىلاشقا بىر قانچە مىنۇت ۋاقىت كېتىدۇ ...</value>
+    <value>Sober نى قاچىلاشقا بىر قانچە مىنۇت ۋاقىت كېتىدۇ...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
     <value>Sober نى قاچىلىغىلى بولمىدى</value>
@@ -9605,7 +9605,7 @@ Uptime: {1}
     <value>Sober ۋە ئۇنىڭ بارلىق سانلىق مەلۇماتلىرىنى ئۆچۈرەمسىز؟ Roblox نى قايتا چۈشۈرۈش كېرەك.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Sober نى ئېلىۋېتىش ...</value>
+    <value>Sober نى ئېلىۋېتىش...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
     <value>Sober ئۆچۈرۈلدى.</value>
@@ -9770,7 +9770,7 @@ Uptime: {1}
     <value>تەڭشەكلەرنى ساقلاڭ ۋە بۇ كۆزنەكنى تاقاڭ</value>
   </data>
   <data name="DoubleMovement.Processing" xml:space="preserve">
-    <value>بىر تەرەپ قىلىش ...</value>
+    <value>بىر تەرەپ قىلىش...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
     <value>Roblox FFlags</value>
@@ -9869,7 +9869,7 @@ Uptime: {1}
     <value>Radial</value>
   </data>
   <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
-    <value>بۇ يەرگە بايراقنى JSON شەكلىدە كىرگۈزۈڭ ياكى چاپلاڭ ...
+    <value>بۇ يەرگە بايراقنى JSON شەكلىدە كىرگۈزۈڭ ياكى چاپلاڭ...
 مىسال:
 {
   "FFlagDebugDisplayFPS": "True",
@@ -10290,7 +10290,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>{0} دىن {1} گىچە</value>
   </data>
   <data name="Stats.Length.MoreThan" xml:space="preserve">
-    <value>{0}+</value>
+    <value>{0} +</value>
   </data>
   <data name="Stats.UnknownGame" xml:space="preserve">
     <value>نامەلۇم ئويۇن</value>
@@ -10443,7 +10443,7 @@ RiShade نى قوزغىتامسىز؟</value>
     <value>Roblox Wrapped ھازىر يۈكنى تاماملىيالمىدى. ئۇلىنىشىڭىزنى يېڭىلاپ ياكى تەكشۈرۈپ بېقىڭ.</value>
   </data>
   <data name="Ui.Wrapped.Loading" xml:space="preserve">
-    <value>{0} Roblox ھېكايىڭىزنى توپلاش ...</value>
+    <value>{0} Roblox ھېكايىڭىزنى توپلاش...</value>
   </data>
   <data name="Ui.Wrapped.SignIn" xml:space="preserve">
     <value>Roblox بىلەن كىرىڭ</value>
@@ -10795,5 +10795,185 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>چوققا گۇرۇپپا خىزمىتىنى باشتىن كەچۈرگەن پەقەت ئىككى پالۋان.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ھېسابات ھەرىكىتى</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap دىن چىقىرىۋېتىڭ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>بۇ Voidstrap دىن ساقلانغان كىرىشنى ئۆچۈرۈۋېتىدۇ. سىزنىڭ Roblox ھېساباتىڭىز ئۆزگەرمەيدۇ.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>سودا</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>بۇ ھېساباتتىكى ھەر بىر Robux سېتىۋېلىش ، سېتىش ۋە ھەقنى كۆرۈڭ.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>سودا</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>بۇ ھېسابات ئۈچۈن Robux پائالىيىتى</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox نى ئېچىڭ</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>سودا تۈرى</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>چېسلا دائىرىسى</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>ئومۇمىي سان چېسلا دائىرىسىگە ئەگىشىدۇ ، تىزىملىك ​​تىپقا ئەگىشىدۇ.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>سېتىۋېلىش</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>سېتىش</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ماشىنا سېتىۋېلىش</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>گۇرۇپپا چىقىملىرى</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>سۇغۇرتا ھەققى</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux يۆتكىلىدۇ</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>سودا</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ئاچقۇچىلار ئالماشتۇرۇش</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>شاخلىتىپ سېتىش</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>كومىتېت</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ئېلان چىقىمى</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>پۇل قايتۇرۇش</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>بۈگۈن</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>ئۆتكەن 7 كۈن</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>ئۆتكەن 30 كۈن</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ئۆتكەن يىل</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>كەلگەن Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>چىقىش يولى</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>ساقلىنىۋاتقان Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox يەنىلا بىر تەرەپ قىلىۋاتقان سېتىشتىن كەلگەن.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>بۇ دائىرىدە پائالىيەت يوق.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>پائالىيەت</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>بۇ ھېساباتتا بۇ تۈردىكى سودا يوق.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} سودىسىنى كۆرسىتىدۇ</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>بارلىق {0} سودا</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ئەڭ يېڭى {0} سودىسىنى كۆرسىتىش. تىزىملىكنى كىچىكلىتىش ئۈچۈن بىر تۈر تاللاڭ.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>ساقلىنىۋاتىدۇ</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>تېخىمۇ كۆپ كۆرسەت</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>بۇ ھېساباتتا ساقلانما يوق. ئۇنى ھېسابات باشقۇرغۇچىغا قايتا قوشۇڭ.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox بۇ ساقلانغان كىرىشنى قوبۇل قىلمىدى. ھېسابات باشقۇرغۇچىغا قايتا كىرىڭ.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ھازىر تەلەپلەرنى چەكلەۋاتىدۇ. بىر مىنۇتتىن كېيىن قايتا سىناڭ.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>سودىلارنى يۈكلىگىلى بولمايدۇ. بىر ئازدىن كېيىن قايتا سىناڭ.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>سۇغۇرتا ھەققى</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>تاۋار سېتىش</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ماشىنا سېتىۋېلىش</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>سۇغۇرتا ھەققى</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>سۇغۇرتا ھەققى</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>گۇرۇپپا سۇغۇرتا ھەققى</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>گۇرۇپپا چىقىملىرى</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>سودا كىرىمى</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>شاخلىتىپ سېتىش</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ئېلان كىرىمى</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>سېتىۋېلىش</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>سودا تەننەرخى</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ئېلان چىقىمى</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ئاچقۇچىلار ئالماشتۇرۇش</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>گۇرۇپپا ئېلان كىرىمى</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>قاتنىشىش ھەققى</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>گۇرۇپپا قاتنىشىش ھەققى</value>
   </data>
 </root>

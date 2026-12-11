@@ -3400,7 +3400,7 @@ O que você gostaria de fazer?</value>
     <value>O quanto os quadrados parecem sólidos</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Pregos</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>O padrão de studs nas peças</value>
@@ -3520,7 +3520,7 @@ O que você gostaria de fazer?</value>
     <value>Quando a quantidade definida deve ser excluída.</value>
   </data>
   <data name="Ui.Bootstrapper.Logs" xml:space="preserve">
-    <value>Logs</value>
+    <value>Registros</value>
   </data>
   <data name="Ui.Bootstrapper.OldLogFilesWillBeDeleted" xml:space="preserve">
     <value>Arquivos de log antigos serão excluídos.</value>
@@ -3556,7 +3556,7 @@ O que você gostaria de fazer?</value>
     <value>Reduzir recursos quando o Roblox estiver fora de foco</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Casamenteiro Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Ativar</value>
@@ -3589,7 +3589,7 @@ O que você gostaria de fazer?</value>
     <value>O Voidstrap sempre tentará este primeiro e só mudará quando não houver espaço</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenters" xml:space="preserve">
-    <value>Datacenters</value>
+    <value>Centros de dados</value>
   </data>
   <data name="Ui.Bootstrapper.AllowAll" xml:space="preserve">
     <value>Permitir todos</value>
@@ -3616,7 +3616,7 @@ O que você gostaria de fazer?</value>
     <value>Permitir</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenter" xml:space="preserve">
-    <value>Datacenter</value>
+    <value>Centro de dados</value>
   </data>
   <data name="Ui.Bootstrapper.Latency" xml:space="preserve">
     <value>Latência</value>
@@ -3637,7 +3637,7 @@ O que você gostaria de fazer?</value>
     <value>Nunca deixar o Voidstrap escolher um servidor para este jogo</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>ID do local</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Deixar o Voidstrap escolher servidores para este jogo de novo</value>
@@ -3661,7 +3661,7 @@ O que você gostaria de fazer?</value>
     <value>O Voidstrap para depois desse número de reconexões para nunca entrar em loop.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Junte-se à API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Qual endpoint de entrada do Roblox o Voidstrap consulta para a localização dos servidores. Mude só se as entradas pararem de funcionar.</value>
@@ -3871,7 +3871,7 @@ O que você gostaria de fazer?</value>
     <value>Fechar ao sair desse jogo</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID do local</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Local de instalação</value>
@@ -3925,7 +3925,7 @@ O que você gostaria de fazer?</value>
     <value>Mostra o RPC do Discord do Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>RPC de Voidstrap</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Restaurar padrões de fábrica</value>
@@ -4429,7 +4429,7 @@ O que você gostaria de fazer?</value>
     <value>Ativa a vinheta para reduzir o enjoo.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Microperfilador</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Ativa o servidor do microprofiler do Roblox.</value>
@@ -4831,7 +4831,7 @@ O que você gostaria de fazer?</value>
     <value>O backend gráfico que o Wine usa para o Studio. DXVK serve para a maioria dos sistemas.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Modo de jogo feroz</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Pede ao GameMode para ajustar o sistema enquanto o Studio roda.</value>
@@ -5095,7 +5095,7 @@ O que você gostaria de fazer?</value>
     <value>Substituições que afetam o comportamento da GPU e os recursos do driver.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>BAR redimensionável</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Permite que a CPU acesse toda a memória da GPU em sistemas compatíveis.</value>
@@ -5149,7 +5149,7 @@ O que você gostaria de fazer?</value>
     <value>Funciona com</value>
   </data>
   <data name="Ui.Pages.Tags" xml:space="preserve">
-    <value>Tags</value>
+    <value>Etiquetas</value>
   </data>
   <data name="Ui.Pages.Creators" xml:space="preserve">
     <value>Criadores</value>
@@ -5209,7 +5209,7 @@ O que você gostaria de fazer?</value>
     <value>Gerencie suas FastFlags. Um visto em Preset significa que a flag está disponível nas configurações de FFlags, e um X significa que não está.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Predefinido</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Vá até as configurações de FFlags para adicionar FFlags Preset.</value>
@@ -5332,10 +5332,10 @@ O que você gostaria de fazer?</value>
     <value>Não vê as sobreposições?</value>
   </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
-    <value>Info</value>
+    <value>Informações</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Flags</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Tempo de jogo</value>
@@ -5497,7 +5497,7 @@ O que você gostaria de fazer?</value>
     <value>Ativo</value>
   </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Chat</value>
+    <value>Bater papo</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Carregando suas conversas</value>
@@ -6024,7 +6024,7 @@ Erro: {0}</value>
     <value>Menu de aplicativos</value>
   </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
-    <value>RoReview</value>
+    <value>RoRevisão</value>
   </data>
   <data name="Ui.Session.Review" xml:space="preserve">
     <value>avaliação</value>
@@ -6870,10 +6870,10 @@ Erro: {0}</value>
     <value>Executa Roblox no Linux com o Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Coquetel sem álcool</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Alecrim</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Configure como o Rosemary executa as versões macOS do Roblox e do Roblox Studio no Linux.</value>
@@ -7334,7 +7334,7 @@ Envie esse arquivo para quem está te ajudando. Dados pessoais, como o nome de u
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Prêmio</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Amigos</value>
@@ -7872,7 +7872,7 @@ Mods do Voidstrap podem mudar o funcionamento do Voidstrap e alterar as configur
     <value>Novo arquivo</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>ganchos/helper.ts ou pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Excluir arquivo</value>
@@ -8159,11 +8159,11 @@ Instalar mesmo assim?</value>
     <value>Pesquisar</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
-    <value>Este mod substitui arquivos que outros mods ativados tambem substituem:
+    <value>Este mod substitui arquivos que outros mods ativados também substituem:
 
 {0}
 
-Mods sobrepostos podem fazer o Roblox parecer ou se comportar de forma incomum, mas isso nao causa travamento no Voidstrap. Desative um deles se algo parecer errado.</value>
+Mods sobrepostos podem fazer o Roblox parecer ou se comportar de forma incomum, mas isso não causa travamento no Voidstrap. Desative um deles se algo parecer errado.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>Configurações do mod</value>
@@ -8765,7 +8765,7 @@ Permitir?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Estúdio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importar configurações</value>
@@ -10083,7 +10083,7 @@ Escolha uma pasta diferente e tente novamente.</value>
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FLags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Equilibrado, Recomendado</value>
@@ -10286,7 +10286,7 @@ Exemplo:
     <value>Tempestade</value>
   </data>
   <data name="Ui.RiShade.Linux.Sky.Aurora" xml:space="preserve">
-    <value>Aurora</value>
+    <value>aurora</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>O RiShade usa seu pipeline de shaders Vulkan no Mocktail sem mexer nos shaders do Roblox. O Sober não é compatível.
@@ -10528,7 +10528,7 @@ Ativar o RiShade?</value>
     <value>2S</value>
   </data>
   <data name="Stats.Range.Month" xml:space="preserve">
-    <value>1M</value>
+    <value>1 milhão</value>
   </data>
   <data name="Stats.Range.ThreeMonths" xml:space="preserve">
     <value>3M</value>
@@ -11102,5 +11102,185 @@ Ativar o RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Apenas dois amigos experimentando o máximo trabalho em equipe.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Ações da conta</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Remover do Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Isso exclui o login salvo do Voidstrap. Sua conta Roblox não foi alterada.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transações</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Veja todas as compras, vendas e pagamentos do Robux nesta conta.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transações</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Atividade Robux para esta conta</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Abra no Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tipo de transação</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Os totais seguem o intervalo de datas, a lista segue o tipo.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Vendas</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Compras Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Pagamentos de grupo</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Pagamentos premium</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Transferências Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Negociações</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Troca de desenvolvedores</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Vendas de afiliados</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Comissões</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Gastos com publicidade</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Reembolsos</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Últimos 7 dias</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Últimos 30 dias</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Ano passado</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux de entrada</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux de saída</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux pendente</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux de vendas que Roblox ainda está processando.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Nenhuma atividade nesta faixa.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Atividade</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Nenhuma transação deste tipo nesta conta.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Mostrando {0} transações</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Todas as {0} transações</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Mostrando as {0} transações mais recentes. Escolha um tipo para restringir a lista.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Pendente</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Mostrar mais</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Esta conta não possui login salvo. Adicione-o novamente no Gerenciador de contas.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox não aceitou este login salvo. Faça login novamente no Gerenciador de contas.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox está limitando as solicitações no momento. Tente novamente em um minuto.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Não foi possível carregar as transações. Tente novamente em alguns instantes.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Estipêndios premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Vendas de mercadorias</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Compras Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Estipêndios premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Pagamentos premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Pagamentos de prêmios em grupo</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Pagamentos de grupo</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Ganhos comerciais</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Vendas de afiliados</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Receita de publicidade</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Custos comerciais</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Gastos com publicidade</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Troca de desenvolvedores</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Receita de anúncios do grupo</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Pagamentos de engajamento</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Pagamentos de envolvimento do grupo</value>
   </data>
 </root>

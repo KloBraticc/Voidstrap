@@ -3378,7 +3378,7 @@ Vad vill du göra?</value>
     <value>Hur täta kvadraterna ser ut</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Dubbar</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Studmönstret på delar</value>
@@ -3615,7 +3615,7 @@ Vad vill du göra?</value>
     <value>Låt aldrig Voidstrap välja server för det här spelet</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Plats-id</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Låt Voidstrap välja servrar för det här spelet igen</value>
@@ -3630,7 +3630,7 @@ Vad vill du göra?</value>
     <value>Hur noggrant det ska sökas</value>
   </data>
   <data name="Ui.Bootstrapper.Auto" xml:space="preserve">
-    <value>Auto</value>
+    <value>Bil</value>
   </data>
   <data name="Ui.Bootstrapper.ReconnectLimit" xml:space="preserve">
     <value>Gräns för återanslutningar</value>
@@ -3639,7 +3639,7 @@ Vad vill du göra?</value>
     <value>Voidstrap slutar försöka efter så här många återanslutningar så att det aldrig fastnar i en loop.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Gå med i API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Vilken Roblox anslutningsslutpunkt Voidstrap frågar om serverplatser. Ändra bara om anslutningar slutar fungera.</value>
@@ -3849,7 +3849,7 @@ Vad vill du göra?</value>
     <value>Stäng när du lämnar det spelet</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Plats-ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Installationsplats</value>
@@ -4056,7 +4056,7 @@ Vad vill du göra?</value>
     <value>Avstånd från kanten</value>
   </data>
   <data name="Ui.SessionNotify.Position" xml:space="preserve">
-    <value>Position</value>
+    <value>Placera</value>
   </data>
   <data name="Ui.SessionNotify.TopLeft" xml:space="preserve">
     <value>Uppe till vänster</value>
@@ -4581,10 +4581,10 @@ Vad vill du göra?</value>
     <value>Spel och server</value>
   </data>
   <data name="Ui.Session.Session" xml:space="preserve">
-    <value>Session </value>
+    <value>Session</value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Chatta med vänner</value>
@@ -4632,7 +4632,7 @@ Vad vill du göra?</value>
     <value>Sortera efter</value>
   </data>
   <data name="Ui.Session.Region" xml:space="preserve">
-    <value>Region</value>
+    <value>Område</value>
   </data>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Plats</value>
@@ -4743,7 +4743,7 @@ Vad vill du göra?</value>
     <value>Sök i filen</value>
   </data>
   <data name="Ui.Misc.Live" xml:space="preserve">
-    <value>Live</value>
+    <value>Bo</value>
   </data>
   <data name="Ui.Misc.RebuildWhileYouType" xml:space="preserve">
     <value>Bygg om medan du skriver</value>
@@ -5073,7 +5073,7 @@ Vad vill du göra?</value>
     <value>Åsidosättningar som påverkar GPU-beteende och drivrutinsfunktioner.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>Ändra storlek på BAR</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Låter CPU:n komma åt hela GPU-minnet på system som stöds.</value>
@@ -5187,7 +5187,7 @@ Vad vill du göra?</value>
     <value>Hantera dina FastFlags. En bock i Preset betyder att flaggan finns i FFlag-inställningarna, ett kryss betyder att den inte gör det.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Förinställa</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Gå till FFlag-inställningarna för att lägga till Preset-FFlags.</value>
@@ -5313,7 +5313,7 @@ Vad vill du göra?</value>
     <value>Info</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FFlaggar</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Speltid</value>
@@ -5370,7 +5370,7 @@ Vad vill du göra?</value>
     <value>Stäng av / slå på ljud</value>
   </data>
   <data name="Ui.Misc2.Equalizer" xml:space="preserve">
-    <value>Equalizer</value>
+    <value>Utjämnare</value>
   </data>
   <data name="Ui.Misc2.TuneHowYourAudioSoundsPick" xml:space="preserve">
     <value>Justera hur ditt ljud låter. Välj en förinställning eller dra i banden, det gäller direkt och sparas automatiskt.</value>
@@ -6836,7 +6836,7 @@ Fel: {0}</value>
     <value>ReShade körs nu som ett överlägg ovanpå Roblox. Riktiga shaders, riktiga förinställningar och inte en enda byte injiceras i spelet.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Tag" xml:space="preserve">
-    <value>Release</value>
+    <value>Släppa</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogTitle" xml:space="preserve">
     <value>RiShade V2 är här</value>
@@ -6872,7 +6872,7 @@ Fel: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rosmarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ställ in hur Rosemary kör macOS-versionerna av Roblox och Roblox Studio på Linux.</value>
@@ -7072,7 +7072,7 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
     <value>Uppdatera enheter</value>
   </data>
   <data name="Ui.Sound.Equalizer.Title" xml:space="preserve">
-    <value>Equalizer</value>
+    <value>Utjämnare</value>
   </data>
   <data name="Ui.Sound.Equalizer.Description" xml:space="preserve">
     <value>Forma hur Roblox låter med ett PipeWire-filter. Bara Roblox påverkas.</value>
@@ -7333,7 +7333,7 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Premie</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Vänner</value>
@@ -7871,7 +7871,7 @@ Voidstrap-moddar kan ändra hur Voidstrap fungerar och ändra dess inställninga
     <value>Ny fil</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts eller pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Ta bort fil</value>
@@ -8192,7 +8192,7 @@ Overlappande moddar kan fa Roblox att se ut eller bete sig markligt, men det kan
     <value>Bygg</value>
   </data>
   <data name="Ui.VsEditor.Test" xml:space="preserve">
-    <value>Test</value>
+    <value>Testa</value>
   </data>
   <data name="Ui.VsEditor.SaveAll" xml:space="preserve">
     <value>Spara alla</value>
@@ -9008,7 +9008,7 @@ Spelare: {2}</value>
     <value>Proportioner</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Känslor</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Justera accessoarer</value>
@@ -9023,7 +9023,7 @@ Spelare: {2}</value>
     <value>Automatisk rotation</value>
   </data>
   <data name="Ui.Library.Community" xml:space="preserve">
-    <value>Community</value>
+    <value>Gemenskap</value>
   </data>
   <data name="Ui.Library.CommunitySearch" xml:space="preserve">
     <value>Sök recensioner</value>
@@ -11100,5 +11100,185 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Bara två kompisar som upplever topparbete i lagarbete.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kontoåtgärder</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Ta bort från Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Detta tar bort den sparade inloggningen från Voidstrap. Ditt Roblox-konto ändras inte.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaktioner</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Se alla Robux-köp, reor och utbetalningar på detta konto.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaktioner</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-aktivitet för detta konto</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Öppna på Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Typ av transaktion</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datumintervall</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Summorna följer datumintervallet, listan följer typen.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Inköp</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Försäljning</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux inköp</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grupputbetalningar</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium utbetalningar</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux överföringar</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Handlar</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Utvecklarutbyte</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate försäljning</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Provisioner</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Annonsutgifter</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Återbetalningar</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Senaste 7 dagarna</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Senaste 30 dagarna</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Förra året</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Inkommande Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Utgående Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Väntar på Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux från försäljning som Roblox fortfarande bearbetar.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ingen aktivitet i det här intervallet.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Inga transaktioner för denna typ på detta konto.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Visar {0} transaktioner</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Alla {0} transaktioner</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Visar de senaste {0} transaktionerna. Välj en typ för att begränsa listan.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>I avvaktan på</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Visa mer</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Detta konto har ingen sparad inloggning. Lägg till det igen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox accepterade inte denna sparade inloggning. Logga in igen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox begränsar förfrågningar just nu. Försök igen om en minut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Det gick inte att läsa in transaktioner. Försök igen om ett ögonblick.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premiestipendier</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Försäljning av varor</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux inköp</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premiestipendier</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium utbetalningar</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupppremieutbetalningar</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grupputbetalningar</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handelsintäkter</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate försäljning</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Annonsintäkter</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Inköp</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handelskostnader</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Annonsutgifter</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Utvecklarutbyte</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Gruppannonsintäkter</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Engagemangsutbetalningar</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Gruppengagemangsutbetalningar</value>
   </data>
 </root>

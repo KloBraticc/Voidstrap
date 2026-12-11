@@ -296,7 +296,7 @@
   </data>
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>カスタムブートストラッパーの設定に失敗しました: {0}.
- Fluent にデフォルト設定します。</value>
+ Fluent を既定として使用します。</value>
   </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>名前を変更</value>
@@ -3421,7 +3421,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>四角形がどれだけ不透明に見えるか</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>スタッズ</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>パーツの studs 模様</value>
@@ -3577,7 +3577,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>Roblox が非フォーカスのときにリソースを減らす</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>ヴォイドストラップの仲人</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>有効化</value>
@@ -3658,7 +3658,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>このゲームでは Voidstrap にサーバーを選ばせない</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>場所ID</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>このゲームで再び Voidstrap にサーバーを選ばせる</value>
@@ -3682,7 +3682,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>ループしないよう、Voidstrap はこの回数の再接続後に試行を停止します。</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>参加API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Voidstrap がサーバーの場所を問い合わせる Roblox の参加エンドポイント。参加できなくなった場合のみ変更してください。</value>
@@ -3892,7 +3892,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>そのゲームを終了したら閉じる</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>場所ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>インストール先</value>
@@ -3946,7 +3946,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>Voidstrap の Discord RPC を表示します。</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>ボイドストラップ RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>初期化</value>
@@ -4450,7 +4450,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>乗り物酔いを減らすためにビネットを有効にします。</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>マイクロプロファイラー</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Roblox のマイクロプロファイラーサーバーを有効にします。</value>
@@ -4852,7 +4852,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>Wine が Studio に使うグラフィックバックエンド。ほとんどのシステムには DXVK が適しています。</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>野生のゲームモード</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Studio の実行中に GameMode にシステムの調整を依頼します。</value>
@@ -5116,7 +5116,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>GPU の動作とドライバー機能に影響する上書き設定。</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>サイズ変更可能なBAR</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>対応システムで CPU が GPU メモリ全体にアクセスできるようにします。</value>
@@ -5203,7 +5203,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>NVIDIA 設定を追加して始めましょう。</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>.NIP をエクスポート</value>
+    <value> .NIP をエクスポート</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>フラグをコピー</value>
@@ -5230,7 +5230,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>FastFlags を管理します。Preset のチェックマークはそのフラグが FFlag 設定で使えることを、バツ印は使えないことを示します。</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>プリセット</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Preset の FFlags を追加するには FFlag 設定に移動してください。</value>
@@ -5341,7 +5341,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>コミュニティ Mod には、TheKliko が Kliko の modloader 向けに管理する Kliko's Mods と GameBanana の Roblox 向け投稿が表示されます。Voidstrap はどちらとも提携しておらず、承認も受けていません。すべての Mod、画像、説明は作者に帰属し、各項目にクレジットが表示されます。Voidstrap は公開データを読み取るだけで、あなたに代わって何かをアップロードすることはありません。</value>
   </data>
   <data name="Ui.Misc2.GithubComKlikosModloaderMarketplace" xml:space="preserve">
-    <value>github.com/klikos modloader/marketplace</value>
+    <value>github.com/klikos modloader/マーケットプレイス</value>
   </data>
   <data name="Ui.Misc2.ModGenerator" xml:space="preserve">
     <value>Mod ジェネレーター</value>
@@ -5755,7 +5755,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
     <value>Base64 を貼り付け</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? は ? に接続できません</value>
+    <value>? は? に接続できません</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>カーソルのプレビュー</value>
@@ -6588,7 +6588,7 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>Discord のリッチなプレゼンス</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
-    <value>OK</value>
+    <value>わかりました</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>ロブロックス (~2014)</value>
@@ -6639,7 +6639,7 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>ロブロックススタジオ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>シラフ</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>ロブロックス VNG</value>
@@ -7331,10 +7331,10 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>セッション期限切れ</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>ロバックス</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>プレミアム</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>フレンド</value>
@@ -7526,7 +7526,7 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>先にプラグインファイルを選択してください。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>公開できるのは .rbxm と .rbxmx のプラグインファイルのみです。</value>
+    <value>公開できるのは.rbxm と.rbxmx のプラグインファイルのみです。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>プラグインファイルは 50 MB 未満である必要があります。</value>
@@ -7872,7 +7872,7 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
     <value>新規ファイル</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>フック/helper.ts または pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>ファイルを削除</value>
@@ -7899,10 +7899,10 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
     <value>インポート</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>.vsmod または .zip ファイルから Mod をインストールします。このページにファイルをドロップすることもできます。</value>
+    <value>.vsmod または.zip ファイルから Mod をインストールします。このページにファイルをドロップすることもできます。</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>この Mod を .vsmod ファイルとしてエクスポートして共有します</value>
+    <value>この Mod を.vsmod ファイルとしてエクスポートして共有します</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>アイコンを変更</value>
@@ -7911,7 +7911,7 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
     <value>アイコン</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>.ico を選択</value>
+    <value> .ico を選択</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>アイコン ファイル (*.ico)|*.ico</value>
@@ -8515,7 +8515,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>完了</value>
   </data>
   <data name="Ui.Home.ResetLayout" xml:space="preserve">
-    <value>完了</value>
+    <value>レイアウトをリセット</value>
   </data>
   <data name="Ui.Home.HiddenSections" xml:space="preserve">
     <value>レイアウトをリセット</value>
@@ -8762,10 +8762,10 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>検索に一致する MOD はありません</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>ロブロックス</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ロブロックススタジオ</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>設定をインポート</value>
@@ -8896,7 +8896,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>{0} をプレイしています</value>
   </data>
   <data name="Ui.Friends.InStudio" xml:space="preserve">
-    <value>Roblox Studioに</value>
+    <value>Roblox Studio 内</value>
   </data>
   <data name="Ui.Friends.LastSeen" xml:space="preserve">
     <value>最後に見たのは{0}前</value>
@@ -9112,7 +9112,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>全画面表示でマウスが画面上端に達したときに、Roblox のタイトルバーが下りてこないようにします。</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>ロブロックス VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR を通じてヘッドセットで Roblox を再生する</value>
@@ -10080,7 +10080,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>処理...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>ロブロックス FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -10738,7 +10738,7 @@ RiShade を有効にしますか?</value>
     <value>ヴォイドストラップが包まれた{0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>ボイドストラップラップ {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox にサインインするか、ユーザー名を入力して {0} Wrapped を生成します。</value>
@@ -11102,5 +11102,185 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>最高のチームワークを経験しているたった 2 人の友人。</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>アカウントのアクション</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>ヴォイドストラップから外す</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>これにより、保存されたログインが Voidstrap から削除されます。 Roblox アカウントは変更されません。</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>取引</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>このアカウントでのすべての Robux の購入、販売、支払いを確認します。</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>取引</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>このアカウントの Robux アクティビティ</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox で開く</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>取引の種類</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>日付範囲</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>合計は日付範囲に従い、リストはタイプに従います。</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>購入品</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>販売</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux の購入</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>グループ支払い</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>プレミアムの支払い</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux の転送</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>取引</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>開発者交換</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>アフィリエイト販売</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>手数料</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>広告費</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>払い戻し</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>過去 7 日間</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>過去 30 日間</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>過去1年</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>着信 Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>送信 Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>保留中のRobux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox がまだ処理している売上からの Robux。</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>この範囲ではアクティビティはありません。</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>活動</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>このアカウントではこのタイプの取引はありません。</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} 件のトランザクションを表示しています</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>すべての {0} トランザクション</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>最新の {0} トランザクションを表示しています。タイプを選択してリストを絞り込みます。</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>もっと見る</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>このアカウントには保存されたログイン情報がありません。アカウントマネージャーに再度追加します。</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox はこの保存されたログインを受け入れませんでした。アカウントマネージャーに再度サインインします。</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox は現在リクエストを制限しています。 1分後にもう一度試してください。</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>トランザクションをロードできませんでした。しばらくしてからもう一度試してください。</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>プレミアム奨学金</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>グッズの販売</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux の購入</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>プレミアム奨学金</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>プレミアムの支払い</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>団体保険料支払額</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>グループ支払い</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>貿易収益</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>アフィリエイト販売</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>広告収入</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>購入品</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>貿易コスト</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>広告費</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>開発者交換</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>グループ広告収入</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>エンゲージメントの支払い</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>グループエンゲージメントの支払い</value>
   </data>
 </root>

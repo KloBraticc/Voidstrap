@@ -701,7 +701,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Цэнхэр</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Хоосон тууз</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap шинэ хувилбарт шинэчлэгдсэн</value>
@@ -884,7 +884,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Дэлгэцийн масштабыг ашиглан дүрслэх чанарыг хадгал</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>Хурдан тугнууд</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>Фонтын файлууд</value>
@@ -1353,7 +1353,7 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Вулкан</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ачаалал</value>
@@ -1464,7 +1464,7 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>Хамгийн сүүлийн үеийн шинэчлэлтүүд болон зарлалууд</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Ухаантай</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>-ийг тохируулна уу Linux ажиллах хугацаа Voidstrap хөөргөдөг Roblox хамт. Sober тоглогч ажиллуулдаг, Vinegar Studio ажиллуулдаг. Voidstrap зөвхөн таны хүчингүй болгосон сонголтуудыг өөрчилнө.</value>
@@ -4936,7 +4936,7 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
     <value>Техник хангамж болон драйверын хүчингүй болгох</value>
   </data>
   <data name="Ui.Pages.OverridesThatAffectGPUBehaviorAnd" xml:space="preserve">
-    <value>GPU зан төлөв болон драйверын онцлогт нөлөөлдөг хүчингүй болсон.</value>
+    <value>GPU-ийн ажиллагаа болон драйверын боломжид нөлөөлдөг тохиргоонууд.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
     <value>Хэмжээг өөрчлөх боломжтой BAR</value>
@@ -6564,10 +6564,10 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
     <value>Mocktail-ээр дамжуулан Linux дээр Roblox ажиллуулна.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Моктейль</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Розмари</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Roblox болон Roblox Studio -ийн macOS хувилбаруудыг Linuxдээр хэрхэн ажиллуулахыг тохируулна уу.</value>
@@ -10798,5 +10798,185 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Багаар ажиллах оргил үеийг мэдэрсэн хоёрхон найз.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Бүртгэлийн үйлдлүүд</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap-аас устгана уу</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Энэ нь Voidstrap-аас хадгалсан нэвтрэлтийг устгана. Таны Roblox бүртгэл өөрчлөгдөөгүй.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Гүйлгээ</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Энэ дансны бүх Robux худалдан авалт, борлуулалт, төлбөрийг харна уу.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Гүйлгээ</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Энэ бүртгэлд зориулсан Robux үйл ажиллагаа</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox дээр нээх</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Гүйлгээний төрөл</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Огнооны хүрээ</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Нийт дүн нь огнооны мужийг дагаж, жагсаалт нь төрлийг дагадаг.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Худалдан авалт</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Борлуулалт</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux худалдан авалт</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Бүлгийн төлбөр</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Дээд зэрэглэлийн төлбөр</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux шилжүүлэг</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Худалдаа</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Хөгжүүлэгчийн солилцоо</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Түнш борлуулалт</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Комиссууд</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Зар сурталчилгааны зарцуулалт</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Буцаан олголт</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Өнөөдөр</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Өнгөрсөн 7 хоног</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Өнгөрсөн 30 хоног</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Өнгөрсөн жил</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Ирж буй Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Гарч буй Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Хүлээгдэж буй Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox-ийн боловсруулсаар байгаа борлуулалтаас Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Энэ хүрээнд үйл ажиллагаа алга.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Үйл ажиллагаа</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Энэ дансанд ийм төрлийн гүйлгээ байхгүй.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} гүйлгээг харуулж байна</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Бүх {0} гүйлгээ</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Хамгийн сүүлийн {0} гүйлгээг харуулж байна. Жагсаалтыг нарийсгахын тулд төрлийг сонгоно уу.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Хүлээгдэж байна</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Илүү ихийг харуулах</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Энэ бүртгэлд хадгалагдсан нэвтрэлт байхгүй байна. Бүртгэлийн менежерт дахин нэмнэ үү.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox энэ хадгалсан нэвтрэлтийг хүлээж аваагүй. Бүртгэлийн менежерээр дахин нэвтэрнэ үү.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox яг одоо хүсэлтийг хязгаарлаж байна. Нэг минутын дараа дахин оролдоно уу.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Гүйлгээг ачаалж чадсангүй. Хэсэг хугацааны дараа дахин оролдоно уу.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Дээд зэрэглэлийн тэтгэлэг</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Барааны борлуулалт</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux худалдан авалт</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Дээд зэрэглэлийн тэтгэлэг</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Дээд зэрэглэлийн төлбөр</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Бүлгийн хураамжийн төлбөр</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Бүлгийн төлбөр</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Худалдааны орлого</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Түнш борлуулалт</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Зар сурталчилгааны орлого</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Худалдан авалт</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Худалдааны зардал</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Зар сурталчилгааны зарцуулалт</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Хөгжүүлэгчийн солилцоо</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Бүлгийн зар сурталчилгааны орлого</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Оролцооны төлбөр</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Бүлгийн оролцооны төлбөр</value>
   </data>
 </root>

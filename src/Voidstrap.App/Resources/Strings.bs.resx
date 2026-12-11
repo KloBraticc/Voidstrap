@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap nije mogao ukloniti preostalo AssetWarp rutiranje iz datoteke domaćina Windows . Roblox neće moći učitati teksture ili druga sredstva dok se ne uklone. PokreniteVoidstrap kao administrator da ga obrišete.</value>
+    <value>Voidstrap nije mogao ukloniti preostalo AssetWarp rutiranje iz datoteke domaćina Windows. Roblox neće moći učitati teksture ili druga sredstva dok se ne uklone. Pokrenite Voidstrap kao administrator da ga obrišete.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox je zakrpio Fleasion i AssetWarp, tako da više ne rade. Voidstrap sada uklanja sve što je AssetWarp ostalo na vašem sistemu, uključujući njegove konfiguracije, keš i sigurnosni certifikat.
 
-Windows će od vas tražiti da sljedeće potvrdite brisanje certifikata. Kliknite Da da završite čišćenje kako biRoblox nastavio raditi normalno.</value>
+Windows će od vas tražiti da sljedeće potvrdite brisanje certifikata. Kliknite Da da završite čišćenje kako bi Roblox nastavio raditi normalno.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox je trenutno pokrenut, a pokretanje druge instance će ga zatvoriti. Jeste li sigurni da želite nastaviti s pokretanjem?</value>
@@ -331,10 +331,10 @@ Windows će od vas tražiti da sljedeće potvrdite brisanje certifikata. Kliknit
     <value>Voidstrap je uspješno deinstaliran</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox trenutno radi, ali mora biti zatvoren prije deinstaliranja Voidstrap. Želite li sada zatvoritiRoblox ?</value>
+    <value>Roblox trenutno radi, ali mora biti zatvoren prije deinstaliranja Voidstrap. Želite li sada zatvoriti Roblox?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox zahtijeva korištenje Windows Media Foundation komponenti. Čini se da vam nedostaju, vjerovatno zato što koristite N izdanje Windows . Prvo ih instalirajte, a zatim pokreniteRoblox .</value>
+    <value>Roblox zahtijeva korištenje Windows Media Foundation komponenti. Čini se da vam nedostaju, vjerovatno zato što koristite N izdanje Windows. Prvo ih instalirajte, a zatim pokrenite Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Dodaj singl</value>
@@ -875,7 +875,7 @@ Više informacija:
 NEMOJTE koristiti ovo za uvoz velikih "listova zastava" koje su napravili drugi ljudi koji obećavaju poboljšanje performansi ili slično. Oni su podložni gore navedenim problemima i stvarat će vam probleme jer nećete biti u potpunosti svjesni šta oni mijenjaju. Ako ste to namjeravali učiniti, VRAĆITE SE.</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>Kontrolirajte kako se konfiguriraju specifični parametri i značajke motora Roblox .</value>
+    <value>Kontrolirajte kako se konfiguriraju specifični parametri i značajke motora Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox smanjuje kvalitetu prikazivanja ovisno o tome kako je vaš ekran skaliran u Windows.</value>
@@ -933,7 +933,7 @@ Odabirom 'Ne' ovo upozorenje će se zanemariti i instalacija će se nastaviti.</
     <value>Automatsko zatvaranje kada se Roblox zatvori</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>Ovdje možete automatski pokrenuti druge programe sa Roblox .</value>
+    <value>Ovdje možete automatski pokrenuti druge programe sa Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>Pokrenite argumente</value>
@@ -960,7 +960,7 @@ Odabirom 'Ne' ovo upozorenje će se zanemariti i instalacija će se nastaviti.</
     <value>Ne izlazite na desktop aplikaciju</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>Omogućava Voidstrap da otkrije koju igru  Roblox igrate. Određene funkcije to mogu zahtijevati.</value>
+    <value>Omogućava Voidstrap da otkrije koju igru Roblox igrate. Određene funkcije to mogu zahtijevati.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Omogućite praćenje aktivnosti</value>
@@ -984,7 +984,7 @@ Odabirom 'Ne' ovo upozorenje će se zanemariti i instalacija će se nastaviti.</
     <value>Integracije</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Upravljajte i primjenjujte modove datoteka na klijenta igre Roblox .</value>
+    <value>Upravljajte i primjenjujte modove datoteka na klijenta igre Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Pogledajte informacije o upravljanju i kreiranju modova.</value>
@@ -1039,10 +1039,10 @@ Odabirom 'Ne' ovo upozorenje će se zanemariti i instalacija će se nastaviti.</
     <value>Promjene će stupiti na snagu sljedeći put kada pokrenete Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>PostavkeVoidstrap su sačuvane!</value>
+    <value>Postavke Voidstrap su sačuvane!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>PostavkeVoidstrap</value>
+    <value>Postavke Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Odaberite željeni jezik</value>
@@ -1164,14 +1164,14 @@ Ovaj proces instalacije bit će brz i jednostavan, a nakon instalacije moći će
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap je instaliran! 
  
-Roblox će se instalirati kada ga prvi put pokrenete saVoidstrap . Prije toga, možda ćete htjeti prilagoditi postavkeVoidstrap . 
+Roblox će se instalirati kada ga prvi put pokrenete sa Voidstrap. Prije toga, možda ćete htjeti prilagoditi postavke Voidstrap. 
  
-Nemojte koristiti prečicu "Roblox Player"Voidstrap neće raditi s njim. Ako seVoidstrap ne pojavi prilikom pokretanja s web-mjesta, otvoriteRoblox saVoidstrap jednom sa radne površine da biste to popravili. 
+Nemojte koristiti prečicu "Roblox Player"Voidstrap neće raditi s njim. Ako se Voidstrap ne pojavi prilikom pokretanja s web-mjesta, otvorite Roblox sa Voidstrap jednom sa radne površine da biste to popravili. 
  
 Šta želite da radite?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>Konfigurirajte Voidstrappostavke</value>
+    <value>Konfigurirajte Voidstrap postavke</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>Podesite sa svim funkcijama koje nudi</value>
@@ -1208,7 +1208,7 @@ Sve što je zaključano ili u upotrebi bit će očišćeno automatski nakon što
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Prvo provjerite [Voidstrap Wiki]({0}) da vidite da li je ovaj problem već riješen ispravkom.
 
-Ako nije, onda molimo prijavite ovaj izuzetak održavaocima ove vilice. NEMOJTE prijaviti ovoVoidstrap GitHub problemima, jer je ovo nezvanična verzija.</value>
+Ako nije, onda molimo prijavite ovaj izuzetak održavaocima ove vilice. NEMOJTE prijaviti ovo Voidstrap GitHub problemima, jer je ovo nezvanična verzija.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1266,7 +1266,7 @@ Jeste li sigurni da želite nastaviti?</value>
     <value>Učitavanje, molimo pričekajte...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
-    <value>PristaliceVoidstrap</value>
+    <value>Pristalice Voidstrap</value>
   </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Istorija igre</value>
@@ -1298,7 +1298,7 @@ Molimo ručno izbrišite Voidstrap.exe sa lokacije za instalaciju ili pokušajte
     <value>Konfigurirajte parametre aplikacije kao što su ponašanje skaliranja DPI i [optimizacije cijelog ekrana]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox još nije instaliran. PokreniteRoblox koristeći Voidstrap barem jednom prije nego što pokušate koristiti ovu opciju.</value>
+    <value>Roblox još nije instaliran. Pokrenite Roblox koristeći Voidstrap barem jednom prije nego što pokušate koristiti ovu opciju.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Jeste li sigurni da želite otkazati instalaciju?</value>
@@ -1316,10 +1316,10 @@ Molimo ručno izbrišite Voidstrap.exe sa lokacije za instalaciju ili pokušajte
     <value>Izdvojite Roblox ikone u folder</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Omogućava vam da koristite Voidstrapraspon Roblox ikona za svoje prečice. [Pogledajte kako.]({0})</value>
+    <value>Omogućava vam da koristite Voidstrap raspon Roblox ikona za svoje prečice. [Pogledajte kako.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap ne može pisati u Windows registar. Antivirus vjerovatno ometa i uzrokuje probleme. Molimo provjerite da ne postoji ništa što bi ograničilo radVoidstrap .</value>
+    <value>Voidstrap ne može pisati u Windows registar. Antivirus vjerovatno ometa i uzrokuje probleme. Molimo provjerite da ne postoji ništa što bi ograničilo rad Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Vratite sve na zadane postavke</value>
@@ -1359,7 +1359,7 @@ Dok je omogućen, automatski će pokrenuti Robloxnakon zatvaranja postavki i pon
     <value>Učitaj</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Otkazivanje nadogradnje Roblox .</value>
+    <value>Otkazivanje nadogradnje Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1464,10 +1464,10 @@ Molimo omogućite Roblox nadogradnje.</value>
     <value>Najnovija ažuriranja i najave</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Trezan</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
-    <value>Konfigurišite Linux vremena izvođenja sa kojima Voidstrap pokreće Roblox . Sober pokreće plejer, Vinegar pokreće Studio. Voidstrap mijenja samo opcije koje eksplicitno poništavate.</value>
+    <value>Konfigurišite Linux vremena izvođenja sa kojima Voidstrap pokreće Roblox. Sober pokreće plejer, Vinegar pokreće Studio. Voidstrap mijenja samo opcije koje eksplicitno poništavate.</value>
   </data>
   <data name="Menu.Sober.Default" xml:space="preserve">
     <value>Koristi zadani Sober</value>
@@ -1491,7 +1491,7 @@ Molimo omogućite Roblox nadogradnje.</value>
     <value>Dozvolite dozvolu za gamepad</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>Dozvoljava Sober da zatraži pristup povezanim gamepadima. Promjene dozvola će možda trebati još jedno pokretanje Sober .</value>
+    <value>Dozvoljava Sober da zatraži pristup povezanim gamepadima. Promjene dozvola će možda trebati još jedno pokretanje Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>Zatvori na odsustvu</value>
@@ -1593,7 +1593,7 @@ Molimo omogućite Roblox nadogradnje.</value>
     <value>Obriši font</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>Koristi oštrije prikazivanje teksta nakon ponovnog pokretanja Voidstrap .</value>
+    <value>Koristi oštrije prikazivanje teksta nakon ponovnog pokretanja Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>Prilagođena pozadina</value>
@@ -1634,24 +1634,24 @@ Molimo omogućite Roblox nadogradnje.</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>ZAUSTAVI: PROČITAJTE PRIJE NASTAVLJANJA
 
-Prijava na Roblox VNG po prvi put migrira vaš račun na VNG . Roblox navodi da više nećete moći koristiti taj račun u globalnoj aplikaciji Roblox .
+Prijava na Roblox VNG po prvi put migrira vaš račun na VNG. Roblox navodi da više nećete moći koristiti taj račun u globalnoj aplikaciji Roblox.
 
 Tretirajte ovu migraciju računa kao trajnu. Voidstrap ga ne može preokrenuti. Deinstaliranje VNG ili onemogućavanje ove opcije ne vraća globalni pristup nalogu. Primjenjivat će se VNG račun i regionalna ograničenja.
 
 Samo preuzimanje datoteka ne migrira vaš nalog. Prijava ili pokretanje s postojećim računom može izložiti taj račun migraciji.
 
-Nastavite samo ako prihvatite gubitak globalnog pristupa aplikaciji za bilo koji račun koji koristite sa VNG . Dugme Da se otključava nakon deset sekundi.</value>
+Nastavite samo ako prihvatite gubitak globalnog pristupa aplikaciji za bilo koji račun koji koristite sa VNG. Dugme Da se otključava nakon deset sekundi.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>Jeste li sigurni?</value>
   </data>
   <data name="Vng.Agreement" xml:space="preserve">
-    <value>Završno upozorenje: prijavom na Roblox VNG može trajno migrirati vaš račun i ukloniti pristup globalnoj aplikaciji Roblox . Voidstrap ovo ne može poništiti.
+    <value>Završno upozorenje: prijavom na Roblox VNG može trajno migrirati vaš račun i ukloniti pristup globalnoj aplikaciji Roblox. Voidstrap ovo ne može poništiti.
 
 Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -2041,7 +2041,7 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
     <value>Prikaži obavještenja aplikacije.</value>
   </data>
   <data name="Bootstrapper.Uninstall.NvidiaFailed" xml:space="preserve">
-    <value>ČišćenjeNVIDIA nije uspjelo. Ipak deinstalirati? Sve preostale postavkeNVIDIA će ostati primijenjene.
+    <value>Čišćenje NVIDIA nije uspjelo. Ipak deinstalirati? Sve preostale postavke NVIDIA će ostati primijenjene.
 
 {0}</value>
   </data>
@@ -2094,7 +2094,7 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
     <value>Nije moguće pokrenuti Roblox.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Maks. {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Nepoznato</value>
@@ -2109,10 +2109,10 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
     <value>Roblox ograničava traženje servera, pokušavajući ponovo u {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
-    <value>Roblox ograničava traženje servera. Prikaz broja od prije {0} , ponovno ažuriranje u {1}.</value>
+    <value>Roblox ograničava traženje servera. Prikaz broja od prije {0}, ponovno ažuriranje u {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Ovaj server nije u dijelu javne liste servera koji dijeli Roblox , provjeravam ponovo u {0}.</value>
+    <value>Ovaj server nije u dijelu javne liste servera koji dijeli Roblox, provjeravam ponovo u {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>Zadnji put viđen {0} prije. Ovaj server trenutno nije u dijelu liste javnih servera koje Roblox dijeli.</value>
@@ -2121,7 +2121,7 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
     <value>Ovaj privatni server nije na listi servera koju vaš nalog može vidjeti, tako da se ne može pročitati njegov broj igrača.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox dijeli samo broj igrača privatnog servera s prijavljenim računom. Prijavite se naRoblox u Voidstrap da biste to vidjeli.</value>
+    <value>Roblox dijeli samo broj igrača privatnog servera s prijavljenim računom. Prijavite se na Roblox u Voidstrap da biste to vidjeli.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox ne navodi rezervisane servere, koji se koriste za teleporte i zabave, tako da se njihov broj igrača ne može očitati.</value>
@@ -2130,7 +2130,7 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
     <value>Nije moguće doći do Roblox, pokušavam ponovo u {0}.</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
-    <value>Nije moguće doći do Roblox. Prikaz broja od prije {0} , pokušaj ponovo u {1}.</value>
+    <value>Nije moguće doći do Roblox. Prikaz broja od prije {0}, pokušaj ponovo u {1}.</value>
   </data>
   <data name="ServerInfo.Hint.Full" xml:space="preserve">
     <value>Ovaj server je pun. Roblox ostavlja pune servere izvan liste javnih servera, tako da se broj prikazuje kao pun dok se ne otvori mjesto.</value>
@@ -2166,14 +2166,14 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>Profil se nije mogao primijeniti i prethodne postavke nisu mogle biti vraćene.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Zamijeniti sačuvani profil "{0}" vašim trenutnim postavkama?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>Sačuvano "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Primijeniti "{0}"? Ovo zamjenjuje vaše trenutne postavke Voidstrap i FastFlags, a zatim ponovo otvara postavke Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Primijeniti "{0}"? Ovo zamjenjuje vaše trenutne postavke Voidstrap i FastFlags, a zatim ponovo otvara postavke Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Profil je primijenjen. Ponovo pokrenite Voidstrap da osvježite sve stranice s postavkama.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Ponovo pokreni sada</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Izbrisati sačuvani profil "{0}"? Vaše trenutne postavke će ostati onakve kakve jesu.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>Izbrisan "{0}".</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>Radnja profila nije mogla biti dovršena: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>Globalna podešavanja profila</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Primijeniti "{0}"? Ovo zamjenjuje vaše trenutne globalne postavke Roblox . Ponovo se pridružite Roblox da vidite svaku promjenu.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Primijeniti "{0}"? Ovo zamjenjuje vaše trenutne globalne postavke Roblox. Ponovo se pridružite Roblox da vidite svaku promjenu.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>Primijenjeno "{0}"</value></data>
   <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Datoteka postavki Roblox nije se mogla napisati. Zatvorite Roblox i pokušajte ponovo.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Usmjerite Roblox promet kroz SwiftTunnel dok druge aplikacije koriste vašu normalnu vezu</value></data>
@@ -2189,10 +2189,10 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>Preuzimanje SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Nije moguće otvoriti postavku SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>PostavkaSwiftTunnel vratila je kod {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Nije moguće dovršiti radnju SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Unos za deinstalaciju SwiftTunnel je nepotpun. Uklonite SwiftTunnel iz postavki Windows , umjesto toga iz aplikacija</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Nije moguće dovršiti radnju SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Unos za deinstalaciju SwiftTunnel je nepotpun. Uklonite SwiftTunnel iz postavki Windows, umjesto toga iz aplikacija</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel nije mogao vratiti svoje mrežne postavke. Njegovi fajlovi su sačuvani tako da se čišćenje može ponovo pokušati</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Potpuno ukloniti SwiftTunnel ? Njegov mrežni drajver i sistemske postavke se prvo vraćaju, a zatim se SwiftTunnel deinstalira. Jednom kada se pokrene, ne može se otkazati.</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Potpuno ukloniti SwiftTunnel? Njegov mrežni drajver i sistemske postavke se prvo vraćaju, a zatim se SwiftTunnel deinstalira. Jednom kada se pokrene, ne može se otkazati.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>UklanjanjeSwiftTunnel nije moglo završiti. ZatvoriteSwiftTunnel i pokušajte ponovo sa administratorskim pristupom</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel je instaliran u dijeljenoj ili neprepoznatoj mapi. Premjestite ga u vlastitu mapuSwiftTunnel prije korištenja potpunog uklanjanja</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel nije instaliran. Prvo ga instalirajte iz Extensions</value></data>
@@ -2207,7 +2207,7 @@ Unesite tačnu frazu prikazanu ispod da prihvatite ova ograničenja i nastavite.
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap je spreman.
 
-Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete prilagoditi svoje postavke prije pokretanja.
+Roblox će biti preuzet kada ga prvi put pokrenete preko Voidstrap. Možete prilagoditi svoje postavke prije pokretanja.
 
 Šta biste želeli da radite?</value>
   </data>
@@ -2443,7 +2443,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Pozadinska slika</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Uvezite sliku, video ili GIF kao pozadinu Voidstrap .</value>
+    <value>Uvezite sliku, video ili GIF kao pozadinu Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Postavite sa osvjetljenja slike pri uvozu. Možete ga naknadno promijeniti.</value>
@@ -2455,7 +2455,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Prikaži pozadinu svuda</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>Koristi pozadinu iza svakog prozora Voidstrap , ne samo glavnog.</value>
+    <value>Koristi pozadinu iza svakog prozora Voidstrap, ne samo glavnog.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Snijeg</value>
@@ -2509,7 +2509,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Odaberite Font...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
-    <value>Jezik statusaDiscord</value>
+    <value>Jezik statusa Discord</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguageDescription" xml:space="preserve">
     <value>Prevodi vaš Discord status na drugi jezik. Imena igara, kreatori i mjesta ostaju onakvi kakvi jesu.</value>
@@ -2644,7 +2644,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Istraživač modova</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Pregledajte i upravljajte datotekama u vašoj instalaciji Roblox .</value>
+    <value>Pregledajte i upravljajte datotekama u vašoj instalaciji Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
     <value>Odaberite hoće li se vaši modovi primijeniti na Roblox player, Roblox Studioili oboje.</value>
@@ -3181,7 +3181,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Primijeni profil</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>Ove opcije zamjenjuju samo neke od Robloxugrađenih teksturnih datoteka, kao što su čestice, klinovi, teren i voda. Većina igara koristi vlastite teksture i efekte, tako da možda nećete primijetiti veliku razliku.</value>
+    <value>Ove opcije zamjenjuju samo neke od Roblox ugrađenih teksturnih datoteka, kao što su čestice, klinovi, teren i voda. Većina igara koristi vlastite teksture i efekte, tako da možda nećete primijetiti veliku razliku.</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>Čestice</value>
@@ -3256,7 +3256,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Veličina teksture terena</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>1x je normalna veličina Roblox , niža je veća i zamućenija</value>
+    <value>1x je normalna veličina Roblox, niža je veća i zamućenija</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>Ponovljeno skrivanje terena</value>
@@ -3268,7 +3268,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>NVIDIA FFlagovi su samo za napredne korisnike</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Ove postavke mijenjaju profil upravljačkog programa za NVIDIA sa kojim Roblox radi. Pogrešna vrijednost može sniziti vaš FPS, dodati kašnjenje ulaza, uzrokovati mucanje, vizuelne probleme ili padove, pa čak može spriječiti pokretanje Roblox . Promjene se čuvaju u vašem upravljačkom programu NVIDIA , tako da ostaju nakon što zatvorite ili deinstalirate Voidstrap.</value>
+    <value>Ove postavke mijenjaju profil upravljačkog programa za NVIDIA sa kojim Roblox radi. Pogrešna vrijednost može sniziti vaš FPS, dodati kašnjenje ulaza, uzrokovati mucanje, vizuelne probleme ili padove, pa čak može spriječiti pokretanje Roblox. Promjene se čuvaju u vašem upravljačkom programu NVIDIA, tako da ostaju nakon što zatvorite ili deinstalirate Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Da ih poništite, otvorite Advanced Editor i koristite Reset NIP, koji vraća svaku postavku NVIDIA za Roblox na zadanu vrijednost drajvera. Samo ako ih ovdje ne možete resetirati, ažurirajte ili ponovo instalirajte svoje upravljačke programe za NVIDIA da biste vratili zadane postavke.</value>
@@ -3322,10 +3322,10 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Stari log fajlovi će biti izbrisani.</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogs" xml:space="preserve">
-    <value>DnevniciVoidstrap</value>
+    <value>Dnevnici Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>DnevniciVoidstrap će biti izbrisani.</value>
+    <value>Dnevnici Voidstrap će biti izbrisani.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>Očistite Roblox keš memoriju</value>
@@ -3472,7 +3472,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Potreban je XWayland na Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Naslov, naziv igre, ikona igre i informacije o serveru primjenjuju se samo na Wayland kada je Run Roblox kroz XWayland uključen na stranici Sober .</value>
+    <value>Naslov, naziv igre, ikona igre i informacije o serveru primjenjuju se samo na Wayland kada je Run Roblox kroz XWayland uključen na stranici Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Ostavite prazno da zadržite naslovne setove Roblox</value>
@@ -3703,7 +3703,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Promjena rezolucije (u igri)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>Primjenjuje se na odabrani monitor dok ste u igrici Roblox , a zatim vraća prethodnu rezoluciju kada odete.</value>
+    <value>Primjenjuje se na odabrani monitor dok ste u igrici Roblox, a zatim vraća prethodnu rezoluciju kada odete.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>Prijavite se samo za određeni PlaceId</value>
@@ -4915,7 +4915,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Ograničenje brzine u pozadini aplikacije</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Ograničava maksimalnu brzinu kadrova kada aplikacija radi u pozadini kako bi se smanjila upotreba GPU i CPU .</value>
+    <value>Ograničava maksimalnu brzinu kadrova kada aplikacija radi u pozadini kako bi se smanjila upotreba GPU i CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Režimi niske latencije</value>
@@ -5110,7 +5110,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Rojo, otvori u Ekstenzijama</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>DodatakVoidstrap Studio, otvoren u Ekstenzijama</value>
+    <value>Dodatak Voidstrap Studio, otvoren u Ekstenzijama</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Promijenite lokaciju instalacije</value>
@@ -5125,7 +5125,7 @@ Roblox će biti preuzet kada ga prvi put pokrenete prekoVoidstrap . Možete pril
     <value>Glavni saradnici</value>
   </data>
   <data name="Ui.Misc2.ThePeopleWhoMadeVoidstrapPossible" xml:space="preserve">
-    <value>Ljudi koji su omogućili Voidstrap .</value>
+    <value>Ljudi koji su omogućili Voidstrap.</value>
   </data>
   <data name="Ui.Misc2.LoveEveryoneWithAPurpose" xml:space="preserve">
     <value>Volite svakoga sa svrhom.</value>
@@ -5709,7 +5709,7 @@ Ponovo pokušati ukloniti?</value>
     <value>Delić pravog lista sa ikonama</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Ikone sa imenom{0} pročitane su iz ove verzije Roblox .</value>
+    <value>Ikone sa imenom{0} pročitane su iz ove verzije Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>Raspored ikona nije mogao biti pročitan iz ove verzije, pa se ikone nalaze na listovima.</value>
@@ -5784,7 +5784,7 @@ Ponovo pokušati ukloniti?</value>
     <value>Čeka se da se mod koji se već generira završi</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Pozadini početne stranice potreban je pristup za snimanje ekrana na macOS da biste vidjeli početni ekran Roblox . Dozvolite Voidstrap u Sistemskim postavkama, Privatnost i sigurnost, Snimanje ekrana, a zatim ponovo pokrenite Voidstrap . Čita samo prozor Roblox i nikada ništa ne snima ili sprema.</value>
+    <value>Pozadini početne stranice potreban je pristup za snimanje ekrana na macOS da biste vidjeli početni ekran Roblox. Dozvolite Voidstrap u Sistemskim postavkama, Privatnost i sigurnost, Snimanje ekrana, a zatim ponovo pokrenite Voidstrap. Čita samo prozor Roblox i nikada ništa ne snima ili sprema.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Mod stranice</value>
@@ -6114,7 +6114,7 @@ Greška: {0}</value>
     <value>Snimanje na početku igre</value>
   </data>
   <data name="Ui.Clipper.RecordOnGameStartHint" xml:space="preserve">
-    <value>Automatski započnite snimanje kada započne sesija igre Roblox .</value>
+    <value>Automatski započnite snimanje kada započne sesija igre Roblox.</value>
   </data>
   <data name="Ui.Clipper.RedBorder" xml:space="preserve">
     <value>Crveni okvir ekrana</value>
@@ -6174,7 +6174,7 @@ Greška: {0}</value>
     <value>Kodek kodera</value>
   </data>
   <data name="Ui.Clipper.CodecHint" xml:space="preserve">
-    <value>Format hardverskog enkodera GPU .</value>
+    <value>Format hardverskog enkodera GPU.</value>
   </data>
   <data name="Ui.Clipper.GameAudio" xml:space="preserve">
     <value>Snimite zvuk igre</value>
@@ -6540,7 +6540,7 @@ Greška: {0}</value>
     <value>RiShade sada pokreće službeni ReShade kao preklapanje na vrhu Roblox. Vaši shaderi i unaprijed postavljeni elementi primjenjuju se na svaki kadar i ništa se nikada ne ubacuje u Robloxklijent.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Uključite ga u Extensions, a zatim pritisnite Home u igri da otvorite meni ReShade . Pretpostavke kojima je potrebna dubina procjenjuju se na vašem računaru, a snimci ekrana izgledaju bolje nego ikad.</value>
+    <value>Uključite ga u Extensions, a zatim pritisnite Home u igri da otvorite meni ReShade. Pretpostavke kojima je potrebna dubina procjenjuju se na vašem računaru, a snimci ekrana izgledaju bolje nego ikad.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Otvorite u Ekstenzijama</value>
@@ -6770,7 +6770,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Equalizer</value>
   </data>
   <data name="Ui.Sound.Equalizer.Description" xml:space="preserve">
-    <value>Oblikujte kako Roblox zvuči kroz PipeWire filter. Pogođen je samo Roblox .</value>
+    <value>Oblikujte kako Roblox zvuči kroz PipeWire filter. Pogođen je samo Roblox.</value>
   </data>
   <data name="Ui.Sound.Equalizer.Off" xml:space="preserve">
     <value>Isključeno</value>
@@ -6896,7 +6896,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Ukloniti {0} iz Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Prvo se prijavite na Roblox . Dodaci se preuzimaju sa vašim Roblox nalogom.</value>
+    <value>Prvo se prijavite na Roblox. Dodaci se preuzimaju sa vašim Roblox nalogom.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Ovaj dodatak se plaća. Prvo ga kupite u Creator Storeu.</value>
@@ -6905,7 +6905,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Roblox trenutno ne može poslati ovaj dodatak. Pokušajte ponovo kasnije.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Taj fajl nije dodatak za Roblox Studio .</value>
+    <value>Taj fajl nije dodatak za Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Trenutno nije moguće pristupiti Creator Storeu.</value>
@@ -7115,7 +7115,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Nema</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Prijavite se ili prijavite u prozoru Roblox . Voidstrap sprema nalog čim se prijavite.</value>
+    <value>Prijavite se ili prijavite u prozoru Roblox. Voidstrap sprema nalog čim se prijavite.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Nema instaliranih mapa</value>
@@ -7226,7 +7226,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Fajl dodatka mora biti manji od 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Taj fajl nije datoteka dodatka Roblox .</value>
+    <value>Taj fajl nije datoteka dodatka Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Ime mora imati 3 do 50 znakova.</value>
@@ -7316,7 +7316,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Povezano na {0}. Ponovo pokrenite {0}tako da učita Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Nije moguće povezati se na {0}. Njegova konfiguraciona datoteka je možda oštećena, pogledajte dnevnik Voidstrap .</value>
+    <value>Nije moguće povezati se na {0}. Njegova konfiguraciona datoteka je možda oštećena, pogledajte dnevnik Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Kopirano podešavanje. Zalijepite ga u MCP postavke vaše AI aplikacije.</value>
@@ -7355,7 +7355,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Poništavanje posljednje promjene</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Trenutno stanjeVoidstrap</value>
+    <value>Trenutno stanje Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>postavke</value>
@@ -7512,7 +7512,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Kreirajte Voidstrap mod</value>
   </data>
   <data name="Ui.VoidstrapMods.CreateSubtitle" xml:space="preserve">
-    <value>Odaberite predložak, unesite ime i odmah počnite prilagođavati Voidstrap .</value>
+    <value>Odaberite predložak, unesite ime i odmah počnite prilagođavati Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateLabel" xml:space="preserve">
     <value>Početni šablon</value>
@@ -7646,7 +7646,7 @@ Pošaljite taj fajl onome ko vam pomaže. Lični podaci kao što su korisničko 
     <value>Uređuje FastFlags i Voidstrap postavke iz okna.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateGameHooksDescription" xml:space="preserve">
-    <value>Reaguje na igru  Roblox koja se pridružuje i pokreće mjesta.</value>
+    <value>Reaguje na igru Roblox koja se pridružuje i pokreće mjesta.</value>
   </data>
   <data name="Ui.VoidstrapMods.CreateTab" xml:space="preserve">
     <value>Kreiraj</value>
@@ -7822,7 +7822,7 @@ Voidstrap provjerava svaku datoteku u odnosu na biblioteku prije nego što je in
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} od @{2} nije verifikovan.
 
-NEMOJTE ga instalirati osim ako nemate povjerenja u @{2} . Samo automatske provjere su pregledale ovaj mod, niko nije lično potvrdio da je bezbedan.
+NEMOJTE ga instalirati osim ako nemate povjerenja u @{2}. Samo automatske provjere su pregledale ovaj mod, niko nije lično potvrdio da je bezbedan.
 
 {3}
 
@@ -9692,7 +9692,7 @@ Odaberite drugi folder i pokušajte ponovo.</value>
     <value>Kriva odgovora za analogno kretanje. Linearno = direktno mapiranje, Eksponencijalno = preciznije pri malim brzinama.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>SOCD Mode</value>
+    <value>SOCD način rada</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Kako se suprotni tasteri (W+S, A+D) rešavaju kada se drže istovremeno.</value>
@@ -10795,5 +10795,185 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Samo dva prijatelja koji doživljavaju vrhunski timski rad.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Radnje na računu</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Uklonite sa Voidstrapa</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ovo briše sačuvanu prijavu iz Voidstrapa. Vaš Roblox račun nije promijenjen.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transakcije</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Pogledajte svaku Robux kupovinu, prodaju i isplatu na ovom računu.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transakcije</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux aktivnost za ovaj račun</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Otvori na Robloxu</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Vrsta transakcije</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Raspon datuma</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Ukupni iznosi prate raspon datuma, a lista slijedi tip.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Kupovine</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Prodaja</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux kupovine</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grupne isplate</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premijske isplate</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux transferi</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Trgovine</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate prodaja</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Provizije</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Potrošnja na oglase</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Povrat novca</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Danas</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Proteklih 7 dana</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Proteklih 30 dana</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Prošle godine</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Odlazni Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux na čekanju</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux iz prodaje koji Roblox još uvijek obrađuje.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Nema aktivnosti u ovom rasponu.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivnost</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Nema transakcija za ovu vrstu na ovom računu.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Prikaz {0} transakcija</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Sve {0} transakcije</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Prikaz najnovijih {0} transakcija. Odaberite vrstu da suzite listu.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Pokaži više</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Ovaj račun nema sačuvanu prijavu. Dodajte ga ponovo u upravljanju računom.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox nije prihvatio ovu sačuvanu prijavu. Prijavite se ponovo u upravljanju računom.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox trenutno ograničava zahtjeve. Pokušajte ponovo za minut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transakcije se ne mogu učitati. Pokušajte ponovo za trenutak.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium stipendije</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Prodaja robe</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux kupovine</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium stipendije</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premijske isplate</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupne isplate premija</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grupne isplate</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Zarada od trgovine</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate prodaja</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Prihodi od oglasa</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Kupovine</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Troškovi trgovine</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Potrošnja na oglase</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Prihod od grupnih oglasa</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Isplate za angažman</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Isplate grupnog angažmana</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Incoming Robux</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

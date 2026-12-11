@@ -355,7 +355,7 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
     <value>Vista</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Rík nærvera</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Hjálp</value>
@@ -726,7 +726,7 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
     <value>Sérstakar þakkir</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap gaffal.</value>
+    <value>Corestrap-forkur.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord þjónn</value>
@@ -1403,7 +1403,7 @@ Viltu virkja prófunarham?</value>
     <value>Stúdíó</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox stúdíó</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Leikmannaskrár</value>
@@ -1464,7 +1464,7 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
     <value>Nýjustu uppfærslur og tilkynningar</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Edrú</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Stilla Linux keyrslutíma Voidstrap kynnir Roblox með. Sober rekur spilarann, Vinegar rekur Studio. Voidstrap breytir aðeins valmöguleikum sem þú hnekkir sérstaklega.</value>
@@ -2260,7 +2260,7 @@ Hvað myndir þú vilja gera?</value>
     <value>Stillingum breytt</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Segja frá</value>
+    <value>Loka</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Endurræstu Voidstrap til að beita þessari breytingu.</value>
@@ -6567,7 +6567,7 @@ Villa: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rósmarín</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Stilltu hvernig Rosemary keyrir macOS útgáfur af Roblox og Roblox Studio á Linux.</value>
@@ -6678,7 +6678,7 @@ Villa: {0}</value>
     <value>{0} var uppfært</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Text" xml:space="preserve">
-    <value>Leikur sem þú gafst upp á Roblox er með nýja uppfærslu.</value>
+    <value>Leikur sem þú merktir sem uppáhalds á Roblox er með nýja uppfærslu.</value>
   </data>
   <data name="Ui.Integrations.FriendsAndFavorites.Title" xml:space="preserve">
     <value>Vinir og eftirlæti</value>
@@ -8459,7 +8459,7 @@ Leyfa það?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox stúdíó</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Flytja inn stillingar</value>
@@ -10796,5 +10796,185 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Bara tveir vinir upplifa hámarks teymisvinnu.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Reikningsaðgerðir</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Fjarlægðu úr Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Þetta eyðir vistuðu innskráningu frá Voidstrap. Roblox reikningnum þínum er ekki breytt.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Viðskipti</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Sjáðu öll Robux kaup, sölu og útborgun á þessum reikningi.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Viðskipti</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux virkni fyrir þennan reikning</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Opið á Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tegund viðskipta</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Dagsetningarbil</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Heildartölur fylgja dagsetningarbilinu, listinn fylgir tegundinni.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Innkaup</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Sala</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux kaup</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Hópútborganir</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium útborganir</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux millifærslur</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Viðskipti</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Skipti þróunaraðila</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Hlutdeildarsala</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Umboðslaun</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Auglýsingaeyðsla</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Endurgreiðslur</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Í dag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Síðustu 7 dagar</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Síðustu 30 dagar</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Síðastliðið ár</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux á innleið</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Fráfarandi Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux í bið</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux frá sölu sem Roblox er enn að vinna úr.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Engin virkni á þessu sviði.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Virkni</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Engar færslur fyrir þessa tegund á þessum reikningi.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Sýnir {0} færslur</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Allar {0} færslur</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Sýnir nýjustu {0} færslurnar. Veldu tegund til að þrengja listann.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Í bið</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Sýna meira</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Þessi reikningur hefur engin vistuð innskráning. Bættu því við aftur í Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox samþykkti ekki þessa vistuðu innskráningu. Skráðu þig aftur inn í Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox er að takmarka beiðnir núna. Reyndu aftur eftir eina mínútu.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Ekki var hægt að hlaða færslum. Reyndu aftur eftir augnablik.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Iðgjaldsstyrkur</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Sala á vörum</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux kaup</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Iðgjaldsstyrkur</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium útborganir</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Hópiðgjaldagreiðslur</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Hópútborganir</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Viðskiptatekjur</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Hlutdeildarsala</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Auglýsingatekjur</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Innkaup</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Viðskiptakostnaður</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Auglýsingaeyðsla</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Skipti þróunaraðila</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Auglýsingatekjur hópa</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Útborganir fyrir trúlofun</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Greiðslur fyrir hóp þátttöku</value>
   </data>
 </root>

@@ -355,7 +355,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>சேமிக்கவும்</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>டிஸ்கார்ட் ரிச் பிரசன்ஸ்</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>உதவி</value>
@@ -590,7 +590,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>மரபு (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>ரோப்லாக்ஸ் (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>விஸ்டா (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>இயல்புநிலை (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>விண்டோஸ் 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>விண்டோஸ் 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>விண்டோஸ் 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -647,10 +647,10 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>வோக்சல் (கட்டம் 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>நேரடி3D 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>நேரடி3D 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>தனியார் சர்வர்</value>
@@ -701,7 +701,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>நீலம்</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>வெற்றிட பட்டை</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap புதிய பதிப்பிற்கு மேம்படுத்தப்பட்டுள்ளது</value>
@@ -884,7 +884,7 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>காட்சி அளவீடு மூலம் ரெண்டரிங் தரத்தைப் பாதுகாக்கவும்</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>வேகமான கொடிகள்</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>எழுத்துரு கோப்புகள்</value>
@@ -1353,7 +1353,7 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>வல்கன்</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ஏற்றவும்</value>
@@ -1403,7 +1403,7 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>ஸ்டுடியோ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ரோப்லாக்ஸ் ஸ்டுடியோ</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>பிளேயர் பதிவுகள்</value>
@@ -1651,10 +1651,10 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
 இந்தக் கட்டுப்பாடுகளை ஏற்று தொடர, கீழே காட்டப்பட்டுள்ள சரியான சொற்றொடரை உள்ளிடவும்.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}வி)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>ரோப்லாக்ஸ் விஎன்ஜி</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>வியட்நாம் வீரர் வாடிக்கையாளர். உள்நுழைவது உங்கள் கணக்கை மாற்றுகிறது மற்றும் உலகளாவிய பயன்பாட்டு அணுகலை நீக்குகிறது.</value>
@@ -1702,7 +1702,7 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>தேர்ந்தெடுக்கப்பட்ட அடாப்டர் கிடைக்கவில்லை. புதுப்பித்து அடாப்டரைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
   <data name="Mtu.Rejected" xml:space="preserve">
-    <value>Windows , MTUகுறியீட்டை {0}ஐப் பயன்படுத்த முடியவில்லை. உங்கள் அடாப்டர் இந்த மதிப்பை ஆதரிக்காமல் இருக்கலாம்.</value>
+    <value>Windows, MTUகுறியீட்டை {0}ஐப் பயன்படுத்த முடியவில்லை. உங்கள் அடாப்டர் இந்த மதிப்பை ஆதரிக்காமல் இருக்கலாம்.</value>
   </data>
   <data name="Mtu.Applied" xml:space="preserve">
     <value>MTU {0} பைட்டுகளாக அமைக்கப்பட்டு சரிபார்க்கப்பட்டது. தேர்ந்தெடுக்கப்பட்ட அடாப்டரில் உள்ள அனைத்து பயன்பாடுகளுக்கும் பொருந்தும்.</value>
@@ -1831,7 +1831,7 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>சொந்த சாளரம் குறைக்கப்பட்டது</value>
   </data>
   <data name="OverlayDiagnostics.MissingCrosshair" xml:space="preserve">
-    <value>கிராஸ்ஷேர் உள்ளமைக்கப்பட்டுள்ளது, ஆனால் இந்தச் செயல்பாட்டில் குறுக்கு நாற்காலி சாளரமோ அல்லது செயலில் உள்ள கம்போசிட்டர் குறுக்கு நாற்காலியோ கண்டறியப்படவில்லை.</value>
+    <value>கிராஸ்ஹேர் உள்ளமைக்கப்பட்டுள்ளது, ஆனால் இந்தச் செயல்பாட்டில் கிராஸ்ஹேர் சாளரமோ அல்லது செயலில் உள்ள கம்போசிட்டர் கிராஸ்ஹேரோ கண்டறியப்படவில்லை.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
     <value>புள்ளிவிவரங்கள் கட்டமைக்கப்பட்டுள்ளன, ஆனால் இந்தச் செயல்பாட்டில் புள்ளிவிவரங்கள் சாளரம் எதுவும் காணப்படவில்லை. இது உருவாக்கம் தோல்வியை நிறுவாது அல்லது மற்றொரு Voidstrap செயல்முறையை நிராகரிக்காது.</value>
@@ -2623,7 +2623,7 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
     <value>ஸ்டுடியோ ஐகான்</value>
   </data>
   <data name="Ui.Appearance.StudioIconDescription" xml:space="preserve">
-    <value>Roblox Studioஐ துவக்கும்போது பூட்ஸ்ட்ராப்பரில் காட்டப்படும் ஐகான் .</value>
+    <value>Roblox Studioஐ துவக்கும்போது பூட்ஸ்ட்ராப்பரில் காட்டப்படும் ஐகான்.</value>
   </data>
   <data name="Ui.Appearance.Customization" xml:space="preserve">
     <value>தனிப்பயனாக்கம்</value>
@@ -3034,7 +3034,7 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
     <value>GIF இணைப்பு</value>
   </data>
   <data name="Ui.Mods.AnimatedGifUrlToUseAs" xml:space="preserve">
-    <value>குறுக்கு நாற்காலியாகப் பயன்படுத்த அனிமேஷன் செய்யப்பட்ட GIF URL .</value>
+    <value>குறுக்கு நாற்காலியாகப் பயன்படுத்த அனிமேஷன் செய்யப்பட்ட GIF URL.</value>
   </data>
   <data name="Ui.Mods.FillAndOutline" xml:space="preserve">
     <value>நிரப்பவும் மற்றும் கோடிட்டுக் காட்டவும்.</value>
@@ -4999,7 +4999,7 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
     <value>படைப்பாளிகள்</value>
   </data>
   <data name="Ui.Pages.NVIDIAFFlagEditor" xml:space="preserve">
-    <value>NVIDIA FFlag Editor</value>
+    <value>என்விடியா ஃபிளாக் எடிட்டர்</value>
   </data>
   <data name="Ui.Pages.ManageNVIDIASettingsSavedInYour" xml:space="preserve">
     <value>உங்கள் NIP சுயவிவரத்தில் சேமிக்கப்பட்ட NVIDIA அமைப்புகளை நிர்வகிக்கவும்.</value>
@@ -7220,7 +7220,7 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
     <value>முதலில் ஒரு செருகுநிரல் கோப்பைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>.rbxm மற்றும் .rbxmx செருகுநிரல் கோப்புகளை மட்டுமே வெளியிட முடியும்.</value>
+    <value>.rbxm மற்றும்.rbxmx செருகுநிரல் கோப்புகளை மட்டுமே வெளியிட முடியும்.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>செருகுநிரல் கோப்பு 50 எம்பிக்குக் குறைவாக இருக்க வேண்டும்.</value>
@@ -7593,10 +7593,10 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
     <value>இறக்குமதி</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>.vsmod அல்லது .zip கோப்பிலிருந்து ஒரு மோடை நிறுவவும். நீங்கள் கோப்பை இந்தப் பக்கத்தில் விடலாம்.</value>
+    <value>.vsmod அல்லது.zip கோப்பிலிருந்து ஒரு மோடை நிறுவவும். நீங்கள் கோப்பை இந்தப் பக்கத்தில் விடலாம்.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>இதைப் பகிர, இந்த மோடை .vsmod கோப்பாக ஏற்றுமதி செய்யவும்</value>
+    <value>இதைப் பகிர, இந்த மோடை.vsmod கோப்பாக ஏற்றுமதி செய்யவும்</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>ஐகானை மாற்றவும்</value>
@@ -7605,7 +7605,7 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
     <value>ஐகான்</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>.ico என்பதைத் தேர்ந்தெடுக்கவும்</value>
+    <value> .ico என்பதைத் தேர்ந்தெடுக்கவும்</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>ஐகான் கோப்புகள் (*.ico)|*.ico</value>
@@ -8455,10 +8455,10 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>உங்கள் தேடலுக்குப் பொருந்தும் மோட் இல்லை</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>ரோப்லாக்ஸ்</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ரோப்லாக்ஸ் ஸ்டுடியோ</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>அமைப்புகளை இறக்குமதி செய்</value>
@@ -8482,7 +8482,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>.NET இயக்கச் சூழல்</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>.நெட் {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>ஆப்பைத் தேர்வு செய்</value>
@@ -8805,7 +8805,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>முழுத்திரையில் உங்கள் மவுஸ் திரையின் மேற்பகுதியை அடையும்போது Roblox தலைப்புப் பட்டி கீழே இறங்குவதைத் தடுக்கிறது.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>ரோப்லாக்ஸ் வி.ஆர்</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR மூலம் உங்கள் ஹெட்செட்டில் Roblox ஐ இயக்கவும்</value>
@@ -9513,7 +9513,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>அதிகபட்சம்</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>பிசி (விண்டோஸ் 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>மொபைல் (Pixel 7)</value>
@@ -9773,10 +9773,10 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>செயலாக்குகிறது...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>ரோப்லாக்ஸ் ஃபிளாக்ஸ்</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>என்விடியா கொடிகள்</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>சமச்சீர், பரிந்துரைக்கப்படுகிறது</value>
@@ -10431,7 +10431,7 @@ RiShade-ஐ இயக்கவா?</value>
     <value>Voidstrap சுற்றப்பட்டது {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap மூடப்பட்ட {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox இல் உள்நுழையவும் அல்லது உங்கள் {0} Wrapped உருவாக்க பயனர்பெயரை உள்ளிடவும்.</value>
@@ -10795,5 +10795,185 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>இரண்டு நண்பர்கள் மட்டுமே சிறந்த குழுப்பணியை அனுபவிக்கின்றனர்.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>கணக்கு நடவடிக்கைகள்</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap இலிருந்து அகற்று</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>இது Voidstrap இலிருந்து சேமிக்கப்பட்ட உள்நுழைவை நீக்குகிறது. உங்கள் Roblox கணக்கு மாற்றப்படவில்லை.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>பரிவர்த்தனைகள்</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>இந்தக் கணக்கில் ஒவ்வொரு Robux வாங்குதல், விற்பனை மற்றும் செலுத்துதல் ஆகியவற்றைப் பார்க்கவும்.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>பரிவர்த்தனைகள்</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>இந்தக் கணக்கிற்கான Robux செயல்பாடு</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox இல் திறக்கவும்</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>பரிவர்த்தனை வகை</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>தேதி வரம்பு</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>மொத்தம் தேதி வரம்பைப் பின்பற்றுகிறது, பட்டியல் வகையைப் பின்பற்றுகிறது.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>கொள்முதல்</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>விற்பனை</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ரோபக்ஸ் கொள்முதல்</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>குழு செலுத்துதல்கள்</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>பிரீமியம் செலுத்துதல்கள்</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>ரோபக்ஸ் இடமாற்றங்கள்</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>வர்த்தகங்கள்</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>டெவலப்பர் பரிமாற்றம்</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>இணை விற்பனை</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>கமிஷன்கள்</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>விளம்பர செலவு</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>பணத்தைத் திரும்பப் பெறுதல்</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>இன்று</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>கடந்த 7 நாட்கள்</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>கடந்த 30 நாட்கள்</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>கடந்த வருடம்</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>உள்வரும் ரோபக்ஸ்</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>வெளிச்செல்லும் ரோபக்ஸ்</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>நிலுவையில் உள்ள Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox இன்னும் செயலாக்கத்தில் இருக்கும் விற்பனையிலிருந்து Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>இந்த வரம்பில் செயல்பாடு இல்லை.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>செயல்பாடு</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>இந்தக் கணக்கில் இந்த வகைக்கான பரிவர்த்தனைகள் இல்லை.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} பரிவர்த்தனைகளைக் காட்டுகிறது</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>அனைத்து {0} பரிவர்த்தனைகளும்</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>புதிய {0} பரிவர்த்தனைகளைக் காட்டுகிறது. பட்டியலைக் குறைக்க ஒரு வகையைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>நிலுவையில் உள்ளது</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>மேலும் காட்டு</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>இந்தக் கணக்கில் சேமிக்கப்பட்ட உள்நுழைவு இல்லை. கணக்கு மேலாளரில் அதை மீண்டும் சேர்க்கவும்.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>இந்த சேமித்த உள்நுழைவை Roblox ஏற்கவில்லை. கணக்கு மேலாளரில் மீண்டும் உள்நுழையவும்.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox இப்போது கோரிக்கைகளை வரம்பிடுகிறது. ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>பரிவர்த்தனைகளை ஏற்ற முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>பிரீமியம் உதவித்தொகை</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>பொருட்களின் விற்பனை</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ரோபக்ஸ் கொள்முதல்</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>பிரீமியம் உதவித்தொகை</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>பிரீமியம் செலுத்துதல்கள்</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>குழு பிரீமியம் செலுத்துதல்</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>குழு செலுத்துதல்கள்</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>வர்த்தக வருவாய்</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>இணை விற்பனை</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>விளம்பர வருவாய்</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>கொள்முதல்</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>வர்த்தக செலவுகள்</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>விளம்பர செலவு</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>டெவலப்பர் பரிமாற்றம்</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>குழு விளம்பர வருவாய்</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>நிச்சயதார்த்த பணம்</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>குழு நிச்சயதார்த்த பணம்</value>
   </data>
 </root>

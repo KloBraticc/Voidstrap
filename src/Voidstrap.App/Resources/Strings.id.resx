@@ -2872,7 +2872,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Belum ada set kursor. Tekan Baru untuk membuatnya, atau impor zip.</value>
   </data>
   <data name="Ui.Mods.Folder" xml:space="preserve">
-    <value>Folder</value>
+    <value>Map</value>
   </data>
   <data name="Ui.Mods.OpenTheCursorSetsFolder" xml:space="preserve">
     <value>Buka folder set kursor</value>
@@ -3343,7 +3343,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Jarak rumput</value>
   </data>
   <data name="Ui.FastFlags.Min" xml:space="preserve">
-    <value>Min</value>
+    <value>Minimal</value>
   </data>
   <data name="Ui.FastFlags.Max" xml:space="preserve">
     <value>Maks</value>
@@ -3379,7 +3379,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Seberapa padat kotak terlihat</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>kancing</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Pola studs pada part</value>
@@ -3535,7 +3535,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Kurangi sumber daya saat Roblox tidak aktif</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Penjodoh Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Aktifkan</value>
@@ -3616,7 +3616,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Jangan pernah biarkan Voidstrap memilih server untuk game ini</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Tempatkan identitas</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Biarkan Voidstrap memilih server untuk game ini lagi</value>
@@ -3640,7 +3640,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Voidstrap berhenti mencoba setelah sekian kali sambung ulang agar tidak pernah berulang terus.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Bergabunglah dengan API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Endpoint bergabung Roblox mana yang ditanyai Voidstrap untuk lokasi server. Ubah hanya jika bergabung berhenti berfungsi.</value>
@@ -3850,7 +3850,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Tutup saat keluar dari game itu</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID Tempat</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Lokasi instalasi</value>
@@ -3904,7 +3904,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Menampilkan Discord RPC Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>RPC tali kekosongan</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Reset pabrik</value>
@@ -4021,7 +4021,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Memilih backend grafis yang dipakai Voidstrap untuk menggambar dirinya. Otomatis memilih yang tercepat yang didukung sistem Anda. Perubahan berlaku saat Voidstrap dimulai berikutnya.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
-    <value>Overlay</value>
+    <value>Hamparan</value>
   </data>
   <data name="Ui.SessionNotify.OverlayShortcut" xml:space="preserve">
     <value>Pintasan overlay</value>
@@ -4078,7 +4078,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Kanan bawah</value>
   </data>
   <data name="Ui.SessionNotify.Horizontal" xml:space="preserve">
-    <value>Horizontal</value>
+    <value>Horisontal</value>
   </data>
   <data name="Ui.SessionNotify.Vertical" xml:space="preserve">
     <value>Vertikal</value>
@@ -4117,7 +4117,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Lencana dan pengingat pintasan mengikuti Server</value>
   </data>
   <data name="Ui.SessionNotify.Server" xml:space="preserve">
-    <value>Server</value>
+    <value>pelayan</value>
   </data>
   <data name="Ui.SessionNotify.Friends" xml:space="preserve">
     <value>Teman</value>
@@ -4408,7 +4408,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Aktifkan vinyet untuk mengurangi mabuk gerak.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Profil Mikro</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Aktifkan server microprofiler Roblox.</value>
@@ -4480,7 +4480,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Lihat apa yang bisa dibuat di Roblox dalam genre populer dengan pengalaman siap pakai, atau mulai dari awal.</value>
   </data>
   <data name="Ui.Session.Browser" xml:space="preserve">
-    <value>Browser</value>
+    <value>Peramban</value>
   </data>
   <data name="Ui.Session.MuteOrUnmuteThisTab" xml:space="preserve">
     <value>Bisukan atau bunyikan tab ini</value>
@@ -4585,7 +4585,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Sesi </value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Chat dengan teman</value>
@@ -4810,7 +4810,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Backend grafis yang dipakai Wine untuk Studio. DXVK cocok untuk sebagian besar sistem.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Mode Game Liar</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Meminta GameMode menyetel sistem selama Studio berjalan.</value>
@@ -5074,7 +5074,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Penimpaan yang memengaruhi perilaku GPU dan fitur driver.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>BAR yang dapat diubah ukurannya</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Memungkinkan CPU mengakses seluruh memori GPU pada sistem yang didukung.</value>
@@ -5188,7 +5188,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Kelola FastFlags Anda. Tanda centang di Preset berarti flag tersedia di pengaturan FFlag, sedangkan tanda silang berarti tidak.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Prasetel</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Buka pengaturan FFlag untuk menambahkan FFlag Preset.</value>
@@ -5311,10 +5311,10 @@ Apa yang ingin Anda lakukan?</value>
     <value>Tidak melihat overlay?</value>
   </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
-    <value>Info</value>
+    <value>Informasi</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Bendera FF</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Waktu bermain</value>
@@ -5371,7 +5371,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Bisukan / bunyikan</value>
   </data>
   <data name="Ui.Misc2.Equalizer" xml:space="preserve">
-    <value>Equalizer</value>
+    <value>Ekualiser</value>
   </data>
   <data name="Ui.Misc2.TuneHowYourAudioSoundsPick" xml:space="preserve">
     <value>Atur suara audio Anda. Pilih preset atau seret pita frekuensinya, langsung diterapkan dan disimpan otomatis.</value>
@@ -5476,7 +5476,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Aktif</value>
   </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Chat</value>
+    <value>Mengobrol</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Memuat chat Anda</value>
@@ -5713,7 +5713,7 @@ Apa yang ingin Anda lakukan?</value>
     <value>Tempel Base64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? tidak dapat terhubung ke ?</value>
+    <value>? tidak dapat terhubung ke?</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>Pratinjau kursor</value>
@@ -6624,7 +6624,7 @@ Kesalahan: {0}</value>
     <value>Studio Roblox</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sadar</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6909,7 +6909,7 @@ Kesalahan: {0}</value>
     <value>Tampilan</value>
   </data>
   <data name="Menu.Rosemary.Group.Input" xml:space="preserve">
-    <value>Input</value>
+    <value>Masukan</value>
   </data>
   <data name="Menu.Rosemary.VSync.Title" xml:space="preserve">
     <value>Sinkronisasi vertikal</value>
@@ -7073,7 +7073,7 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
     <value>Segarkan perangkat</value>
   </data>
   <data name="Ui.Sound.Equalizer.Title" xml:space="preserve">
-    <value>Equalizer</value>
+    <value>Ekualiser</value>
   </data>
   <data name="Ui.Sound.Equalizer.Description" xml:space="preserve">
     <value>Atur suara Roblox melalui filter PipeWire. Hanya Roblox yang terpengaruh.</value>
@@ -7307,7 +7307,7 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
     <value>Berganti akun memerlukan Sober. Rosemary memiliki login sendiri, jadi beralihlah ke Sober untuk memakai akun tersimpan.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Tempel cookie .ROBLOSECURITY</value>
+    <value>Tempel cookie.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Belum ada akun tersimpan. Tambahkan satu untuk berganti akun dengan sekali klik.</value>
@@ -7334,7 +7334,7 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Premi</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Teman</value>
@@ -7526,7 +7526,7 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
     <value>Pilih file plugin terlebih dahulu.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Hanya file plugin .rbxm dan .rbxmx yang dapat diterbitkan.</value>
+    <value>Hanya file plugin.rbxm dan.rbxmx yang dapat diterbitkan.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>File plugin harus kurang dari 50 MB.</value>
@@ -7781,7 +7781,7 @@ Kirim file tersebut kepada orang yang membantu Anda. Data pribadi seperti nama p
     <value>Subplace dari {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
-    <value>Place {0}</value>
+    <value>Tempat {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsImportFailed" xml:space="preserve">
     <value>Tidak dapat mengimpor ikon: {0}</value>
@@ -7854,7 +7854,7 @@ Mod Voidstrap dapat mengubah cara kerja Voidstrap dan mengubah pengaturannya. Ak
     <value>Buat dan edit</value>
   </data>
   <data name="Ui.VoidstrapMods.EditButton" xml:space="preserve">
-    <value>Edit</value>
+    <value>Sunting</value>
   </data>
   <data name="Ui.VoidstrapMods.TestButton" xml:space="preserve">
     <value>Jalankan pengujian</value>
@@ -7872,7 +7872,7 @@ Mod Voidstrap dapat mengubah cara kerja Voidstrap dan mengubah pengaturannya. Ak
     <value>File baru</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts atau panel.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Hapus file</value>
@@ -7899,10 +7899,10 @@ Mod Voidstrap dapat mengubah cara kerja Voidstrap dan mengubah pengaturannya. Ak
     <value>Impor</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Instal mod dari file .vsmod atau .zip. Anda juga dapat melepas file ke halaman ini.</value>
+    <value>Instal mod dari file.vsmod atau.zip. Anda juga dapat melepas file ke halaman ini.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Ekspor mod ini sebagai file .vsmod untuk dibagikan</value>
+    <value>Ekspor mod ini sebagai file.vsmod untuk dibagikan</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Ubah ikon</value>
@@ -8184,13 +8184,13 @@ Mod yang saling tumpang tindih dapat membuat Roblox terlihat atau berperilaku an
     <value>Jelajahi dan edit kode mod Voidstrap Anda</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
-    <value>File</value>
+    <value>Mengajukan</value>
   </data>
   <data name="Ui.VsEditor.View" xml:space="preserve">
     <value>Tampilan</value>
   </data>
   <data name="Ui.VsEditor.Build" xml:space="preserve">
-    <value>Build</value>
+    <value>Membangun</value>
   </data>
   <data name="Ui.VsEditor.Test" xml:space="preserve">
     <value>Uji</value>
@@ -8220,7 +8220,7 @@ Mod yang saling tumpang tindih dapat membuat Roblox terlihat atau berperilaku an
     <value>Penjelajah Solusi</value>
   </data>
   <data name="Ui.VsEditor.Output" xml:space="preserve">
-    <value>Output</value>
+    <value>Keluaran</value>
   </data>
   <data name="Ui.VsEditor.Ready" xml:space="preserve">
     <value>Siap</value>
@@ -8244,7 +8244,7 @@ Mod yang saling tumpang tindih dapat membuat Roblox terlihat atau berperilaku an
     <value>Kekuatan gambar</value>
   </data>
   <data name="Ui.EditorSettings.Font" xml:space="preserve">
-    <value>Font</value>
+    <value>huruf</value>
   </data>
   <data name="Ui.EditorSettings.FontSize" xml:space="preserve">
     <value>Ukuran font</value>
@@ -8765,7 +8765,7 @@ Izinkan?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Impor pengaturan</value>
@@ -8786,7 +8786,7 @@ Izinkan?</value>
     <value>Tidak ditemukan, Anda bisa memilih filenya sendiri</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Runtime .NET</value>
+    <value>Runtime.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -9439,7 +9439,7 @@ Instal SteamVR sekarang?</value>
     <value>Server Pribadi</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>Rp$ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Pengendali</value>
@@ -10080,10 +10080,10 @@ Pilih folder lain dan coba lagi.</value>
     <value>Pengolahan...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Bendera Roblox</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Bendera NVIDIA FF</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Seimbang, Direkomendasikan</value>
@@ -10579,7 +10579,7 @@ Aktifkan RiShade?</value>
     <value>1 sesi dikelompokkan menurut durasi</value>
   </data>
   <data name="Stats.Games.Description.One" xml:space="preserve">
-    <value>1 game · {0}</value>
+    <value>1 pertandingan · {0}</value>
   </data>
   <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
     <value>{0} game · 1 kali bergabung</value>
@@ -10738,7 +10738,7 @@ Aktifkan RiShade?</value>
     <value>Voidstrap Dibungkus {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap Dibungkus {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Masuk ke Roblox atau masukkan nama pengguna untuk membuat {0} Wrapped Anda.</value>
@@ -11102,5 +11102,185 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Hanya dua sahabat yang mengalami kerja tim puncak.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Tindakan akun</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Hapus dari Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ini menghapus login yang disimpan dari Voidstrap. Akun Roblox Anda tidak diubah.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaksi</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Lihat setiap pembelian, penjualan, dan pembayaran Robux di akun ini.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaksi</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Aktivitas Robux untuk akun ini</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Buka di Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Jenis transaksi</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Rentang tanggal</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totalnya mengikuti rentang tanggal, daftarnya mengikuti jenisnya.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Pembelian</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Penjualan</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Pembelian Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Pembayaran grup</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Pembayaran premi</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Transfer Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Perdagangan</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Pertukaran Pengembang</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Penjualan afiliasi</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komisi</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Pembelanjaan iklan</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Pengembalian dana</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 hari terakhir</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 hari terakhir</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Tahun lalu</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux masuk</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux keluar</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux yang tertunda</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux dari penjualan yang masih diproses Roblox.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Tidak ada aktivitas dalam rentang ini.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitas</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Tidak ada transaksi untuk jenis ini di akun ini.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Menampilkan {0} transaksi</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Semua {0} transaksi</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Menampilkan {0} transaksi terbaru. Pilih jenis untuk mempersempit daftar.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Tertunda</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Tampilkan lebih banyak</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Akun ini tidak memiliki login tersimpan. Tambahkan lagi di Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox tidak menerima login tersimpan ini. Masuk lagi di Manajer Akun.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox membatasi permintaan saat ini. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transaksi tidak dapat dimuat. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Tunjangan premi</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Penjualan barang</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Pembelian Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Tunjangan premi</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Pembayaran premi</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Pembayaran premi kelompok</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Pembayaran grup</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Pendapatan perdagangan</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Penjualan afiliasi</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Pendapatan iklan</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Pembelian</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Biaya perdagangan</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Pembelanjaan iklan</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Pertukaran Pengembang</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Pendapatan iklan grup</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Pembayaran keterlibatan</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Pembayaran keterlibatan grup</value>
   </data>
 </root>

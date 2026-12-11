@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap Windows হোস্ট ফাইল থেকে অবশিষ্ট AssetWarp রাউটিং সরাতে পারেনি৷ এটি সরানো না হওয়া পর্যন্ত Roblox টেক্সচার বা অন্যান্য সম্পদ লোড করতে সক্ষম হবে না। এটি সাফ করতে প্রশাসক হিসাবেVoidstrap চালান।</value>
+    <value>Voidstrap Windows হোস্ট ফাইল থেকে অবশিষ্ট AssetWarp রাউটিং সরাতে পারেনি৷ এটি সরানো না হওয়া পর্যন্ত Roblox টেক্সচার বা অন্যান্য সম্পদ লোড করতে সক্ষম হবে না। এটি সাফ করতে প্রশাসক হিসাবে Voidstrap চালান।</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox Fleasion এবং AssetWarp প্যাচ করেছে, তাই তারা আর কাজ করে না। Voidstrap এখন আপনার সিস্টেমে থাকা AssetWarp-এর কনফিগার, ক্যাশে এবং নিরাপত্তা শংসাপত্র সহ সমস্ত কিছু সরিয়ে ফেলছে।
 
-Windows আপনাকে পরবর্তী শংসাপত্র মুছে ফেলার বিষয়টি নিশ্চিত করতে বলবে। ক্লিনআপ শেষ করতে হ্যাঁ ক্লিক করুন যাতেRoblox স্বাভাবিকভাবে চলতে থাকে।</value>
+Windows আপনাকে পরবর্তী শংসাপত্র মুছে ফেলার বিষয়টি নিশ্চিত করতে বলবে। ক্লিনআপ শেষ করতে হ্যাঁ ক্লিক করুন যাতে Roblox স্বাভাবিকভাবে চলতে থাকে।</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox বর্তমানে চলছে, এবং অন্য একটি উদাহরণ চালু করলে এটি বন্ধ হয়ে যাবে। আপনি কি লঞ্চ করা চালিয়ে যাওয়ার বিষয়ে নিশ্চিত?</value>
@@ -132,7 +132,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>আনইনস্টল করার আগে আপনাকে অবশ্যই প্রথমে Voidstrap ইনস্টল করতে হবে।</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>Voidstrap ডাউনলোড এবং Robloxইনস্টল করার জন্য পর্যাপ্ত ডিস্ক স্পেস নেই৷ অনুগ্রহ করে কিছু ডিস্ক স্থান খালি করুন এবং আবার চেষ্টা করুন।</value>
+    <value>Voidstrap ডাউনলোড এবং Roblox ইনস্টল করার জন্য পর্যাপ্ত ডিস্ক স্পেস নেই৷ অনুগ্রহ করে কিছু ডিস্ক স্থান খালি করুন এবং আবার চেষ্টা করুন।</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
     <value>Voidstrap পরিবর্তনগুলি প্রয়োগ করা হচ্ছে...</value>
@@ -141,7 +141,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>{product}কনফিগার করা হচ্ছে...</value>
   </data>
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
-    <value>Robloxএর সাথে সংযুক্ত হচ্ছে...</value>
+    <value>Roblox এর সাথে সংযুক্ত হচ্ছে...</value>
   </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}শুরু হচ্ছে...</value>
@@ -331,10 +331,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>Voidstrap সফলভাবে আনইনস্টল হয়েছে৷</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox বর্তমানে চলছে, কিন্তু Voidstrapআনইনস্টল করার আগে অবশ্যই বন্ধ করতে হবে। আপনি কি এখনRoblox বন্ধ করতে চান?</value>
+    <value>Roblox বর্তমানে চলছে, কিন্তু Voidstrap আনইনস্টল করার আগে অবশ্যই বন্ধ করতে হবে। আপনি কি এখন Roblox বন্ধ করতে চান?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox-এর জন্য Windows মিডিয়া ফাউন্ডেশন উপাদানগুলির ব্যবহার প্রয়োজন৷ আপনি তাদের অনুপস্থিত বলে মনে হচ্ছে, সম্ভবত আপনি Windows এর একটি N সংস্করণ ব্যবহার করছেন। অনুগ্রহ করে প্রথমে সেগুলি ইনস্টল করুন এবং তারপরRoblox চালু করুন৷</value>
+    <value>Roblox-এর জন্য Windows মিডিয়া ফাউন্ডেশন উপাদানগুলির ব্যবহার প্রয়োজন৷ আপনি তাদের অনুপস্থিত বলে মনে হচ্ছে, সম্ভবত আপনি Windows এর একটি N সংস্করণ ব্যবহার করছেন। অনুগ্রহ করে প্রথমে সেগুলি ইনস্টল করুন এবং তারপর Roblox চালু করুন৷</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>একক যোগ করুন</value>
@@ -355,13 +355,13 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>সংরক্ষণ করুন</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>ডিসকর্ড রিচ প্রেজেন্স</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>সাহায্য</value>
   </data>
   <data name="Common.ImportJson" xml:space="preserve">
-    <value>JSONআমদানি করুন</value>
+    <value>JSON আমদানি করুন</value>
   </data>
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>লগ ফাইল খুলুন</value>
@@ -395,10 +395,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>হ্যাঁ</value>
   </data>
   <data name="ContextMenu.CloseRoblox" xml:space="preserve">
-    <value>Robloxবন্ধ করুন</value>
+    <value>Roblox বন্ধ করুন</value>
   </data>
   <data name="ContextMenu.CloseRobloxMessage" xml:space="preserve">
-    <value>আপনি কি Robloxবন্ধ করার বিষয়ে নিশ্চিত? এটি জোরপূর্বক প্রক্রিয়াটি শেষ করবে।</value>
+    <value>আপনি কি Roblox বন্ধ করার বিষয়ে নিশ্চিত? এটি জোরপূর্বক প্রক্রিয়াটি শেষ করবে।</value>
   </data>
   <data name="ContextMenu.CopyDeeplinkInvite" xml:space="preserve">
     <value>আমন্ত্রণ ডিপলিংক কপি করুন</value>
@@ -539,7 +539,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>গেম লোড করা যায়নি</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
-    <value>Fast Flagযোগ করুন</value>
+    <value>Fast Flag যোগ করুন</value>
   </data>
   <data name="Dialog.Connectivity.MoreInfo" xml:space="preserve">
     <value>আরও তথ্য:</value>
@@ -555,7 +555,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>লগ বিষয়বস্তু অনুলিপি</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Corestrap/Voidstrapচালানোর সময় একটি ব্যতিক্রম ঘটেছে</value>
+    <value>Corestrap/Voidstrap চালানোর সময় একটি ব্যতিক্রম ঘটেছে</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>এই সমস্যাটি ইতিমধ্যেই সমাধানের মাধ্যমে সমাধান করা হয়েছে কিনা তা দেখতে প্রথমে [Voidstrap Wiki]({0}) চেক করুন৷
@@ -608,7 +608,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>স্টুফস কার্সার</value>
   </data>
   <data name="Enums.CursorType.CleanCursor" xml:space="preserve">
-    <value>CleanCursor</value>
+    <value>ক্লিন কার্সার</value>
   </data>
   <data name="Enums.EmojiType.Catmoji" xml:space="preserve">
     <value>ক্যাটমোজি</value>
@@ -617,13 +617,13 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>ডিফল্ট (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>উইন্ডোজ 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>উইন্ডোজ 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>উইন্ডোজ ৮</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -701,7 +701,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>নীল</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ভয়ডস্ট্র্যাপ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap একটি নতুন সংস্করণে আপগ্রেড করা হয়েছে৷</value>
@@ -802,10 +802,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>চেহারা</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>Robloxচালু করার সময়Voidstrap স্বয়ংক্রিয়ভাবে চেক করবে এবং আপডেট করবে।</value>
+    <value>Roblox চালু করার সময় Voidstrap স্বয়ংক্রিয়ভাবে চেক করবে এবং আপডেট করবে।</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>স্বয়ংক্রিয়ভাবে Voidstrapআপডেট করুন</value>
+    <value>স্বয়ংক্রিয়ভাবে Voidstrap আপডেট করুন</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>ভুলবশত অন্য একটি চালু করা থেকে আপনার বিদ্যমান গেম বন্ধ হওয়ার বিরুদ্ধে প্রতিরোধ করুন।</value>
@@ -814,7 +814,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>অন্য Roblox দৃষ্টান্ত চালু করার সময় নিশ্চিত করতে অনুরোধ করুন</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>Robloxচালু করার সময় Voidstrap কি করা উচিত তা কনফিগার করুন।</value>
+    <value>Roblox চালু করার সময় Voidstrap কি করা উচিত তা কনফিগার করুন।</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox পরবর্তী লঞ্চে নতুনভাবে ইনস্টল করা হবে।</value>
@@ -842,7 +842,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>নির্বাচিত মুছুন</value>
   </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
-    <value>JSONরপ্তানি করুন</value>
+    <value>JSON রপ্তানি করুন</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>আপনি যে JSON প্রবেশ করেছেন তা বৈধ বলে মনে হচ্ছে না। অনুগ্রহ করে এটি দুবার চেক করুন এবং আবার চেষ্টা করুন।
@@ -878,13 +878,13 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>নির্দিষ্ট Roblox ইঞ্জিন প্যারামিটার এবং বৈশিষ্ট্যগুলি কীভাবে কনফিগার করা হয় তা নিয়ন্ত্রণ করুন।</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
-    <value>Windows-এ আপনার ডিসপ্লে কীভাবে স্কেল করা হয়েছে তার উপর নির্ভর করেRoblox আপনার রেন্ডারিং গুণমান হ্রাস করে।</value>
+    <value>Windows-এ আপনার ডিসপ্লে কীভাবে স্কেল করা হয়েছে তার উপর নির্ভর করে Roblox আপনার রেন্ডারিং গুণমান হ্রাস করে।</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>ডিসপ্লে স্কেলিং সহ রেন্ডারিং গুণমান সংরক্ষণ করুন</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>ফাস্টফ্ল্যাগস</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>ফন্ট ফাইল</value>
@@ -951,10 +951,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>কাস্টম ইন্টিগ্রেশন</value>
   </data>
   <data name="Menu.Integrations.Description" xml:space="preserve">
-    <value>Robloxএর পাশাপাশি যেতে অতিরিক্ত কার্যকারিতা কনফিগার করুন।</value>
+    <value>Roblox এর পাশাপাশি যেতে অতিরিক্ত কার্যকারিতা কনফিগার করুন।</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
-    <value>আপনি অ্যাপে ফিরে যাওয়ার পরিবর্তে একটি গেম ছেড়ে দিলেRoblox সম্পূর্ণরূপে বন্ধ হয়ে যাবে। [কিছু জিনিস ভাঙবে!]({0})</value>
+    <value>আপনি অ্যাপে ফিরে যাওয়ার পরিবর্তে একটি গেম ছেড়ে দিলে Roblox সম্পূর্ণরূপে বন্ধ হয়ে যাবে। [কিছু জিনিস ভাঙবে!]({0})</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Title" xml:space="preserve">
     <value>ডেস্কটপ অ্যাপ থেকে প্রস্থান করবেন না</value>
@@ -1036,7 +1036,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>সংরক্ষণ করুন</value>
   </data>
   <data name="Menu.SettingsSaved.Message" xml:space="preserve">
-    <value>পরের বার আপনি Robloxচালু করলে পরিবর্তনগুলি কার্যকর হবে৷</value>
+    <value>পরের বার আপনি Roblox চালু করলে পরিবর্তনগুলি কার্যকর হবে৷</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
     <value>Voidstrap সেটিংস সংরক্ষিত!</value>
@@ -1076,10 +1076,10 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>রেন্ডারিং এবং গ্রাফিক্স</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>Voidstrap কে Fast Flagsপরিচালনা করার অনুমতি দিন</value>
+    <value>Voidstrap কে Fast Flags পরিচালনা করার অনুমতি দিন</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
-    <value>এটি নিষ্ক্রিয় করা হলে এখানে কনফিগার করা যেকোনো কিছুকে Robloxএ প্রয়োগ করা থেকে বাধা দেবে।</value>
+    <value>এটি নিষ্ক্রিয় করা হলে এখানে কনফিগার করা যেকোনো কিছুকে Roblox এ প্রয়োগ করা থেকে বাধা দেবে।</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>অ্যান্টি-আলিয়াসিং গুণমান (MSAA)</value>
@@ -1138,16 +1138,16 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>পরবর্তী</value>
   </data>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapডাউনলোড করার জন্য আপনাকে ধন্যবাদ।
+    <value>Voidstrap ডাউনলোড করার জন্য আপনাকে ধন্যবাদ।
 
-এই ইনস্টলেশন প্রক্রিয়াটি দ্রুত এবং সহজ হবে, এবং আপনি ইনস্টলেশনের পরে Voidstrapএর যেকোনো সেটিংস কনফিগার করতে সক্ষম হবেন।</value>
+এই ইনস্টলেশন প্রক্রিয়াটি দ্রুত এবং সহজ হবে, এবং আপনি ইনস্টলেশনের পরে Voidstrap এর যেকোনো সেটিংস কনফিগার করতে সক্ষম হবেন।</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>কোথায় ইনস্টল করতে হবে তা চয়ন করুন৷</value>
   </data>
   <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>এই পথেRoblox ও ইনস্টল করা হবে। আপনি যদি আপনার সমস্ত গেম একটি পৃথক ড্রাইভে ইনস্টল করতে চান তবে এটি পরিবর্তন করুন। অন্যথায়, এটি সুপারিশ করা হয় যে আপনি এটি যেমন আছে তেমনই রাখুন৷</value>
+    <value>এই পথে Roblox ও ইনস্টল করা হবে। আপনি যদি আপনার সমস্ত গেম একটি পৃথক ড্রাইভে ইনস্টল করতে চান তবে এটি পরিবর্তন করুন। অন্যথায়, এটি সুপারিশ করা হয় যে আপনি এটি যেমন আছে তেমনই রাখুন৷</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>বিদ্যমান ডেটা পাওয়া গেছে। আপনার মোড এবং সেটিংস পুনরুদ্ধার করা হবে।</value>
@@ -1164,26 +1164,26 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap ইনস্টল করা হয়েছে! 
  
-Roblox ইনস্টল হবে যখন আপনি এটিকেVoidstrap দিয়ে প্রথমবার লঞ্চ করবেন। তার আগে, আপনিVoidstrap এর সেটিংস সামঞ্জস্য করতে চাইতে পারেন। 
+Roblox ইনস্টল হবে যখন আপনি এটিকে Voidstrap দিয়ে প্রথমবার লঞ্চ করবেন। তার আগে, আপনি Voidstrap এর সেটিংস সামঞ্জস্য করতে চাইতে পারেন। 
  
-"Roblox প্লেয়ার" শর্টকাট ব্যবহার করবেন নাVoidstrap এর সাথে চলবে না। ওয়েবসাইট থেকে লঞ্চ করার সময় যদিVoidstrap উপস্থিত না হয়, তাহলে এটি ঠিক করতে ডেস্কটপ থেকেVoidstrap দিয়েRoblox খুলুন। 
+"Roblox প্লেয়ার" শর্টকাট ব্যবহার করবেন না Voidstrap এর সাথে চলবে না। ওয়েবসাইট থেকে লঞ্চ করার সময় যদি Voidstrap উপস্থিত না হয়, তাহলে এটি ঠিক করতে ডেস্কটপ থেকে Voidstrap দিয়ে Roblox খুলুন। 
  
 আপনি কি করতে চান?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
-    <value>Voidstrapএর সেটিংস কনফিগার করুন</value>
+    <value>Voidstrap এর সেটিংস কনফিগার করুন</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
     <value>এটি অফার করে এমন সমস্ত বৈশিষ্ট্যগুলির সাথে টুইক করুন</value>
   </data>
   <data name="Installer.Completion.Launch.Title" xml:space="preserve">
-    <value>Robloxইনস্টল করুন এবং চালু করুন</value>
+    <value>Roblox ইনস্টল করুন এবং চালু করুন</value>
   </data>
   <data name="Installer.Completion.Launch.Description" xml:space="preserve">
     <value>সবকিছু হয়ে গেলে আপনাকে ডেস্কটপ অ্যাপে ড্রপ করবে</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>Voidstrapআনইনস্টল করুন</value>
+    <value>Voidstrap আনইনস্টল করুন</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
     <value> Voidstrap আনইনস্টল করা আপনার সিস্টেম থেকে এটিকে সরিয়ে দেবে এবং এটি এখনও ইনস্টল থাকলে ডিফল্ট Roblox লঞ্চার পুনরুদ্ধার করবে। 
@@ -1200,7 +1200,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>আনইনস্টল করুন</value>
   </data>
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
-    <value>Robloxচালু করুন</value>
+    <value>Roblox চালু করুন</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap ডেস্কটপ এবং স্টার্ট মেনুর জন্য শর্টকাট তৈরি করতে পারেনি। সেটিংসের মাধ্যমে পরে সেগুলি তৈরি করার চেষ্টা করুন৷</value>
@@ -1208,7 +1208,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>এই সমস্যাটি ইতিমধ্যেই সমাধানের মাধ্যমে সমাধান করা হয়েছে কিনা তা দেখতে প্রথমে [Voidstrap Wiki]({0}) চেক করুন৷
 
-যদি না হয়, তাহলে অনুগ্রহ করে এই কাঁটাচামচের রক্ষণাবেক্ষণকারীদের কাছে এই ব্যতিক্রমটি রিপোর্ট করুন৷ এটিকেVoidstrap এর GitHub সমস্যাগুলিতে রিপোর্ট করবেন না, কারণ এটি একটি অনানুষ্ঠানিক বিল্ড৷</value>
+যদি না হয়, তাহলে অনুগ্রহ করে এই কাঁটাচামচের রক্ষণাবেক্ষণকারীদের কাছে এই ব্যতিক্রমটি রিপোর্ট করুন৷ এটিকে Voidstrap এর GitHub সমস্যাগুলিতে রিপোর্ট করবেন না, কারণ এটি একটি অনানুষ্ঠানিক বিল্ড৷</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1242,7 +1242,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>অনুগ্রহ করে আনইনস্টল শেষ হওয়ার জন্য অপেক্ষা করুন।</value>
   </data>
   <data name="About.Title" xml:space="preserve">
-    <value>Voidstrapসম্পর্কে</value>
+    <value>Voidstrap সম্পর্কে</value>
   </data>
   <data name="About.Licenses.Title" xml:space="preserve">
     <value>লাইসেন্স</value>
@@ -1289,7 +1289,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>পাওয়া যায় না</value>
   </data>
   <data name="Common.NotAvailableOnPlatform" xml:space="preserve">
-    <value>এই বৈশিষ্ট্যটি শুধুমাত্র Windowsএ উপলব্ধ।</value>
+    <value>এই বৈশিষ্ট্যটি শুধুমাত্র Windows এ উপলব্ধ।</value>
   </data>
   <data name="Menu.Mods.Misc.CompatibilitySettings.Title" xml:space="preserve">
     <value>সামঞ্জস্য সেটিংস পরিচালনা করুন</value>
@@ -1298,13 +1298,13 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>অ্যাপ্লিকেশন পরামিতিগুলি কনফিগার করুন যেমন DPI স্কেলিং আচরণ এবং [পূর্ণস্ক্রীন অপ্টিমাইজেশান]({0})।</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox এখনও ইনস্টল করা হয়নি। এই বিকল্পটি ব্যবহার করার চেষ্টা করার আগে অন্তত একবার Voidstrap ব্যবহার করেRoblox চালু করুন।</value>
+    <value>Roblox এখনও ইনস্টল করা হয়নি। এই বিকল্পটি ব্যবহার করার চেষ্টা করার আগে অন্তত একবার Voidstrap ব্যবহার করে Roblox চালু করুন।</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>আপনি কি নিশ্চিত যে আপনি ইনস্টলেশন বাতিল করতে চান?</value>
   </data>
   <data name="Bootstrapper.JsonManagerSaveFailed" xml:space="preserve">
-    <value>{0}সংরক্ষণ করতে ব্যর্থ হয়েছে : {1}৷</value>
+    <value>{0}সংরক্ষণ করতে ব্যর্থ হয়েছে: {1}৷</value>
   </data>
   <data name="Dialog.IconLoadFailed" xml:space="preserve">
     <value>নির্বাচিত বুটস্ট্রাপার আইকন লোড করা যায়নি।
@@ -1316,7 +1316,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>ফোল্ডারে Roblox আইকন বের করুন</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>আপনার শর্টকাটগুলির জন্য আপনাকে Voidstrapএর Roblox আইকনগুলির পরিসর ব্যবহার করার অনুমতি দেয়৷ [কীভাবে দেখুন।]({0})</value>
+    <value>আপনার শর্টকাটগুলির জন্য আপনাকে Voidstrap এর Roblox আইকনগুলির পরিসর ব্যবহার করার অনুমতি দেয়৷ [কীভাবে দেখুন।]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap Windows রেজিস্ট্রিতে লিখতে অক্ষম৷ একটি অ্যান্টিভাইরাস সম্ভবত হস্তক্ষেপ করছে এবং সমস্যা সৃষ্টি করছে।Voidstrap এর ক্রিয়াকলাপকে সীমাবদ্ধ করে এমন কিছু নেই তা নিশ্চিত করতে দয়া করে পরীক্ষা করুন৷</value>
@@ -1332,14 +1332,14 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <comment>See the prompt for more context</comment>
   </data>
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
-    <value>পরীক্ষা মোড আপনার সেটিংস Robloxকে কীভাবে প্রভাবিত করে তা পুনরাবৃত্তিমূলকভাবে পরীক্ষা করা সহজ করে তোলে। 
+    <value>পরীক্ষা মোড আপনার সেটিংস Roblox কে কীভাবে প্রভাবিত করে তা পুনরাবৃত্তিমূলকভাবে পরীক্ষা করা সহজ করে তোলে। 
  
-সক্ষম থাকা অবস্থায়, এটি সেটিংস বন্ধ করার পরে স্বয়ংক্রিয়ভাবে Robloxচালু করবে, এবং Robloxবন্ধ করার পরে সেটিংস পুনরায় খুলবে, যতক্ষণ না আপনি এটি নিষ্ক্রিয় করেন৷ 
+সক্ষম থাকা অবস্থায়, এটি সেটিংস বন্ধ করার পরে স্বয়ংক্রিয়ভাবে Roblox চালু করবে, এবং Roblox বন্ধ করার পরে সেটিংস পুনরায় খুলবে, যতক্ষণ না আপনি এটি নিষ্ক্রিয় করেন৷ 
  
 আপনি কি পরীক্ষা মোড সক্ষম করতে চান?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>এখানে তালিকাভুক্ত প্রত্যেকেই Voidstrapঅনুবাদ করতে সাহায্য করার জন্য উদারভাবে তাদের সময় এবং প্রচেষ্টা স্বেচ্ছায় দিয়েছেন। এখানে সবাইকে একটি বিশাল ধন্যবাদ!</value>
+    <value>এখানে তালিকাভুক্ত প্রত্যেকেই Voidstrap অনুবাদ করতে সাহায্য করার জন্য উদারভাবে তাদের সময় এবং প্রচেষ্টা স্বেচ্ছায় দিয়েছেন। এখানে সবাইকে একটি বিশাল ধন্যবাদ!</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>ইনস্টল করুন</value>
@@ -1353,7 +1353,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ভলকান</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>লোড</value>
@@ -1365,7 +1365,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>চ্যানেল</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
-    <value>Roblox Studioচালু করুন</value>
+    <value>Roblox Studio চালু করুন</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>সংস্করণ {0}</value>
@@ -1382,7 +1382,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
-    <value>Roblox এবং Voidstrapএর জন্য স্থাপনা এবং ইনস্টলেশন সেটিংস পরিবর্তন করুন।</value>
+    <value>Roblox এবং Voidstrap এর জন্য স্থাপনা এবং ইনস্টলেশন সেটিংস পরিবর্তন করুন।</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>সংস্করণ</value>
@@ -1403,7 +1403,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>স্টুডিও</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>রোবলক্স স্টুডিও</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>প্লেয়ার লগ</value>
@@ -1437,7 +1437,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>বার্তা</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
-    <value>Voidstrapএর সাথে Bloxshade ব্যবহার করার জন্য আপনাকে ধন্যবাদ</value>
+    <value>Voidstrap এর সাথে Bloxshade ব্যবহার করার জন্য আপনাকে ধন্যবাদ</value>
   </data>
   <data name="Dialog.Bloxshade.Setting" xml:space="preserve">
     <value>Bloxshade সমর্থন সক্রিয় করা হয়েছে</value>
@@ -1521,7 +1521,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>গ্রাফিক্স অপ্টিমাইজেশান মোড</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Description" xml:space="preserve">
-    <value>Soberএর গ্রাফিক্স অপ্টিমাইজেশান পছন্দ নির্বাচন করে।</value>
+    <value>Sober এর গ্রাফিক্স অপ্টিমাইজেশান পছন্দ নির্বাচন করে।</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Quality" xml:space="preserve">
     <value>গুণমান</value>
@@ -1563,7 +1563,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>OpenGL রেন্ডারার</value>
   </data>
   <data name="Menu.Sober.OpenGl.Description" xml:space="preserve">
-    <value>Soberএর ডিফল্ট গ্রাফিক্স ব্যাকএন্ডের পরিবর্তে OpenGL ব্যবহার করে।</value>
+    <value>Sober এর ডিফল্ট গ্রাফিক্স ব্যাকএন্ডের পরিবর্তে OpenGL ব্যবহার করে।</value>
   </data>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>ব্যাকগ্রাউন্ড এবং UI</value>
@@ -1651,10 +1651,10 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
 এই বিধিনিষেধগুলি মেনে নিতে এবং চালিয়ে যেতে নীচে দেখানো সঠিক বাক্যাংশটি টাইপ করুন৷</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}গুলি)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>রোবলক্স ভিএনজি</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>ভিয়েতনাম প্লেয়ার ক্লায়েন্ট. সাইন ইন করা আপনার অ্যাকাউন্টকে স্থানান্তরিত করে এবং বিশ্বব্যাপী অ্যাপ অ্যাক্সেস সরিয়ে দেয়।</value>
@@ -1666,10 +1666,10 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>VNG অপসারণ করা একটি অ্যাকাউন্ট স্থানান্তরকে বিপরীত করে না বা বিশ্বব্যাপী অ্যাপ অ্যাক্সেস পুনরুদ্ধার করে না।</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>MTU</value>
+    <value>এমটিইউ</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
-    <value>Robloxসহ সমস্ত অ্যাপের জন্য প্যাকেটের আকার সীমিত করে। প্রশাসক অ্যাক্সেস প্রয়োজন এবং পুনরায় আরম্ভ করার পরে অব্যাহত থাকে। পিং উন্নত নাও হতে পারে.</value>
+    <value>Roblox সহ সমস্ত অ্যাপের জন্য প্যাকেটের আকার সীমিত করে। প্রশাসক অ্যাক্সেস প্রয়োজন এবং পুনরায় আরম্ভ করার পরে অব্যাহত থাকে। পিং উন্নত নাও হতে পারে.</value>
   </data>
   <data name="Mtu.Adapter" xml:space="preserve">
     <value>একটি নেটওয়ার্ক অ্যাডাপ্টার এবং আইপি সংস্করণ নির্বাচন করুন</value>
@@ -1696,7 +1696,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>Windows নেটওয়ার্ক অ্যাডাপ্টার পড়া হচ্ছে...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
-    <value>প্রশাসকের অনুমোদনের জন্য অপেক্ষা করা হচ্ছে এবং MTUপ্রয়োগ করা হচ্ছে...</value>
+    <value>প্রশাসকের অনুমোদনের জন্য অপেক্ষা করা হচ্ছে এবং MTU প্রয়োগ করা হচ্ছে...</value>
   </data>
   <data name="Mtu.AdapterUnavailable" xml:space="preserve">
     <value>নির্বাচিত অ্যাডাপ্টার অনুপলব্ধ. রিফ্রেশ করুন এবং একটি অ্যাডাপ্টার চয়ন করুন৷</value>
@@ -1711,7 +1711,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>পূর্ববর্তী MTU {0} বাইটে পুনরুদ্ধার করা হয়েছে এবং যাচাই করা হয়েছে।</value>
   </data>
   <data name="Mtu.VerificationFailed" xml:space="preserve">
-    <value>Windows অনুরোধ করা MTUরিপোর্ট করেনি। বর্তমান মান পরীক্ষা করতে রিফ্রেশ করুন।</value>
+    <value>Windows অনুরোধ করা MTU রিপোর্ট করেনি। বর্তমান মান পরীক্ষা করতে রিফ্রেশ করুন।</value>
   </data>
   <data name="Mtu.Cancelled" xml:space="preserve">
     <value>প্রশাসকের অনুরোধ বাতিল করা হয়েছে৷ MTU পরিবর্তন করা হয়নি।</value>
@@ -1726,7 +1726,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>মান সম্পাদনা করুন</value>
   </data>
   <data name="Menu_FastFlagEditor_CopySelected" xml:space="preserve">
-    <value>JSONহিসাবে নির্বাচিত অনুলিপি</value>
+    <value>JSON হিসাবে নির্বাচিত অনুলিপি</value>
   </data>
   <data name="Menu.Appearance.Accent.Title" xml:space="preserve">
     <value>অ্যাকসেন্ট রঙ</value>
@@ -1825,7 +1825,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>Linux হোমপেজ কর্মী জীবিত</value>
   </data>
   <data name="OverlayDiagnostics.Intersects" xml:space="preserve">
-    <value>আয়তক্ষেত্র Robloxকে ছেদ করে</value>
+    <value>আয়তক্ষেত্র Roblox কে ছেদ করে</value>
   </data>
   <data name="OverlayDiagnostics.Minimized" xml:space="preserve">
     <value>নেটিভ উইন্ডো ছোট করা হয়েছে</value>
@@ -1949,8 +1949,8 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>পতাকা মান অবশ্যই স্ট্রিং, সংখ্যা বা বুলিয়ান হতে হবে।</value></data>
   <data name="FlagSearch.LineError" xml:space="preserve"><value>প্রতিটি পাঠ্য লাইন অবশ্যই name=value ব্যবহার করবে।</value></data>
   <data name="FlagSearch.EmptyInput" xml:space="preserve"><value>কোন পতাকা এন্ট্রি পাওয়া যায়নি.</value></data>
-  <data name="FlagSearch.Label1" xml:space="preserve"><value>Fast Flagsখুঁজুন</value></data>
-  <data name="FlagSearch.Label2" xml:space="preserve"><value>Fast Flagsখুঁজুন</value></data>
+  <data name="FlagSearch.Label1" xml:space="preserve"><value>Fast Flags খুঁজুন</value></data>
+  <data name="FlagSearch.Label2" xml:space="preserve"><value>Fast Flags খুঁজুন</value></data>
   <data name="FlagSearch.Label3" xml:space="preserve"><value>Fast Flag অনুসন্ধান ও বৈধতা</value></data>
   <data name="FlagSearch.Label4" xml:space="preserve"><value>একাধিক উৎস থেকে Fast Flags অনুসন্ধান করুন, যাচাই করুন এবং আবিষ্কার করুন</value></data>
   <data name="FlagSearch.Label5" xml:space="preserve"><value>রিফ্রেশ উত্স</value></data>
@@ -2041,7 +2041,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>অ্যাপের বিজ্ঞপ্তি দেখান।</value>
   </data>
   <data name="Bootstrapper.Uninstall.NvidiaFailed" xml:space="preserve">
-    <value>NVIDIA ক্লিনআপ ব্যর্থ হয়েছে৷ যাইহোক আনইনস্টল করবেন? যেকোন অবশিষ্টNVIDIA সেটিংস প্রযোজ্য থাকবে।
+    <value>NVIDIA ক্লিনআপ ব্যর্থ হয়েছে৷ যাইহোক আনইনস্টল করবেন? যেকোন অবশিষ্ট NVIDIA সেটিংস প্রযোজ্য থাকবে।
 
 {0}</value>
   </data>
@@ -2091,7 +2091,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>চেক করা হয়েছে: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.LaunchFailed" xml:space="preserve">
-    <value>Robloxচালু করা যায়নি।</value>
+    <value>Roblox চালু করা যায়নি।</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
     <value>সর্বোচ্চ {0}</value>
@@ -2121,16 +2121,16 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
     <value>এই ব্যক্তিগত সার্ভারটি আপনার অ্যাকাউন্ট দেখতে পারে এমন সার্ভার তালিকায় নেই, তাই এর প্লেয়ারের সংখ্যা পড়া যাবে না।</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox শুধুমাত্র একটি সাইন ইন করা অ্যাকাউন্টের সাথে ব্যক্তিগত সার্ভার প্লেয়ার গণনা শেয়ার করে। এটি দেখতে Voidstrap-এRoblox -এ সাইন ইন করুন।</value>
+    <value>Roblox শুধুমাত্র একটি সাইন ইন করা অ্যাকাউন্টের সাথে ব্যক্তিগত সার্ভার প্লেয়ার গণনা শেয়ার করে। এটি দেখতে Voidstrap-এ Roblox -এ সাইন ইন করুন।</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox সংরক্ষিত সার্ভারের তালিকা করে না, টেলিপোর্ট এবং পার্টির জন্য ব্যবহৃত হয়, তাই তাদের প্লেয়ারের সংখ্যা পড়া যাবে না।</value>
   </data>
   <data name="ServerInfo.Hint.Unavailable" xml:space="preserve">
-    <value>Robloxএ পৌঁছানো যায়নি, {0}এ আবার চেষ্টা করে।</value>
+    <value>Roblox এ পৌঁছানো যায়নি, {0}এ আবার চেষ্টা করে।</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
-    <value>Robloxএ পৌঁছানো যায়নি। {0} আগের থেকে গণনা দেখানো হচ্ছে, {1}এ আবার চেষ্টা করা হচ্ছে।</value>
+    <value>Roblox এ পৌঁছানো যায়নি। {0} আগের থেকে গণনা দেখানো হচ্ছে, {1}এ আবার চেষ্টা করা হচ্ছে।</value>
   </data>
   <data name="ServerInfo.Hint.Full" xml:space="preserve">
     <value>এই সার্ভার পূর্ণ. Roblox সম্পূর্ণ সার্ভারগুলিকে পাবলিক সার্ভারের তালিকা থেকে বের করে দেয়, তাই একটি স্পট না খোলা পর্যন্ত গণনাটি পূর্ণ হিসাবে দেখানো হয়।</value>
@@ -2166,7 +2166,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>প্রোফাইল প্রয়োগ করা যায়নি এবং পূর্ববর্তী সেটিংস পুনরুদ্ধার করা যায়নি।</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>আপনার বর্তমান সেটিংসের সাথে সংরক্ষিত প্রোফাইল "{0}" প্রতিস্থাপন করবেন?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>সংরক্ষিত "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>"{0}" প্রয়োগ করবেন? এটি আপনার বর্তমান Voidstrap সেটিংস এবং FastFlagsপ্রতিস্থাপন করে, তারপর Voidstrap সেটিংস পুনরায় খোলে৷</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>"{0}" প্রয়োগ করবেন? এটি আপনার বর্তমান Voidstrap সেটিংস এবং FastFlags প্রতিস্থাপন করে, তারপর Voidstrap সেটিংস পুনরায় খোলে৷</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>প্রোফাইল প্রয়োগ করা হয়েছে. সমস্ত সেটিংস পৃষ্ঠা রিফ্রেশ করতে Voidstrap পুনরায় চালু করুন।</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>এখন রিস্টার্ট করুন</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>সংরক্ষিত প্রোফাইল "{0}" মুছবেন? আপনার বর্তমান সেটিংস যেমন আছে তেমনই থাকবে।</value></data>
@@ -2186,7 +2186,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="SwiftTunnel.Installed" xml:space="preserve"><value>ইনস্টল করা হয়েছে</value></data>
   <data name="SwiftTunnel.NotInstalled" xml:space="preserve"><value>ইনস্টল করা হয়নি</value></data>
   <data name="SwiftTunnel.Working" xml:space="preserve"><value>কাজ করছে</value></data>
-  <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>SwiftTunnelডাউনলোড হচ্ছে</value></data>
+  <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>SwiftTunnel ডাউনলোড হচ্ছে</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>SwiftTunnel সেটআপ খোলা যায়নি</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel সেটআপ কোড {0}ফেরত দিয়েছে</value></data>
   <data name="SwiftTunnel.Error" xml:space="preserve"><value>SwiftTunnel অ্যাকশন সম্পূর্ণ করা যায়নি: {0}</value></data>
@@ -2194,7 +2194,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel এর নেটওয়ার্ক সেটিংস পুনরুদ্ধার করতে পারেনি৷ এর ফাইলগুলি রাখা হয়েছিল তাই পরিষ্কার করার জন্য পুনরায় চেষ্টা করা যেতে পারে</value></data>
   <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>SwiftTunnel সম্পূর্ণরূপে সরান? এর নেটওয়ার্ক ড্রাইভার এবং সিস্টেম সেটিংস প্রথমে পুনরুদ্ধার করা হয়, তারপর SwiftTunnel আনইনস্টল করা হয়। একবার শুরু হলে তা বাতিল করা যাবে না।</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>SwiftTunnel অপসারণ শেষ করা যায়নি।SwiftTunnel বন্ধ করুন এবং প্রশাসক অ্যাক্সেসের সাথে পুনরায় চেষ্টা করুন</value></data>
-  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel একটি শেয়ার করা বা অচেনা ফোল্ডারে ইনস্টল করা আছে। সম্পূর্ণ অপসারণ ব্যবহার করার আগে এটির নিজস্বSwiftTunnel ফোল্ডারে সরান</value></data>
+  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel একটি শেয়ার করা বা অচেনা ফোল্ডারে ইনস্টল করা আছে। সম্পূর্ণ অপসারণ ব্যবহার করার আগে এটির নিজস্ব SwiftTunnel ফোল্ডারে সরান</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel ইনস্টল করা নেই। প্রথমে এক্সটেনশন থেকে ইন্সটল করুন</value></data>
   <data name="SwiftTunnel.Missing" xml:space="preserve"><value>SwiftTunnel নিবন্ধিত কিন্তু এর অ্যাপ ফাইলগুলি অনুপস্থিত৷ আনইনস্টল করুন এবং এটি মেরামত করতে আবার ইনস্টল করুন</value></data>
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>সর্বশেষ SwiftTunnel রিলিজে এই কম্পিউটারের জন্য কোনো যাচাইকৃত Windows ইনস্টলার নেই৷</value></data>
@@ -2207,15 +2207,15 @@ Roblox ইনস্টল হবে যখন আপনি এটিকেVoidst
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap প্রস্তুত।
 
-Roblox ডাউনলোড করা হবে যখন আপনি এটি প্রথমবারVoidstrap এর মাধ্যমে লঞ্চ করবেন। লঞ্চ করার আগে আপনি আপনার সেটিংস সামঞ্জস্য করতে পারেন।
+Roblox ডাউনলোড করা হবে যখন আপনি এটি প্রথমবার Voidstrap এর মাধ্যমে লঞ্চ করবেন। লঞ্চ করার আগে আপনি আপনার সেটিংস সামঞ্জস্য করতে পারেন।
 
 আপনি কি করতে চান?</value>
   </data>
   <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSএর জন্যRoblox</value>
+    <value>macOS এর জন্য Roblox</value>
   </data>
   <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>আপনি প্রথমবার লঞ্চ এ ক্লিক করলেVoidstrap অফিসিয়াল Roblox অ্যাপ ডাউনলোড করে এবং তারপরে এটি আপ টু ডেট রাখে। আলাদা ইনস্টলেশনের প্রয়োজন নেই।</value>
+    <value>আপনি প্রথমবার লঞ্চ এ ক্লিক করলে Voidstrap অফিসিয়াল Roblox অ্যাপ ডাউনলোড করে এবং তারপরে এটি আপ টু ডেট রাখে। আলাদা ইনস্টলেশনের প্রয়োজন নেই।</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>নির্বাচিত মিডিয়া ফাইল খুঁজে পাওয়া যায়নি.</value>
@@ -2266,7 +2266,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>এই পরিবর্তনটি প্রয়োগ করতে Voidstrap পুনরায় চালু করুন।</value>
   </data>
   <data name="Ui.Main.SavedAndLaunched" xml:space="preserve">
-    <value>Voidstrap সংরক্ষিত এবং Robloxচালু হয়েছে!</value>
+    <value>Voidstrap সংরক্ষিত এবং Roblox চালু হয়েছে!</value>
   </data>
   <data name="Ui.Main.ChangesSaved" xml:space="preserve">
     <value>পরিবর্তন সংরক্ষণ করা হয়েছে.</value>
@@ -2317,7 +2317,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>সমর্থন Voidstrap</value>
   </data>
   <data name="Ui.Main.RestartVoidstrap" xml:space="preserve">
-    <value>Voidstrapপুনরায় চালু করুন</value>
+    <value>Voidstrap পুনরায় চালু করুন</value>
   </data>
   <data name="Tutorial.Title" xml:space="preserve">
     <value>বেসিক টিউটোরিয়াল</value>
@@ -2503,7 +2503,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>অ্যাপ্লিকেশন ফন্ট</value>
   </data>
   <data name="Ui.Appearance.AppFontDescription" xml:space="preserve">
-    <value>সমস্ত Voidstrapজুড়ে ব্যবহৃত ফন্ট পরিবর্তন করুন।</value>
+    <value>সমস্ত Voidstrap জুড়ে ব্যবহৃত ফন্ট পরিবর্তন করুন।</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
     <value>ফন্ট চয়ন করুন...</value>
@@ -2623,7 +2623,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>স্টুডিও আইকন</value>
   </data>
   <data name="Ui.Appearance.StudioIconDescription" xml:space="preserve">
-    <value>Roblox Studioচালু করার সময় বুটস্ট্র্যাপারে দেখানো আইকনটি।</value>
+    <value>Roblox Studio চালু করার সময় বুটস্ট্র্যাপারে দেখানো আইকনটি।</value>
   </data>
   <data name="Ui.Appearance.Customization" xml:space="preserve">
     <value>কাস্টমাইজেশন</value>
@@ -2647,7 +2647,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>আপনার Roblox ইনস্টলেশনে ফাইলগুলি দেখুন এবং পরিচালনা করুন৷</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>আপনার মোডগুলি Roblox প্লেয়ার, Roblox Studioবা উভয় ক্ষেত্রেই প্রয়োগ করা হয়েছে কিনা তা চয়ন করুন৷</value>
+    <value>আপনার মোডগুলি Roblox প্লেয়ার, Roblox Studio বা উভয় ক্ষেত্রেই প্রয়োগ করা হয়েছে কিনা তা চয়ন করুন৷</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>মোড প্রয়োগ করুন</value>
@@ -2671,7 +2671,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>কাস্টম ড্র্যাগ কার্সার</value>
   </data>
   <data name="Ui.Mods.ShownWhileDraggingInRobloxStudio" xml:space="preserve">
-    <value>Roblox Studioএ টেনে আনার সময় দেখানো হয়েছে।</value>
+    <value>Roblox Studio এ টেনে আনার সময় দেখানো হয়েছে।</value>
   </data>
   <data name="Ui.Mods.CustomShiftlock" xml:space="preserve">
     <value>কাস্টম শিফটলক</value>
@@ -2962,7 +2962,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>অ্যান্টি অ্যালিয়াসিং</value>
   </data>
   <data name="Ui.Mods.SmoothsJaggedEdgesUsingYourGpu" xml:space="preserve">
-    <value>আপনার GPUব্যবহার করে জ্যাগড প্রান্তগুলিকে মসৃণ করে৷</value>
+    <value>আপনার GPU ব্যবহার করে জ্যাগড প্রান্তগুলিকে মসৃণ করে৷</value>
   </data>
   <data name="Ui.Mods.MotionBlur" xml:space="preserve">
     <value>মোশন ব্লার</value>
@@ -3103,7 +3103,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>মোড খুঁজুন</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>আপনার Fast Flags Roblox প্লেয়ার, Roblox Studioবা উভয় ক্ষেত্রেই প্রয়োগ করা হয়েছে কিনা তা চয়ন করুন৷</value>
+    <value>আপনার Fast Flags Roblox প্লেয়ার, Roblox Studio বা উভয় ক্ষেত্রেই প্রয়োগ করা হয়েছে কিনা তা চয়ন করুন৷</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>এ Fast Flags প্রয়োগ করুন</value>
@@ -3166,7 +3166,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>সর্বোচ্চ</value>
   </data>
   <data name="Ui.FastFlags.ConfigureTheRenderingApiForRoblox" xml:space="preserve">
-    <value>Robloxএর জন্য রেন্ডারিং এপিআই কনফিগার করুন। Direct3Dব্যবহার করলে ফুলস্ক্রিনে যাওয়ার সময় Alt Enter টিপুন। Vulkan সেট করা কিছু বাগ হতে পারে!</value>
+    <value>Roblox এর জন্য রেন্ডারিং এপিআই কনফিগার করুন। Direct3D ব্যবহার করলে ফুলস্ক্রিনে যাওয়ার সময় Alt Enter টিপুন। Vulkan সেট করা কিছু বাগ হতে পারে!</value>
   </data>
   <data name="Ui.FastFlags.RenderingMode" xml:space="preserve">
     <value>রেন্ডারিং মোড</value>
@@ -3181,7 +3181,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>প্রোফাইল প্রয়োগ করুন</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>এই বিকল্পগুলি শুধুমাত্র কিছু Robloxএর তৈরি টেক্সচার ফাইলে অদলবদল করে, যেমন কণা, স্টাড, ভূখণ্ড এবং জল। বেশিরভাগ গেম তাদের নিজস্ব টেক্সচার এবং প্রভাব ব্যবহার করে, তাই আপনি খুব বেশি পার্থক্য লক্ষ্য করতে পারবেন না।</value>
+    <value>এই বিকল্পগুলি শুধুমাত্র কিছু Roblox এর তৈরি টেক্সচার ফাইলে অদলবদল করে, যেমন কণা, স্টাড, ভূখণ্ড এবং জল। বেশিরভাগ গেম তাদের নিজস্ব টেক্সচার এবং প্রভাব ব্যবহার করে, তাই আপনি খুব বেশি পার্থক্য লক্ষ্য করতে পারবেন না।</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>কণা</value>
@@ -3268,7 +3268,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>NVIDIA FFlags শুধুমাত্র উন্নত ব্যবহারকারীদের জন্য</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>এই সেটিংস NVIDIA ড্রাইভার প্রোফাইল পরিবর্তন করে Roblox এর সাথে চলে। একটি ভুল মান আপনার FPSকে কমিয়ে দিতে পারে, ইনপুট বিলম্ব যোগ করতে পারে, তোতলামি, ভিজ্যুয়াল গ্লিচ বা ক্র্যাশ হতে পারে এবং এমনকি Roblox কে শুরু করা বন্ধ করতে পারে। পরিবর্তনগুলি আপনার NVIDIA ড্রাইভারে সংরক্ষিত হয়, তাই আপনি Voidstrapবন্ধ বা আনইনস্টল করার পরেও সেগুলি থেকে যায়৷</value>
+    <value>এই সেটিংস NVIDIA ড্রাইভার প্রোফাইল পরিবর্তন করে Roblox এর সাথে চলে। একটি ভুল মান আপনার FPS কে কমিয়ে দিতে পারে, ইনপুট বিলম্ব যোগ করতে পারে, তোতলামি, ভিজ্যুয়াল গ্লিচ বা ক্র্যাশ হতে পারে এবং এমনকি Roblox কে শুরু করা বন্ধ করতে পারে। পরিবর্তনগুলি আপনার NVIDIA ড্রাইভারে সংরক্ষিত হয়, তাই আপনি Voidstrap বন্ধ বা আনইনস্টল করার পরেও সেগুলি থেকে যায়৷</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>এগুলিকে পূর্বাবস্থায় ফেরাতে, অ্যাডভান্সড এডিটর খুলুন এবং রিসেট NIP ব্যবহার করুন, যা Roblox এর জন্য প্রতিটি NVIDIA সেটিংকে ড্রাইভার ডিফল্টে ফিরিয়ে দেয়। শুধুমাত্র যদি আপনি সেগুলিকে এখানে রিসেট করতে না পারেন, ডিফল্টগুলি পুনরুদ্ধার করতে আপনার NVIDIA ড্রাইভারগুলি আপডেট করুন বা পুনরায় ইনস্টল করুন৷</value>
@@ -3277,7 +3277,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>আপনি যা বোঝেন তা পরিবর্তন করুন এবং একবারে একটি সেটিং পরিবর্তন করুন।</value>
   </data>
   <data name="Ui.Bootstrapper.DisablesBackgroundWindowWhenLaunchingRoblox" xml:space="preserve">
-    <value>Robloxচালু করার সময় পটভূমির উইন্ডো অক্ষম করে</value>
+    <value>Roblox চালু করার সময় পটভূমির উইন্ডো অক্ষম করে</value>
   </data>
   <data name="Ui.Bootstrapper.DisableBackgroundWindow" xml:space="preserve">
     <value>ব্যাকগ্রাউন্ড উইন্ডো অক্ষম করুন</value>
@@ -3286,7 +3286,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>RobloxCrashHandler অক্ষম করুন</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Robloxনিরাপদে শুরু হওয়ার পরে RobloxCrashHandler বন্ধ করে</value>
+    <value>Roblox নিরাপদে শুরু হওয়ার পরে RobloxCrashHandler বন্ধ করে</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>TASX অপ্টিমাইজেশান</value>
@@ -3331,7 +3331,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>Roblox ক্যাশে পরিষ্কার করুন</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>ডিস্ক স্পেস খালি করতে Robloxএর ক্যাশে ডিরেক্টরির সমস্ত ফাইল মুছে দেয়। গেমগুলি সাময়িকভাবে এর পরে ধীরে ধীরে লোড হবে!</value>
+    <value>ডিস্ক স্পেস খালি করতে Roblox এর ক্যাশে ডিরেক্টরির সমস্ত ফাইল মুছে দেয়। গেমগুলি সাময়িকভাবে এর পরে ধীরে ধীরে লোড হবে!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>পরিষ্কার</value>
@@ -3457,7 +3457,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>Voidstrap অনেকগুলি পুনরায় সংযোগ করার পরে চেষ্টা করা বন্ধ করে দেয় তাই এটি কখনই লুপ করতে পারে না।</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>APIএ যোগ দিন</value>
+    <value>API এ যোগ দিন</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>কোন Roblox জয়েন এন্ডপয়েন্ট Voidstrap সার্ভার অবস্থানের জন্য জিজ্ঞাসা করে। জয়েন কাজ বন্ধ করলেই পরিবর্তন করুন।</value>
@@ -3496,7 +3496,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>টাইটেল বারে সার্ভার অঞ্চল এবং প্লেয়ারের সংখ্যা দেখায়</value>
   </data>
   <data name="Ui.Bootstrapper.BackdropMaterialToRobloxSWindow" xml:space="preserve">
-    <value>Robloxএর উইন্ডো ফ্রেমের ব্যাকড্রপ উপাদান। Windows 11 প্রয়োজন</value>
+    <value>Roblox এর উইন্ডো ফ্রেমের ব্যাকড্রপ উপাদান। Windows 11 প্রয়োজন</value>
   </data>
   <data name="Ui.Integrations.Activity" xml:space="preserve">
     <value>কার্যকলাপ</value>
@@ -3514,7 +3514,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>বন্ধু বিজ্ঞপ্তি</value>
   </data>
   <data name="Ui.Integrations.PlayingRoblox" xml:space="preserve">
-    <value>Robloxবাজানো হচ্ছে</value>
+    <value>Roblox বাজানো হচ্ছে</value>
   </data>
   <data name="Ui.Integrations.RPCAdvanced" xml:space="preserve">
     <value>RPC উন্নত</value>
@@ -3631,7 +3631,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>স্টার্টআপে লঞ্চ করুন</value>
   </data>
   <data name="Ui.Integrations.LaunchRobloxWhenYouSignIn" xml:space="preserve">
-    <value>আপনি যখন Windowsএ সাইন ইন করবেন তখন Roblox চালু করুন৷</value>
+    <value>আপনি যখন Windows এ সাইন ইন করবেন তখন Roblox চালু করুন৷</value>
   </data>
   <data name="Ui.Integrations.SteamLibrary" xml:space="preserve">
     <value>স্টিম লাইব্রেরি</value>
@@ -3685,7 +3685,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>টেস্ট বিল্ডগুলির আপডেটগুলি প্রকাশিত হওয়ার সাথে সাথে। এগুলি সাধারণ রিলিজের তুলনায় কম পরীক্ষিত এবং ভেঙে যেতে পারে, তাই আপনি যদি তাড়াতাড়ি বিল্ড না চান তবে এটি বন্ধ করুন।</value>
   </data>
   <data name="Ui.Channel.LaunchRobloxWithoutVoidstrap" xml:space="preserve">
-    <value>Voidstrapছাড়া Roblox চালু করুন</value>
+    <value>Voidstrap ছাড়া Roblox চালু করুন</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>আপনার ব্রাউজার থেকে একটি গেমে যোগ দিলে সরাসরি Roblox খোলে এবং Voidstrap থেকে লঞ্চ করা Roblox শুরু হলে এটি বন্ধ হয়ে যায়। Voidstrap গেমের ওভারলে এবং অন্যান্য বৈশিষ্ট্যগুলি কাজ করা বন্ধ করে দেয়।</value>
@@ -3715,13 +3715,13 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>হার্ডওয়্যার ত্বরণ</value>
   </data>
   <data name="Ui.Channel.UsesTheGPUToRenderVoidstrap" xml:space="preserve">
-    <value>Voidstrapরেন্ডার করতে GPU ব্যবহার করে। সামঞ্জস্যপূর্ণ বা কম ভিডিও মেমরি ব্যবহারের জন্য এটি বন্ধ করুন।</value>
+    <value>Voidstrap রেন্ডার করতে GPU ব্যবহার করে। সামঞ্জস্যপূর্ণ বা কম ভিডিও মেমরি ব্যবহারের জন্য এটি বন্ধ করুন।</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
     <value>ভয়ডস্ট্র্যাপ ডিসকর্ড RPC প্রদর্শন করে।</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>ভয়ডস্ট্র্যাপ আরপিসি</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>ফ্যাক্টরি রিসেট</value>
@@ -3790,7 +3790,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>তাড়াতাড়ি (অপ্ট ইন)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>প্রথমে Robloxএর নিজস্ব সংস্করণ সার্ভার চেক করে, তাই ক্যাশড কপির জন্য অপেক্ষা করার পরিবর্তে এটি লাইভ হওয়ার মুহূর্তে একটি নতুন আপডেট নেওয়া হয়</value>
+    <value>প্রথমে Roblox এর নিজস্ব সংস্করণ সার্ভার চেক করে, তাই ক্যাশড কপির জন্য অপেক্ষা করার পরিবর্তে এটি লাইভ হওয়ার মুহূর্তে একটি নতুন আপডেট নেওয়া হয়</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>দেরিতে (অনির্বাচন)</value>
@@ -3976,7 +3976,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>মোড জেনারেটর</value>
   </data>
   <data name="Ui.ModGen.RecolourRobloxSMenuAndTop" xml:space="preserve">
-    <value>Robloxএর মেনু এবং শীর্ষ বার আইকনগুলিকে পুনরায় রঙ করুন, তারপর এটিকে একটি মোড হিসাবে সংরক্ষণ করুন৷</value>
+    <value>Roblox এর মেনু এবং শীর্ষ বার আইকনগুলিকে পুনরায় রঙ করুন, তারপর এটিকে একটি মোড হিসাবে সংরক্ষণ করুন৷</value>
   </data>
   <data name="Ui.ModGen.Original" xml:space="preserve">
     <value>আসল</value>
@@ -4069,7 +4069,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>মোড তৈরি করুন</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>গেম সেটিংসে এগুলি Robloxএর নিজস্ব৷</value>
+    <value>গেম সেটিংসে এগুলি Roblox এর নিজস্ব৷</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>ডিফল্ট সেটিংসে রিসেট করুন</value>
@@ -4132,7 +4132,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>ফ্রেমরেট ক্যাপ</value>
   </data>
   <data name="Ui.Gbs.LimitMaximumFPS" xml:space="preserve">
-    <value>সর্বোচ্চ FPSসীমা।</value>
+    <value>সর্বোচ্চ FPS সীমা।</value>
   </data>
   <data name="Ui.Gbs.GraphicsQuality" xml:space="preserve">
     <value>গ্রাফিক্স কোয়ালিটি</value>
@@ -4630,16 +4630,16 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>লঞ্চার</value>
   </data>
   <data name="Ui.Misc.CommandPlacedInFrontOfSober" xml:space="preserve">
-    <value>Soberএর সামনে কমান্ড স্থাপন করা হয়েছে, উদাহরণস্বরূপ দুটি গ্রাফিক্স কার্ড, গেমমোডারুন বা ম্যাঙ্গোহুড সহ ল্যাপটপে প্রাইম রান।</value>
+    <value>Sober এর সামনে কমান্ড স্থাপন করা হয়েছে, উদাহরণস্বরূপ দুটি গ্রাফিক্স কার্ড, গেমমোডারুন বা ম্যাঙ্গোহুড সহ ল্যাপটপে প্রাইম রান।</value>
   </data>
   <data name="Ui.Misc.None" xml:space="preserve">
     <value>কোনোটিই নয়</value>
   </data>
   <data name="Ui.Misc.RunRobloxThroughXWayland" xml:space="preserve">
-    <value>XWaylandএর মাধ্যমে Roblox চালান</value>
+    <value>XWayland এর মাধ্যমে Roblox চালান</value>
   </data>
   <data name="Ui.Misc.OnlyNeededForCustomRobloxCursors" xml:space="preserve">
-    <value>শুধুমাত্র কাস্টম Roblox কার্সার এবং Waylandএর অধীনে Roblox উইন্ডোতে গেমের নাম বা আইকনের জন্য প্রয়োজন। এটি চালু থাকাকালীন, ডান ক্লিকের মাধ্যমে ক্যামেরাটি ঘুরিয়ে মাউসটিকে অন্য মনিটরে যেতে দিতে পারে।</value>
+    <value>শুধুমাত্র কাস্টম Roblox কার্সার এবং Wayland এর অধীনে Roblox উইন্ডোতে গেমের নাম বা আইকনের জন্য প্রয়োজন। এটি চালু থাকাকালীন, ডান ক্লিকের মাধ্যমে ক্যামেরাটি ঘুরিয়ে মাউসটিকে অন্য মনিটরে যেতে দিতে পারে।</value>
   </data>
   <data name="Ui.Misc.AutoFullscreen" xml:space="preserve">
     <value>স্বয়ংক্রিয় পূর্ণস্ক্রীন</value>
@@ -4657,7 +4657,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>স্টুডিও অধিবেশন</value>
   </data>
   <data name="Ui.Misc.ApplyVoidstrapFastFlags" xml:space="preserve">
-    <value>Voidstrap FastFlagsপ্রয়োগ করুন</value>
+    <value>Voidstrap FastFlags প্রয়োগ করুন</value>
   </data>
   <data name="Ui.Misc.WritesTheFastFlagsFromTheEditor" xml:space="preserve">
     <value>সম্পাদক থেকে Vinegar স্টুডিও কনফিগারেশনে FastFlags লেখে।</value>
@@ -4849,7 +4849,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>এখনই একটি গেম চালু করুন বা একটি পুনরায় ব্যবহারযোগ্য ডেস্কটপ শর্টকাট তৈরি করুন৷</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
-    <value>Roblox গেম URLথেকে প্লেস আইডি ব্যবহার করুন।</value>
+    <value>Roblox গেম URL থেকে প্লেস আইডি ব্যবহার করুন।</value>
   </data>
   <data name="Ui.Pages.Example1818" xml:space="preserve">
     <value>উদাহরণ: 1818</value>
@@ -4987,7 +4987,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>সংস্করণ</value>
   </data>
   <data name="Ui.Pages.OpenOnGitHub" xml:space="preserve">
-    <value>GitHubএ খুলুন</value>
+    <value>GitHub এ খুলুন</value>
   </data>
   <data name="Ui.Pages.WorksWith" xml:space="preserve">
     <value>সাথে কাজ করে</value>
@@ -5050,7 +5050,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>এই পরিবর্তনটি ফিরিয়ে আনতে ডাবল ক্লিক করুন</value>
   </data>
   <data name="Ui.Pages.ManageYourFastFlagsACheckmarkIn" xml:space="preserve">
-    <value>আপনার FastFlagsপরিচালনা করুন। প্রিসেটের একটি চেকমার্ক মানে পতাকাটি FFlag সেটিংসে উপলব্ধ, যখন একটি ক্রস মানে এটি নেই।</value>
+    <value>আপনার FastFlags পরিচালনা করুন। প্রিসেটের একটি চেকমার্ক মানে পতাকাটি FFlag সেটিংসে উপলব্ধ, যখন একটি ক্রস মানে এটি নেই।</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
     <value>প্রিসেট</value>
@@ -5152,7 +5152,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>এই সফ্টওয়্যারটিতে NVIDIA কর্পোরেশন দ্বারা সরবরাহিত উত্স কোড রয়েছে৷ ফ্রেম প্রজন্ম সমর্থিত NVIDIA GPU-তে NVIDIA অপটিক্যাল ফ্লো SDK FRUC লাইব্রেরি ব্যবহার করে।</value>
   </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
-    <value>ক্লাসিক টপবার বিকল্প দুটি সম্প্রদায় মোড পুনর্নির্মাণ করে। 2014 থেকে 2015 টপবার এবং গেম মেনু আর্টওয়ার্ক এবং আচরণ HockuTM-এর "2014 2015 টপবার এবং মেনু (ইমপ্রোভাইজড GUI)" থেকে এসেছে। আধুনিক টপবার লুকানোর জন্য "NoGuiRBX, হাইড টপবার!" আইনশাইন দ্বারা। উভয়ই তাদের ক্রিয়েটিভ কমন্স BY NC ND 4.0 শর্তাবলীর অধীনে ধন্যবাদ সহ ব্যবহার করা হয়, তাদের ফাইলগুলি বান্ডিল না করে সরাসরি GameBanana থেকে ডাউনলোড করা হয় এবং কোন লেখকই Voidstrapএর সাথে অনুমোদিত নয়।</value>
+    <value>ক্লাসিক টপবার বিকল্প দুটি সম্প্রদায় মোড পুনর্নির্মাণ করে। 2014 থেকে 2015 টপবার এবং গেম মেনু আর্টওয়ার্ক এবং আচরণ HockuTM-এর "2014 2015 টপবার এবং মেনু (ইমপ্রোভাইজড GUI)" থেকে এসেছে। আধুনিক টপবার লুকানোর জন্য "NoGuiRBX, হাইড টপবার!" আইনশাইন দ্বারা। উভয়ই তাদের ক্রিয়েটিভ কমন্স BY NC ND 4.0 শর্তাবলীর অধীনে ধন্যবাদ সহ ব্যবহার করা হয়, তাদের ফাইলগুলি বান্ডিল না করে সরাসরি GameBanana থেকে ডাউনলোড করা হয় এবং কোন লেখকই Voidstrap এর সাথে অনুমোদিত নয়।</value>
   </data>
   <data name="Ui.Misc2.20142015TopbarAndMenuBy" xml:space="preserve">
     <value>HockuTM দ্বারা 2014 2015 টপবার এবং মেনু</value>
@@ -5416,7 +5416,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>বেটারব্লক্স ডেটাসেন্টার</value>
   </data>
   <data name="Ui.Misc2.DisplaysAllActiveRobloxDatacentersFrom" xml:space="preserve">
-    <value>BetterBlox APIথেকে সমস্ত সক্রিয় Roblox ডেটাসেন্টার প্রদর্শন করে৷</value>
+    <value>BetterBlox API থেকে সমস্ত সক্রিয় Roblox ডেটাসেন্টার প্রদর্শন করে৷</value>
   </data>
   <data name="Ui.Misc2.City" xml:space="preserve">
     <value>শহর</value>
@@ -5458,7 +5458,7 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
     <value>রিলিজ নোট লোড হচ্ছে</value>
   </data>
   <data name="Ui.Misc2.ViewOnGitHub" xml:space="preserve">
-    <value>GitHubএ দেখুন</value>
+    <value>GitHub এ দেখুন</value>
   </data>
   <data name="Ui.Misc2.AvailableChannels" xml:space="preserve">
     <value>উপলব্ধ চ্যানেল</value>
@@ -6528,7 +6528,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>RiShade V2 রিলিজ!</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Blurb" xml:space="preserve">
-    <value>ReShade এখন Robloxএর উপরে ওভারলে হিসাবে চলে। রিয়েল শেডার্স, রিয়েল প্রিসেট এবং একটি বাইটও গেমে প্রবেশ করানো হয়নি।</value>
+    <value>ReShade এখন Roblox এর উপরে ওভারলে হিসাবে চলে। রিয়েল শেডার্স, রিয়েল প্রিসেট এবং একটি বাইটও গেমে প্রবেশ করানো হয়নি।</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Tag" xml:space="preserve">
     <value>মুক্তি</value>
@@ -6537,7 +6537,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>RiShade V2 এখানে</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade এখন Robloxএর উপরে ওভারলে হিসাবে অফিসিয়াল ReShade চালায়। আপনার শেডার এবং প্রিসেটগুলি প্রতিটি ফ্রেমে প্রযোজ্য, এবং Robloxক্লায়েন্টে কখনও কিছুই ইনজেকশন করা হয় না।</value>
+    <value>RiShade এখন Roblox এর উপরে ওভারলে হিসাবে অফিসিয়াল ReShade চালায়। আপনার শেডার এবং প্রিসেটগুলি প্রতিটি ফ্রেমে প্রযোজ্য, এবং Roblox ক্লায়েন্টে কখনও কিছুই ইনজেকশন করা হয় না।</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
     <value>এক্সটেনশনে এটি চালু করুন, তারপর ReShade মেনু খুলতে গেমে হোম টিপুন। যে প্রিসেটগুলির গভীরতা প্রয়োজন সেগুলি আপনার পিসিতে অনুমান করা যায় এবং স্ক্রিনশটগুলি আগের চেয়ে আরও ভাল দেখায়৷</value>
@@ -6549,13 +6549,13 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>Rosemary Roblox এবং Roblox Studio-এর macOS সংস্করণ চালায়। এটি নতুন এবং এখনও পরীক্ষামূলক।</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
-    <value>Robloxএর জন্যRosemary</value>
+    <value>Roblox এর জন্য Rosemary</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerSubtitle" xml:space="preserve">
     <value>Linux-এ Roblox-এর macOS সংস্করণ চালায়</value>
   </data>
   <data name="Ui.Downloads.Rosemary.StudioTitle" xml:space="preserve">
-    <value>Roblox Studioএর জন্যRosemary</value>
+    <value>Roblox Studio এর জন্য Rosemary</value>
   </data>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
     <value>Linux-এ Roblox Studio -এর macOS সংস্করণ চালায়</value>
@@ -6582,13 +6582,13 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>macOS Roblox {0} প্রস্তুত</value>
   </data>
   <data name="Menu.Rosemary.RobloxNotInstalled" xml:space="preserve">
-    <value>আপনার প্রথম লঞ্চেmacOS Roblox ডাউনলোড হয়৷</value>
+    <value>আপনার প্রথম লঞ্চে macOS Roblox ডাউনলোড হয়৷</value>
   </data>
   <data name="Menu.Rosemary.StudioInstalled" xml:space="preserve">
     <value>macOS Roblox Studio {0} প্রস্তুত</value>
   </data>
   <data name="Menu.Rosemary.StudioNotInstalled" xml:space="preserve">
-    <value>আপনি যখন প্রথম স্টুডিও চালু করেন তখনmacOS Roblox Studio ডাউনলোড হয়</value>
+    <value>আপনি যখন প্রথম স্টুডিও চালু করেন তখন macOS Roblox Studio ডাউনলোড হয়</value>
   </data>
   <data name="Menu.Rosemary.Update" xml:space="preserve">
     <value>এখনই আপডেট করুন</value>
@@ -6654,7 +6654,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>ডান ক্লিকের পরিবর্তে Ctrl কে বাম ক্লিক হিসাবে ধরে রাখার সময় করা বাম ক্লিকগুলিকে রাখে, যা Ctrl ক্রাউচ হওয়া গেমগুলিকে সাহায্য করে।</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Title" xml:space="preserve">
-    <value>OpenGLব্যবহার করুন</value>
+    <value>OpenGL ব্যবহার করুন</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
     <value>Rosemary থেকে Vulkan লুকিয়ে রাখে তাই Roblox এর OpenGL রেন্ডারার ব্যবহার করে। গেমটি কিছু না দেখালে এটি চেষ্টা করুন।</value>
@@ -6839,7 +6839,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>স্টুডিও প্লাগইন</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Intro" xml:space="preserve">
-    <value>ক্রিয়েটর স্টোরে প্লাগইনগুলি খুঁজুন এবং সেগুলিকে Roblox Studioএ যোগ করুন, অথবা আপনার নিজস্ব প্লাগইন ফাইলগুলি আমদানি করুন৷ পরের বার শুরু হলে স্টুডিও তাদের লোড করে।</value>
+    <value>ক্রিয়েটর স্টোরে প্লাগইনগুলি খুঁজুন এবং সেগুলিকে Roblox Studio এ যোগ করুন, অথবা আপনার নিজস্ব প্লাগইন ফাইলগুলি আমদানি করুন৷ পরের বার শুরু হলে স্টুডিও তাদের লোড করে।</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Search" xml:space="preserve">
     <value>স্টুডিও প্লাগইন অনুসন্ধান করুন</value>
@@ -6893,7 +6893,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>সরানো হয়েছে। এটি আনলোড করতে Roblox Studio পুনরায় চালু করুন।</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemoveConfirm" xml:space="preserve">
-    <value>Roblox Studioথেকে {0} সরান?</value>
+    <value>Roblox Studio থেকে {0} সরান?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
     <value>প্রথমে Roblox এ সাইন ইন করুন। প্লাগইনগুলি আপনার Roblox অ্যাকাউন্ট দিয়ে ডাউনলোড করা হয়৷</value>
@@ -6947,7 +6947,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>অ্যাকাউন্ট ব্যবস্থাপনা</value>
   </data>
   <data name="Accounts.SignIn.Title" xml:space="preserve">
-    <value>Robloxএ সাইন ইন করুন</value>
+    <value>Roblox এ সাইন ইন করুন</value>
   </data>
   <data name="Accounts.SignIn.Hint" xml:space="preserve">
     <value>লগ ইন করুন বা একটি অ্যাকাউন্ট তৈরি করুন. আপনি সাইন ইন করার সাথে সাথে Voidstrap এটি সংরক্ষণ করে।</value>
@@ -6968,7 +6968,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>অ্যাকাউন্ট যোগ করুন</value>
   </data>
   <data name="Accounts.SignInBrowser" xml:space="preserve">
-    <value>Robloxদিয়ে সাইন ইন করুন</value>
+    <value>Roblox দিয়ে সাইন ইন করুন</value>
   </data>
   <data name="Accounts.CreateAccount" xml:space="preserve">
     <value>একটি নতুন অ্যাকাউন্ট তৈরি করুন</value>
@@ -6995,13 +6995,13 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>সব সেশন চেক করুন</value>
   </data>
   <data name="Accounts.SignOut" xml:space="preserve">
-    <value>Robloxথেকে সাইন আউট করুন</value>
+    <value>Roblox থেকে সাইন আউট করুন</value>
   </data>
   <data name="Accounts.RosemaryNotice" xml:space="preserve">
-    <value>অ্যাকাউন্ট পরিবর্তন করার জন্য Soberপ্রয়োজন। Rosemary নিজস্ব লগইন রাখে, তাই সংরক্ষিত অ্যাকাউন্ট ব্যবহার করতে Sober-এ স্যুইচ করুন।</value>
+    <value>অ্যাকাউন্ট পরিবর্তন করার জন্য Sober প্রয়োজন। Rosemary নিজস্ব লগইন রাখে, তাই সংরক্ষিত অ্যাকাউন্ট ব্যবহার করতে Sober-এ স্যুইচ করুন।</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>একটি .ROBLOSEURITY কুকি পেস্ট করুন</value>
+    <value>একটি.ROBLOSEURITY কুকি পেস্ট করুন</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>এখনও কোনো সংরক্ষিত অ্যাকাউন্ট নেই. একক ক্লিকে অ্যাকাউন্টগুলির মধ্যে স্যুইচ করতে একটি যোগ করুন৷</value>
@@ -7097,10 +7097,10 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>Roblox বন্ধ করা যায়নি। এটি নিজেই বন্ধ করুন এবং আবার চেষ্টা করুন।</value>
   </data>
   <data name="Accounts.RemoveConfirm" xml:space="preserve">
-    <value>Voidstrapথেকে {0} সরান? আপনার Roblox অ্যাকাউন্ট প্রভাবিত হয় না।</value>
+    <value>Voidstrap থেকে {0} সরান? আপনার Roblox অ্যাকাউন্ট প্রভাবিত হয় না।</value>
   </data>
   <data name="Accounts.Status.SignedOut" xml:space="preserve">
-    <value>Robloxথেকে সাইন আউট হয়েছে৷</value>
+    <value>Roblox থেকে সাইন আউট হয়েছে৷</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
     <value>{1} সেশনের{0} এখনও বৈধ</value>
@@ -7220,7 +7220,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>প্রথমে একটি প্লাগইন ফাইল বেছে নিন।</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>শুধুমাত্র .rbxm এবং .rbxmx প্লাগইন ফাইল প্রকাশ করা যেতে পারে।</value>
+    <value>শুধুমাত্র.rbxm এবং.rbxmx প্লাগইন ফাইল প্রকাশ করা যেতে পারে।</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>প্লাগইন ফাইল 50 MB এর কম হতে হবে।</value>
@@ -7313,7 +7313,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>সংযোগ করা হচ্ছে...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>{0}এর সাথে সংযুক্ত। {0}পুনরায় চালু করুন যাতে এটি Voidstrapলোড হয়।</value>
+    <value>{0}এর সাথে সংযুক্ত। {0}পুনরায় চালু করুন যাতে এটি Voidstrap লোড হয়।</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
     <value>{0}এর সাথে সংযোগ করা যায়নি। এর কনফিগার ফাইল ক্ষতিগ্রস্ত হতে পারে, Voidstrap লগ দেখুন।</value>
@@ -7325,7 +7325,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>ক্লিপবোর্ডে অনুলিপি করা যায়নি, আবার চেষ্টা করুন৷</value>
   </data>
   <data name="Ui.Mcp.Activity.Title" xml:space="preserve">
-    <value>{0} Voidstrapব্যবহার করছে</value>
+    <value>{0} Voidstrap ব্যবহার করছে</value>
   </data>
   <data name="Ui.Mcp.Activity.Reading" xml:space="preserve">
     <value>{0}পড়া</value>
@@ -7349,13 +7349,13 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>{0}খোলা হচ্ছে</value>
   </data>
   <data name="Ui.Mcp.Activity.Launching" xml:space="preserve">
-    <value>Robloxচালু করা হচ্ছে</value>
+    <value>Roblox চালু করা হচ্ছে</value>
   </data>
   <data name="Ui.Mcp.Activity.Undoing" xml:space="preserve">
     <value>এর শেষ পরিবর্তনকে পূর্বাবস্থায় ফিরিয়ে আনা হচ্ছে</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Voidstrapএর বর্তমান অবস্থা</value>
+    <value>Voidstrap এর বর্তমান অবস্থা</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>সেটিংস</value>
@@ -7593,10 +7593,10 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>আমদানি</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>একটি .vsmod বা .zip ফাইল থেকে একটি মোড ইনস্টল করুন৷ আপনি এই পৃষ্ঠায় ফাইল ড্রপ করতে পারেন.</value>
+    <value>একটি.vsmod বা.zip ফাইল থেকে একটি মোড ইনস্টল করুন৷ আপনি এই পৃষ্ঠায় ফাইল ড্রপ করতে পারেন.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>এটি ভাগ করার জন্য এই মোডটিকে একটি .vsmod ফাইল হিসাবে রপ্তানি করুন৷</value>
+    <value>এটি ভাগ করার জন্য এই মোডটিকে একটি.vsmod ফাইল হিসাবে রপ্তানি করুন৷</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>আইকন পরিবর্তন করুন</value>
@@ -7605,7 +7605,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>আইকন</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>.ico নির্বাচন করুন</value>
+    <value> .ico নির্বাচন করুন</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>আইকন ফাইল (*.ico)|*.ico</value>
@@ -7658,7 +7658,7 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
     <value>রিফ্রেশ</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryOpenGitHub" xml:space="preserve">
-    <value>GitHubএ খুলুন</value>
+    <value>GitHub এ খুলুন</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryLoading" xml:space="preserve">
     <value>লাইব্রেরি লোড হচ্ছে</value>
@@ -7699,7 +7699,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
 {1}৷</value>
   </data>
   <data name="Ui.VoidstrapMods.SignIn" xml:space="preserve">
-    <value>GitHubদিয়ে সাইন ইন করুন</value>
+    <value>GitHub দিয়ে সাইন ইন করুন</value>
   </data>
   <data name="Ui.VoidstrapMods.SignOut" xml:space="preserve">
     <value>সাইন আউট করুন</value>
@@ -7714,16 +7714,16 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>এই বিল্ডে এখনও প্রকাশনা সেট আপ করা হয়নি। আপনি এখনও লাইব্রেরি থেকে মোড ইনস্টল করতে পারেন।</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInTitle" xml:space="preserve">
-    <value>GitHubদিয়ে সাইন ইন করুন</value>
+    <value>GitHub দিয়ে সাইন ইন করুন</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>GitHubখুলুন, এই কোডটি লিখুন এবং Voidstrapঅনুমোদন করুন। Voidstrapশুধুমাত্র আপনার পাবলিক রিপোজিটরিগুলিতে অ্যাক্সেসের জন্য জিজ্ঞাসা করে, তাই এটি আপনার জন্য পুল অনুরোধগুলি খুলতে পারে।</value>
+    <value>GitHub খুলুন, এই কোডটি লিখুন এবং Voidstrap অনুমোদন করুন। Voidstrap শুধুমাত্র আপনার পাবলিক রিপোজিটরিগুলিতে অ্যাক্সেসের জন্য জিজ্ঞাসা করে, তাই এটি আপনার জন্য পুল অনুরোধগুলি খুলতে পারে।</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>কোড কপি করুন</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInOpen" xml:space="preserve">
-    <value>GitHubখুলুন</value>
+    <value>GitHub খুলুন</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInWaiting" xml:space="preserve">
     <value>GitHub-এ আপনার অনুমোদনের জন্য অপেক্ষা করা হচ্ছে</value>
@@ -7857,7 +7857,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
 
 {0}
 
-ওভারল্যাপিং মোডগুলি Roblox দেখতে বা অদ্ভুতভাবে আচরণ করতে পারে, কিন্তু এটি Voidstrapক্র্যাশ করতে পারে না। কিছু ভুল মনে হলে তাদের একটি বন্ধ করুন.</value>
+ওভারল্যাপিং মোডগুলি Roblox দেখতে বা অদ্ভুতভাবে আচরণ করতে পারে, কিন্তু এটি Voidstrap ক্র্যাশ করতে পারে না। কিছু ভুল মনে হলে তাদের একটি বন্ধ করুন.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>মোড সেটিংস</value>
@@ -7965,9 +7965,9 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>ছবি|*.png;*.jpg;*.jpeg;*.bmp</value>
   </data>
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
-    <value>এই মোড অতিরিক্ত শক্তি জন্য জিজ্ঞাসা. এটি Voidstrapএর ভিতরে নিজস্ব কোড চালাতে পারে, ফাইলগুলিকে নিজস্ব ফোল্ডারে রাখতে পারে বা ওয়েব উইন্ডো খুলতে পারে।
+    <value>এই মোড অতিরিক্ত শক্তি জন্য জিজ্ঞাসা. এটি Voidstrap এর ভিতরে নিজস্ব কোড চালাতে পারে, ফাইলগুলিকে নিজস্ব ফোল্ডারে রাখতে পারে বা ওয়েব উইন্ডো খুলতে পারে।
 
- Voidstrapপ্রোগ্রাম, অন্যান্য ফোল্ডার এবং আপনার Roblox লগইন ব্লক করে, কিন্তু কোন সুরক্ষা নিখুঁত নয়। আপনি এই মোড কে তৈরি করেছেন তা সম্পূর্ণরূপে বিশ্বাস করলেই কেবল চালিয়ে যান। যখনই মোড পরিবর্তন হবে তখন আপনাকে আবার জিজ্ঞাসা করা হবে।
+ Voidstrap প্রোগ্রাম, অন্যান্য ফোল্ডার এবং আপনার Roblox লগইন ব্লক করে, কিন্তু কোন সুরক্ষা নিখুঁত নয়। আপনি এই মোড কে তৈরি করেছেন তা সম্পূর্ণরূপে বিশ্বাস করলেই কেবল চালিয়ে যান। যখনই মোড পরিবর্তন হবে তখন আপনাকে আবার জিজ্ঞাসা করা হবে।
 
 এটার অনুমতি দেবেন?</value>
   </data>
@@ -8455,10 +8455,10 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>আপনার অনুসন্ধানের সাথে মেলে এমন কোনো মড নেই</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>রোবলক্স</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>রোবলক্স স্টুডিও</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>সেটিংস ইমপোর্ট করুন</value>
@@ -8805,7 +8805,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>ফুলস্ক্রিনে মাউস স্ক্রিনের উপরে পৌঁছালে Roblox টাইটেল বার নিচে নেমে আসা বন্ধ করে।</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>রোবলক্স ভিআর</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR এর মাধ্যমে আপনার হেডসেটে Roblox খেলুন</value>
@@ -9513,7 +9513,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>সর্বোচ্চ</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>পিসি (উইন্ডোজ 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>মোবাইল (Pixel 7)</value>
@@ -9773,10 +9773,10 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>প্রক্রিয়া করা হচ্ছে...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>রোবলক্স এফফ্ল্যাগস</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>এনভিডিয়া এফফ্ল্যাগস</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>ভারসাম্যপূর্ণ, প্রস্তাবিত</value>
@@ -10431,7 +10431,7 @@ RiShade চালু করবেন?</value>
     <value>ভয়ডস্ট্র্যাপ মোড়ানো {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ মোড়ানো {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox-এ সাইন ইন করুন অথবা আপনার {0} Wrapped তৈরি করতে একটি ব্যবহারকারীর নাম লিখুন।</value>
@@ -10795,5 +10795,185 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>মাত্র দুই বন্ধু পিক টিমওয়ার্ক অভিজ্ঞতা.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>অ্যাকাউন্ট অ্যাকশন</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap থেকে সরান</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>এটি Voidstrap থেকে সংরক্ষিত লগইন মুছে দেয়। আপনার Roblox অ্যাকাউন্ট পরিবর্তন করা হয়নি.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>লেনদেন</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>এই অ্যাকাউন্টে প্রতিটি Robux ক্রয়, বিক্রয় এবং অর্থপ্রদান দেখুন।</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>লেনদেন</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>এই অ্যাকাউন্টের জন্য Robux কার্যকলাপ</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox এ খুলুন</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>লেনদেনের ধরন</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>তারিখ পরিসীমা</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>মোট তারিখের ব্যাপ্তি অনুসরণ করে, তালিকা প্রকার অনুসরণ করে।</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ক্রয়</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>বিক্রয়</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux ক্রয়</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>গ্রুপ পেআউট</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>প্রিমিয়াম পেআউট</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux স্থানান্তর</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ট্রেডস</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ডেভেলপার এক্সচেঞ্জ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>অধিভুক্ত বিক্রয়</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>কমিশন</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>বিজ্ঞাপন খরচ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ফেরত</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>গত ৭ দিন</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>গত 30 দিন</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>গত বছর</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ইনকামিং Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>বহির্গামী Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>মুলতুবি Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>বিক্রি থেকে Robux যে Roblox এখনও প্রক্রিয়া করছে.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>এই পরিসরে কোনো কার্যকলাপ নেই৷</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>কার্যকলাপ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>এই অ্যাকাউন্টে এই ধরনের কোনো লেনদেন নেই।</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0}টি লেনদেন দেখানো হচ্ছে</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>সমস্ত {0} লেনদেন</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>নতুন {0}টি লেনদেন দেখানো হচ্ছে। তালিকাটি সংকীর্ণ করতে একটি ধরন বেছে নিন।</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>মুলতুবি</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>আরও দেখান</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>এই অ্যাকাউন্টে কোন সংরক্ষিত লগইন নেই. অ্যাকাউন্ট ম্যানেজারে আবার যোগ করুন।</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox এই সংরক্ষিত লগইন গ্রহণ করেনি। অ্যাকাউন্ট ম্যানেজারে আবার সাইন ইন করুন।</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox এখনই অনুরোধ সীমিত করছে। এক মিনিটের মধ্যে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>লেনদেন লোড করা যায়নি. কিছুক্ষণের মধ্যে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>প্রিমিয়াম উপবৃত্তি</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>পণ্য বিক্রয়</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux ক্রয়</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>প্রিমিয়াম উপবৃত্তি</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>প্রিমিয়াম পেআউট</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>গ্রুপ প্রিমিয়াম পেআউট</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>গ্রুপ পেআউট</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>বাণিজ্য আয়</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>অধিভুক্ত বিক্রয়</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>বিজ্ঞাপন আয়</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ক্রয়</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>বাণিজ্য খরচ</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>বিজ্ঞাপন খরচ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ডেভেলপার এক্সচেঞ্জ</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>গ্রুপ বিজ্ঞাপন আয়</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>এনগেজমেন্ট পেআউট</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>গ্রুপ প্রবৃত্তি প্রদান</value>
   </data>
 </root>

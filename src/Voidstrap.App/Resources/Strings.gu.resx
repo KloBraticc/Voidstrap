@@ -355,7 +355,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>સાચવો</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>ડિસ્કોર્ડ સમૃદ્ધ હાજરી</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>મદદ</value>
@@ -590,7 +590,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>વારસો (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>રોબ્લોક્સ (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>વિસ્ટા (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>ડિફૉલ્ટ (ટ્વેમોજી)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>વિન્ડોઝ 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>વિન્ડોઝ 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>વિન્ડોઝ 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -647,10 +647,10 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>વોક્સેલ (તબક્કો 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>ડાયરેક્ટ3ડી 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>ડાયરેક્ટ3ડી 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>ખાનગી સર્વર</value>
@@ -701,7 +701,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>વાદળી</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>વોઈડસ્ટ્રેપ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ને નવા સંસ્કરણ પર અપગ્રેડ કરવામાં આવ્યું છે</value>
@@ -884,7 +884,7 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
     <value>ડિસ્પ્લે સ્કેલિંગ સાથે રેન્ડરિંગ ગુણવત્તા સાચવો</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>ફાસ્ટફ્લેગ્સ</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>ફોન્ટ ફાઇલો</value>
@@ -1350,10 +1350,10 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>ઓપનજીએલ</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>વલ્કન</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>લોડ</value>
@@ -1403,7 +1403,7 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
     <value>સ્ટુડિયો</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>રોબ્લોક્સ સ્ટુડિયો</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>પ્લેયર લોગ્સ</value>
@@ -1464,7 +1464,7 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
     <value>નવીનતમ અપડેટ્સ અને ઘોષણાઓ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>સોબર</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux રનટાઇમને ગોઠવો Voidstrap Roblox સાથે લોન્ચ કરે છે. Sober પ્લેયર ચલાવે છે, Vinegar સ્ટુડિયો ચલાવે છે. તમે સ્પષ્ટપણે ઓવરરાઇડ કરો છો તે જ વિકલ્પો Voidstrap બદલે છે.</value>
@@ -1651,10 +1651,10 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
 આ પ્રતિબંધોને સ્વીકારવા અને ચાલુ રાખવા માટે નીચે દર્શાવેલ ચોક્કસ શબ્દસમૂહ લખો.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}ઓ)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>રોબ્લોક્સ VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>વિયેતનામ પ્લેયર ક્લાયન્ટ. સાઇન ઇન કરવાથી તમારું એકાઉન્ટ સ્થાનાંતરિત થાય છે અને વૈશ્વિક એપ્લિકેશન ઍક્સેસ દૂર થાય છે.</value>
@@ -1666,7 +1666,7 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
     <value>VNG ને દૂર કરવાથી એકાઉન્ટ માઈગ્રેશન રિવર્સ થતું નથી અથવા વૈશ્વિક એપ્લિકેશન ઍક્સેસ પુનઃસ્થાપિત થતી નથી.</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>MTU</value>
+    <value>એમટીયુ</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
     <value>Robloxસહિત તમામ એપ્લિકેશનો માટે પેકેટનું કદ મર્યાદિત કરે છે. એડમિન ઍક્સેસની જરૂર છે અને પુનઃપ્રારંભ પછી ચાલુ રહે છે. પિંગ સુધારી શકશે નહીં.</value>
@@ -6564,10 +6564,10 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
     <value>Mocktail દ્વારા Linux પર Roblox ચલાવે છે.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>મોકટેલ</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>રોઝમેરી</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxપર Roblox અને Roblox Studio ના macOS સંસ્કરણોને કેવી રીતે ચલાવે છે તે ગોઠવો.</value>
@@ -8456,10 +8456,10 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>તમારી શોધ સાથે કોઈ મોડ મેળ ખાતો નથી</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>રોબ્લોક્સ</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>રોબ્લોક્સ સ્ટુડિયો</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>સેટિંગ્સ આયાત કરો</value>
@@ -8806,7 +8806,7 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>ફુલસ્ક્રીનમાં તમારું માઉસ સ્ક્રીનની ટોચે પહોંચે ત્યારે Roblox ટાઇટલ બારને નીચે સરકતો અટકાવે છે.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>રોબ્લોક્સ વીઆર</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR દ્વારા તમારા હેડસેટમાં Roblox ચલાવો</value>
@@ -10796,5 +10796,185 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>માત્ર બે મિત્રો ટોચની ટીમ વર્કનો અનુભવ કરી રહ્યાં છે.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>એકાઉન્ટ ક્રિયાઓ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap માંથી દૂર કરો</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>આ વોઇડસ્ટ્રેપમાંથી સાચવેલ લોગિનને કાઢી નાખે છે. તમારું Roblox એકાઉન્ટ બદલાયું નથી.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>વ્યવહારો</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>આ એકાઉન્ટ પર દરેક Robux ખરીદી, વેચાણ અને ચૂકવણી જુઓ.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>વ્યવહારો</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>આ એકાઉન્ટ માટે રોબક્સ પ્રવૃત્તિ</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox પર ખોલો</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>વ્યવહારનો પ્રકાર</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>તારીખ શ્રેણી</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>કુલ તારીખ શ્રેણીને અનુસરે છે, સૂચિ પ્રકારને અનુસરે છે.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ખરીદીઓ</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>વેચાણ</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>રોબક્સ ખરીદી</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>જૂથ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>પ્રીમિયમ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>રોબક્સ ટ્રાન્સફર</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>વેપાર</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ડેવલપર એક્સચેન્જ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>સંલગ્ન વેચાણ</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>કમિશન</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>જાહેરાત ખર્ચ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>રિફંડ</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>આજે</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>છેલ્લા 7 દિવસ</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>છેલ્લા 30 દિવસ</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ગત વર્ષ</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ઇનકમિંગ રોબક્સ</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>આઉટગોઇંગ રોબક્સ</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>બાકી રોબક્સ</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>વેચાણમાંથી Robux કે જે Roblox હજુ પણ પ્રક્રિયા કરી રહ્યું છે.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>આ શ્રેણીમાં કોઈ પ્રવૃત્તિ નથી.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>પ્રવૃત્તિ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>આ ખાતા પર આ પ્રકારના કોઈ વ્યવહારો નથી.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} વ્યવહારો બતાવી રહ્યું છે</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>તમામ {0} વ્યવહારો</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>નવીનતમ {0} વ્યવહારો બતાવી રહ્યું છે. સૂચિને સાંકડી કરવા માટે એક પ્રકાર પસંદ કરો.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>બાકી છે</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>વધુ બતાવો</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>આ એકાઉન્ટમાં કોઈ સાચવેલ લૉગિન નથી. તેને એકાઉન્ટ મેનેજરમાં ફરીથી ઉમેરો.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>રોબ્લોક્સે આ સાચવેલ લોગિન સ્વીકાર્યું નથી. એકાઉન્ટ મેનેજરમાં ફરી સાઇન ઇન કરો.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox અત્યારે વિનંતીઓને મર્યાદિત કરી રહ્યું છે. એક મિનિટમાં ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>વ્યવહારો લોડ કરી શકાયા નથી. થોડીવારમાં ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>પ્રીમિયમ સ્ટાઈપેન્ડ્સ</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>માલનું વેચાણ</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>રોબક્સ ખરીદી</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>પ્રીમિયમ સ્ટાઈપેન્ડ્સ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>પ્રીમિયમ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>જૂથ પ્રીમિયમ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>જૂથ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>વેપારની કમાણી</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>સંલગ્ન વેચાણ</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>જાહેરાતની આવક</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ખરીદીઓ</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>વેપાર ખર્ચ</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>જાહેરાત ખર્ચ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ડેવલપર એક્સચેન્જ</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>જૂથ જાહેરાત આવક</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>સગાઈ ચૂકવણી</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>જૂથ જોડાણ ચૂકવણી</value>
   </data>
 </root>

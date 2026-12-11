@@ -118,24 +118,24 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>ΤοVoidstrap δεν μπόρεσε να αφαιρέσει την εναπομείνασα δρομολόγηση AssetWarp από το αρχείο κεντρικών υπολογιστών Windows . Το Roblox δεν θα μπορεί να φορτώσει υφές ή άλλα στοιχεία μέχρι να καταργηθεί. Εκτελέστε τοVoidstrap ως διαχειριστής για να το διαγράψετε.</value>
+    <value>Το Voidstrap δεν μπόρεσε να αφαιρέσει την εναπομείνασα δρομολόγηση AssetWarp από το αρχείο κεντρικών υπολογιστών Windows. Το Roblox δεν θα μπορεί να φορτώσει υφές ή άλλα στοιχεία μέχρι να καταργηθεί. Εκτελέστε το Voidstrap ως διαχειριστής για να το διαγράψετε.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
-    <value>ΤοRoblox έχει επιδιορθώσει το Fleasion και το AssetWarp, επομένως δεν λειτουργούν πλέον. Το Voidstrap καταργεί τώρα ό,τι έχει απομείνει από το AssetWarp στο σύστημά σας, συμπεριλαμβανομένων των ρυθμίσεων, της προσωρινής μνήμης και του πιστοποιητικού ασφαλείας. Το
+    <value>Το Roblox έχει επιδιορθώσει το Fleasion και το AssetWarp, επομένως δεν λειτουργούν πλέον. Το Voidstrap καταργεί τώρα ό,τι έχει απομείνει από το AssetWarp στο σύστημά σας, συμπεριλαμβανομένων των ρυθμίσεων, της προσωρινής μνήμης και του πιστοποιητικού ασφαλείας. Το
 
-ΤοWindows θα σας ζητήσει να επιβεβαιώσετε τη διαγραφή του πιστοποιητικού στη συνέχεια. Κάντε κλικ στο Ναι για να ολοκληρώσετε την εκκαθάριση, ώστε τοRoblox να συνεχίσει να λειτουργεί κανονικά.</value>
+ΤοWindows θα σας ζητήσει να επιβεβαιώσετε τη διαγραφή του πιστοποιητικού στη συνέχεια. Κάντε κλικ στο Ναι για να ολοκληρώσετε την εκκαθάριση, ώστε το Roblox να συνεχίσει να λειτουργεί κανονικά.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
-    <value>ΤοRoblox εκτελείται αυτήν τη στιγμή και η εκκίνηση μιας άλλης παρουσίας θα το κλείσει. Είστε βέβαιοι ότι θέλετε να συνεχίσετε την κυκλοφορία;</value>
+    <value>Το Roblox εκτελείται αυτήν τη στιγμή και η εκκίνηση μιας άλλης παρουσίας θα το κλείσει. Είστε βέβαιοι ότι θέλετε να συνεχίσετε την κυκλοφορία;</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Πρέπει πρώτα να εγκαταστήσετε το Voidstrap πριν απεγκαταστήσετε.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>ΤοVoidstrap δεν έχει αρκετό χώρο στο δίσκο για λήψη και εγκατάσταση του Roblox. Απελευθερώστε λίγο χώρο στο δίσκο και δοκιμάστε ξανά.</value>
+    <value>Το Voidstrap δεν έχει αρκετό χώρο στο δίσκο για λήψη και εγκατάσταση του Roblox. Απελευθερώστε λίγο χώρο στο δίσκο και δοκιμάστε ξανά.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>Εφαρμογή τροποποιήσεων Voidstrap ...</value>
+    <value>Εφαρμογή τροποποιήσεων Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>Διαμόρφωση {product}...</value>
@@ -184,16 +184,16 @@
     <value>Τα προσαρμοσμένα bootstrappers μπορούν να έχουν μόνο ένα μέγιστο στοιχείο {0} , πήρε το {1}.</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
-    <value>Η έκδοση{0} δεν έχει οριστεί</value>
+    <value>Η έκδοση του {0} δεν έχει οριστεί</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
-    <value>Η έκδοση{0} δεν είναι αριθμός</value>
+    <value>Η έκδοση του {0} δεν είναι αριθμός</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
-    <value>Η έκδοση{0} {1} δεν υποστηρίζεται πλέον</value>
+    <value>Η έκδοση {0} {1} δεν υποστηρίζεται πλέον</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
-    <value>Το{0} δεν μπορεί να έχει παιδί του {1}</value>
+    <value>Το {0} δεν μπορεί να έχει παιδί {1}</value>
   </data>
   <data name="CustomTheme.Errors.UnknownElement" xml:space="preserve">
     <value>Άγνωστο στοιχείο {0}</value>
@@ -202,46 +202,46 @@
     <value>Αποτυχία ανάλυσης του αρχείου θέματος: {0}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
-    <value>Το{0} έχει μη έγκυρο {1}: {2}</value>
+    <value>Το {0} έχει μη έγκυρο {1}: {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
     <value>Από το στοιχείο {0} λείπει το χαρακτηριστικό {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
-    <value>{0} Το {1} δεν είναι έγκυρο {2}</value>
+    <value>{0} {1} δεν είναι έγκυρο {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
-    <value>Το{0} Το {1} πρέπει να είναι μεγαλύτερο από το {2}</value>
+    <value>Το {0} {1} πρέπει να είναι μεγαλύτερο από το {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeSmallerThanMax" xml:space="preserve">
-    <value>Το{0} Το {1} πρέπει να είναι μικρότερο από το {2}</value>
+    <value>Το {0} {1} πρέπει να είναι μικρότερο από το {2}</value>
   </data>
   <data name="CustomTheme.Errors.UnknownEnumValue" xml:space="preserve">
     <value>{0} Άγνωστο {1} {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMultipleDefinitions" xml:space="preserve">
-    <value>Το{0} μπορεί να ορίσει μόνο ένα {1}</value>
+    <value>Το {0} μπορεί να ορίσει μόνο ένα {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMultipleChildren" xml:space="preserve">
-    <value>{0}. Το{1} μπορεί να έχει μόνο ένα παιδί</value>
+    <value>{0}. Το {1} μπορεί να έχει μόνο ένα παιδί</value>
   </data>
   <data name="CustomTheme.Errors.ElementMultipleChildren" xml:space="preserve">
-    <value>Το{0} μπορεί να έχει μόνο ένα παιδί</value>
+    <value>Το {0} μπορεί να έχει μόνο ένα παιδί</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissingChild" xml:space="preserve">
-    <value>{0}. Το{1} λείπει το παιδί του</value>
+    <value>{0}. Το {1} δεν έχει παιδί</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
-    <value>{0}. Το{1} δεν μπορούσε να αναλυθεί σε {2}</value>
+    <value>{0}. Το {1} δεν μπορούσε να αναλυθεί σε {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseErrorNull" xml:space="preserve">
     <value>{0}.{1} Το {2} είναι μηδενικό</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeBlacklistedUriScheme" xml:space="preserve">
-    <value>{0}. Το{1} χρησιμοποιεί το σχήμα {2}στη μαύρη λίστα</value>
+    <value>{0}. Το {1} χρησιμοποιεί το σχήμα {2} που βρίσκεται στη μαύρη λίστα</value>
   </data>
   <data name="CustomTheme.Errors.ElementTypeCreationFailed" xml:space="preserve">
-    <value>Το{0} απέτυχε να δημιουργήσει το {1}: {2}</value>
+    <value>Το {0} απέτυχε να δημιουργήσει το {1}: {2}</value>
   </data>
   <data name="CustomTheme.Editor.Title" xml:space="preserve">
     <value>Επεξεργασία "{0}"</value>
@@ -328,13 +328,13 @@
     <comment>Text for style previews that use text button that says "Cancel"</comment>
   </data>
   <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
-    <value>ΤοVoidstrap απεγκαταστάθηκε με επιτυχία</value>
+    <value>Το Voidstrap απεγκαταστάθηκε με επιτυχία</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>ΤοRoblox εκτελείται αυτήν τη στιγμή, αλλά πρέπει να κλείσει πριν απεγκαταστήσετε το Voidstrap. Θέλετε να κλείσετε τοRoblox τώρα;</value>
+    <value>Το Roblox εκτελείται αυτήν τη στιγμή, αλλά πρέπει να κλείσει πριν απεγκαταστήσετε το Voidstrap. Θέλετε να κλείσετε το Roblox τώρα;</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>ΤοRoblox απαιτεί τη χρήση στοιχείων Windows Media Foundation. Φαίνεται ότι σας λείπουν, πιθανότατα επειδή χρησιμοποιείτε μια N έκδοση του Windows . Εγκαταστήστε τα πρώτα και μετά εκκινήστε τοRoblox .</value>
+    <value>Το Roblox απαιτεί τη χρήση στοιχείων Windows Media Foundation. Φαίνεται ότι σας λείπουν, πιθανότατα επειδή χρησιμοποιείτε μια N έκδοση του Windows. Εγκαταστήστε τα πρώτα και μετά εκκινήστε το Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Προσθήκη single</value>
@@ -355,7 +355,7 @@
     <value>Εκτός</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Πλούσια Παρουσία</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Βοήθεια</value>
@@ -485,7 +485,7 @@
     <value>Δεν ήταν δυνατή η εύρεση της τοποθεσίας σας, επομένως οι διακομιστές δεν μπορούν να ταξινομηθούν με ping</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Unresolved" xml:space="preserve">
-    <value>ΤοRoblox δεν αποκάλυψε πού βρίσκεται κανένας από αυτούς τους διακομιστές, δοκιμάστε ξανά σε λίγο</value>
+    <value>Το Roblox δεν αποκάλυψε πού βρίσκεται κανένας από αυτούς τους διακομιστές, δοκιμάστε ξανά σε λίγο</value>
   </data>
   <data name="ContextMenu.ServerBrowser.AllBlocked" xml:space="preserve">
     <value>Κάθε διακομιστής που βρέθηκε βρίσκεται σε ένα κέντρο δεδομένων που αποκλείσατε</value>
@@ -548,7 +548,7 @@
     <value>Σφάλμα συνδεσιμότητας</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>ΤοVoidstrap δεν μπορεί να συνδεθεί στο {0}</value>
+    <value>Το Voidstrap δεν μπορεί να συνδεθεί στο {0}</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
@@ -563,7 +563,7 @@
 Εάν όχι, τότε αναφέρετε αυτήν την εξαίρεση μέσω ενός [ θέματοςGitHub ]({1}) μαζί με ένα αντίγραφο του αρχείου καταγραφής που δημιουργήθηκε.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>ΕξαίρεσηVoidstrap</value>
+    <value>Εξαίρεση Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Εθιμο</value>
@@ -701,10 +701,10 @@
     <value>Μπλε</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Κενό λουρί</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
-    <value>ΤοVoidstrap έχει αναβαθμιστεί σε νέα έκδοση</value>
+    <value>Το Voidstrap έχει αναβαθμιστεί σε νέα έκδοση</value>
   </data>
   <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
     <value>Η έκδοση του Voidstrap που έχετε κυκλοφορήσει είναι διαφορετική από την έκδοση που έχετε εγκαταστήσει αυτήν τη στιγμή.
@@ -760,10 +760,10 @@
     <value>Όλα τα αρχεία</value>
   </data>
   <data name="Menu.AlreadyRunning.Caption" xml:space="preserve">
-    <value>Λάβετε υπόψη ότι δεν θα εφαρμοστούν αμέσως όλες οι αλλαγές σας μέχρι να κλείσετε όλες τις ανοιχτές παρουσίες Roblox .</value>
+    <value>Λάβετε υπόψη ότι δεν θα εφαρμοστούν αμέσως όλες οι αλλαγές σας μέχρι να κλείσετε όλες τις ανοιχτές παρουσίες Roblox.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
-    <value>ΤοVoidstrap εκτελείται ήδη</value>
+    <value>Το Voidstrap εκτελείται ήδη</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
@@ -772,7 +772,7 @@
     <value>Διαμορφώστε άλλες διάφορες προσαρμόσιμες επιλογές.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Πρέπει να είναι ένα αρχείο .ico πολλών μεγεθών με μεγέθη 16 εικονοστοιχείων έως 128 εικονοστοιχείων. Ορίστε το εικονίδιο ως "Προσαρμοσμένο" για να το χρησιμοποιήσετε.</value>
+    <value>Πρέπει να είναι ένα αρχείο.ico πολλών μεγεθών με μεγέθη 16 εικονοστοιχείων έως 128 εικονοστοιχείων. Ορίστε το εικονίδιο ως "Προσαρμοσμένο" για να το χρησιμοποιήσετε.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Προσαρμοσμένο εικονίδιο</value>
@@ -784,7 +784,7 @@
     <value>Τίτλος</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>Διαμορφώστε πώς πρέπει να φαίνεται το Voidstrap .</value>
+    <value>Διαμορφώστε πώς πρέπει να φαίνεται το Voidstrap.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>Παγκόσμιο θέμα</value>
@@ -802,7 +802,7 @@
     <value>Εμφάνιση</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>ΤοVoidstrap θα ελέγχει και θα ενημερώνεται αυτόματα κατά την εκκίνηση του Roblox.</value>
+    <value>Το Voidstrap θα ελέγχει και θα ενημερώνεται αυτόματα κατά την εκκίνηση του Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Αυτόματη ενημέρωση Voidstrap</value>
@@ -817,7 +817,7 @@
     <value>Διαμορφώστε τι πρέπει να κάνει το Voidstrap κατά την εκκίνηση του Roblox.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
-    <value>ΤοRoblox θα εγκατασταθεί νέο στην επόμενη κυκλοφορία.</value>
+    <value>Το Roblox θα εγκατασταθεί νέο στην επόμενη κυκλοφορία.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Αναγκαστική επανεγκατάσταση του Roblox</value>
@@ -870,15 +870,15 @@
     <value>Ξέρεις τι κάνεις;</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>ΤαFast Flags είναι εξαιρετικά ισχυρά, δεδομένου ότι προορίζονται για χρήση μόνο από μηχανικούς Roblox . Αν και μπορεί να είναι πολύ χρήσιμα, η μη αυτόματη διαμόρφωσή τους μπορεί να προκαλέσει σοβαρά προβλήματα με τη σταθερότητα και τη λειτουργικότητα. ΜΗ χρησιμοποιείτε το πρόγραμμα επεξεργασίας εάν δεν είστε σίγουροι για το τι κάνετε.
+    <value>ΤαFast Flags είναι εξαιρετικά ισχυρά, δεδομένου ότι προορίζονται για χρήση μόνο από μηχανικούς Roblox. Αν και μπορεί να είναι πολύ χρήσιμα, η μη αυτόματη διαμόρφωσή τους μπορεί να προκαλέσει σοβαρά προβλήματα με τη σταθερότητα και τη λειτουργικότητα. ΜΗ χρησιμοποιείτε το πρόγραμμα επεξεργασίας εάν δεν είστε σίγουροι για το τι κάνετε.
 
 ΜΗΝ το χρησιμοποιείτε για να εισάγετε μεγάλες "λίστες σημαιών" που δημιουργούνται από άλλα άτομα που υπόσχονται να βελτιώσουν την απόδοση ή κάτι τέτοιο. Υπόκεινται στα προαναφερθέντα θέματα και θα σας δημιουργήσουν προβλήματα αφού δεν θα έχετε πλήρη επίγνωση του τι αλλάζουν. Εάν επρόκειτο να το κάνετε αυτό, ΕΠΙΣΤΡΟΦΗ.</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>Ελέγξτε πώς διαμορφώνονται συγκεκριμένες παράμετροι και χαρακτηριστικά του κινητήρα Roblox .</value>
+    <value>Ελέγξτε πώς διαμορφώνονται συγκεκριμένες παράμετροι και χαρακτηριστικά του κινητήρα Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
-    <value>ΤοRoblox μειώνει την ποιότητα απόδοσης ανάλογα με την κλίμακα της οθόνης σας σε Windows.</value>
+    <value>Το Roblox μειώνει την ποιότητα απόδοσης ανάλογα με την κλίμακα της οθόνης σας σε Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Διατηρήστε την ποιότητα απόδοσης με την κλιμάκωση της οθόνης</value>
@@ -893,7 +893,7 @@
     <value>Αρχεία εικονιδίων</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>ΤοVoidstrap δεν μπορεί να εγκατασταθεί εδώ. Επιλέξτε διαφορετική τοποθεσία ή χρησιμοποιήστε την προεπιλεγμένη τοποθεσία κάνοντας κλικ στο κουμπί επαναφοράς.</value>
+    <value>Το Voidstrap δεν μπορεί να εγκατασταθεί εδώ. Επιλέξτε διαφορετική τοποθεσία ή χρησιμοποιήστε την προεπιλεγμένη τοποθεσία κάνοντας κλικ στο κουμπί επαναφοράς.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
     <value>Ο φάκελος στον οποίο επιλέξατε να εγκαταστήσετε το Voidstrap υπάρχει ήδη και ΔΕΝ είναι κενός. Συνιστάται ανεπιφύλακτα η εγκατάσταση του Voidstrap στον δικό του ανεξάρτητο φάκελο.
@@ -909,19 +909,19 @@
     <value>Πρέπει να ορίσετε μια τοποθεσία εγκατάστασης</value>
   </data>
   <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
-    <value>ΤοVoidstrap δεν έχει πρόσβαση εγγραφής στη θέση εγκατάστασης που έχετε επιλέξει. Επιλέξτε άλλη τοποθεσία.</value>
+    <value>Το Voidstrap δεν έχει πρόσβαση εγγραφής στη θέση εγκατάστασης που έχετε επιλέξει. Επιλέξτε άλλη τοποθεσία.</value>
   </data>
   <data name="Menu.Integrations.ActivityTracking" xml:space="preserve">
     <value>Παρακολούθηση δραστηριότητας</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
-    <value>Επιτρέπει σε οποιονδήποτε να συμμετάσχει στο παιχνίδι στο οποίο βρίσκεστε αυτήν τη στιγμή μέσω του προφίλ σας Discord .</value>
+    <value>Επιτρέπει σε οποιονδήποτε να συμμετάσχει στο παιχνίδι στο οποίο βρίσκεστε αυτήν τη στιγμή μέσω του προφίλ σας Discord.</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>Να επιτρέπεται η συμμετοχή στη δραστηριότητα</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
-    <value>Εμφανίζει τον λογαριασμό Roblox με τον οποίο παίζετε στο προφίλ σας Discord .</value>
+    <value>Εμφανίζει τον λογαριασμό Roblox με τον οποίο παίζετε στο προφίλ σας Discord.</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
     <value>Εμφάνιση λογαριασμού Roblox</value>
@@ -933,13 +933,13 @@
     <value>Αυτόματο κλείσιμο όταν κλείνει το Roblox</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>Εδώ, μπορείτε να ξεκινήσετε αυτόματα άλλα προγράμματα με το Roblox .</value>
+    <value>Εδώ, μπορείτε να ξεκινήσετε αυτόματα άλλα προγράμματα με το Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>Εκκινήστε τα επιχειρήματα</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs.Placeholder" xml:space="preserve">
-    <value>ΤοRoblox τρέχει!</value>
+    <value>Το Roblox τρέχει!</value>
   </data>
   <data name="Menu.Integrations.Custom.NewIntegration" xml:space="preserve">
     <value>Νέα ένταξη</value>
@@ -954,7 +954,7 @@
     <value>Διαμορφώστε την πρόσθετη λειτουργικότητα για να ταιριάζει με το Roblox.</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
-    <value>ΤοRoblox θα κλείσει πλήρως όταν φύγετε από ένα παιχνίδι αντί να επιστρέψετε στην εφαρμογή. [Θα σπάσει κάποια πράγματα!]({0})</value>
+    <value>Το Roblox θα κλείσει πλήρως όταν φύγετε από ένα παιχνίδι αντί να επιστρέψετε στην εφαρμογή. [Θα σπάσει κάποια πράγματα!]({0})</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Title" xml:space="preserve">
     <value>Μην πραγματοποιείτε έξοδο στην εφαρμογή επιφάνειας εργασίας</value>
@@ -969,7 +969,7 @@
     <value>Αυτή η δυνατότητα απαιτεί την ενεργοποίηση της παρακολούθησης δραστηριότητας και την εγκατάσταση και εκτέλεση της εφαρμογής Discord για υπολογιστές. [Μάθετε περισσότερα]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>Το παιχνίδι Roblox που παίζετε θα εμφανίζεται στο προφίλ σας Discord . [Δεν λειτουργεί;]({0})</value>
+    <value>Το παιχνίδι Roblox που παίζετε θα εμφανίζεται στο προφίλ σας Discord. [Δεν λειτουργεί;]({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>Εμφάνιση δραστηριότητας παιχνιδιού</value>
@@ -984,7 +984,7 @@
     <value>Ενσωματώσεις</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Διαχειριστείτε και εφαρμόστε τροποποιήσεις αρχείων στον πελάτη παιχνιδιού Roblox .</value>
+    <value>Διαχειριστείτε και εφαρμόστε τροποποιήσεις αρχείων στον πελάτη παιχνιδιού Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Δείτε πληροφορίες σχετικά με τη διαχείριση και τη δημιουργία mods.</value>
@@ -997,7 +997,7 @@
     <value>Ανοίξτε το φάκελο Mods</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Επιλέξτε τον τύπο emoji που θα χρησιμοποιεί το Roblox .</value>
+    <value>Επιλέξτε τον τύπο emoji που θα χρησιμοποιεί το Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Προτιμώμενος τύπος emoji</value>
@@ -1039,10 +1039,10 @@
     <value>Οι αλλαγές θα τεθούν σε ισχύ την επόμενη φορά που θα εκκινήσετε το Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>Οι ρυθμίσειςVoidstrap αποθηκεύτηκαν!</value>
+    <value>Οι ρυθμίσεις Voidstrap αποθηκεύτηκαν!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>ΡυθμίσειςVoidstrap</value>
+    <value>Ρυθμίσεις Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Επιλέξτε προτιμώμενη γλώσσα</value>
@@ -1119,7 +1119,7 @@
     <value>Προεπιλογή συστήματος</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Πρόγραμμα εγκατάστασηςVoidstrap</value>
+    <value>Πρόγραμμα εγκατάστασης Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Καλωσόρισμα</value>
@@ -1140,14 +1140,14 @@
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Σας ευχαριστούμε που κατεβάσατε το Voidstrap.
 
-Αυτή η διαδικασία εγκατάστασης θα είναι γρήγορη και απλή και θα μπορείτε να διαμορφώσετε οποιαδήποτε από τις ρυθμίσεις του Voidstrapμετά την εγκατάσταση.</value>
+Αυτή η διαδικασία εγκατάστασης θα είναι γρήγορη και απλή και θα μπορείτε να διαμορφώσετε οποιαδήποτε από τις ρυθμίσεις του Voidstrap μετά την εγκατάσταση.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Επιλέξτε πού να εγκαταστήσετε</value>
   </data>
   <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>ΤοRoblox θα εγκατασταθεί επίσης σε αυτή τη διαδρομή. Αλλάξτε το εάν προτιμάτε να εγκαταστήσετε όλα τα παιχνίδια σας σε ξεχωριστή μονάδα δίσκου. Διαφορετικά, συνιστάται να το διατηρήσετε ως έχει.</value>
+    <value>Το Roblox θα εγκατασταθεί επίσης σε αυτή τη διαδρομή. Αλλάξτε το εάν προτιμάτε να εγκαταστήσετε όλα τα παιχνίδια σας σε ξεχωριστή μονάδα δίσκου. Διαφορετικά, συνιστάται να το διατηρήσετε ως έχει.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Βρέθηκαν υπάρχοντα δεδομένα. Τα mod και οι ρυθμίσεις σας θα αποκατασταθούν.</value>
@@ -1162,11 +1162,11 @@
     <value>Εικονίδιο μενού Έναρξη</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>ΤοVoidstrap έχει εγκατασταθεί! Το 
+    <value>Το Voidstrap έχει εγκατασταθεί! Το 
  
-ΤοRoblox θα εγκατασταθεί όταν το εκκινήσετε με τοVoidstrap για πρώτη φορά. Πριν από αυτό, μπορεί να θέλετε να προσαρμόσετε τις ρυθμίσεις τουVoidstrap . 
+Το Roblox θα εγκατασταθεί όταν το εκκινήσετε με το Voidstrap για πρώτη φορά. Πριν από αυτό, μπορεί να θέλετε να προσαρμόσετε τις ρυθμίσεις του Voidstrap. 
  
-Μην χρησιμοποιείτε τη συντόμευση "Roblox Player" ΤοVoidstrap δεν θα εκτελείται με αυτήν. Εάν τοVoidstrap δεν εμφανίζεται κατά την εκκίνηση από τον ιστότοπο, ανοίξτε τοRoblox με τοVoidstrap μία φορά από την επιφάνεια εργασίας για να το διορθώσετε. 
+Μην χρησιμοποιείτε τη συντόμευση "Roblox Player" Το Voidstrap δεν θα εκτελείται με αυτήν. Εάν το Voidstrap δεν εμφανίζεται κατά την εκκίνηση από τον ιστότοπο, ανοίξτε το Roblox με το Voidstrap μία φορά από την επιφάνεια εργασίας για να το διορθώσετε. 
  
 Τι θα θέλατε να κάνετε;</value>
   </data>
@@ -1186,7 +1186,7 @@
     <value>Απεγκαταστήστε το Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Η απεγκατάσταση του Voidstrap θα το αφαιρέσει από το σύστημά σας και θα επαναφέρει την προεπιλεγμένη εφαρμογή εκκίνησης Roblox , εάν είναι ακόμα εγκατεστημένη. 
+    <value>Η απεγκατάσταση του Voidstrap θα το αφαιρέσει από το σύστημά σας και θα επαναφέρει την προεπιλεγμένη εφαρμογή εκκίνησης Roblox, εάν είναι ακόμα εγκατεστημένη. 
  
 Οτιδήποτε είναι κλειδωμένο ή χρησιμοποιείται θα καθαρίζεται αυτόματα μόλις απελευθερωθεί.</value>
   </data>
@@ -1203,12 +1203,12 @@
     <value>Εκκινήστε το Roblox</value>
   </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
-    <value>ΤοVoidstrap δεν μπόρεσε να δημιουργήσει συντομεύσεις για το Desktop και το μενού Έναρξη. Δοκιμάστε να τα δημιουργήσετε αργότερα μέσω των ρυθμίσεων.</value>
+    <value>Το Voidstrap δεν μπόρεσε να δημιουργήσει συντομεύσεις για το Desktop και το μενού Έναρξη. Δοκιμάστε να τα δημιουργήσετε αργότερα μέσω των ρυθμίσεων.</value>
   </data>
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Ελέγξτε πρώτα το [Voidstrap Wiki]({0}) για να δείτε εάν αυτό το πρόβλημα έχει ήδη αντιμετωπιστεί με μια επιδιόρθωση.
 
-Εάν όχι, τότε αναφέρετε αυτήν την εξαίρεση στους συντηρητές αυτού του πιρουνιού. ΜΗΝ το αναφέρετε στα ζητήματα GitHub τουVoidstrap , καθώς πρόκειται για μια ανεπίσημη κατασκευή.</value>
+Εάν όχι, τότε αναφέρετε αυτήν την εξαίρεση στους συντηρητές αυτού του πιρουνιού. ΜΗΝ το αναφέρετε στα ζητήματα GitHub του Voidstrap, καθώς πρόκειται για μια ανεπίσημη κατασκευή.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1257,7 +1257,7 @@
 Είστε βέβαιοι ότι θέλετε να συνεχίσετε;</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
-    <value>ΤοRoblox απέτυχε να ξεκινήσει.</value>
+    <value>Το Roblox απέτυχε να ξεκινήσει.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Δεν ήταν δυνατή η φόρτωση δεδομένων λόγω σφάλματος δικτύου.</value>
@@ -1266,7 +1266,7 @@
     <value>Φόρτωση, περιμένετε...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
-    <value>ΥποστηρικτέςVoidstrap</value>
+    <value>Υποστηρικτές Voidstrap</value>
   </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Ιστορία παιχνιδιού</value>
@@ -1281,7 +1281,7 @@
     <value>Δοκιμάστε ξανά αργότερα.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>ΤοVoidstrap έχει εγκατασταθεί σε αυτήν τη θέση στο παρελθόν και εξακολουθεί να υπάρχει, ωστόσο το πρόγραμμα εγκατάστασης δεν μπορεί να αντικαταστήσει το παλιό εκτελέσιμο αρχείο. 
+    <value>Το Voidstrap έχει εγκατασταθεί σε αυτήν τη θέση στο παρελθόν και εξακολουθεί να υπάρχει, ωστόσο το πρόγραμμα εγκατάστασης δεν μπορεί να αντικαταστήσει το παλιό εκτελέσιμο αρχείο. 
  
 Διαγράψτε χειροκίνητα το Voidstrap.exe από τη θέση εγκατάστασης ή δοκιμάστε να επανεκκινήσετε το σύστημά σας και, στη συνέχεια, δοκιμάστε ξανά την εγκατάσταση.</value>
   </data>
@@ -1298,7 +1298,7 @@
     <value>Διαμορφώστε τις παραμέτρους της εφαρμογής, όπως η συμπεριφορά κλιμάκωσης DPI και [βελτιστοποιήσεις πλήρους οθόνης] ({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>ΤοRoblox δεν έχει εγκατασταθεί ακόμη. Εκκινήστε τοRoblox χρησιμοποιώντας το Voidstrap τουλάχιστον μία φορά πριν προσπαθήσετε να χρησιμοποιήσετε αυτήν την επιλογή.</value>
+    <value>Το Roblox δεν έχει εγκατασταθεί ακόμη. Εκκινήστε το Roblox χρησιμοποιώντας το Voidstrap τουλάχιστον μία φορά πριν προσπαθήσετε να χρησιμοποιήσετε αυτήν την επιλογή.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Είστε βέβαιοι ότι θέλετε να ακυρώσετε την εγκατάσταση;</value>
@@ -1316,10 +1316,10 @@
     <value>Εξαγωγή εικονιδίων Roblox σε φάκελο</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Σας επιτρέπει να χρησιμοποιείτε τη σειρά εικονιδίων Roblox του Voidstrapγια τις συντομεύσεις σας. [Δείτε πώς.]({0})</value>
+    <value>Σας επιτρέπει να χρησιμοποιείτε τη σειρά εικονιδίων Roblox του Voidstrap για τις συντομεύσεις σας. [Δείτε πώς.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>ΤοVoidstrap δεν μπορεί να γράψει στο μητρώο Windows . Ένα πρόγραμμα προστασίας από ιούς είναι πιθανό να παρεμβαίνει και να προκαλεί προβλήματα. Ελέγξτε για να βεβαιωθείτε ότι δεν υπάρχει κάτι που θα περιόριζε τη λειτουργία τουVoidstrap .</value>
+    <value>Το Voidstrap δεν μπορεί να γράψει στο μητρώο Windows. Ένα πρόγραμμα προστασίας από ιούς είναι πιθανό να παρεμβαίνει και να προκαλεί προβλήματα. Ελέγξτε για να βεβαιωθείτε ότι δεν υπάρχει κάτι που θα περιόριζε τη λειτουργία του Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Επαναφέρετε τα πάντα στις προεπιλογές</value>
@@ -1334,7 +1334,7 @@
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
     <value>Η λειτουργία δοκιμής διευκολύνει τον επαναληπτικό έλεγχο του τρόπου με τον οποίο οι ρυθμίσεις σας επηρεάζουν το Roblox. 
  
-Ενώ είναι ενεργοποιημένο, θα εκκινήσει αυτόματα το Robloxμετά το κλείσιμο των Ρυθμίσεων και θα ανοίξει ξανά τις Ρυθμίσεις μετά το κλείσιμο του Roblox, σε έναν κύκλο μέχρι να το απενεργοποιήσετε. 
+Ενώ είναι ενεργοποιημένο, θα εκκινήσει αυτόματα το Roblox μετά το κλείσιμο των Ρυθμίσεων και θα ανοίξει ξανά τις Ρυθμίσεις μετά το κλείσιμο του Roblox, σε έναν κύκλο μέχρι να το απενεργοποιήσετε. 
  
 Θέλετε να ενεργοποιήσετε τη λειτουργία δοκιμής;</value>
   </data>
@@ -1359,7 +1359,7 @@
     <value>Φορτίο</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Ακύρωση αναβάθμισης Roblox .</value>
+    <value>Ακύρωση αναβάθμισης Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Κανάλι</value>
@@ -1428,7 +1428,7 @@
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Η εκκίνηση απέτυχε λόγω έλλειψης πελάτη.
-Ενεργοποιήστε τις αναβαθμίσεις Roblox .</value>
+Ενεργοποιήστε τις αναβαθμίσεις Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Μητρώα παικτών</value>
@@ -1455,16 +1455,16 @@
     <value>Αντιγραφή κειμένου</value>
   </data>
   <data name="Menu.Channel.HWAccel.DisableRestart" xml:space="preserve">
-    <value>Η επιτάχυνση υλικού θα απενεργοποιηθεί την επόμενη φορά που θα ξεκινήσει το Voidstrap .</value>
+    <value>Η επιτάχυνση υλικού θα απενεργοποιηθεί την επόμενη φορά που θα ξεκινήσει το Voidstrap.</value>
   </data>
   <data name="Menu.Channel.HWAccel.EnableRestart" xml:space="preserve">
-    <value>Η επιτάχυνση υλικού θα ενεργοποιηθεί ξανά την επόμενη φορά που θα ξεκινήσει το Voidstrap .</value>
+    <value>Η επιτάχυνση υλικού θα ενεργοποιηθεί ξανά την επόμενη φορά που θα ξεκινήσει το Voidstrap.</value>
   </data>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Τελευταίες ενημερώσεις και ανακοινώσεις</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Νηφάλιος</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Διαμορφώστε τους χρόνους εκτέλεσης Linux Το Voidstrap εκκινεί το Roblox με. Το Sober εκτελεί τη συσκευή αναπαραγωγής, το Vinegar εκτελεί το Studio. Το Voidstrap αλλάζει μόνο τις επιλογές που παρακάμπτετε ρητά.</value>
@@ -1491,7 +1491,7 @@
     <value>Να επιτρέπεται η άδεια του gamepad</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>Επιτρέπει στο Sober να ζητήσει πρόσβαση σε συνδεδεμένα gamepad. Οι αλλαγές αδειών μπορεί να χρειαστούν μια άλλη εκκίνηση του Sober .</value>
+    <value>Επιτρέπει στο Sober να ζητήσει πρόσβαση σε συνδεδεμένα gamepad. Οι αλλαγές αδειών μπορεί να χρειαστούν μια άλλη εκκίνηση του Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>Κλείσιμο με άδεια</value>
@@ -1551,7 +1551,7 @@
     <value>Εμπειρία κονσόλας</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>Χρησιμοποιεί την εμπειρία στυλ κονσόλας Roblox .</value>
+    <value>Χρησιμοποιεί την εμπειρία στυλ κονσόλας Roblox.</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>Αποθήκευση της Μυστικής Υπηρεσίας</value>
@@ -1593,7 +1593,7 @@
     <value>Καθαρή γραμματοσειρά</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>Χρησιμοποιεί πιο ευκρινή απόδοση κειμένου μετά την επανεκκίνηση του Voidstrap .</value>
+    <value>Χρησιμοποιεί πιο ευκρινή απόδοση κειμένου μετά την επανεκκίνηση του Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>Προσαρμοσμένο φόντο</value>
@@ -1620,7 +1620,7 @@
     <value>Φόντο παραθύρου</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Επιλέξτε το υλικό που εμφανίζεται πίσω από τα παράθυρα Voidstrap .</value>
+    <value>Επιλέξτε το υλικό που εμφανίζεται πίσω από τα παράθυρα Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Ζουμ σελίδας</value>
@@ -1646,7 +1646,7 @@
     <value>Είσαι σίγουρος;</value>
   </data>
   <data name="Vng.Agreement" xml:space="preserve">
-    <value>Τελική προειδοποίηση: η σύνδεση στο Roblox VNG μπορεί να μετεγκαταστήσει οριστικά τον λογαριασμό σας και να καταργήσει την πρόσβαση στην παγκόσμια εφαρμογή Roblox . Το Voidstrap δεν μπορεί να το αντιστρέψει.
+    <value>Τελική προειδοποίηση: η σύνδεση στο Roblox VNG μπορεί να μετεγκαταστήσει οριστικά τον λογαριασμό σας και να καταργήσει την πρόσβαση στην παγκόσμια εφαρμογή Roblox. Το Voidstrap δεν μπορεί να το αντιστρέψει.
 
 Πληκτρολογήστε την ακριβή φράση που εμφανίζεται παρακάτω για να αποδεχτείτε αυτούς τους περιορισμούς και να συνεχίσετε.</value>
   </data>
@@ -1693,7 +1693,7 @@
     <value>Επαναφέρω</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Ανάγνωση προσαρμογέων δικτύου Windows ...</value>
+    <value>Ανάγνωση προσαρμογέων δικτύου Windows...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>Αναμονή για έγκριση διαχειριστή και εφαρμογή MTU...</value>
@@ -1795,7 +1795,7 @@
     <value>Έλεγχοι και περιορισμοί</value>
   </data>
   <data name="OverlayDiagnostics.Foreground" xml:space="preserve">
-    <value>ΤοRoblox ή η επικάλυψή του έχει εστίαση</value>
+    <value>Το Roblox ή η επικάλυψή του έχει εστίαση</value>
   </data>
   <data name="OverlayDiagnostics.FullscreenUnknown" xml:space="preserve">
     <value>Η αποκλειστική πλήρης οθόνη δεν έχει επαληθευτεί. Το μέγεθος του παραθύρου και το στυλ περιγράμματος δεν μπορούν να καθορίσουν τη λειτουργία παρουσίασης.</value>
@@ -1834,7 +1834,7 @@
     <value>Το crosshair έχει διαμορφωθεί, αλλά δεν βρέθηκε ούτε παράθυρο σταυρόνης ούτε ενεργό σταυρόνημα σύνθεσης σε αυτήν τη διαδικασία.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Τα στατιστικά έχουν ρυθμιστεί, αλλά δεν βρέθηκε παράθυρο στατιστικών στοιχείων σε αυτήν τη διαδικασία. Αυτό δεν αποδεικνύει αποτυχία δημιουργίας ούτε αποκλείει άλλη διαδικασία Voidstrap .</value>
+    <value>Τα στατιστικά έχουν ρυθμιστεί, αλλά δεν βρέθηκε παράθυρο στατιστικών στοιχείων σε αυτήν τη διαδικασία. Αυτό δεν αποδεικνύει αποτυχία δημιουργίας ούτε αποκλείει άλλη διαδικασία Voidstrap.</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>Ο πελάτης χωρίς σύνορα καλύπτει την οθόνη του</value>
@@ -1852,7 +1852,7 @@
     <value>Οχι</value>
   </data>
   <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>Δεν μετρήθηκε χρησιμοποιήσιμο ορθογώνιο πελάτη Roblox . Το Roblox μπορεί να είναι κλειστό, ελαχιστοποιημένο, κρυφό, εκκίνηση ή μη προσβάσιμο.</value>
+    <value>Δεν μετρήθηκε χρησιμοποιήσιμο ορθογώνιο πελάτη Roblox. Το Roblox μπορεί να είναι κλειστό, ελαχιστοποιημένο, κρυφό, εκκίνηση ή μη προσβάσιμο.</value>
   </data>
   <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
     <value>Δεν βρέθηκαν παράθυρα επικάλυψης σε αυτήν τη διαδικασία.</value>
@@ -1879,7 +1879,7 @@
     <value>Έγινε δειγματοληψία {0:HH:mm:ss.fff zzz}, ανανεώνεται κάθε δευτερόλεπτο και αλλάζει στο παράθυρο</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Αυτές οι μετρήσεις περιγράφουν αυτή τη διαδικασία Voidstrap . Το Windows που ανήκει σε άλλη διεργασία ενδέχεται να μην παρατίθεται στη λίστα.</value>
+    <value>Αυτές οι μετρήσεις περιγράφουν αυτή τη διαδικασία Voidstrap. Το Windows που ανήκει σε άλλη διεργασία ενδέχεται να μην παρατίθεται στη λίστα.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Επικάλυψη στατιστικών</value>
@@ -1897,7 +1897,7 @@
     <value>Δυσεύρετος</value>
   </data>
   <data name="OverlayDiagnostics.Unfocused" xml:space="preserve">
-    <value>ΤοRoblox δεν έχει επί του παρόντος εστίαση. Οι επικαλύψεις ενδέχεται να αποκρύπτονται σκόπιμα ενώ είναι ενεργό ένα άλλο παράθυρο, συμπεριλαμβανομένου αυτού του παραθύρου διαγνωστικών.</value>
+    <value>Το Roblox δεν έχει επί του παρόντος εστίαση. Οι επικαλύψεις ενδέχεται να αποκρύπτονται σκόπιμα ενώ είναι ενεργό ένα άλλο παράθυρο, συμπεριλαμβανομένου αυτού του παραθύρου διαγνωστικών.</value>
   </data>
   <data name="OverlayDiagnostics.UsableRect" xml:space="preserve">
     <value>Χρησιμοποιήσιμο παραλληλόγραμμο με παρακολούθηση πελάτη</value>
@@ -2094,7 +2094,7 @@
     <value>Δεν ήταν δυνατή η εκκίνηση του Roblox.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Μέγιστο {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Αγνωστος</value>
@@ -2106,13 +2106,13 @@
     <value>Ενημερώθηκε πριν από το {0} .</value>
   </data>
   <data name="ServerInfo.Hint.RateLimited" xml:space="preserve">
-    <value>ΤοRoblox περιορίζει τις αναζητήσεις διακομιστή, προσπαθεί ξανά στο {0}.</value>
+    <value>Το Roblox περιορίζει τις αναζητήσεις διακομιστή, προσπαθεί ξανά στο {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
-    <value>ΤοRoblox περιορίζει τις αναζητήσεις διακομιστή. Εμφάνιση του πλήθους από το {0} πριν, ενημέρωση ξανά στο {1}.</value>
+    <value>Το Roblox περιορίζει τις αναζητήσεις διακομιστή. Εμφάνιση του πλήθους από το {0} πριν, ενημέρωση ξανά στο {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Αυτός ο διακομιστής δεν βρίσκεται στο τμήμα της δημόσιας λίστας διακομιστών κοινόχρηστων στοιχείων Roblox , ελέγχοντας ξανά στο {0}.</value>
+    <value>Αυτός ο διακομιστής δεν βρίσκεται στο τμήμα της δημόσιας λίστας διακομιστών κοινόχρηστων στοιχείων Roblox, ελέγχοντας ξανά στο {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>Τελευταία εμφάνιση του {0} πριν. Αυτός ο διακομιστής δεν ανήκει στη λίστα κοινών διακομιστών του Roblox αυτήν τη στιγμή.</value>
@@ -2121,10 +2121,10 @@
     <value>Αυτός ο ιδιωτικός διακομιστής δεν βρίσκεται στη λίστα διακομιστών που μπορεί να δει ο λογαριασμός σας, επομένως δεν είναι δυνατή η ανάγνωση του αριθμού των παικτών του.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>ΤοRoblox μοιράζεται μόνο πλήθος προγραμμάτων αναπαραγωγής ιδιωτικών διακομιστών με συνδεδεμένο λογαριασμό. Συνδεθείτε στοRoblox στο Voidstrap για να το δείτε.</value>
+    <value>Το Roblox μοιράζεται μόνο πλήθος προγραμμάτων αναπαραγωγής ιδιωτικών διακομιστών με συνδεδεμένο λογαριασμό. Συνδεθείτε στο Roblox στο Voidstrap για να το δείτε.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
-    <value>ΤοRoblox δεν περιλαμβάνει δεσμευμένους διακομιστές που χρησιμοποιούνται για τηλεμεταφορές και πάρτι, επομένως ο αριθμός των παικτών τους δεν μπορεί να διαβαστεί.</value>
+    <value>Το Roblox δεν περιλαμβάνει δεσμευμένους διακομιστές που χρησιμοποιούνται για τηλεμεταφορές και πάρτι, επομένως ο αριθμός των παικτών τους δεν μπορεί να διαβαστεί.</value>
   </data>
   <data name="ServerInfo.Hint.Unavailable" xml:space="preserve">
     <value>Δεν ήταν δυνατή η πρόσβαση στο Roblox, προσπαθήστε ξανά στο {0}.</value>
@@ -2166,16 +2166,16 @@
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εφαρμογή του προφίλ και δεν ήταν δυνατή η επαναφορά των προηγούμενων ρυθμίσεων.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Αντικατάσταση του αποθηκευμένου προφίλ "{0}" με τις τρέχουσες ρυθμίσεις σας;</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>Αποθηκεύτηκε "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Εφαρμογή "{0}"; Αυτό αντικαθιστά τις τρέχουσες ρυθμίσεις Voidstrap και FastFlagsκαι μετά ανοίγει ξανά τις ρυθμίσεις Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Εφαρμογή "{0}"; Αυτό αντικαθιστά τις τρέχουσες ρυθμίσεις Voidstrap και FastFlagsκαι μετά ανοίγει ξανά τις ρυθμίσεις Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Το προφίλ εφαρμόστηκε. Επανεκκινήστε το Voidstrap για να ανανεώσετε όλες τις σελίδες ρυθμίσεων.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Κάντε επανεκκίνηση τώρα</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Διαγραφή του αποθηκευμένου προφίλ "{0}"; Οι τρέχουσες ρυθμίσεις σας θα παραμείνουν ως έχουν.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>Διαγράφηκε το "{0}".</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας προφίλ: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>Προφίλ καθολικών ρυθμίσεων</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Εφαρμογή "{0}"; Αυτό αντικαθιστά τις τρέχουσες καθολικές ρυθμίσεις Roblox . Εγγραφείτε ξανά στο Roblox για να δείτε κάθε αλλαγή.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Εφαρμογή "{0}"; Αυτό αντικαθιστά τις τρέχουσες καθολικές ρυθμίσεις Roblox. Εγγραφείτε ξανά στο Roblox για να δείτε κάθε αλλαγή.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>Εφαρμόστηκε το "{0}"</value></data>
-  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή του αρχείου ρυθμίσεων Roblox . Κλείστε το Roblox και δοκιμάστε ξανά.</value></data>
+  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή του αρχείου ρυθμίσεων Roblox. Κλείστε το Roblox και δοκιμάστε ξανά.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Δρομολογήστε την κυκλοφορία Roblox μέσω του SwiftTunnel ενώ άλλες εφαρμογές χρησιμοποιούν την κανονική σύνδεσή σας</value></data>
   <data name="SwiftTunnel.Description" xml:space="preserve"><value>ΤοSwiftTunnel είναι ένας βελτιστοποιητής σύνδεσης παιχνιδιών Windows με διαίρεση σήραγγας και επιλογή τοπικού ρελέ</value></data>
   <data name="SwiftTunnel.Setup" xml:space="preserve"><value>Το Install κατεβάζει την πιο πρόσφατη επίσημη έκδοση του SwiftTunnel και ανοίγει την εφαρμογή για υπολογιστές μετά την εγκατάσταση. Συνδεθείτε και επιλέξτε τη σύνδεσή σας εκεί. Η βελτιστοποίηση δικτύου ενδέχεται να απαιτεί πρόσβαση διαχειριστή</value></data>
@@ -2189,10 +2189,10 @@
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>Λήψη SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα της ρύθμισης SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>Η ρύθμισηSwiftTunnel επέστρεψε τον κωδικό {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Η καταχώρηση απεγκατάστασης SwiftTunnel δεν έχει ολοκληρωθεί. Καταργήστε το SwiftTunnel από τις Ρυθμίσεις Windows , τις εφαρμογές</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Η καταχώρηση απεγκατάστασης SwiftTunnel δεν έχει ολοκληρωθεί. Καταργήστε το SwiftTunnel από τις Ρυθμίσεις Windows, τις εφαρμογές</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>ΤοSwiftTunnel δεν μπόρεσε να επαναφέρει τις ρυθμίσεις δικτύου του. Τα αρχεία του διατηρήθηκαν, ώστε η εκκαθάριση να μπορεί να ξαναδοκιμαστεί</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Να καταργηθεί εντελώς το SwiftTunnel ; Πρώτα γίνεται επαναφορά του προγράμματος οδήγησης δικτύου και των ρυθμίσεων του συστήματος και, στη συνέχεια, απεγκαθίσταται το SwiftTunnel . Μόλις ξεκινήσει, δεν μπορεί να ακυρωθεί.</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Να καταργηθεί εντελώς το SwiftTunnel; Πρώτα γίνεται επαναφορά του προγράμματος οδήγησης δικτύου και των ρυθμίσεων του συστήματος και, στη συνέχεια, απεγκαθίσταται το SwiftTunnel. Μόλις ξεκινήσει, δεν μπορεί να ακυρωθεί.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>Η αφαίρεση τουSwiftTunnel δεν μπορούσε να ολοκληρωθεί. Κλείστε τοSwiftTunnel και δοκιμάστε ξανά με πρόσβαση διαχειριστή</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>ΤοSwiftTunnel είναι εγκατεστημένο σε έναν κοινόχρηστο ή μη αναγνωρισμένο φάκελο. Μετακινήστε το στον δικό του φάκελοSwiftTunnel πριν χρησιμοποιήσετε την πλήρη αφαίρεση</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>ΤοSwiftTunnel δεν είναι εγκατεστημένο. Εγκαταστήστε το πρώτα από τα Extensions</value></data>
@@ -2202,12 +2202,12 @@
     <value>Επιλέξτε πού θα αποθηκεύονται τα δεδομένα Voidstrap</value>
   </data>
   <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>ΤοVoidstrap διατηρεί τις ρυθμίσεις και τα mods του εδώ. Η εφαρμογή παραμένει στην τρέχουσα θέση της. Το Roblox εγκαθίσταται ξεχωριστά στις Εφαρμογές.</value>
+    <value>Το Voidstrap διατηρεί τις ρυθμίσεις και τα mods του εδώ. Η εφαρμογή παραμένει στην τρέχουσα θέση της. Το Roblox εγκαθίσταται ξεχωριστά στις Εφαρμογές.</value>
   </data>
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>ΤοVoidstrap είναι έτοιμο. Το
+    <value>Το Voidstrap είναι έτοιμο. Το
 
-ΤοRoblox θα ληφθεί όταν το εκκινήσετε μέσω τουVoidstrap για πρώτη φορά. Μπορείτε να προσαρμόσετε τις ρυθμίσεις σας πριν από την εκκίνηση.
+Το Roblox θα ληφθεί όταν το εκκινήσετε μέσω του Voidstrap για πρώτη φορά. Μπορείτε να προσαρμόσετε τις ρυθμίσεις σας πριν από την εκκίνηση.
 
 Τι θα θέλατε να κάνετε;</value>
   </data>
@@ -2215,7 +2215,7 @@
     <value>Roblox για macOS</value>
   </data>
   <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>ΤοVoidstrap κατεβάζει την επίσημη εφαρμογή Roblox στις Εφαρμογές την πρώτη φορά που κάνετε κλικ στην Εκκίνηση και τη διατηρεί ενημερωμένη μετά από αυτό. Δεν απαιτείται ξεχωριστή εγκατάσταση.</value>
+    <value>Το Voidstrap κατεβάζει την επίσημη εφαρμογή Roblox στις Εφαρμογές την πρώτη φορά που κάνετε κλικ στην Εκκίνηση και τη διατηρεί ενημερωμένη μετά από αυτό. Δεν απαιτείται ξεχωριστή εγκατάσταση.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Δεν ήταν δυνατή η εύρεση του επιλεγμένου αρχείου πολυμέσων.</value>
@@ -2266,7 +2266,7 @@
     <value>Επανεκκινήστε το Voidstrap για να εφαρμόσετε αυτήν την αλλαγή.</value>
   </data>
   <data name="Ui.Main.SavedAndLaunched" xml:space="preserve">
-    <value>ΤοVoidstrap αποθηκεύτηκε και κυκλοφόρησε το Roblox!</value>
+    <value>Το Voidstrap αποθηκεύτηκε και κυκλοφόρησε το Roblox!</value>
   </data>
   <data name="Ui.Main.ChangesSaved" xml:space="preserve">
     <value>Οι αλλαγές έχουν αποθηκευτεί.</value>
@@ -2443,7 +2443,7 @@
     <value>Εικόνα φόντου</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Εισαγάγετε μια εικόνα, ένα βίντεο ή ένα GIF ως φόντο Voidstrap .</value>
+    <value>Εισαγάγετε μια εικόνα, ένα βίντεο ή ένα GIF ως φόντο Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Σετ από τον φωτισμό εικόνας κατά την εισαγωγή. Μπορείτε να το αλλάξετε μετά.</value>
@@ -2455,7 +2455,7 @@
     <value>Εμφάνιση φόντου παντού</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>Χρησιμοποιεί το φόντο πίσω από κάθε παράθυρο Voidstrap , όχι μόνο το κύριο.</value>
+    <value>Χρησιμοποιεί το φόντο πίσω από κάθε παράθυρο Voidstrap, όχι μόνο το κύριο.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Χιόνι</value>
@@ -2473,7 +2473,7 @@
     <value>Γωνίες παραθύρων</value>
   </data>
   <data name="Ui.Appearance.WindowCornersDescription" xml:space="preserve">
-    <value>Πόσο στρογγυλές είναι οι γωνίες κάθε παραθύρου Voidstrap .</value>
+    <value>Πόσο στρογγυλές είναι οι γωνίες κάθε παραθύρου Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.CornerRoundness" xml:space="preserve">
     <value>Στρογγυλότητα γωνίας</value>
@@ -2497,7 +2497,7 @@
     <value>Φόντο παραθύρου</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>Επιλέξτε το υλικό πίσω από τα παράθυρα Voidstrap .</value>
+    <value>Επιλέξτε το υλικό πίσω από τα παράθυρα Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>Γραμματοσειρά εφαρμογής</value>
@@ -2644,10 +2644,10 @@
     <value>Εξερεύνηση mod</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Προβολή και διαχείριση αρχείων στην εγκατάσταση Roblox .</value>
+    <value>Προβολή και διαχείριση αρχείων στην εγκατάσταση Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Επιλέξτε εάν τα mod σας θα εφαρμόζονται στο πρόγραμμα αναπαραγωγής Roblox , στο Roblox Studioή και στα δύο.</value>
+    <value>Επιλέξτε εάν τα mod σας θα εφαρμόζονται στο πρόγραμμα αναπαραγωγής Roblox, στο Roblox Studioή και στα δύο.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Εφαρμογή mods σε</value>
@@ -2659,7 +2659,7 @@
     <value>Στυλ δρομέα</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Χρησιμοποιήστε τον δρομέα Roblox , ένα ενσωματωμένο στυλ ή τις δικές σας εικόνες.</value>
+    <value>Χρησιμοποιήστε τον δρομέα Roblox, ένα ενσωματωμένο στυλ ή τις δικές σας εικόνες.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Προσαρμοσμένος δρομέας</value>
@@ -2722,7 +2722,7 @@
     <value>Απόκρυψη κάθε εικονιδίου CoreGui</value>
   </data>
   <data name="Ui.Mods.BlanksTheRemainingRobloxInterfaceArt" xml:space="preserve">
-    <value>Κενό το υπόλοιπο εξώφυλλο διασύνδεσης Roblox . Κλειδωμένο ενώ είναι ενεργοποιημένη η παλιά επάνω μπάρα.</value>
+    <value>Κενό το υπόλοιπο εξώφυλλο διασύνδεσης Roblox. Κλειδωμένο ενώ είναι ενεργοποιημένη η παλιά επάνω μπάρα.</value>
   </data>
   <data name="Ui.Mods.Sounds" xml:space="preserve">
     <value>Ήχοι</value>
@@ -2746,7 +2746,7 @@
     <value>Διαχειριστής Skybox</value>
   </data>
   <data name="Ui.Mods.ChooseASkyboxOnceVoidstrapDownloads" xml:space="preserve">
-    <value>Επιλέξτε ένα skybox μία φορά. Το Voidstrap κατεβάζει και το εφαρμόζει με ασφάλεια κατά την εκκίνηση του Roblox .</value>
+    <value>Επιλέξτε ένα skybox μία φορά. Το Voidstrap κατεβάζει και το εφαρμόζει με ασφάλεια κατά την εκκίνηση του Roblox.</value>
   </data>
   <data name="Ui.Mods.CustomSkybox" xml:space="preserve">
     <value>Προσαρμοσμένο skybox</value>
@@ -3061,7 +3061,7 @@
     <value>Αποθήκευση ως αρχείο</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Περιηγηθείτε στα στοιχεία του Roblox , κάντε προεπισκόπηση αρχείων και δημιουργήστε αντικαταστάσεις mod.</value>
+    <value>Περιηγηθείτε στα στοιχεία του Roblox, κάντε προεπισκόπηση αρχείων και δημιουργήστε αντικαταστάσεις mod.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Κλείστε το Mod Explorer</value>
@@ -3103,7 +3103,7 @@
     <value>Βρείτε mods</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Επιλέξτε εάν το Fast Flags θα εφαρμοστεί στη συσκευή αναπαραγωγής Roblox , στο Roblox Studioή και στα δύο.</value>
+    <value>Επιλέξτε εάν το Fast Flags θα εφαρμοστεί στη συσκευή αναπαραγωγής Roblox, στο Roblox Studioή και στα δύο.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Εφαρμόστε το Fast Flags σε</value>
@@ -3154,7 +3154,7 @@
     <value>Προσαρμόστε την ποιότητα των υφών. Τα υψηλότερα επίπεδα αυξάνουν την ποιότητα.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>Ελέγχει την απόσταση απόδοσης χλοοτάπητα σε παιχνίδια Roblox . Ορίστε και τις δύο τιμές στο 0 για να απενεργοποιήσετε το γρασίδι.</value>
+    <value>Ελέγχει την απόσταση απόδοσης χλοοτάπητα σε παιχνίδια Roblox. Ορίστε και τις δύο τιμές στο 0 για να απενεργοποιήσετε το γρασίδι.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Απόσταση γρασίδι</value>
@@ -3256,7 +3256,7 @@
     <value>Μέγεθος υφής εδάφους</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>Το 1x είναι το κανονικό μέγεθος Roblox , το χαμηλότερο είναι μεγαλύτερο και πιο θολό</value>
+    <value>Το 1x είναι το κανονικό μέγεθος Roblox, το χαμηλότερο είναι μεγαλύτερο και πιο θολό</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>Επανάληψη του εδάφους απόκρυψη</value>
@@ -3268,7 +3268,7 @@
     <value>ΤαNVIDIA FFlags είναι μόνο για προχωρημένους χρήστες</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Αυτές οι ρυθμίσεις αλλάζουν το προφίλ προγράμματος οδήγησης NVIDIA με το οποίο εκτελείται το Roblox . Μια λανθασμένη τιμή μπορεί να μειώσει το FPSσας, να προσθέσει καθυστέρηση εισαγωγής, να προκαλέσει τραύλισμα, οπτικές δυσλειτουργίες ή σφάλματα και ακόμη και να σταματήσει την εκκίνηση του Roblox . Οι αλλαγές αποθηκεύονται στο πρόγραμμα οδήγησης NVIDIA , επομένως παραμένουν μετά το κλείσιμο ή την απεγκατάσταση του Voidstrap.</value>
+    <value>Αυτές οι ρυθμίσεις αλλάζουν το προφίλ προγράμματος οδήγησης NVIDIA με το οποίο εκτελείται το Roblox. Μια λανθασμένη τιμή μπορεί να μειώσει το FPSσας, να προσθέσει καθυστέρηση εισαγωγής, να προκαλέσει τραύλισμα, οπτικές δυσλειτουργίες ή σφάλματα και ακόμη και να σταματήσει την εκκίνηση του Roblox. Οι αλλαγές αποθηκεύονται στο πρόγραμμα οδήγησης NVIDIA, επομένως παραμένουν μετά το κλείσιμο ή την απεγκατάσταση του Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Για να τα αναιρέσετε, ανοίξτε το Advanced Editor και χρησιμοποιήστε το Reset NIP, το οποίο επαναφέρει κάθε ρύθμιση NVIDIA για το Roblox στην προεπιλογή του προγράμματος οδήγησης. Μόνο εάν δεν μπορείτε να τα επαναφέρετε εδώ, ενημερώστε ή επανεγκαταστήστε τα προγράμματα οδήγησης NVIDIA για να επαναφέρετε τις προεπιλογές.</value>
@@ -3286,7 +3286,7 @@
     <value>Απενεργοποιήστε το RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Κλείνει το RobloxCrashHandler αφού το Robloxολοκληρώσει με ασφάλεια την εκκίνηση</value>
+    <value>Κλείνει το RobloxCrashHandler αφού το Roblox ολοκληρώσει με ασφάλεια την εκκίνηση</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>Βελτιστοποίηση TASX</value>
@@ -3301,7 +3301,7 @@
     <value>Καθαριστής</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapWillRemoveOldDataTo" xml:space="preserve">
-    <value>ΤοVoidstrap θα αφαιρέσει παλιά δεδομένα για εξοικονόμηση χώρου</value>
+    <value>Το Voidstrap θα αφαιρέσει παλιά δεδομένα για εξοικονόμηση χώρου</value>
   </data>
   <data name="Ui.Bootstrapper.WhenShouldTheFilesGetDeleted" xml:space="preserve">
     <value>Πότε πρέπει να διαγραφούν τα αρχεία</value>
@@ -3325,19 +3325,19 @@
     <value>Voidstrap αρχεία καταγραφής</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>Τα αρχεία καταγραφήςVoidstrap θα διαγραφούν.</value>
+    <value>Τα αρχεία καταγραφής Voidstrap θα διαγραφούν.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>Καθαρίστε την προσωρινή μνήμη Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>Διαγράφει όλα τα αρχεία στους καταλόγους προσωρινής μνήμης του Robloxγια να ελευθερώσει χώρο στο δίσκο. Μετά από αυτό, τα παιχνίδια θα φορτωθούν προσωρινά πιο αργά!</value>
+    <value>Διαγράφει όλα τα αρχεία στους καταλόγους προσωρινής μνήμης του Roblox για να ελευθερώσει χώρο στο δίσκο. Μετά από αυτό, τα παιχνίδια θα φορτωθούν προσωρινά πιο αργά!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Καθαρός</value>
   </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
-    <value>ΌριοRoblox CPU</value>
+    <value>Όριο Roblox CPU</value>
   </data>
   <data name="Ui.Bootstrapper.TrimMemoryWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Περικοπή μνήμης όταν το Roblox δεν είναι εστιασμένο</value>
@@ -3382,7 +3382,7 @@
     <value>Προτιμώμενο κέντρο δεδομένων</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapWillAlwaysTryThisOne" xml:space="preserve">
-    <value>ΤοVoidstrap θα το δοκιμάζει πάντα πρώτα και θα επιστρέψει μόνο όταν δεν έχει χώρο</value>
+    <value>Το Voidstrap θα το δοκιμάζει πάντα πρώτα και θα επιστρέψει μόνο όταν δεν έχει χώρο</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenters" xml:space="preserve">
     <value>Κέντρα δεδομένων</value>
@@ -3454,7 +3454,7 @@
     <value>Όριο επανασύνδεσης</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapStopsTryingAfterThisMany" xml:space="preserve">
-    <value>ΤοVoidstrap σταματά να προσπαθεί μετά από τόσες πολλές επανασυνδέσεις, ώστε να μην μπορεί ποτέ να κάνει βρόχο.</value>
+    <value>Το Voidstrap σταματά να προσπαθεί μετά από τόσες πολλές επανασυνδέσεις, ώστε να μην μπορεί ποτέ να κάνει βρόχο.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
     <value>Εγγραφείτε στο API</value>
@@ -3472,7 +3472,7 @@
     <value>Χρειάζεται το XWayland στο Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Ο τίτλος, το όνομα του παιχνιδιού, το εικονίδιο του παιχνιδιού και οι πληροφορίες διακομιστή ισχύουν μόνο στο Wayland όταν το Run Roblox έως το XWayland είναι ενεργοποιημένο στη σελίδα Sober .</value>
+    <value>Ο τίτλος, το όνομα του παιχνιδιού, το εικονίδιο του παιχνιδιού και οι πληροφορίες διακομιστή ισχύουν μόνο στο Wayland όταν το Run Roblox έως το XWayland είναι ενεργοποιημένο στη σελίδα Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Αφήστε το κενό για να διατηρήσετε τον τίτλο Roblox σετ</value>
@@ -3520,7 +3520,7 @@
     <value>RPC Advanced</value>
   </data>
   <data name="Ui.Integrations.ChooseWhatDiscordShows" xml:space="preserve">
-    <value>Επιλέξτε τι δείχνει το Discord .</value>
+    <value>Επιλέξτε τι δείχνει το Discord.</value>
   </data>
   <data name="Ui.Integrations.GameName" xml:space="preserve">
     <value>Όνομα παιχνιδιού</value>
@@ -3571,13 +3571,13 @@
     <value>Ηχηρότητα ακουστικών</value>
   </data>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
-    <value>Εξισορροπήστε τον δυνατό και αθόρυβο ήχο Roblox .</value>
+    <value>Εξισορροπήστε τον δυνατό και αθόρυβο ήχο Roblox.</value>
   </data>
   <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
     <value>Αναστολέας τηλεμετρίας</value>
   </data>
   <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Μπλοκ τηλεμετρίας Roblox . Η πρόσβαση διαχειριστή απαιτείται μία φορά.</value>
+    <value>Μπλοκ τηλεμετρίας Roblox. Η πρόσβαση διαχειριστή απαιτείται μία φορά.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>ΞεκλείδωμαFPS</value>
@@ -3619,7 +3619,7 @@
     <value>Εκκίνηση και δίσκος</value>
   </data>
   <data name="Ui.Integrations.ChooseHowRobloxStartsAndStays" xml:space="preserve">
-    <value>Επιλέξτε πώς ξεκινά και πώς παραμένει διαθέσιμο το Roblox .</value>
+    <value>Επιλέξτε πώς ξεκινά και πώς παραμένει διαθέσιμο το Roblox.</value>
   </data>
   <data name="Ui.Integrations.SystemTray" xml:space="preserve">
     <value>Δίσκος συστήματος</value>
@@ -3673,7 +3673,7 @@
     <value>Τοποθεσία εγκατάστασης</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>Μετακίνηση όπου είναι εγκατεστημένο το Voidstrap . Η εφαρμογή επανεκκινείται αυτόματα όταν τελειώσει.</value>
+    <value>Μετακίνηση όπου είναι εγκατεστημένο το Voidstrap. Η εφαρμογή επανεκκινείται αυτόματα όταν τελειώσει.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>Ξεφυλλίζω...</value>
@@ -3688,7 +3688,7 @@
     <value>Εκκινήστε το Roblox χωρίς το Voidstrap</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>Η συμμετοχή σε ένα παιχνίδι από το πρόγραμμα περιήγησής σας ανοίγει απευθείας το Roblox και η εκκίνηση από το Voidstrap το κλείνει μόλις ξεκινήσει το Roblox . Οι επικαλύψεις και κάθε άλλη δυνατότητα στο παιχνίδι Voidstrap σταματά να λειτουργεί.</value>
+    <value>Η συμμετοχή σε ένα παιχνίδι από το πρόγραμμα περιήγησής σας ανοίγει απευθείας το Roblox και η εκκίνηση από το Voidstrap το κλείνει μόλις ξεκινήσει το Roblox. Οι επικαλύψεις και κάθε άλλη δυνατότητα στο παιχνίδι Voidstrap σταματά να λειτουργεί.</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Αναγνωρίζω</value>
@@ -3796,19 +3796,19 @@
     <value>Αργά (Εξαίρεση)</value>
   </data>
   <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Διατηρεί την έκδοση που έχετε για 1 ημέρα μετά από κάθε ενημέρωση Roblox , ώστε πρώτα να διορθώνονται τα πρώιμα σφάλματα και μετά να ενημερώνονται από μόνα τους. Μια εγκατάσταση που λείπει ή είναι χαλασμένη ενημερώνεται πάντα αμέσως</value>
+    <value>Διατηρεί την έκδοση που έχετε για 1 ημέρα μετά από κάθε ενημέρωση Roblox, ώστε πρώτα να διορθώνονται τα πρώιμα σφάλματα και μετά να ενημερώνονται από μόνα τους. Μια εγκατάσταση που λείπει ή είναι χαλασμένη ενημερώνεται πάντα αμέσως</value>
   </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Λειτουργία αποτελεσματικότητας</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
-    <value>ΠροτεραιότηταRoblox</value>
+    <value>Προτεραιότητα Roblox</value>
   </data>
   <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
     <value>Όταν είναι απενεργοποιημένο, το Roblox δεν ενημερώνεται σε νεότερες εκδόσεις.</value>
   </data>
   <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>ΕνημερώσειςRoblox</value>
+    <value>Ενημερώσεις Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Κανάλια</value>
@@ -3829,13 +3829,13 @@
     <value>Κανάλια</value>
   </data>
   <data name="Ui.Channel.ApplyingADifferentChannelClearsThe" xml:space="preserve">
-    <value>Η εφαρμογή διαφορετικού καναλιού διαγράφει την τρέχουσα λήψη Roblox , ώστε να μπορεί να εγκατασταθεί το νέο κανάλι</value>
+    <value>Η εφαρμογή διαφορετικού καναλιού διαγράφει την τρέχουσα λήψη Roblox, ώστε να μπορεί να εγκατασταθεί το νέο κανάλι</value>
   </data>
   <data name="Ui.Channel.RendererBackend" xml:space="preserve">
     <value>Backend του Renderer</value>
   </data>
   <data name="Ui.Channel.ChoosesTheGraphicsBackendVoidstrapDraws" xml:space="preserve">
-    <value>Επιλέγει το backend γραφικών με το οποίο σχεδιάζει το Voidstrap . Αυτόματα επιλέγει το πιο γρήγορο που υποστηρίζει το σύστημά σας. Η αλλαγή αυτού τίθεται σε ισχύ την επόμενη φορά που ξεκινά το Voidstrap .</value>
+    <value>Επιλέγει το backend γραφικών με το οποίο σχεδιάζει το Voidstrap. Αυτόματα επιλέγει το πιο γρήγορο που υποστηρίζει το σύστημά σας. Η αλλαγή αυτού τίθεται σε ισχύ την επόμενη φορά που ξεκινά το Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
     <value>Επικάλυμμα</value>
@@ -3859,7 +3859,7 @@
     <value>Ειδοποίηση δοκιμής</value>
   </data>
   <data name="Ui.SessionNotify.ThisIsHowVoidstrapNotificationsLook" xml:space="preserve">
-    <value>Έτσι φαίνονται οι ειδοποιήσεις Voidstrap .</value>
+    <value>Έτσι φαίνονται οι ειδοποιήσεις Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.SendATestNotification" xml:space="preserve">
     <value>Στείλτε μια ειδοποίηση δοκιμής</value>
@@ -3928,7 +3928,7 @@
     <value>Ταχύτητα εξόδου</value>
   </data>
   <data name="Ui.SessionNotify.VoidstrapHeader" xml:space="preserve">
-    <value>ΚεφαλίδαVoidstrap</value>
+    <value>Κεφαλίδα Voidstrap</value>
   </data>
   <data name="Ui.SessionNotify.BadgesAndTheShortcutReminderFollow" xml:space="preserve">
     <value>Τα σήματα και η υπενθύμιση συντόμευσης ακολουθούν τον διακομιστή</value>
@@ -3976,7 +3976,7 @@
     <value>Δημιουργός mod</value>
   </data>
   <data name="Ui.ModGen.RecolourRobloxSMenuAndTop" xml:space="preserve">
-    <value>Χρωματίστε ξανά το μενού και τα εικονίδια της επάνω γραμμής του Robloxκαι, στη συνέχεια, αποθηκεύστε το ως mod.</value>
+    <value>Χρωματίστε ξανά το μενού και τα εικονίδια της επάνω γραμμής του Roblox και, στη συνέχεια, αποθηκεύστε το ως mod.</value>
   </data>
   <data name="Ui.ModGen.Original" xml:space="preserve">
     <value>Πρωτότυπο</value>
@@ -4018,13 +4018,13 @@
     <value>Μεγέθη εικονιδίων, σκίαση, ποια εικονίδια αλλάζουν και προσαρμοσμένο λογότυπο Roblox</value>
   </data>
   <data name="Ui.ModGen.RobloxPicksASizeForYour" xml:space="preserve">
-    <value>ΤοRoblox επιλέγει ένα μέγεθος για την οθόνη σας, ώστε όλα τα μεγέθη να είναι ασφαλέστερα.</value>
+    <value>Το Roblox επιλέγει ένα μέγεθος για την οθόνη σας, ώστε όλα τα μεγέθη να είναι ασφαλέστερα.</value>
   </data>
   <data name="Ui.ModGen.IconSizes" xml:space="preserve">
     <value>Μεγέθη εικονιδίων</value>
   </data>
   <data name="Ui.ModGen.RobloxDrawsMostNewMenuAnd" xml:space="preserve">
-    <value>ΤοRoblox σχεδιάζει τα περισσότερα νέα εικονίδια μενού και επάνω γραμμής με τη γραμματοσειρά Builder Icons αντί για εικόνες. Με ένα γέμισμα εικόνας, χρησιμοποιείται το μέσο χρώμα του.</value>
+    <value>Το Roblox σχεδιάζει τα περισσότερα νέα εικονίδια μενού και επάνω γραμμής με τη γραμματοσειρά Builder Icons αντί για εικόνες. Με ένα γέμισμα εικόνας, χρησιμοποιείται το μέσο χρώμα του.</value>
   </data>
   <data name="Ui.ModGen.RecolourTheIconFont" xml:space="preserve">
     <value>Χρωματίστε ξανά τη γραμματοσειρά του εικονιδίου</value>
@@ -4042,7 +4042,7 @@
     <value>Διατηρήστε τα έγχρωμα εικονίδια ως έχουν</value>
   </data>
   <data name="Ui.ModGen.RobloxNormallyTintsTheseShapesWhile" xml:space="preserve">
-    <value>ΤοRoblox συνήθως χρωματίζει αυτά τα σχήματα ενώ εκτελείται, οπότε αφήστε το εκτός εάν θέλετε τα πάντα με θέμα.</value>
+    <value>Το Roblox συνήθως χρωματίζει αυτά τα σχήματα ενώ εκτελείται, οπότε αφήστε το εκτός εάν θέλετε τα πάντα με θέμα.</value>
   </data>
   <data name="Ui.ModGen.RecolourButtonsBubblesAndBackgrounds" xml:space="preserve">
     <value>Χρωματίστε ξανά κουμπιά, φυσαλίδες και φόντο</value>
@@ -4069,7 +4069,7 @@
     <value>Δημιουργία mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Αυτά είναι δικά του Robloxστις ρυθμίσεις παιχνιδιού</value>
+    <value>Αυτά είναι δικά του Roblox στις ρυθμίσεις παιχνιδιού</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Επαναφορά στις προεπιλεγμένες ρυθμίσεις</value>
@@ -4228,7 +4228,7 @@
     <value>Micro Profiler</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
-    <value>Ενεργοποίηση διακομιστή μικροπροφίλ Roblox .</value>
+    <value>Ενεργοποίηση διακομιστή μικροπροφίλ Roblox.</value>
   </data>
   <data name="Ui.Gbs.OnScreenProfiler" xml:space="preserve">
     <value>Προφίλ οθόνης</value>
@@ -4351,7 +4351,7 @@
     <value>Κλείσιμο (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Συμβουλή: ξεκινήστε με !yt, !w, !rbx ή !dev για να αναζητήσετε αμέσως αυτόν τον ιστότοπο</value>
+    <value>Συμβουλή: ξεκινήστε με!yt, !w, !rbx ή!dev για να αναζητήσετε αμέσως αυτόν τον ιστότοπο</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Εκκίνηση του προγράμματος περιήγησης</value>
@@ -4363,7 +4363,7 @@
     <value>καρτέλες αναζήτησης</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>ΣυνεδρίαVoidstrap</value>
+    <value>Συνεδρία Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Φίλοι σε αυτόν τον διακομιστή</value>
@@ -4696,7 +4696,7 @@
     <value>Εντολή που τοποθετείται μπροστά από το Studio, για παράδειγμα gamemoderun ή mangohud.</value>
   </data>
   <data name="Ui.Misc.RobloxDeploymentChannelVinegarDownloadsStudio" xml:space="preserve">
-    <value>Κανάλι ανάπτυξηςRoblox Το Vinegar κατεβάζει το Studio από.</value>
+    <value>Κανάλι ανάπτυξης Roblox Το Vinegar κατεβάζει το Studio από.</value>
   </data>
   <data name="Ui.Misc.ForcedVersion" xml:space="preserve">
     <value>Αναγκαστική έκδοση</value>
@@ -4915,7 +4915,7 @@
     <value>Όριο ρυθμού καρέ εφαρμογής φόντου</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Περιορίζει τον μέγιστο ρυθμό καρέ όταν η εφαρμογή εκτελείται στο παρασκήνιο για να μειώσει τη χρήση GPU και CPU .</value>
+    <value>Περιορίζει τον μέγιστο ρυθμό καρέ όταν η εφαρμογή εκτελείται στο παρασκήνιο για να μειώσει τη χρήση GPU και CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Λειτουργίες χαμηλής καθυστέρησης</value>
@@ -4957,7 +4957,7 @@
     <value>Επεκτάσεις αναζήτησης</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>ΣτοιχείαVoidstrap</value>
+    <value>Στοιχεία Voidstrap</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Επιστροφή στις επεκτάσεις</value>
@@ -4999,7 +4999,7 @@
     <value>Δημιουργοί</value>
   </data>
   <data name="Ui.Pages.NVIDIAFFlagEditor" xml:space="preserve">
-    <value>NVIDIA FFlag Editor</value>
+    <value>Επεξεργαστής NVIDIA FFlag</value>
   </data>
   <data name="Ui.Pages.ManageNVIDIASettingsSavedInYour" xml:space="preserve">
     <value>Διαχειριστείτε τις ρυθμίσεις NVIDIA που είναι αποθηκευμένες στο προφίλ NIP σας.</value>
@@ -5026,7 +5026,7 @@
     <value>Προσθέστε μια ρύθμιση NVIDIA για να ξεκινήσετε.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Εξαγωγή .NIP</value>
+    <value>Εξαγωγή.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Αντιγραφή σημαιών</value>
@@ -5110,7 +5110,7 @@
     <value>Rojo, ανοιχτό στις Επεκτάσεις</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>ΠρόσθετοVoidstrap Studio, ανοιχτό στις Επεκτάσεις</value>
+    <value>Πρόσθετο Voidstrap Studio, ανοιχτό στις Επεκτάσεις</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Αλλαγή τοποθεσίας εγκατάστασης</value>
@@ -5149,7 +5149,7 @@
     <value>Ειδοποιήσεις τρίτων</value>
   </data>
   <data name="Ui.Misc2.ThisSoftwareContainsSourceCodeProvided" xml:space="preserve">
-    <value>Αυτό το λογισμικό περιέχει τον πηγαίο κώδικα που παρέχεται από την NVIDIA Corporation. Η δημιουργία πλαισίων χρησιμοποιεί τη βιβλιοθήκη NVIDIA Optical Flow SDK FRUC σε υποστηριζόμενες GPU NVIDIA .</value>
+    <value>Αυτό το λογισμικό περιέχει τον πηγαίο κώδικα που παρέχεται από την NVIDIA Corporation. Η δημιουργία πλαισίων χρησιμοποιεί τη βιβλιοθήκη NVIDIA Optical Flow SDK FRUC σε υποστηριζόμενες GPU NVIDIA.</value>
   </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
     <value>Η κλασική επιλογή topbar αναδομεί δύο κοινότητες. Το γραφικό και η συμπεριφορά του επάνω μπαρ και του μενού παιχνιδιών 2014 έως 2015 προέρχονται από το "2014 2015 Topbar and Menu (Improvised GUI)" της HockuTM. Η απόκρυψη της σύγχρονης επάνω γραμμής χρησιμοποιεί το "NoGuiRBX, Hide TopBar!" από τον Einshine. Και τα δύο χρησιμοποιούνται με ευχαριστίες υπό τους όρους Creative Commons BY NC ND 4.0, τα αρχεία τους κατεβαίνουν απευθείας από το GameBanana και όχι ομαδοποιημένα και κανένας από τους δημιουργούς δεν συνδέεται με το Voidstrap.</value>
@@ -5428,7 +5428,7 @@
     <value>Οργάνωση</value>
   </data>
   <data name="Ui.Misc2.RobloxNews" xml:space="preserve">
-    <value>ΝέαRoblox</value>
+    <value>Νέα Roblox</value>
   </data>
   <data name="Ui.Misc2.OpenFeed" xml:space="preserve">
     <value>Άνοιγμα ροής</value>
@@ -5437,13 +5437,13 @@
     <value>Ανοίξτε τη ροή ανακοινώσεων στο πρόγραμμα περιήγησής σας</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>Φόρτωση των τελευταίων ανακοινώσεων Roblox ...</value>
+    <value>Φόρτωση των τελευταίων ανακοινώσεων Roblox...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>Διακομιστής λήψης</value>
   </data>
   <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Επιλέξτε τον διακομιστή που χρησιμοποιείται κατά την εγκατάσταση ή την ενημέρωση του Roblox .</value>
+    <value>Επιλέξτε τον διακομιστή που χρησιμοποιείται κατά την εγκατάσταση ή την ενημέρωση του Roblox.</value>
   </data>
   <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
     <value>Το κανάλι ανάπτυξης Roblox είναι εγκατεστημένο από. Η παραγωγή είναι η προεπιλογή και είναι αυτό που θέλουν σχεδόν όλοι. Άλλα κανάλια όπως το LIVE ή το zlive είναι δοκιμαστικές εκδόσεις Roblox και ενδέχεται να μην είναι διαθέσιμα, τα οποία εμφανίζονται ως 403 ή 404 κατά τη λήψη</value>
@@ -5542,7 +5542,7 @@
     <value>Φόρτωση ειδοποιήσεων</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>Ευχαριστούμε όλους όσους βοήθησαν να συνεχιστεί το Voidstrap .</value>
+    <value>Ευχαριστούμε όλους όσους βοήθησαν να συνεχιστεί το Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>Ιδιαίτεροι άνθρωποι</value>
@@ -5578,7 +5578,7 @@
     <value>Επικόλληση Base64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? δεν μπορεί να συνδεθεί στο ;</value>
+    <value>? δεν μπορεί να συνδεθεί στο;</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>Προεπισκόπηση δρομέα</value>
@@ -5593,7 +5593,7 @@
     <value>Ενσωμάτωση επιτραπέζιου υπολογιστήLinux</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>ΤοVoidstrap θα προστεθεί στο μενού της εφαρμογής και θα εγγραφεί για συνδέσμους Roblox . Μπορείτε επίσης να δημιουργήσετε ένα πρόγραμμα εκκίνησης στην επιφάνεια εργασίας.</value>
+    <value>Το Voidstrap θα προστεθεί στο μενού της εφαρμογής και θα εγγραφεί για συνδέσμους Roblox. Μπορείτε επίσης να δημιουργήσετε ένα πρόγραμμα εκκίνησης στην επιφάνεια εργασίας.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>Δημιουργήστε ένα πρόγραμμα εκκίνησης επιφάνειας εργασίας</value>
@@ -5646,7 +5646,7 @@
     <value>Κανένας</value>
   </data>
   <data name="Library.Badges.Summary" xml:space="preserve">
-    <value>Κερδίστηκαν{0} από σήματα {1}</value>
+    <value>Κερδήθηκαν {0} από {1} σήματα</value>
   </data>
   <data name="Library.Badges.Percent" xml:space="preserve">
     <value>{0}% ολοκληρώθηκε</value>
@@ -5661,7 +5661,7 @@
     <value>Δεν έχει κερδίσει ακόμα</value>
   </data>
   <data name="Library.Badges.Rarity" xml:space="preserve">
-    <value>Το{0}% των παικτών το έχει αυτό</value>
+    <value>Το {0}% των παικτών το έχει αυτό</value>
   </data>
   <data name="Library.Badges.None" xml:space="preserve">
     <value>Αυτό το παιχνίδι δεν έχει ακόμη σήματα.</value>
@@ -5709,7 +5709,7 @@
     <value>Ένα κομμάτι από ένα πραγματικό φύλλο εικονιδίων</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Τα εικονίδια με το όνομα{0} διαβάστηκαν από αυτήν την έκδοση Roblox .</value>
+    <value>Διαβάστηκαν {0} εικονίδια με όνομα από αυτήν την έκδοση του Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>Δεν ήταν δυνατή η ανάγνωση της διάταξης εικονιδίων από αυτήν την κατασκευή, επομένως τα εικονίδια βρίσκονται από τα φύλλα.</value>
@@ -5784,7 +5784,7 @@
     <value>Αναμονή για την ολοκλήρωση του mod που δημιουργείται ήδη</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Το φόντο της αρχικής σελίδας χρειάζεται πρόσβαση στην Εγγραφή οθόνης στο macOS για να δείτε την αρχική οθόνη του Roblox . Επιτρέψτε το Voidstrap στις Ρυθμίσεις συστήματος, Απόρρητο και ασφάλεια, Εγγραφή οθόνης και, στη συνέχεια, επανεκκινήστε το Voidstrap . Διαβάζει μόνο το παράθυρο Roblox και ποτέ δεν καταγράφει ή αποθηκεύει τίποτα.</value>
+    <value>Το φόντο της αρχικής σελίδας χρειάζεται πρόσβαση στην Εγγραφή οθόνης στο macOS για να δείτε την αρχική οθόνη του Roblox. Επιτρέψτε το Voidstrap στις Ρυθμίσεις συστήματος, Απόρρητο και ασφάλεια, Εγγραφή οθόνης και, στη συνέχεια, επανεκκινήστε το Voidstrap. Διαβάζει μόνο το παράθυρο Roblox και ποτέ δεν καταγράφει ή αποθηκεύει τίποτα.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Mod σελίδες</value>
@@ -5805,7 +5805,7 @@
     <value>1 αποτέλεσμα</value>
   </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
-    <value>Αποτελέσματα{0}</value>
+    <value>{0} αποτελέσματα</value>
   </data>
   <data name="Ui.Bootstrapper.FullscreenNormal" xml:space="preserve">
     <value>Κανονικό παράθυρο</value>
@@ -5841,7 +5841,7 @@
   <data name="Ui.Shortcuts.DesktopWriteFailed" xml:space="preserve">
     <value>Αποτυχία δημιουργίας συντόμευσης.
 
-ΤοVoidstrap δεν μπόρεσε να γράψει στον φάκελο της επιφάνειας εργασίας.</value>
+Το Voidstrap δεν μπόρεσε να γράψει στον φάκελο της επιφάνειας εργασίας.</value>
   </data>
   <data name="Ui.Shortcuts.ShortcutCreated" xml:space="preserve">
     <value>Δημιουργήθηκε συντόμευση:
@@ -6114,7 +6114,7 @@
     <value>Ρεκόρ στην έναρξη του παιχνιδιού</value>
   </data>
   <data name="Ui.Clipper.RecordOnGameStartHint" xml:space="preserve">
-    <value>Ξεκινήστε αυτόματα την εγγραφή όταν ξεκινά μια περίοδος παιχνιδιού Roblox .</value>
+    <value>Ξεκινήστε αυτόματα την εγγραφή όταν ξεκινά μια περίοδος παιχνιδιού Roblox.</value>
   </data>
   <data name="Ui.Clipper.RedBorder" xml:space="preserve">
     <value>Κόκκινο περίγραμμα οθόνης</value>
@@ -6129,7 +6129,7 @@
     <value>Ποιότητα βίντεο</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Προεπιλογή ρυθμού bit που χρησιμοποιείται από τον κωδικοποιητή υλικού GPU .</value>
+    <value>Προεπιλογή ρυθμού bit που χρησιμοποιείται από τον κωδικοποιητή υλικού GPU.</value>
   </data>
   <data name="Ui.Clipper.QualityLow" xml:space="preserve">
     <value>Χαμηλή (8 Mbps)</value>
@@ -6174,7 +6174,7 @@
     <value>Κωδικοποιητής κωδικοποιητή</value>
   </data>
   <data name="Ui.Clipper.CodecHint" xml:space="preserve">
-    <value>Μορφή κωδικοποιητή υλικού GPU .</value>
+    <value>Μορφή κωδικοποιητή υλικού GPU.</value>
   </data>
   <data name="Ui.Clipper.GameAudio" xml:space="preserve">
     <value>Λήψη ήχου παιχνιδιού</value>
@@ -6285,7 +6285,7 @@
     <value>Έναρξη λήψης...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>Εκκίνηση του αγωγού λήψης GPU ...</value>
+    <value>Εκκίνηση του αγωγού λήψης GPU...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>Αποθηκευμένα κλιπ</value>
@@ -6345,7 +6345,7 @@
     <value>1 Εφαρμόστηκε Mod</value>
   </data>
   <data name="Ui.Main.ModsApplied" xml:space="preserve">
-    <value>Εφαρμόστηκαν{0} Mods</value>
+    <value>Εφαρμόστηκαν {0} mods</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Πληκτρολογήσεις</value>
@@ -6540,7 +6540,7 @@
     <value>ΤοRiShade εκτελεί πλέον το επίσημο ReShade ως επικάλυψη πάνω από το Roblox. Τα shaders και οι προεπιλογές σας ισχύουν για κάθε καρέ και τίποτα δεν εγχέεται ποτέ στον πελάτη Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Ενεργοποιήστε το στις Επεκτάσεις και, στη συνέχεια, πατήστε το Home στο παιχνίδι για να ανοίξετε το μενού ReShade . Οι προεπιλογές που χρειάζονται βάθος υπολογίζονται στον υπολογιστή σας και τα στιγμιότυπα οθόνης φαίνονται καλύτερα από ποτέ.</value>
+    <value>Ενεργοποιήστε το στις Επεκτάσεις και, στη συνέχεια, πατήστε το Home στο παιχνίδι για να ανοίξετε το μενού ReShade. Οι προεπιλογές που χρειάζονται βάθος υπολογίζονται στον υπολογιστή σας και τα στιγμιότυπα οθόνης φαίνονται καλύτερα από ποτέ.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Άνοιγμα στις Επεκτάσεις</value>
@@ -6564,10 +6564,10 @@
     <value>Εκτελεί το Roblox στο Linux μέσω του Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Μοκτέιλ</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Δενδρολίβανο</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Διαμορφώστε τον τρόπο με τον οποίο το Rosemary εκτελεί τις εκδόσεις macOS του Roblox και του Roblox Studio στο Linux.</value>
@@ -6657,7 +6657,7 @@
     <value>Χρησιμοποιήστε το OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>Αποκρύπτει το Vulkan από το Rosemary , ώστε το Roblox να χρησιμοποιεί το OpenGL renderer του. Δοκιμάστε αυτό εάν το παιχνίδι δεν δείχνει τίποτα.</value>
+    <value>Αποκρύπτει το Vulkan από το Rosemary, ώστε το Roblox να χρησιμοποιεί το OpenGL renderer του. Δοκιμάστε αυτό εάν το παιχνίδι δεν δείχνει τίποτα.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>ΤοRosemary είναι νέο και ακόμα πειραματικό.</value>
@@ -6666,7 +6666,7 @@
     <value>Εμφάνιση αγαπημένων Roblox στη Βιβλιοθήκη</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>Προσθέτει τα παιχνίδια που αγαπήσατε στο Roblox στη βιβλιοθήκη σας Voidstrap .</value>
+    <value>Προσθέτει τα παιχνίδια που αγαπήσατε στο Roblox στη βιβλιοθήκη σας Voidstrap.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>Ειδοποιήσεις ενημέρωσης αγαπημένου παιχνιδιού</value>
@@ -6675,7 +6675,7 @@
     <value>Στέλνει μια ειδοποίηση όταν ένα παιχνίδι που αγαπήσατε στο Roblox λαμβάνει ενημέρωση.</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Title" xml:space="preserve">
-    <value>Το{0} ενημερώθηκε</value>
+    <value>Το {0} ενημερώθηκε</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Text" xml:space="preserve">
     <value>Ένα παιχνίδι που αγαπήσατε στο Roblox έχει νέα ενημέρωση.</value>
@@ -6707,7 +6707,7 @@
     <value>Συνδεθείτε στο Roblox στο Voidstrap για να δείτε τους ιδιωτικούς σας διακομιστές.</value>
   </data>
   <data name="PrivateServers.Failed" xml:space="preserve">
-    <value>ΤοRoblox δεν έστειλε τους ιδιωτικούς σας διακομιστές. Δοκιμάστε ξανά σε λίγο.</value>
+    <value>Το Roblox δεν έστειλε τους ιδιωτικούς σας διακομιστές. Δοκιμάστε ξανά σε λίγο.</value>
   </data>
   <data name="PrivateServers.Empty" xml:space="preserve">
     <value>Δεν έχετε ακόμη ιδιωτικούς διακομιστές.</value>
@@ -6740,7 +6740,7 @@
     <value>Κλείνω</value>
   </data>
   <data name="PrivateServers.ChangeFailed" xml:space="preserve">
-    <value>ΤοRoblox δεν αποδέχτηκε την αλλαγή. Δοκιμάστε ξανά σε λίγο.</value>
+    <value>Το Roblox δεν αποδέχτηκε την αλλαγή. Δοκιμάστε ξανά σε λίγο.</value>
   </data>
   <data name="PrivateServers.CannotJoin" xml:space="preserve">
     <value>Αυτός ο διακομιστής δεν μπορεί να συνδεθεί αυτήν τη στιγμή. Μπορεί να είναι απενεργοποιημένο ή να μην έχετε πλέον πρόσβαση.</value>
@@ -6896,16 +6896,16 @@
     <value>Κατάργηση {0} από Roblox Studio;</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Συνδεθείτε πρώτα στο Roblox . Η λήψη των προσθηκών γίνεται με τον λογαριασμό σας Roblox .</value>
+    <value>Συνδεθείτε πρώτα στο Roblox. Η λήψη των προσθηκών γίνεται με τον λογαριασμό σας Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Αυτό το πρόσθετο πληρώνεται. Αγοράστε το πρώτα στο Creator Store.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Unavailable" xml:space="preserve">
-    <value>ΤοRoblox δεν μπόρεσε να στείλει αυτήν την προσθήκη αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</value>
+    <value>Το Roblox δεν μπόρεσε να στείλει αυτήν την προσθήκη αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Αυτό το αρχείο δεν είναι πρόσθετο Roblox Studio .</value>
+    <value>Αυτό το αρχείο δεν είναι πρόσθετο Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Δεν ήταν δυνατή η πρόσβαση στο Creator Store αυτήν τη στιγμή.</value>
@@ -7001,7 +7001,7 @@
     <value>Η εναλλαγή λογαριασμών χρειάζεται Sober. Το Rosemary διατηρεί τη δική του σύνδεση, επομένως μεταβείτε στο Soberγια να χρησιμοποιήσετε αποθηκευμένους λογαριασμούς.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Επικολλήστε ένα cookie .ROBLOSECURITY</value>
+    <value>Επικολλήστε ένα cookie.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Δεν υπάρχουν ακόμη αποθηκευμένοι λογαριασμοί. Προσθέστε έναν για εναλλαγή μεταξύ λογαριασμών με ένα μόνο κλικ.</value>
@@ -7091,10 +7091,10 @@
     <value>Τα αποθηκευμένα στοιχεία σύνδεσης για αυτόν τον λογαριασμό λείπουν. Συνδεθείτε ξανά για να το επαναφέρετε.</value>
   </data>
   <data name="Accounts.CloseRobloxPrompt" xml:space="preserve">
-    <value>ΤοRoblox εκτελείται. Να το κλείσω και να συνεχίσω;</value>
+    <value>Το Roblox εκτελείται. Να το κλείσω και να συνεχίσω;</value>
   </data>
   <data name="Accounts.CloseRobloxFailed" xml:space="preserve">
-    <value>ΤοRoblox δεν μπορούσε να κλείσει. Κλείστε το μόνοι σας και δοκιμάστε ξανά.</value>
+    <value>Το Roblox δεν μπορούσε να κλείσει. Κλείστε το μόνοι σας και δοκιμάστε ξανά.</value>
   </data>
   <data name="Accounts.RemoveConfirm" xml:space="preserve">
     <value>Κατάργηση {0} από Voidstrap; Ο λογαριασμός σας Roblox δεν επηρεάζεται.</value>
@@ -7103,7 +7103,7 @@
     <value>Αποσυνδεθήκατε από το Roblox</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
-    <value>Οι συνεδρίες{0} των {1} εξακολουθούν να ισχύουν</value>
+    <value>{0} από {1} συνεδρίες εξακολουθούν να ισχύουν</value>
   </data>
   <data name="Accounts.Copied" xml:space="preserve">
     <value>Αντιγράφηκε</value>
@@ -7115,7 +7115,7 @@
     <value>Κανένας</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Συνδεθείτε ή εγγραφείτε στο παράθυρο Roblox . Το Voidstrap αποθηκεύει τον λογαριασμό αμέσως μόλις συνδεθείτε.</value>
+    <value>Συνδεθείτε ή εγγραφείτε στο παράθυρο Roblox. Το Voidstrap αποθηκεύει τον λογαριασμό αμέσως μόλις συνδεθείτε.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Δεν έχουν εγκατασταθεί χάρτες</value>
@@ -7124,7 +7124,7 @@
     <value>Πατήστε ένα πλήκτρο, το Esc ακυρώνει</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
-    <value>Το{0} χρησιμοποιείται ήδη από άλλη εφαρμογή.</value>
+    <value>Το {0} χρησιμοποιείται ήδη από άλλη εφαρμογή.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Δημοσίευση προσθήκης</value>
@@ -7169,13 +7169,13 @@
     <value>Η κριτική σας δημοσιεύτηκε.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.ReviewNeedsOwnership" xml:space="preserve">
-    <value>ΤοRoblox επιτρέπει μόνο σε άτομα που είναι κάτοχοι αυτής της προσθήκης να την ελέγχουν.</value>
+    <value>Το Roblox επιτρέπει μόνο σε άτομα που είναι κάτοχοι αυτής της προσθήκης να την ελέγχουν.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RateLimited" xml:space="preserve">
-    <value>Ζητήθηκε από τοRoblox να επιβραδύνει, δοκιμάστε ξανά σε λίγο.</value>
+    <value>Ζητήθηκε από το Roblox να επιβραδύνει, δοκιμάστε ξανά σε λίγο.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.ActionFailed" xml:space="preserve">
-    <value>ΤοRoblox δεν το δέχτηκε, δοκιμάστε ξανά αργότερα.</value>
+    <value>Το Roblox δεν το δέχτηκε, δοκιμάστε ξανά αργότερα.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.VoteSaved" xml:space="preserve">
     <value>Η ψήφος σας αποθηκεύτηκε.</value>
@@ -7220,19 +7220,19 @@
     <value>Επιλέξτε πρώτα ένα αρχείο προσθήκης.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Μπορούν να δημοσιευτούν μόνο αρχεία προσθηκών .rbxm και .rbxmx.</value>
+    <value>Μπορούν να δημοσιευτούν μόνο αρχεία προσθηκών.rbxm και.rbxmx.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Το αρχείο προσθήκης πρέπει να είναι μικρότερο από 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Αυτό το αρχείο δεν είναι αρχείο προσθήκης Roblox .</value>
+    <value>Αυτό το αρχείο δεν είναι αρχείο προσθήκης Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Το όνομα πρέπει να αποτελείται από 3 έως 50 χαρακτήρες.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNotAllowed" xml:space="preserve">
-    <value>ΤοRoblox δεν επέτρεψε αυτήν τη μεταφόρτωση. Ελέγξτε ότι αυτός ο λογαριασμός κατέχει το αναγνωριστικό προσθήκης.</value>
+    <value>Το Roblox δεν επέτρεψε αυτήν τη μεταφόρτωση. Ελέγξτε ότι αυτός ο λογαριασμός κατέχει το αναγνωριστικό προσθήκης.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Η δημοσίευση απέτυχε: {0}</value>
@@ -7247,7 +7247,7 @@
     <value>Επιλέξτε εικονίδια</value>
   </data>
   <data name="Ui.ModGen.SwappedCount" xml:space="preserve">
-    <value>Τα εικονίδια{0} ανταλλάχθηκαν</value>
+    <value>Ανταλλάχθηκαν {0} εικονίδια</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
     <value>Δεν έχουν αλλάξει ακόμη εικονίδια</value>
@@ -7262,7 +7262,7 @@
     <value>Επαναφέρω</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>Ανάγνωση των εικονιδίων από την έκδοση Roblox ...</value>
+    <value>Ανάγνωση των εικονιδίων από την έκδοση Roblox...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>Δεν ήταν δυνατή η ανάγνωση των εικονιδίων. Εκκινήστε το Roblox μία φορά και μετά δοκιμάστε ξανά.</value>
@@ -7313,10 +7313,10 @@
     <value>Συνδετικός...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>Συνδεδεμένο στο {0}. Επανεκκινήστε το {0}ώστε να φορτώσει το Voidstrap.</value>
+    <value>Συνδεδεμένο στο {0}. Επανεκκινήστε το {0} ώστε να φορτώσει το Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η σύνδεση στο {0}. Το αρχείο ρυθμίσεών του μπορεί να είναι κατεστραμμένο, δείτε το αρχείο καταγραφής Voidstrap .</value>
+    <value>Δεν ήταν δυνατή η σύνδεση στο {0}. Το αρχείο ρυθμίσεών του μπορεί να είναι κατεστραμμένο, δείτε το αρχείο καταγραφής Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Αντίγραψε τη ρύθμιση. Επικολλήστε το στις ρυθμίσεις MCP της εφαρμογής AI σας.</value>
@@ -7325,7 +7325,7 @@
     <value>Δεν ήταν δυνατή η αντιγραφή στο πρόχειρο, δοκιμάστε ξανά.</value>
   </data>
   <data name="Ui.Mcp.Activity.Title" xml:space="preserve">
-    <value>Το{0} χρησιμοποιεί το Voidstrap</value>
+    <value>Το {0} χρησιμοποιεί το Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Reading" xml:space="preserve">
     <value>Διαβάζοντας το {0}</value>
@@ -7355,7 +7355,7 @@
     <value>Αναίρεση της τελευταίας αλλαγής του</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Η τρέχουσα κατάσταση τουVoidstrap</value>
+    <value>Η τρέχουσα κατάσταση του Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>ρυθμίσεις</value>
@@ -7376,7 +7376,7 @@
     <value>αποθηκευμένους λογαριασμούς</value>
   </data>
   <data name="Ui.Mcp.Activity.Problems" xml:space="preserve">
-    <value>ΠροβλήματαVoidstrap</value>
+    <value>Προβλήματα Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.AppTheme" xml:space="preserve">
     <value>την εμφάνιση Voidstrap</value>
@@ -7448,7 +7448,7 @@
     <value>1 παιχνίδι ή δευτερεύον μέρος χρησιμοποιεί ένα προσαρμοσμένο εικονίδιο παραθύρου.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Τα παιχνίδια{0} ή τα δευτερεύοντα μέρη χρησιμοποιούν προσαρμοσμένα εικονίδια παραθύρου.</value>
+    <value>{0} παιχνίδια ή υποτοποθεσίες χρησιμοποιούν προσαρμοσμένα εικονίδια παραθύρου.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Αρχεία εικονιδίων και εικόνων|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
@@ -7512,7 +7512,7 @@
     <value>Δημιουργήστε ένα Voidstrap mod</value>
   </data>
   <data name="Ui.VoidstrapMods.CreateSubtitle" xml:space="preserve">
-    <value>Επιλέξτε ένα πρότυπο, πληκτρολογήστε ένα όνομα και ξεκινήστε αμέσως την προσαρμογή του Voidstrap .</value>
+    <value>Επιλέξτε ένα πρότυπο, πληκτρολογήστε ένα όνομα και ξεκινήστε αμέσως την προσαρμογή του Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateLabel" xml:space="preserve">
     <value>Πρότυπο εκκίνησης</value>
@@ -7593,10 +7593,10 @@
     <value>Εισαγωγή</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Εγκαταστήστε ένα mod από ένα αρχείο .vsmod ή .zip. Μπορείτε επίσης να αποθέσετε το αρχείο σε αυτή τη σελίδα.</value>
+    <value>Εγκαταστήστε ένα mod από ένα αρχείο.vsmod ή.zip. Μπορείτε επίσης να αποθέσετε το αρχείο σε αυτή τη σελίδα.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Εξαγάγετε αυτό το mod ως αρχείο .vsmod για να το μοιραστείτε</value>
+    <value>Εξαγάγετε αυτό το mod ως αρχείο.vsmod για να το μοιραστείτε</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Αλλαγή εικονιδίου</value>
@@ -7605,7 +7605,7 @@
     <value>Εικόνισμα</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Επιλέξτε .ico</value>
+    <value>Επιλέξτε.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Αρχεία εικονιδίων (*.ico)|*.ico</value>
@@ -7614,10 +7614,10 @@
     <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Αυτό το αρχείο δεν είναι έγκυρο εικονίδιο .ico.</value>
+    <value>Αυτό το αρχείο δεν είναι έγκυρο εικονίδιο.ico.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η εισαγωγή του{0} :
+    <value>Δεν ήταν δυνατή η εισαγωγή του {0}:
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportReplacePrompt" xml:space="preserve">
@@ -7634,7 +7634,7 @@
     <value>Ένα παράθυρο με μετρητή και κουμπιά γρήγορης πλοήγησης.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>Προσθέτει τη δική του σελίδα στην πλαϊνή γραμμή Voidstrap .</value>
+    <value>Προσθέτει τη δική του σελίδα στην πλαϊνή γραμμή Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>Χρωματίζει ξανά ολόκληρη την εφαρμογή και αλλάζει το ζουμ και τα banner ζωντανά.</value>
@@ -7717,7 +7717,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Συνδεθείτε με το GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Ανοίξτε το GitHub, εισαγάγετε αυτόν τον κωδικό και εγκρίνετε το Voidstrap. Το Voidstrapζητά πρόσβαση μόνο στα δημόσια αποθετήρια σας, ώστε να μπορεί να ανοίγει αιτήματα έλξης για εσάς.</value>
+    <value>Ανοίξτε το GitHub, εισαγάγετε αυτόν τον κωδικό και εγκρίνετε το Voidstrap. Το Voidstrap ζητά πρόσβαση μόνο στα δημόσια αποθετήρια σας, ώστε να μπορεί να ανοίγει αιτήματα έλξης για εσάς.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Αντιγραφή κωδικού</value>
@@ -7738,7 +7738,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Δημοσιεύστε το {0}</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishInfo" xml:space="preserve">
-    <value>ΤοVoidstrap ανεβάζει αυτό το mod από τον λογαριασμό σας GitHub @{0} και ανοίγει ένα αίτημα έλξης. Ο συντηρητής το ελέγχει πριν το εγκαταστήσει κάποιος και μόνο ο λογαριασμός σας μπορεί να το ενημερώσει αργότερα.</value>
+    <value>Το Voidstrap ανεβάζει αυτό το mod από τον λογαριασμό σας GitHub @{0} και ανοίγει ένα αίτημα έλξης. Ο συντηρητής το ελέγχει πριν το εγκαταστήσει κάποιος και μόνο ο λογαριασμός σας μπορεί να το ενημερώσει αργότερα.</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishChecking" xml:space="preserve">
     <value>Έλεγχος του mod</value>
@@ -7844,7 +7844,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Απεγκατάσταση</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Αυτό το mod ζητά να χρησιμοποιηθεί ο λογαριασμός σας Roblox . Το Voidstrap στέλνει τα αιτήματά του στο Roblox γι' αυτό, έτσι ο mod δεν βλέπει ποτέ το cookie σύνδεσής σας και δεν μπορεί να το στείλει πουθενά. Μπορεί να διαβάσει μόνο πληροφορίες, όχι να αγοράσει, να ανταλλάξει ή να αλλάξει ρυθμίσεις. Επιτρέψτε αυτό μόνο εάν εμπιστεύεστε το mod.</value>
+    <value>Αυτό το mod ζητά να χρησιμοποιηθεί ο λογαριασμός σας Roblox. Το Voidstrap στέλνει τα αιτήματά του στο Roblox γι' αυτό, έτσι ο mod δεν βλέπει ποτέ το cookie σύνδεσής σας και δεν μπορεί να το στείλει πουθενά. Μπορεί να διαβάσει μόνο πληροφορίες, όχι να αγοράσει, να ανταλλάξει ή να αλλάξει ρυθμίσεις. Επιτρέψτε αυτό μόνο εάν εμπιστεύεστε το mod.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Χρησιμοποιεί τον λογαριασμό σας Roblox (μόνο για ανάγνωση, δεν βλέπει ποτέ τη σύνδεσή σας)</value>
@@ -7869,7 +7869,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Ξεκαθαρίστε τα προβλήματα</value>
   </data>
   <data name="Ui.ModCode.Title" xml:space="preserve">
-    <value>Κωδικός ModVoidstrap</value>
+    <value>Κωδικός Mod Voidstrap</value>
   </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Κώδικας mod</value>
@@ -7967,7 +7967,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Αυτό το mod ζητά επιπλέον ισχύ. Μπορεί να εκτελέσει τον δικό του κώδικα μέσα στο Voidstrap, να διατηρεί αρχεία στον δικό του φάκελο ή να ανοίγει παράθυρα ιστού. Το
 
-Το Voidstrapαποκλείει προγράμματα, άλλους φακέλους και τη σύνδεσή σας στο Roblox , αλλά καμία προστασία δεν είναι τέλεια. Συνεχίστε μόνο εάν εμπιστεύεστε πλήρως ποιος δημιούργησε αυτό το mod. Θα ερωτηθείτε ξανά όποτε αλλάζει το mod.
+Το Voidstrap αποκλείει προγράμματα, άλλους φακέλους και τη σύνδεσή σας στο Roblox, αλλά καμία προστασία δεν είναι τέλεια. Συνεχίστε μόνο εάν εμπιστεύεστε πλήρως ποιος δημιούργησε αυτό το mod. Θα ερωτηθείτε ξανά όποτε αλλάζει το mod.
 
 Επιτρέπεται;</value>
   </data>
@@ -8479,7 +8479,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Δεν βρέθηκαν, μπορείτε να επιλέξετε το αρχείο μόνοι σας</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Περιβάλλον εκτέλεσης .NET</value>
+    <value>Περιβάλλον εκτέλεσης.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -8703,7 +8703,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
     <value>Αναλογίες</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Συγκινήσεις</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Προσαρμογή αξεσουάρ</value>
@@ -10795,5 +10795,185 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Μόλις δύο φίλοι βιώνουν κορυφαία ομαδική εργασία.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Ενέργειες λογαριασμού</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Κατάργηση από το Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Αυτό διαγράφει την αποθηκευμένη σύνδεση από το Voidstrap. Ο λογαριασμός σας Roblox δεν έχει αλλάξει.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Συναλλαγές</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Δείτε κάθε αγορά, πώληση και πληρωμή Robux σε αυτόν τον λογαριασμό.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Συναλλαγές</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Δραστηριότητα Robux για αυτόν τον λογαριασμό</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Ανοίξτε στο Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Είδος συναλλαγής</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Εύρος ημερομηνιών</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Τα σύνολα ακολουθούν το εύρος ημερομηνιών, η λίστα ακολουθεί τον τύπο.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Ψώνια</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Εμπορικός</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Αγορές Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Ομαδικές πληρωμές</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Πληρωμές πριμοδότησης</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Μεταφορές Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Συναλλαγές</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Ανταλλαγή προγραμματιστών</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Πωλήσεις θυγατρικών</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Επιτροπές</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Δαπάνες διαφήμισης</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Επιστροφές χρημάτων</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Τελευταίες 7 ημέρες</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Τελευταίες 30 ημέρες</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Το περασμένο έτος</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Εισερχόμενο Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Εξερχόμενο Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux σε εκκρεμότητα</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux από τις πωλήσεις που η Roblox εξακολουθεί να επεξεργάζεται.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Καμία δραστηριότητα σε αυτό το εύρος.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Δραστηριότητα</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Δεν υπάρχουν συναλλαγές για αυτόν τον τύπο σε αυτόν τον λογαριασμό.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Εμφάνιση {0} συναλλαγών</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Όλες οι {0} συναλλαγές</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Εμφάνιση των πιο πρόσφατων {0} συναλλαγών. Επιλέξτε έναν τύπο για να περιορίσετε τη λίστα.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Εκκρεμής</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Εμφάνιση περισσότερων</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Αυτός ο λογαριασμός δεν έχει αποθηκευμένα στοιχεία σύνδεσης. Προσθέστε το ξανά στη Διαχείριση λογαριασμού.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Η Roblox δεν αποδέχτηκε αυτήν την αποθηκευμένη σύνδεση. Συνδεθείτε ξανά στη Διαχείριση λογαριασμού.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Η Roblox περιορίζει τα αιτήματα αυτή τη στιγμή. Δοκιμάστε ξανά σε ένα λεπτό.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση των συναλλαγών. Δοκιμάστε ξανά σε λίγο.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Υποτροφίες Premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Πωλήσεις αγαθών</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Αγορές Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Υποτροφίες Premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Πληρωμές πριμοδότησης</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Ομαδικές πληρωμές πριμ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Ομαδικές πληρωμές</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Εμπορικά κέρδη</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Πωλήσεις θυγατρικών</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Έσοδα από διαφημίσεις</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Ψώνια</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Εμπορικές δαπάνες</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Δαπάνες διαφήμισης</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Ανταλλαγή προγραμματιστών</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Έσοδα από διαφημίσεις ομάδας</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Πληρωμές αρραβώνων</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Πληρωμές ομαδικής δέσμευσης</value>
   </data>
 </root>

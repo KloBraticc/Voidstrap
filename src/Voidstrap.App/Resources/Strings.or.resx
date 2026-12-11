@@ -202,13 +202,13 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଥିମ୍ ଫାଇଲ୍ ବିଶ୍ଳେଷଣ କରିବାରେ ବିଫଳ: {0}|</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
-    <value>{0} ଅବ alid ଧ {1}: {2}ଅଛି |</value>
+    <value>{0} ଅବୈଧ {1}: {2}ଅଛି |</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
     <value>ଉପାଦାନ {0} {1} ଗୁଣ ହରାଉଛି |</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
-    <value>{0} {1} ଏକ ବ valid ଧ {2}ନୁହେଁ |</value>
+    <value>{0} {1} ଏକ ବୈଧ {2}ନୁହେଁ |</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
     <value>{0} {1} {2}ଠାରୁ ବଡ ହେବା ଜରୁରୀ |</value>
@@ -298,10 +298,10 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଥିମ୍ ଫାଇଲ୍ ZIP ଫାଇଲରେ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="CustomTheme.Add.Errors.ZipInvalidData" xml:space="preserve">
-    <value>ଅବ val ଧ କିମ୍ବା ଭ୍ରଷ୍ଟ ZIP ଫାଇଲ୍ |</value>
+    <value>ଅବୈଧ କିମ୍ବା ଭ୍ରଷ୍ଟ ZIP ଫାଇଲ୍ |</value>
   </data>
   <data name="CustomTheme.Errors.NoThemeSelected" xml:space="preserve">
-    <value>କ custom ଣସି କଷ୍ଟମ୍ ଥିମ୍ ଚୟନ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି କଷ୍ଟମ୍ ଥିମ୍ ଚୟନ ହୋଇନାହିଁ |</value>
   </data>
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>କଷ୍ଟମ୍ ବୁଟ୍ ଷ୍ଟ୍ରାପର୍ ସେଟଅପ୍ କରିବାରେ ବିଫଳ: {0}| ଫ୍ଲୁଏଣ୍ଟକୁ
@@ -334,7 +334,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>Roblox ସମ୍ପ୍ରତି ଚାଲୁଛି, କିନ୍ତୁ Voidstrapସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ବନ୍ଦ ହେବା ଜରୁରୀ | ଆପଣ ବର୍ତ୍ତମାନRoblox ବନ୍ଦ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox Windows ମିଡିଆ ଫାଉଣ୍ଡେସନ୍ ଉପାଦାନଗୁଡ଼ିକର ବ୍ୟବହାର ଆବଶ୍ୟକ କରେ | ଆପଣ ସେଗୁଡିକୁ ହରାଉଥିବା ପରି ଦେଖାଯାଉଛି, ସମ୍ଭବତ you ଆପଣ Windows ର N ସଂସ୍କରଣ ବ୍ୟବହାର କରୁଛନ୍ତି | ଦୟାକରି ସେଗୁଡ଼ିକୁ ପ୍ରଥମେ ସଂସ୍ଥାପନ କରନ୍ତୁ, ଏବଂ ତାପରେRoblox ଲଞ୍ଚ କରନ୍ତୁ |</value>
+    <value>Roblox Windows ମିଡିଆ ଫାଉଣ୍ଡେସନ୍ ଉପାଦାନଗୁଡ଼ିକର ବ୍ୟବହାର ଆବଶ୍ୟକ କରେ | ଆପଣ ସେଗୁଡିକୁ ହରାଉଥିବା ପରି ଦେଖାଯାଉଛି, ସମ୍ଭବତଃ ଆପଣ Windows ର N ସଂସ୍କରଣ ବ୍ୟବହାର କରୁଛନ୍ତି | ଦୟାକରି ସେଗୁଡ଼ିକୁ ପ୍ରଥମେ ସଂସ୍ଥାପନ କରନ୍ତୁ, ଏବଂ ତାପରେRoblox ଲଞ୍ଚ କରନ୍ତୁ |</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>ଏକକ ଯୋଡନ୍ତୁ |</value>
@@ -355,7 +355,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ସଞ୍ଚୟ କରନ୍ତୁ |</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>ଅସନ୍ତୁଷ୍ଟ ଧନୀ ଉପସ୍ଥିତି |</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ସାହାଯ୍ୟ</value>
@@ -382,7 +382,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ପ୍ରିସେଟ୍ |</value>
   </data>
   <data name="Common.Reset" xml:space="preserve">
-    <value>ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ରିସେଟ୍ କରନ୍ତୁ |</value>
     <comment>In the context of resetting something to a default value</comment>
   </data>
   <data name="Common.Value" xml:space="preserve">
@@ -449,7 +449,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ସର୍ବସାଧାରଣ ସର୍ଭରଗୁଡ଼ିକୁ ଧାରଣ କରୁଛି</value>
   </data>
   <data name="ContextMenu.ServerBrowser.NoServers" xml:space="preserve">
-    <value>କ public ଣସି ସାର୍ବଜନୀନ ସର୍ଭର ମିଳିଲା ନାହିଁ |</value>
+    <value>କୌଣସି ସାର୍ବଜନୀନ ସର୍ଭର ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="ContextMenu.ServerBrowser.NotInGame" xml:space="preserve">
     <value>ସର୍ଭର ବ୍ରାଉଜର ଖୋଲିବା ପୂର୍ବରୁ ଏକ ଖେଳରେ ଯୋଗ ଦିଅନ୍ତୁ |</value>
@@ -527,13 +527,13 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଖେଳଗୁଡିକ ଲୋଡ୍ କରୁଛି |</value>
   </data>
   <data name="ContextMenu.GameBrowser.NoContinue" xml:space="preserve">
-    <value>ଏହି ଅଧିବେଶନରେ କ recent ଣସି ସାମ୍ପ୍ରତିକ ଖେଳ ନାହିଁ |</value>
+    <value>ଏହି ଅଧିବେଶନରେ କୌଣସି ସାମ୍ପ୍ରତିକ ଖେଳ ନାହିଁ |</value>
   </data>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
-    <value>କ favorite ଣସି ପ୍ରିୟ ଖେଳ ସଞ୍ଚୟ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ପ୍ରିୟ ଖେଳ ସଞ୍ଚୟ ହୋଇନାହିଁ |</value>
   </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
-    <value>{0}ପାଇଁ କ games ଣସି ଖେଳ ମିଳିଲା ନାହିଁ |</value>
+    <value>{0} ପାଇଁ କୌଣସି ଖେଳ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>ଖେଳଗୁଡିକ ଲୋଡ୍ କରିପାରିଲା ନାହିଁ |</value>
@@ -590,7 +590,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଉତ୍ତରାଧିକାରୀ (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>ରୋବ୍ଲକ୍ସ (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>ଭିସ୍ତା (2008 - 2011)</value>
@@ -605,7 +605,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>FPSCursor</value>
   </data>
   <data name="Enums.CursorType.StoofsCursor" xml:space="preserve">
-    <value>StoofsCursor |</value>
+    <value>StoofsCursor</value>
   </data>
   <data name="Enums.CursorType.CleanCursor" xml:space="preserve">
     <value>କ୍ଲିନ୍ କର୍ସର୍ |</value>
@@ -617,13 +617,13 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଡିଫଲ୍ଟ (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>ୱିଣ୍ଡୋଜ୍ 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>ୱିଣ୍ଡୋଜ୍ 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>ୱିଣ୍ଡୋଜ୍ 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -701,7 +701,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ନୀଳ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ଶୂନ୍ୟସ୍ଥାନ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap କୁ ଏକ ନୂତନ ସଂସ୍କରଣକୁ ଉନ୍ନତ କରାଯାଇଛି |</value>
@@ -720,7 +720,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଏମାନେ ହେଉଛନ୍ତି ଯେଉଁମାନେ ବ୍ଲକ୍ସଷ୍ଟ୍ରାପ୍ /Voidstrapରେ ଉଲ୍ଲେଖନୀୟ ଅବଦାନ ଦେଇଛନ୍ତି, ଏହା କ’ଣ ତାହା କରିବାରେ ସାହାଯ୍ୟ କରେ |</value>
   </data>
   <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
-    <value>ବ Ide ଶିଷ୍ଟ୍ୟ ଧାରଣା</value>
+    <value>ବୈଶିଷ୍ଟ୍ୟ ଧାରଣା</value>
   </data>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>ବିଶେଷ ଧନ୍ୟବାଦ</value>
@@ -796,7 +796,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଆଇକନ୍</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
-    <value>ଶ Style ଳୀ</value>
+    <value>ଶୈଳୀ</value>
   </data>
   <data name="Menu.Appearance.Title" xml:space="preserve">
     <value>ଦୃଶ୍ୟ</value>
@@ -820,7 +820,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ପରବର୍ତ୍ତୀ ଲଞ୍ଚରେRoblox ସତେଜ ସଂସ୍ଥାପିତ ହେବ |</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
-    <value>Roblox ପୁନ rein ସ୍ଥାପନକୁ ବାଧ୍ୟ କରନ୍ତୁ |</value>
+    <value>Roblox ପୁନଃସଂସ୍ଥାପନକୁ ବାଧ୍ୟ କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>ନୂତନ ଯୋଡନ୍ତୁ |</value>
@@ -845,7 +845,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>JSONରପ୍ତାନି କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
-    <value>ଆପଣ ପ୍ରବେଶ କରିଥିବା JSON ବ valid ଧ ଦେଖାଯାଏ ନାହିଁ | ଦୟାକରି ଏହାକୁ ଦୁଇଥର ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |
+    <value>ଆପଣ ପ୍ରବେଶ କରିଥିବା JSON ବୈଧ ଦେଖାଯାଏ ନାହିଁ | ଦୟାକରି ଏହାକୁ ଦୁଇଥର ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |
 
 ଅଧିକ ସୂଚନା:
 {0}|</value>
@@ -875,7 +875,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
 ଅନ୍ୟ ଲୋକମାନଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ ବୃହତ "ଫ୍ଲାଗ୍ ତାଲିକା" ଆମଦାନି କରିବାକୁ ଏହାକୁ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ ଯାହା କାର୍ଯ୍ୟଦକ୍ଷତାକୁ ଉନ୍ନତ କରିବାକୁ ପ୍ରତିଜ୍ଞା କରେ | ସେମାନେ ଉପରୋକ୍ତ ବିଷୟଗୁଡିକର ଅଧୀନ ଅଟନ୍ତି, ଏବଂ ସେମାନେ ଆପଣଙ୍କ ପାଇଁ ସମସ୍ୟା ସୃଷ୍ଟି କରିବେ କାରଣ ସେମାନେ କ’ଣ ପରିବର୍ତ୍ତନ କରୁଛନ୍ତି ତାହା ବିଷୟରେ ଆପଣ ସମ୍ପୂର୍ଣ୍ଣ ଭାବରେ ଅବଗତ ହେବେ ନାହିଁ | ଯଦି ତୁମେ ତାହା କରିବାକୁ ଯାଉଛ, ଫେରିଯାଅ |</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>ନିର୍ଦ୍ଦିଷ୍ଟ Roblox ଇଞ୍ଜିନ୍ ପାରାମିଟର ଏବଂ ବ features ଶିଷ୍ଟ୍ୟଗୁଡିକ କିପରି ବିନ୍ୟାସିତ ହୋଇଛି ତାହା ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ |</value>
+    <value>ନିର୍ଦ୍ଦିଷ୍ଟ Roblox ଇଞ୍ଜିନ୍ ପାରାମିଟର ଏବଂ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ କିପରି ବିନ୍ୟାସିତ ହୋଇଛି ତାହା ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox ତୁମର ପ୍ରଦର୍ଶନ କିପରି Windowsରେ ମାପାଯାଇଥାଏ ତାହା ଉପରେ ନିର୍ଭର କରି ତୁମର ରେଣ୍ଡରିଂ ଗୁଣକୁ ହ୍ରାସ କରେ |</value>
@@ -884,7 +884,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ପ୍ରଦର୍ଶନ ସ୍କେଲିଂ ସହିତ ରେଣ୍ଡରିଂ ଗୁଣବତ୍ତା ସଂରକ୍ଷଣ କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>ଫାଷ୍ଟଫ୍ଲାଗ୍ସ |</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>ଫଣ୍ଟ୍ ଫାଇଲ୍ |</value>
@@ -893,10 +893,10 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଆଇକନ୍ ଫାଇଲ୍ |</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>Voidstrap ଏଠାରେ ସଂସ୍ଥାପିତ ହୋଇପାରିବ ନାହିଁ | ଦୟାକରି ଏକ ଭିନ୍ନ ସ୍ଥାନ ବାଛନ୍ତୁ, କିମ୍ବା ପୁନ et ସେଟ୍ ବଟନ୍ କ୍ଲିକ୍ କରି ଡିଫଲ୍ଟ ଅବସ୍ଥାନ ବ୍ୟବହାର କରିବାକୁ ବ୍ୟବହାର କରନ୍ତୁ |</value>
+    <value>Voidstrap ଏଠାରେ ସଂସ୍ଥାପିତ ହୋଇପାରିବ ନାହିଁ | ଦୟାକରି ଏକ ଭିନ୍ନ ସ୍ଥାନ ବାଛନ୍ତୁ, କିମ୍ବା ପୁନଃସେଟ୍ ବଟନ୍ କ୍ଲିକ୍ କରି ଡିଫଲ୍ଟ ଅବସ୍ଥାନ ବ୍ୟବହାର କରିବାକୁ ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
-    <value>Voidstrap ସଂସ୍ଥାପନ କରିବାକୁ ଆପଣ ବାଛିଥିବା ଫୋଲ୍ଡର ପୂର୍ବରୁ ବିଦ୍ୟମାନ ଅଛି ଏବଂ ଖାଲି ନୁହେଁ | Voidstrap କୁ ନିଜସ୍ୱ ସ୍ independent ାଧୀନ ଫୋଲ୍ଡରରେ ସଂସ୍ଥାପିତ କରିବା ପାଇଁ ଏହା ଦୃ strongly ଭାବରେ ପରାମର୍ଶ ଦିଆଯାଇଛି |
+    <value>Voidstrap ସଂସ୍ଥାପନ କରିବାକୁ ଆପଣ ବାଛିଥିବା ଫୋଲ୍ଡର ପୂର୍ବରୁ ବିଦ୍ୟମାନ ଅଛି ଏବଂ ଖାଲି ନୁହେଁ | Voidstrap କୁ ନିଜସ୍ୱ ସ୍ୱାଧୀନ ଫୋଲ୍ଡରରେ ସଂସ୍ଥାପିତ କରିବା ପାଇଁ ଏହା ଦୃ strongly ଭାବରେ ପରାମର୍ଶ ଦିଆଯାଇଛି |
 
 ନିମ୍ନଲିଖିତ ଅବସ୍ଥାନକୁ ପରିବର୍ତ୍ତନ କରିବା ପାଇଁ ପରାମର୍ଶ ଦିଆଯାଇଛି:
 {0}
@@ -945,7 +945,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ନୂତନ ଏକୀକରଣ</value>
   </data>
   <data name="Menu.Integrations.Custom.NoneSelected" xml:space="preserve">
-    <value>କ integr ଣସି ଏକୀକରଣ ମନୋନୀତ ହୋଇନାହିଁ, ଦୟାକରି ଏକ ନୂତନ ଚୟନ କରନ୍ତୁ କିମ୍ବା ଯୋଡନ୍ତୁ |</value>
+    <value>କୌଣସି ଏକୀକରଣ ମନୋନୀତ ହୋଇନାହିଁ, ଦୟାକରି ଏକ ନୂତନ ଚୟନ କରନ୍ତୁ କିମ୍ବା ଯୋଡନ୍ତୁ |</value>
   </data>
   <data name="Menu.Integrations.Custom.Title" xml:space="preserve">
     <value>କଷ୍ଟମ୍ ଏକୀକରଣ</value>
@@ -960,13 +960,13 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଡେସ୍କଟପ୍ ଆପକୁ ବାହାରକୁ ଯାଆନ୍ତୁ ନାହିଁ |</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>ଆପଣ କେଉଁ Roblox ଖେଳ ଖେଳୁଛନ୍ତି ତାହା ଚିହ୍ନଟ କରିବାକୁ Voidstrap ପାଇଁ ଅନୁମତି ଦିଏ | କେତେକ ବ features ଶିଷ୍ଟ୍ୟ ଏହା ଆବଶ୍ୟକ କରିପାରନ୍ତି |</value>
+    <value>ଆପଣ କେଉଁ Roblox ଖେଳ ଖେଳୁଛନ୍ତି ତାହା ଚିହ୍ନଟ କରିବାକୁ Voidstrap ପାଇଁ ଅନୁମତି ଦିଏ | କେତେକ ବୈଶିଷ୍ଟ୍ୟ ଏହା ଆବଶ୍ୟକ କରିପାରନ୍ତି |</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>କାର୍ଯ୍ୟକଳାପ ଟ୍ରାକିଂ ସକ୍ଷମ କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
-    <value>ଏହି ବ feature ଶିଷ୍ଟ୍ୟ ସକ୍ଷମ ହେବା ପାଇଁ କାର୍ଯ୍ୟକଳାପ ଟ୍ରାକିଂ ଏବଂ Discord ଡେସ୍କଟପ୍ ଆପ୍ ସଂସ୍ଥାପିତ ଏବଂ ଚାଲିବା ଆବଶ୍ୟକ କରେ | [ଅଧିକ ଜାଣନ୍ତୁ] ({0}) |</value>
+    <value>ଏହି ବୈଶିଷ୍ଟ୍ୟ ସକ୍ଷମ ହେବା ପାଇଁ କାର୍ଯ୍ୟକଳାପ ଟ୍ରାକିଂ ଏବଂ Discord ଡେସ୍କଟପ୍ ଆପ୍ ସଂସ୍ଥାପିତ ଏବଂ ଚାଲିବା ଆବଶ୍ୟକ କରେ | [ଅଧିକ ଜାଣନ୍ତୁ] ({0}) |</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
     <value>ଆପଣ ଖେଳୁଥିବା Roblox ଖେଳ ଆପଣଙ୍କ Discord ପ୍ରୋଫାଇଲରେ ପ୍ରଦର୍ଶିତ ହେବ | [କାମ କରୁନାହିଁ?] ({0})</value>
@@ -1003,7 +1003,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ପସନ୍ଦିତ ଇମୋଜି ପ୍ରକାର |</value>
   </data>
   <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>ତୁମର ପ୍ଲେଷ୍ଟାଇଲ୍ ପାଇଁ ଏକ କର୍ସର୍ ଶ style ଳୀ ବାଛ |</value>
+    <value>ତୁମର ପ୍ଲେଷ୍ଟାଇଲ୍ ପାଇଁ ଏକ କର୍ସର୍ ଶୈଳୀ ବାଛ |</value>
   </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>ମାଉସ୍ କର୍ସର୍ |</value>
@@ -1015,7 +1015,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ପୁରୁଣା ଅବତାର ସମ୍ପାଦକ ପୃଷ୍ଠଭୂମି ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Description" xml:space="preserve">
-    <value>2014 ପୂର୍ବରୁ ବ୍ୟବହୃତ ଚରିତ୍ର ଧ୍ୱନିଗୁଡ଼ିକୁ ପ୍ରାୟତ back ଫେରାଇ ଆଣିବାକୁ ଏକ ପ୍ରୟାସ |</value>
+    <value>2014 ପୂର୍ବରୁ ବ୍ୟବହୃତ ଚରିତ୍ର ଧ୍ୱନିଗୁଡ଼ିକୁ ପ୍ରାୟତଃ ଫେରାଇ ଆଣିବାକୁ ଏକ ପ୍ରୟାସ |</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>ପୁରୁଣା ଚରିତ୍ର ଶବ୍ଦକୁ ଅନୁକରଣ କରନ୍ତୁ |</value>
@@ -1067,7 +1067,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଅଟୋ ଅନୁବାଦ ଭାଷା |</value>
   </data>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
-    <value>ଯେକ any ଣସି ଭାଷାରେ ସମଗ୍ର Voidstrap ଇଣ୍ଟରଫେସ୍ ଅନୁବାଦ କରନ୍ତୁ | ଦେଶୀ ଅନୁବାଦ ପ୍ରଥମେ ବ୍ୟବହୃତ ହୁଏ, ଏବଂ ଅବଶିଷ୍ଟ ପାଠ ଲାଇଭ୍ ଅନୁବାଦ ହୁଏ |</value>
+    <value>ଯେକୌଣସି ଭାଷାରେ ସମଗ୍ର Voidstrap ଇଣ୍ଟରଫେସ୍ ଅନୁବାଦ କରନ୍ତୁ | ଦେଶୀ ଅନୁବାଦ ପ୍ରଥମେ ବ୍ୟବହୃତ ହୁଏ, ଏବଂ ଅବଶିଷ୍ଟ ପାଠ ଲାଇଭ୍ ଅନୁବାଦ ହୁଏ |</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + ନୂତନ UI)</value>
@@ -1079,7 +1079,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>Voidstrap କୁ Fast Flagsପରିଚାଳନା କରିବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ |</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
-    <value>ଏହାକୁ ଅକ୍ଷମ କରିବା ଦ୍ୱାରା ଏଠାରେ ବିନ୍ୟାସିତ ଯେକ anything ଣସି ଜିନିଷ Robloxରେ ପ୍ରୟୋଗ ହେବ ନାହିଁ |</value>
+    <value>ଏହାକୁ ଅକ୍ଷମ କରିବା ଦ୍ୱାରା ଏଠାରେ ବିନ୍ୟାସିତ ଯେକୌଣସି ଜିନିଷ Robloxରେ ପ୍ରୟୋଗ ହେବ ନାହିଁ |</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>ଆଣ୍ଟି-ଆଲିସିଂ ଗୁଣ (MSAA)</value>
@@ -1107,7 +1107,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>ଏହି ଉନ୍ମୋଚନ ପାଇଁ କ log ଣସି ଲଗ୍ ଫାଇଲ୍ ଲେଖାଯିବ ନାହିଁ କାରଣ Voidstrap '{0}' ରେ ଫୋଲ୍ଡରକୁ ଲେଖିବାରେ ଅସମର୍ଥ |</value>
+    <value>ଏହି ଉନ୍ମୋଚନ ପାଇଁ କୌଣସି ଲଗ୍ ଫାଇଲ୍ ଲେଖାଯିବ ନାହିଁ କାରଣ Voidstrap '{0}' ରେ ଫୋଲ୍ଡରକୁ ଲେଖିବାରେ ଅସମର୍ଥ |</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>ଡିଫଲ୍ଟ |</value>
@@ -1122,7 +1122,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>Voidstrap ସଂସ୍ଥାପକ |</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
-    <value>ସ୍ Welcome ାଗତ</value>
+    <value>ସ୍ୱାଗତ</value>
   </data>
   <data name="Installer.Install.Title" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
@@ -1140,7 +1140,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Voidstrapଡାଉନଲୋଡ୍ କରିଥିବାରୁ ଧନ୍ୟବାଦ |
 
-ଏହି ସ୍ଥାପନ ପ୍ରକ୍ରିୟା ଶୀଘ୍ର ଏବଂ ସରଳ ହେବ, ଏବଂ ଆପଣ ସ୍ଥାପନ ପରେ Voidstrapର ଯେକ settings ଣସି ସେଟିଙ୍ଗକୁ ବିନ୍ୟାସ କରିବାକୁ ସକ୍ଷମ ହେବେ |</value>
+ଏହି ସ୍ଥାପନ ପ୍ରକ୍ରିୟା ଶୀଘ୍ର ଏବଂ ସରଳ ହେବ, ଏବଂ ଆପଣ ସ୍ଥାପନ ପରେ Voidstrapର ଯେକୌଣସି ସେଟିଙ୍ଗକୁ ବିନ୍ୟାସ କରିବାକୁ ସକ୍ଷମ ହେବେ |</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1150,7 +1150,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ଏହି ପଥରେRoblox ମଧ୍ୟ ସଂସ୍ଥାପିତ ହେବ | ଯଦି ଆପଣ ଆପଣଙ୍କର ସମସ୍ତ ଖେଳକୁ ଏକ ପୃଥକ ଡ୍ରାଇଭରେ ସଂସ୍ଥାପନ କରିବାକୁ ପସନ୍ଦ କରନ୍ତି ତେବେ ଏହାକୁ ପରିବର୍ତ୍ତନ କରନ୍ତୁ | ଅନ୍ୟଥା, ଆପଣ ଏହାକୁ ଯେପରି ରଖିବା ପାଇଁ ପରାମର୍ଶ ଦିଆଯାଇଛି |</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
-    <value>ବିଦ୍ୟମାନ ତଥ୍ୟ ମିଳିଲା | ଆପଣଙ୍କର ମୋଡ୍ ଏବଂ ସେଟିଂସମୂହ ପୁନ restored ସ୍ଥାପିତ ହେବ |</value>
+    <value>ବିଦ୍ୟମାନ ତଥ୍ୟ ମିଳିଲା | ଆପଣଙ୍କର ମୋଡ୍ ଏବଂ ସେଟିଂସମୂହ ପୁନଃସ୍ଥାପିତ ହେବ |</value>
   </data>
   <data name="Common.Shortcuts" xml:space="preserve">
     <value>ସର୍ଟକଟ୍</value>
@@ -1174,7 +1174,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>Voidstrapର ସେଟିଂସମୂହକୁ ବିନ୍ୟାସ କରନ୍ତୁ |</value>
   </data>
   <data name="Installer.Completion.Settings.Description" xml:space="preserve">
-    <value>ଏହା ପ୍ରଦାନ କରିବାକୁ ଥିବା ସମସ୍ତ ବ features ଶିଷ୍ଟ୍ୟ ସହିତ ଟ୍ୱିକ୍ କରନ୍ତୁ |</value>
+    <value>ଏହା ପ୍ରଦାନ କରିବାକୁ ଥିବା ସମସ୍ତ ବୈଶିଷ୍ଟ୍ୟ ସହିତ ଟ୍ୱିକ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Installer.Completion.Launch.Title" xml:space="preserve">
     <value>Robloxସଂସ୍ଥାପନ ଏବଂ ଲଞ୍ଚ କର |</value>
@@ -1186,7 +1186,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>Voidstrapସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value> Voidstrap ଅସଂସ୍ଥାପନ କରିବା ଏହାକୁ ଆପଣଙ୍କ ସିଷ୍ଟମରୁ ଅପସାରଣ କରିବ ଏବଂ ଯଦି ଏହା ସଂସ୍ଥାପିତ ହୋଇଛି ତେବେ ଡିଫଲ୍ଟ Roblox ଲଞ୍ଚର୍ ପୁନ restore ସ୍ଥାପନ କରିବ | 
+    <value> Voidstrap ଅସଂସ୍ଥାପନ କରିବା ଏହାକୁ ଆପଣଙ୍କ ସିଷ୍ଟମରୁ ଅପସାରଣ କରିବ ଏବଂ ଯଦି ଏହା ସଂସ୍ଥାପିତ ହୋଇଛି ତେବେ ଡିଫଲ୍ଟ Roblox ଲଞ୍ଚର୍ ପୁନଃସ୍ଥାପନ କରିବ | 
  
 ଯାହାକି ଲକ୍ ହୋଇଛି କିମ୍ବା ବ୍ୟବହାର ହେଉଛି ତାହା ମୁକ୍ତ ହେବା ପରେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ସଫା ହୋଇଯିବ |</value>
   </data>
@@ -1194,7 +1194,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ମୋର ସେଟିଙ୍ଗ୍ ଏବଂ ମୋଡ୍ ରଖନ୍ତୁ |</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>ଯେଉଁଠାରେ Voidstrap ସ୍ଥାପିତ ହୋଇଛି ସେଗୁଡିକ ରଖାଯିବ, ଏବଂ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନ rein ସଂସ୍ଥାପନରେ ପୁନ restored ସ୍ଥାପିତ ହେବ |</value>
+    <value>ଯେଉଁଠାରେ Voidstrap ସ୍ଥାପିତ ହୋଇଛି ସେଗୁଡିକ ରଖାଯିବ, ଏବଂ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନଃସଂସ୍ଥାପନରେ ପୁନଃସ୍ଥାପିତ ହେବ |</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ କରନ୍ତୁ</value>
@@ -1253,7 +1253,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>ଆପଣ ଆରମ୍ଭ କରିଥିବା Voidstrap ର ସଂସ୍କରଣ ଆପଣ ବର୍ତ୍ତମାନ ସଂସ୍ଥାପିତ କରିଥିବା ସଂସ୍କରଣଠାରୁ ପୁରାତନ |
-ଇସୁ ହୋଇପାରେ ଏବଂ ଆପଣଙ୍କର ସେଟିଂସମୂହ ପରିବର୍ତ୍ତନ ହୋଇପାରେ | ପୁନ rein ସଂସ୍ଥାପନ ପାଇଁ ପରାମର୍ଶ ଦିଆଯାଇଛି |
+ଇସୁ ହୋଇପାରେ ଏବଂ ଆପଣଙ୍କର ସେଟିଂସମୂହ ପରିବର୍ତ୍ତନ ହୋଇପାରେ | ପୁନଃସଂସ୍ଥାପନ ପାଇଁ ପରାମର୍ଶ ଦିଆଯାଇଛି |
 ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଜାରି ରଖିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
@@ -1283,13 +1283,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap ପୂର୍ବରୁ ଏହି ଅବସ୍ଥାନରେ ସଂସ୍ଥାପିତ ହୋଇଛି ଏବଂ ବର୍ତ୍ତମାନ ମଧ୍ୟ ଉପସ୍ଥିତ ଅଛି, ତଥାପି ସଂସ୍ଥାପକ ପୁରୁଣା ଏକଜେକ୍ୟୁଟେବଲ୍ କୁ ନବଲିଖନ କରିପାରିବ ନାହିଁ | 
  
-ଦୟାକରି ସଂସ୍ଥାପନ ସ୍ଥାନରୁ Voidstrap.exe କୁ ହସ୍ତକୃତ ଭାବରେ ବିଲୋପ କରନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କ ସିଷ୍ଟମକୁ ପୁନ rest ଆରମ୍ଭ କରିବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ, ଏବଂ ତାପରେ ସ୍ଥାପନକୁ ପୁନ ry ଚେଷ୍ଟା କରନ୍ତୁ |</value>
+ଦୟାକରି ସଂସ୍ଥାପନ ସ୍ଥାନରୁ Voidstrap.exe କୁ ହସ୍ତକୃତ ଭାବରେ ବିଲୋପ କରନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କ ସିଷ୍ଟମକୁ ପୁନଃ ଆରମ୍ଭ କରିବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ, ଏବଂ ତାପରେ ସ୍ଥାପନକୁ ପୁନ ry ଚେଷ୍ଟା କରନ୍ତୁ |</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
     <value>ଉପଲବ୍ଧ ନାହିଁ |</value>
   </data>
   <data name="Common.NotAvailableOnPlatform" xml:space="preserve">
-    <value>ଏହି ବ feature ଶିଷ୍ଟ୍ୟ କେବଳ Windowsରେ ଉପଲବ୍ଧ |</value>
+    <value>ଏହି ବୈଶିଷ୍ଟ୍ୟ କେବଳ Windowsରେ ଉପଲବ୍ଧ |</value>
   </data>
   <data name="Menu.Mods.Misc.CompatibilitySettings.Title" xml:space="preserve">
     <value>ସୁସଙ୍ଗତ ସେଟିଂସମୂହ ପରିଚାଳନା କରନ୍ତୁ |</value>
@@ -1319,10 +1319,10 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ତୁମର ସର୍ଟକଟ୍ ପାଇଁ Voidstrapର ପରିସର Roblox ଆଇକନ୍ ବ୍ୟବହାର କରିବାକୁ ଅନୁମତି ଦିଏ | [ଦେଖନ୍ତୁ କିପରି।] ({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap Windows ରେଜିଷ୍ଟ୍ରିରେ ଲେଖିବାକୁ ଅସମର୍ଥ | ଏକ ଆଣ୍ଟିଭାଇରସ୍ ସମ୍ଭବତ inter ବାଧା ସୃଷ୍ଟି କରିଥାଏ ଏବଂ ସମସ୍ୟା ସୃଷ୍ଟି କରିଥାଏ | ଦୟାକରି ଯାଞ୍ଚ କରନ୍ତୁ ଯେ କିଛି ନାହିଁ ଯାହାVoidstrap ର କାର୍ଯ୍ୟକୁ ପ୍ରତିବନ୍ଧିତ କରିବ |</value>
+    <value>Voidstrap Windows ରେଜିଷ୍ଟ୍ରିରେ ଲେଖିବାକୁ ଅସମର୍ଥ | ଏକ ଆଣ୍ଟିଭାଇରସ୍ ସମ୍ଭବତଃ ବାଧା ସୃଷ୍ଟି କରିଥାଏ ଏବଂ ସମସ୍ୟା ସୃଷ୍ଟି କରିଥାଏ | ଦୟାକରି ଯାଞ୍ଚ କରନ୍ତୁ ଯେ କିଛି ନାହିଁ ଯାହାVoidstrap ର କାର୍ଯ୍ୟକୁ ପ୍ରତିବନ୍ଧିତ କରିବ |</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
-    <value>ସବୁକିଛି ଡିଫଲ୍ଟରେ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସବୁକିଛି ଡିଫଲ୍ଟରେ ରିସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Dialog.Exception.Report" xml:space="preserve">
     <value>ବ୍ୟତିକ୍ରମ ରିପୋର୍ଟ କରନ୍ତୁ |</value>
@@ -1339,7 +1339,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
 ଆପଣ ପରୀକ୍ଷା ମୋଡ୍ ସକ୍ଷମ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>ଏଠାରେ ତାଲିକାଭୁକ୍ତ ସମସ୍ତେ Voidstrapଅନୁବାଦ କରିବାରେ ସାହାଯ୍ୟ କରିବାକୁ ଉଦାର ଭାବରେ ସେମାନଙ୍କର ସମୟ ଏବଂ ପ୍ରୟାସକୁ ସ୍ ered େଚ୍ଛାସେବୀ କଲେ | ଏଠାରେ ସମସ୍ତଙ୍କୁ ଅଶେଷ ଧନ୍ୟବାଦ!</value>
+    <value>ଏଠାରେ ତାଲିକାଭୁକ୍ତ ସମସ୍ତେ Voidstrapଅନୁବାଦ କରିବାରେ ସାହାଯ୍ୟ କରିବାକୁ ଉଦାର ଭାବରେ ସେମାନଙ୍କର ସମୟ ଏବଂ ପ୍ରୟାସକୁ ସ୍ୱେଚ୍ଛାସେବୀ କଲେ | ଏଠାରେ ସମସ୍ତଙ୍କୁ ଅଶେଷ ଧନ୍ୟବାଦ!</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
@@ -1353,7 +1353,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ଭାଲକାନ୍</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ଲୋଡ୍ କର |</value>
@@ -1394,7 +1394,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଡାଉନଲୋଡ୍ କରୁଛି |</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
-    <value>ଏହି ଚ୍ୟାନେଲଟି ପୁରୁଣା, ଏବଂ ସମ୍ଭବତ longer ଆଉ ଅଦ୍ୟତନ ହେବ ନାହିଁ | ଦୟାକରି ଅନ୍ୟ ଏକ ଚ୍ୟାନେଲ ବ୍ୟବହାର କରନ୍ତୁ |</value>
+    <value>ଏହି ଚ୍ୟାନେଲଟି ପୁରୁଣା, ଏବଂ ସମ୍ଭବତଃ ଆଉ ଅଦ୍ୟତନ ହେବ ନାହିଁ | ଦୟାକରି ଅନ୍ୟ ଏକ ଚ୍ୟାନେଲ ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>ନିୟୋଜନ</value>
@@ -1403,7 +1403,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଷ୍ଟୁଡିଓ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ରୋବ୍ଲକ୍ସ ଷ୍ଟୁଡିଓ |</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ପ୍ଲେୟାର୍ ଲଗ୍ |</value>
@@ -1464,7 +1464,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ସର୍ବଶେଷ ଅଦ୍ୟତନ ଏବଂ ଘୋଷଣା |</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ସାବ୍ୟସ୍ତ |</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ଚାଲିବା ସମୟକୁ ବିନ୍ୟାସ କରନ୍ତୁ Voidstrap ସହିତ Roblox ଲଞ୍ଚ କରେ | Sober ପ୍ଲେୟାର ଚଲାଇଥାଏ, Vinegar ଷ୍ଟୁଡିଓ ଚଲାଇଥାଏ | Voidstrap କେବଳ ବିକଳ୍ପଗୁଡ଼ିକୁ ପରିବର୍ତ୍ତନ କରେ ଯାହାକୁ ଆପଣ ସ୍ପଷ୍ଟ ଭାବରେ ନବଲିଖନ କରନ୍ତି |</value>
@@ -1551,7 +1551,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>କନସୋଲ୍ ଅଭିଜ୍ଞତା |</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>କନସୋଲ୍ ଶ style ଳୀ Roblox ଅଭିଜ୍ଞତା ବ୍ୟବହାର କରେ |</value>
+    <value>କନସୋଲ୍ ଶୈଳୀ Roblox ଅଭିଜ୍ଞତା ବ୍ୟବହାର କରେ |</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>ଗୁପ୍ତ ସେବା ସଂରକ୍ଷଣ</value>
@@ -1593,7 +1593,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଫଣ୍ଟ ସଫା କରନ୍ତୁ |</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>Voidstrap ପୁନ rest ଆରମ୍ଭ ହେବା ପରେ ତୀକ୍ଷ୍ଣ ପାଠ୍ୟ ଉପସ୍ଥାପନା ବ୍ୟବହାର କରେ |</value>
+    <value>Voidstrap ପୁନଃ ଆରମ୍ଭ ହେବା ପରେ ତୀକ୍ଷ୍ଣ ପାଠ୍ୟ ଉପସ୍ଥାପନା ବ୍ୟବହାର କରେ |</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି |</value>
@@ -1605,7 +1605,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଗ୍ରେଡିଏଣ୍ଟ୍ ସ୍ୱଚ୍ଛତା |</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
-    <value>ଗା ark ଼ ଓଭରଲେଜ୍ |</value>
+    <value>ଗାଢ଼ ଓଭରଲେଜ୍ |</value>
   </data>
   <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
     <value>ସବୁ ସ୍ଥାନରେ ପ୍ରଦର୍ଶନ କରନ୍ତୁ |</value>
@@ -1634,13 +1634,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="Vng.Warning" xml:space="preserve">
     <value>ବନ୍ଦ:
 
-ଜାରି ରଖିବା ପୂର୍ବରୁ ପ RE ନ୍ତୁ ପ୍ରଥମ ଥର ପାଇଁ Roblox VNG ରେ ଲଗ୍ କରିବା ଆପଣଙ୍କ ଖାତାକୁ VNG କୁ ସ୍ଥାନାନ୍ତରିତ କରେ | Roblox କହିଛି ଯେ ଆପଣ ଆଉ ସେହି ଖାତାକୁ ବିଶ୍ global ର Roblox ଆପରେ ବ୍ୟବହାର କରିବାକୁ ସମର୍ଥ ହେବେ ନାହିଁ |
+ଜାରି ରଖିବା ପୂର୍ବରୁ ପ୍ରସ୍ତୁତ ରୁହନ୍ତୁ ପ୍ରଥମ ଥର ପାଇଁ Roblox VNG ରେ ଲଗ୍ କରିବା ଆପଣଙ୍କ ଖାତାକୁ VNG କୁ ସ୍ଥାନାନ୍ତରିତ କରେ | Roblox କହିଛି ଯେ ଆପଣ ଆଉ ସେହି ଖାତାକୁ ବିଶ୍ global ର Roblox ଆପରେ ବ୍ୟବହାର କରିବାକୁ ସମର୍ଥ ହେବେ ନାହିଁ |
 
-ଏହି ଖାତା ସ୍ଥାନାନ୍ତରଣକୁ ସ୍ଥାୟୀ ଭାବରେ ବ୍ୟବହାର କରନ୍ତୁ | Voidstrap ଏହାକୁ ଓଲଟା କରିପାରିବ ନାହିଁ | VNG ସଂସ୍ଥାପନ କିମ୍ବା ଏହି ବିକଳ୍ପକୁ ଅକ୍ଷମ କରିବା ବିଶ୍ global ର ଖାତା ପ୍ରବେଶକୁ ପୁନ restore ସ୍ଥାପନ କରେ ନାହିଁ | VNG ଖାତା ଏବଂ ଆଞ୍ଚଳିକ ପ୍ରତିବନ୍ଧକ ପ୍ରୟୋଗ ହେବ |
+ଏହି ଖାତା ସ୍ଥାନାନ୍ତରଣକୁ ସ୍ଥାୟୀ ଭାବରେ ବ୍ୟବହାର କରନ୍ତୁ | Voidstrap ଏହାକୁ ଓଲଟା କରିପାରିବ ନାହିଁ | VNG ସଂସ୍ଥାପନ କିମ୍ବା ଏହି ବିକଳ୍ପକୁ ଅକ୍ଷମ କରିବା ବିଶ୍ global ର ଖାତା ପ୍ରବେଶକୁ ପୁନଃସ୍ଥାପନ କରେ ନାହିଁ | VNG ଖାତା ଏବଂ ଆଞ୍ଚଳିକ ପ୍ରତିବନ୍ଧକ ପ୍ରୟୋଗ ହେବ |
 
 କେବଳ ଫାଇଲଗୁଡ଼ିକୁ ଡାଉନଲୋଡ୍ କରିବା ଆପଣଙ୍କ ଖାତାକୁ ସ୍ଥାନାନ୍ତର କରେ ନାହିଁ | ଏକ ବିଦ୍ୟମାନ ଆକାଉଣ୍ଟ୍ ସହିତ ସାଇନ୍ ଇନ୍ କିମ୍ବା ଲଞ୍ଚ କରିବା ସେହି ଆକାଉଣ୍ଟକୁ ସ୍ଥାନାନ୍ତରଣକୁ ପ୍ରକାଶ କରିପାରିବ |
 
-କେବଳ ଜାରି ରଖନ୍ତୁ ଯଦି ଆପଣ VNG ସହିତ ବ୍ୟବହାର କରୁଥିବା କ account ଣସି ଆକାଉଣ୍ଟ ପାଇଁ ଗ୍ଲୋବାଲ୍ ଆପ୍ ପ୍ରବେଶ ହରାଇବାକୁ ଗ୍ରହଣ କରନ୍ତି | ହଁ ବଟନ୍ ଦଶ ସେକେଣ୍ଡ ପରେ ଅନଲକ୍ କରେ |</value>
+କେବଳ ଜାରି ରଖନ୍ତୁ ଯଦି ଆପଣ VNG ସହିତ ବ୍ୟବହାର କରୁଥିବା କୌଣସି ଆକାଉଣ୍ଟ ପାଇଁ ଗ୍ଲୋବାଲ୍ ଆପ୍ ପ୍ରବେଶ ହରାଇବାକୁ ଗ୍ରହଣ କରନ୍ତି | ହଁ ବଟନ୍ ଦଶ ସେକେଣ୍ଡ ପରେ ଅନଲକ୍ କରେ |</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>ଆପଣ ନିଶ୍ଚିତ କି?</value>
@@ -1651,10 +1651,10 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
 ଏହି ପ୍ରତିବନ୍ଧକଗୁଡିକ ଗ୍ରହଣ କରିବାକୁ ଏବଂ ଜାରି ରଖିବାକୁ ନିମ୍ନରେ ଦେଖାଯାଇଥିବା ସଠିକ ବାକ୍ୟାଂଶ ଟାଇପ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>ରୋବ୍ଲକ୍ସ VNG |</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>ଭିଏତନାମ ପ୍ଲେୟାର କ୍ଲାଏଣ୍ଟ | ସାଇନ୍ ଇନ୍ ଆପଣଙ୍କ ଆକାଉଣ୍ଟକୁ ସ୍ଥାନାନ୍ତରିତ କରେ ଏବଂ ଗ୍ଲୋବାଲ୍ ଆପ୍ ପ୍ରବେଶକୁ ଅପସାରଣ କରେ |</value>
@@ -1663,13 +1663,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ପ୍ଲେୟାର ଲଞ୍ଚ ପାଇଁ VNG ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Vng.UninstallWarning" xml:space="preserve">
-    <value>VNG ଅପସାରଣ କରିବା ଏକ ଆକାଉଣ୍ଟ୍ ସ୍ଥାନାନ୍ତରଣକୁ ଓଲଟା କରେ ନାହିଁ କିମ୍ବା ଗ୍ଲୋବାଲ୍ ଆପ୍ ପ୍ରବେଶ ପୁନ restore ସ୍ଥାପନ କରେ ନାହିଁ |</value>
+    <value>VNG ଅପସାରଣ କରିବା ଏକ ଆକାଉଣ୍ଟ୍ ସ୍ଥାନାନ୍ତରଣକୁ ଓଲଟା କରେ ନାହିଁ କିମ୍ବା ଗ୍ଲୋବାଲ୍ ଆପ୍ ପ୍ରବେଶ ପୁନଃସ୍ଥାପନ କରେ ନାହିଁ |</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
     <value>MTU</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
-    <value>Robloxଅନ୍ତର୍ଭୁକ୍ତ କରି ସମସ୍ତ ଆପ୍ ପାଇଁ ପ୍ୟାକେଟ୍ ଆକାର ସୀମିତ କରେ | ଆଡମିନି ଆକ୍ସେସ୍ ଆବଶ୍ୟକ କରେ ଏବଂ ପୁନ rest ଆରମ୍ଭ ପରେ ସ୍ଥିର ହୁଏ | ପିଙ୍ଗରେ ଉନ୍ନତି ହୋଇପାରେ ନାହିଁ |</value>
+    <value>Robloxଅନ୍ତର୍ଭୁକ୍ତ କରି ସମସ୍ତ ଆପ୍ ପାଇଁ ପ୍ୟାକେଟ୍ ଆକାର ସୀମିତ କରେ | ଆଡମିନି ଆକ୍ସେସ୍ ଆବଶ୍ୟକ କରେ ଏବଂ ପୁନଃ ଆରମ୍ଭ ପରେ ସ୍ଥିର ହୁଏ | ପିଙ୍ଗରେ ଉନ୍ନତି ହୋଇପାରେ ନାହିଁ |</value>
   </data>
   <data name="Mtu.Adapter" xml:space="preserve">
     <value>ଏକ ନେଟୱର୍କ ଆଡାପ୍ଟର ଏବଂ IP ସଂସ୍କରଣ ଚୟନ କରନ୍ତୁ |</value>
@@ -1681,7 +1681,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ସାମ୍ପ୍ରତିକ: {0} ବାଇଟ୍ | ସର୍ବନିମ୍ନ: {1} ବାଇଟ୍ |</value>
   </data>
   <data name="Mtu.NoAdapters" xml:space="preserve">
-    <value>କ supported ଣସି ସମର୍ଥିତ ନେଟୱର୍କ ଆଡାପ୍ଟର ମିଳିଲା ନାହିଁ | ପୁନର୍ବାର ଚେଷ୍ଟା କରିବାକୁ ସତେଜ କରନ୍ତୁ |</value>
+    <value>କୌଣସି ସମର୍ଥିତ ନେଟୱର୍କ ଆଡାପ୍ଟର ମିଳିଲା ନାହିଁ | ପୁନର୍ବାର ଚେଷ୍ଟା କରିବାକୁ ସତେଜ କରନ୍ତୁ |</value>
   </data>
   <data name="Mtu.Invalid" xml:space="preserve">
     <value>{0} ରୁ {1}ପର୍ଯ୍ୟନ୍ତ ଏକ ସମ୍ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ପ୍ରବେଶ କରନ୍ତୁ | Windows ମଧ୍ୟ ଆଡାପ୍ଟରର ସମର୍ଥିତ ପ୍ୟାକେଟ୍ ଆକାର ଯାଞ୍ଚ କରେ |</value>
@@ -1693,7 +1693,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ପୁନରୁଦ୍ଧାର କରନ୍ତୁ |</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Windows ନେଟୱର୍କ ଆଡାପ୍ଟର ପ Reading ଼ିବା ...</value>
+    <value>Windows ନେଟୱର୍କ ଆଡାପ୍ଟର ପଢ଼ିବା ...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>ପ୍ରଶାସକଙ୍କ ଅନୁମୋଦନକୁ ଅପେକ୍ଷା ଏବଂ MTUପ୍ରୟୋଗ ...</value>
@@ -1708,7 +1708,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>MTU {0} ବାଇଟ୍ କୁ ସେଟ୍ ହୋଇଛି ଏବଂ ଯାଞ୍ଚ କରାଯାଇଛି | ମନୋନୀତ ଆଡାପ୍ଟରର ସମସ୍ତ ଆପ୍ ପାଇଁ ପ୍ରଯୁଜ୍ୟ |</value>
   </data>
   <data name="Mtu.Restored" xml:space="preserve">
-    <value>ପୂର୍ବ MTU {0} ବାଇଟ୍ କୁ ପୁନ restored ସ୍ଥାପିତ ହୋଇଛି ଏବଂ ଯାଞ୍ଚ କରାଯାଇଛି |</value>
+    <value>ପୂର୍ବ MTU {0} ବାଇଟ୍ କୁ ପୁନଃସ୍ଥାପିତ ହୋଇଛି ଏବଂ ଯାଞ୍ଚ କରାଯାଇଛି |</value>
   </data>
   <data name="Mtu.VerificationFailed" xml:space="preserve">
     <value>Windows ଅନୁରୋଧ କରାଯାଇଥିବା MTUରିପୋର୍ଟ କରିନାହିଁ | ସାମ୍ପ୍ରତିକ ମୂଲ୍ୟ ଯାଞ୍ଚ କରିବାକୁ ସତେଜ କରନ୍ତୁ |</value>
@@ -1747,7 +1747,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ନାମ ଏବଂ ଆଇକନ୍ |</value>
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
-    <value>କ s ଣସି ସ୍ଲାସ୍ କିମ୍ବା ସଂରକ୍ଷିତ ଫାଇଲ୍ ନାମ ବିନା ଏକ ବ valid ଧ ସର୍ଟକଟ୍ ନାମ ବ୍ୟବହାର କରନ୍ତୁ |</value>
+    <value>କୌଣସି ସ୍ଲାସ୍ କିମ୍ବା ସଂରକ୍ଷିତ ଫାଇଲ୍ ନାମ ବିନା ଏକ ବୈଧ ସର୍ଟକଟ୍ ନାମ ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>ଏକ ସର୍ଟକଟ୍ ଆଇକନ୍ ବାଛନ୍ତୁ |</value>
@@ -1756,7 +1756,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଆଇକନ୍ ଏବଂ ପ୍ରତିଛବି ଫାଇଲଗୁଡିକ|*.ico;*.png;*.jpg;*.jpeg;*.bmp;*.webp</value>
   </data>
   <data name="Menu.Shortcuts.InvalidIcon" xml:space="preserve">
-    <value>8 MB ରୁ ଛୋଟ ଏକ ବ valid ଧ ଆଇକନ୍ କିମ୍ବା ପ୍ରତିଛବି ବାଛନ୍ତୁ |</value>
+    <value>8 MB ରୁ ଛୋଟ ଏକ ବୈଧ ଆଇକନ୍ କିମ୍ବା ପ୍ରତିଛବି ବାଛନ୍ତୁ |</value>
   </data>
   <data name="Menu.LaunchDropdownOnRight" xml:space="preserve">
     <value>ଡାହାଣରେ ସଂସ୍କରଣ ଡ୍ରପଡାଉନ୍ ରଖନ୍ତୁ |</value>
@@ -1774,13 +1774,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ରଚନା ପ୍ରାରମ୍ଭିକୃତ |</value>
   </data>
   <data name="OverlayDiagnostics.Configuration" xml:space="preserve">
-    <value>ବିନ୍ୟାସିତ ବ features ଶିଷ୍ଟ୍ୟଗୁଡିକ, ଏହି ସୁଇଚ୍ ଗୁଡିକ ରେଣ୍ଡରିଂ ପ୍ରମାଣ କରେ ନାହିଁ |</value>
+    <value>ବିନ୍ୟାସିତ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ, ଏହି ସୁଇଚ୍ ଗୁଡିକ ରେଣ୍ଡରିଂ ପ୍ରମାଣ କରେ ନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.Crosshair" xml:space="preserve">
     <value>କ୍ରସ୍ ଚେୟାର |</value>
   </data>
   <data name="OverlayDiagnostics.Disabled" xml:space="preserve">
-    <value>ସମସ୍ତ ଯାଞ୍ଚ ହୋଇଥିବା ଓଭରଲେ ବ features ଶିଷ୍ଟ୍ୟଗୁଡିକ ସେଟିଂସମୂହରେ ଅକ୍ଷମ ହୋଇଛି |</value>
+    <value>ସମସ୍ତ ଯାଞ୍ଚ ହୋଇଥିବା ଓଭରଲେ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ ସେଟିଂସମୂହରେ ଅକ୍ଷମ ହୋଇଛି |</value>
   </data>
   <data name="OverlayDiagnostics.DispatcherRequired" xml:space="preserve">
     <value>ୱିଣ୍ଡୋ ଡିସପେଚରରେ ଓଭରଲେ ଡାଇଗ୍ନୋଷ୍ଟିକ୍ ଚାଲିବା ଜରୁରୀ |</value>
@@ -1798,7 +1798,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>Roblox କିମ୍ବା ଏହାର ଓଭରଲେଜ୍ ଫୋକସ୍ ଅଛି |</value>
   </data>
   <data name="OverlayDiagnostics.FullscreenUnknown" xml:space="preserve">
-    <value>ଏକ୍ସକ୍ଲୁସିଭ୍ ଫୁଲ୍ ସ୍କ୍ରିନ୍ ଯାଞ୍ଚ କରାଯାଇ ନାହିଁ | ୱିଣ୍ଡୋ ଆକାର ଏବଂ ସୀମା ଶ style ଳୀ ଉପସ୍ଥାପନା ମୋଡ୍ ପ୍ରତିଷ୍ଠା କରିପାରିବ ନାହିଁ |</value>
+    <value>ଏକ୍ସକ୍ଲୁସିଭ୍ ଫୁଲ୍ ସ୍କ୍ରିନ୍ ଯାଞ୍ଚ କରାଯାଇ ନାହିଁ | ୱିଣ୍ଡୋ ଆକାର ଏବଂ ସୀମା ଶୈଳୀ ଉପସ୍ଥାପନା ମୋଡ୍ ପ୍ରତିଷ୍ଠା କରିପାରିବ ନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.GameEffects" xml:space="preserve">
     <value>ଖେଳ ପ୍ରଭାବ</value>
@@ -1831,16 +1831,16 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଦେଶୀ ୱିଣ୍ଡୋ କମ୍ ହୋଇଛି |</value>
   </data>
   <data name="OverlayDiagnostics.MissingCrosshair" xml:space="preserve">
-    <value>କ୍ରୋଶେୟାର ବିନ୍ୟାସିତ ହୋଇଛି, କିନ୍ତୁ ଏହି ପ୍ରକ୍ରିୟାରେ କ cross ଣସି କ୍ରୋଶେୟାର ୱିଣ୍ଡୋ କିମ୍ବା ସକ୍ରିୟ କମ୍ପୋଜିଟର କ୍ରୋଶେୟାର ମିଳିଲା ନାହିଁ |</value>
+    <value>କ୍ରୋଶେୟାର ବିନ୍ୟାସିତ ହୋଇଛି, କିନ୍ତୁ ଏହି ପ୍ରକ୍ରିୟାରେ କୌଣସି କ୍ରୋଶେୟାର ୱିଣ୍ଡୋ କିମ୍ବା ସକ୍ରିୟ କମ୍ପୋଜିଟର କ୍ରୋଶେୟାର ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>ପରିସଂଖ୍ୟାନ ବିନ୍ୟାସିତ ହୋଇଛି, କିନ୍ତୁ ଏହି ପ୍ରକ୍ରିୟାରେ କ st ଣସି ପରିସଂଖ୍ୟାନ ୱିଣ୍ଡୋ ମିଳିଲା ନାହିଁ | ଏହା ଏକ ସୃଷ୍ଟି ବିଫଳତା ପ୍ରତିଷ୍ଠା କରେ ନାହିଁ କିମ୍ବା ଅନ୍ୟ ଏକ Voidstrap ପ୍ରକ୍ରିୟାକୁ ଏଡ଼ାଇ ଦିଏ ନାହିଁ |</value>
+    <value>ପରିସଂଖ୍ୟାନ ବିନ୍ୟାସିତ ହୋଇଛି, କିନ୍ତୁ ଏହି ପ୍ରକ୍ରିୟାରେ କୌଣସି ପରିସଂଖ୍ୟାନ ୱିଣ୍ଡୋ ମିଳିଲା ନାହିଁ | ଏହା ଏକ ସୃଷ୍ଟି ବିଫଳତା ପ୍ରତିଷ୍ଠା କରେ ନାହିଁ କିମ୍ବା ଅନ୍ୟ ଏକ Voidstrap ପ୍ରକ୍ରିୟାକୁ ଏଡ଼ାଇ ଦିଏ ନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>ସୀମାହୀନ କ୍ଲାଏଣ୍ଟ ଏହାର ମନିଟରକୁ ଆବୃତ କରେ |</value>
   </data>
   <data name="OverlayDiagnostics.NativeLive" xml:space="preserve">
-    <value>ଦେଶୀ ହ୍ୟାଣ୍ଡଲ୍ ବ valid ଧ |</value>
+    <value>ଦେଶୀ ହ୍ୟାଣ୍ଡଲ୍ ବୈଧ |</value>
   </data>
   <data name="OverlayDiagnostics.NativeTopmost" xml:space="preserve">
     <value>ଦେଶୀ ସର୍ବୋଚ୍ଚ ପତାକା |</value>
@@ -1852,16 +1852,16 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ନା</value>
   </data>
   <data name="OverlayDiagnostics.NoUsableWindow" xml:space="preserve">
-    <value>କ us ଣସି ବ୍ୟବହାର ଯୋଗ୍ୟ Roblox କ୍ଲାଏଣ୍ଟ ଆୟତ ମାପ କରାଯାଇନଥିଲା | Roblox ବନ୍ଦ, ସର୍ବନିମ୍ନ, ଲୁକ୍କାୟିତ, ଆରମ୍ଭ, କିମ୍ବା ଅସମ୍ଭବ ହୋଇପାରେ |</value>
+    <value>କୌଣସି ବ୍ୟବହାର ଯୋଗ୍ୟ Roblox କ୍ଲାଏଣ୍ଟ ଆୟତ ମାପ କରାଯାଇନଥିଲା | Roblox ବନ୍ଦ, ସର୍ବନିମ୍ନ, ଲୁକ୍କାୟିତ, ଆରମ୍ଭ, କିମ୍ବା ଅସମ୍ଭବ ହୋଇପାରେ |</value>
   </data>
   <data name="OverlayDiagnostics.NoWindows" xml:space="preserve">
-    <value>ଏହି ପ୍ରକ୍ରିୟାରେ କ over ଣସି ଓଭରଲେଟ୍ ୱିଣ୍ଡୋ ମିଳିଲା ନାହିଁ |</value>
+    <value>ଏହି ପ୍ରକ୍ରିୟାରେ କୌଣସି ଓଭରଲେଟ୍ ୱିଣ୍ଡୋ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.Opacity" xml:space="preserve">
     <value>WPF ସ୍ୱଚ୍ଛତା |</value>
   </data>
   <data name="OverlayDiagnostics.PixelsUnknown" xml:space="preserve">
-    <value>ଦୃଶ୍ୟମାନତା, ସ୍ୱଚ୍ଛତା ଏବଂ ସର୍ବୋଚ୍ଚ ପତାକା ପ୍ରମାଣ କରେ ନାହିଁ ଯେ ଉପଭୋକ୍ତାଙ୍କୁ ପିକ୍ସେଲ ଉପସ୍ଥାପିତ, ଅବରୋଧିତ କିମ୍ବା ଦୃଶ୍ୟମାନ ହେଉଛି | GPU ଫ୍ରେମ୍ ବିତରଣ ଏବଂ ଅବସାଦ ଏହି ରିପୋର୍ଟ ଦ୍ୱାରା ଯା ified ୍ଚ ହୋଇନାହିଁ |</value>
+    <value>ଦୃଶ୍ୟମାନତା, ସ୍ୱଚ୍ଛତା ଏବଂ ସର୍ବୋଚ୍ଚ ପତାକା ପ୍ରମାଣ କରେ ନାହିଁ ଯେ ଉପଭୋକ୍ତାଙ୍କୁ ପିକ୍ସେଲ ଉପସ୍ଥାପିତ, ଅବରୋଧିତ କିମ୍ବା ଦୃଶ୍ୟମାନ ହେଉଛି | GPU ଫ୍ରେମ୍ ବିତରଣ ଏବଂ ଅବସାଦ ଏହି ରିପୋର୍ଟ ଦ୍ୱାରା ଯାଞ୍ଚ ହୋଇନାହିଁ |</value>
   </data>
   <data name="OverlayDiagnostics.Place" xml:space="preserve">
     <value>କାର୍ଯ୍ୟକଳାପ ୱାଚର ସ୍ଥାନ ID |</value>
@@ -1921,7 +1921,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>X11 କମ୍ପୋଜିଟର୍ ଚିହ୍ନଟ ହେଲା |</value>
   </data>
   <data name="OverlayDiagnostics.X11Unavailable" xml:space="preserve">
-    <value>କ X ଣସି X11 ସଂଯୋଗ ଉପଲବ୍ଧ ନାହିଁ | ଦେଶୀ ୱିଣ୍ଡୋ ଯାଞ୍ଚ ଉପଲବ୍ଧ ନାହିଁ; Wayland ପ୍ରତିବନ୍ଧକ କିମ୍ବା ସ୍ୟାଣ୍ଡବକ୍ସ ଅନୁମତି ଜଡିତ ହୋଇପାରେ |</value>
+    <value>କୌଣସି X11 ସଂଯୋଗ ଉପଲବ୍ଧ ନାହିଁ | ଦେଶୀ ୱିଣ୍ଡୋ ଯାଞ୍ଚ ଉପଲବ୍ଧ ନାହିଁ; Wayland ପ୍ରତିବନ୍ଧକ କିମ୍ବା ସ୍ୟାଣ୍ଡବକ୍ସ ଅନୁମତି ଜଡିତ ହୋଇପାରେ |</value>
   </data>
   <data name="OverlayDiagnostics.Yes" xml:space="preserve">
     <value>ହଁ</value>
@@ -1942,17 +1942,17 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="FlagSearch.ValueError" xml:space="preserve"><value>ମୂଲ୍ୟ ତ୍ରୁଟି</value></data>
   <data name="FlagSearch.NotFound" xml:space="preserve"><value>ମିଳିଲା ନାହିଁ</value></data>
   <data name="FlagSearch.FoundNote" xml:space="preserve"><value>ଲୋଡ୍ ଉତ୍ସଗୁଡ଼ିକରେ ମିଳିଲା | ସ୍ଥାନୀୟ ଓଭରଡାଇଡ୍ ସମର୍ଥନ ଯାଞ୍ଚ କରାଯାଇ ନାହିଁ |</value></data>
-  <data name="FlagSearch.NotFoundNote" xml:space="preserve"><value>ଲୋଡ୍ ଉତ୍ସରୁ ଅନୁପସ୍ଥିତ, ଏହା ପତାକା ଅବ alid ଧ ବୋଲି ପ୍ରମାଣ କରେ ନାହିଁ |</value></data>
+  <data name="FlagSearch.NotFoundNote" xml:space="preserve"><value>ଲୋଡ୍ ଉତ୍ସରୁ ଅନୁପସ୍ଥିତ, ଏହା ପତାକା ଅବୈଧ ବୋଲି ପ୍ରମାଣ କରେ ନାହିଁ |</value></data>
   <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>ଯାଞ୍ଚ ହୋଇଥିବା {0:N0} ପତାକା, {1:N0} ଇନପୁଟ୍ ଏକ ଉତ୍ସ ଏବଂ ଆଶା କରାଯାଉଥିବା ମୂଲ୍ୟ ପ୍ରକାର ସହିତ ମେଳ ହେଲା |</value></data>
   <data name="FlagSearch.NameError" xml:space="preserve"><value>ଖାଲି ସ୍ଥାନ ବିନା ଏକ ସ୍ୱୀକୃତିପ୍ରାପ୍ତ Fast Flag ନାମ ବ୍ୟବହାର କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.TooMany" xml:space="preserve"><value>ଇନପୁଟ୍ ବହୁତ ପତାକା ଧାରଣ କରେ |</value></data>
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>ପତାକା ମୂଲ୍ୟ ନିଶ୍ଚିତ ଭାବରେ ଷ୍ଟ୍ରିଙ୍ଗ, ସଂଖ୍ୟା କିମ୍ବା ବୁଲିଅନ୍ ହେବା ଆବଶ୍ୟକ |</value></data>
   <data name="FlagSearch.LineError" xml:space="preserve"><value>ପ୍ରତ୍ୟେକ ପାଠ୍ୟ ରେଖା ନାମ = ମୂଲ୍ୟ ବ୍ୟବହାର କରିବା ଜରୁରୀ |</value></data>
-  <data name="FlagSearch.EmptyInput" xml:space="preserve"><value>କ flag ଣସି ପତାକା ଏଣ୍ଟ୍ରି ମିଳିଲା ନାହିଁ |</value></data>
+  <data name="FlagSearch.EmptyInput" xml:space="preserve"><value>କୌଣସି ପତାକା ଏଣ୍ଟ୍ରି ମିଳିଲା ନାହିଁ |</value></data>
   <data name="FlagSearch.Label1" xml:space="preserve"><value>Fast Flagsଖୋଜ |</value></data>
   <data name="FlagSearch.Label2" xml:space="preserve"><value>Fast Flagsଖୋଜ |</value></data>
-  <data name="FlagSearch.Label3" xml:space="preserve"><value>Fast Flag ସନ୍ଧାନ ଏବଂ ବ id ଧତା |</value></data>
-  <data name="FlagSearch.Label4" xml:space="preserve"><value>ଏକାଧିକ ଉତ୍ସରୁ Fast Flags ସନ୍ଧାନ, ବ valid ଧତା ଏବଂ ଆବିଷ୍କାର କର |</value></data>
+  <data name="FlagSearch.Label3" xml:space="preserve"><value>Fast Flag ସନ୍ଧାନ ଏବଂ ବୈଧତା |</value></data>
+  <data name="FlagSearch.Label4" xml:space="preserve"><value>ଏକାଧିକ ଉତ୍ସରୁ Fast Flags ସନ୍ଧାନ, ବୈଧତା ଏବଂ ଆବିଷ୍କାର କର |</value></data>
   <data name="FlagSearch.Label5" xml:space="preserve"><value>ଉତ୍ସଗୁଡିକ ସତେଜ କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Label6" xml:space="preserve"><value>ପ୍ରସ୍ତୁତ |</value></data>
   <data name="FlagSearch.Label7" xml:space="preserve"><value>ଲାଇଭ୍ ସନ୍ଧାନ |</value></data>
@@ -1966,20 +1966,20 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="FlagSearch.Label15" xml:space="preserve"><value>ପତାକା ନାମ</value></data>
   <data name="FlagSearch.Label16" xml:space="preserve"><value>ମୂଲ୍ୟ</value></data>
   <data name="FlagSearch.Label17" xml:space="preserve"><value>ଉତ୍ସ</value></data>
-  <data name="FlagSearch.Label18" xml:space="preserve"><value>କ matches ଣସି ମେଳକ ନାହିଁ | ଏକ ଭିନ୍ନ ନାମ କିମ୍ବା ମୂଲ୍ୟ ଫିଲ୍ଟର୍ ଚେଷ୍ଟା କରନ୍ତୁ |</value></data>
+  <data name="FlagSearch.Label18" xml:space="preserve"><value>କୌଣସି ମେଳକ ନାହିଁ | ଏକ ଭିନ୍ନ ନାମ କିମ୍ବା ମୂଲ୍ୟ ଫିଲ୍ଟର୍ ଚେଷ୍ଟା କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Label19" xml:space="preserve"><value>0 ଫଳାଫଳ</value></data>
-  <data name="FlagSearch.Label20" xml:space="preserve"><value>ବଲ୍କ ବ id ଧତା |</value></data>
-  <data name="FlagSearch.Label21" xml:space="preserve"><value>ବଲ୍କ ଫ୍ଲାଗ୍ ବ id ଧତା |</value></data>
+  <data name="FlagSearch.Label20" xml:space="preserve"><value>ବଲ୍କ ବୈଧତା |</value></data>
+  <data name="FlagSearch.Label21" xml:space="preserve"><value>ବଲ୍କ ଫ୍ଲାଗ୍ ବୈଧତା |</value></data>
   <data name="FlagSearch.Label22" xml:space="preserve"><value>ଉତ୍ସ ସଦସ୍ୟତା ଏବଂ ମୂଲ୍ୟ ପ୍ରକାର ଯାଞ୍ଚ କରନ୍ତୁ | ଏକ ମ୍ୟାଚ୍ ଗ୍ୟାରେଣ୍ଟି ଦିଏ ନାହିଁ ଯେ Roblox ସ୍ଥାନୀୟ ଓଭରବ୍ରିଡ୍ କୁ ଅନୁମତି ଦିଏ |</value></data>
   <data name="FlagSearch.Label23" xml:space="preserve"><value>ଫାଇଲ୍ ଲୋଡ୍ କରନ୍ତୁ |</value></data>
-  <data name="FlagSearch.Label24" xml:space="preserve"><value>ବ Val ଧ କରନ୍ତୁ |</value></data>
+  <data name="FlagSearch.Label24" xml:space="preserve"><value>ବୈଧ କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Label25" xml:space="preserve"><value>ସଫା</value></data>
   <data name="FlagSearch.Label26" xml:space="preserve"><value>ଲେପନ କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Label27" xml:space="preserve"><value>Ctrl + V</value></data>
   <data name="FlagSearch.Label28" xml:space="preserve"><value>ସମସ୍ତ ଚୟନ କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Label29" xml:space="preserve"><value>Ctrl + A</value></data>
   <data name="FlagSearch.Label30" xml:space="preserve"><value>ସଫା</value></data>
-  <data name="FlagSearch.Label31" xml:space="preserve"><value>ବ id ଧତା ଫଳାଫଳ</value></data>
+  <data name="FlagSearch.Label31" xml:space="preserve"><value>ବୈଧତା ଫଳାଫଳ</value></data>
   <data name="FlagSearch.Label32" xml:space="preserve"><value>ପତାକା ନାମ</value></data>
   <data name="FlagSearch.Label33" xml:space="preserve"><value>ନିବେଶ ମୂଲ୍ୟ</value></data>
   <data name="FlagSearch.Label34" xml:space="preserve"><value>ସ୍ଥିତି</value></data>
@@ -1992,22 +1992,22 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="FlagSearch.Label41" xml:space="preserve"><value>ଉତ୍ସ</value></data>
   <data name="FlagSearch.Label42" xml:space="preserve"><value>ସ୍ଥିତି</value></data>
   <data name="FlagSearch.Label43" xml:space="preserve"><value>ପତାକା</value></data>
-  <data name="FlagSearch.Label44" xml:space="preserve"><value>ପୁନ ieved ଉଦ୍ଧାର</value></data>
+  <data name="FlagSearch.Label44" xml:space="preserve"><value>ପୁନଃ ଉଦ୍ଧାର</value></data>
   <data name="FlagSearch.Label45" xml:space="preserve"><value>ବନ୍ଦ</value></data>
-  <data name="FlagSearch.Message1" xml:space="preserve"><value>ବ valid ଧ କରିବାକୁ ଦୟାକରି ପତାକା ପ୍ରବେଶ କରନ୍ତୁ |</value></data>
-  <data name="FlagSearch.Message2" xml:space="preserve"><value>କ In ଣସି ଇନପୁଟ୍ ନାହିଁ |</value></data>
-  <data name="FlagSearch.Message3" xml:space="preserve"><value>ସେହି ଫ୍ଲାଗ୍ ଇନପୁଟ୍ ବ valid ଧତା ପାଇଁ ବହୁତ ବଡ ଅଟେ |</value></data>
+  <data name="FlagSearch.Message1" xml:space="preserve"><value>ବୈଧ କରିବାକୁ ଦୟାକରି ପତାକା ପ୍ରବେଶ କରନ୍ତୁ |</value></data>
+  <data name="FlagSearch.Message2" xml:space="preserve"><value>କୌଣସି ଇନପୁଟ୍ ନାହିଁ |</value></data>
+  <data name="FlagSearch.Message3" xml:space="preserve"><value>ସେହି ଫ୍ଲାଗ୍ ଇନପୁଟ୍ ବୈଧତା ପାଇଁ ବହୁତ ବଡ ଅଟେ |</value></data>
   <data name="FlagSearch.Message4" xml:space="preserve"><value>ଇନପୁଟ୍ ବହୁତ ବଡ |</value></data>
   <data name="FlagSearch.Message5" xml:space="preserve"><value>ଇନପୁଟ୍ ରେ ନକଲ ପତାକା:</value></data>
   <data name="FlagSearch.Message6" xml:space="preserve"><value>ନକଲ ଚିହ୍ନଟ |</value></data>
-  <data name="FlagSearch.Message7" xml:space="preserve"><value>ପତାକା ବ valid ଧତା ତ୍ରୁଟି |</value></data>
-  <data name="FlagSearch.Message8" xml:space="preserve"><value>ପତାକା ବ valid ଧ କରିବାରେ ତ୍ରୁଟି:</value></data>
-  <data name="FlagSearch.Message9" xml:space="preserve"><value>ବ id ଧତା ତ୍ରୁଟି</value></data>
-  <data name="FlagSearch.Message10" xml:space="preserve"><value>ବ valid ଧ କରିବାକୁ ଫ୍ଲାଗ୍ ଫାଇଲ୍ ଚୟନ କରନ୍ତୁ |</value></data>
+  <data name="FlagSearch.Message7" xml:space="preserve"><value>ପତାକା ବୈଧତା ତ୍ରୁଟି |</value></data>
+  <data name="FlagSearch.Message8" xml:space="preserve"><value>ପତାକା ବୈଧ କରିବାରେ ତ୍ରୁଟି:</value></data>
+  <data name="FlagSearch.Message9" xml:space="preserve"><value>ବୈଧତା ତ୍ରୁଟି</value></data>
+  <data name="FlagSearch.Message10" xml:space="preserve"><value>ବୈଧ କରିବାକୁ ଫ୍ଲାଗ୍ ଫାଇଲ୍ ଚୟନ କରନ୍ତୁ |</value></data>
   <data name="FlagSearch.Message11" xml:space="preserve"><value>ଫାଇଲ ଧାରଣ କରିବାରେ ତ୍ରୁଟି:</value></data>
   <data name="FlagSearch.Message12" xml:space="preserve"><value>ଫାଇଲ୍ ତ୍ରୁଟି |</value></data>
-  <data name="FlagSearch.Message13" xml:space="preserve"><value>ଫ୍ଲାଗ୍ ଫାଇଲ୍ ଆକାର ଅବ alid ଧ ଅଟେ |</value></data>
-  <data name="FlagSearch.Message14" xml:space="preserve"><value>ପ read ଼ାଯାଉଥିବାବେଳେ ଫ୍ଲାଗ୍ ଫାଇଲ୍ ବଦଳିଗଲା |</value></data>
+  <data name="FlagSearch.Message13" xml:space="preserve"><value>ଫ୍ଲାଗ୍ ଫାଇଲ୍ ଆକାର ଅବୈଧ ଅଟେ |</value></data>
+  <data name="FlagSearch.Message14" xml:space="preserve"><value>ପଢ଼ାଯାଉଥିବାବେଳେ ଫ୍ଲାଗ୍ ଫାଇଲ୍ ବଦଳିଗଲା |</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>ପତାକା ଇନପୁଟ୍ ବହୁତ ବଡ ଅଟେ |</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>ରପ୍ତାନି ସଂପୂର୍ଣ୍ଣ |</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>ପତାକା ରପ୍ତାନିରେ ତ୍ରୁଟି:</value></data>
@@ -2041,7 +2041,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଆପ୍ ବିଜ୍ଞପ୍ତିଗୁଡିକ ଦେଖାନ୍ତୁ |</value>
   </data>
   <data name="Bootstrapper.Uninstall.NvidiaFailed" xml:space="preserve">
-    <value>NVIDIA ସଫା କରିବା ବିଫଳ ହେଲା | ଯାହା ବି ହେଉ ବିସ୍ଥାପନ କରନ୍ତୁ? ଯେକ Any ଣସି ଅବଶିଷ୍ଟNVIDIA ସେଟିଂସମୂହ ପ୍ରୟୋଗ ହୋଇ ରହିବ |
+    <value>NVIDIA ସଫା କରିବା ବିଫଳ ହେଲା | ଯାହା ବି ହେଉ ବିସ୍ଥାପନ କରନ୍ତୁ? ଯେକୌଣସି ଅବଶିଷ୍ଟNVIDIA ସେଟିଂସମୂହ ପ୍ରୟୋଗ ହୋଇ ରହିବ |
 
 {0}|</value>
   </data>
@@ -2082,7 +2082,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଇତିହାସ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</value>
   </data>
   <data name="ContextMenu.GameHistory.Empty" xml:space="preserve">
-    <value>ଦେଖାଇବାକୁ କ visit ଣସି ପରିଦର୍ଶନ ନାହିଁ |</value>
+    <value>ଦେଖାଇବାକୁ କୌଣସି ପରିଦର୍ଶନ ନାହିଁ |</value>
   </data>
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>ଅଜ୍ଞାତ</value>
@@ -2118,13 +2118,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>{0} ପୂର୍ବରୁ ଶେଷ ଥର ଦେଖାଯାଇଛି | ଏହି ସର୍ଭର ବର୍ତ୍ତମାନ ସାର୍ବଜନୀନ ସର୍ଭର ତାଲିକାର Roblox ଅଂଶର ଅଂଶରେ ନାହିଁ |</value>
   </data>
   <data name="ServerInfo.Hint.PrivateNotListed" xml:space="preserve">
-    <value>ଏହି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଦେଖିପାରୁଥିବା ସର୍ଭର ତାଲିକାରେ ନାହିଁ, ତେଣୁ ଏହାର ପ୍ଲେୟାର ଗଣନା ପ read ାଯାଇପାରିବ ନାହିଁ |</value>
+    <value>ଏହି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଦେଖିପାରୁଥିବା ସର୍ଭର ତାଲିକାରେ ନାହିଁ, ତେଣୁ ଏହାର ପ୍ଲେୟାର ଗଣନା ପଢ଼ାଯାଇପାରିବ ନାହିଁ |</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
     <value>Roblox କେବଳ ଏକ ସାଇନ୍ ଇନ୍ ଆକାଉଣ୍ଟ ସହିତ ବ୍ୟକ୍ତିଗତ ସର୍ଭର ପ୍ଲେୟାର ଗଣନା କରେ | ଏହାକୁ ଦେଖିବା ପାଇଁ Voidstrap ରେRoblox କୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
-    <value>Roblox ସଂରକ୍ଷିତ ସର୍ଭରଗୁଡ଼ିକୁ ତାଲିକାଭୁକ୍ତ କରେ ନାହିଁ, ଟେଲିପୋର୍ଟ ଏବଂ ପାର୍ଟି ପାଇଁ ବ୍ୟବହୃତ ହୁଏ, ତେଣୁ ସେମାନଙ୍କର ପ୍ଲେୟାର ଗଣନା ପ read ାଯାଇପାରିବ ନାହିଁ |</value>
+    <value>Roblox ସଂରକ୍ଷିତ ସର୍ଭରଗୁଡ଼ିକୁ ତାଲିକାଭୁକ୍ତ କରେ ନାହିଁ, ଟେଲିପୋର୍ଟ ଏବଂ ପାର୍ଟି ପାଇଁ ବ୍ୟବହୃତ ହୁଏ, ତେଣୁ ସେମାନଙ୍କର ପ୍ଲେୟାର ଗଣନା ପଢ଼ାଯାଇପାରିବ ନାହିଁ |</value>
   </data>
   <data name="ServerInfo.Hint.Unavailable" xml:space="preserve">
     <value>{0}ରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରି Robloxରେ ପହଞ୍ଚି ପାରିଲା ନାହିଁ |</value>
@@ -2141,13 +2141,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>ସୃଷ୍ଟିକର୍ତ୍ତା ପ୍ରତ୍ୟକ୍ଷ ଯୋଗଦାନକୁ ଅନୁମତି ଦେବା ଜରୁରୀ | କିଛି ଉପପ୍ଲେସ୍ ଗେମ୍ ଟେଲିପୋର୍ଟରେ ଆବଶ୍ୟକ କରେ |</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଏହାର ସବପ୍ଲେସ୍ ଲୋଡ୍ କରିବାକୁ ଏକ ଗେମ୍ ID ପ୍ରବେଶ କରନ୍ତୁ |</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>ପୁନର୍ବାର ଚେଷ୍ଟା କରିବାକୁ ଏହି ଟ୍ୟାବ୍ ଖୋଲନ୍ତୁ |</value></data>
-  <data name="Shortcuts.SubplaceInvalidId" xml:space="preserve"><value>ଏକ ବ valid ଧ ସାଂଖ୍ୟିକ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value></data>
+  <data name="Shortcuts.SubplaceInvalidId" xml:space="preserve"><value>ଏକ ବୈଧ ସାଂଖ୍ୟିକ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value></data>
   <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>ଉପପ୍ଲେସ୍ ଲୋଡିଂ ...</value></data>
-  <data name="Shortcuts.SubplaceEmpty" xml:space="preserve"><value>ଏହି ଅଭିଜ୍ଞତାର କ listed ଣସି ତାଲିକାଭୁକ୍ତ ଉପପ୍ଲେସ୍ ନାହିଁ |</value></data>
+  <data name="Shortcuts.SubplaceEmpty" xml:space="preserve"><value>ଏହି ଅଭିଜ୍ଞତାର କୌଣସି ତାଲିକାଭୁକ୍ତ ଉପପ୍ଲେସ୍ ନାହିଁ |</value></data>
   <data name="Shortcuts.SubplaceChoose" xml:space="preserve"><value>ନିମ୍ନରେ ଏକ ଉପପ୍ଲେସ୍ ବାଛନ୍ତୁ |</value></data>
   <data name="Shortcuts.SubplaceTimeout" xml:space="preserve"><value>ଅନୁରୋଧ ସମୟ ସମାପ୍ତ ହୋଇଛି | ପୁନର୍ବାର ଚେଷ୍ଟା କରିବାକୁ ଏହି ଟ୍ୟାବ୍ ଖୋଲନ୍ତୁ |</value></data>
   <data name="Shortcuts.SubplaceFailed" xml:space="preserve"><value>ସ୍ଥାନଗୁଡ଼ିକ ଧାରଣ କରାଯାଇପାରିବ ନାହିଁ | ଗେମ୍ ID ଏବଂ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value></data>
-  <data name="Shortcuts.SubplaceReload" xml:space="preserve"><value>ଯେତେବେଳେ ଆପଣ ଏକ ବ valid ଧ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତି, ସ୍ଥାନଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଲୋଡ୍ ହୁଏ |</value></data>
+  <data name="Shortcuts.SubplaceReload" xml:space="preserve"><value>ଯେତେବେଳେ ଆପଣ ଏକ ବୈଧ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତି, ସ୍ଥାନଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଲୋଡ୍ ହୁଏ |</value></data>
   <data name="Shortcuts.SubplaceRequired" xml:space="preserve"><value>ଉପପ୍ଲେସ୍ ଲୋଡ୍ ହେବା ପାଇଁ ଅପେକ୍ଷା କରନ୍ତୁ, ତାପରେ ଜାରି ରଖିବା ପୂର୍ବରୁ ଗୋଟିଏ ବାଛନ୍ତୁ |</value></data>
   <data name="Library.SubplacesTab" xml:space="preserve"><value>ସ୍ଥାନଗୁଡ଼ିକ</value></data>
   <data name="Library.ServersTab" xml:space="preserve"><value>ସର୍ଭରଗୁଡ଼ିକ |</value></data>
@@ -2159,16 +2159,16 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="SettingsProfiles.Saved" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ ସଞ୍ଚୟ ହୋଇଛି |</value></data>
   <data name="SettingsProfiles.Apply" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ ପ୍ରୟୋଗ କରନ୍ତୁ |</value></data>
   <data name="SettingsProfiles.Folder" xml:space="preserve"><value>ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ</value></data>
-  <data name="SettingsProfiles.Empty" xml:space="preserve"><value>ଏପର୍ଯ୍ୟନ୍ତ କ No ଣସି ପ୍ରୋଫାଇଲ୍ ନାହିଁ | ଏକ ନାମ ପ୍ରବେଶ କରନ୍ତୁ ଏବଂ ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ବାଛନ୍ତୁ |</value></data>
+  <data name="SettingsProfiles.Empty" xml:space="preserve"><value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପ୍ରୋଫାଇଲ୍ ନାହିଁ | ଏକ ନାମ ପ୍ରବେଶ କରନ୍ତୁ ଏବଂ ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ବାଛନ୍ତୁ |</value></data>
   <data name="SettingsProfiles.Location" xml:space="preserve"><value>{0}ରେ ସଞ୍ଚୟ ହୋଇଛି |</value></data>
   <data name="SettingsProfiles.InvalidName" xml:space="preserve"><value>ଫାଇଲ୍ ନାମ ସଙ୍କେତ କିମ୍ବା ସଂରକ୍ଷିତ ଉପକରଣ ନାମ ବିନା 1 ରୁ 80 ଅକ୍ଷର ବିଶିଷ୍ଟ ଏକ ନାମ ବ୍ୟବହାର କରନ୍ତୁ |</value></data>
-  <data name="SettingsProfiles.InvalidFile" xml:space="preserve"><value>ଏହି ପ୍ରୋଫାଇଲ୍ ଅବ alid ଧ କିମ୍ବା ଏକ ଅସମର୍ଥିତ ଫର୍ମାଟ୍ ବ୍ୟବହାର କରେ |</value></data>
+  <data name="SettingsProfiles.InvalidFile" xml:space="preserve"><value>ଏହି ପ୍ରୋଫାଇଲ୍ ଅବୈଧ କିମ୍ବା ଏକ ଅସମର୍ଥିତ ଫର୍ମାଟ୍ ବ୍ୟବହାର କରେ |</value></data>
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ ପ୍ରୟୋଗ ହୋଇପାରିବ ନାହିଁ ଏବଂ ପୂର୍ବ ସେଟିଂସମୂହ ପୁନରୁଦ୍ଧାର ହୋଇପାରିବ ନାହିଁ |</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>ସଞ୍ଚିତ ପ୍ରୋଫାଇଲ୍ "{0}" କୁ ଆପଣଙ୍କର ସାମ୍ପ୍ରତିକ ସେଟିଂସମୂହ ସହିତ ବଦଳାନ୍ତୁ?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>ସଞ୍ଚିତ "{0}"</value></data>
   <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>"{0}" ପ୍ରୟୋଗ କରନ୍ତୁ? ଏହା ତୁମର ସାମ୍ପ୍ରତିକ Voidstrap ସେଟିଂସମୂହ ଏବଂ FastFlagsକୁ ବଦଳାଇଥାଏ, ତାପରେ Voidstrap ସେଟିଂସମୂହ ଖୋଲିବ |</value></data>
-  <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ ପ୍ରୟୋଗ କରାଯାଇଥିଲା | ସମସ୍ତ ସେଟିଙ୍ଗ୍ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ସତେଜ କରିବାକୁ Voidstrap କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value></data>
-  <data name="SettingsProfiles.Restart" xml:space="preserve"><value>ବର୍ତ୍ତମାନ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value></data>
+  <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ ପ୍ରୟୋଗ କରାଯାଇଥିଲା | ସମସ୍ତ ସେଟିଙ୍ଗ୍ ପୃଷ୍ଠାଗୁଡ଼ିକୁ ସତେଜ କରିବାକୁ Voidstrap କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value></data>
+  <data name="SettingsProfiles.Restart" xml:space="preserve"><value>ବର୍ତ୍ତମାନ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>ସଞ୍ଚିତ ପ୍ରୋଫାଇଲ୍ "{0}" ବିଲୋପ କରନ୍ତୁ? ତୁମର ସାମ୍ପ୍ରତିକ ସେଟିଙ୍ଗ୍ ସେପରି ରହିବ |</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>"{0}" ବିଲୋପ ହେଲା |</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>ପ୍ରୋଫାଇଲ୍ କାର୍ଯ୍ୟ ସମାପ୍ତ ହୋଇପାରିଲା ନାହିଁ: {0}|</value></data>
@@ -2191,13 +2191,13 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel ସେଟଅପ୍ {0}କୋଡ୍ ଫେରସ୍ତ କଲା |</value></data>
   <data name="SwiftTunnel.Error" xml:space="preserve"><value>SwiftTunnel କାର୍ଯ୍ୟ ସଂପୂର୍ଣ୍ଣ କରିପାରିଲା ନାହିଁ: {0}|</value></data>
   <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>SwiftTunnel ଅସଂସ୍ଥାପନ ପ୍ରବେଶ ଅସମ୍ପୂର୍ଣ୍ଣ ଅଟେ | Windows ସେଟିଂସମୂହ, ଆପ୍ସରୁ SwiftTunnel ଅପସାରଣ କରନ୍ତୁ |</value></data>
-  <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel ଏହାର ନେଟୱର୍କ ସେଟିଙ୍ଗକୁ ପୁନ restore ସ୍ଥାପନ କରିପାରିଲା ନାହିଁ | ଏହାର ଫାଇଲଗୁଡିକ ରଖାଯାଇଥିଲା ତେଣୁ କ୍ଲିନଅପ୍ ପୁନ ry ଚେଷ୍ଟା କରାଯାଇପାରିବ |</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>SwiftTunnel କୁ ସମ୍ପୂର୍ଣ୍ଣ ରୂପେ ହଟାନ୍ତୁ? ଏହାର ନେଟୱର୍କ ଡ୍ରାଇଭର ଏବଂ ସିଷ୍ଟମ ସେଟିଂସମୂହ ପ୍ରଥମେ ପୁନ restored ସ୍ଥାପିତ ହୁଏ, ତାପରେ SwiftTunnel ସଂସ୍ଥାପିତ ହୁଏ | ଏହା ଆରମ୍ଭ ହେବା ପରେ ଏହାକୁ ବାତିଲ କରାଯାଇପାରିବ ନାହିଁ |</value></data>
+  <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel ଏହାର ନେଟୱର୍କ ସେଟିଙ୍ଗକୁ ପୁନଃସ୍ଥାପନ କରିପାରିଲା ନାହିଁ | ଏହାର ଫାଇଲଗୁଡିକ ରଖାଯାଇଥିଲା ତେଣୁ କ୍ଲିନଅପ୍ ପୁନ ry ଚେଷ୍ଟା କରାଯାଇପାରିବ |</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>SwiftTunnel କୁ ସମ୍ପୂର୍ଣ୍ଣ ରୂପେ ହଟାନ୍ତୁ? ଏହାର ନେଟୱର୍କ ଡ୍ରାଇଭର ଏବଂ ସିଷ୍ଟମ ସେଟିଂସମୂହ ପ୍ରଥମେ ପୁନଃସ୍ଥାପିତ ହୁଏ, ତାପରେ SwiftTunnel ସଂସ୍ଥାପିତ ହୁଏ | ଏହା ଆରମ୍ଭ ହେବା ପରେ ଏହାକୁ ବାତିଲ କରାଯାଇପାରିବ ନାହିଁ |</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>SwiftTunnel ଅପସାରଣ ଶେଷ ହୋଇପାରିଲା ନାହିଁ |SwiftTunnel ବନ୍ଦ କରନ୍ତୁ ଏବଂ ବ୍ୟବସ୍ଥାପକ ପ୍ରବେଶ ସହିତ ପୁନ ry ଚେଷ୍ଟା କରନ୍ତୁ |</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel ଏକ ଅଂଶୀଦାର କିମ୍ବା ଅଜ୍ଞାତ ଫୋଲ୍ଡରରେ ସଂସ୍ଥାପିତ ହୋଇଛି | ସଂପୂର୍ଣ୍ଣ ଅପସାରଣ ବ୍ୟବହାର କରିବା ପୂର୍ବରୁ ଏହାକୁ ନିଜରSwiftTunnel ଫୋଲ୍ଡରକୁ ଘୁଞ୍ଚାନ୍ତୁ |</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel ସଂସ୍ଥାପିତ ହୋଇନାହିଁ | ଏହାକୁ ପ୍ରଥମେ ଏକ୍ସଟେନ୍ସନ୍ ରୁ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ |</value></data>
   <data name="SwiftTunnel.Missing" xml:space="preserve"><value>SwiftTunnel ପଞ୍ଜିକୃତ ହୋଇଛି କିନ୍ତୁ ଏହାର ଆପ୍ ଫାଇଲଗୁଡିକ ଅନୁପସ୍ଥିତ | ଏହାକୁ ମରାମତି କରିବା ପାଇଁ ସଂସ୍ଥାପନ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ସଂସ୍ଥାପନ କରନ୍ତୁ |</value></data>
-  <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>ସର୍ବଶେଷ SwiftTunnel ପ୍ରକାଶନରେ ଏହି କମ୍ପ୍ୟୁଟର ପାଇଁ କ ified ଣସି ଯାଞ୍ଚ ହୋଇଥିବା Windows ସଂସ୍ଥାପକ ନାହିଁ |</value></data>
+  <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>ସର୍ବଶେଷ SwiftTunnel ପ୍ରକାଶନରେ ଏହି କମ୍ପ୍ୟୁଟର ପାଇଁ କୌଣସି ଯାଞ୍ଚ ହୋଇଥିବା Windows ସଂସ୍ଥାପକ ନାହିଁ |</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ଡାଟା କେଉଁଠାରେ ସଂରକ୍ଷଣ କରିବେ ତାହା ବାଛନ୍ତୁ |</value>
   </data>
@@ -2215,7 +2215,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>macOSପାଇଁRoblox |</value>
   </data>
   <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>ପ୍ରଥମ ଥର ଯେତେବେଳେ ଆପଣ ଲଞ୍ଚ୍ କ୍ଲିକ୍ କରନ୍ତିVoidstrap ଅଫିସିଆଲ୍ Roblox ଆପ୍କୁ ଆପ୍ଲିକେସନ୍ ରେ ଡାଉନଲୋଡ୍ କରେ, ଏବଂ ଏହା ପରେ ଏହାକୁ ଅଦ୍ୟତନ ରଖେ | କ separate ଣସି ପୃଥକ ସ୍ଥାପନ ଆବଶ୍ୟକ ନାହିଁ |</value>
+    <value>ପ୍ରଥମ ଥର ଯେତେବେଳେ ଆପଣ ଲଞ୍ଚ୍ କ୍ଲିକ୍ କରନ୍ତିVoidstrap ଅଫିସିଆଲ୍ Roblox ଆପ୍କୁ ଆପ୍ଲିକେସନ୍ ରେ ଡାଉନଲୋଡ୍ କରେ, ଏବଂ ଏହା ପରେ ଏହାକୁ ଅଦ୍ୟତନ ରଖେ | କୌଣସି ପୃଥକ ସ୍ଥାପନ ଆବଶ୍ୟକ ନାହିଁ |</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ମନୋନୀତ ମିଡିଆ ଫାଇଲ ମିଳିଲା ନାହିଁ |</value>
@@ -2263,7 +2263,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ବରଖାସ୍ତ</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
-    <value>ଏହି ପରିବର୍ତ୍ତନ ପ୍ରୟୋଗ କରିବାକୁ Voidstrap କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value>
+    <value>ଏହି ପରିବର୍ତ୍ତନ ପ୍ରୟୋଗ କରିବାକୁ Voidstrap କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Main.SavedAndLaunched" xml:space="preserve">
     <value>Voidstrap ସଞ୍ଚିତ ଏବଂ Robloxଆରମ୍ଭ ହେଲା!</value>
@@ -2275,7 +2275,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସେଟିଂ ପରିବର୍ତ୍ତନ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Main.MarkAllRead" xml:space="preserve">
-    <value>ସମସ୍ତଙ୍କୁ ପ read ଼ିବା ପରି ଚିହ୍ନିତ କର |</value>
+    <value>ସମସ୍ତଙ୍କୁ ପଢ଼ିବା ପରି ଚିହ୍ନିତ କର |</value>
   </data>
   <data name="Ui.Main.ClearAll" xml:space="preserve">
     <value>ସମସ୍ତ ସଫା କର |</value>
@@ -2317,13 +2317,13 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>Voidstrapକୁ ସମର୍ଥନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Main.RestartVoidstrap" xml:space="preserve">
-    <value>Voidstrapପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value>
+    <value>Voidstrapପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Tutorial.Title" xml:space="preserve">
-    <value>ମ Basic ଳିକ ଟ୍ୟୁଟୋରିଆଲ୍ |</value>
+    <value>ମୌଳିକ ଟ୍ୟୁଟୋରିଆଲ୍ |</value>
   </data>
   <data name="Tutorial.Welcome" xml:space="preserve">
-    <value>ଆପଣ ଏହି ମ basic ଳିକ ଟ୍ୟୁଟୋରିଆଲ୍ କୁ ଏଡ଼ାଇବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
+    <value>ଆପଣ ଏହି ମୌଳିକ ଟ୍ୟୁଟୋରିଆଲ୍ କୁ ଏଡ଼ାଇବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="Tutorial.Home" xml:space="preserve">
     <value>ହୋମ୍ ପୃଷ୍ଠାରେ ବଛା ଓ ସୁପାରିଶ କରାଯାଇଥିବା Roblox ଖେଳ ଦେଖାଯାଏ। ଖେଳ ଆରମ୍ଭ କରିବାକୁ ପ୍ଲେ ବାଛନ୍ତୁ।</value>
@@ -2332,7 +2332,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ମୁଖ୍ୟ ସେଟିଙ୍ଗ୍ ପୃଷ୍ଠାଗୁଡ଼ିକ ମଧ୍ୟରେ ସୁଇଚ୍ କରିବାକୁ ପାର୍ଶ୍ୱ ଦଣ୍ଡିକା ବ୍ୟବହାର କରନ୍ତୁ | ନିୟୋଜନ ନିୟନ୍ତ୍ରଣ କରେ କିପରି Roblox ଲଞ୍ଚ ହୁଏ, ଏବଂ Voidstrap କିପରି ଦେଖାଯାଏ, ଦୃଶ୍ୟ ପରିବର୍ତ୍ତନ ହୁଏ |</value>
   </data>
   <data name="Tutorial.SidebarToggle" xml:space="preserve">
-    <value>ଆଇକନ୍ ଗୁଡିକରେ ପାର୍ଶ୍ୱ ପଟି ନଷ୍ଟ କରିବାକୁ କିମ୍ବା ପୃଷ୍ଠା ନାମ ଦେଖାଇବା ପାଇଁ ଏହାକୁ ବ expand ାଇବାକୁ ଏହି ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ |</value>
+    <value>ଆଇକନ୍ ଗୁଡିକରେ ପାର୍ଶ୍ୱ ପଟି ନଷ୍ଟ କରିବାକୁ କିମ୍ବା ପୃଷ୍ଠା ନାମ ଦେଖାଇବା ପାଇଁ ଏହାକୁ ବିସ୍ତାର କରିବାକୁ ଏହି ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Tutorial.Library" xml:space="preserve">
     <value>ଲାଇବ୍ରେରୀଗୁଡିକ ତୁମର ସଞ୍ଚିତ ଏବଂ ନିକଟରେ Roblox ଖେଳଗୁଡିକ ଖେଳିଛି | ଟପ୍ ବାର୍ ରେ ଥିବା ପେଜ୍ ମେନୁରୁ ଏହାକୁ ଖୋଲ |</value>
@@ -2392,7 +2392,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସେଟିଂସମୂହ</value>
   </data>
   <data name="Ui.Main.ResizeSidebar" xml:space="preserve">
-    <value>ଆକାର ପରିବର୍ତ୍ତନ କରିବାକୁ ଡ୍ରାଗ୍ କରନ୍ତୁ, ପୁନ res ସେଟ୍ କରିବାକୁ ଦୁଇଥର କ୍ଲିକ୍ କରନ୍ତୁ |</value>
+    <value>ଆକାର ପରିବର୍ତ୍ତନ କରିବାକୁ ଡ୍ରାଗ୍ କରନ୍ତୁ, ପୁନଃସେଟ୍ କରିବାକୁ ଦୁଇଥର କ୍ଲିକ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Main.SearchPlaceholder" xml:space="preserve">
     <value>ସନ୍ଧାନ ...</value>
@@ -2413,7 +2413,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ପୃଷ୍ଠା ଏବଂ ସେଟିଂସମୂହ ଖୋଜ |</value>
   </data>
   <data name="Ui.Main.NoResults" xml:space="preserve">
-    <value>କ results ଣସି ଫଳାଫଳ ନାହିଁ |</value>
+    <value>କୌଣସି ଫଳାଫଳ ନାହିଁ |</value>
   </data>
   <data name="Ui.Main.NoResultsHint" xml:space="preserve">
     <value>ଏକ ଭିନ୍ନ ଶବ୍ଦ ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା ବନାନ ଯାଞ୍ଚ କରନ୍ତୁ |</value>
@@ -2449,7 +2449,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଆମଦାନୀ ଉପରେ ପ୍ରତିଛବି ଆଲୋକରୁ ସେଟ୍ କରନ୍ତୁ | ଆପଣ ଏହାକୁ ପରେ ପରିବର୍ତ୍ତନ କରିପାରିବେ |</value>
   </data>
   <data name="Ui.Appearance.DarkOverlayDescription" xml:space="preserve">
-    <value>ପୃଷ୍ଠଭୂମିକୁ ଗା ark ଼ କରେ ତେଣୁ ପାଠ୍ୟ ପଠନୀୟ ରହିଥାଏ |</value>
+    <value>ପୃଷ୍ଠଭୂମିକୁ ଗାଢ଼ କରେ ତେଣୁ ପାଠ୍ୟ ପଠନୀୟ ରହିଥାଏ |</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhere" xml:space="preserve">
     <value>ସର୍ବତ୍ର ପୃଷ୍ଠଭୂମି ଦେଖାନ୍ତୁ |</value>
@@ -2515,7 +2515,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ତୁମର Discord ସ୍ଥିତିକୁ ଅନ୍ୟ ଭାଷାରେ ଅନୁବାଦ କରେ | ଖେଳ ନାମ, ସୃଷ୍ଟିକର୍ତ୍ତା ଏବଂ ସ୍ଥାନଗୁଡ଼ିକ ସେପରି ରୁହନ୍ତି |</value>
   </data>
   <data name="Ui.Appearance.LauncherStyle" xml:space="preserve">
-    <value>ଲଞ୍ଚର୍ ଶ style ଳୀ</value>
+    <value>ଲଞ୍ଚର୍ ଶୈଳୀ</value>
   </data>
   <data name="Ui.Appearance.LauncherStyleDescription" xml:space="preserve">
     <value>ଲଞ୍ଚରରେ ଏକ ବିଲ୍ଟ ବାଛନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କର ଏକ ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ |</value>
@@ -2554,7 +2554,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ତାଲିକାରୁ ଏକ ଥିମ୍ ଚୟନ କରନ୍ତୁ, କିମ୍ବା ଏକ ନୂତନ ସୃଷ୍ଟି କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Appearance.LauncherExtras" xml:space="preserve">
-    <value>ବ tion କଳ୍ପିକ ଲଞ୍ଚର୍ ଅତିରିକ୍ତ |</value>
+    <value>ବୈକଳ୍ପିକ ଲଞ୍ଚର୍ ଅତିରିକ୍ତ |</value>
   </data>
   <data name="Ui.Appearance.LauncherExtrasDescription" xml:space="preserve">
     <value>ଏକ ପୃଷ୍ଠଭୂମି କିମ୍ବା ଷ୍ଟାର୍ଟଅପ୍ ଧ୍ୱନି ଯୋଡନ୍ତୁ | ଥିମ୍ କ୍ରିଏଟରରେ ସୃଷ୍ଟି ହୋଇଥିବା କଷ୍ଟମ୍ ଲଞ୍ଚର୍ କିମ୍ବା ଥିମ୍ ପାଇଁ ଏହି ଅତିରିକ୍ତଗୁଡିକ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ |</value>
@@ -2599,7 +2599,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଘର ଏବଂ ଦୃଶ୍ୟ ଦୃଶ୍ୟମାନ ରହେ ତେଣୁ କଷ୍ଟୋମାଇଜେସନ୍ ସର୍ବଦା ପହଞ୍ଚେ |</value>
   </data>
   <data name="Ui.Appearance.ResetSidebar" xml:space="preserve">
-    <value>ପାର୍ଶ୍ୱ ପଟି ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ପାର୍ଶ୍ୱ ପଟି ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Appearance.AppIdentity" xml:space="preserve">
     <value>ଆପ୍ ପରିଚୟ |</value>
@@ -2656,10 +2656,10 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>କର୍ସର୍</value>
   </data>
   <data name="Ui.Mods.CursorStyle" xml:space="preserve">
-    <value>କର୍ସର୍ ଶ style ଳୀ</value>
+    <value>କର୍ସର୍ ଶୈଳୀ</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Roblox କର୍ସର୍ ବ୍ୟବହାର କରନ୍ତୁ, ଶ style ଳୀରେ ନିର୍ମିତ, କିମ୍ବା ଆପଣଙ୍କର ନିଜ ପ୍ରତିଛବି |</value>
+    <value>Roblox କର୍ସର୍ ବ୍ୟବହାର କରନ୍ତୁ, ଶୈଳୀରେ ନିର୍ମିତ, କିମ୍ବା ଆପଣଙ୍କର ନିଜ ପ୍ରତିଛବି |</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>କଷ୍ଟମ୍ କର୍ସର୍ |</value>
@@ -2677,7 +2677,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>କଷ୍ଟମ୍ ସିଫ୍ଟଲକ୍ |</value>
   </data>
   <data name="Ui.Mods.ShownInTheMiddleOfThe" xml:space="preserve">
-    <value>ଶିଫ୍ଟ ଲକ୍ ଅନ୍ ଥିବାବେଳେ ସ୍କ୍ରିନ୍ ମ middle ିରେ ଦେଖାଯାଏ | ପ୍ରତ୍ୟେକ କର୍ସର୍ ଶ style ଳୀ ସହିତ କାମ କରେ |</value>
+    <value>ଶିଫ୍ଟ ଲକ୍ ଅନ୍ ଥିବାବେଳେ ସ୍କ୍ରିନ୍ ମଝିରେ ଦେଖାଯାଏ | ପ୍ରତ୍ୟେକ କର୍ସର୍ ଶୈଳୀ ସହିତ କାମ କରେ |</value>
   </data>
   <data name="Ui.Mods.CustomCursorSets" xml:space="preserve">
     <value>କଷ୍ଟମ୍ କର୍ସର୍ ସେଟ୍ |</value>
@@ -2686,7 +2686,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅନେକ କର୍ସର୍ ସେଟ୍ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ ଏବଂ ଗୋଟିଏ କ୍ଲିକରେ ସେମାନଙ୍କ ମଧ୍ୟରେ ସୁଇଚ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.NoCursorSetsYetPressNew" xml:space="preserve">
-    <value>କ No ଣସି କର୍ସର୍ ସେଟ୍ ହୋଇନାହିଁ | ଗୋଟିଏ ତିଆରି କରିବାକୁ ନୂତନ ଦବାନ୍ତୁ, କିମ୍ବା ଏକ ଜିପ୍ ଆମଦାନୀ କରନ୍ତୁ |</value>
+    <value>କୌଣସି କର୍ସର୍ ସେଟ୍ ହୋଇନାହିଁ | ଗୋଟିଏ ତିଆରି କରିବାକୁ ନୂତନ ଦବାନ୍ତୁ, କିମ୍ବା ଏକ ଜିପ୍ ଆମଦାନୀ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.Folder" xml:space="preserve">
     <value>ଫୋଲ୍ଡର</value>
@@ -2824,7 +2824,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସମସ୍ତ ବର୍ଗ |</value>
   </data>
   <data name="Ui.Mods.NoModPacksToShow" xml:space="preserve">
-    <value>ଦେଖାଇବାକୁ କ mod ଣସି ମୋଡ୍ ପ୍ୟାକ୍ ନାହିଁ |</value>
+    <value>ଦେଖାଇବାକୁ କୌଣସି ମୋଡ୍ ପ୍ୟାକ୍ ନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.AnythingThatFailsTheRobloxAnd" xml:space="preserve">
     <value>ଯାହାକି Roblox ଏବଂ ସୁରକ୍ଷା ଯାଞ୍ଚରେ ବିଫଳ ହୁଏ, ତାହା ଲୁକ୍କାୟିତ, ତେଣୁ ଏକ ବର୍ଗ ଆଇନଗତ ଭାବରେ ଖାଲି ଦେଖାଯାଏ |</value>
@@ -2860,13 +2860,13 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଗ୍ୟାଲେରୀ</value>
   </data>
   <data name="Ui.Mods.NoCommentsHaveBeenPostedYet" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ comments ଣସି ମନ୍ତବ୍ୟ ପୋଷ୍ଟ କରାଯାଇ ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମନ୍ତବ୍ୟ ପୋଷ୍ଟ କରାଯାଇ ନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.NoUpdatesHaveBeenPublished" xml:space="preserve">
-    <value>କ updates ଣସି ଅଦ୍ୟତନ ପ୍ରକାଶିତ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ଅଦ୍ୟତନ ପ୍ରକାଶିତ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.NoIssuesAreCurrentlyListed" xml:space="preserve">
-    <value>ବର୍ତ୍ତମାନ କ issues ଣସି ସମସ୍ୟା ତାଲିକାଭୁକ୍ତ ହୋଇନାହିଁ |</value>
+    <value>ବର୍ତ୍ତମାନ କୌଣସି ସମସ୍ୟା ତାଲିକାଭୁକ୍ତ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>ମୋ ମୋଡ୍</value>
@@ -2917,7 +2917,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅଧିବେଶନ ଡକ୍ |</value>
   </data>
   <data name="Ui.Mods.ResetShortcut" xml:space="preserve">
-    <value>ସର୍ଟକଟ୍ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସର୍ଟକଟ୍ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.HomepageBackground" xml:space="preserve">
     <value>ମୂଳପୃଷ୍ଠା ପୃଷ୍ଠଭୂମି |</value>
@@ -3139,7 +3139,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>FRM ଗୁଣବତ୍ତା ଓଭରରାଇଡ</value>
   </data>
   <data name="Ui.FastFlags.ConfigureBasicGraphicAndRenderingSettings" xml:space="preserve">
-    <value>ମ basic ଳିକ ଗ୍ରାଫିକ୍ ଏବଂ ରେଣ୍ଡରିଂ ସେଟିଂସମୂହକୁ ବିନ୍ୟାସ କରନ୍ତୁ |</value>
+    <value>ମୌଳିକ ଗ୍ରାଫିକ୍ ଏବଂ ରେଣ୍ଡରିଂ ସେଟିଂସମୂହକୁ ବିନ୍ୟାସ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.FastFlags.Lighting" xml:space="preserve">
     <value>ଆଲୋକ</value>
@@ -3226,7 +3226,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ରିପଲ୍ ଶକ୍ତି |</value>
   </data>
   <data name="Ui.FastFlags.0IsFlat100IsNormal" xml:space="preserve">
-    <value>0% ସମତଳ, 100% ସ୍ is ାଭାବିକ, ଅଧିକ ଚପିଆର୍ |</value>
+    <value>0% ସମତଳ, 100% ସ୍ୱାଭାବିକ, ଅଧିକ ଚପିଆର୍ |</value>
   </data>
   <data name="Ui.FastFlags.RippleSpeed" xml:space="preserve">
     <value>ରିପଲ୍ ସ୍ପିଡ୍ |</value>
@@ -3262,7 +3262,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଭୂମି ଲୁଚାନ୍ତୁ |</value>
   </data>
   <data name="Ui.FastFlags.HigherLetsRepeatingPatternsShowMore" xml:space="preserve">
-    <value>ଉଚ୍ଚତର ପୁନରାବୃତ୍ତି s ାଞ୍ଚାଗୁଡ଼ିକ ଅଧିକ ଦେଖାଇବାକୁ ଦିଏ |</value>
+    <value>ଉଚ୍ଚତର ପୁନରାବୃତ୍ତି ଢାଞ୍ଚାଗୁଡ଼ିକ ଅଧିକ ଦେଖାଇବାକୁ ଦିଏ |</value>
   </data>
   <data name="Ui.FastFlags.NVIDIAFFlagsAreForAdvancedUsers" xml:space="preserve">
     <value>NVIDIA FFlags କେବଳ ଉନ୍ନତ ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ |</value>
@@ -3271,7 +3271,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଏହି ସେଟିଂସମୂହ NVIDIA ଡ୍ରାଇଭର ପ୍ରୋଫାଇଲ୍ Roblox ସହିତ ଚାଲିଥାଏ | ଏକ ଭୁଲ ମୂଲ୍ୟ ଆପଣଙ୍କ FPSକୁ ହ୍ରାସ କରିପାରେ, ଇନପୁଟ୍ ବିଳମ୍ବ ଯୋଡିପାରେ, ଷ୍ଟଟର୍, ଭିଜୁଆଲ୍ ଗ୍ଲିଚ୍ କିମ୍ବା କ୍ରାସ୍ ସୃଷ୍ଟି କରିଥାଏ, ଏବଂ Roblox କୁ ଆରମ୍ଭରୁ ମଧ୍ୟ ବନ୍ଦ କରିପାରେ | ପରିବର୍ତ୍ତନଗୁଡିକ ଆପଣଙ୍କର NVIDIA ଡ୍ରାଇଭରରେ ସଞ୍ଚୟ ହୋଇଛି, ତେଣୁ ସେମାନେ Voidstrapବନ୍ଦ କିମ୍ବା ଅସଂସ୍ଥାପନ କରିବା ପରେ ରହନ୍ତି |</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
-    <value>ସେଗୁଡିକୁ ପୂର୍ବବତ୍ କରିବା ପାଇଁ, ଉନ୍ନତ ସମ୍ପାଦକ ଖୋଲ ଏବଂ NIP ପୁନ et ସେଟ୍ ବ୍ୟବହାର କର, ଯାହାକି Roblox ପାଇଁ ପ୍ରତ୍ୟେକ NVIDIA ସେଟିଂକୁ ଡ୍ରାଇଭର ଡିଫଲ୍ଟକୁ ଫେରାଇଥାଏ | କେବଳ ଯଦି ଆପଣ ସେଗୁଡିକୁ ଏଠାରେ ପୁନ res ସେଟ୍ କରିପାରିବେ ନାହିଁ, ଡିଫଲ୍ଟଗୁଡିକ ପୁନ restore ସ୍ଥାପନ କରିବାକୁ ଆପଣଙ୍କର NVIDIA ଡ୍ରାଇଭରଗୁଡ଼ିକୁ ଅଦ୍ୟତନ କିମ୍ବା ପୁନ rein ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
+    <value>ସେଗୁଡିକୁ ପୂର୍ବବତ୍ କରିବା ପାଇଁ, ଉନ୍ନତ ସମ୍ପାଦକ ଖୋଲ ଏବଂ NIP ପୁନଃସେଟ୍ ବ୍ୟବହାର କର, ଯାହାକି Roblox ପାଇଁ ପ୍ରତ୍ୟେକ NVIDIA ସେଟିଂକୁ ଡ୍ରାଇଭର ଡିଫଲ୍ଟକୁ ଫେରାଇଥାଏ | କେବଳ ଯଦି ଆପଣ ସେଗୁଡିକୁ ଏଠାରେ ପୁନଃସେଟ୍ କରିପାରିବେ ନାହିଁ, ଡିଫଲ୍ଟଗୁଡିକ ପୁନଃସ୍ଥାପନ କରିବାକୁ ଆପଣଙ୍କର NVIDIA ଡ୍ରାଇଭରଗୁଡ଼ିକୁ ଅଦ୍ୟତନ କିମ୍ବା ପୁନଃସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.FastFlags.OnlyChangeWhatYouUnderstandAnd" xml:space="preserve">
     <value>ଆପଣ ଯାହା ବୁ understand ନ୍ତି ତାହା କେବଳ ପରିବର୍ତ୍ତନ କରନ୍ତୁ ଏବଂ ଗୋଟିଏ ଥରରେ ଗୋଟିଏ ସେଟିଂ ପରିବର୍ତ୍ତନ କରନ୍ତୁ |</value>
@@ -3370,7 +3370,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସର୍ଭର ଚଳାଇବା ପୂର୍ବରୁ ପଚାରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Bootstrapper.WhenABetterServerIsFound" xml:space="preserve">
-    <value>ଯେତେବେଳେ ଆପଣ ଯୋଗଦେବା ପରେ ଏକ ଉତ୍ତମ ସର୍ଭର ମିଳିବ, ତୁମକୁ ତୁରନ୍ତ ସ୍ଥାନାନ୍ତର କରିବା ପରିବର୍ତ୍ତେ ପ୍ରଥମେ ପଚାର | 20 ସେକେଣ୍ଡ ମଧ୍ୟରେ କ answer ଣସି ଉତ୍ତର ଆପଣଙ୍କୁ କେଉଁଠାରେ ରଖେ ନାହିଁ |</value>
+    <value>ଯେତେବେଳେ ଆପଣ ଯୋଗଦେବା ପରେ ଏକ ଉତ୍ତମ ସର୍ଭର ମିଳିବ, ତୁମକୁ ତୁରନ୍ତ ସ୍ଥାନାନ୍ତର କରିବା ପରିବର୍ତ୍ତେ ପ୍ରଥମେ ପଚାର | 20 ସେକେଣ୍ଡ ମଧ୍ୟରେ କୌଣସି ଉତ୍ତର ଆପଣଙ୍କୁ କେଉଁଠାରେ ରଖେ ନାହିଁ |</value>
   </data>
   <data name="Ui.Bootstrapper.WhichDatacenter" xml:space="preserve">
     <value>କେଉଁ ଡାଟାସେଣ୍ଟର୍ |</value>
@@ -3382,7 +3382,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ପସନ୍ଦିତ ଡାଟାସେଣ୍ଟର୍ |</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapWillAlwaysTryThisOne" xml:space="preserve">
-    <value>Voidstrap ସର୍ବଦା ଏହାକୁ ପ୍ରଥମେ ଚେଷ୍ଟା କରିବ ଏବଂ ଯେତେବେଳେ ଏହାର କ room ଣସି ସ୍ଥାନ ନଥାଏ ସେତେବେଳେ କେବଳ ପଛକୁ ପଡ଼ିବ |</value>
+    <value>Voidstrap ସର୍ବଦା ଏହାକୁ ପ୍ରଥମେ ଚେଷ୍ଟା କରିବ ଏବଂ ଯେତେବେଳେ ଏହାର କୌଣସି ସ୍ଥାନ ନଥାଏ ସେତେବେଳେ କେବଳ ପଛକୁ ପଡ଼ିବ |</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenters" xml:space="preserve">
     <value>ଡାଟାସେଣ୍ଟର୍ |</value>
@@ -3451,10 +3451,10 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅଟୋ |</value>
   </data>
   <data name="Ui.Bootstrapper.ReconnectLimit" xml:space="preserve">
-    <value>ପୁନ con ସଂଯୋଗ ସୀମା |</value>
+    <value>ପୁନଃସଂଯୋଗ ସୀମା |</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapStopsTryingAfterThisMany" xml:space="preserve">
-    <value>Voidstrap ଏହି ଅନେକ ପୁନ recon ସଂଯୋଗ ପରେ ଚେଷ୍ଟା କରିବା ବନ୍ଦ କରେ ତେଣୁ ଏହା କଦାପି ଲୁପ୍ ହୋଇପାରିବ ନାହିଁ |</value>
+    <value>Voidstrap ଏହି ଅନେକ ପୁନଃସଂଯୋଗ ପରେ ଚେଷ୍ଟା କରିବା ବନ୍ଦ କରେ ତେଣୁ ଏହା କଦାପି ଲୁପ୍ ହୋଇପାରିବ ନାହିଁ |</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
     <value>APIରେ ଯୋଗ ଦିଅନ୍ତୁ |</value>
@@ -3613,7 +3613,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>Linuxରେ, ସ୍ନାପ୍ ଟ୍ୟାପ୍ କେବଳ କୀବୋର୍ଡ୍ ନେଇଥାଏ ଯେତେବେଳେ Sober ଫୋକସ୍ ହୋଇଥାଏ ଏବଂ ଯେତେବେଳେ ଆପଣ ସୁଇଚ୍ କରନ୍ତି ସେତେବେଳେ ଏହାକୁ ଫେରାଇ ଦିଅନ୍ତି | ସ୍ନାପ୍ ଟ୍ୟାପ୍ ଥିବାବେଳେ Sober X11 ରେ ଆରମ୍ଭ ହୁଏ ତେଣୁ Voidstrap ଏହା କେତେବେଳେ ଫୋକସ୍ ହୋଇପାରେ ତାହା କହିପାରିବ |</value>
   </data>
   <data name="Ui.Integrations.OnMacOSAllowAccessibilityAccessFor" xml:space="preserve">
-    <value>macOSରେ, Voidstrapପାଇଁ ଅଭିଗମ୍ୟତା ପ୍ରବେଶକୁ ଅନୁମତି ଦିଅନ୍ତୁ | ସ୍ନାପ୍ ଟ୍ୟାପ୍ ଆପଣଙ୍କର କୀବୋର୍ଡ୍ ଲେଆଉଟ୍ ଅନୁସରଣ କରେ, Roblox ଫୋକସ୍ ହୋଇଥିବାବେଳେ ଯୋଡି ହୋଇଥିବା କିଗୁଡ଼ିକୁ ପରିବର୍ତ୍ତନ କରିଥାଏ, ଏବଂ ଯେତେବେଳେ ଆପଣ ଏହାକୁ ବନ୍ଦ କରନ୍ତି କିମ୍ବା ବନ୍ଦ କରନ୍ତି ସାଧାରଣ ଇନପୁଟ୍ ପୁନ ores ସ୍ଥାପନ କରନ୍ତି |</value>
+    <value>macOSରେ, Voidstrapପାଇଁ ଅଭିଗମ୍ୟତା ପ୍ରବେଶକୁ ଅନୁମତି ଦିଅନ୍ତୁ | ସ୍ନାପ୍ ଟ୍ୟାପ୍ ଆପଣଙ୍କର କୀବୋର୍ଡ୍ ଲେଆଉଟ୍ ଅନୁସରଣ କରେ, Roblox ଫୋକସ୍ ହୋଇଥିବାବେଳେ ଯୋଡି ହୋଇଥିବା କିଗୁଡ଼ିକୁ ପରିବର୍ତ୍ତନ କରିଥାଏ, ଏବଂ ଯେତେବେଳେ ଆପଣ ଏହାକୁ ବନ୍ଦ କରନ୍ତି କିମ୍ବା ବନ୍ଦ କରନ୍ତି ସାଧାରଣ ଇନପୁଟ୍ ପୁନଃସ୍ଥାପନ କରନ୍ତି |</value>
   </data>
   <data name="Ui.Integrations.StartupAndTray" xml:space="preserve">
     <value>ଷ୍ଟାର୍ଟଅପ୍ ଏବଂ ଟ୍ରେ</value>
@@ -3673,7 +3673,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅବସ୍ଥାନ ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>ଯେଉଁଠାରେ Voidstrap ସଂସ୍ଥାପିତ ହୋଇଛି ଘୁଞ୍ଚାନ୍ତୁ | ସରିବା ପରେ ଆପ୍ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନ rest ଆରମ୍ଭ ହୁଏ |</value>
+    <value>ଯେଉଁଠାରେ Voidstrap ସଂସ୍ଥାପିତ ହୋଇଛି ଘୁଞ୍ଚାନ୍ତୁ | ସରିବା ପରେ ଆପ୍ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନଃ ଆରମ୍ଭ ହୁଏ |</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>ବ୍ରାଉଜ୍ ...</value>
@@ -3688,7 +3688,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>Voidstrapବିନା Roblox ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>ଆପଣଙ୍କ ବ୍ରାଉଜରରୁ ଏକ ଖେଳରେ ଯୋଗଦେବା ସିଧାସଳଖ Roblox ଖୋଲିବ, ଏବଂ Voidstrap ରୁ ଆରମ୍ଭ କରିବା Roblox ଆରମ୍ଭ ହେବା ପରେ ଏହାକୁ ବନ୍ଦ କରିଦିଏ | ଖେଳ Voidstrap ବ feature ଶିଷ୍ଟ୍ୟରେ ଓଭରଲେଜ୍ ଏବଂ ଅନ୍ୟାନ୍ୟ କାର୍ଯ୍ୟ ବନ୍ଦ କରିଦିଏ |</value>
+    <value>ଆପଣଙ୍କ ବ୍ରାଉଜରରୁ ଏକ ଖେଳରେ ଯୋଗଦେବା ସିଧାସଳଖ Roblox ଖୋଲିବ, ଏବଂ Voidstrap ରୁ ଆରମ୍ଭ କରିବା Roblox ଆରମ୍ଭ ହେବା ପରେ ଏହାକୁ ବନ୍ଦ କରିଦିଏ | ଖେଳ Voidstrap ବୈଶିଷ୍ଟ୍ୟରେ ଓଭରଲେଜ୍ ଏବଂ ଅନ୍ୟାନ୍ୟ କାର୍ଯ୍ୟ ବନ୍ଦ କରିଦିଏ |</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>ଚିହ୍ନଟ କର |</value>
@@ -3703,7 +3703,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ରେଜୋଲୁସନ ଚେଞ୍ଜର (ଖେଳରେ)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>ଆପଣ ଏକ Roblox ଖେଳରେ ଥିବାବେଳେ ମନୋନୀତ ମନିଟରରେ ପ୍ରଯୁଜ୍ୟ, ତାପରେ ଆପଣ ଯିବାବେଳେ ଆପଣଙ୍କର ପୂର୍ବ ରେଜୋଲୁସନ ପୁନ rest ସ୍ଥାପନ କରନ୍ତି |</value>
+    <value>ଆପଣ ଏକ Roblox ଖେଳରେ ଥିବାବେଳେ ମନୋନୀତ ମନିଟରରେ ପ୍ରଯୁଜ୍ୟ, ତାପରେ ଆପଣ ଯିବାବେଳେ ଆପଣଙ୍କର ପୂର୍ବ ରେଜୋଲୁସନ ପୁନଃସ୍ଥାପନ କରନ୍ତି |</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>କେବଳ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ PlaceId ପାଇଁ ଆବେଦନ କରନ୍ତୁ |</value>
@@ -3721,10 +3721,10 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>Voidstraps discord RPC ପ୍ରଦର୍ଶନ କରେ |</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC |</value>
+    <value>Voidstrap RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
-    <value>କାରଖାନା ପୁନ et ସେଟ୍ |</value>
+    <value>କାରଖାନା ପୁନଃସେଟ୍ |</value>
   </data>
   <data name="Ui.Channel.Donate" xml:space="preserve">
     <value>ଦାନ କରନ୍ତୁ |</value>
@@ -3814,7 +3814,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଚ୍ୟାନେଲଗୁଡିକ</value>
   </data>
   <data name="Ui.Channel.EnterDeploymentChannelNameInvalidChannels" xml:space="preserve">
-    <value>ନିୟୋଜନ ଚ୍ୟାନେଲର ନାମ ପ୍ରବେଶ କରନ୍ତୁ | ଅବ val ଧ ଚ୍ୟାନେଲଗୁଡିକ 403 404 ତ୍ରୁଟି ଘଟାଇବ!</value>
+    <value>ନିୟୋଜନ ଚ୍ୟାନେଲର ନାମ ପ୍ରବେଶ କରନ୍ତୁ | ଅବୈଧ ଚ୍ୟାନେଲଗୁଡିକ 403 404 ତ୍ରୁଟି ଘଟାଇବ!</value>
   </data>
   <data name="Ui.Channel.EnterDeploymentChannelEGProduction" xml:space="preserve">
     <value>ନିୟୋଜନ ଚ୍ୟାନେଲ ପ୍ରବେଶ କରନ୍ତୁ (ଯଥା, ଉତ୍ପାଦନ, zlive, ଲାଇଭ)</value>
@@ -3970,7 +3970,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଏକ ଖେଳ ଆରମ୍ଭ ହେଲେ ଓଭରଲେ ସର୍ଟକଟ୍ |</value>
   </data>
   <data name="Ui.SessionNotify.ResetToDefaults" xml:space="preserve">
-    <value>ଡିଫଲ୍ଟକୁ ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଡିଫଲ୍ଟକୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.ModGenerator" xml:space="preserve">
     <value>ମୋଡ୍ ଜେନେରେଟର |</value>
@@ -3997,7 +3997,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.MiddleOptional" xml:space="preserve">
-    <value>ମଧ୍ୟମ (ବ al କଳ୍ପିକ)</value>
+    <value>ମଧ୍ୟମ (ବୈକଳ୍ପିକ)</value>
   </data>
   <data name="Ui.ModGen.End" xml:space="preserve">
     <value>ଶେଷ</value>
@@ -4006,7 +4006,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>କୋଣ</value>
   </data>
   <data name="Ui.ModGen.NoImageChosen" xml:space="preserve">
-    <value>କ image ଣସି ପ୍ରତିଛବି ଚୟନ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ପ୍ରତିଛବି ଚୟନ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.ModGen.EveryIconIsFilledWithThis" xml:space="preserve">
     <value>ପ୍ରତ୍ୟେକ ଆଇକନ୍ ଏହି ପ୍ରତିଛବିରେ ଭରାଯାଇଥାଏ, ଏହାର ଆକାରରେ କ୍ରପ୍ |</value>
@@ -4030,7 +4030,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଆଇକନ୍ ଫଣ୍ଟକୁ ରିକୋର୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.TwoToneIconsKeepTheirDarker" xml:space="preserve">
-    <value>ଦୁଇଟି ସ୍ୱର ଆଇକନ୍ ଗୋଟିଏ ଫ୍ଲାଟ ଆକୃତି ହେବା ପରିବର୍ତ୍ତେ ସେମାନଙ୍କର ଗା dark ଼ ବିବରଣୀ ରଖେ |</value>
+    <value>ଦୁଇଟି ସ୍ୱର ଆଇକନ୍ ଗୋଟିଏ ଫ୍ଲାଟ ଆକୃତି ହେବା ପରିବର୍ତ୍ତେ ସେମାନଙ୍କର ଗାଢ଼ ବିବରଣୀ ରଖେ |</value>
   </data>
   <data name="Ui.ModGen.KeepIconShading" xml:space="preserve">
     <value>ଆଇକନ୍ ଛାୟା ରଖନ୍ତୁ |</value>
@@ -4072,16 +4072,16 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଖେଳ ସେଟିଙ୍ଗରେ ଏଗୁଡିକ Robloxର |</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
-    <value>ଡିଫଲ୍ଟ ସେଟିଂସମୂହକୁ ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଡିଫଲ୍ଟ ସେଟିଂସମୂହକୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
-    <value>ଡିଫଲ୍ଟ ଭାବରେ ସମସ୍ତ ପସନ୍ଦଗୁଡିକ ପୁନ ore ସ୍ଥାପନ କରନ୍ତୁ |</value>
+    <value>ଡିଫଲ୍ଟ ଭାବରେ ସମସ୍ତ ପସନ୍ଦଗୁଡିକ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>ସେଟିଙ୍ଗ୍ ଫାଇଲ୍ ଲକ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Gbs.MarksTheRobloxSettingsFileRead" xml:space="preserve">
-    <value>Roblox ସେଟିଂସମୂହ ଫାଇଲକୁ କେବଳ ପ read ଼ିବାକୁ ଚିହ୍ନିତ କରେ ତେଣୁ Roblox ଆପଣଙ୍କର ପରିବର୍ତ୍ତନଗୁଡ଼ିକୁ ନବଲିଖନ କରିପାରିବ ନାହିଁ |</value>
+    <value>Roblox ସେଟିଂସମୂହ ଫାଇଲକୁ କେବଳ ପଢ଼ିବାକୁ ଚିହ୍ନିତ କରେ ତେଣୁ Roblox ଆପଣଙ୍କର ପରିବର୍ତ୍ତନଗୁଡ଼ିକୁ ନବଲିଖନ କରିପାରିବ ନାହିଁ |</value>
   </data>
   <data name="Ui.Gbs.UITransparency" xml:space="preserve">
     <value>UI ସ୍ୱଚ୍ଛତା |</value>
@@ -4255,13 +4255,13 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ପ୍ରତ୍ୟେକ ଖେଳ ଉପରେ ବାଛିଥିବା ସର୍ଭରକୁ ସଫା କରନ୍ତୁ ତେଣୁ ପ୍ରତ୍ୟେକ ଖେଳ ପ୍ରତ୍ୟେକ ଖେଳ ପାଇଁ ସର୍ଭର ବ୍ୟବହାର କରେ |</value>
   </data>
   <data name="Ui.Home.NoHistoryYet" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ history ଣସି ଇତିହାସ ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଇତିହାସ ନାହିଁ |</value>
   </data>
   <data name="Ui.Home.GamesYouPlayWillShowUp" xml:space="preserve">
-    <value>ଆପଣ ଖେଳୁଥିବା ଖେଳଗୁଡିକ ଏଠାରେ ଦେଖାଯିବ ଯାହା ଦ୍ you ାରା ଆପଣ ପଛକୁ ଡେଇଁପାରିବେ |</value>
+    <value>ଆପଣ ଖେଳୁଥିବା ଖେଳଗୁଡିକ ଏଠାରେ ଦେଖାଯିବ ଯାହା ଦ୍ୱାରା ଆପଣ ପଛକୁ ଡେଇଁପାରିବେ |</value>
   </data>
   <data name="Ui.Home.NoMatches" xml:space="preserve">
-    <value>କ matches ଣସି ମେଳକ ନାହିଁ |</value>
+    <value>କୌଣସି ମେଳକ ନାହିଁ |</value>
   </data>
   <data name="Ui.Home.NothingInYourHistoryMatchesThat" xml:space="preserve">
     <value>ତୁମର ଇତିହାସରେ କିଛି ନାହିଁ ସେହି ସନ୍ଧାନ ସହିତ ମେଳ ଖାଏ |</value>
@@ -4318,13 +4318,13 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅଗ୍ରଗାମୀ (Alt + Right)</value>
   </data>
   <data name="Ui.Session.ReloadF5" xml:space="preserve">
-    <value>ପୁନ elo ଲୋଡ୍ (F5)</value>
+    <value>ପୁନଃଲୋଡ୍ (F5)</value>
   </data>
   <data name="Ui.Session.SearchOrTypeAnAddress" xml:space="preserve">
     <value>ଏକ ଠିକଣା ଖୋଜ କିମ୍ବା ଟାଇପ୍ କର |</value>
   </data>
   <data name="Ui.Session.ResetZoomCtrl0" xml:space="preserve">
-    <value>ଜୁମ୍ ପୁନ Res ସେଟ୍ କରନ୍ତୁ (Ctrl + 0)</value>
+    <value>ଜୁମ୍ ପୁନଃସେଟ୍ କରନ୍ତୁ (Ctrl + 0)</value>
   </data>
   <data name="Ui.Session.CopyLinkCtrlShiftC" xml:space="preserve">
     <value>ଲିଙ୍କ୍ କପି କରନ୍ତୁ (Ctrl + Shift + C)</value>
@@ -4468,7 +4468,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଦାଖଲ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Session.NoReviews" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ reviews ଣସି ସମୀକ୍ଷା ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସମୀକ୍ଷା ନାହିଁ |</value>
   </data>
   <data name="Ui.Session.WriteReview" xml:space="preserve">
     <value>ଏକ ସମୀକ୍ଷା ଲେଖନ୍ତୁ ...</value>
@@ -4501,7 +4501,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ବର୍ତ୍ତମାନ</value>
   </data>
   <data name="Ui.Session.NoRatings" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ rat ଣସି ମୂଲ୍ୟାୟନ ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମୂଲ୍ୟାୟନ ନାହିଁ |</value>
   </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>ଏହି ରଙ୍ଗ ପରିବର୍ତ୍ତନ କରିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ |</value>
@@ -4558,7 +4558,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଥିମ୍ କୋଡ୍</value>
   </data>
   <data name="Ui.Misc.ForExpertsValidChangesApplyRight" xml:space="preserve">
-    <value>ବିଶେଷଜ୍ଞମାନଙ୍କ ପାଇଁ | ବ id ଧ ପରିବର୍ତ୍ତନ ତୁରନ୍ତ ପ୍ରଯୁଜ୍ୟ |</value>
+    <value>ବିଶେଷଜ୍ଞମାନଙ୍କ ପାଇଁ | ବୈଧ ପରିବର୍ତ୍ତନ ତୁରନ୍ତ ପ୍ରଯୁଜ୍ୟ |</value>
   </data>
   <data name="Ui.Misc.Format" xml:space="preserve">
     <value>ଫର୍ମାଟ୍</value>
@@ -4588,7 +4588,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ନୂତନ ଫୋଲ୍ଡର୍ |</value>
   </data>
   <data name="Ui.Misc.Reload" xml:space="preserve">
-    <value>ପୁନ elo ଲୋଡ୍ କରନ୍ତୁ |</value>
+    <value>ପୁନଃଲୋଡ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc.Duplicate" xml:space="preserve">
     <value>ନକଲ</value>
@@ -4867,7 +4867,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସର୍ଭର ଉଦାହରଣ ID |</value>
   </data>
   <data name="Ui.Pages.OptionalPublicServerInstance" xml:space="preserve">
-    <value>ବ public କଳ୍ପିକ ସାର୍ବଜନୀନ ସର୍ଭର ଉଦାହରଣ |</value>
+    <value>ବୈକଳ୍ପିକ ସାର୍ବଜନୀନ ସର୍ଭର ଉଦାହରଣ |</value>
   </data>
   <data name="Ui.Pages.LaunchGame" xml:space="preserve">
     <value>ଖେଳ ଆରମ୍ଭ କର |</value>
@@ -4936,7 +4936,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ହାର୍ଡୱେର୍ ଏବଂ ଡ୍ରାଇଭର ଅତିକ୍ରମ କରେ |</value>
   </data>
   <data name="Ui.Pages.OverridesThatAffectGPUBehaviorAnd" xml:space="preserve">
-    <value>GPU ଆଚରଣ ଏବଂ ଡ୍ରାଇଭର ବ features ଶିଷ୍ଟ୍ୟ ଉପରେ ପ୍ରଭାବ ପକାଇଥାଏ |</value>
+    <value>GPU ଆଚରଣ ଏବଂ ଡ୍ରାଇଭର ବୈଶିଷ୍ଟ୍ୟ ଉପରେ ପ୍ରଭାବ ପକାଇଥାଏ |</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
     <value>ଆକାର ପରିବର୍ତ୍ତନକାରୀ BAR |</value>
@@ -5014,7 +5014,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସମସ୍ତ ବିଲୋପ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Pages.ResetNIP" xml:space="preserve">
-    <value>NIP ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>NIP ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Pages.SearchFlags" xml:space="preserve">
     <value>ପତାକା ଖୋଜ |</value>
@@ -5044,7 +5044,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଇତିହାସ ସଫା କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Pages.NoChangesRecorded" xml:space="preserve">
-    <value>କ changes ଣସି ପରିବର୍ତ୍ତନ ରେକର୍ଡ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ପରିବର୍ତ୍ତନ ରେକର୍ଡ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Pages.DoubleClickToRevertThisChange" xml:space="preserve">
     <value>ଏହି ପରିବର୍ତ୍ତନକୁ ଫେରାଇବା ପାଇଁ ଦୁଇଥର କ୍ଲିକ୍ କରନ୍ତୁ |</value>
@@ -5152,7 +5152,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଏହି ସଫ୍ଟୱେର୍ NVIDIA ନିଗମ ଦ୍ୱାରା ପ୍ରଦତ୍ତ ଉତ୍ସ କୋଡ୍ ଧାରଣ କରେ | ଫ୍ରେମ୍ ଉତ୍ପାଦନ ସମର୍ଥିତ NVIDIA GPU ଗୁଡ଼ିକରେ NVIDIA ଅପ୍ଟିକାଲ୍ ଫ୍ଲୋ SDK FRUC ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରେ |</value>
   </data>
   <data name="Ui.Misc2.TheClassicTopbarOptionRebuildsTwo" xml:space="preserve">
-    <value>କ୍ଲାସିକ୍ ଟପ୍ ବାର୍ ବିକଳ୍ପ ଦୁଇଟି କମ୍ୟୁନିଟି ମୋଡ୍ ପୁନ re ନିର୍ମାଣ କରେ | 2014 ରୁ 2015 ଟପ୍ ବାର୍ ଏବଂ ଗେମ୍ ମେନୁ କଳାକ work ଶଳ ଏବଂ ଆଚରଣ HockuTM ଦ୍ୱାରା "2014 2015 ଟପ୍ ବାର୍ ଏବଂ ମେନୁ (ଇମ୍ପ୍ରୋଭାଇଜଡ୍ GUI)" ରୁ ଆସିଛି | ଆଧୁନିକ ଟପ୍ ବାର୍ ଲୁଚାଇବା "NoGuiRBX, ଟପ୍ ବାର୍ ଲୁଚାନ୍ତୁ!" ଆଇନଶାଇନ୍ ଦ୍ୱାରା | ଉଭୟ ସେମାନଙ୍କର କ୍ରିଏଟିଭ କମନ୍ସ BY NC ND 4.0 ସର୍ତ୍ତାବଳୀରେ ଧନ୍ୟବାଦ ସହିତ ବ୍ୟବହୃତ ହୁଏ, ସେମାନଙ୍କର ଫାଇଲଗୁଡ଼ିକ ବାନ୍ଧିବା ପରିବର୍ତ୍ତେ ଗେମବନାନାରୁ ସିଧା ଡାଉନଲୋଡ୍ ହୁଏ, ଏବଂ କ author ଣସି ଲେଖକ Voidstrapସହିତ ଜଡିତ ନୁହଁନ୍ତି |</value>
+    <value>କ୍ଲାସିକ୍ ଟପ୍ ବାର୍ ବିକଳ୍ପ ଦୁଇଟି କମ୍ୟୁନିଟି ମୋଡ୍ ପୁନ re ନିର୍ମାଣ କରେ | 2014 ରୁ 2015 ଟପ୍ ବାର୍ ଏବଂ ଗେମ୍ ମେନୁ କଳାକ work ଶଳ ଏବଂ ଆଚରଣ HockuTM ଦ୍ୱାରା "2014 2015 ଟପ୍ ବାର୍ ଏବଂ ମେନୁ (ଇମ୍ପ୍ରୋଭାଇଜଡ୍ GUI)" ରୁ ଆସିଛି | ଆଧୁନିକ ଟପ୍ ବାର୍ ଲୁଚାଇବା "NoGuiRBX, ଟପ୍ ବାର୍ ଲୁଚାନ୍ତୁ!" ଆଇନଶାଇନ୍ ଦ୍ୱାରା | ଉଭୟ ସେମାନଙ୍କର କ୍ରିଏଟିଭ କମନ୍ସ BY NC ND 4.0 ସର୍ତ୍ତାବଳୀରେ ଧନ୍ୟବାଦ ସହିତ ବ୍ୟବହୃତ ହୁଏ, ସେମାନଙ୍କର ଫାଇଲଗୁଡ଼ିକ ବାନ୍ଧିବା ପରିବର୍ତ୍ତେ ଗେମବନାନାରୁ ସିଧା ଡାଉନଲୋଡ୍ ହୁଏ, ଏବଂ କୌଣସି ଲେଖକ Voidstrapସହିତ ଜଡିତ ନୁହଁନ୍ତି |</value>
   </data>
   <data name="Ui.Misc2.20142015TopbarAndMenuBy" xml:space="preserve">
     <value>2014 2015 HockuTM ଦ୍ୱାରା ଟପ୍ ବାର୍ ଏବଂ ମେନୁ |</value>
@@ -5161,16 +5161,16 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସମ୍ପ୍ରଦାୟ ମୋଡ୍ |</value>
   </data>
   <data name="Ui.Misc2.CommunityModsListsRobloxSubmissionsFrom" xml:space="preserve">
-    <value>କମ୍ୟୁନିଟି ମୋଡ୍ ଗେମବାନା ଏବଂ କ୍ଲିକୋଙ୍କ ମୋଡ୍ସରୁ Roblox ଉପସ୍ଥାପନା ତାଲିକାଭୁକ୍ତ କରେ, ଯାହା କିଲିକୋର ମୋଡଲୋଡର୍ ପାଇଁ TheKliko ଦ୍ୱାରା ପରିଚାଳିତ | Voidstrap ମଧ୍ୟ ଅନୁବନ୍ଧିତ ନୁହେଁ କିମ୍ବା ଉଭୟଙ୍କ ଦ୍ୱାରା ଅନୁମୋଦିତ ନୁହେଁ | ସମସ୍ତ ମୋଡ୍, ପ୍ରତିଛବି ଏବଂ ବର୍ଣ୍ଣନା ସେମାନଙ୍କର ଲେଖକଙ୍କର ଅଟେ, ଯେଉଁମାନେ ପ୍ରତ୍ୟେକ ତାଲିକାରେ ଶ୍ରେଷ୍ଠ ଅଟନ୍ତି | Voidstrap କେବଳ ସେମାନଙ୍କର ସାର୍ବଜନୀନ ତଥ୍ୟ ପ read େ ଏବଂ ଆପଣଙ୍କ ତରଫରୁ କ anything ଣସି ଜିନିଷ ଅପଲୋଡ୍ କରେ ନାହିଁ |</value>
+    <value>କମ୍ୟୁନିଟି ମୋଡ୍ ଗେମବାନା ଏବଂ କ୍ଲିକୋଙ୍କ ମୋଡ୍ସରୁ Roblox ଉପସ୍ଥାପନା ତାଲିକାଭୁକ୍ତ କରେ, ଯାହା କିଲିକୋର ମୋଡଲୋଡର୍ ପାଇଁ TheKliko ଦ୍ୱାରା ପରିଚାଳିତ | Voidstrap ମଧ୍ୟ ଅନୁବନ୍ଧିତ ନୁହେଁ କିମ୍ବା ଉଭୟଙ୍କ ଦ୍ୱାରା ଅନୁମୋଦିତ ନୁହେଁ | ସମସ୍ତ ମୋଡ୍, ପ୍ରତିଛବି ଏବଂ ବର୍ଣ୍ଣନା ସେମାନଙ୍କର ଲେଖକଙ୍କର ଅଟେ, ଯେଉଁମାନେ ପ୍ରତ୍ୟେକ ତାଲିକାରେ ଶ୍ରେଷ୍ଠ ଅଟନ୍ତି | Voidstrap କେବଳ ସେମାନଙ୍କର ସାର୍ବଜନୀନ ତଥ୍ୟ ପଢ଼େ ଏବଂ ଆପଣଙ୍କ ତରଫରୁ କୌଣସି ଜିନିଷ ଅପଲୋଡ୍ କରେ ନାହିଁ |</value>
   </data>
   <data name="Ui.Misc2.GithubComKlikosModloaderMarketplace" xml:space="preserve">
-    <value>github.com/klikos modloader / marketplace |</value>
+    <value>github.com/klikos modloader/marketplace</value>
   </data>
   <data name="Ui.Misc2.ModGenerator" xml:space="preserve">
     <value>ମୋଡ୍ ଜେନେରେଟର |</value>
   </data>
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
-    <value>ମେଡଡସମ୍ ଏବଂ ସ୍କ୍ ire ାର୍ଡଡଟ୍ ଦ୍ୱାରା ନିର୍ମିତ Voidstrap ପାଇଁ ମୋଡ୍ ଜେନେରେଟର |</value>
+    <value>ମେଡଡସମ୍ ଏବଂ SquireDot ଦ୍ୱାରା ନିର୍ମିତ Voidstrap ପାଇଁ ମୋଡ୍ ଜେନେରେଟର |</value>
   </data>
   <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
     <value>ଓଭରଲେଜ୍ ଦେଖିପାରିବେ ନାହିଁ?</value>
@@ -5218,10 +5218,10 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଟ୍ରାକ୍ ଅପସାରଣ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.NoTracksClickImportToAdd" xml:space="preserve">
-    <value>କ track ଣସି ଟ୍ରାକ୍ ନାହିଁ | ଅଡିଓ ଯୋଡିବାକୁ ଆମଦାନୀ କ୍ଲିକ୍ କରନ୍ତୁ |</value>
+    <value>କୌଣସି ଟ୍ରାକ୍ ନାହିଁ | ଅଡିଓ ଯୋଡିବାକୁ ଆମଦାନୀ କ୍ଲିକ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.NoTracksMatchYourSearch" xml:space="preserve">
-    <value>କ search ଣସି ଟ୍ରାକ୍ ଆପଣଙ୍କ ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉ ନାହିଁ |</value>
+    <value>କୌଣସି ଟ୍ରାକ୍ ଆପଣଙ୍କ ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉ ନାହିଁ |</value>
   </data>
   <data name="Ui.Misc2.NowPlaying" xml:space="preserve">
     <value>ବର୍ତ୍ତମାନ ଖେଳୁଛି |</value>
@@ -5269,7 +5269,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>କ୍ୟାମେରା ନିୟନ୍ତ୍ରଣ |</value>
   </data>
   <data name="Ui.Misc2.ResetView" xml:space="preserve">
-    <value>ଭ୍ୟୁ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଭ୍ୟୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.Options" xml:space="preserve">
     <value>ବିକଳ୍ପଗୁଡ଼ିକ</value>
@@ -5308,7 +5308,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଆକାର ପରିବର୍ତ୍ତନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.ResetAdjustments" xml:space="preserve">
-    <value>ଆଡଜଷ୍ଟମେଣ୍ଟ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଆଡଜଷ୍ଟମେଣ୍ଟ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.TipUseTheseToFixOrientation" xml:space="preserve">
     <value>ପରାମର୍ଶ: ସଂପୂର୍ଣ୍ଣ ରୂପେ ଫିଟ୍ ହେବା ପାଇଁ ଆରିଏଣ୍ଟେସନ୍ ଫିକ୍ସିଂ କିମ୍ବା ସମ୍ପତ୍ତିର ଆକାର ବଦଳାଇବା ପାଇଁ ଏଗୁଡିକ ବ୍ୟବହାର କରନ୍ତୁ |</value>
@@ -5329,7 +5329,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ତୀବ୍ରତା</value>
   </data>
   <data name="Ui.Misc2.ResetImage" xml:space="preserve">
-    <value>ପ୍ରତିଛବି ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ପ୍ରତିଛବି ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.TipThisWillTintTheImage" xml:space="preserve">
     <value>ଟିପ୍ପଣୀ: ସ୍ୱଚ୍ଛତା ରକ୍ଷା କରିବାବେଳେ ଏହା ପ୍ରତିଛବିକୁ ଟାଇନ୍ କରିବ |</value>
@@ -5350,7 +5350,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ପଠାନ୍ତୁ |</value>
   </data>
   <data name="Ui.Misc2.NoNewsYet" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ news ଣସି ଖବର ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଖବର ନାହିଁ |</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>ନୂତନ Voidstrap ଅଦ୍ୟତନ ଏବଂ ଘୋଷଣା ଏଠାରେ ଦେଖାଯିବ |</value>
@@ -5386,7 +5386,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଫ୍ଲାଗ୍ ପ୍ରୋଫାଇଲ୍ |</value>
   </data>
   <data name="Ui.Misc2.NoSavedProfiles" xml:space="preserve">
-    <value>କ saved ଣସି ସଞ୍ଚିତ ପ୍ରୋଫାଇଲ୍ ନାହିଁ |</value>
+    <value>କୌଣସି ସଞ୍ଚିତ ପ୍ରୋଫାଇଲ୍ ନାହିଁ |</value>
   </data>
   <data name="Ui.Misc2.ClearExistingFlagsFirst" xml:space="preserve">
     <value>ପ୍ରଥମେ ବିଦ୍ୟମାନ ପତାକା ସଫା କର |</value>
@@ -5509,7 +5509,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଡ୍ରାଫ୍ଟ</value>
   </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
-    <value>FFlags ବ Features ଶିଷ୍ଟ୍ୟଗୁଡିକ ବିଷୟରେ ସୂଚନା ପ୍ରଦାନ କରେ |</value>
+    <value>FFlags ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ ବିଷୟରେ ସୂଚନା ପ୍ରଦାନ କରେ |</value>
   </data>
   <data name="Ui.Misc2.CommonFFlagIssues" xml:space="preserve">
     <value>ସାଧାରଣ FFlag ଇସ୍ୟୁ |</value>
@@ -5518,7 +5518,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ବୁଟଷ୍ଟାପର୍ ଇସ୍ୟୁ |</value>
   </data>
   <data name="Ui.Misc2.Features" xml:space="preserve">
-    <value>ବ Features ଶିଷ୍ଟ୍ୟଗୁଡିକ</value>
+    <value>ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ</value>
   </data>
   <data name="Ui.Misc2.Files" xml:space="preserve">
     <value>ଫାଇଲଗୁଡିକ</value>
@@ -5664,7 +5664,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>{0}% ଖେଳାଳିଙ୍କର ଏହା ଅଛି |</value>
   </data>
   <data name="Library.Badges.None" xml:space="preserve">
-    <value>ଏହି ଖେଳର ଏପର୍ଯ୍ୟନ୍ତ କ bad ଣସି ବ୍ୟାଜ୍ ନାହିଁ |</value>
+    <value>ଏହି ଖେଳର ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବ୍ୟାଜ୍ ନାହିଁ |</value>
   </data>
   <data name="Library.Badges.SignedOut" xml:space="preserve">
     <value>ଆପଣ କେଉଁ ବ୍ୟାଜ୍ ଅର୍ଜନ କରିଛନ୍ତି ଦେଖିବା ପାଇଁ Roblox କୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
@@ -5688,7 +5688,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ବ୍ୟକ୍ତିଗତ ସର୍ଭରଗୁଡ଼ିକ ବର୍ତ୍ତମାନ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</value>
   </data>
   <data name="Library.Servers.PrivateEmpty" xml:space="preserve">
-    <value>ଏହି ଖେଳ ପାଇଁ ଆପଣଙ୍କର କ private ଣସି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ନାହିଁ |</value>
+    <value>ଏହି ଖେଳ ପାଇଁ ଆପଣଙ୍କର କୌଣସି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ନାହିଁ |</value>
   </data>
   <data name="Ui.ModGen.LastGenerated" xml:space="preserve">
     <value>ଶେଷ ସୃଷ୍ଟି {0}| Roblox ଅଦ୍ୟତନ କଲାବେଳେ ଏହା ନିଜକୁ ପୁନ build ନିର୍ମାଣ କରେ |</value>
@@ -5709,10 +5709,10 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଏକ ପ୍ରକୃତ ଆଇକନ୍ ଶୀଟ୍ ର ଏକ ଖଣ୍ଡ |</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>ଏହି Roblox ବିଲ୍ଡରୁ{0} ନାମକ ଆଇକନ୍ ଗୁଡିକ ପ read ାଯାଇଥିଲା |</value>
+    <value>ଏହି Roblox ବିଲ୍ଡରୁ {0} ନାମକ ଆଇକନ୍ ଗୁଡିକ ପଢ଼ାଯାଇଥିଲା |</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
-    <value>ଏହି ବିଲ୍ଡରୁ ଆଇକନ୍ ଲେଆଉଟ୍ ପ read ିହେଲା ନାହିଁ, ତେଣୁ ସିଟ୍ ଗୁଡିକରୁ ଆଇକନ୍ଗୁଡ଼ିକ ମିଳିଲା |</value>
+    <value>ଏହି ବିଲ୍ଡରୁ ଆଇକନ୍ ଲେଆଉଟ୍ ପଢ଼ିହେଲା ନାହିଁ, ତେଣୁ ସିଟ୍ ଗୁଡିକରୁ ଆଇକନ୍ଗୁଡ଼ିକ ମିଳିଲା |</value>
   </data>
   <data name="Ui.ModGen.Cancelled" xml:space="preserve">
     <value>ଜେନେରେସନ୍ ବାତିଲ୍ ହେଲା, ତୁମର ପୂର୍ବ ମୋଡ୍ ଯେପରି ରହିଲା |</value>
@@ -5757,7 +5757,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ମୋତେ ଆଶ୍ଚର୍ଯ୍ୟ କର |</value>
   </data>
   <data name="Ui.ModGen.Reset" xml:space="preserve">
-    <value>ଡିଫଲ୍ଟକୁ ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଡିଫଲ୍ଟକୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.ImportTheme" xml:space="preserve">
     <value>ଥିମ୍ ଆମଦାନୀ କରନ୍ତୁ |</value>
@@ -5784,7 +5784,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଶେଷ ହେବା ପାଇଁ ପୂର୍ବରୁ ସୃଷ୍ଟି ହେଉଥିବା ମୋଡ୍ ପାଇଁ ଅପେକ୍ଷା |</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>ହୋମପେଜ ପୃଷ୍ଠଭୂମି Roblox ହୋମ ସ୍କ୍ରିନ ଦେଖିବା ପାଇଁ macOS ରେ ସ୍କ୍ରିନ୍ ରେକର୍ଡିଂ ଆକ୍ସେସ୍ ଆବଶ୍ୟକ କରେ | ସିଷ୍ଟମ୍ ସେଟିଂସମୂହ, ଗୋପନୀୟତା ଏବଂ ସୁରକ୍ଷା, ସ୍କ୍ରିନ୍ ରେକର୍ଡିଂରେ Voidstrap କୁ ଅନୁମତି ଦିଅନ୍ତୁ, ତାପରେ Voidstrap କୁ ପୁନ rest ଆରମ୍ଭ କରନ୍ତୁ | ଏହା କେବଳ Roblox ୱିଣ୍ଡୋ ପ read େ ଏବଂ କ never ଣସି ଜିନିଷକୁ ରେକର୍ଡ କରେ ନାହିଁ କିମ୍ବା ସଞ୍ଚୟ କରେ ନାହିଁ |</value>
+    <value>ହୋମପେଜ ପୃଷ୍ଠଭୂମି Roblox ହୋମ ସ୍କ୍ରିନ ଦେଖିବା ପାଇଁ macOS ରେ ସ୍କ୍ରିନ୍ ରେକର୍ଡିଂ ଆକ୍ସେସ୍ ଆବଶ୍ୟକ କରେ | ସିଷ୍ଟମ୍ ସେଟିଂସମୂହ, ଗୋପନୀୟତା ଏବଂ ସୁରକ୍ଷା, ସ୍କ୍ରିନ୍ ରେକର୍ଡିଂରେ Voidstrap କୁ ଅନୁମତି ଦିଅନ୍ତୁ, ତାପରେ Voidstrap କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ | ଏହା କେବଳ Roblox ୱିଣ୍ଡୋ ପଢ଼େ ଏବଂ କୌଣସି ଜିନିଷକୁ ରେକର୍ଡ କରେ ନାହିଁ କିମ୍ବା ସଞ୍ଚୟ କରେ ନାହିଁ |</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>ମୋଡ୍ ପୃଷ୍ଠାଗୁଡ଼ିକ |</value>
@@ -5796,7 +5796,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ସେଟିଂସମୂହ</value>
   </data>
   <data name="Ui.Main.PaletteNoResults" xml:space="preserve">
-    <value>“{0}” ପାଇଁ କ results ଣସି ଫଳାଫଳ ନାହିଁ |</value>
+    <value>“{0}” ପାଇଁ କୌଣସି ଫଳାଫଳ ନାହିଁ |</value>
   </data>
   <data name="Ui.Main.PaletteSearching" xml:space="preserve">
     <value>ଖୋଜୁଛି |</value>
@@ -5820,7 +5820,7 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
     <value>ଅଧିବେଶନ ଡକ୍, ମୂଳପୃଷ୍ଠା ପୃଷ୍ଠଭୂମି, ସ୍କ୍ରିନ୍ ରଙ୍ଗ ଏବଂ ଖେଳ ଉପକରଣଗୁଡ଼ିକରେ |</value>
   </data>
   <data name="Ui.Shortcuts.EnterValidGameId" xml:space="preserve">
-    <value>ଏକ ବ Game ଧ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
+    <value>ଏକ ବୈଧ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Shortcuts.UnknownGame" xml:space="preserve">
     <value>ଅଜ୍ଞାତ ଖେଳ |</value>
@@ -5848,13 +5848,13 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
 {0}|</value>
   </data>
   <data name="Ui.Shortcuts.InvalidPrivateServer" xml:space="preserve">
-    <value>ଏକ ବ valid ଧ ବ୍ୟକ୍ତିଗତ ସର୍ଭର ଅଂଶୀଦାର ଲିଙ୍କ୍ ପ୍ରବେଶ କରନ୍ତୁ, କିମ୍ବା ଉଭୟ ଗେମ୍ ID ଏବଂ ଆକସେସ୍ କୋଡ୍ ପ୍ରଦାନ କରନ୍ତୁ |</value>
+    <value>ଏକ ବୈଧ ବ୍ୟକ୍ତିଗତ ସର୍ଭର ଅଂଶୀଦାର ଲିଙ୍କ୍ ପ୍ରବେଶ କରନ୍ତୁ, କିମ୍ବା ଉଭୟ ଗେମ୍ ID ଏବଂ ଆକସେସ୍ କୋଡ୍ ପ୍ରଦାନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Shortcuts.InvalidGameId" xml:space="preserve">
-    <value>ଏକ ବ valid ଧ ସାଂଖ୍ୟିକ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
+    <value>ଏକ ବୈଧ ସାଂଖ୍ୟିକ ଖେଳ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Shortcuts.InvalidInstanceId" xml:space="preserve">
-    <value>ଏକ ବ valid ଧ ସର୍ଭର ଉଦାହରଣ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
+    <value>ଏକ ବୈଧ ସର୍ଭର ଉଦାହରଣ ID ପ୍ରବେଶ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Shortcuts.LoadFailed" xml:space="preserve">
     <value>ସଞ୍ଚିତ ସେଟିଂସମୂହ ଲୋଡ୍ କରିବାରେ ବିଫଳ |
@@ -5889,10 +5889,10 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସମାପ୍ତ</value>
   </data>
   <data name="Ui.OverlayStudio.ResetLayer" xml:space="preserve">
-    <value>ସ୍ତର ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସ୍ତର ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.OverlayStudio.ResetAll" xml:space="preserve">
-    <value>ସମସ୍ତ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସମସ୍ତ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.OverlayStudio.QuickPresets" xml:space="preserve">
     <value>ଲେଆଉଟ୍ ପ୍ରିସେଟ୍ |</value>
@@ -5919,7 +5919,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଇଣ୍ଟରାକ୍ଟିଭ୍ ସ୍କ୍ରିନ୍ ଷ୍ଟେଜ୍ |</value>
   </data>
   <data name="Ui.OverlayStudio.StageHint" xml:space="preserve">
-    <value>ନିମ୍ନରେ ଥିବା ମଞ୍ଚରେ ଯେକ any ଣସି ଓଭରଲେଟ୍ କ୍ଲିକ୍ କିମ୍ବା ଡ୍ରାଗ୍ କରନ୍ତୁ, କିମ୍ବା ଏହାକୁ ସ୍ନାପ୍ କରିବା ପାଇଁ 9 ପଏଣ୍ଟ୍ ଆଙ୍କର୍ ଗ୍ରୀଡ୍ ବ୍ୟବହାର କରନ୍ତୁ |</value>
+    <value>ନିମ୍ନରେ ଥିବା ମଞ୍ଚରେ ଯେକୌଣସି ଓଭରଲେଟ୍ କ୍ଲିକ୍ କିମ୍ବା ଡ୍ରାଗ୍ କରନ୍ତୁ, କିମ୍ବା ଏହାକୁ ସ୍ନାପ୍ କରିବା ପାଇଁ 9 ପଏଣ୍ଟ୍ ଆଙ୍କର୍ ଗ୍ରୀଡ୍ ବ୍ୟବହାର କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.OverlayStudio.QuickAnchor" xml:space="preserve">
     <value>ଦ୍ରୁତ 9 ପଏଣ୍ଟ ଆଙ୍କର୍ |</value>
@@ -6042,7 +6042,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଅଧିବେଶନ ଡକ୍ ରୁ ଖୋଲାଯାଇଥିବା ପ୍ରତ୍ୟେକ ଟୁଲ୍ ୱିଣ୍ଡୋ ପାଇଁ ସେଭ୍ ପୋଜିସନ୍ ଏବଂ ପିନ୍ ଷ୍ଟେଟସ୍ ପରିଚାଳନା କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.OverlayStudio.ResetAllPanels" xml:space="preserve">
-    <value>ସମସ୍ତ ପ୍ୟାନେଲ୍ ଅବସ୍ଥାନଗୁଡିକ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସମସ୍ତ ପ୍ୟାନେଲ୍ ଅବସ୍ଥାନଗୁଡିକ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.OverlayStudio.CenterPanel" xml:space="preserve">
     <value>କେନ୍ଦ୍ର</value>
@@ -6069,7 +6069,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଯେତେବେଳେ ଆପଣ {0}ଦବାନ୍ତି ହାର୍ଡୱେର୍ ତ୍ୱରିତ କ୍ୟାପଚର୍ |</value>
   </data>
   <data name="Ui.Clipper.NoShortcutDescription" xml:space="preserve">
-    <value>ହାର୍ଡୱେର୍ ତ୍ୱରିତ କ୍ୟାପଚର୍ | ଏହାକୁ ଖେଳରେ ବ୍ୟବହାର କରିବାକୁ ସର୍ଟକଟ୍ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ହାର୍ଡୱେର୍ ତ୍ୱରିତ କ୍ୟାପଚର୍ | ଏହାକୁ ଖେଳରେ ବ୍ୟବହାର କରିବାକୁ ସର୍ଟକଟ୍ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Clipper.NotifyHint" xml:space="preserve">
     <value>ହାର୍ଡୱେର୍ GPU ଭିଡିଓ ରେକର୍ଡର୍ ଏବଂ ତତକ୍ଷଣାତ୍ ରିପ୍ଲେ କ୍ଲିପର୍ |</value>
@@ -6240,7 +6240,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>କୀ ଦବାନ୍ତୁ ...</value>
   </data>
   <data name="Ui.Clipper.Reset" xml:space="preserve">
-    <value>ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Clipper.StartRecording" xml:space="preserve">
     <value>ରେକର୍ଡିଂ ଆରମ୍ଭ କରନ୍ତୁ |</value>
@@ -6294,7 +6294,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସତେଜ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Clipper.EmptyClips" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ record ଣସି ରେକର୍ଡିଂ କିମ୍ବା କ୍ଲିପ୍ ସଞ୍ଚୟ ହୋଇନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରେକର୍ଡିଂ କିମ୍ବା କ୍ଲିପ୍ ସଞ୍ଚୟ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Clipper.Play" xml:space="preserve">
     <value>ଖେଳନ୍ତୁ |</value>
@@ -6432,16 +6432,16 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ମାଉସ୍ କ୍ଲିକ୍ ର ଭଲ୍ୟୁମ୍ ସ୍ତର ଆଡଜଷ୍ଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Keystrokes.NoFileSelected" xml:space="preserve">
-    <value>କ file ଣସି ଫାଇଲ ଚୟନ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ଫାଇଲ ଚୟନ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Keystrokes.ChooseFile" xml:space="preserve">
     <value>ଫାଇଲ୍ ବାଛନ୍ତୁ |</value>
   </data>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
-    <value>Linux ରେ ଗ୍ଲୋବାଲ୍ ଇନପୁଟ୍ କ୍ୟାପଚର୍ / dev / ଇନପୁଟ୍ / ଇଭେଣ୍ଟ * କୁ ପ read ଼ିବା ଆବଶ୍ୟକ କରେ | ଯଦି ଚାବିଗୁଡ଼ିକ ପଞ୍ଜୀକୃତ ହୁଏ ନାହିଁ, ତେବେ ଆପଣଙ୍କର ଉପଭୋକ୍ତାଙ୍କୁ 'ଇନପୁଟ୍' ଗୋଷ୍ଠୀରେ ଯୋଡନ୍ତୁ: sudo usermod -aG ଇନପୁଟ୍ $ USER |</value>
+    <value>Linux ରେ ଗ୍ଲୋବାଲ୍ ଇନପୁଟ୍ କ୍ୟାପଚର୍ / dev / ଇନପୁଟ୍ / ଇଭେଣ୍ଟ * କୁ ପଢ଼ିବା ଆବଶ୍ୟକ କରେ | ଯଦି ଚାବିଗୁଡ଼ିକ ପଞ୍ଜୀକୃତ ହୁଏ ନାହିଁ, ତେବେ ଆପଣଙ୍କର ଉପଭୋକ୍ତାଙ୍କୁ 'ଇନପୁଟ୍' ଗୋଷ୍ଠୀରେ ଯୋଡନ୍ତୁ: sudo usermod -aG ଇନପୁଟ୍ $ USER |</value>
   </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
-    <value>ଆଚ୍ଛାଦନ ଶ style ଳୀ</value>
+    <value>ଆଚ୍ଛାଦନ ଶୈଳୀ</value>
   </data>
   <data name="Ui.Keystrokes.ThemeDescription" xml:space="preserve">
     <value>କି-ଷ୍ଟ୍ରୋକ ଓଭରଲେଜ୍ ପାଇଁ ଏକ ବିଲ୍ଟ-ଇନ୍ ଭିଜୁଆଲ୍ ଷ୍ଟାଇଲ୍ କିମ୍ବା କଷ୍ଟମ୍ ଥିମ୍ ବାଛନ୍ତୁ |</value>
@@ -6483,7 +6483,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଥିମ୍ ନାମ ଖାଲି ହୋଇପାରିବ ନାହିଁ |</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorInvalid" xml:space="preserve">
-    <value>ଥିମ୍ ନାମ ଅବ alid ଧ ବର୍ଣ୍ଣ ଧାରଣ କରେ |</value>
+    <value>ଥିମ୍ ନାମ ଅବୈଧ ବର୍ଣ୍ଣ ଧାରଣ କରେ |</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorWindowsReserved" xml:space="preserve">
     <value>Windows ଏକ ସ୍ଥାନ କିମ୍ବା ଅବଧି ସହିତ ଶେଷ ହେଉଥିବା ନାମଗୁଡ଼ିକୁ ଅନୁମତି ଦିଏ ନାହିଁ |</value>
@@ -6495,7 +6495,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ନୂତନ ଥିମ୍ ସଞ୍ଚୟ କରିବାରେ ବିଫଳ |</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorSelectFile" xml:space="preserve">
-    <value>ଆମଦାନି କରିବାକୁ ଦୟାକରି ଏକ ବ theme ଧ ଥିମ୍ ଫାଇଲ୍ ଚୟନ କରନ୍ତୁ |</value>
+    <value>ଆମଦାନି କରିବାକୁ ଦୟାକରି ଏକ ବୈଧ ଥିମ୍ ଫାଇଲ୍ ଚୟନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorImportFailed" xml:space="preserve">
     <value>ଥିମ୍ ଫାଇଲ୍ ବିଶ୍ଳେଷଣ କିମ୍ବା ଆମଦାନୀ କରିବାରେ ବିଫଳ |</value>
@@ -6504,7 +6504,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ କିଷ୍ଟ୍ରୋକ ଥିମ୍ '{0}' ବିଲୋପ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
-    <value>ସେହି ନାମ ସହିତ ଏକ ଥିମ୍ ପୂର୍ବରୁ ବିଦ୍ୟମାନ ଅଛି କିମ୍ବା ନାମ ଅବ alid ଧ ଅଟେ |</value>
+    <value>ସେହି ନାମ ସହିତ ଏକ ଥିମ୍ ପୂର୍ବରୁ ବିଦ୍ୟମାନ ଅଛି କିମ୍ବା ନାମ ଅବୈଧ ଅଟେ |</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>ପ୍ରତିଛବି ସ୍ୱଚ୍ଛତା |</value>
@@ -6537,7 +6537,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>RiShade V2 ଏଠାରେ ଅଛି |</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade ବର୍ତ୍ତମାନ ଅଫିସିଆଲ୍ ReShade କୁ Robloxଉପରେ ଏକ ଓଭରଲେଜ୍ ଭାବରେ ଚଲାଇଥାଏ | ତୁମର ଛାୟା ଏବଂ ପ୍ରିସେଟ୍ ପ୍ରତ୍ୟେକ ଫ୍ରେମ୍ ପାଇଁ ପ୍ରଯୁଜ୍ୟ, ଏବଂ Robloxକ୍ଲାଏଣ୍ଟରେ କ nothing ଣସି ଜିନିଷ ଇଞ୍ଜେକ୍ସନ ଦିଆଯାଇନଥାଏ |</value>
+    <value>RiShade ବର୍ତ୍ତମାନ ଅଫିସିଆଲ୍ ReShade କୁ Robloxଉପରେ ଏକ ଓଭରଲେଜ୍ ଭାବରେ ଚଲାଇଥାଏ | ତୁମର ଛାୟା ଏବଂ ପ୍ରିସେଟ୍ ପ୍ରତ୍ୟେକ ଫ୍ରେମ୍ ପାଇଁ ପ୍ରଯୁଜ୍ୟ, ଏବଂ Robloxକ୍ଲାଏଣ୍ଟରେ କୌଣସି ଜିନିଷ ଇଞ୍ଜେକ୍ସନ ଦିଆଯାଇନଥାଏ |</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
     <value>ଏହାକୁ ଏକ୍ସଟେନ୍ସନ୍ ରେ ଟର୍ନ୍ ଅନ୍ କରନ୍ତୁ, ତାପରେ ReShade ମେନୁ ଖୋଲିବାକୁ ଖେଳରେ ହୋମ୍ ଦବାନ୍ତୁ | ଗଭୀରତା ଆବଶ୍ୟକ କରୁଥିବା ପ୍ରିସେଟ୍ ଗୁଡିକ ଆପଣଙ୍କ PC ରେ ଏକ ଆନୁମାନିକ ପ୍ରାପ୍ତ ହୁଏ, ଏବଂ ସ୍କ୍ରିନସଟଗୁଡିକ ପୂର୍ବ ଅପେକ୍ଷା ଭଲ ଦେଖାଯାଏ |</value>
@@ -6564,10 +6564,10 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Mocktail ମାଧ୍ୟମରେ Linux ରେ Roblox ଚଲାଏ।</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>ମକଟେଲ୍ |</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>ରୋଜେମାରି |</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Roblox ଏବଂ Roblox Studio ର macOS ସଂସ୍କରଣକୁ Linuxରେ କିପରି ଚଲାଇଥାଏ ତାହା ବିନ୍ୟାସ କରନ୍ତୁ |</value>
@@ -6630,7 +6630,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Rosemary ଏକ ମ୍ୟାକ୍ ଷ୍ଟାଇଲ୍ ଟାଇଟଲ୍ ବାର୍ ଆଙ୍କିଛି କି ନାହିଁ ତାହା ବାଛନ୍ତୁ କିମ୍ବା ଏହାକୁ ଆପଣଙ୍କ ଡେସ୍କଟପରେ ଛାଡିଦିଅ |</value>
   </data>
   <data name="Menu.Rosemary.TitleBar.Mac" xml:space="preserve">
-    <value>ମ୍ୟାକ୍ ଶ style ଳୀ</value>
+    <value>ମ୍ୟାକ୍ ଶୈଳୀ</value>
   </data>
   <data name="Menu.Rosemary.TitleBar.Desktop" xml:space="preserve">
     <value>ଡେସ୍କଟପ୍</value>
@@ -6710,7 +6710,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Roblox ଆପଣଙ୍କର ବ୍ୟକ୍ତିଗତ ସର୍ଭର ପଠାଇ ନାହିଁ | ଏକ ମୁହୂର୍ତ୍ତରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value>
   </data>
   <data name="PrivateServers.Empty" xml:space="preserve">
-    <value>ଆପଣଙ୍କର ଏପର୍ଯ୍ୟନ୍ତ କ private ଣସି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ନାହିଁ |</value>
+    <value>ଆପଣଙ୍କର ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବ୍ୟକ୍ତିଗତ ସର୍ଭର ନାହିଁ |</value>
   </data>
   <data name="PrivateServers.Yours" xml:space="preserve">
     <value>ଆପଣଙ୍କର</value>
@@ -6755,7 +6755,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଆଉଟପୁଟ୍ ଉପକରଣ</value>
   </data>
   <data name="Ui.Sound.OutputDevice.Description" xml:space="preserve">
-    <value>ଆପଣଙ୍କର ବାକି PC ଅପେକ୍ଷା ଏକ ଭିନ୍ନ ସ୍ପିକର କିମ୍ବା ହେଡସେଟ୍ କୁ Roblox ଅଡିଓ ପଠାନ୍ତୁ | ଯଦି ଏହା ପୁରୁଣା ଉପକରଣ ବ୍ୟବହାର ଜାରି ରଖେ Roblox କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value>
+    <value>ଆପଣଙ୍କର ବାକି PC ଅପେକ୍ଷା ଏକ ଭିନ୍ନ ସ୍ପିକର କିମ୍ବା ହେଡସେଟ୍ କୁ Roblox ଅଡିଓ ପଠାନ୍ତୁ | ଯଦି ଏହା ପୁରୁଣା ଉପକରଣ ବ୍ୟବହାର ଜାରି ରଖେ Roblox କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Sound.SystemDefault" xml:space="preserve">
     <value>ସିଷ୍ଟମ୍ ଡିଫଲ୍ଟ |</value>
@@ -6887,10 +6887,10 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସଂସ୍ଥାପନ</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InstalledRestart" xml:space="preserve">
-    <value>ସଂସ୍ଥାପିତ | ଏହାକୁ ଧାରଣ କରିବା ପାଇଁ Roblox Studio କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value>
+    <value>ସଂସ୍ଥାପିତ | ଏହାକୁ ଧାରଣ କରିବା ପାଇଁ Roblox Studio କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemovedRestart" xml:space="preserve">
-    <value>ଅପସାରିତ ହୋଇଛି | ଏହାକୁ ଅନଲୋଡ୍ କରିବାକୁ Roblox Studio କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |</value>
+    <value>ଅପସାରିତ ହୋଇଛି | ଏହାକୁ ଅନଲୋଡ୍ କରିବାକୁ Roblox Studio କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemoveConfirm" xml:space="preserve">
     <value>Roblox Studioରୁ {0} ଅପସାରଣ କରନ୍ତୁ?</value>
@@ -6911,13 +6911,13 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସୃଷ୍ଟିକର୍ତ୍ତା ଷ୍ଟୋର୍ ବର୍ତ୍ତମାନ ପହଞ୍ଚି ପାରିଲା ନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.EmptyTitle" xml:space="preserve">
-    <value>କ plug ଣସି ପ୍ଲଗଇନ୍ ମିଳିଲା ନାହିଁ |</value>
+    <value>କୌଣସି ପ୍ଲଗଇନ୍ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.EmptySubtitle" xml:space="preserve">
     <value>ଅନ୍ୟ ଏକ ସନ୍ଧାନ ଚେଷ୍ଟା କରନ୍ତୁ, କିମ୍ବା ଏକ ପ୍ଲଗଇନ୍ ଫାଇଲ୍ ଆମଦାନୀ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.EmptyInstalled" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ Studio ଣସି ଷ୍ଟୁଡିଓ ପ୍ଲଗଇନ୍ ସଂସ୍ଥାପିତ ହୋଇନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଷ୍ଟୁଡିଓ ପ୍ଲଗଇନ୍ ସଂସ୍ଥାପିତ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>ଷ୍ଟୁଡିଓ ପ୍ଲଗଇନ୍|*.rbxm;*.rbxmx;*.lua;*.luau</value>
@@ -7004,7 +7004,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଏକ .ROBLOSECURITY କୁକି ଲେପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ saved ଣସି ସଞ୍ଚିତ ଖାତା ନାହିଁ | ଗୋଟିଏ କ୍ଲିକ୍ ସହିତ ଆକାଉଣ୍ଟ୍ ମଧ୍ୟରେ ସୁଇଚ୍ କରିବାକୁ ଗୋଟିଏ ଯୋଡନ୍ତୁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସଞ୍ଚିତ ଖାତା ନାହିଁ | ଗୋଟିଏ କ୍ଲିକ୍ ସହିତ ଆକାଉଣ୍ଟ୍ ମଧ୍ୟରେ ସୁଇଚ୍ କରିବାକୁ ଗୋଟିଏ ଯୋଡନ୍ତୁ |</value>
   </data>
   <data name="Accounts.SelectHint" xml:space="preserve">
     <value>ଏହାର ବିବରଣୀ ଦେଖିବାକୁ ଏକ ଖାତା ଚୟନ କରନ୍ତୁ |</value>
@@ -7079,7 +7079,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସାଇନ୍ ଇନ୍ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Accounts.Status.Failed" xml:space="preserve">
-    <value>ସେହି ସାଇନ୍ ଇନ୍ ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ | କୁକି ଅବ alid ଧ କିମ୍ବା ମିଆଦ ପୂର୍ଣ୍ଣ ହୋଇପାରେ |</value>
+    <value>ସେହି ସାଇନ୍ ଇନ୍ ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ | କୁକି ଅବୈଧ କିମ୍ବା ମିଆଦ ପୂର୍ଣ୍ଣ ହୋଇପାରେ |</value>
   </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
     <value>{0}ସଞ୍ଚୟ ହୋଇଛି |</value>
@@ -7088,7 +7088,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>{0}ଭାବରେ ସାଇନ୍ ଇନ୍ |</value>
   </data>
   <data name="Accounts.MissingLogin" xml:space="preserve">
-    <value>ଏହି ଖାତା ପାଇଁ ସଞ୍ଚିତ ଲଗଇନ୍ ଅନୁପସ୍ଥିତ | ଏହାକୁ ପୁନ restore ସ୍ଥାପନ କରିବାକୁ ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
+    <value>ଏହି ଖାତା ପାଇଁ ସଞ୍ଚିତ ଲଗଇନ୍ ଅନୁପସ୍ଥିତ | ଏହାକୁ ପୁନଃସ୍ଥାପନ କରିବାକୁ ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Accounts.CloseRobloxPrompt" xml:space="preserve">
     <value>Roblox ଚାଲୁଛି | ଏହାକୁ ବନ୍ଦ କରି ଜାରି ରଖ?</value>
@@ -7103,7 +7103,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Robloxରୁ ସାଇନ୍ ଆଉଟ୍ |</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
-    <value>{1} ଅଧିବେଶନର{0} ତଥାପି ବ valid ଧ ଅଟେ |</value>
+    <value>{1} ଅଧିବେଶନର{0} ତଥାପି ବୈଧ ଅଟେ |</value>
   </data>
   <data name="Accounts.Copied" xml:space="preserve">
     <value>କପି କରାଯାଇଛି |</value>
@@ -7118,7 +7118,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Roblox ୱିଣ୍ଡୋରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା ସାଇନ୍ ଅପ୍ କରନ୍ତୁ | ଆପଣ ସାଇନ୍ ଇନ୍ ହେବା ମାତ୍ରେ Voidstrap ଖାତା ସଞ୍ଚୟ କରେ |</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>କ No ଣସି ମାନଚିତ୍ର ସଂସ୍ଥାପିତ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ମାନଚିତ୍ର ସଂସ୍ଥାପିତ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ଏକ ଚାବି ଦବାନ୍ତୁ, Esc ବାତିଲ |</value>
@@ -7157,7 +7157,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>{0}ରୁ ଉତ୍ତର ଦିଅ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NoReviews" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ reviews ଣସି ସମୀକ୍ଷା ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସମୀକ୍ଷା ନାହିଁ |</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.ReviewsUnavailable" xml:space="preserve">
     <value>ସମୀକ୍ଷାଗୁଡିକ ବର୍ତ୍ତମାନ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ |</value>
@@ -7241,7 +7241,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଆଇକନ୍ ସ୍ୱାପ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.SwapIconsHelp" xml:space="preserve">
-    <value>ଯେକ any ଣସି Roblox ମେନୁ କିମ୍ବା ଟପ୍ ବାର୍ ଆଇକନ୍ କୁ ନିଜ ପ୍ରତିଛବି ସହିତ ବଦଳାନ୍ତୁ | ଅଦଳବଦଳ ହୋଇଥିବା ଆଇକନ୍ଗୁଡ଼ିକ ପୁନ ol ନିର୍ମାଣ କରାଯାଏ ନାହିଁ |</value>
+    <value>ଯେକୌଣସି Roblox ମେନୁ କିମ୍ବା ଟପ୍ ବାର୍ ଆଇକନ୍ କୁ ନିଜ ପ୍ରତିଛବି ସହିତ ବଦଳାନ୍ତୁ | ଅଦଳବଦଳ ହୋଇଥିବା ଆଇକନ୍ଗୁଡ଼ିକ ପୁନ ol ନିର୍ମାଣ କରାଯାଏ ନାହିଁ |</value>
   </data>
   <data name="Ui.ModGen.ChooseIcons" xml:space="preserve">
     <value>ଆଇକନ୍ ବାଛନ୍ତୁ |</value>
@@ -7250,7 +7250,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>{0} ଆଇକନ୍ ଗୁଡିକ ଅଦଳବଦଳ ହୋଇଛି |</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
-    <value>କ No ଣସି ଆଇକନ୍ ଏପର୍ଯ୍ୟନ୍ତ ଅଦଳବଦଳ ହୋଇନାହିଁ |</value>
+    <value>କୌଣସି ଆଇକନ୍ ଏପର୍ଯ୍ୟନ୍ତ ଅଦଳବଦଳ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.ModGen.SearchIcons" xml:space="preserve">
     <value>ଆଇକନ୍ ସନ୍ଧାନ କରନ୍ତୁ |</value>
@@ -7262,10 +7262,10 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ପୁନରୁଦ୍ଧାର କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>ତୁମର Roblox ବିଲ୍ଡରୁ ଆଇକନ୍ ପ Reading ଼ିବା ...</value>
+    <value>ତୁମର Roblox ବିଲ୍ଡରୁ ଆଇକନ୍ ପଢ଼ିବା ...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
-    <value>ଆଇକନ୍ ଗୁଡିକ ପ read ିପାରିଲା ନାହିଁ | ଥରେ Roblox ଲଞ୍ଚ କର, ତାପରେ ପୁଣି ଚେଷ୍ଟା କର |</value>
+    <value>ଆଇକନ୍ ଗୁଡିକ ପଢ଼ିପାରିଲା ନାହିଁ | ଥରେ Roblox ଲଞ୍ଚ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.ModGen.SavedThemes" xml:space="preserve">
     <value>ଥିମ୍ ସଞ୍ଚୟ ହୋଇଛି |</value>
@@ -7280,7 +7280,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଆପଣଙ୍କର ଥିମ୍ ଗୁଡିକରେ {0} ସଞ୍ଚୟ ହୋଇଛି |</value>
   </data>
   <data name="Ui.ModGen.NoSavedThemes" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କ saved ଣସି ସଞ୍ଚିତ ଥିମ୍ ନାହିଁ |</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସଞ୍ଚିତ ଥିମ୍ ନାହିଁ |</value>
   </data>
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>ସମାପ୍ତ</value>
@@ -7289,7 +7289,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>AI କୁ ସଂଯୋଗ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
-    <value>ଯେକ any ଣସି AI ଆପ୍ ଯାହା MCP କୁ ସମର୍ଥନ କରେ ତାହା ରିଅଲ୍ ସମୟରେ ପ read ଼ନ୍ତୁ ଏବଂ ଏଡିଟ୍ କରନ୍ତୁ |</value>
+    <value>ଯେକୌଣସି AI ଆପ୍ ଯାହା MCP କୁ ସମର୍ଥନ କରେ ତାହା ରିଅଲ୍ ସମୟରେ ପ read ଼ନ୍ତୁ ଏବଂ ଏଡିଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>କେଉଁ AI ଆପ୍ Voidstrapସହିତ ସଂଯୋଗ କରିବାକୁ ବାଛନ୍ତୁ |</value>
@@ -7313,7 +7313,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ସଂଯୋଗ ...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>{0}ସହିତ ସଂଯୁକ୍ତ | {0}କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ ତେଣୁ ଏହା Voidstrapଧାରଣ କରେ |</value>
+    <value>{0}ସହିତ ସଂଯୁକ୍ତ | {0}କୁ ପୁନଃ ଆରମ୍ଭ କରନ୍ତୁ ତେଣୁ ଏହା Voidstrapଧାରଣ କରେ |</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
     <value>{0}ସହିତ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ | ଏହାର ବିନ୍ୟାସ ଫାଇଲ ନଷ୍ଟ ହୋଇପାରେ, Voidstrap ଲଗ ଦେଖନ୍ତୁ |</value>
@@ -7328,7 +7328,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>{0} Voidstrapବ୍ୟବହାର କରୁଛି |</value>
   </data>
   <data name="Ui.Mcp.Activity.Reading" xml:space="preserve">
-    <value>{0}ପ Reading ିବା |</value>
+    <value>{0} ପଢ଼ିବା |</value>
   </data>
   <data name="Ui.Mcp.Activity.Editing" xml:space="preserve">
     <value>{0}ସମ୍ପାଦନା</value>
@@ -7400,7 +7400,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଡିଫଲ୍ଟ ୱିଣ୍ଡୋ ଆଇକନ୍ |</value>
   </data>
   <data name="Ui.Bootstrapper.DefaultWindowIconDescription" xml:space="preserve">
-    <value>Roblox ୱିଣ୍ଡୋ ଏବଂ ଟାସ୍କ ବାର୍ ରେ ଦେଖାଯାଇଥିବା ଆଇକନ୍ ଯେତେବେଳେ କ game ଣସି ଖେଳ ଆଇକନ୍ ଏହାକୁ ବଦଳାଇବ ନାହିଁ |</value>
+    <value>Roblox ୱିଣ୍ଡୋ ଏବଂ ଟାସ୍କ ବାର୍ ରେ ଦେଖାଯାଇଥିବା ଆଇକନ୍ ଯେତେବେଳେ କୌଣସି ଖେଳ ଆଇକନ୍ ଏହାକୁ ବଦଳାଇବ ନାହିଁ |</value>
   </data>
   <data name="Ui.Bootstrapper.ChooseCustomIcon" xml:space="preserve">
     <value>ଆଇକନ୍ ବାଛନ୍ତୁ |</value>
@@ -7457,13 +7457,13 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଖୋଜୁଛି ...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
-    <value>କ games ଣସି ଖେଳ ମିଳିଲା ନାହିଁ |</value>
+    <value>କୌଣସି ଖେଳ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSearchUnavailable" xml:space="preserve">
     <value>ସନ୍ଧାନ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ, ଏହା ବଦଳରେ ଏକ ପ୍ଲେସ୍ ID ଲେପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoSubplaces" xml:space="preserve">
-    <value>{0}ପାଇଁ କ additional ଣସି ଅତିରିକ୍ତ ଉପପ୍ଲେସ୍ ମିଳିଲା ନାହିଁ |</value>
+    <value>{0}ପାଇଁ କୌଣସି ଅତିରିକ୍ତ ଉପପ୍ଲେସ୍ ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsLoadedSubplaces" xml:space="preserve">
     <value>{1}ପାଇଁ {0} ସବପ୍ଲେସ୍ ଲୋଡ୍ ହୋଇଛି |</value>
@@ -7485,19 +7485,19 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
 
 {1}
 
- Voidstrap ମୋଡ୍ Voidstrap କିପରି କାର୍ଯ୍ୟ କରେ ଏବଂ ଏହାର ସେଟିଙ୍ଗକୁ ପରିବର୍ତ୍ତନ କରିପାରିବ | ଆପଣ ବିଶ୍ trust ାସ କରୁଥିବା ମୋଡ୍ ଟର୍ନ୍ ଅନ୍ କରନ୍ତୁ |</value>
+ Voidstrap ମୋଡ୍ Voidstrap କିପରି କାର୍ଯ୍ୟ କରେ ଏବଂ ଏହାର ସେଟିଙ୍ଗକୁ ପରିବର୍ତ୍ତନ କରିପାରିବ | ଆପଣ ବିଶ୍ୱାସ କରୁଥିବା ମୋଡ୍ ଟର୍ନ୍ ଅନ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
     <value>Voidstrap ମୋଡ୍ |</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
-    <value>କ X ଣସି Voidstrap ମୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ଏକ ପେନ୍ ଖୋଲିନାହିଁ | ମୋଡ୍ ଫୋଲ୍ଡରରେ ମୋଡ୍ ରଖନ୍ତୁ ଏବଂ ସେମାନେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଲୋଡ୍ କରନ୍ତି |</value>
+    <value>କୌଣସି Voidstrap ମୋଡ୍ ଏପର୍ଯ୍ୟନ୍ତ ଏକ ପେନ୍ ଖୋଲିନାହିଁ | ମୋଡ୍ ଫୋଲ୍ଡରରେ ମୋଡ୍ ରଖନ୍ତୁ ଏବଂ ସେମାନେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଲୋଡ୍ କରନ୍ତି |</value>
   </data>
   <data name="Ui.VoidstrapMods.OpenFolder" xml:space="preserve">
     <value>ମୋଡ୍ ଫୋଲ୍ଡର୍ ଖୋଲ |</value>
   </data>
   <data name="Ui.VoidstrapMods.Reload" xml:space="preserve">
-    <value>ମୋଡ୍ ପୁନ elo ଲୋଡ୍ କରନ୍ତୁ |</value>
+    <value>ମୋଡ୍ ପୁନଃଲୋଡ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>ସଂସ୍ଥାପିତ ମୋଡ୍ |</value>
@@ -7560,7 +7560,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ମୋଡ୍ ଏଡିଟର୍: {0}</value>
   </data>
   <data name="Ui.VoidstrapMods.SaveAndReload" xml:space="preserve">
-    <value>ସେଭ୍ ଏବଂ ପୁନ o ଲୋଡ୍ କରନ୍ତୁ |</value>
+    <value>ସେଭ୍ ଏବଂ ପୁନଃଲୋଡ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFileButton" xml:space="preserve">
     <value>ନୂତନ ଫାଇଲ୍ |</value>
@@ -7572,7 +7572,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଫାଇଲ୍ ଡିଲିଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
-    <value>{0}/{1} ସଞ୍ଚୟ ହୋଇଛି ଏବଂ ପୁନ o ଲୋଡ୍ ମୋଡ୍ |</value>
+    <value>{0}/{1} ସଞ୍ଚୟ ହୋଇଛି ଏବଂ ପୁନଃଲୋଡ୍ ମୋଡ୍ |</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>ସକ୍ରିୟ ମୋଡ୍ ପ୍ୟାନ୍ |</value>
@@ -7614,7 +7614,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Voidstrap ମୋଡ୍ (* .vsmod, * .zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>ସେହି ଫାଇଲ୍ ଏକ ବ valid ଧ .ico ଆଇକନ୍ ନୁହେଁ |</value>
+    <value>ସେହି ଫାଇଲ୍ ଏକ ବୈଧ .ico ଆଇକନ୍ ନୁହେଁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} ଆମଦାନୀ ହୋଇପାରିବ ନାହିଁ:
@@ -7667,7 +7667,7 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>ଲାଇବ୍ରେରୀ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ: {0}|</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
-    <value>କ search ଣସି ମୋଡ୍ ଆପଣଙ୍କ ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉ ନାହିଁ |</value>
+    <value>କୌଣସି ମୋଡ୍ ଆପଣଙ୍କ ସନ୍ଧାନ ସହିତ ମେଳ ଖାଉ ନାହିଁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
@@ -7708,7 +7708,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଆପଣ Voidstrap (@{0}) ରୁ ସାଇନ୍ ଆଉଟ୍ ହେବାକୁ ଯାଉଛନ୍ତି | ଆପଣ ଜାରି ରଖିବାକୁ ଚାହୁଁଛନ୍ତି କି?</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInHint" xml:space="preserve">
-    <value>ଆପଣଙ୍କର ନିଜ ମୋଡ୍ ପ୍ରକାଶ କରିବାକୁ GitHub ସହିତ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ | ମୋଡ୍ ସଂସ୍ଥାପନ କରିବା ପାଇଁ କ account ଣସି ଖାତା ଆବଶ୍ୟକ ନାହିଁ |</value>
+    <value>ଆପଣଙ୍କର ନିଜ ମୋଡ୍ ପ୍ରକାଶ କରିବାକୁ GitHub ସହିତ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ | ମୋଡ୍ ସଂସ୍ଥାପନ କରିବା ପାଇଁ କୌଣସି ଖାତା ଆବଶ୍ୟକ ନାହିଁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishingNotSetUp" xml:space="preserve">
     <value>ଏହି ବିଲ୍ଡରେ ପ୍ରକାଶନ ଏପର୍ଯ୍ୟନ୍ତ ସେଟ୍ ହୋଇନାହିଁ | ଆପଣ ତଥାପି ଲାଇବ୍ରେରୀରୁ ମୋଡ୍ ସଂସ୍ଥାପନ କରିପାରିବେ |</value>
@@ -7762,7 +7762,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସମୀକ୍ଷକ ଅତି ନିକଟରୁ ଦେଖିବେ |</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishNotes" xml:space="preserve">
-    <value>କ’ଣ ବଦଳିଛି (ବ al କଳ୍ପିକ)</value>
+    <value>କ’ଣ ବଦଳିଛି (ବୈକଳ୍ପିକ)</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishConfirm" xml:space="preserve">
     <value>ସମୀକ୍ଷା ପାଇଁ ପ୍ରକାଶ କରନ୍ତୁ |</value>
@@ -7777,13 +7777,13 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ପ୍ରକାଶନ କାମ କଲା ନାହିଁ: {0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryFeatured" xml:space="preserve">
-    <value>ବ Feat ଶିଷ୍ଟ୍ୟ</value>
+    <value>ବୈଶିଷ୍ଟ୍ୟ</value>
   </data>
   <data name="Ui.VoidstrapMods.LibrarySearchHint" xml:space="preserve">
     <value>ସନ୍ଧାନ କରନ୍ତୁ, କିମ୍ବା ଟ୍ୟାଗ୍ ଚେଷ୍ଟା କରନ୍ତୁ: ଥିମ୍ ହେଉଛି: ନାମ ଦ୍ୱାରା ଯାଞ୍ଚ କରାଯାଇଛି |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibrarySortFeatured" xml:space="preserve">
-    <value>ପ୍ରଥମେ ବ Feat ଶିଷ୍ଟ୍ୟ |</value>
+    <value>ପ୍ରଥମେ ବୈଶିଷ୍ଟ୍ୟ |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibrarySortRelevance" xml:space="preserve">
     <value>ସର୍ବୋତ୍ତମ ମ୍ୟାଚ୍ |</value>
@@ -7817,12 +7817,12 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଯାଞ୍ଚ ହୋଇନାହିଁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryUnverifiedTooltip" xml:space="preserve">
-    <value>କେବଳ ସ୍ୱୟଂଚାଳିତ ଯାଞ୍ଚଗୁଡ଼ିକ ଏହି ମୋଡ୍ କୁ ଦେଖିଲା | ଯଦି ଆପଣ ଲେଖକଙ୍କୁ ବିଶ୍ trust ାସ କରନ୍ତି ତେବେ ଏହାକୁ ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
+    <value>କେବଳ ସ୍ୱୟଂଚାଳିତ ଯାଞ୍ଚଗୁଡ଼ିକ ଏହି ମୋଡ୍ କୁ ଦେଖିଲା | ଯଦି ଆପଣ ଲେଖକଙ୍କୁ ବିଶ୍ୱାସ କରନ୍ତି ତେବେ ଏହାକୁ ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>@{2} ଦ୍ "ାରା"{0}" {1} ଯାଞ୍ଚ ହୋଇନାହିଁ |
 
-ଯଦି ଆପଣ @{2} ଉପରେ ବିଶ୍ୱାସ ନକରନ୍ତି ତେବେ ଏହାକୁ ସଂସ୍ଥାପନ କରନ୍ତୁ ନାହିଁ | କେବଳ ସ୍ୱୟଂଚାଳିତ ଯା s ୍ଚ ଏହି ମୋଡକୁ ଦେଖିଲା, ବ୍ୟକ୍ତିଗତ ଭାବେ ଏହା ସୁରକ୍ଷିତ ବୋଲି କେହି ନିଶ୍ଚିତ କରିନାହାଁନ୍ତି | ଯେକ way ଣସି ପ୍ରକାରେ
+ଯଦି ଆପଣ @{2} ଉପରେ ବିଶ୍ୱାସ ନକରନ୍ତି ତେବେ ଏହାକୁ ସଂସ୍ଥାପନ କରନ୍ତୁ ନାହିଁ | କେବଳ ସ୍ୱୟଂଚାଳିତ ଯାଞ୍ଚ ଏହି ମୋଡକୁ ଦେଖିଲା, ବ୍ୟକ୍ତିଗତ ଭାବେ ଏହା ସୁରକ୍ଷିତ ବୋଲି କେହି ନିଶ୍ଚିତ କରିନାହାଁନ୍ତି | ଯେକୌଣସି ପ୍ରକାରେ
 
 {3}
 
@@ -7844,7 +7844,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସଂସ୍ଥାପନ କରନ୍ତୁ</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>ଏହି ମୋଡ୍ ଆପଣଙ୍କର Roblox ଖାତା ବ୍ୟବହାର କରିବାକୁ କହିଥାଏ | Voidstrap ଏହା ପାଇଁ Roblox କୁ ଏହାର ଅନୁରୋଧ ପଠାଏ, ତେଣୁ ମୋଡ୍ ଆପଣଙ୍କ ଲଗଇନ୍ କୁକି କୁ କେବେବି ଦେଖେ ନାହିଁ ଏବଂ ଏହାକୁ ଅନ୍ୟତ୍ର ପଠାଇ ପାରିବ ନାହିଁ | ଏହା କେବଳ ସୂଚନା ପ read ିପାରେ, କ୍ରୟ, ବାଣିଜ୍ୟ କିମ୍ବା ସେଟିଂ ପରିବର୍ତ୍ତନ କରିପାରିବ ନାହିଁ | ଯଦି ଆପଣ ମୋଡ୍ ଉପରେ ବିଶ୍ୱାସ କରନ୍ତି ତେବେ କେବଳ ଏହାକୁ ଅନୁମତି ଦିଅନ୍ତୁ |</value>
+    <value>ଏହି ମୋଡ୍ ଆପଣଙ୍କର Roblox ଖାତା ବ୍ୟବହାର କରିବାକୁ କହିଥାଏ | Voidstrap ଏହା ପାଇଁ Roblox କୁ ଏହାର ଅନୁରୋଧ ପଠାଏ, ତେଣୁ ମୋଡ୍ ଆପଣଙ୍କ ଲଗଇନ୍ କୁକି କୁ କେବେବି ଦେଖେ ନାହିଁ ଏବଂ ଏହାକୁ ଅନ୍ୟତ୍ର ପଠାଇ ପାରିବ ନାହିଁ | ଏହା କେବଳ ସୂଚନା ପଢ଼ିପାରେ, କ୍ରୟ, ବାଣିଜ୍ୟ କିମ୍ବା ସେଟିଂ ପରିବର୍ତ୍ତନ କରିପାରିବ ନାହିଁ | ଯଦି ଆପଣ ମୋଡ୍ ଉପରେ ବିଶ୍ୱାସ କରନ୍ତି ତେବେ କେବଳ ଏହାକୁ ଅନୁମତି ଦିଅନ୍ତୁ |</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>ଆପଣଙ୍କର Roblox ଖାତା ବ୍ୟବହାର କରେ (କେବଳ ପ read ନ୍ତୁ, ଆପଣଙ୍କର ଲଗଇନ୍ କେବେବି ଦେଖନ୍ତି ନାହିଁ)</value>
@@ -7967,7 +7967,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>ଏହି ମୋଡ୍ ଅତିରିକ୍ତ ଶକ୍ତି ମାଗେ | ଏହା Voidstrapଭିତରେ ନିଜସ୍ୱ କୋଡ୍ ଚଲାଇପାରେ, ଫାଇଲଗୁଡ଼ିକୁ ନିଜ ଫୋଲ୍ଡରରେ ରଖିବ କିମ୍ବା ୱେବ୍ ୱିଣ୍ଡୋ ଖୋଲିବ |
 
- Voidstrapପ୍ରୋଗ୍ରାମ, ଅନ୍ୟ ଫୋଲ୍ଡର ଏବଂ ଆପଣଙ୍କର Roblox ଲଗଇନକୁ ଅବରୋଧ କରିଥାଏ, କିନ୍ତୁ କ protection ଣସି ସୁରକ୍ଷା ସିଦ୍ଧ ନୁହେଁ | ଯଦି ଆପଣ ଏହି ମୋଡ୍ କିଏ ତିଆରି କରିଛନ୍ତି ତାହା ସମ୍ପୂର୍ଣ୍ଣ ରୂପେ ବିଶ୍ trust ାସ କଲେ କେବଳ ଜାରି ରଖନ୍ତୁ | ଯେତେବେଳେ ମୋଡ୍ ପରିବର୍ତ୍ତନ ହୁଏ ତୁମକୁ ପୁଣି ପଚରାଯିବ |
+ Voidstrapପ୍ରୋଗ୍ରାମ, ଅନ୍ୟ ଫୋଲ୍ଡର ଏବଂ ଆପଣଙ୍କର Roblox ଲଗଇନକୁ ଅବରୋଧ କରିଥାଏ, କିନ୍ତୁ କୌଣସି ସୁରକ୍ଷା ସିଦ୍ଧ ନୁହେଁ | ଯଦି ଆପଣ ଏହି ମୋଡ୍ କିଏ ତିଆରି କରିଛନ୍ତି ତାହା ସମ୍ପୂର୍ଣ୍ଣ ରୂପେ ବିଶ୍ୱାସ କଲେ କେବଳ ଜାରି ରଖନ୍ତୁ | ଯେତେବେଳେ ମୋଡ୍ ପରିବର୍ତ୍ତନ ହୁଏ ତୁମକୁ ପୁଣି ପଚରାଯିବ |
 
 ଏହାକୁ ଅନୁମତି ଦିଅନ୍ତୁ?</value>
   </data>
@@ -8456,10 +8456,10 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଆପଣଙ୍କ ସନ୍ଧାନ ସହ ମେଳ ଖାଉଥିବା ମୋଡ୍ ନାହିଁ</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>ରୋବ୍ଲକ୍ସ |</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ରୋବ୍ଲକ୍ସ ଷ୍ଟୁଡିଓ |</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ସେଟିଂସ ଆମଦାନୀ କରନ୍ତୁ</value>
@@ -8581,7 +8581,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ବନ୍ଧୁ ଅନୁରୋଧ {0} କୁ ପଠାଯାଇଛି |</value>
   </data>
   <data name="Ui.Friends.UserNotFound" xml:space="preserve">
-    <value>{0} ନାମକ କ user ଣସି ଉପଭୋକ୍ତା ମିଳିଲା ନାହିଁ |</value>
+    <value>{0} ନାମକ କୌଣସି ଉପଭୋକ୍ତା ମିଳିଲା ନାହିଁ |</value>
   </data>
   <data name="Ui.Friends.Online" xml:space="preserve">
     <value>ଅନଲାଇନ୍ |</value>
@@ -8623,10 +8623,10 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସମସ୍ତ ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Friends.NoRequests" xml:space="preserve">
-    <value>ଆପଣଙ୍କର କ friend ଣସି ସାଙ୍ଗ ଅନୁରୋଧ ନାହିଁ |</value>
+    <value>ଆପଣଙ୍କର କୌଣସି ସାଙ୍ଗ ଅନୁରୋଧ ନାହିଁ |</value>
   </data>
   <data name="Ui.Friends.NoFriends" xml:space="preserve">
-    <value>ଦେଖାଇବାକୁ କ friends ଣସି ସାଙ୍ଗ ନାହାଁନ୍ତି |</value>
+    <value>ଦେଖାଇବାକୁ କୌଣସି ସାଙ୍ଗ ନାହାଁନ୍ତି |</value>
   </data>
   <data name="Ui.Friends.SignIn" xml:space="preserve">
     <value>ଆପଣଙ୍କର ସାଙ୍ଗମାନଙ୍କୁ ଦେଖିବା ପାଇଁ Voidstrap ରେ Roblox ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
@@ -8806,7 +8806,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ପୂର୍ଣ୍ଣସ୍କ୍ରିନରେ ଆପଣଙ୍କ ମାଉସ ସ୍କ୍ରିନର ଉପରେ ପହଞ୍ଚିଲେ Roblox ଟାଇଟେଲ ବାର ତଳକୁ ଖସିବାକୁ ରୋକେ।</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>ରୋବ୍ଲକ୍ସ VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR ମାଧ୍ୟମରେ ଆପଣଙ୍କ ହେଡସେଟ୍ ରେ Roblox ଚଲାନ୍ତୁ |</value>
@@ -8818,10 +8818,10 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>SteamVR ସଂସ୍ଥାପିତ ହୋଇନାହିଁ | ଏହାକୁ ପ୍ରଥମେ ମ୍ୟାନେଜର୍ ପୃଷ୍ଠାର VR ବିଭାଗରୁ ସଂସ୍ଥାପନ କରନ୍ତୁ |</value>
   </data>
   <data name="Vr.VulkanWarning" xml:space="preserve">
-    <value>ଆପଣଙ୍କର FastFlags Roblox କୁ Vulkan କୁ ପସନ୍ଦ କରେ, କିନ୍ତୁ Roblox VR କେବଳ DirectX 11 ସହିତ କାମ କରେ | ଯେକ way ଣସି ପ୍ରକାରେ VR ରେ ଆରମ୍ଭ ହେବ?</value>
+    <value>ଆପଣଙ୍କର FastFlags Roblox କୁ Vulkan କୁ ପସନ୍ଦ କରେ, କିନ୍ତୁ Roblox VR କେବଳ DirectX 11 ସହିତ କାମ କରେ | ଯେକୌଣସି ପ୍ରକାରେ VR ରେ ଆରମ୍ଭ ହେବ?</value>
   </data>
   <data name="Vr.InstallWarning" xml:space="preserve">
-    <value>Voidstrap Steam ମାଧ୍ୟମରେ SteamVR ସଂସ୍ଥାପନ କରେ ଏବଂ ଆପଣଙ୍କ ହେଡସେଟରେ Roblox ଲଞ୍ଚ କରେ, କିନ୍ତୁ କିଛି Voidstrap ବ features ଶିଷ୍ଟ୍ୟ SteamVR ରେ ପହଞ୍ଚିପାରିବ ନାହିଁ:
+    <value>Voidstrap Steam ମାଧ୍ୟମରେ SteamVR ସଂସ୍ଥାପନ କରେ ଏବଂ ଆପଣଙ୍କ ହେଡସେଟରେ Roblox ଲଞ୍ଚ କରେ, କିନ୍ତୁ କିଛି Voidstrap ବୈଶିଷ୍ଟ୍ୟ SteamVR ରେ ପହଞ୍ଚିପାରିବ ନାହିଁ:
 
 • ଓଭରଲେଜ୍ ଯେପରିକି FPS କାଉଣ୍ଟର, କ୍ରସ୍ ଚେୟାର, କିଷ୍ଟ୍ରୋକ ଏବଂ ସର୍ଭର ସୂଚନା ହେଡସେଟ୍ ଭିତରେ ଦେଖାଯାଏ ନାହିଁ |
 • RiShade ଏବଂ ଅନ୍ୟ ଛାୟାଗୁଡ଼ିକ VR ରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ |
@@ -9133,7 +9133,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ପ୍ରାଇଭେଟ୍ ସର୍ଭର୍</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>R $ {0} |</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>ନିୟନ୍ତ୍ରକ</value>
@@ -9184,7 +9184,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>USB DualSense ଉପଲବ୍ଧ ନାହିଁ | ଯଦି ଏହା ବ୍ୟସ୍ତ ଅଛି ତେବେ ଏହାକୁ ସଂଯୋଗ କରନ୍ତୁ ଏବଂ ଅନ୍ୟ ନିୟନ୍ତ୍ରକ ଉପକରଣଗୁଡ଼ିକୁ ବନ୍ଦ କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Controller.PreviewFailed" xml:space="preserve">
-    <value>ନିୟନ୍ତ୍ରକ ପ୍ରତିକ୍ରିୟା ବନ୍ଦ କରିଦେଲେ | ଏହାକୁ ପୁନ on ସଂଯୋଗ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value>
+    <value>ନିୟନ୍ତ୍ରକ ପ୍ରତିକ୍ରିୟା ବନ୍ଦ କରିଦେଲେ | ଏହାକୁ ପୁନଃସଂଯୋଗ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value>
   </data>
   <data name="Ui.Controller.Device" xml:space="preserve">
     <value>ନିୟନ୍ତ୍ରକ ଉପକରଣ</value>
@@ -9286,7 +9286,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଗ୍ରାଫିକ୍ସ ବ୍ୟାକେଣ୍ଡ୍ |</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>ଯଦି ଆପଣଙ୍କର ଜିପିୟୁରେ କ working ଣସି କାର୍ଯ୍ୟ କରୁଥିବା ଭଲକାନ୍ ଡ୍ରାଇଭର ନାହିଁ ତେବେ OpenGL କୁ ସୁଇଚ୍ କରନ୍ତୁ |</value>
+    <value>ଯଦି ଆପଣଙ୍କର ଜିପିୟୁରେ କୌଣସି କାର୍ଯ୍ୟ କରୁଥିବା ଭଲକାନ୍ ଡ୍ରାଇଭର ନାହିଁ ତେବେ OpenGL କୁ ସୁଇଚ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ଫ୍ରେମ୍ ରେଟ୍ ସୀମା |</value>
@@ -9325,7 +9325,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସ୍ମୃତି ସୀମା</value>
   </data>
   <data name="Menu.Mocktail.MemoryLimit.Description" xml:space="preserve">
-    <value>ରୋବ୍ଲକ୍ସ ପାଇଁ ହାର୍ଡ RAM କ୍ୟାପ୍ | ଅଫ୍ ଅର୍ଥ କ no ଣସି ସୀମା ନାହିଁ |</value>
+    <value>ରୋବ୍ଲକ୍ସ ପାଇଁ ହାର୍ଡ RAM କ୍ୟାପ୍ | ଅଫ୍ ଅର୍ଥ କୌଣସି ସୀମା ନାହିଁ |</value>
   </data>
   <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
     <value>ଫେରାଲ୍ ଗେମ୍ ମୋଡ୍ |</value>
@@ -9469,7 +9469,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଅସୀମିତ |</value>
   </data>
   <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
-    <value>Voidstrap ଉଚ୍ଚ କାର୍ଯ୍ୟକ୍ଷମତା ଇ Engine ୍ଜିନ (ଜିରୋ ଗୁଣବତ୍ତା ହ୍ରାସ)</value>
+    <value>Voidstrap ଉଚ୍ଚ କାର୍ଯ୍ୟକ୍ଷମତା ଇଞ୍ଜିନ (ଜିରୋ ଗୁଣବତ୍ତା ହ୍ରାସ)</value>
   </data>
   <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
     <value>ଉଚ୍ଚ କାର୍ଯ୍ୟଦକ୍ଷତା ଇଞ୍ଜିନ୍ ସକ୍ଷମ କରନ୍ତୁ |</value>
@@ -9481,7 +9481,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସିଷ୍ଟମ୍ ଶକ୍ତି ଏବଂ ପ୍ରାଥମିକତା ବୃଦ୍ଧି |</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>Mocktail ଚାଲୁଥିବାବେଳେ Linux ଶକ୍ତି ପ୍ରୋଫାଇଲକୁ କାର୍ଯ୍ୟଦକ୍ଷତାକୁ ସୁଇଚ୍ କରେ, ପ୍ରସ୍ଥାନରେ ଆପଣଙ୍କର ମୂଳ ପ୍ରୋଫାଇଲ୍ ପୁନ ores ସ୍ଥାପନ କରେ, GameMode କୁ ସକ୍ଷମ କରେ, ଏବଂ CPU ଏବଂ I/O ପ୍ରାଥମିକତା ବ .ାଏ |</value>
+    <value>Mocktail ଚାଲୁଥିବାବେଳେ Linux ଶକ୍ତି ପ୍ରୋଫାଇଲକୁ କାର୍ଯ୍ୟଦକ୍ଷତାକୁ ସୁଇଚ୍ କରେ, ପ୍ରସ୍ଥାନରେ ଆପଣଙ୍କର ମୂଳ ପ୍ରୋଫାଇଲ୍ ପୁନଃସ୍ଥାପନ କରେ, GameMode କୁ ସକ୍ଷମ କରେ, ଏବଂ CPU ଏବଂ I/O ପ୍ରାଥମିକତା ବ .ାଏ |</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
     <value>GPU ଶେଡର୍ କ୍ୟାଚ୍ ଏବଂ ଡ୍ରାଇଭର ବୁଷ୍ଟ |</value>
@@ -9514,7 +9514,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ସର୍ବାଧିକ</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>PC (ୱିଣ୍ଡୋଜ୍ 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>ମୋବାଇଲ୍ (Pixel 7)</value>
@@ -9723,7 +9723,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>+ ବାନ୍ଧିବା ଯୋଡନ୍ତୁ |</value>
   </data>
   <data name="DoubleMovement.ResetBindings" xml:space="preserve">
-    <value>ବନ୍ଧନଗୁଡିକ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ବନ୍ଧନଗୁଡିକ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="DoubleMovement.Section.MouseBindings" xml:space="preserve">
     <value>ମାଉସ୍ ଏବଂ ସ୍କ୍ରୋଲ୍ ବନ୍ଧନ |</value>
@@ -9759,10 +9759,10 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ମାଉସ୍ ଗତି ଡାହାଣ ଷ୍ଟିକ୍ ଡିଫ୍ଲେକ୍ସନ୍ କୁ କେତେ ଅନୁବାଦ କରେ | ଉଚ୍ଚ = ତୀବ୍ର କ୍ୟାମେରା |</value>
   </data>
   <data name="DoubleMovement.ResetDefaults" xml:space="preserve">
-    <value>ଡିଫଲ୍ଟକୁ ପୁନ et ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ଡିଫଲ୍ଟକୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="DoubleMovement.ResetDefaults.Tooltip" xml:space="preserve">
-    <value>ସମସ୍ତ ଡବଲ୍ ମୁଭମେଣ୍ଟ ସେଟିଂସମୂହ କାରଖାନା ଡିଫଲ୍ଟକୁ ପୁନ Res ସେଟ୍ କରନ୍ତୁ |</value>
+    <value>ସମସ୍ତ ଡବଲ୍ ମୁଭମେଣ୍ଟ ସେଟିଂସମୂହ କାରଖାନା ଡିଫଲ୍ଟକୁ ପୁନଃସେଟ୍ କରନ୍ତୁ |</value>
   </data>
   <data name="DoubleMovement.SaveClose" xml:space="preserve">
     <value>ସେଭ୍ ଏବଂ ବନ୍ଦ କରନ୍ତୁ |</value>
@@ -9774,7 +9774,7 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ପ୍ରକ୍ରିୟାକରଣ ...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>ରୋବ୍ଲକ୍ସ FFlags |</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -10291,7 +10291,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>{0} ରୁ {1} ପର୍ଯ୍ୟନ୍ତ</value>
   </data>
   <data name="Stats.Length.MoreThan" xml:space="preserve">
-    <value>{0}+</value>
+    <value>{0} +</value>
   </data>
   <data name="Stats.UnknownGame" xml:space="preserve">
     <value>ଅଜଣା ଗେମ୍</value>
@@ -10354,13 +10354,13 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>ଉପରେ ନିର୍ମିତ |</value>
   </data>
   <data name="Ui.About.Credits.Platforms" xml:space="preserve">
-    <value>ପ୍ଲାଟଫର୍ମ ଏବଂ ବ features ଶିଷ୍ଟ୍ୟଗୁଡିକ</value>
+    <value>ପ୍ଲାଟଫର୍ମ ଏବଂ ବୈଶିଷ୍ଟ୍ୟଗୁଡିକ</value>
   </data>
   <data name="Ui.About.Credits.Froststrap" xml:space="preserve">
-    <value>ଟାଇଟଲ୍ ବାର୍ ଏବଂ ଅନେକ UI ଉପାଦାନ, ମୋଡ୍ ଜେନେରେଟର, ଭର୍ଚୁଆଲ୍ ପ୍ରଦର୍ଶନ ଏବଂ ଆମର କିଛି କଷ୍ଟମ୍ କର୍ସର୍ ବ features ଶିଷ୍ଟ୍ୟ ପାଇଁ ପ୍ରେରଣା |</value>
+    <value>ଟାଇଟଲ୍ ବାର୍ ଏବଂ ଅନେକ UI ଉପାଦାନ, ମୋଡ୍ ଜେନେରେଟର, ଭର୍ଚୁଆଲ୍ ପ୍ରଦର୍ଶନ ଏବଂ ଆମର କିଛି କଷ୍ଟମ୍ କର୍ସର୍ ବୈଶିଷ୍ଟ୍ୟ ପାଇଁ ପ୍ରେରଣା |</value>
   </data>
   <data name="Ui.About.Credits.Fishstrap" xml:space="preserve">
-    <value>ଅନେକ ବ features ଶିଷ୍ଟ୍ୟ ଏବଂ ଚିନ୍ତାଧାରା ପାଇଁ ପ୍ରେରଣା, ଏବଂ ଡକ୍ ଓଭରଲେଜର ସୃଷ୍ଟିକର୍ତ୍ତା |</value>
+    <value>ଅନେକ ବୈଶିଷ୍ଟ୍ୟ ଏବଂ ଚିନ୍ତାଧାରା ପାଇଁ ପ୍ରେରଣା, ଏବଂ ଡକ୍ ଓଭରଲେଜର ସୃଷ୍ଟିକର୍ତ୍ତା |</value>
   </data>
   <data name="Ui.About.Credits.Chevstrap" xml:space="preserve">
     <value>Android ଅନୁପ୍ରୟୋଗ ସହିତ Android ଅନୁପ୍ରୟୋଗ ପାଇଁ ପ୍ରେରଣା |</value>
@@ -10384,10 +10384,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>returnrqt ଦ୍ୱାରା, ଯାହାର ଲାଇସେନ୍ସ ସଂରକ୍ଷିତ |</value>
   </data>
   <data name="Ui.About.Credits.WpfUi" xml:space="preserve">
-    <value>lepoco ଦ୍ every ାରା, ପ୍ରତ୍ୟେକ Voidstrap ୱିଣ୍ଡୋ ପଛରେ UI ଲାଇବ୍ରେରୀ, ଆମର ନିଜ ଫଙ୍କ ମାଧ୍ୟମରେ ବ୍ୟବହୃତ |</value>
+    <value>lepoco ଦ୍ୱାରା, ପ୍ରତ୍ୟେକ Voidstrap ୱିଣ୍ଡୋ ପଛରେ ଥିବା UI ଲାଇବ୍ରେରୀ, ଆମର ନିଜ ଫଙ୍କ ମାଧ୍ୟମରେ ବ୍ୟବହୃତ |</value>
   </data>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
-    <value>crosire ଦ୍ the ାରା, ଶେଡର୍ ରନ୍ ଟାଇମ୍ RiShade ଚାଲିଥାଏ |</value>
+    <value>crosire ଦ୍ୱାରା, RiShade ଚାଲୁଥିବା ଶେଡର୍ ରନ୍ ଟାଇମ୍ |</value>
   </data>
   <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
     <value>ମଡେଲ୍ RiDepth ରୁ ଭଲ ଭାବରେ ପ୍ରସ୍ତୁତ |</value>
@@ -10501,7 +10501,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
     <value>{0} ଏକ ଭୂତ ସହର ଥିଲା ଏବଂ ତୁମେ ଭୂତ |</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
-    <value>କ bad ଣସି ବ୍ୟାଜ୍ ନାହିଁ, ଘଣ୍ଟା ନାହିଁ, ଚାଟ୍ ନାହିଁ | ସନ୍ଦେହରେ ଶାନ୍ତ, ସଚ୍ଚୋଟ ଭାବରେ |</value>
+    <value>କୌଣସି ବ୍ୟାଜ୍ ନାହିଁ, ଘଣ୍ଟା ନାହିଁ, ଚାଟ୍ ନାହିଁ | ସନ୍ଦେହରେ ଶାନ୍ତ, ସଚ୍ଚୋଟ ଭାବରେ |</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
     <value>ରୋବ୍ଲକ୍ସ ରସିଦ ଯାଞ୍ଚ କଲା ଏବଂ {0} ଖାଲି ଫେରି ଆସିଲା |</value>
@@ -10796,5 +10796,185 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>ଶିଖର ଦଳ କାର୍ଯ୍ୟକୁ ଅନୁଭବ କରୁଥିବା କେବଳ ଦୁଇଟି ପାଲ୍ |</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>ଖାତା କାର୍ଯ୍ୟ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap ରୁ ଅପସାରଣ କରନ୍ତୁ |</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>ଏହା Voidstrap ରୁ ସେଭ୍ ହୋଇଥିବା ଲଗଇନ୍ ଡିଲିଟ୍ କରେ | ତୁମର ରୋବ୍ଲକ୍ସ ଆକାଉଣ୍ଟ ପରିବର୍ତ୍ତନ ହୋଇନାହିଁ |</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>କାରବାର</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>ଏହି ଆକାଉଣ୍ଟରେ ପ୍ରତ୍ୟେକ ରୋବକ୍ସ କ୍ରୟ, ବିକ୍ରୟ ଏବଂ ଦେୟ ଦେଖନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>କାରବାର</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>ଏହି ଖାତା ପାଇଁ ରୋବକ୍ସ କାର୍ଯ୍ୟକଳାପ |</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସରେ ଖୋଲନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>କାରବାରର ପ୍ରକାର |</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>ତାରିଖ ପରିସର</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>ସମୁଦାୟ ତାରିଖ ସୀମା ଅନୁସରଣ କରେ, ତାଲିକା ପ୍ରକାର ଅନୁସରଣ କରେ |</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>କ୍ରୟ</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>ବିକ୍ରୟ</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ରୋବକ୍ସ କ୍ରୟ |</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>ଗୋଷ୍ଠୀ ଦେୟ |</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>ପ୍ରିମିୟମ୍ ଦେୟ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>ରୋବକ୍ସ ସ୍ଥାନାନ୍ତର |</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ବାଣିଜ୍ୟ</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ବିକାଶକାରୀ ବିନିମୟ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>ଅନୁବନ୍ଧିତ ବିକ୍ରୟ |</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>ଆୟୋଗ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ବିଜ୍ଞାପନ ଖର୍ଚ୍ଚ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ଫେରସ୍ତ</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ଆଜି |</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>ଗତ 7 ଦିନ |</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>ବିଗତ 30 ଦିନ |</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ଗତ ବର୍ଷ</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ଆସୁଥିବା ରୋବକ୍ସ |</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>ଯାଉଥିବା ରୋବକ୍ସ |</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>ବିଚାରାଧୀନ ରୋବକ୍ସ |</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>ବିକ୍ରୟରୁ ରୋବକ୍ସ ଯାହା ରୋବ୍ଲକ୍ସ ପ୍ରକ୍ରିୟାକରଣ କରୁଛି |</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>ଏହି ପରିସରରେ କୌଣସି କାର୍ଯ୍ୟକଳାପ ନାହିଁ |</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>କାର୍ଯ୍ୟକଳାପ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>ଏହି ଆକାଉଣ୍ଟରେ ଏହି ପ୍ରକାର ପାଇଁ କୌଣସି କାରବାର ନାହିଁ |</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} କାରବାର ଦେଖାଉଛି |</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>ସମସ୍ତ {0} କାରବାର |</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ନୂତନ {0} କାରବାର ଦେଖାଉଛି | ତାଲିକା ସଂକୀର୍ଣ୍ଣ କରିବାକୁ ଏକ ପ୍ରକାର ବାଛନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>ବିଚାରାଧୀନ ଅଛି</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>ଅଧିକ ଦେଖାନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ଏହି ଆକାଉଣ୍ଟରେ କୌଣସି ସେଭ୍ ଲଗଇନ୍ ନାହିଁ | ଏହାକୁ ପୁନର୍ବାର ଆକାଉଣ୍ଟ୍ ମ୍ୟାନେଜର୍ ରେ ଯୋଡନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ଏହି ସଞ୍ଚିତ ଲଗଇନ୍ ଗ୍ରହଣ କରିନଥିଲେ | ଆକାଉଣ୍ଟ୍ ମ୍ୟାନେଜର୍ ରେ ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>ରୋବ୍ଲକ୍ସ ବର୍ତ୍ତମାନ ଅନୁରୋଧଗୁଡିକୁ ସୀମିତ କରୁଛି | ଏକ ମିନିଟରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>କାରବାର ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ | ଏକ ମୁହୂର୍ତ୍ତରେ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>ପ୍ରିମିୟମ୍ ଷ୍ଟାଇପେଣ୍ଡ୍ |</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>ଦ୍ରବ୍ୟର ବିକ୍ରୟ |</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ରୋବକ୍ସ କ୍ରୟ |</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>ପ୍ରିମିୟମ୍ ଷ୍ଟାଇପେଣ୍ଡ୍ |</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>ପ୍ରିମିୟମ୍ ଦେୟ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>ଗ୍ରୁପ୍ ପ୍ରିମିୟମ୍ ଦେୟ |</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>ଗୋଷ୍ଠୀ ଦେୟ |</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>ବାଣିଜ୍ୟ ରୋଜଗାର |</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>ଅନୁବନ୍ଧିତ ବିକ୍ରୟ |</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ବିଜ୍ଞାପନ ରାଜସ୍ୱ</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>କ୍ରୟ</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>ବାଣିଜ୍ୟ ଖର୍ଚ୍ଚ</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ବିଜ୍ଞାପନ ଖର୍ଚ୍ଚ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ବିକାଶକାରୀ ବିନିମୟ</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>ଗୋଷ୍ଠୀ ବିଜ୍ଞାପନ ରାଜସ୍ୱ |</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>ଯୋଗଦାନ ଦେୟ |</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>ଗୋଷ୍ଠୀ ଯୋଗଦାନ ଦେୟ |</value>
   </data>
 </root>

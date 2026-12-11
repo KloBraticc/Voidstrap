@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap no ha pogut eliminar l'encaminament AssetWarp sobrant del fitxer hosts Windows . Roblox no podrà carregar textures ni altres actius fins que no s'elimini. ExecuteuVoidstrap com a administrador per esborrar-lo.</value>
+    <value>Voidstrap no ha pogut eliminar l'encaminament AssetWarp sobrant del fitxer hosts Windows. Roblox no podrà carregar textures ni altres actius fins que no s'elimini. Executeu Voidstrap com a administrador per esborrar-lo.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox ha pegat Fleasion i AssetWarp, de manera que ja no funcionen. Voidstrap ara elimina tot el que queda AssetWarp al vostre sistema, incloses les seves configuracions, la memòria cau i el certificat de seguretat.
 
-Windows us demanarà que confirmeu la supressió del certificat a continuació. Feu clic a Sí per acabar la neteja perquèRoblox continuï funcionant amb normalitat.</value>
+Windows us demanarà que confirmeu la supressió del certificat a continuació. Feu clic a Sí per acabar la neteja perquè Roblox continuï funcionant amb normalitat.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox s'està executant, i en llançar una altra instància es tancarà. Esteu segur que voleu continuar llançant-vos?</value>
@@ -135,7 +135,7 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>Voidstrap no té prou espai al disc per descarregar i instal·lar Roblox. Si us plau, allibereu una mica d'espai al disc i torneu-ho a provar.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>S'estan aplicant modificacions Voidstrap ...</value>
+    <value>S'estan aplicant modificacions Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>S'està configurant {product}...</value>
@@ -184,13 +184,13 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>Els bootstrappers personalitzats només poden tenir un màxim d'elements {0} , té {1}.</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
-    <value>La versió{0} no està definida</value>
+    <value>La versió de {0} no està definida</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
-    <value>La versió{0} no és un número</value>
+    <value>La versió de {0} no és un número</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
-    <value>La versió{0} {1} ja no és compatible</value>
+    <value>La versió {0} {1} ja no és compatible</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} no pot tenir un fill de {1}</value>
@@ -202,13 +202,13 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>No s'ha pogut analitzar el fitxer del tema: {0}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
-    <value>{0} té {1}: {2}no vàlid</value>
+    <value>{0} té {1} no vàlid: {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
     <value>L'element {0} no té l'atribut {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
-    <value>{0} {1} no és un {2}vàlid</value>
+    <value>{0} {1} no és un {2} vàlid</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
     <value>{0} {1} ha de ser més gran que {2}</value>
@@ -331,10 +331,10 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>Voidstrap s'ha desinstal·lat correctament</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox s'està executant, però s'ha de tancar abans de desinstal·lar Voidstrap. Vols tancarRoblox ara?</value>
+    <value>Roblox s'està executant, però s'ha de tancar abans de desinstal·lar Voidstrap. Vols tancar Roblox ara?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox requereix l'ús de components Windows Media Foundation. Sembla que els trobeu a faltar, probablement perquè feu servir una edició N de Windows . Instal·leu-los primer i, a continuació, inicieuRoblox .</value>
+    <value>Roblox requereix l'ús de components Windows Media Foundation. Sembla que els trobeu a faltar, probablement perquè feu servir una edició N de Windows. Instal·leu-los primer i, a continuació, inicieu Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Afegeix senzill</value>
@@ -355,7 +355,7 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>Desa</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Presència rica en discòrdia</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Ajuda</value>
@@ -467,7 +467,7 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>{0} dels jugadors {1}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
-    <value>Jugadors{0}</value>
+    <value>{0} jugadors</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Millor partit</value>
@@ -701,7 +701,7 @@ Si no, informeu d'aquesta excepció mitjançant un [ problemaGitHub ]({1}) junta
     <value>Blau</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Corretja del buit</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap s'ha actualitzat a una nova versió</value>
@@ -772,7 +772,7 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
     <value>Configura altres opcions personalitzables diverses.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Ha de ser un fitxer .ico de diverses mides amb mides de 16 a 128 píxels. Estableix la icona com a "Personalitzada" per utilitzar-la.</value>
+    <value>Ha de ser un fitxer.ico de diverses mides amb mides de 16 a 128 píxels. Estableix la icona com a "Personalitzada" per utilitzar-la.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Icona personalitzada</value>
@@ -784,7 +784,7 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
     <value>Títol</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>Configureu com hauria de ser Voidstrap .</value>
+    <value>Configureu com hauria de ser Voidstrap.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>Tema global</value>
@@ -870,12 +870,12 @@ Més informació:
     <value>Saps què estàs fent?</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>ElsFast Flags són extremadament potents, ja que només estan pensats per ser utilitzats pels enginyers Roblox . Tot i que poden ser molt útils, configurar-los manualment pot causar greus problemes d'estabilitat i funcionalitat. NO feu servir l'editor si no esteu segur del que esteu fent.
+    <value>ElsFast Flags són extremadament potents, ja que només estan pensats per ser utilitzats pels enginyers Roblox. Tot i que poden ser molt útils, configurar-los manualment pot causar greus problemes d'estabilitat i funcionalitat. NO feu servir l'editor si no esteu segur del que esteu fent.
 
 NO utilitzeu això per importar "llistes de banderes" grans fetes per altres persones que prometen millorar el rendiment o tal. Estan subjectes als problemes esmentats anteriorment i us causaran problemes, ja que no sabreu del tot el que estan canviant. Si estàveu a punt de fer-ho, TORNAR.</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>Controleu com es configuren els paràmetres i les funcions específiques del motor Roblox .</value>
+    <value>Controleu com es configuren els paràmetres i les funcions específiques del motor Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox redueix la qualitat de renderització en funció de com s'escala la pantalla a Windows.</value>
@@ -915,13 +915,13 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Seguiment de l'activitat</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
-    <value>Permet que qualsevol persona s'uneixi al joc en què estàs actualment a través del teu perfil Discord .</value>
+    <value>Permet que qualsevol persona s'uneixi al joc en què estàs actualment a través del teu perfil Discord.</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>Permet la incorporació a l'activitat</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
-    <value>Mostra el compte Roblox amb el qual estàs jugant al teu perfil Discord .</value>
+    <value>Mostra el compte Roblox amb el qual estàs jugant al teu perfil Discord.</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
     <value>Mostra el compte Roblox</value>
@@ -933,7 +933,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Tancament automàtic quan es tanca Roblox</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>Aquí, podeu fer que altres programes s'iniciïn automàticament amb Roblox .</value>
+    <value>Aquí, podeu fer que altres programes s'iniciïn automàticament amb Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>Llançar Arguments</value>
@@ -969,7 +969,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Aquesta funció requereix que el seguiment de l'activitat estigui habilitat i que l'aplicació d'escriptori Discord estigui instal·lada i en funcionament. [Més informació]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>El joc Roblox al qual estàs jugant es mostrarà al teu perfil Discord . [No funciona?]({0})</value>
+    <value>El joc Roblox al qual estàs jugant es mostrarà al teu perfil Discord. [No funciona?]({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>Mostra l'activitat del joc</value>
@@ -984,7 +984,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Integracions</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Gestioneu i apliqueu modificacions de fitxers al client del joc Roblox .</value>
+    <value>Gestioneu i apliqueu modificacions de fitxers al client del joc Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Vegeu informació sobre com gestionar i crear modificacions.</value>
@@ -997,7 +997,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Obriu la carpeta de modificacions</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Trieu quin tipus d'emoji hauria d'utilitzar Roblox .</value>
+    <value>Trieu quin tipus d'emoji hauria d'utilitzar Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipus d'emoji preferit</value>
@@ -1039,10 +1039,10 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Els canvis tindran efecte la propera vegada que inicieu Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>ConfiguracióVoidstrap desada!</value>
+    <value>Configuració Voidstrap desada!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>ConfiguracióVoidstrap</value>
+    <value>Configuració Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Trieu l'idioma preferit</value>
@@ -1119,7 +1119,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Sistema per defecte</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Instal·ladorVoidstrap</value>
+    <value>Instal·lador Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Benvingut</value>
@@ -1140,7 +1140,7 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Gràcies per descarregar Voidstrap.
 
-Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qualsevol dels paràmetres de Voidstrapdesprés de la instal·lació.</value>
+Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qualsevol dels paràmetres de Voidstrap després de la instal·lació.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1162,11 +1162,11 @@ Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qual
     <value>Icona del menú Inici</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>S'ha instal·latVoidstrap ! 
+    <value>S'ha instal·lat Voidstrap! 
  
-Roblox s'instal·larà quan l'inicieu ambVoidstrap per primera vegada. Abans d'això, és possible que vulgueu ajustar la configuració deVoidstrap . 
+Roblox s'instal·larà quan l'inicieu amb Voidstrap per primera vegada. Abans d'això, és possible que vulgueu ajustar la configuració de Voidstrap. 
  
-No utilitzeu la drecera "Roblox Player"Voidstrap no s'executarà amb ella. SiVoidstrap no apareix quan s'inicia des del lloc web, obriuRoblox ambVoidstrap una vegada des de l'escriptori per solucionar-ho. 
+No utilitzeu la drecera "Roblox Player"Voidstrap no s'executarà amb ella. Si Voidstrap no apareix quan s'inicia des del lloc web, obriu Roblox amb Voidstrap una vegada des de l'escriptori per solucionar-ho. 
  
 Què t'agradaria fer?</value>
   </data>
@@ -1208,7 +1208,7 @@ Qualsevol cosa que estigui bloquejada o en ús es netejarà automàticament un c
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Comproveu primer el [Voidstrap Wiki]({0}) per veure si aquest problema ja s'ha solucionat amb una solució.
 
-Si no, si us plau, informeu d'aquesta excepció als responsables d'aquesta bifurcació. NO informeu això als problemes GitHub deVoidstrap , ja que es tracta d'una compilació no oficial.</value>
+Si no, si us plau, informeu d'aquesta excepció als responsables d'aquesta bifurcació. NO informeu això als problemes GitHub de Voidstrap, ja que es tracta d'una compilació no oficial.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1266,7 +1266,7 @@ Esteu segur que voleu continuar?</value>
     <value>S'està carregant, espereu...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
-    <value>Partidaris deVoidstrap</value>
+    <value>Partidaris de Voidstrap</value>
   </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Història del joc</value>
@@ -1298,7 +1298,7 @@ Si us plau, suprimiu manualment Voidstrap.exe de la ubicació d'instal·lació o
     <value>Configureu els paràmetres de l'aplicació, com ara el comportament d'escala DPI i [optimitzacions de pantalla completa]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox encara no s'ha instal·lat. Si us plau, inicieuRoblox amb Voidstrap almenys una vegada abans d'intentar utilitzar aquesta opció.</value>
+    <value>Roblox encara no s'ha instal·lat. Si us plau, inicieu Roblox amb Voidstrap almenys una vegada abans d'intentar utilitzar aquesta opció.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Esteu segur que voleu cancel·lar la instal·lació?</value>
@@ -1316,10 +1316,10 @@ Si us plau, suprimiu manualment Voidstrap.exe de la ubicació d'instal·lació o
     <value>Extreu les icones Roblox a la carpeta</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Et permet utilitzar la gamma d'icones Roblox de Voidstrapper a les teves dreceres. [Veure com.]({0})</value>
+    <value>Et permet utilitzar la gamma d'icones Roblox de Voidstrap per a les teves dreceres. [Veure com.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap no pot escriure al registre Windows . És probable que un antivirus interfereixi i provoqui problemes. Si us plau, comproveu que no hi hagi res que restringeixi el funcionament deVoidstrap .</value>
+    <value>Voidstrap no pot escriure al registre Windows. És probable que un antivirus interfereixi i provoqui problemes. Si us plau, comproveu que no hi hagi res que restringeixi el funcionament de Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Restableix-ho tot als valors predeterminats</value>
@@ -1334,7 +1334,7 @@ Si us plau, suprimiu manualment Voidstrap.exe de la ubicació d'instal·lació o
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
     <value>El mode de prova facilita la prova iterativa de com afecta la vostra configuració a Roblox. 
  
-Mentre està activat, s'iniciarà automàticament Robloxdesprés de tancar Configuració i tornarà a obrir Configuració després de tancar Roblox, en un cicle fins que el desactiveu. 
+Mentre està activat, s'iniciarà automàticament Roblox després de tancar Configuració i tornarà a obrir Configuració després de tancar Roblox, en un cicle fins que el desactiveu. 
  
 Voleu habilitar el mode de prova?</value>
   </data>
@@ -1353,13 +1353,13 @@ Voleu habilitar el mode de prova?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Vulcan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Carrega</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>S'està cancel·lant l'actualització de Roblox .</value>
+    <value>S'està cancel·lant l'actualització de Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Canal</value>
@@ -1428,7 +1428,7 @@ Voleu habilitar el mode de prova?</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>S'ha produït un error en llançar-se perquè falta un client.
-Activeu les actualitzacions Roblox .</value>
+Activeu les actualitzacions Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Registres dels jugadors</value>
@@ -1455,19 +1455,19 @@ Activeu les actualitzacions Roblox .</value>
     <value>Copia el text</value>
   </data>
   <data name="Menu.Channel.HWAccel.DisableRestart" xml:space="preserve">
-    <value>L'acceleració de maquinari es desactivarà la propera vegada que s'iniciï Voidstrap .</value>
+    <value>L'acceleració de maquinari es desactivarà la propera vegada que s'iniciï Voidstrap.</value>
   </data>
   <data name="Menu.Channel.HWAccel.EnableRestart" xml:space="preserve">
-    <value>L'acceleració de maquinari es tornarà a habilitar la propera vegada que s'iniciï Voidstrap .</value>
+    <value>L'acceleració de maquinari es tornarà a habilitar la propera vegada que s'iniciï Voidstrap.</value>
   </data>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Últimes novetats i anuncis</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Sobri</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
-    <value>Configureu els temps d'execució de Linux amb què Voidstrap llança Roblox . Sober executa el reproductor, Vinegar executa Studio. Voidstrap només canvia les opcions que anul·leu explícitament.</value>
+    <value>Configureu els temps d'execució de Linux amb què Voidstrap llança Roblox. Sober executa el reproductor, Vinegar executa Studio. Voidstrap només canvia les opcions que anul·leu explícitament.</value>
   </data>
   <data name="Menu.Sober.Default" xml:space="preserve">
     <value>Utilitzeu Sober per defecte</value>
@@ -1491,7 +1491,7 @@ Activeu les actualitzacions Roblox .</value>
     <value>Permet el permís del gamepad</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>Permet que Sober sol·liciti accés als jocs connectats. Els canvis de permís poden necessitar un altre llançament de Sober .</value>
+    <value>Permet que Sober sol·liciti accés als jocs connectats. Els canvis de permís poden necessitar un altre llançament de Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>Tanca amb permís</value>
@@ -1551,7 +1551,7 @@ Activeu les actualitzacions Roblox .</value>
     <value>Experiència de consola</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>Utilitza l'experiència d'estil de consola Roblox .</value>
+    <value>Utilitza l'experiència d'estil de consola Roblox.</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>Emmagatzematge del servei secret</value>
@@ -1593,7 +1593,7 @@ Activeu les actualitzacions Roblox .</value>
     <value>Esborra el tipus de lletra</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>Utilitza una representació de text més nítida després de reiniciar Voidstrap .</value>
+    <value>Utilitza una representació de text més nítida després de reiniciar Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>Fons personalitzat</value>
@@ -1620,7 +1620,7 @@ Activeu les actualitzacions Roblox .</value>
     <value>Teló de fons de la finestra</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Trieu el material que es mostra darrere de les finestres Voidstrap .</value>
+    <value>Trieu el material que es mostra darrere de les finestres Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom de la pàgina</value>
@@ -1634,13 +1634,13 @@ Activeu les actualitzacions Roblox .</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>ATURAR: LLEGIR ABANS DE CONTINUAR
 
-Si inicieu sessió a Roblox VNG per primera vegada, migra el vostre compte a VNG . Roblox indica que ja no podreu utilitzar aquest compte a l'aplicació global Roblox .
+Si inicieu sessió a Roblox VNG per primera vegada, migra el vostre compte a VNG. Roblox indica que ja no podreu utilitzar aquest compte a l'aplicació global Roblox.
 
-Tracteu aquesta migració del compte com a permanent. Voidstrap no pot revertir-ho. Desinstal·lar VNG o desactivar aquesta opció no restaura l'accés global al compte. S'aplicaran restriccions regionals i del compte VNG .
+Tracteu aquesta migració del compte com a permanent. Voidstrap no pot revertir-ho. Desinstal·lar VNG o desactivar aquesta opció no restaura l'accés global al compte. S'aplicaran restriccions regionals i del compte VNG.
 
 La baixada dels fitxers sol no migra el vostre compte. Iniciar sessió o iniciar-se amb un compte existent pot exposar aquest compte a la migració.
 
-Continueu només si accepteu perdre l'accés global a l'aplicació per a qualsevol compte que utilitzeu amb VNG . El botó Sí es desbloqueja després de deu segons.</value>
+Continueu només si accepteu perdre l'accés global a l'aplicació per a qualsevol compte que utilitzeu amb VNG. El botó Sí es desbloqueja després de deu segons.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>N'estàs segur?</value>
@@ -1651,7 +1651,7 @@ Continueu només si accepteu perdre l'accés global a l'aplicació per a qualsev
 Escriviu la frase exacta que es mostra a continuació per acceptar aquestes restriccions i continuar.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1693,7 +1693,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>Restaurar</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Llegint els adaptadors de xarxa Windows ...</value>
+    <value>Llegint els adaptadors de xarxa Windows...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>S'està esperant l'aprovació de l'administrador i s'està aplicant MTU...</value>
@@ -1834,7 +1834,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>La retícula està configurada, però en aquest procés no s'ha trobat ni una finestra de retícula ni cap punt de mira de compositor actiu.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Les estadístiques estan configurades, però no s'ha trobat cap finestra d'estadístiques en aquest procés. Això no estableix un error de creació ni descarta un altre procés Voidstrap .</value>
+    <value>Les estadístiques estan configurades, però no s'ha trobat cap finestra d'estadístiques en aquest procés. Això no estableix un error de creació ni descarta un altre procés Voidstrap.</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>El client sense fronteres cobreix el seu monitor</value>
@@ -1861,7 +1861,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>Opacitat WPF</value>
   </data>
   <data name="OverlayDiagnostics.PixelsUnknown" xml:space="preserve">
-    <value>La visibilitat, l'opacitat i les banderes superiors no demostren que els píxels s'estan presentant, sense obstacles o visibles per a l'usuari. Aquest informe no verifica el lliurament i l'oclusió del marc GPU .</value>
+    <value>La visibilitat, l'opacitat i les banderes superiors no demostren que els píxels s'estan presentant, sense obstacles o visibles per a l'usuari. Aquest informe no verifica el lliurament i l'oclusió del marc GPU.</value>
   </data>
   <data name="OverlayDiagnostics.Place" xml:space="preserve">
     <value>Identificador del lloc de l'observador d'activitats</value>
@@ -1879,7 +1879,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>{0:HH:mm:ss.fff zzz}mostrat, actualitzat cada segon i canvis de finestra</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Aquestes lectures descriuen aquest procés Voidstrap . És possible que Windows pertanyi a un altre procés no aparegui a la llista.</value>
+    <value>Aquestes lectures descriuen aquest procés Voidstrap. És possible que Windows pertanyi a un altre procés no aparegui a la llista.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Superposició d'estadístiques</value>
@@ -2094,7 +2094,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>No s'ha pogut iniciar Roblox.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>{0} màxim</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Desconegut</value>
@@ -2112,7 +2112,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>Roblox limita les cerques del servidor. Es mostra el recompte des de fa {0} , s'actualitza de nou a {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Aquest servidor no es troba a la part de la llista de servidors públics compartits Roblox , comprovant de nou a {0}.</value>
+    <value>Aquest servidor no es troba a la part de la llista de servidors públics compartits Roblox, comprovant de nou a {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>Vist per última vegada fa {0} . Aquest servidor no forma part de la llista de servidors públics que comparteix Roblox ara mateix.</value>
@@ -2121,7 +2121,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
     <value>Aquest servidor privat no es troba a la llista de servidors que pot veure el vostre compte, de manera que no es pot llegir el seu recompte de jugadors.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox només comparteix el nombre de jugadors del servidor privat amb un compte iniciat. Inicieu la sessió aRoblox a Voidstrap per veure'l.</value>
+    <value>Roblox només comparteix el nombre de jugadors del servidor privat amb un compte iniciat. Inicieu la sessió a Roblox a Voidstrap per veure'l.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox no inclou servidors reservats, utilitzats per a teleports i festes, de manera que el seu recompte de jugadors no es pot llegir.</value>
@@ -2166,16 +2166,16 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>No s'ha pogut aplicar el perfil i no s'ha pogut restaurar la configuració anterior.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Voleu substituir el perfil desat "{0}" amb la vostra configuració actual?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>S'ha desat "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Apliqueu "{0}"? Això substitueix la configuració actual de Voidstrap i FastFlagsi, a continuació, torna a obrir la configuració de Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Apliqueu "{0}"? Això substitueix la configuració actual de Voidstrap i FastFlagsi, a continuació, torna a obrir la configuració de Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>S'ha aplicat el perfil. Reinicieu Voidstrap per actualitzar totes les pàgines de configuració.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Reinicia ara</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Vols suprimir el perfil desat "{0}"? La vostra configuració actual es mantindrà com està.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>S'ha suprimit "{0}".</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>No s'ha pogut completar l'acció del perfil: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>Perfils de configuració global</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Apliqueu "{0}"? Això substitueix la vostra configuració global actual de Roblox . Torna a unir-te a Roblox per veure tots els canvis.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>Apliqueu "{0}"? Això substitueix la vostra configuració global actual de Roblox. Torna a unir-te a Roblox per veure tots els canvis.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>S'ha aplicat "{0}"</value></data>
-  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>No s'ha pogut escriure el fitxer de configuració Roblox . Tanca Roblox i torna-ho a provar.</value></data>
+  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>No s'ha pogut escriure el fitxer de configuració Roblox. Tanca Roblox i torna-ho a provar.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>Encamineu el trànsit Roblox per SwiftTunnel mentre altres aplicacions utilitzen la vostra connexió normal</value></data>
   <data name="SwiftTunnel.Description" xml:space="preserve"><value>SwiftTunnel és un optimitzador de connexió de jocs Windows amb túnel dividit i selecció de relleus regionals</value></data>
   <data name="SwiftTunnel.Setup" xml:space="preserve"><value>La instal·lació descarrega l'última versió oficial de SwiftTunnel i obre l'aplicació d'escriptori després de la configuració. Inicia la sessió i tria la teva connexió allà. L'optimització de la xarxa pot requerir accés d'administrador</value></data>
@@ -2189,10 +2189,10 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>S'està descarregant SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>No s'ha pogut obrir la configuració de SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>La configuració deSwiftTunnel ha retornat el codi {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>No s'ha pogut completar l'acció SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>L'entrada de desinstal·lació de SwiftTunnel està incompleta. Elimineu SwiftTunnel de la configuració de Windows , les aplicacions</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>No s'ha pogut completar l'acció SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>L'entrada de desinstal·lació de SwiftTunnel està incompleta. Elimineu SwiftTunnel de la configuració de Windows, les aplicacions</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel no ha pogut restaurar la seva configuració de xarxa. Els seus fitxers es van conservar perquè es pugui tornar a intentar la neteja</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Eliminar SwiftTunnel completament? Primer es restaura el controlador de xarxa i la configuració del sistema i després es desinstal·la SwiftTunnel . Un cop comença, no es pot cancel·lar.</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Eliminar SwiftTunnel completament? Primer es restaura el controlador de xarxa i la configuració del sistema i després es desinstal·la SwiftTunnel. Un cop comença, no es pot cancel·lar.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>L'eliminació deSwiftTunnel no s'ha pogut acabar. TanqueuSwiftTunnel i torneu-ho a provar amb accés d'administrador</value></data>
   <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel s'instal·la en una carpeta compartida o no reconeguda. Mou-lo a la seva pròpia carpetaSwiftTunnel abans d'utilitzar l'eliminació completa</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel no està instal·lat. Instal·leu-lo primer des d'Extensions</value></data>
@@ -2207,7 +2207,7 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap està llest.
 
-Roblox es baixarà quan l'inicieu a través deVoidstrap per primera vegada. Podeu ajustar la vostra configuració abans d'iniciar-lo.
+Roblox es baixarà quan l'inicieu a través de Voidstrap per primera vegada. Podeu ajustar la vostra configuració abans d'iniciar-lo.
 
 Què t'agradaria fer?</value>
   </data>
@@ -2443,7 +2443,7 @@ Què t'agradaria fer?</value>
     <value>Imatge de fons</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Importa una imatge, un vídeo o un GIF com a fons Voidstrap .</value>
+    <value>Importa una imatge, un vídeo o un GIF com a fons Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Estableix des de la il·luminació de la imatge a la importació. Podeu canviar-ho després.</value>
@@ -2455,7 +2455,7 @@ Què t'agradaria fer?</value>
     <value>Mostra el fons a tot arreu</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>Utilitza el fons darrere de cada finestra Voidstrap , no només la principal.</value>
+    <value>Utilitza el fons darrere de cada finestra Voidstrap, no només la principal.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Neu</value>
@@ -2473,7 +2473,7 @@ Què t'agradaria fer?</value>
     <value>Cantonades de les finestres</value>
   </data>
   <data name="Ui.Appearance.WindowCornersDescription" xml:space="preserve">
-    <value>Com són rodones les cantonades de cada finestra Voidstrap .</value>
+    <value>Com són rodones les cantonades de cada finestra Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.CornerRoundness" xml:space="preserve">
     <value>Rodoneïtat de cantonada</value>
@@ -2497,7 +2497,7 @@ Què t'agradaria fer?</value>
     <value>Teló de fons de la finestra</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>Trieu el material darrere de les finestres Voidstrap .</value>
+    <value>Trieu el material darrere de les finestres Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>Tipus de lletra de l'aplicació</value>
@@ -2644,10 +2644,10 @@ Què t'agradaria fer?</value>
     <value>Explorador de mods</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Visualitzeu i gestioneu fitxers a la vostra instal·lació Roblox .</value>
+    <value>Visualitzeu i gestioneu fitxers a la vostra instal·lació Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Trieu si les vostres modificacions s'apliquen al reproductor Roblox , Roblox Studioo tots dos.</value>
+    <value>Trieu si les vostres modificacions s'apliquen al reproductor Roblox, Roblox Studioo tots dos.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Aplicar modificacions a</value>
@@ -2659,7 +2659,7 @@ Què t'agradaria fer?</value>
     <value>Estil del cursor</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Utilitzeu el cursor Roblox , un estil integrat o les vostres pròpies imatges.</value>
+    <value>Utilitzeu el cursor Roblox, un estil integrat o les vostres pròpies imatges.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Cursor personalitzat</value>
@@ -2746,7 +2746,7 @@ Què t'agradaria fer?</value>
     <value>Skybox Manager</value>
   </data>
   <data name="Ui.Mods.ChooseASkyboxOnceVoidstrapDownloads" xml:space="preserve">
-    <value>Trieu un skybox una vegada. Voidstrap es descarrega i l'aplica de manera segura quan s'inicia Roblox .</value>
+    <value>Trieu un skybox una vegada. Voidstrap es descarrega i l'aplica de manera segura quan s'inicia Roblox.</value>
   </data>
   <data name="Ui.Mods.CustomSkybox" xml:space="preserve">
     <value>Skybox personalitzat</value>
@@ -3061,7 +3061,7 @@ Què t'agradaria fer?</value>
     <value>Desa com a fitxer</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Exploreu els actius Roblox , previsualitzeu els fitxers i creeu substitucions de modificacions.</value>
+    <value>Exploreu els actius Roblox, previsualitzeu els fitxers i creeu substitucions de modificacions.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Tanca l'Explorador de mods</value>
@@ -3103,7 +3103,7 @@ Què t'agradaria fer?</value>
     <value>Cerca mods</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Trieu si el vostre Fast Flags s'aplica al reproductor Roblox , Roblox Studioo tots dos.</value>
+    <value>Trieu si el vostre Fast Flags s'aplica al reproductor Roblox, Roblox Studioo tots dos.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Aplica Fast Flags a</value>
@@ -3154,7 +3154,7 @@ Què t'agradaria fer?</value>
     <value>Ajustar la qualitat de les textures. Els nivells més alts augmenten la qualitat.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>Controla la distància de renderització de l'herba als jocs Roblox . Establiu els dos valors a 0 per desactivar l'herba.</value>
+    <value>Controla la distància de renderització de l'herba als jocs Roblox. Establiu els dos valors a 0 per desactivar l'herba.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Distància d'herba</value>
@@ -3268,7 +3268,7 @@ Què t'agradaria fer?</value>
     <value>ElsNVIDIA FFlags només són per a usuaris avançats</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Aquesta configuració canvia el perfil de controlador NVIDIA amb el qual s'executa Roblox . Un valor incorrecte pot reduir el vostre FPS, afegir retard d'entrada, provocar tartamudes, fallades visuals o bloquejos, i fins i tot pot impedir que s'iniciï Roblox . Els canvis es guarden al controlador NVIDIA , de manera que es mantenen després de tancar o desinstal·lar Voidstrap.</value>
+    <value>Aquesta configuració canvia el perfil de controlador NVIDIA amb el qual s'executa Roblox. Un valor incorrecte pot reduir el vostre FPS, afegir retard d'entrada, provocar tartamudes, fallades visuals o bloquejos, i fins i tot pot impedir que s'iniciï Roblox. Els canvis es guarden al controlador NVIDIA, de manera que es mantenen després de tancar o desinstal·lar Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Per desfer-los, obriu l'Editor avançat i utilitzeu Restableix NIP, que torna a posar cada paràmetre NVIDIA per a Roblox al controlador predeterminat. Només si no els podeu restablir aquí, actualitzeu o torneu a instal·lar els controladors NVIDIA per restaurar els valors predeterminats.</value>
@@ -3286,7 +3286,7 @@ Què t'agradaria fer?</value>
     <value>Desactiveu RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Tanca RobloxCrashHandler després que Robloxhagi acabat d'iniciar-se amb seguretat</value>
+    <value>Tanca RobloxCrashHandler després que Roblox hagi acabat d'iniciar-se amb seguretat</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>Optimització TASX</value>
@@ -3322,16 +3322,16 @@ Què t'agradaria fer?</value>
     <value>Els fitxers de registre antics se suprimiran.</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogs" xml:space="preserve">
-    <value>RegistresVoidstrap</value>
+    <value>Registres Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>Els registresVoidstrap se suprimiran.</value>
+    <value>Els registres Voidstrap se suprimiran.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>Netegeu la memòria cau Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>Suprimeix tots els fitxers dels directoris de memòria cau de Robloxper alliberar espai al disc. Els jocs es carregaran temporalment més lentament després d'això!</value>
+    <value>Suprimeix tots els fitxers dels directoris de memòria cau de Roblox per alliberar espai al disc. Els jocs es carregaran temporalment més lentament després d'això!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Neteja</value>
@@ -3472,7 +3472,7 @@ Què t'agradaria fer?</value>
     <value>Necessita XWayland a Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>El títol, el nom del joc, la icona del joc i la informació del servidor només s'apliquen a Wayland quan Executar Roblox a XWayland està activat a la pàgina Sober .</value>
+    <value>El títol, el nom del joc, la icona del joc i la informació del servidor només s'apliquen a Wayland quan Executar Roblox a XWayland està activat a la pàgina Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Deixa en blanc per mantenir el títol Roblox conjunts</value>
@@ -3520,7 +3520,7 @@ Què t'agradaria fer?</value>
     <value>RPC avançat</value>
   </data>
   <data name="Ui.Integrations.ChooseWhatDiscordShows" xml:space="preserve">
-    <value>Trieu què mostra Discord .</value>
+    <value>Trieu què mostra Discord.</value>
   </data>
   <data name="Ui.Integrations.GameName" xml:space="preserve">
     <value>Nom del joc</value>
@@ -3577,7 +3577,7 @@ Què t'agradaria fer?</value>
     <value>Bloquejador de telemetria</value>
   </data>
   <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloqueja la telemetria Roblox . L'accés d'administrador és necessari una vegada.</value>
+    <value>Bloqueja la telemetria Roblox. L'accés d'administrador és necessari una vegada.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>DesbloquejadorFPS</value>
@@ -3673,7 +3673,7 @@ Què t'agradaria fer?</value>
     <value>Instal·leu la ubicació</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>Mou on està instal·lat Voidstrap . L'aplicació es reinicia automàticament quan s'hagi acabat.</value>
+    <value>Mou on està instal·lat Voidstrap. L'aplicació es reinicia automàticament quan s'hagi acabat.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>Navega...</value>
@@ -3688,7 +3688,7 @@ Què t'agradaria fer?</value>
     <value>Inicieu Roblox sense Voidstrap</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>Unir-vos a un joc des del vostre navegador obre Roblox directament, i el llançament des de Voidstrap el tanca un cop s'inicia Roblox . Les superposicions i totes les altres funcions del joc Voidstrap deixen de funcionar.</value>
+    <value>Unir-vos a un joc des del vostre navegador obre Roblox directament, i el llançament des de Voidstrap el tanca un cop s'inicia Roblox. Les superposicions i totes les altres funcions del joc Voidstrap deixen de funcionar.</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identificar</value>
@@ -3703,7 +3703,7 @@ Què t'agradaria fer?</value>
     <value>Canviador de resolució (en joc)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>S'aplica al monitor seleccionat mentre esteu en un joc Roblox , i després restaura la vostra resolució anterior quan sortiu.</value>
+    <value>S'aplica al monitor seleccionat mentre esteu en un joc Roblox, i després restaura la vostra resolució anterior quan sortiu.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>Sol·liciteu només un PlaceId específic</value>
@@ -3796,19 +3796,19 @@ Què t'agradaria fer?</value>
     <value>Tard (desactivar)</value>
   </data>
   <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Manté la versió que teniu durant 1 dia després de cada actualització de Roblox , de manera que primer es solucionen els errors primerencs i després s'actualitzen per si sols. Una instal·lació que falta o està trencada sempre s'actualitza immediatament</value>
+    <value>Manté la versió que teniu durant 1 dia després de cada actualització de Roblox, de manera que primer es solucionen els errors primerencs i després s'actualitzen per si sols. Una instal·lació que falta o està trencada sempre s'actualitza immediatament</value>
   </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mode d'eficiència</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
-    <value>PrioritatRoblox</value>
+    <value>Prioritat Roblox</value>
   </data>
   <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
     <value>Quan està desactivat, Roblox no s'actualitzarà a versions més noves.</value>
   </data>
   <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Actualitzacions deRoblox</value>
+    <value>Actualitzacions de Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Canals</value>
@@ -3835,7 +3835,7 @@ Què t'agradaria fer?</value>
     <value>Backend del renderitzador</value>
   </data>
   <data name="Ui.Channel.ChoosesTheGraphicsBackendVoidstrapDraws" xml:space="preserve">
-    <value>Tria el backend gràfic amb el qual es dibuixa Voidstrap . Automàtica tria la més ràpida que admet el vostre sistema. Canviar-ho tindrà efecte la propera vegada que s'iniciï Voidstrap .</value>
+    <value>Tria el backend gràfic amb el qual es dibuixa Voidstrap. Automàtica tria la més ràpida que admet el vostre sistema. Canviar-ho tindrà efecte la propera vegada que s'iniciï Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
     <value>Superposició</value>
@@ -3859,7 +3859,7 @@ Què t'agradaria fer?</value>
     <value>Notificació de prova</value>
   </data>
   <data name="Ui.SessionNotify.ThisIsHowVoidstrapNotificationsLook" xml:space="preserve">
-    <value>Així es veuen les notificacions Voidstrap .</value>
+    <value>Així es veuen les notificacions Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.SendATestNotification" xml:space="preserve">
     <value>Envia una notificació de prova</value>
@@ -3928,7 +3928,7 @@ Què t'agradaria fer?</value>
     <value>Velocitat de sortida</value>
   </data>
   <data name="Ui.SessionNotify.VoidstrapHeader" xml:space="preserve">
-    <value>CapçaleraVoidstrap</value>
+    <value>Capçalera Voidstrap</value>
   </data>
   <data name="Ui.SessionNotify.BadgesAndTheShortcutReminderFollow" xml:space="preserve">
     <value>Les insígnies i el recordatori de la drecera segueixen Server</value>
@@ -3976,7 +3976,7 @@ Què t'agradaria fer?</value>
     <value>Generador de mods</value>
   </data>
   <data name="Ui.ModGen.RecolourRobloxSMenuAndTop" xml:space="preserve">
-    <value>Torneu a pintar el menú de Robloxi les icones de la barra superior i, a continuació, deseu-lo com a mod.</value>
+    <value>Torneu a pintar el menú de Roblox i les icones de la barra superior i, a continuació, deseu-lo com a mod.</value>
   </data>
   <data name="Ui.ModGen.Original" xml:space="preserve">
     <value>Original</value>
@@ -4069,7 +4069,7 @@ Què t'agradaria fer?</value>
     <value>Generar mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Aquests són els propis de Robloxa la configuració del joc</value>
+    <value>Aquests són els propis de Roblox a la configuració del joc</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Restableix la configuració predeterminada</value>
@@ -4228,7 +4228,7 @@ Què t'agradaria fer?</value>
     <value>Micro Profiler</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
-    <value>Activa el servidor de microperfiladors Roblox .</value>
+    <value>Activa el servidor de microperfiladors Roblox.</value>
   </data>
   <data name="Ui.Gbs.OnScreenProfiler" xml:space="preserve">
     <value>Perfilador de pantalla</value>
@@ -4351,7 +4351,7 @@ Què t'agradaria fer?</value>
     <value>Tanca (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Consell: comenceu amb !yt, !w, !rbx o !dev per cercar aquest lloc immediatament</value>
+    <value>Consell: comenceu amb!yt, !w, !rbx o!dev per cercar aquest lloc immediatament</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Iniciant el navegador</value>
@@ -4363,7 +4363,7 @@ Què t'agradaria fer?</value>
     <value>Cerca pestanyes</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>SessióVoidstrap</value>
+    <value>Sessió Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Amics en aquest servidor</value>
@@ -4696,7 +4696,7 @@ Què t'agradaria fer?</value>
     <value>Comandament col·locat davant de Studio, per exemple gamemoderun o mangohud.</value>
   </data>
   <data name="Ui.Misc.RobloxDeploymentChannelVinegarDownloadsStudio" xml:space="preserve">
-    <value>El canal de desplegamentRoblox Vinegar descarrega Studio des.</value>
+    <value>El canal de desplegament Roblox Vinegar descarrega Studio des.</value>
   </data>
   <data name="Ui.Misc.ForcedVersion" xml:space="preserve">
     <value>Versió forçada</value>
@@ -4711,7 +4711,7 @@ Què t'agradaria fer?</value>
     <value>Arrel de vi</value>
   </data>
   <data name="Ui.Misc.PathToTheWineBuildVinegar" xml:space="preserve">
-    <value>El camí a la compilació Wine hauria d'utilitzar Vinegar . Deixeu buit per al paquet.</value>
+    <value>El camí a la compilació Wine hauria d'utilitzar Vinegar. Deixeu buit per al paquet.</value>
   </data>
   <data name="Ui.Misc.Bundled" xml:space="preserve">
     <value>Empaquetat</value>
@@ -4915,7 +4915,7 @@ Què t'agradaria fer?</value>
     <value>Límit de velocitat de fotogrames de l'aplicació de fons</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Limita la velocitat de fotogrames màxima quan l'aplicació s'executa en segon pla per reduir l'ús de GPU i CPU .</value>
+    <value>Limita la velocitat de fotogrames màxima quan l'aplicació s'executa en segon pla per reduir l'ús de GPU i CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Modes de baixa latència</value>
@@ -5026,7 +5026,7 @@ Què t'agradaria fer?</value>
     <value>Afegiu una configuració NVIDIA per començar.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Exportar .NIP</value>
+    <value>Exportar.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Copiar banderes</value>
@@ -5110,7 +5110,7 @@ Què t'agradaria fer?</value>
     <value>Rojo, obert a Extensions</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>ConnectorVoidstrap Studio, obert a Extensions</value>
+    <value>Connector Voidstrap Studio, obert a Extensions</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Canvia la ubicació d'instal·lació</value>
@@ -5125,7 +5125,7 @@ Què t'agradaria fer?</value>
     <value>Col·laboradors principals</value>
   </data>
   <data name="Ui.Misc2.ThePeopleWhoMadeVoidstrapPossible" xml:space="preserve">
-    <value>Les persones que van fer possible Voidstrap .</value>
+    <value>Les persones que van fer possible Voidstrap.</value>
   </data>
   <data name="Ui.Misc2.LoveEveryoneWithAPurpose" xml:space="preserve">
     <value>Estima a tothom amb un propòsit.</value>
@@ -5437,7 +5437,7 @@ Què t'agradaria fer?</value>
     <value>Obriu el canal d'anuncis al vostre navegador</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>S'estan carregant els últims anuncis de Roblox ...</value>
+    <value>S'estan carregant els últims anuncis de Roblox...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>Servidor de descàrrega</value>
@@ -5593,7 +5593,7 @@ Què t'agradaria fer?</value>
     <value>Integració d'escriptoriLinux</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>Voidstrap s'afegirà al menú de l'aplicació i es registrarà als enllaços Roblox . També podeu crear un llançador a l'escriptori.</value>
+    <value>Voidstrap s'afegirà al menú de l'aplicació i es registrarà als enllaços Roblox. També podeu crear un llançador a l'escriptori.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>Creeu un llançador d'escriptori</value>
@@ -5691,7 +5691,7 @@ Tornar a provar l'eliminació?</value>
     <value>No tens servidors privats per a aquest joc.</value>
   </data>
   <data name="Ui.ModGen.LastGenerated" xml:space="preserve">
-    <value>Darrera generació de {0}. Es reconstrueix quan s'actualitza Roblox .</value>
+    <value>Generat per última vegada {0}. Es reconstrueix quan s'actualitza Roblox.</value>
   </data>
   <data name="Ui.ModGen.RegenerateMod" xml:space="preserve">
     <value>Regenerar mod</value>
@@ -5709,7 +5709,7 @@ Tornar a provar l'eliminació?</value>
     <value>Un tros d'un full d'icones real</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Les icones anomenades{0} es van llegir d'aquesta compilació Roblox .</value>
+    <value>S'han llegit {0} icones anomenades d'aquesta compilació de Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>No s'ha pogut llegir el disseny de les icones d'aquesta compilació, de manera que les icones es troben als fulls.</value>
@@ -5784,7 +5784,7 @@ Tornar a provar l'eliminació?</value>
     <value>Esperant que finalitzi el mod que ja s'està generant</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>El fons de la pàgina d'inici necessita accés a la gravació de pantalla a macOS per veure la pantalla d'inici de Roblox . Permet Voidstrap a Configuració del sistema, Privadesa i seguretat, Enregistrament de pantalla i, a continuació, reinicieu Voidstrap . Només llegeix la finestra Roblox i mai no enregistra ni desa res.</value>
+    <value>El fons de la pàgina d'inici necessita accés a la gravació de pantalla a macOS per veure la pantalla d'inici de Roblox. Permet Voidstrap a Configuració del sistema, Privadesa i seguretat, Enregistrament de pantalla i, a continuació, reinicieu Voidstrap. Només llegeix la finestra Roblox i mai no enregistra ni desa res.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Pàgines de modificacions</value>
@@ -5805,7 +5805,7 @@ Tornar a provar l'eliminació?</value>
     <value>1 resultat</value>
   </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
-    <value>Resultats{0}</value>
+    <value>{0} resultats</value>
   </data>
   <data name="Ui.Bootstrapper.FullscreenNormal" xml:space="preserve">
     <value>Finestra normal</value>
@@ -6114,7 +6114,7 @@ Error: {0}</value>
     <value>Registre a l'inici del joc</value>
   </data>
   <data name="Ui.Clipper.RecordOnGameStartHint" xml:space="preserve">
-    <value>Inicia la gravació automàticament quan comença una sessió de joc Roblox .</value>
+    <value>Inicia la gravació automàticament quan comença una sessió de joc Roblox.</value>
   </data>
   <data name="Ui.Clipper.RedBorder" xml:space="preserve">
     <value>Vora vermella de la pantalla</value>
@@ -6285,7 +6285,7 @@ Error: {0}</value>
     <value>S'està iniciant la captura...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>S'està inicialitzant la canalització de captura GPU ...</value>
+    <value>S'està inicialitzant la canalització de captura GPU...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>Clips desats</value>
@@ -6345,7 +6345,7 @@ Error: {0}</value>
     <value>1 Mod aplicat</value>
   </data>
   <data name="Ui.Main.ModsApplied" xml:space="preserve">
-    <value>S'han aplicat modificacions{0}</value>
+    <value>{0} modificacions aplicades</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Tecles de teclat</value>
@@ -6540,7 +6540,7 @@ Error: {0}</value>
     <value>RiShade ara executa l' ReShade oficial com a superposició a la part superior de Roblox. Els vostres ombrejats i presets s'apliquen a cada fotograma i mai no s'injecta res al client Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Enceneu-lo a Extensions i, a continuació, premeu Inici al joc per obrir el menú ReShade . Els valors predefinits que necessiten profunditat tenen una estimació al vostre PC i les captures de pantalla es veuen millor que mai.</value>
+    <value>Enceneu-lo a Extensions i, a continuació, premeu Inici al joc per obrir el menú ReShade. Els valors predefinits que necessiten profunditat tenen una estimació al vostre PC i les captures de pantalla es veuen millor que mai.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Obre a Extensions</value>
@@ -6567,7 +6567,7 @@ Error: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Romaní</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Configureu com Rosemary executa les versions macOS de Roblox i Roblox Studio a Linux.</value>
@@ -6657,7 +6657,7 @@ Error: {0}</value>
     <value>Utilitzeu OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>Amaga Vulkan de Rosemary , de manera que Roblox utilitza el seu renderitzador OpenGL . Prova això si el joc no mostra res.</value>
+    <value>Amaga Vulkan de Rosemary, de manera que Roblox utilitza el seu renderitzador OpenGL. Prova això si el joc no mostra res.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>Rosemary és nou i encara experimental.</value>
@@ -6666,7 +6666,7 @@ Error: {0}</value>
     <value>Mostra els preferits de Roblox a la biblioteca</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>Afegeix els jocs que has fet preferits a Roblox a la teva biblioteca Voidstrap .</value>
+    <value>Afegeix els jocs que has fet preferits a Roblox a la teva biblioteca Voidstrap.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>Alertes d'actualització de jocs preferits</value>
@@ -6896,7 +6896,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Eliminar {0} de Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Inicieu la sessió primer a Roblox . Els connectors es descarreguen amb el vostre compte Roblox .</value>
+    <value>Inicieu la sessió primer a Roblox. Els connectors es descarreguen amb el vostre compte Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Aquest connector és de pagament. Compra-lo primer a Creator Store.</value>
@@ -6905,7 +6905,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Roblox no ha pogut enviar aquest connector en aquest moment. Torna-ho a provar més tard.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Aquest fitxer no és un connector Roblox Studio .</value>
+    <value>Aquest fitxer no és un connector Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>No s'ha pogut contactar amb Creator Store en aquest moment.</value>
@@ -7001,7 +7001,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>El canvi de compte necessita Sober. Rosemary manté el seu propi inici de sessió, així que canvieu a Soberper utilitzar els comptes desats.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Enganxeu una galeta .ROBLOSECURITY</value>
+    <value>Enganxeu una galeta.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Encara no hi ha cap compte desat. Afegiu-ne un per canviar entre comptes amb un sol clic.</value>
@@ -7082,7 +7082,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Aquest inici de sessió no s'ha pogut desar. La galeta pot ser invàlida o caducada.</value>
   </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
-    <value>{0}desat</value>
+    <value>{0} desat</value>
   </data>
   <data name="Accounts.Status.Switched" xml:space="preserve">
     <value>S'ha iniciat la sessió com a {0}</value>
@@ -7094,7 +7094,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Roblox s'està executant. Tancar-lo i continuar?</value>
   </data>
   <data name="Accounts.CloseRobloxFailed" xml:space="preserve">
-    <value>No s'ha pogut tancarRoblox . Tanca'l tu mateix i torna-ho a provar.</value>
+    <value>No s'ha pogut tancar Roblox. Tanca'l tu mateix i torna-ho a provar.</value>
   </data>
   <data name="Accounts.RemoveConfirm" xml:space="preserve">
     <value>Eliminar {0} de Voidstrap? El vostre compte Roblox no es veu afectat.</value>
@@ -7103,7 +7103,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>S'ha tancat la sessió de Roblox</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
-    <value>Les sessions{0} de {1} encara són vàlides</value>
+    <value>{0} de {1} sessions encara són vàlides</value>
   </data>
   <data name="Accounts.Copied" xml:space="preserve">
     <value>Copiat</value>
@@ -7115,7 +7115,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Cap</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Inicieu la sessió o registreu-vos a la finestra Roblox . Voidstrap desa el compte tan bon punt inicieu la sessió.</value>
+    <value>Inicieu la sessió o registreu-vos a la finestra Roblox. Voidstrap desa el compte tan bon punt inicieu la sessió.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>No hi ha mapes instal·lats</value>
@@ -7220,13 +7220,13 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Trieu primer un fitxer de connector.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Només es poden publicar fitxers de connectors .rbxm i .rbxmx.</value>
+    <value>Només es poden publicar fitxers de connectors.rbxm i.rbxmx.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>El fitxer del connector ha de tenir menys de 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Aquest fitxer no és un fitxer de connector Roblox .</value>
+    <value>Aquest fitxer no és un fitxer de connector Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>El nom ha de tenir entre 3 i 50 caràcters.</value>
@@ -7247,7 +7247,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Trieu icones</value>
   </data>
   <data name="Ui.ModGen.SwappedCount" xml:space="preserve">
-    <value>Icones{0} intercanviades</value>
+    <value>{0} icones intercanviades</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
     <value>Encara no s'ha canviat cap icona</value>
@@ -7262,7 +7262,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Restaurar</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>Llegint les icones de la vostra compilació Roblox ...</value>
+    <value>Llegint les icones de la vostra compilació Roblox...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>No s'han pogut llegir les icones. Inicieu Roblox una vegada i torneu-ho a provar.</value>
@@ -7313,10 +7313,10 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>S'està connectant...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>Connectat a {0}. Reinicieu {0}perquè carregui Voidstrap.</value>
+    <value>Connectat a {0}. Reinicieu {0} perquè carregui Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>No s'ha pogut connectar a {0}. El seu fitxer de configuració pot estar danyat, consulteu el registre Voidstrap .</value>
+    <value>No s'ha pogut connectar a {0}. El seu fitxer de configuració pot estar danyat, consulteu el registre Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>S'ha copiat la configuració. Enganxeu-lo a la configuració MCP de la vostra aplicació AI.</value>
@@ -7355,7 +7355,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>Desfent el seu darrer canvi</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Estat actual deVoidstrap</value>
+    <value>Estat actual de Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>configuracions</value>
@@ -7376,7 +7376,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>comptes guardats</value>
   </data>
   <data name="Ui.Mcp.Activity.Problems" xml:space="preserve">
-    <value>ProblemesVoidstrap</value>
+    <value>Problemes Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.AppTheme" xml:space="preserve">
     <value>l'aspecte Voidstrap</value>
@@ -7448,7 +7448,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
     <value>1 joc o sublloc utilitza una icona de finestra personalitzada.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Els jocs o subllocs{0} utilitzen icones de finestres personalitzades.</value>
+    <value>{0} jocs o subllocs utilitzen icones de finestra personalitzades.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Arxius d'icones i imatges|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
@@ -7488,7 +7488,7 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
 Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la configuració. Activa només els mods en els quals confies.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>ModsVoidstrap</value>
+    <value>Mods Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>Encara no hi ha cap mod Voidstrap obert un panell. Posa les modificacions a la carpeta de modificacions i es carreguen automàticament.</value>
@@ -7593,10 +7593,10 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
     <value>Importar</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Instal·leu un mod des d'un fitxer .vsmod o .zip. També podeu deixar anar el fitxer en aquesta pàgina.</value>
+    <value>Instal·leu un mod des d'un fitxer.vsmod o.zip. També podeu deixar anar el fitxer en aquesta pàgina.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Exporteu aquest mod com a fitxer .vsmod per compartir-lo</value>
+    <value>Exporteu aquest mod com a fitxer.vsmod per compartir-lo</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Canvia la icona</value>
@@ -7605,19 +7605,19 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
     <value>Icona</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Trieu .ico</value>
+    <value>Trieu.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Fitxers d'icones (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>ModsVoidstrap (*.vsmod, *.zip)|*.vsmod;*.zip</value>
+    <value>Mods Voidstrap (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Aquest fitxer no és una icona .ico vàlida.</value>
+    <value>Aquest fitxer no és una icona.ico vàlida.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
-    <value>No s'ha pogut importar{0} :
+    <value>No s'ha pogut importar {0}:
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportReplacePrompt" xml:space="preserve">
@@ -7634,7 +7634,7 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
     <value>Un panell amb un comptador i botons de navegació ràpida.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>Afegeix la seva pròpia pàgina a la barra lateral Voidstrap .</value>
+    <value>Afegeix la seva pròpia pàgina a la barra lateral Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>Recoloreix tota l'aplicació i canvia el zoom i els bàners en directe.</value>
@@ -7717,7 +7717,7 @@ Voidstrap comprova tots els fitxers amb la biblioteca abans d'instal·lar-lo i p
     <value>Inicieu la sessió amb GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Obriu GitHub, introduïu aquest codi i aproveu Voidstrap. Voidstrapnomés demana accés als vostres repositoris públics, de manera que us pot obrir sol·licituds d'extracció.</value>
+    <value>Obriu GitHub, introduïu aquest codi i aproveu Voidstrap. Voidstrap només demana accés als vostres repositoris públics, de manera que us pot obrir sol·licituds d'extracció.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Copia el codi</value>
@@ -7844,7 +7844,7 @@ Instal·lar-lo igualment?</value>
     <value>Desinstal·la</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Aquest mod demana utilitzar el vostre compte Roblox . Voidstrap envia les seves sol·licituds a Roblox , de manera que el mod mai veu la vostra galeta d'inici de sessió i no la pot enviar enlloc. Només pot llegir informació, no comprar, comerciar o canviar la configuració. Només permeteu-ho si confieu en el mod.</value>
+    <value>Aquest mod demana utilitzar el vostre compte Roblox. Voidstrap envia les seves sol·licituds a Roblox, de manera que el mod mai veu la vostra galeta d'inici de sessió i no la pot enviar enlloc. Només pot llegir informació, no comprar, comerciar o canviar la configuració. Només permeteu-ho si confieu en el mod.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Utilitza el teu compte Roblox (només de lectura, mai veu el teu inici de sessió)</value>
@@ -7869,7 +7869,7 @@ Les modificacions superposades poden fer que Roblox sembli o es comporti de mane
     <value>Problemes clars</value>
   </data>
   <data name="Ui.ModCode.Title" xml:space="preserve">
-    <value>Codi de modificacióVoidstrap</value>
+    <value>Codi de modificació Voidstrap</value>
   </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Codi mod</value>
@@ -7967,7 +7967,7 @@ Les modificacions superposades poden fer que Roblox sembli o es comporti de mane
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Aquest mod demana potència addicional. Pot executar el seu propi codi dins de Voidstrap, mantenir els fitxers a la seva pròpia carpeta o obrir finestres web.
 
- Voidstrapbloqueja programes, altres carpetes i el vostre inici de sessió Roblox , però cap protecció és perfecta. Continueu només si confieu plenament en qui va fer aquest mod. Se us demanarà de nou cada vegada que canviï el mod.
+ Voidstrap bloqueja programes, altres carpetes i el vostre inici de sessió Roblox, però cap protecció és perfecta. Continueu només si confieu plenament en qui va fer aquest mod. Se us demanarà de nou cada vegada que canviï el mod.
 
 Ho permets?</value>
   </data>
@@ -8479,7 +8479,7 @@ Ho permets?</value>
     <value>No s’ha trobat, pots triar el fitxer tu mateix</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Entorn d'execució de .NET</value>
+    <value>Entorn d'execució de.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -9132,7 +9132,7 @@ Instal·leu SteamVR ara?</value>
     <value>Servidor privat</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Controlador</value>
@@ -10795,5 +10795,185 @@ Vols activar RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Només dos amics que experimenten el màxim treball en equip.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Accions del compte</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Eliminar de Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Això elimina l'inici de sessió desat de Voidstrap. El vostre compte de Roblox no ha canviat.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaccions</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Consulteu cada compra, venda i pagament de Robux en aquest compte.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaccions</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Activitat de Robux per a aquest compte</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Obre a Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tipus de transacció</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Interval de dates</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Els totals segueixen l'interval de dates, la llista segueix el tipus.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Compres</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Vendes</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Compres Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Pagaments de grup</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Pagaments premium</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Transferències Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Oficis</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Intercanvi de desenvolupadors</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Vendes d'afiliats</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Comissions</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Despesa publicitària</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Reemborsaments</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Avui</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Darrers 7 dies</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Darrers 30 dies</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>L'any passat</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux entrant</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux sortint</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux pendent</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux de les vendes que Roblox encara està processant.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>No hi ha activitat en aquest rang.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Activitat</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>No hi ha transaccions d'aquest tipus en aquest compte.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Es mostren {0} transaccions</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Totes les {0} transaccions</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Es mostren les {0} transaccions més recents. Trieu un tipus per restringir la llista.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Pendent</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Mostra'n més</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Aquest compte no té cap inici de sessió desat. Torna-ho a afegir al Gestor de comptes.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox no va acceptar aquest inici de sessió desat. Torneu a iniciar la sessió a Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox està limitant les sol·licituds ara mateix. Torna-ho a provar d'aquí a un minut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>No s'han pogut carregar les transaccions. Torna-ho a provar d'aquí a un moment.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Beques premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Vendes de mercaderies</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Compres Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Beques premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Pagaments premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Pagaments de primes de grup</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Pagaments de grup</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Guanys comercials</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Vendes d'afiliats</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Ingressos publicitaris</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Compres</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Costos comercials</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Despesa publicitària</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Intercanvi de desenvolupadors</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Ingressos publicitaris del grup</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Pagaments per compromís</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Pagaments de participació del grup</value>
   </data>
 </root>

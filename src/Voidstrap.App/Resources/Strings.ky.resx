@@ -563,7 +563,7 @@ Windows кийинки сертификатты жок кылууну ыраст
 Эгер андай болбосо, анда бул өзгөчөлүк жөнүндө [GitHub чыгарылышы]({1}) жана түзүлгөн журнал файлынын көчүрмөсү аркылуу кабарлаңыз.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>XP0X Exception</value>
+    <value>Voidstrap катасы</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Ыңгайлаштырылган</value>
@@ -726,7 +726,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Атайын рахмат</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap айры.</value>
+    <value>Corestrap форку.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord сервери</value>
@@ -741,7 +741,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Лицензиялар</value>
   </data>
   <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
-    <value>BSD 2-Clause License</value>
+    <value>BSD 2-берене лицензиясы</value>
   </data>
   <data name="Menu.About.Licenses.MIT" xml:space="preserve">
     <value>MIT лицензиясы</value>
@@ -753,7 +753,7 @@ Windows кийинки сертификатты жок кылууну ыраст
     <value>Жөнүндө</value>
   </data>
   <data name="Menu.About.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Версия {0}</value>
     <comment>{0} is replaced with the version, i.e. "Version 1.0.3.6"</comment>
   </data>
   <data name="Menu.AllFiles" xml:space="preserve">
@@ -1353,7 +1353,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Вулкан</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Жүктөө</value>
@@ -1368,7 +1368,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>Roblox Studioди ишке киргизиңиз</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Версия {0}</value>
   </data>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Ыңгайлаштырылган</value>
@@ -1464,7 +1464,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>Акыркы жаңылыктар жана жарыялар</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Собер</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux иштөө убактысын конфигурациялаңыз Voidstrap Roblox менен ишке киргизет. Sober ойноткучту, Vinegar Studio иштетет. Voidstrap сиз ачык эле жокко чыгарган параметрлерди гана өзгөртөт.</value>
@@ -2094,7 +2094,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>Robloxишке киргизилген жок.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Макс {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Белгисиз</value>
@@ -2260,7 +2260,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Орнотуулар өзгөртүлдү</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Иштен чыгаруу</value>
+    <value>Жабу</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Бул өзгөртүүнү колдонуу үчүн Voidstrap ти өчүрүп күйгүзүңүз.</value>
@@ -6567,7 +6567,7 @@ Voidstrap рабочий папкага жаза алган жок.</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Розмари</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxде Roblox жана Roblox Studio macOS версияларын кантип иштетээрин конфигурациялаңыз.</value>
@@ -7337,7 +7337,7 @@ Voidstrap рабочий папкага жаза алган жок.</value>
     <value>{0}өзгөртүү</value>
   </data>
   <data name="Ui.Mcp.Activity.Testing" xml:space="preserve">
-    <value>Testing {0}</value>
+    <value>Сыноодо {0}</value>
   </data>
   <data name="Ui.Mcp.Activity.Fixing" xml:space="preserve">
     <value>{0}оңдоо</value>
@@ -9085,7 +9085,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Roblox жабылгандан кийин Voidstrap кайра ачуу</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
-    <value>GNU GPL 3.0 License</value>
+    <value>GNU GPL 3.0 лицензиясы</value>
   </data>
   <data name="Menu.SaveAndLaunchStudio" xml:space="preserve">
     <value>Сактоо жана ишке киргизүү (Studio)</value>
@@ -9514,7 +9514,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Максималдуу</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>Компьютер (Windows 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>Мобилдик (Pixel 7)</value>
@@ -10798,5 +10798,185 @@ RiShade күйгүзүлсүнбү?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Эки эле достор командалык иштин туу чокусун башташат.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Каттоо эсебинин аракеттери</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrapтан алып салуу</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Бул сакталган логинди Voidstrap'тен жок кылат. Roblox аккаунтуңуз өзгөргөн жок.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Транзакциялар</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Бул эсептеги ар бир Robux сатып алуусун, сатуусун жана төлөмүн көрүңүз.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Транзакциялар</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Бул аккаунт үчүн Robux аракети</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Robloxто ачуу</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Транзакциянын түрү</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Дата диапазону</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Бардыгы даталар диапазонуна ылайык, тизме түрү боюнча.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Сатып алуулар</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Сатуу</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux сатып алуулары</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Топтук төлөмдөр</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Премиум төлөмдөр</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux которуулары</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Соода</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate сатуу</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Комиссиялар</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Жарнама коротуу</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Төлөмдөрдү кайтаруу</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Бүгүн</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Акыркы 7 күн</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Акыркы 30 күн</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Өткөн жылы</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Кирүүчү Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Чыгуучу Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Күтүүдөгү Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox дагы эле иштеп жаткан сатуулардан Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Бул аралыкта эч кандай аракет жок.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Активдүүлүк</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Бул эсеп боюнча бул түрү боюнча транзакциялар жок.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} транзакция көрсөтүлүүдө</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Бардык {0} транзакциялар</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Эң жаңы {0} транзакция көрсөтүлүүдө. Тизмени тарытуу үчүн түрүн тандаңыз.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Күтүүдө</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Көбүрөөк көрсөтүү</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Бул каттоо эсебинде сакталган логин жок. Аны кайра Каттоо эсеби башкаргычына кошуңуз.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox бул сакталган логинди кабыл алган жок. Каттоо эсебин башкаргычтан кайра кириңиз.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox азыр сурамдарды чектеп жатат. Бир мүнөттөн кийин кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Транзакциялар жүктөлгөн жок. Бир аздан кийин кайталап көрүңүз.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Премиум стипендиялар</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Товарларды сатуу</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux сатып алуулары</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Премиум стипендиялар</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Премиум төлөмдөр</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Топтун премиум төлөмдөрү</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Топтук төлөмдөр</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Соодадан түшкөн киреше</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate сатуу</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Жарнамадан түшкөн киреше</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Сатып алуулар</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Соода чыгымдары</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Жарнама коротуу</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Топтук жарнамадан түшкөн киреше</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Кызматтык төлөмдөр</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Топтук катышуу үчүн төлөмдөр</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

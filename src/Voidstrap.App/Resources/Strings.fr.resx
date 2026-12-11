@@ -2520,13 +2520,13 @@ Que souhaitez-vous faire ?</value>
     <value>Plus</value>
   </data>
   <data name="Ui.Nav.Global" xml:space="preserve">
-    <value>Global</value>
+    <value>Mondial</value>
   </data>
   <data name="Ui.Nav.News" xml:space="preserve">
     <value>Actualités</value>
   </data>
   <data name="Ui.Nav.Extensions" xml:space="preserve">
-    <value>Extensions</value>
+    <value>Rallonges</value>
   </data>
   <data name="Ui.Nav.Manager" xml:space="preserve">
     <value>Gestionnaire</value>
@@ -3303,10 +3303,10 @@ Que souhaitez-vous faire ?</value>
     <value>Distance de l'herbe</value>
   </data>
   <data name="Ui.FastFlags.Min" xml:space="preserve">
-    <value>Min</value>
+    <value>Min.</value>
   </data>
   <data name="Ui.FastFlags.Max" xml:space="preserve">
-    <value>Max</value>
+    <value>Max.</value>
   </data>
   <data name="Ui.FastFlags.ConfigureTheRenderingApiForRoblox" xml:space="preserve">
     <value>Configurez l'API de rendu de Roblox. Appuyez sur Alt Entrée en passant en plein écran si vous utilisez Direct3D. Vulkan peut provoquer quelques bugs !.</value>
@@ -3339,7 +3339,7 @@ Que souhaitez-vous faire ?</value>
     <value>À quel point les carrés paraissent opaques</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Goujons</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Le motif de studs sur les pièces</value>
@@ -3495,7 +3495,7 @@ Que souhaitez-vous faire ?</value>
     <value>Réduire les ressources quand Roblox n'a pas le focus</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Entremetteur de la sangle du Vide</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Activer</value>
@@ -3576,7 +3576,7 @@ Que souhaitez-vous faire ?</value>
     <value>Ne jamais laisser Voidstrap choisir un serveur pour ce jeu</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Identifiant du lieu</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Laisser à nouveau Voidstrap choisir les serveurs de ce jeu</value>
@@ -3600,7 +3600,7 @@ Que souhaitez-vous faire ?</value>
     <value>Voidstrap s'arrête après ce nombre de reconnexions pour ne jamais tourner en boucle.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Rejoindre l'API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Quel point d'accès de connexion Roblox Voidstrap interroge pour l'emplacement des serveurs. À changer seulement si les connexions ne fonctionnent plus.</value>
@@ -3810,7 +3810,7 @@ Que souhaitez-vous faire ?</value>
     <value>Fermer en quittant ce jeu</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Identifiant du lieu</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Emplacement d'installation</value>
@@ -3924,7 +3924,7 @@ Que souhaitez-vous faire ?</value>
     <value>Choisissez quand recevoir les mises à jour de Roblox</value>
   </data>
   <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
+    <value>Normale</value>
   </data>
   <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
     <value>Vous recevez chaque mise à jour de Roblox au lancement suivant sa publication</value>
@@ -4041,7 +4041,7 @@ Que souhaitez-vous faire ?</value>
     <value>Horizontal</value>
   </data>
   <data name="Ui.SessionNotify.Vertical" xml:space="preserve">
-    <value>Vertical</value>
+    <value>Verticale</value>
   </data>
   <data name="Ui.SessionNotify.CornerRadius" xml:space="preserve">
     <value>Rayon des coins</value>
@@ -4104,7 +4104,7 @@ Que souhaitez-vous faire ?</value>
     <value>Lancer un jeu, rejoindre votre jeu ou votre serveur.</value>
   </data>
   <data name="Ui.SessionNotify.Badges" xml:space="preserve">
-    <value>Badges</value>
+    <value>Insignes</value>
   </data>
   <data name="Ui.SessionNotify.WhenYouEarnOne" xml:space="preserve">
     <value>Quand vous en obtenez un.</value>
@@ -4272,7 +4272,7 @@ Que souhaitez-vous faire ?</value>
     <value>Graphismes</value>
   </data>
   <data name="Ui.Gbs.FramerateCap" xml:space="preserve">
-    <value>Limite d'images</value>
+    <value>Limite de FPS</value>
   </data>
   <data name="Ui.Gbs.LimitMaximumFPS" xml:space="preserve">
     <value>Limite le nombre maximal de FPS.</value>
@@ -4368,7 +4368,7 @@ Que souhaitez-vous faire ?</value>
     <value>Active la vignette pour réduire le mal des transports.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Micro profileur</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Active le serveur du microprofileur de Roblox.</value>
@@ -4524,7 +4524,7 @@ Que souhaitez-vous faire ?</value>
     <value>Compte</value>
   </data>
   <data name="Ui.Session.Social" xml:space="preserve">
-    <value>Social</value>
+    <value>Sociale</value>
   </data>
   <data name="Ui.Session.OpenProfile" xml:space="preserve">
     <value>Ouvrir le profil</value>
@@ -4542,7 +4542,7 @@ Que souhaitez-vous faire ?</value>
     <value>Jeu et serveur</value>
   </data>
   <data name="Ui.Session.Session" xml:space="preserve">
-    <value>Session </value>
+    <value>Session</value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
     <value>  ·  Serveur </value>
@@ -4563,7 +4563,7 @@ Que souhaitez-vous faire ?</value>
     <value>Copier le lien d'invitation</value>
   </data>
   <data name="Ui.Session.Public" xml:space="preserve">
-    <value>Public</value>
+    <value>Publique</value>
   </data>
   <data name="Ui.Session.Private" xml:space="preserve">
     <value>Privé</value>
@@ -4770,7 +4770,7 @@ Que souhaitez-vous faire ?</value>
     <value>Le moteur graphique utilisé par Wine pour Studio. DXVK convient à la plupart des systèmes.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Mode de jeu sauvage</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Demande à GameMode d'optimiser le système pendant que Studio tourne.</value>
@@ -5034,7 +5034,7 @@ Que souhaitez-vous faire ?</value>
     <value>Remplacements qui modifient le comportement du GPU et les fonctions du pilote.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>BARRE redimensionnable</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Permet au CPU d'accéder à toute la mémoire du GPU sur les systèmes compatibles.</value>
@@ -5088,7 +5088,7 @@ Que souhaitez-vous faire ?</value>
     <value>Compatible avec</value>
   </data>
   <data name="Ui.Pages.Tags" xml:space="preserve">
-    <value>Tags</value>
+    <value>Balises</value>
   </data>
   <data name="Ui.Pages.Creators" xml:space="preserve">
     <value>Créateurs</value>
@@ -5148,7 +5148,7 @@ Que souhaitez-vous faire ?</value>
     <value>Gérez vos FastFlags. Une coche dans Preset signifie que le flag est disponible dans les paramètres FFlag, une croix signifie qu'il ne l'est pas.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Préréglage</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Allez dans les paramètres FFlag pour ajouter des FFlags Preset.</value>
@@ -5274,7 +5274,7 @@ Que souhaitez-vous faire ?</value>
     <value>Infos</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FFDrapeaux</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Temps de jeu</value>
@@ -5367,7 +5367,7 @@ Que souhaitez-vous faire ?</value>
     <value>Réinitialiser la vue</value>
   </data>
   <data name="Ui.Misc2.Options" xml:space="preserve">
-    <value>Options</value>
+    <value>Possibilités</value>
   </data>
   <data name="Ui.Misc2.Wireframe" xml:space="preserve">
     <value>Fil de fer</value>
@@ -5732,10 +5732,10 @@ Réessayer la suppression ?</value>
     <value>Sessions jouées</value>
   </data>
   <data name="Library.Badges.Stat" xml:space="preserve">
-    <value>BADGES</value>
+    <value>INSIGNES</value>
   </data>
   <data name="Library.Badges.Tab" xml:space="preserve">
-    <value>Badges</value>
+    <value>Insignes</value>
   </data>
   <data name="Library.Badges.StatNone" xml:space="preserve">
     <value>Aucun</value>
@@ -5963,7 +5963,7 @@ Erreur : {0}</value>
     <value>Menu des applications</value>
   </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
-    <value>RoReview</value>
+    <value>RoRevue</value>
   </data>
   <data name="Ui.Session.Review" xml:space="preserve">
     <value>avis</value>
@@ -5987,10 +5987,10 @@ Erreur : {0}</value>
     <value>Vous</value>
   </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
-    <value>votes</value>
+    <value>voix</value>
   </data>
   <data name="Ui.Session.Vote" xml:space="preserve">
-    <value>vote</value>
+    <value>voter</value>
   </data>
   <data name="Ui.Session.Positive" xml:space="preserve">
     <value>positif</value>
@@ -6575,7 +6575,7 @@ Erreur : {0}</value>
     <value>Coder</value>
   </data>
   <data name="Menu.About.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Amorceur</value>
@@ -6593,7 +6593,7 @@ Erreur : {0}</value>
     <value>Vulcan</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Version</value>
@@ -6869,10 +6869,10 @@ Erreur : {0}</value>
     <value>Lance Roblox sous Linux avec Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Cocktail sans alcool</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Romarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Configurez la façon dont Rosemary exécute les versions macOS de Roblox et de Roblox Studio sous Linux.</value>
@@ -7333,7 +7333,7 @@ Envoyez ce fichier à la personne qui vous aide. Les informations personnelles, 
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Prime</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Amis</value>
@@ -7780,7 +7780,7 @@ Envoyez ce fichier à la personne qui vous aide. Les informations personnelles, 
     <value>Sous-place de {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
-    <value>Place {0}</value>
+    <value>Lieu {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsImportFailed" xml:space="preserve">
     <value>Impossible d'importer l'icône : {0}</value>
@@ -7871,7 +7871,7 @@ Les mods Voidstrap peuvent modifier le fonctionnement de Voidstrap et ses param�
     <value>Nouveau fichier</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts ou pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Supprimer le fichier</value>
@@ -8391,7 +8391,7 @@ Autoriser ?</value>
     <value>Aucun temps enregistré</value>
   </data>
   <data name="Library.Minutes" xml:space="preserve">
-    <value>{0} min</value>
+    <value>{0} minutes</value>
   </data>
   <data name="Library.Hours" xml:space="preserve">
     <value>{0} h</value>
@@ -8597,7 +8597,7 @@ Autoriser ?</value>
     <value>Impossible de joindre la recherche Roblox, veuillez réessayer</value>
   </data>
   <data name="Ui.Main.PalettePlace" xml:space="preserve">
-    <value>Place</value>
+    <value>Lieu</value>
   </data>
   <data name="Ui.Main.PaletteJoinPlace" xml:space="preserve">
     <value>Rejoindre la place {0}</value>
@@ -8763,7 +8763,7 @@ Autoriser ?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importer les paramètres</value>
@@ -9008,7 +9008,7 @@ Joueurs : {2}</value>
     <value>Proportions</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Émoticônes</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Ajuster les accessoires</value>
@@ -9122,7 +9122,7 @@ Joueurs : {2}</value>
     <value>SteamVR n'est pas installé. Installez-le d'abord à partir de la section VR de la page Manager.</value>
   </data>
   <data name="Vr.VulkanWarning" xml:space="preserve">
-    <value>Votre FastFlags fait que Roblox préfère Vulkan, mais Roblox VR ne fonctionne qu'avec DirectX 11. Lancer en VR quand même ?</value>
+    <value>Vos FastFlags font que Roblox préfère Vulkan, mais Roblox VR ne fonctionne qu'avec DirectX 11. Lancer en VR quand même ?</value>
   </data>
   <data name="Vr.InstallWarning" xml:space="preserve">
     <value>Voidstrap installe SteamVR via Steam et lance Roblox dans votre casque, mais certaines fonctionnalités Voidstrap ne peuvent pas atteindre SteamVR :
@@ -9437,7 +9437,7 @@ Installer SteamVR maintenant ?</value>
     <value>Serveur privé</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Contrôleur</value>
@@ -9791,7 +9791,7 @@ Installer SteamVR maintenant ?</value>
     <value>Cache de shader GPU et amélioration du pilote</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
-    <value>Maintient un cache de shader 2 GB persistant et active les optimisations de threads NVIDIA, la bibliothèque de pipelines graphiques AMD RADV et le thread de soumission Mesa Vulkan.</value>
+    <value>Maintient un cache de shader 2 GB persistant et active les optimisations de threads NVIDIA, la bibliothèque de pipelines graphiques AMD RADV et le threading de soumission Mesa Vulkan.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
     <value>Rythme d'image à faible latence</value>
@@ -9821,7 +9821,7 @@ Installer SteamVR maintenant ?</value>
     <value>PC (Windows 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
-    <value>Mobile (Pixel 7)</value>
+    <value>Mobile (Pixel 7)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
     <value>Console (PS5)</value>
@@ -10078,7 +10078,7 @@ Choisissez un autre dossier et réessayez.</value>
     <value>Traitement...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Roblox FFDrapeaux</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -10493,7 +10493,7 @@ Activer RiShade ?</value>
     <value>sur {0} sessions</value>
   </data>
   <data name="Stats.Sessions" xml:space="preserve">
-    <value>Sessions</value>
+    <value>Séances</value>
   </data>
   <data name="Stats.AvgSession" xml:space="preserve">
     <value>Moy. / session</value>
@@ -11100,5 +11100,185 @@ Activer RiShade ?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Juste deux amis qui font l'expérience d'un travail d'équipe de pointe.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Actions du compte</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Supprimer de Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Cela supprime la connexion enregistrée de Voidstrap. Votre compte Roblox n'est pas modifié.</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Consultez chaque achat, vente et paiement Robux sur ce compte.</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Activité Robux pour ce compte</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Ouvert sur Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Type d'opération</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Plage de dates</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Les totaux suivent la plage de dates, la liste suit le type.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Achats</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Ventes</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Achats Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Paiements de groupe</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Paiements de primes</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Transferts Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Métiers</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Échange de développeurs</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Ventes d'affiliation</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Dépenses publicitaires</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Remboursements</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Aujourd'hui</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Année passée</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux entrant</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux sortant</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>En attente de Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux des ventes que Roblox est encore en train de traiter.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Aucune activité dans cette gamme.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Activité</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Aucune transaction de ce type sur ce compte.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Affichage de {0} transactions</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Toutes les {0} transactions</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Affichage des {0} transactions les plus récentes. Choisissez un type pour affiner la liste.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Afficher plus</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Ce compte n'a pas de connexion enregistrée. Ajoutez-le à nouveau dans le Gestionnaire de comptes.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox n'a pas accepté cette connexion enregistrée. Connectez-vous à nouveau dans le gestionnaire de compte.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox limite actuellement les demandes. Réessayez dans une minute.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Les transactions n'ont pas pu être chargées. Réessayez dans un instant.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Allocations de primes</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Ventes de marchandises</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Achats Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Allocations de primes</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Paiements de primes</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Paiement des primes collectives</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Paiements de groupe</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Gains commerciaux</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Ventes d'affiliation</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Revenus publicitaires</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Achats</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Coûts commerciaux</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Dépenses publicitaires</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Échange de développeurs</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Revenus publicitaires du groupe</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Paiements de fiançailles</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Paiements d'engagement de groupe</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Commissions</value>
   </data>
 </root>

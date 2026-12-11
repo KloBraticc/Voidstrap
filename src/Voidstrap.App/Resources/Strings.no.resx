@@ -355,7 +355,7 @@ Windows vil be deg om å bekrefte sletting av sertifikatet neste gang. Klikk Ja 
     <value>Lagre</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Rik tilstedeværelse</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Hjelp</value>
@@ -581,7 +581,7 @@ Hvis ikke, vennligst rapporter dette unntaket gjennom et [GitHub problem]({1}) s
     <value>Voidstrap (klassisk)</value>
   </data>
   <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
-    <value>Voidstrap (Glass)</value>
+    <value>Voidstrap (glass)</value>
   </data>
   <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
     <value>Legacy (2008–2011)</value>
@@ -726,7 +726,7 @@ Vil du oppgradere din installerte versjon?</value>
     <value>Spesiell takk</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>En Corestrap-gaffel.</value>
+    <value>En Corestrap-fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -2260,7 +2260,7 @@ Hva vil du gjøre?</value>
     <value>Innstillinger endret</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Avskjedige</value>
+    <value>Avvis</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Start Voidstrap på nytt for å bruke denne endringen.</value>
@@ -2407,7 +2407,7 @@ Hva vil du gjøre?</value>
     <value>Velg Roblox-versjon</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
-    <value>Velg hva Save and Launch skal starte.</value>
+    <value>Velg hva Lagre og start skal kjøre.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Søk etter sider og innstillinger</value>
@@ -6567,7 +6567,7 @@ Feil: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rosmarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfigurer hvordan Rosemary kjører macOS-versjonene av Roblox og Roblox Studio på Linux.</value>
@@ -8276,7 +8276,7 @@ Vil du tillate det?</value>
     <value>Mods brukt, {0} filer endret</value>
   </data>
   <data name="Accounts.Outfits" xml:space="preserve">
-    <value>Outfits</value>
+    <value>Antrekk</value>
   </data>
   <data name="Accounts.Outfits.Empty" xml:space="preserve">
     <value>Ingen lagrede outfits funnet for denne kontoen</value>
@@ -8704,7 +8704,7 @@ Spillere: {2}</value>
     <value>Proporsjoner</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Følelser</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Juster tilbehør</value>
@@ -10796,5 +10796,185 @@ Aktivere RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Bare to venner opplever topp teamarbeid.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kontohandlinger</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Fjern fra Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Dette sletter den lagrede påloggingen fra Voidstrap. Din Roblox-konto er ikke endret.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaksjoner</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Se alle Robux-kjøp, salg og utbetalinger på denne kontoen.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaksjoner</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-aktivitet for denne kontoen</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Åpne på Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Type transaksjon</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datoperiode</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totaler følger datoperioden, listen følger typen.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Kjøp</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Salg</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux-kjøp</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Gruppeutbetalinger</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium utbetalinger</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux-overføringer</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Handler</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Utviklerutveksling</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate salg</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Provisjoner</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Annonseforbruk</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Refusjoner</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Siste 7 dager</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Siste 30 dager</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Det siste året</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Innkommende Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Utgående Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Venter på Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux fra salg som Roblox fortsatt behandler.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ingen aktivitet i dette området.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Ingen transaksjoner for denne typen på denne kontoen.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Viser {0} transaksjoner</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Alle {0} transaksjoner</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Viser de nyeste {0} transaksjonene. Velg en type for å begrense listen.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>I påvente av</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Vis mer</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Denne kontoen har ingen lagret pålogging. Legg den til igjen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox godtok ikke denne lagrede påloggingen. Logg på igjen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox begrenser forespørsler akkurat nå. Prøv igjen om et minutt.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transaksjoner kunne ikke lastes inn. Prøv igjen om et øyeblikk.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premiestipend</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Salg av varer</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux-kjøp</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premiestipend</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium utbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Gruppepremieutbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Gruppeutbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handelsinntekter</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate salg</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Annonseinntekter</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Kjøp</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handelskostnader</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Annonseforbruk</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Utviklerutveksling</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Gruppeannonseinntekter</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Engasjementsutbetalinger</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Utbetalinger for gruppeengasjement</value>
   </data>
 </root>

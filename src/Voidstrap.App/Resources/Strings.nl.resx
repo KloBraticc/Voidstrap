@@ -1220,7 +1220,7 @@ Verwijder handmatig Voidstrap.EXE van de installatielocatie of probeer je systee
     <value>Compatibiliteitsinstellingen beheren</value>
   </data>
   <data name="Menu.Mods.Misc.CompatibilitySettings.Description" xml:space="preserve">
-    <value>Configureer applicatie parameters zoals DPI scaling behaviour en [fullscreen optimizations]({0}).</value>
+    <value>Configureer applicatieparameters zoals DPI-schaling en [optimalisaties voor volledig scherm]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
     <value>Roblox is nog niet geïnstalleerd. Start Roblox minstens eenmaal op via Voidstrap voordat u probeert deze optie te gebruiken.</value>
@@ -3535,7 +3535,7 @@ Wat wil je doen?</value>
     <value>Resources verminderen als Roblox geen focus heeft</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Voidstrap-matchmaker</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Inschakelen</value>
@@ -3568,7 +3568,7 @@ Wat wil je doen?</value>
     <value>Voidstrap probeert altijd eerst dit datacenter en wijkt alleen uit als er geen plek is</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenters" xml:space="preserve">
-    <value>Datacenters</value>
+    <value>Datacentra</value>
   </data>
   <data name="Ui.Bootstrapper.AllowAll" xml:space="preserve">
     <value>Alles toestaan</value>
@@ -3595,7 +3595,7 @@ Wat wil je doen?</value>
     <value>Toestaan</value>
   </data>
   <data name="Ui.Bootstrapper.Datacenter" xml:space="preserve">
-    <value>Datacenter</value>
+    <value>Datacentrum</value>
   </data>
   <data name="Ui.Bootstrapper.Latency" xml:space="preserve">
     <value>Latentie</value>
@@ -3616,7 +3616,7 @@ Wat wil je doen?</value>
     <value>Voidstrap nooit een server laten kiezen voor deze game</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Plaats-id</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Voidstrap weer servers laten kiezen voor deze game</value>
@@ -3640,7 +3640,7 @@ Wat wil je doen?</value>
     <value>Voidstrap stopt na zoveel herverbindingen zodat het nooit in een lus raakt.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Sluit u aan bij API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Welk Roblox join endpoint Voidstrap vraagt naar serverlocaties. Alleen wijzigen als deelnemen niet meer werkt.</value>
@@ -3850,7 +3850,7 @@ Wat wil je doen?</value>
     <value>Sluiten bij verlaten van die game</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Plaats-ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Installatielocatie</value>
@@ -3904,7 +3904,7 @@ Wat wil je doen?</value>
     <value>Toont de Discord RPC van Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>Voidstrap-RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Fabrieksinstellingen herstellen</value>
@@ -4144,7 +4144,7 @@ Wat wil je doen?</value>
     <value>Een game starten, aan je game of aan je server deelnemen.</value>
   </data>
   <data name="Ui.SessionNotify.Badges" xml:space="preserve">
-    <value>Badges</value>
+    <value>Insignes</value>
   </data>
   <data name="Ui.SessionNotify.WhenYouEarnOne" xml:space="preserve">
     <value>Wanneer je er een verdient.</value>
@@ -4309,7 +4309,7 @@ Wat wil je doen?</value>
     <value>Badgemeldingen tonen tijdens het spelen.</value>
   </data>
   <data name="Ui.Gbs.Graphics" xml:space="preserve">
-    <value>Graphics</value>
+    <value>Grafisch</value>
   </data>
   <data name="Ui.Gbs.FramerateCap" xml:space="preserve">
     <value>FPS limiet</value>
@@ -4408,7 +4408,7 @@ Wat wil je doen?</value>
     <value>Vignet inschakelen tegen bewegingsziekte.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Microprofiler</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Roblox microprofiler server inschakelen.</value>
@@ -4561,7 +4561,7 @@ Wat wil je doen?</value>
     <value>Geverifieerd</value>
   </data>
   <data name="Ui.Session.Account" xml:space="preserve">
-    <value>Account</value>
+    <value>Rekening</value>
   </data>
   <data name="Ui.Session.Social" xml:space="preserve">
     <value>Sociaal</value>
@@ -4585,7 +4585,7 @@ Wat wil je doen?</value>
     <value>Sessie </value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Chatten met vrienden</value>
@@ -4594,7 +4594,7 @@ Wat wil je doen?</value>
     <value>Servers</value>
   </data>
   <data name="Ui.Session.Games" xml:space="preserve">
-    <value>Games</value>
+    <value>Spellen</value>
   </data>
   <data name="Ui.Session.Music" xml:space="preserve">
     <value>Muziek</value>
@@ -4810,7 +4810,7 @@ Wat wil je doen?</value>
     <value>De grafische backend die Wine voor Studio gebruikt. DXVK past bij de meeste systemen.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Wilde spelmodus</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Vraagt GameMode het systeem af te stemmen terwijl Studio draait.</value>
@@ -5074,7 +5074,7 @@ Wat wil je doen?</value>
     <value>Overschrijvingen die GPU-gedrag en driverfuncties beïnvloeden.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>Aanpasbare BAR</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Geeft de CPU op ondersteunde systemen toegang tot het volledige GPU-geheugen.</value>
@@ -5128,7 +5128,7 @@ Wat wil je doen?</value>
     <value>Werkt met</value>
   </data>
   <data name="Ui.Pages.Tags" xml:space="preserve">
-    <value>Tags</value>
+    <value>Labels</value>
   </data>
   <data name="Ui.Pages.Creators" xml:space="preserve">
     <value>Makers</value>
@@ -5188,7 +5188,7 @@ Wat wil je doen?</value>
     <value>Beheer je FastFlags. Een vinkje bij Preset betekent dat de flag beschikbaar is in de FFlag-instellingen, een kruis betekent dat dat niet zo is.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Voorinstelling</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Ga naar de FFlag-instellingen om Preset-FFlags toe te voegen.</value>
@@ -5476,7 +5476,7 @@ Wat wil je doen?</value>
     <value>Actief</value>
   </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Chat</value>
+    <value>Chatten</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Je chats worden geladen</value>
@@ -5775,7 +5775,7 @@ Het verwijderen opnieuw proberen?</value>
     <value>BADGES</value>
   </data>
   <data name="Library.Badges.Tab" xml:space="preserve">
-    <value>Badges</value>
+    <value>Insignes</value>
   </data>
   <data name="Library.Badges.StatNone" xml:space="preserve">
     <value>Geen</value>
@@ -6837,7 +6837,7 @@ Fout: {0}</value>
     <value>ReShade draait nu als overlay boven op Roblox. Echte shaders, echte presets en er wordt geen enkele byte in het spel geïnjecteerd.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Tag" xml:space="preserve">
-    <value>Release</value>
+    <value>Uitgave</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogTitle" xml:space="preserve">
     <value>RiShade V2 is er</value>
@@ -6873,7 +6873,7 @@ Fout: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rozemarijn</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Stel in hoe Rosemary de macOS-versies van Roblox en Roblox Studio op Linux uitvoert.</value>
@@ -7334,7 +7334,7 @@ Stuur dat bestand naar degene die je helpt. Persoonlijke gegevens zoals de gebru
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Premie</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Vrienden</value>
@@ -7872,7 +7872,7 @@ Voidstrap-mods kunnen veranderen hoe Voidstrap werkt en de instellingen aanpasse
     <value>Nieuw bestand</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts of pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Bestand verwijderen</value>
@@ -8599,13 +8599,13 @@ Toestaan?</value>
     <value>Roblox zoeken is niet bereikbaar, probeer het opnieuw</value>
   </data>
   <data name="Ui.Main.PalettePlace" xml:space="preserve">
-    <value>Place</value>
+    <value>Plaats</value>
   </data>
   <data name="Ui.Main.PaletteJoinPlace" xml:space="preserve">
     <value>Place {0} joinen</value>
   </data>
   <data name="Ui.Main.PaletteGames" xml:space="preserve">
-    <value>Games</value>
+    <value>Spellen</value>
   </data>
   <data name="Ui.Main.PalettePlaying" xml:space="preserve">
     <value>{0:N0} spelen</value>
@@ -8630,7 +8630,7 @@ Toestaan?</value>
     <value>Mods toegepast, {0} bestanden gewijzigd</value>
   </data>
   <data name="Accounts.Outfits" xml:space="preserve">
-    <value>Outfits</value>
+    <value>Kleding</value>
   </data>
   <data name="Accounts.Outfits.Empty" xml:space="preserve">
     <value>Geen opgeslagen outfits gevonden voor dit account</value>
@@ -8765,7 +8765,7 @@ Toestaan?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox-studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Instellingen importeren</value>
@@ -8896,7 +8896,7 @@ Spelers: {2}</value>
     <value>Spelen {0}</value>
   </data>
   <data name="Ui.Friends.InStudio" xml:space="preserve">
-    <value>In Roblox Studio</value>
+    <value>In Robloxstudio</value>
   </data>
   <data name="Ui.Friends.LastSeen" xml:space="preserve">
     <value>Laatst gezien {0} geleden</value>
@@ -9025,7 +9025,7 @@ Spelers: {2}</value>
     <value>Automatisch draaien</value>
   </data>
   <data name="Ui.Library.Community" xml:space="preserve">
-    <value>Community</value>
+    <value>Gemeenschap</value>
   </data>
   <data name="Ui.Library.CommunitySearch" xml:space="preserve">
     <value>Reviews zoeken</value>
@@ -9124,7 +9124,7 @@ Spelers: {2}</value>
     <value>SteamVR is niet geïnstalleerd. Installeer het eerst vanuit het VR-gedeelte van de Manager-pagina.</value>
   </data>
   <data name="Vr.VulkanWarning" xml:space="preserve">
-    <value>Jouw FastFlags zorgt ervoor dat Roblox de voorkeur geeft aan Vulkan, maar Roblox VR werkt alleen met DirectX 11. Toch in VR lanceren?</value>
+    <value>Jouw FastFlags zorgen ervoor dat Roblox de voorkeur geeft aan Vulkan, maar Roblox VR werkt alleen met DirectX 11. Toch in VR lanceren?</value>
   </data>
   <data name="Vr.InstallWarning" xml:space="preserve">
     <value>Voidstrap installeert SteamVR via Steam en start Roblox in uw headset, maar sommige Voidstrap-functies kunnen SteamVR niet bereiken:
@@ -9439,7 +9439,7 @@ SteamVR nu installeren?</value>
     <value>Privéserver</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>€ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Controleur</value>
@@ -10408,7 +10408,7 @@ RiShade inschakelen?</value>
     <value>Update beschikbaar</value>
   </data>
   <data name="Ui.UpToDate" xml:space="preserve">
-    <value>Up to date</value>
+    <value>Up-to-date</value>
   </data>
   <data name="Ui.RosemaryArchOnly" xml:space="preserve">
     <value>Rosemary werkt alleen op x86_64 Linux</value>
@@ -10555,7 +10555,7 @@ RiShade inschakelen?</value>
     <value>{0} sessies gegroepeerd op duur</value>
   </data>
   <data name="Stats.Games" xml:space="preserve">
-    <value>Games</value>
+    <value>Spellen</value>
   </data>
   <data name="Stats.Games.Description" xml:space="preserve">
     <value>{0} games · {1} keer meegedaan</value>
@@ -10579,7 +10579,7 @@ RiShade inschakelen?</value>
     <value>1 sessie gegroepeerd op duur</value>
   </data>
   <data name="Stats.Games.Description.One" xml:space="preserve">
-    <value>1 game · {0}</value>
+    <value>1 spel · {0}</value>
   </data>
   <data name="Stats.Games.Description.OneJoin" xml:space="preserve">
     <value>{0} games · 1 keer meegedaan</value>
@@ -11102,5 +11102,185 @@ RiShade inschakelen?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Slechts twee vrienden die topteamwerk ervaren.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Accountacties</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Verwijderen uit Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Hiermee wordt de opgeslagen login van Voidstrap verwijderd. Uw Roblox-account is niet gewijzigd.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transacties</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Bekijk elke Robux-aankoop, verkoop en uitbetaling op dit account.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transacties</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-activiteit voor dit account</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Openen op Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Type transactie</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datumbereik</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totalen volgen het datumbereik, de lijst volgt het type.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Aankopen</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Verkoop</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux-aankopen</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Groepsuitbetalingen</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premie-uitbetalingen</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux-overdrachten</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Transacties</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Ontwikkelaarsuitwisseling</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate verkoop</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Commissies</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Advertentie-uitgaven</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Terugbetalingen</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Afgelopen 7 dagen</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Afgelopen 30 dagen</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Afgelopen jaar</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Inkomende Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Uitgaande Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>In afwachting van Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux uit verkopen die Roblox nog steeds verwerkt.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Geen activiteit in dit bereik.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Activiteit</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Geen transacties voor dit type op deze rekening.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Er worden {0} transacties weergegeven</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Alle {0} transacties</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Toont de nieuwste {0} transacties. Kies een type om de lijst te verkleinen.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>In behandeling</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Laat meer zien</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Dit account heeft geen opgeslagen login. Voeg het opnieuw toe in Accountbeheer.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox heeft deze opgeslagen login niet geaccepteerd. Log opnieuw in in Accountbeheer.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox beperkt momenteel verzoeken. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transacties konden niet worden geladen. Probeer het zo nog eens.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premie stipendia</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Verkoop van goederen</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux-aankopen</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premie stipendia</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premie-uitbetalingen</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Uitbetalingen van groepspremies</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Groepsuitbetalingen</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handelsinkomsten</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate verkoop</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Advertentie-inkomsten</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Aankopen</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handelskosten</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Advertentie-uitgaven</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Ontwikkelaarsuitwisseling</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Groepeer advertentie-inkomsten</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Betrokkenheidsbetalingen</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Uitbetalingen voor groepsbetrokkenheid</value>
   </data>
 </root>

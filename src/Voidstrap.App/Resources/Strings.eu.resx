@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap-k ezin izan du kendu AssetWarp bideratzea Windows ostalari fitxategitik. Roblox-k ezin izango ditu testurak edo bestelako aktiboak kargatu kendu arte. ExekutatuVoidstrap administratzaile gisa garbitzeko.</value>
+    <value>Voidstrap-k ezin izan du kendu AssetWarp bideratzea Windows ostalari fitxategitik. Roblox-k ezin izango ditu testurak edo bestelako aktiboak kargatu kendu arte. Exekutatu Voidstrap administratzaile gisa garbitzeko.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox-k Fleasion eta AssetWarp adabaki ditu, beraz, jada ez dute funtzionatzen. Voidstrap zure sisteman AssetWarp-ek utzitako guztia kentzen ari da, bere konfigurazioak, cachea eta segurtasun-ziurtagiria barne.
@@ -132,7 +132,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Voidstrap instalatu behar duzu desinstalatu aurretik.</value>
   </data>
   <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
-    <value>Voidstrap-k ez du Robloxdeskargatzeko eta instalatzeko nahikoa lekurik. Mesedez, askatu leku pixka bat diskoan eta saiatu berriro.</value>
+    <value>Voidstrap-k ez du Roblox deskargatzeko eta instalatzeko nahikoa lekurik. Mesedez, askatu leku pixka bat diskoan eta saiatu berriro.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
     <value>Voidstrap aldaketak aplikatzen...</value>
@@ -181,7 +181,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Elkarrizketa pertsonalizatua hasieratu da dagoeneko</value>
   </data>
   <data name="CustomTheme.Errors.TooManyElements" xml:space="preserve">
-    <value>Abiarazte pertsonalizatuek {0} elementu gehienez izan ditzakete, {1}lortu dute.</value>
+    <value>Abiarazte pertsonalizatuek {0} elementu gehienez izan ditzakete, {1} lortu dute.</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
     <value>{0} bertsioa ez dago ezarrita</value>
@@ -196,7 +196,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>{0} -k ezin du izan {1}-ren seme-alabarik</value>
   </data>
   <data name="CustomTheme.Errors.UnknownElement" xml:space="preserve">
-    <value>{0}elementu ezezaguna</value>
+    <value>Elementu ezezaguna: {0}</value>
   </data>
   <data name="CustomTheme.Errors.XMLParseFailed" xml:space="preserve">
     <value>Ezin izan da gaiaren fitxategia analizatu: {0}</value>
@@ -232,16 +232,16 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>{0}.{1} -k bere umea falta du</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
-    <value>{0}.{1} ezin izan da {2}batean analizatu</value>
+    <value>{0}.{1} ezin izan da {2} gisa analizatu</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseErrorNull" xml:space="preserve">
     <value>{0}.{1} {2} nulua da</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeBlacklistedUriScheme" xml:space="preserve">
-    <value>{0}.{1} -k {2}zerrenda beltzeko eskema erabiltzen du</value>
+    <value>{0}.{1} elementuak debekatutako {2} eskema erabiltzen du</value>
   </data>
   <data name="CustomTheme.Errors.ElementTypeCreationFailed" xml:space="preserve">
-    <value>{0} k huts egin du {1}: {2}sortu</value>
+    <value>{0}k ezin izan du {1} sortu: {2}</value>
   </data>
   <data name="CustomTheme.Editor.Title" xml:space="preserve">
     <value>"{0}" editatzen</value>
@@ -331,10 +331,10 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Voidstrap behar bezala desinstalatu da</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox exekutatzen ari da, baina Voidstrapdesinstalatu aurretik itxi egin behar da.Roblox itxi nahi al duzu orain?</value>
+    <value>Roblox exekutatzen ari da, baina Voidstrap desinstalatu aurretik itxi egin behar da.Roblox itxi nahi al duzu orain?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox Windows Media Foundation osagaiak erabiltzea eskatzen du. Faltan botatzen dituzula dirudi, ziurrenik Windows-ren N edizioa erabiltzen ari zarelako. Mesedez, instalatu itzazu lehenik eta gero abiaraziRoblox .</value>
+    <value>Roblox Windows Media Foundation osagaiak erabiltzea eskatzen du. Faltan botatzen dituzula dirudi, ziurrenik Windows-ren N edizioa erabiltzen ari zarelako. Mesedez, instalatu itzazu lehenik eta gero abiarazi Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Gehitu singlea</value>
@@ -355,7 +355,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Gorde</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Presentzia aberatsa</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Laguntza</value>
@@ -398,7 +398,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Itxi Roblox</value>
   </data>
   <data name="ContextMenu.CloseRobloxMessage" xml:space="preserve">
-    <value>Ziur Robloxitxi nahi duzula? Horrek indarrez amaituko du prozesua.</value>
+    <value>Ziur Roblox itxi nahi duzula? Horrek indarrez amaituko du prozesua.</value>
   </data>
   <data name="ContextMenu.CopyDeeplinkInvite" xml:space="preserve">
     <value>Kopiatu gonbidapenaren esteka sakona</value>
@@ -464,7 +464,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>{0} zerbitzariak kargatuta</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Capacity" xml:space="preserve">
-    <value>{1} jokalarien{0}</value>
+    <value>{1} jokalarietatik {0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} jokalariak</value>
@@ -555,7 +555,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Kopiatu erregistroaren edukia</value>
   </data>
   <data name="Dialog.Exception.Info.1" xml:space="preserve">
-    <value>Salbuespen bat gertatu da Corestrap/Voidstrapexekutatzen ari zela</value>
+    <value>Salbuespen bat gertatu da Corestrap/Voidstrap exekutatzen ari zela</value>
   </data>
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>Begiratu lehenik [Voidstrap Wiki]({0}) arazo hau konponbide batekin konpondu den ikusteko.
@@ -772,7 +772,7 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
     <value>Konfiguratu beste hainbat aukera pertsonalizagarriak.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Tamaina anitzeko .ico fitxategia izan behar da, 16 px eta 128 px bitarteko tamainakoak. Ezarri ikonoa 'Pertsonalizatua' gisa erabiltzeko.</value>
+    <value>Tamaina anitzeko.ico fitxategia izan behar da, 16 px eta 128 px bitarteko tamainakoak. Ezarri ikonoa 'Pertsonalizatua' gisa erabiltzeko.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Ikono pertsonalizatua</value>
@@ -802,7 +802,7 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
     <value>Itxura</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Description" xml:space="preserve">
-    <value>Voidstrap automatikoki egiaztatu eta eguneratuko da Robloxabiaraztean.</value>
+    <value>Voidstrap automatikoki egiaztatu eta eguneratuko da Roblox abiaraztean.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
     <value>Eguneratu automatikoki Voidstrap</value>
@@ -814,7 +814,7 @@ Une honetan instalatutako bertsioa berritu nahi al duzu?</value>
     <value>Beste Roblox instantzia bat abiarazten duzunean berresteko eskatu</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>Konfiguratu Voidstrap-k zer egin behar duen Robloxabiaraztean.</value>
+    <value>Konfiguratu Voidstrap-k zer egin behar duen Roblox abiaraztean.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox berria instalatuko da hurrengo abiarazteko.</value>
@@ -951,7 +951,7 @@ Iradokitako kokapenera aldatu nahi al duzu?
     <value>Integrazio pertsonalizatuak</value>
   </data>
   <data name="Menu.Integrations.Description" xml:space="preserve">
-    <value>Konfiguratu funtzionalitate gehigarriak Robloxbatera joateko.</value>
+    <value>Konfiguratu funtzionalitate gehigarriak Roblox batera joateko.</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
     <value>Roblox guztiz itxiko da joko bat uzten duzunean aplikaziora itzuli beharrean. [Gauza batzuk hautsiko ditu!]({0})</value>
@@ -1036,7 +1036,7 @@ Iradokitako kokapenera aldatu nahi al duzu?
     <value>Gorde</value>
   </data>
   <data name="Menu.SettingsSaved.Message" xml:space="preserve">
-    <value>Aldaketak Robloxabiarazten duzun hurrengoan izango dira eragina.</value>
+    <value>Aldaketak Roblox abiarazten duzun hurrengoan izango dira eragina.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
     <value>Voidstrap ezarpenak gordeta!</value>
@@ -1138,7 +1138,7 @@ Baliteke testu batzuk ez izatea hobetsitako hizkuntzara itzuli.</value>
     <value>Hurrengoa</value>
   </data>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Eskerrik asko Voidstrapdeskargatzeagatik.
+    <value>Eskerrik asko Voidstrap deskargatzeagatik.
 
 Instalazio-prozesu hau azkarra eta erraza izango da, eta Voidstrap-ren ezarpenetako edozein konfiguratu ahal izango duzu instalatu ondoren.</value>
     <comment>{0} and {1} are URLs</comment>
@@ -1164,9 +1164,9 @@ Instalazio-prozesu hau azkarra eta erraza izango da, eta Voidstrap-ren ezarpenet
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap instalatu da! 
  
-Roblox Voidstrap-rekin lehen aldiz abiarazten duzunean instalatuko da. Hori baino lehen, balitekeVoidstrap -ren ezarpenak egokitu nahi izatea. 
+Roblox Voidstrap-rekin lehen aldiz abiarazten duzunean instalatuko da. Hori baino lehen, baliteke Voidstrap -ren ezarpenak egokitu nahi izatea. 
  
-Ez erabili "Roblox Player" lasterbideaVoidstrap ez da berarekin exekutatuko.Voidstrap ez bada agertzen webgunetik abiaraztean, irekiRoblox Voidstrap-rekin behin mahaigainetik hura konpontzeko. 
+Ez erabili "Roblox Player" lasterbidea Voidstrap ez da berarekin exekutatuko.Voidstrap ez bada agertzen webgunetik abiaraztean, ireki Roblox Voidstrap-rekin behin mahaigainetik hura konpontzeko. 
  
 Zer egin nahiko zenuke?</value>
   </data>
@@ -1186,7 +1186,7 @@ Zer egin nahiko zenuke?</value>
     <value>Desinstalatu Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value> Voidstrap desinstalatzeak zure sistematik kenduko du eta Roblox abiarazle lehenetsia berreskuratuko du oraindik instalatuta badago. 
+    <value>Voidstrap desinstalatzeak zure sistematik kenduko du eta Roblox abiarazle lehenetsia berreskuratuko du oraindik instalatuta badago. 
  
 Blokeatuta dagoen edo erabiltzen ari dena automatikoki garbituko da askatu ondoren.</value>
   </data>
@@ -1208,7 +1208,7 @@ Blokeatuta dagoen edo erabiltzen ari dena automatikoki garbituko da askatu ondor
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Begiratu lehenik [Voidstrap Wiki]({0}) arazo hau konponbide batekin konpondu den ikusteko.
 
-Hala ez bada, jakinarazi salbuespen hau fork honen arduradunei. EZ jakinarazi hauVoidstrap -ren GitHub arazoei, hau ez-ofiziala baita.</value>
+Hala ez bada, jakinarazi salbuespen hau fork honen arduradunei. EZ jakinarazi hau Voidstrap -ren GitHub arazoei, hau ez-ofiziala baita.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1298,7 +1298,7 @@ Mesedez, eskuz ezabatu Voidstrap.exe instalazio-kokapenetik edo saiatu zure sist
     <value>Konfiguratu aplikazio-parametroak, hala nola, DPI eskalatzeko portaera eta [pantaila osoko optimizazioak]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox ez da oraindik instalatu. Mesedez, abiaraziRoblox Voidstrap erabiliz gutxienez behin aukera hau erabiltzen saiatu aurretik.</value>
+    <value>Roblox ez da oraindik instalatu. Mesedez, abiarazi Roblox Voidstrap erabiliz gutxienez behin aukera hau erabiltzen saiatu aurretik.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Ziur instalazioa bertan behera utzi nahi duzula?</value>
@@ -1319,7 +1319,7 @@ Mesedez, eskuz ezabatu Voidstrap.exe instalazio-kokapenetik edo saiatu zure sist
     <value>Voidstrap-ren Roblox ikonoen sorta erabiltzeko aukera ematen dizu zure lasterbideetarako. [Ikusi nola.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap ezin da Windows Erregistroan idatzi. Litekeena da antibirus bat interferentzia egitea eta arazoak sortzea. Mesedez, egiaztatuVoidstrap -ren funtzionamendua mugatuko duen ezer ez dagoela.</value>
+    <value>Voidstrap ezin da Windows Erregistroan idatzi. Litekeena da antibirus bat interferentzia egitea eta arazoak sortzea. Mesedez, egiaztatu Voidstrap -ren funtzionamendua mugatuko duen ezer ez dagoela.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Berrezarri dena lehenespenetara</value>
@@ -1334,12 +1334,12 @@ Mesedez, eskuz ezabatu Voidstrap.exe instalazio-kokapenetik edo saiatu zure sist
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
     <value>Proba moduak zure ezarpenek Robloxri nola eragiten dioten modu errepikakorrean probatzea errazten du. 
  
-Gaituta dagoen bitartean, automatikoki abiaraziko du RobloxEzarpenak itxi ondoren, eta Ezarpenak berriro irekiko ditu Robloxitxi ondoren, ziklo batean desgaitu arte. 
+Gaituta dagoen bitartean, Ezarpenak itxi ondoren automatikoki abiaraziko du Roblox, eta Ezarpenak berriro irekiko ditu Roblox itxi ondoren, ziklo batean desgaitu arte. 
  
 Proba modua gaitu nahi duzu?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
-    <value>Hemen zerrendatutako guztiek eskuzabaltasunez eskaini zuten beren denbora eta ahalegina Voidstrapitzultzen laguntzeko. Mila esker hemengo guztioi!</value>
+    <value>Hemen zerrendatutako guztiek eskuzabaltasunez eskaini zuten beren denbora eta ahalegina Voidstrap itzultzen laguntzeko. Mila esker hemengo guztioi!</value>
   </data>
   <data name="Common.Navigation.Install" xml:space="preserve">
     <value>Instalatu</value>
@@ -1464,7 +1464,7 @@ Gaitu Roblox bertsio-berritzeak.</value>
     <value>Azken eguneratzeak eta iragarkiak</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Soila</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Konfiguratu Linux exekuzio-denborak Voidstrap-k Roblox abiarazten dituena. Sober-k erreproduzitzailea exekutatzen du, Vinegar-k Studio. Voidstrap-k esplizituki gainidazten dituzun aukerak soilik aldatzen ditu.</value>
@@ -1651,7 +1651,7 @@ Jarraitu VNG -rekin erabiltzen duzun edozein konturako aplikazio orokorreko sarb
 Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarraitzeko.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1669,7 +1669,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>MTU</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
-    <value>Paketeen tamaina mugatzen du aplikazio guztientzat, Robloxbarne. Administratzaile sarbidea behar du eta berrabiarazi ondoren irauten du. Baliteke ping-a hobetzea.</value>
+    <value>Paketeen tamaina mugatzen du aplikazio guztientzat, Roblox barne. Administratzaile sarbidea behar du eta berrabiarazi ondoren irauten du. Baliteke ping-a hobetzea.</value>
   </data>
   <data name="Mtu.Adapter" xml:space="preserve">
     <value>Hautatu sare-egokitzailea eta IP bertsioa</value>
@@ -1684,7 +1684,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Ez da onartutako sare-egokitzailerik aurkitu. Freskatu berriro saiatzeko.</value>
   </data>
   <data name="Mtu.Invalid" xml:space="preserve">
-    <value>Sartu {0} tik {1}bitarteko zenbaki oso bat. Windows-k egokigailuak onartzen duen pakete-tamaina ere egiaztatzen du.</value>
+    <value>Sartu {0} eta {1} arteko zenbaki oso bat. Windows-k egokigailuak onartzen duen pakete-tamaina ere egiaztatzen du.</value>
   </data>
   <data name="Mtu.Apply" xml:space="preserve">
     <value>Aplikatu</value>
@@ -1702,7 +1702,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Hautatutako egokitzailea ez dago erabilgarri. Freskatu eta aukeratu egokitzaile bat.</value>
   </data>
   <data name="Mtu.Rejected" xml:space="preserve">
-    <value>Windows ezin izan da aplikatu MTU, {0}kodea . Baliteke zure egokitzaileak balio hau ez onartzea.</value>
+    <value>Windows ezin izan du MTUa aplikatu, {0} kodea. Baliteke zure egokitzaileak balio hau ez onartzea.</value>
   </data>
   <data name="Mtu.Applied" xml:space="preserve">
     <value>MTU {0} byteetan ezarri eta egiaztatu da. Hautatutako egokigailuko aplikazio guztiei aplikatzen zaie.</value>
@@ -1825,7 +1825,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Linux etxeko langilea bizirik</value>
   </data>
   <data name="OverlayDiagnostics.Intersects" xml:space="preserve">
-    <value>Laukizuzenak Robloxebakitzen du</value>
+    <value>Laukizuzenak Roblox ebakitzen du</value>
   </data>
   <data name="OverlayDiagnostics.Minimized" xml:space="preserve">
     <value>Leiho natiboa minimizatuta</value>
@@ -2094,7 +2094,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Ezin izan da Robloxabiarazi.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Gehienez {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Ezezaguna</value>
@@ -2106,13 +2106,13 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Duela {0} eguneratua.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimited" xml:space="preserve">
-    <value>Roblox zerbitzariaren bilaketak mugatzen ari da, {0}n berriro saiatzen ari da.</value>
+    <value>Roblox zerbitzariaren bilaketak mugatzen ari da, {0} barru berriro saiatzen ari da.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
     <value>Roblox zerbitzariaren bilaketak mugatzen ari da. Duela {0} -ko zenbaketa erakusten, {1}-n berriro eguneratzen.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Zerbitzari hau ez dago Roblox partekatutako zerbitzarien zerrenda publikoaren zatian, {0}n berriro egiaztatuz.</value>
+    <value>Zerbitzari hau ez dago Roblox partekatutako zerbitzarien zerrenda publikoaren zatian, {0} barru berriro egiaztatuz.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>Duela {0} ikusi zen azkenekoz. Zerbitzari hau ez dago Roblox-k partekatzen duen zerbitzari publikoaren zerrendan une honetan.</value>
@@ -2121,13 +2121,13 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
     <value>Zerbitzari pribatu hau ez dago zure kontuak ikus dezakeen zerbitzarien zerrendan, beraz, ezin da bere jokalari kopurua irakurri.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox-k zerbitzari pribatuko erreproduzitzaileen kopuruak bakarrik partekatzen ditu saioa hasita dagoen kontu batekin. Hasi saioaRoblox -n Voidstrap-n hura ikusteko.</value>
+    <value>Roblox-k zerbitzari pribatuko erreproduzitzaileen kopuruak bakarrik partekatzen ditu saioa hasita dagoen kontu batekin. Hasi saioa Roblox -n Voidstrap-n hura ikusteko.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox-k ez du zerbitzari erreserbatuak zerrendatzen, teleportuetarako eta festetarako erabiltzen direnak, beraz, ezin da irakurri haien jokalari kopurua.</value>
   </data>
   <data name="ServerInfo.Hint.Unavailable" xml:space="preserve">
-    <value>Ezin izan da Robloxra iritsi, {0}n berriro saiatzen.</value>
+    <value>Ezin izan da Robloxra iritsi, {0} barru berriro saiatzen.</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
     <value>Ezin izan da Robloxra iritsi. Duela {0} -ko zenbaketa erakusten, {1}-n berriro saiatzen.</value>
@@ -2188,7 +2188,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="SwiftTunnel.Working" xml:space="preserve"><value>Lanean</value></data>
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>SwiftTunneldeskargatzen</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Ezin izan da ireki SwiftTunnel konfigurazioa</value></data>
-  <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel konfigurazioak {0}kodea itzuli du</value></data>
+  <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel konfigurazioak {0} kodea itzuli du</value></data>
   <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ezin izan da SwiftTunnel ekintza osatu: {0}</value></data>
   <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>SwiftTunnel desinstalatzeko sarrera osatu gabe dago. Kendu SwiftTunnel Windows ezarpenetatik, Aplikazioak ordez</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel -k ezin izan ditu sarearen ezarpenak berrezarri. Bere fitxategiak gorde ziren garbiketa berriro saiatu ahal izateko</value></data>
@@ -2207,7 +2207,7 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap prest dago.
 
-Roblox lehen aldizVoidstrap bidez abiarazten duzunean deskargatuko da. Abiarazi aurretik ezarpenak doi ditzakezu.
+Roblox lehen aldiz Voidstrap bidez abiarazten duzunean deskargatuko da. Abiarazi aurretik ezarpenak doi ditzakezu.
 
 Zer egin nahiko zenuke?</value>
   </data>
@@ -2314,7 +2314,7 @@ Zer egin nahiko zenuke?</value>
     <value>Laguntza</value>
   </data>
   <data name="Ui.Main.SupportVoidstrap" xml:space="preserve">
-    <value>Voidstraponartzen</value>
+    <value>Voidstrap onartzen</value>
   </data>
   <data name="Ui.Main.RestartVoidstrap" xml:space="preserve">
     <value>Berrabiarazi Voidstrap</value>
@@ -2503,7 +2503,7 @@ Zer egin nahiko zenuke?</value>
     <value>Aplikazioaren letra-tipoa</value>
   </data>
   <data name="Ui.Appearance.AppFontDescription" xml:space="preserve">
-    <value>Aldatu Voidstrapguztietan erabilitako letra-tipoa.</value>
+    <value>Aldatu Voidstrap guztietan erabilitako letra-tipoa.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
     <value>Aukeratu letra-tipoa...</value>
@@ -3166,7 +3166,7 @@ Zer egin nahiko zenuke?</value>
     <value>Max</value>
   </data>
   <data name="Ui.FastFlags.ConfigureTheRenderingApiForRoblox" xml:space="preserve">
-    <value>Konfiguratu Robloxerrendatzeko APIa. Sakatu Alt Sartu Pantaila osora joatean Direct3Derabiltzen baduzu. Vulkan ezarpenak akats batzuk sor ditzake!.</value>
+    <value>Konfiguratu Roblox errendatzeko APIa. Sakatu Alt Sartu Pantaila osora joatean Direct3Derabiltzen baduzu. Vulkan ezarpenak akats batzuk sor ditzake!.</value>
   </data>
   <data name="Ui.FastFlags.RenderingMode" xml:space="preserve">
     <value>Errendatzeko modua</value>
@@ -3268,7 +3268,7 @@ Zer egin nahiko zenuke?</value>
     <value>NVIDIA FFlags erabiltzaile aurreratuentzat soilik dira</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Ezarpen hauek NVIDIA gidariaren profila aldatzen dute Roblox-k exekutatzen duen. Balio oker batek zure FPSjaitsi dezake, sarrera-atzerapena gehi dezake, totelketak, ikusmen akatsak edo hutsegiteak eragin ditzake eta Roblox abiarazteari ere geldiarazi diezaioke. Aldaketak zure NVIDIA kontrolatzailean gordetzen dira, beraz, Voidstrapitxi edo desinstalatu ondoren geratzen dira.</value>
+    <value>Ezarpen hauek NVIDIA gidariaren profila aldatzen dute Roblox-k exekutatzen duen. Balio oker batek zure FPSjaitsi dezake, sarrera-atzerapena gehi dezake, totelketak, ikusmen akatsak edo hutsegiteak eragin ditzake eta Roblox abiarazteari ere geldiarazi diezaioke. Aldaketak zure NVIDIA kontrolatzailean gordetzen dira, beraz, Voidstrap itxi edo desinstalatu ondoren geratzen dira.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Horiek desegiteko, ireki Editore aurreratua eta erabili Berrezarri NIP, Roblox-ren NVIDIA ezarpen bakoitza kontrolatzaile lehenetsira itzultzen duena. Hemen berrezarri ezin badituzu bakarrik, eguneratu edo berriro instalatu zure NVIDIA kontrolatzaileak lehenetsiak berrezartzeko.</value>
@@ -3277,7 +3277,7 @@ Zer egin nahiko zenuke?</value>
     <value>Aldatu ulertzen duzuna bakarrik eta aldatu ezarpen bat aldi berean.</value>
   </data>
   <data name="Ui.Bootstrapper.DisablesBackgroundWindowWhenLaunchingRoblox" xml:space="preserve">
-    <value>Atzeko planoko leihoa desgaitzen du Robloxabiaraztean</value>
+    <value>Atzeko planoko leihoa desgaitzen du Roblox abiaraztean</value>
   </data>
   <data name="Ui.Bootstrapper.DisableBackgroundWindow" xml:space="preserve">
     <value>Desgaitu atzeko planoko leihoa</value>
@@ -3514,7 +3514,7 @@ Zer egin nahiko zenuke?</value>
     <value>Lagunen jakinarazpenak</value>
   </data>
   <data name="Ui.Integrations.PlayingRoblox" xml:space="preserve">
-    <value>Robloxjolasten</value>
+    <value>Roblox jolasten</value>
   </data>
   <data name="Ui.Integrations.RPCAdvanced" xml:space="preserve">
     <value>RPC aurreratua</value>
@@ -3685,7 +3685,7 @@ Zer egin nahiko zenuke?</value>
     <value>Argitaratu bezain laster probak egiteko eguneraketak. Hauek bertsio arruntak baino probatuagoak dira eta hautsi egin daitezke, beraz, utzi hau desaktibatuta, eraikuntza goiztiarrak nahi ez badituzu.</value>
   </data>
   <data name="Ui.Channel.LaunchRobloxWithoutVoidstrap" xml:space="preserve">
-    <value>Abiarazi Roblox Voidstrapgabe</value>
+    <value>Abiarazi Roblox Voidstrap gabe</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Zure arakatzailetik joko batean sartzeak Roblox irekitzen du zuzenean, eta Voidstrap abiarazteak ixten du Roblox hasten denean. Gainjartzeek eta Voidstrap jokoko beste guztiek funtzionatzen uzten dute.</value>
@@ -3715,7 +3715,7 @@ Zer egin nahiko zenuke?</value>
     <value>Hardwarearen azelerazioa</value>
   </data>
   <data name="Ui.Channel.UsesTheGPUToRenderVoidstrap" xml:space="preserve">
-    <value>GPU erabiltzen du Voidstraperrendatzeko. Desaktibatu hau bateragarritasunerako edo bideo-memoria gutxiago erabiltzeko.</value>
+    <value>GPU erabiltzen du Voidstrap errendatzeko. Desaktibatu hau bateragarritasunerako edo bideo-memoria gutxiago erabiltzeko.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
     <value>Voidstraps discord RPC bistaratzen du.</value>
@@ -4351,7 +4351,7 @@ Zer egin nahiko zenuke?</value>
     <value>Itxi (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Aholkua: hasi !yt, !w, !rbx edo !dev-ekin gune hori berehala bilatzeko</value>
+    <value>Aholkua: hasi!yt, !w, !rbx edo!dev-ekin gune hori berehala bilatzeko</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Arakatzailea abiarazten</value>
@@ -4489,10 +4489,10 @@ Zer egin nahiko zenuke?</value>
     <value>positiboa</value>
   </data>
   <data name="Ui.Session.MinutesAgo" xml:space="preserve">
-    <value>Duela{0} minutu</value>
+    <value>Duela {0} minutu</value>
   </data>
   <data name="Ui.Session.HoursAgo" xml:space="preserve">
-    <value>Duela ordu{0}</value>
+    <value>Duela {0} ordu</value>
   </data>
   <data name="Ui.Session.PoweredBy" xml:space="preserve">
     <value>Powered by</value>
@@ -5026,7 +5026,7 @@ Zer egin nahiko zenuke?</value>
     <value>Gehitu NVIDIA ezarpena hasteko.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Esportatu .NIP</value>
+    <value>Esportatu.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Kopiatu banderak</value>
@@ -5646,13 +5646,13 @@ Berriro kentzen saiatu?</value>
     <value>Bat ere ez</value>
   </data>
   <data name="Library.Badges.Summary" xml:space="preserve">
-    <value>{1} bereizgarrien{0} lortu da</value>
+    <value>{0} lortu dira {1} bereizgarrietatik</value>
   </data>
   <data name="Library.Badges.Percent" xml:space="preserve">
     <value>{0}% osatua</value>
   </data>
   <data name="Library.Badges.EarnedOn" xml:space="preserve">
-    <value>{0}irabazia</value>
+    <value>{0} lortua</value>
   </data>
   <data name="Library.Badges.EarnedNoDate" xml:space="preserve">
     <value>Irabaziak</value>
@@ -5661,7 +5661,7 @@ Berriro kentzen saiatu?</value>
     <value>Oraindik ez da irabazi</value>
   </data>
   <data name="Library.Badges.Rarity" xml:space="preserve">
-    <value>{0}jokalarien % hori dute</value>
+    <value>{0}% jokalarik dute hau</value>
   </data>
   <data name="Library.Badges.None" xml:space="preserve">
     <value>Joko honek oraindik ez du txaparik.</value>
@@ -5769,7 +5769,7 @@ Berriro kentzen saiatu?</value>
     <value>Mod sorgailuaren gaiak</value>
   </data>
   <data name="Ui.ModGen.ThemeSaved" xml:space="preserve">
-    <value>{0}gisa gorde da gaia</value>
+    <value>Gaia {0} gisa gorde da</value>
   </data>
   <data name="Ui.ModGen.ImportFailed" xml:space="preserve">
     <value>Ezin izan da gaia inportatu: {0}</value>
@@ -5784,7 +5784,7 @@ Berriro kentzen saiatu?</value>
     <value>Dagoeneko sortzen ari den modaren amaitzen zain</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Hasierako orriaren atzeko planoak macOS pantailan grabatzeko sarbidea behar du Roblox hasierako pantaila ikusteko. Baimendu Voidstrap Sistemaren Ezarpenak, Pribatutasuna eta Segurtasuna, Pantaila Grabaketa atalean, eta berrabiarazi Voidstrap . Roblox leihoa bakarrik irakurtzen du eta inoiz ez du ezer grabatzen edo gordetzen.</value>
+    <value>Hasierako orriaren atzeko planoak macOS pantailan grabatzeko sarbidea behar du Roblox hasierako pantaila ikusteko. Baimendu Voidstrap Sistemaren Ezarpenak, Pribatutasuna eta Segurtasuna, Pantaila Grabaketa atalean, eta berrabiarazi Voidstrap. Roblox leihoa bakarrik irakurtzen du eta inoiz ez du ezer grabatzen edo gordetzen.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Mod orriak</value>
@@ -6066,7 +6066,7 @@ Errorea: {0}</value>
     <value>Bideo mozketa</value>
   </data>
   <data name="Ui.Clipper.ShortcutDescription" xml:space="preserve">
-    <value>Hardware-k bizkortutako harrapaketa {0}sakatzen duzunean.</value>
+    <value>Hardware-k bizkortutako harrapaketa {0} sakatzen duzunean.</value>
   </data>
   <data name="Ui.Clipper.NoShortcutDescription" xml:space="preserve">
     <value>Hardware azkartutako harrapaketa. Berrezarri lasterbidea jokoan erabiltzeko.</value>
@@ -6537,7 +6537,7 @@ Errorea: {0}</value>
     <value>RiShade V2 hemen dago</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade -k ReShade ofiziala exekutatzen du Roblox-ren gainean gainjarri gisa. Zure itzalgailuak eta aurrezarpenak fotograma guztietan aplikatzen dira, eta ez da ezer injektatzen Robloxbezeroan.</value>
+    <value>RiShade -k ReShade ofiziala exekutatzen du Roblox-ren gainean gainjarri gisa. Zure itzalgailuak eta aurrezarpenak fotograma guztietan aplikatzen dira, eta ez da ezer injektatzen Roblox bezeroan.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
     <value>Aktibatu Extensions-en, eta sakatu Home jokoan ReShade menua irekitzeko. Sakonera behar duten aurrezaukerek estimazio bat lortzen dute zure ordenagailuan, eta pantaila-argazkiek inoiz baino hobeto ikusten dute.</value>
@@ -6564,10 +6564,10 @@ Errorea: {0}</value>
     <value>Roblox Linuxen exekutatzen du Mocktail erabiliz.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Mocktaila</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Erromeroa</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfiguratu Rosemary -k Roblox eta Roblox Studio -ren macOS bertsioak Linux-en nola exekutatzen dituen.</value>
@@ -6690,7 +6690,7 @@ Errorea: {0}</value>
     <value>Sortu laguntza-fitxategi bat</value>
   </data>
   <data name="Ui.Main.SupportFileCreated" xml:space="preserve">
-    <value>Zure laguntza-fitxategia mahaigainean gorde da {0}gisa.
+    <value>Zure laguntza-fitxategia mahaigainean gorde da {0} gisa.
 
 Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena eta Roblox kontu-izenak bezalako xehetasun pertsonalak kendu dira bertatik.</value>
   </data>
@@ -6725,10 +6725,10 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Desaktibatuta</value>
   </data>
   <data name="PrivateServers.Renews" xml:space="preserve">
-    <value>{0}berritzen du</value>
+    <value>{0} berritzen da</value>
   </data>
   <data name="PrivateServers.Ends" xml:space="preserve">
-    <value>{0}amaitzen da</value>
+    <value>{0} amaitzen da</value>
   </data>
   <data name="PrivateServers.Join" xml:space="preserve">
     <value>Sartu</value>
@@ -7001,7 +7001,7 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Kontuz aldatzeak Soberbehar du. Rosemary -k bere saio-hasiera mantentzen du, beraz, aldatu Sober-ra gordetako kontuak erabiltzeko.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Itsatsi .ROBLOSECURITY cookie bat</value>
+    <value>Itsatsi.ROBLOSECURITY cookie bat</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Oraindik ez dago gordetako konturik. Gehitu bat klik bakar batekin kontu batetik bestera aldatzeko.</value>
@@ -7082,10 +7082,10 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Ezin izan da gorde saio-hasiera hori. Baliteke cookiea baliogabea izatea edo iraungita egotea.</value>
   </data>
   <data name="Accounts.Status.Added" xml:space="preserve">
-    <value>{0}gordeta</value>
+    <value>{0} gordeta</value>
   </data>
   <data name="Accounts.Status.Switched" xml:space="preserve">
-    <value>{0}gisa hasi da saioa</value>
+    <value>{0} gisa hasi da saioa</value>
   </data>
   <data name="Accounts.MissingLogin" xml:space="preserve">
     <value>Kontu honetarako gordetako saioa falta da. Hasi saioa berriro leheneratzeko.</value>
@@ -7100,10 +7100,10 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>{0} Voidstraptik kendu? Zure Roblox kontua ez da eraginik.</value>
   </data>
   <data name="Accounts.Status.SignedOut" xml:space="preserve">
-    <value>Robloxsaioa amaituta</value>
+    <value>Roblox saioa amaituta</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
-    <value>{1} saioen{0} oraindik ere balio dute</value>
+    <value>{0} oraindik balio dute {1} saiotatik</value>
   </data>
   <data name="Accounts.Copied" xml:space="preserve">
     <value>Kopiatua</value>
@@ -7205,7 +7205,7 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Plugin IDa</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishAccount" xml:space="preserve">
-    <value>Honek fitxategia Roblox {0}kontura kargatzen du.</value>
+    <value>Honek fitxategia Roblox {0} kontura kargatzen du.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishConfirm" xml:space="preserve">
     <value>Argitaratu</value>
@@ -7214,13 +7214,13 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Argitalpena...</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishDone" xml:space="preserve">
-    <value>Argitaratuta, pluginaren IDa {0}da.</value>
+    <value>Argitaratuta, pluginaren IDa {0} da.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileMissing" xml:space="preserve">
     <value>Aukeratu lehenik plugin-fitxategi bat.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>.rbxm eta .rbxmx plugin-fitxategiak soilik argitaratu daitezke.</value>
+    <value>.rbxm eta.rbxmx plugin-fitxategiak soilik argitaratu daitezke.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Plugin fitxategiak 50 MB baino gutxiago izan behar du.</value>
@@ -7313,10 +7313,10 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Konektatzen...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>{0}-ra konektatuta. Berrabiarazi {0} Voidstrapkarga dezan.</value>
+    <value>{0}-ra konektatuta. Berrabiarazi {0} Voidstrap karga dezan.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Ezin izan da {0}konektatu. Bere konfigurazio fitxategia kaltetuta egon daiteke, ikusi Voidstrap erregistroa.</value>
+    <value>Ezin izan da {0} konektatu. Bere konfigurazio fitxategia kaltetuta egon daiteke, ikusi Voidstrap erregistroa.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Konfigurazioa kopiatu da. Itsatsi zure AI aplikazioaren MCP ezarpenetan.</value>
@@ -7325,31 +7325,31 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Ezin izan da kopiatu arbelean, saiatu berriro.</value>
   </data>
   <data name="Ui.Mcp.Activity.Title" xml:space="preserve">
-    <value>{0} Voidstraperabiltzen ari da</value>
+    <value>{0} Voidstrap erabiltzen ari da</value>
   </data>
   <data name="Ui.Mcp.Activity.Reading" xml:space="preserve">
-    <value>{0}irakurtzen</value>
+    <value>{0} irakurtzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Editing" xml:space="preserve">
-    <value>{0}editatzen</value>
+    <value>{0} editatzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Changing" xml:space="preserve">
-    <value>{0}aldatzen</value>
+    <value>{0} aldatzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Testing" xml:space="preserve">
-    <value>{0}probak</value>
+    <value>{0} probak</value>
   </data>
   <data name="Ui.Mcp.Activity.Fixing" xml:space="preserve">
-    <value>{0}konpontzen</value>
+    <value>{0} konpontzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Saving" xml:space="preserve">
-    <value>{0}gordetzen</value>
+    <value>{0} gordetzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Opening" xml:space="preserve">
-    <value>{0}irekiera</value>
+    <value>{0} irekitzen</value>
   </data>
   <data name="Ui.Mcp.Activity.Launching" xml:space="preserve">
-    <value>Robloxabiarazten</value>
+    <value>Roblox abiarazten</value>
   </data>
   <data name="Ui.Mcp.Activity.Undoing" xml:space="preserve">
     <value>Bere azken aldaketa desegiten</value>
@@ -7593,10 +7593,10 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Inportatu</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Instalatu mod bat .vsmod edo .zip fitxategi batetik. Fitxategia orri honetara ere jar dezakezu.</value>
+    <value>Instalatu mod bat.vsmod edo.zip fitxategi batetik. Fitxategia orri honetara ere jar dezakezu.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Esportatu mod hau .vsmod fitxategi gisa partekatzeko</value>
+    <value>Esportatu mod hau.vsmod fitxategi gisa partekatzeko</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Aldatu ikonoa</value>
@@ -7605,7 +7605,7 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Ikonoa</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Aukeratu .ico</value>
+    <value>Aukeratu.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Ikono fitxategiak (*.ico)|*.ico</value>
@@ -7614,7 +7614,7 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Fitxategi hori ez da baliozko .ico ikono bat.</value>
+    <value>Fitxategi hori ez da baliozko.ico ikono bat.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} ezin izan da inportatu:
@@ -7688,7 +7688,7 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
     <value>Lineaz kanpo funtzionatzen du</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstallPrompt" xml:space="preserve">
-    <value>@{2}-ren "{0}" {1} instalatu ?
+    <value>@{2}-ren "{0}" {1} instalatu?
 
 {3}
 
@@ -7747,7 +7747,7 @@ Voidstrap fitxategi guztiak liburutegiarekin egiaztatzen ditu instalatu aurretik
     <value>Argitalpena</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishSummaryNew" xml:space="preserve">
-    <value>Mod berria, {0}bertsioa</value>
+    <value>Mod berria, {0} bertsioa</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishSummaryUpdate" xml:space="preserve">
     <value>Eguneratu {0} -tik {1}-ra</value>
@@ -7822,7 +7822,7 @@ Voidstrap fitxategi guztiak liburutegiarekin egiaztatzen ditu instalatu aurretik
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" @{2} -ren {1} ez dago egiaztatuta.
 
-EZ instalatu @{2} fidatzen ez bazara . Kontrol automatizatuek soilik aztertu zuten mod hau, inork ez du pertsonalki ziurtatu segurua denik.
+EZ instalatu @{2} fidatzen ez bazara. Kontrol automatizatuek soilik aztertu zuten mod hau, inork ez du pertsonalki ziurtatu segurua denik.
 
 {3}
 
@@ -7857,7 +7857,7 @@ Hala ere instalatu?</value>
 
 {0}
 
-Gainjarritako modek Roblox itxura edo portaera arraroa izan dezakete, baina honek ezin du Voidstraphuts egin. Itzali horietako bat zerbait gaizki ikusten bada.</value>
+Gainjarritako modek Roblox itxura edo portaera arraroa izan dezakete, baina honek ezin du Voidstrap huts egin. Itzali horietako bat zerbait gaizki ikusten bada.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>Mod ezarpenak</value>
@@ -7965,7 +7965,7 @@ Gainjarritako modek Roblox itxura edo portaera arraroa izan dezakete, baina hone
     <value>Irudiak|*.png;*.jpg;*.jpeg;*.bmp</value>
   </data>
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
-    <value>Mod honek potentzia gehigarria eskatzen du. Voidstrapbarruan bere kodea exekutatu dezake, fitxategiak bere karpetan gorde edo web leihoak ireki ditzake.
+    <value>Mod honek potentzia gehigarria eskatzen du. Voidstrap barruan bere kodea exekutatu dezake, fitxategiak bere karpetan gorde edo web leihoak ireki ditzake.
 
  Voidstrap-k programak, beste karpeta batzuk eta zure Roblox-en saioa blokeatzen ditu, baina babesik ez da ezin hobea. Jarraitu bakarrik mod hau nork egin duen guztiz fidatzen bazara. Modua aldatzen den bakoitzean berriro galdetuko zaizu.
 
@@ -9132,7 +9132,7 @@ SteamVR instalatu orain?</value>
     <value>Zerbitzari pribatua</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Kontrolatzailea</value>
@@ -10795,5 +10795,185 @@ RiShade gaitu?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Bi lagun besterik ez, talde-lan gorena bizi duten.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kontu-ekintzak</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Kendu Voidstrap-etik</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Horrek Voidstrap-etik gordetako saioa ezabatzen du. Zure Roblox kontua ez da aldatu.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transakzioak</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Ikusi Robux-en erosketa, salmenta eta ordainketa guztiak kontu honetan.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transakzioak</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Kontu honetarako Robux jarduera</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Ireki Roblox-en</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Transakzio mota</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Data tartea</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totalek data-tarteari jarraitzen diote, zerrendak motari jarraitzen dio.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Erosketak</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Salmentak</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux erosketak</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Taldeko ordainketak</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium ordainketak</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux transferentziak</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Lanbideak</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Garatzaileen trukea</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Afiliatuen salmenta</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komisioak</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Iragarki-gastua</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Itzulketak</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Gaur</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Azken 7 egunak</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Azken 30 egunak</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Pasa den urtean</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux sarrera</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Irteerako Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robuxen zain</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux Roblox oraindik prozesatzen ari den salmentetatik.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ez dago jarduerarik tarte honetan.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Jarduera</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Ez dago mota honetako transakziorik kontu honetan.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} transakzio erakusten</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>{0} transakzio guztiak</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>{0} transakzio berrienak erakusten. Aukeratu mota bat zerrenda murrizteko.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Zain</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Erakutsi gehiago</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Kontu honek ez du gordetako saio-saiorik. Gehitu berriro kontu-kudeatzailean.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox-ek ez du onartu gordetako saio-hasiera hau. Hasi saioa berriro kontu-kudeatzailean.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox eskaerak mugatzen ari da une honetan. Saiatu berriro minutu batean.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transakzioak ezin izan dira kargatu. Saiatu berriro une batean.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium bekak</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Salgaien salmenta</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux erosketak</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium bekak</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium ordainketak</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Taldeko prima-ordainketak</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Taldeko ordainketak</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Merkataritza irabaziak</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Afiliatuen salmenta</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Iragarkien diru-sarrerak</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Erosketak</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Merkataritza kostuak</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Iragarki-gastua</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Garatzaileen trukea</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Taldeko iragarkien diru-sarrerak</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Konpromisoaren ordainketak</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Talde-konpromisoaren ordainketak</value>
   </data>
 </root>

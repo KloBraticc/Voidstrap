@@ -118,10 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap לא הצליח להסיר את שאריות הניתוב של AssetWarp מקובץ המארחים של Windows . Roblox לא יוכל לטעון טקסטורות או נכסים אחרים עד שיוסרו. הפעל אתVoidstrap כמנהל כדי לנקות אותו.</value>
+    <value>Voidstrap לא הצליח להסיר את שאריות הניתוב של AssetWarp מקובץ המארחים של Windows. Roblox לא יוכל לטעון טקסטורות או נכסים אחרים עד שיוסרו. הפעל את Voidstrap כמנהל כדי לנקות אותו.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
-    <value>Roblox תיקן את Fleasion ו-AssetWarp, כך שהם כבר לא עובדים. Voidstrap מסיר כעת את כל מה ש- AssetWarp שנותר במערכת שלך, כולל ההגדרות, המטמון ותעודת האבטחה שלו.
+    <value>Roblox תיקן את Fleasion ו-AssetWarp, כך שהם כבר לא עובדים. Voidstrap מסיר כעת את כל מה ש-AssetWarp שנותר במערכת שלך, כולל ההגדרות, המטמון ותעודת האבטחה שלו.
 
 Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ על כן כדי לסיים את הניקוי כדי ש-Roblox ימשיך לפעול כרגיל.</value>
   </data>
@@ -135,13 +135,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>ל-Voidstrap אין מספיק שטח דיסק כדי להוריד ולהתקין את Roblox. אנא פנה שטח דיסק ונסה שוב.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>מחיל שינויים ב- Voidstrap ...</value>
+    <value>מחיל שינויים ב-Voidstrap ...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>הגדרת {product}...</value>
   </data>
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
-    <value>מתחבר ל- Roblox...</value>
+    <value>מתחבר ל-Roblox...</value>
   </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>מתחיל את {product}...</value>
@@ -211,10 +211,10 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>{0} {1} אינו {2}חוקי</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
-    <value>{0} {1} חייב להיות גדול מ- {2}</value>
+    <value>{0} {1} חייב להיות גדול מ-{2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeSmallerThanMax" xml:space="preserve">
-    <value>{0} {1} חייב להיות קטן מ- {2}</value>
+    <value>{0} {1} חייב להיות קטן מ-{2}</value>
   </data>
   <data name="CustomTheme.Errors.UnknownEnumValue" xml:space="preserve">
     <value>{0} לא ידוע {1} {2}</value>
@@ -253,7 +253,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>אירעה שגיאה בעת שמירת העיצוב שלך.</value>
   </data>
   <data name="CustomTheme.Editor.ConfirmSave" xml:space="preserve">
-    <value>האם לשמור שינויים ב- {0}?</value>
+    <value>האם לשמור שינויים ב-{0}?</value>
   </data>
   <data name="CustomTheme.Editor.Save" xml:space="preserve">
     <value>לְהַצִיל</value>
@@ -305,7 +305,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
     <value>כשל בהגדרת אתחול מותאם אישית: {0}.
- כברירת מחדל ל- Fluent.</value>
+ כברירת מחדל ל-Fluent.</value>
   </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>שנה שם</value>
@@ -328,13 +328,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <comment>Text for style previews that use text button that says "Cancel"</comment>
   </data>
   <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
-    <value>ההתקנה שלVoidstrap הוסר בהצלחה</value>
+    <value>ההתקנה של Voidstrap הוסר בהצלחה</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox פועל כעת, אך יש לסגור אותו לפני הסרת ההתקנה של Voidstrap. האם תרצה לסגור אתRoblox עכשיו?</value>
+    <value>Roblox פועל כעת, אך יש לסגור אותו לפני הסרת ההתקנה של Voidstrap. האם תרצה לסגור את Roblox עכשיו?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox דורש שימוש ברכיבי Windows Media Foundation. נראה שאתה מפספס אותם, כנראה בגלל שאתה משתמש במהדורת N של Windows . אנא התקן אותם תחילה, ולאחר מכן הפעל אתRoblox .</value>
+    <value>Roblox דורש שימוש ברכיבי Windows Media Foundation. נראה שאתה מפספס אותם, כנראה בגלל שאתה משתמש במהדורת N של Windows. אנא התקן אותם תחילה, ולאחר מכן הפעל את Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>הוסף סינגל</value>
@@ -355,13 +355,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>לְהַצִיל</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>נוכחות עשירה בדיסקורד</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>עֶזרָה</value>
   </data>
   <data name="Common.ImportJson" xml:space="preserve">
-    <value>ייבוא  JSON</value>
+    <value>ייבוא JSON</value>
   </data>
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>פתח קובץ יומן</value>
@@ -455,7 +455,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>הצטרף למשחק לפני פתיחת דפדפן השרת</value>
   </data>
   <data name="ContextMenu.ServerBrowser.RateLimited" xml:space="preserve">
-    <value>רישום השרת מושהה מכיוון ש- Roblox הוא בקשות מגבילות קצב</value>
+    <value>רישום השרת מושהה מכיוון ש-Roblox הוא בקשות מגבילות קצב</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Failed" xml:space="preserve">
     <value>לא ניתן לטעון שרתים ציבוריים</value>
@@ -473,13 +473,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>ההתאמה הטובה ביותר</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
-    <value>מעביר אותך ל- {0}</value>
+    <value>מעביר אותך ל-{0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.JoinFailed" xml:space="preserve">
     <value>לא ניתן היה להצטרף לשרת הזה</value>
   </data>
   <data name="ContextMenu.ServerBrowser.SignedOut" xml:space="preserve">
-    <value>היכנס דרך הגדרות &gt; Server Matchmaker כדי ש- Voidstrap יוכל למצוא היכן נמצא כל שרת</value>
+    <value>היכנס דרך הגדרות &gt; Server Matchmaker כדי ש-Voidstrap יוכל למצוא היכן נמצא כל שרת</value>
   </data>
   <data name="ContextMenu.ServerBrowser.NoLocation" xml:space="preserve">
     <value>המיקום שלך לא נמצא, ולכן לא ניתן לדרג את השרתים לפי פינג</value>
@@ -491,7 +491,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>כל שרת שנמצא נמצא במרכז נתונים שחסמת</value>
   </data>
   <data name="ContextMenu.ServerBrowser.AllFar" xml:space="preserve">
-    <value>כל שרת שנמצא רחוק ממך, השדכן היה נותן ל- Roblox לבחור במקום זאת</value>
+    <value>כל שרת שנמצא רחוק ממך, השדכן היה נותן ל-Roblox לבחור במקום זאת</value>
   </data>
   <data name="ContextMenu.ServerBrowser.AllRegions" xml:space="preserve">
     <value>כל האזורים</value>
@@ -548,7 +548,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>שגיאת קישוריות</value>
   </data>
   <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
-    <value>Voidstrap לא מצליח להתחבר ל- {0}</value>
+    <value>Voidstrap לא מצליח להתחבר ל-{0}</value>
     <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
   </data>
   <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
@@ -560,10 +560,10 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Dialog.Exception.Info.2" xml:space="preserve">
     <value>בדוק תחילה את [Voidstrap Wiki]({0}) כדי לראות אם בעיה זו כבר טופלה עם תיקון.
 
-אם לא, אנא דווח על חריגה זו באמצעות [ בעיהGitHub ]({1}) יחד עם עותק של קובץ היומן שנוצר.</value>
+אם לא, אנא דווח על חריגה זו באמצעות [ בעיה GitHub ]({1}) יחד עם עותק של קובץ היומן שנוצר.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>חריגVoidstrap</value>
+    <value>חריגת Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>מִנְהָג</value>
@@ -590,7 +590,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>מורשת (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>רובלוקס (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>ויסטה (2008 - 2011)</value>
@@ -726,13 +726,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>תודה מיוחדת</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>מזלג Corestrap.</value>
+    <value>פורק של Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>שרתDiscord</value>
+    <value>שרת Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
-    <value>מאגרGitHub</value>
+    <value>מאגר GitHub</value>
   </data>
   <data name="Menu.About.HelpInformation" xml:space="preserve">
     <value>עזרה ומידע</value>
@@ -784,7 +784,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>כּוֹתֶרֶת</value>
   </data>
   <data name="Menu.Appearance.Description" xml:space="preserve">
-    <value>הגדר כיצד יראה Voidstrap .</value>
+    <value>הגדר כיצד יראה Voidstrap.</value>
   </data>
   <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
     <value>נושא גלובלי</value>
@@ -845,7 +845,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>ייצוא JSON</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
-    <value>נראה שה- JSON שהזנת אינו חוקי. אנא בדוק זאת ונסה שוב.
+    <value>נראה שה-JSON שהזנת אינו חוקי. אנא בדוק זאת ונסה שוב.
 
 מידע נוסף:
 {0}</value>
@@ -870,15 +870,15 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>האם אתה יודע מה אתה עושה?</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>Fast Flags הם חזקים במיוחד, מכיוון שהם מיועדים לשימוש רק על ידי מהנדסי Roblox . למרות שהם יכולים להיות מאוד שימושיים, הגדרה ידנית שלהם עלולה לגרום לבעיות רציניות ביציבות ובפונקציונליות. אל תשתמש בעורך אם אינך בטוח במה אתה עושה.
+    <value>Fast Flags הם חזקים במיוחד, מכיוון שהם מיועדים לשימוש רק על ידי מהנדסי Roblox. למרות שהם יכולים להיות מאוד שימושיים, הגדרה ידנית שלהם עלולה לגרום לבעיות רציניות ביציבות ובפונקציונליות. אל תשתמש בעורך אם אינך בטוח במה אתה עושה.
 
 אל תשתמש בזה כדי לייבא "רשימות דגל" גדולות שנעשו על ידי אנשים אחרים שמבטיחים לשפר ביצועים או משהו כזה. הם כפופים לנושאים שהוזכרו לעיל, והם יגרמו לבעיות עבורך מכיוון שלא תהיה מודע לחלוטין למה שהם משנים. אם עמדת לעשות זאת, חזור.</value>
   </data>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
-    <value>שליטה כיצד מוגדרים פרמטרים ותכונות ספציפיות של מנוע Roblox .</value>
+    <value>שליטה כיצד מוגדרים פרמטרים ותכונות ספציפיות של מנוע Roblox.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
-    <value>Roblox מפחית את איכות העיבוד שלך בהתאם לאופן קנה המידה של התצוגה שלך ב- Windows.</value>
+    <value>Roblox מפחית את איכות העיבוד שלך בהתאם לאופן קנה המידה של התצוגה שלך ב-Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>שמור על איכות העיבוד עם קנה מידה של תצוגה</value>
@@ -893,7 +893,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>קבצי אייקונים</value>
   </data>
   <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
-    <value>לא ניתן להתקין אתVoidstrap כאן. אנא בחר מיקום אחר, או השתמש במיקום ברירת המחדל על ידי לחיצה על כפתור האיפוס.</value>
+    <value>לא ניתן להתקין את Voidstrap כאן. אנא בחר מיקום אחר, או השתמש במיקום ברירת המחדל על ידי לחיצה על כפתור האיפוס.</value>
   </data>
   <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
     <value>התיקיה שבחרת להתקין בה את Voidstrap כבר קיימת ואינה ריקה. מומלץ מאוד להתקין את Voidstrap בתיקייה עצמאית משלו.
@@ -960,13 +960,13 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>אל תצא לאפליקציית שולחן העבודה</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>מאפשר ל- Voidstrap לזהות איזה משחק Roblox אתה משחק. תכונות מסוימות עשויות לדרוש זאת.</value>
+    <value>מאפשר ל-Voidstrap לזהות איזה משחק Roblox אתה משחק. תכונות מסוימות עשויות לדרוש זאת.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>אפשר מעקב אחר פעילות</value>
   </data>
   <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
-    <value>תכונה זו דורשת הפעלת מעקב אחר פעילות והתקנה והפעלה של אפליקציית שולחן העבודה Discord . [למידע נוסף]({0}).</value>
+    <value>תכונה זו דורשת הפעלת מעקב אחר פעילות והתקנה והפעלה של אפליקציית שולחן העבודה Discord. [למידע נוסף]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
     <value>משחק Roblox שאתה משחק יוצג בפרופיל Discord שלך. [לא עובד?]({0})</value>
@@ -984,20 +984,20 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>אינטגרציות</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>נהל והחל אופני קבצים על לקוח המשחק Roblox .</value>
+    <value>נהל והחל אופני קבצים על לקוח המשחק Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>ראה מידע על ניהול ויצירת מודים.</value>
     <comment>Title is Common.Help</comment>
   </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
-    <value>נהל כאן אופנים מותאמים אישית של Roblox .</value>
+    <value>נהל כאן אופנים מותאמים אישית של Roblox.</value>
   </data>
   <data name="Menu.Mods.OpenModsFolder.Title" xml:space="preserve">
     <value>פתח את תיקיית ה-Mods</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>בחר באיזה סוג של אמוג'י צריך להשתמש ב- Roblox .</value>
+    <value>בחר באיזה סוג של אמוג'י צריך להשתמש ב-Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>סוג אמוג'י מועדף</value>
@@ -1039,10 +1039,10 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>השינויים ייכנסו לתוקף בפעם הבאה שתפעיל את Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>הגדרותVoidstrap נשמרו!</value>
+    <value>הגדרות Voidstrap נשמרו!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>הגדרותVoidstrap</value>
+    <value>הגדרות Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>בחר שפה מועדפת</value>
@@ -1076,7 +1076,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>עיבוד וגרפיקה</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
-    <value>אפשר ל- Voidstrap לנהל את Fast Flags</value>
+    <value>אפשר ל-Voidstrap לנהל את Fast Flags</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
     <value>ביטול זה ימנע את החלת כל מה שהוגדר כאן על Roblox.</value>
@@ -1103,11 +1103,11 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>ייבוא מהקובץ</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
-    <value>קבציJSON, TXT ו-Markdown</value>
+    <value>קבצי JSON, TXT ו-Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
-    <value>לא ייכתב קובץ יומן עבור השקה זו מכיוון ש- Voidstrap אינו יכול לכתוב לתיקיה ב- '{0}'</value>
+    <value>לא ייכתב קובץ יומן עבור השקה זו מכיוון ש-Voidstrap אינו יכול לכתוב לתיקיה ב-'{0}'</value>
   </data>
   <data name="Common.Default" xml:space="preserve">
     <value>בְּרִירַת מֶחדָל</value>
@@ -1119,7 +1119,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>מערכת ברירת מחדל</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>מתקיןVoidstrap</value>
+    <value>מתקין Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>קַבָּלַת פָּנִים</value>
@@ -1140,7 +1140,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>תודה שהורדת את Voidstrap.
 
-תהליך התקנה זה יהיה מהיר ופשוט, ותוכל להגדיר כל אחת מההגדרות של Voidstrapלאחר ההתקנה.</value>
+תהליך התקנה זה יהיה מהיר ופשוט, ותוכל להגדיר כל אחת מההגדרות של Voidstrap לאחר ההתקנה.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1164,9 +1164,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap הותקן! 
  
-Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשונה. לפני כן, ייתכן שתרצה לשנות את ההגדרות שלVoidstrap . 
+Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראשונה. לפני כן, ייתכן שתרצה לשנות את ההגדרות של Voidstrap. 
  
-אל תשתמש בקיצור "Roblox Player"Voidstrap לא ירוץ איתו. אםVoidstrap לא מופיע בעת ההשקה מהאתר, פתח אתRoblox עםVoidstrap פעם אחת משולחן העבודה כדי לתקן את זה. 
+אל תשתמש בקיצור "Roblox Player", Voidstrap לא ירוץ איתו. אם Voidstrap לא מופיע בעת ההשקה מהאתר, פתח את Roblox עם Voidstrap פעם אחת משולחן העבודה כדי לתקן את זה. 
  
 מה תרצה לעשות?</value>
   </data>
@@ -1194,7 +1194,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>שמור על ההגדרות והמודים שלי</value>
   </data>
   <data name="Uninstaller.KeepData.Description" xml:space="preserve">
-    <value>הם יישמרו במקום בו הותקן Voidstrap , וישוחזרו אוטומטית בהתקנה מחדש.</value>
+    <value>הם יישמרו במקום בו הותקן Voidstrap, וישוחזרו אוטומטית בהתקנה מחדש.</value>
   </data>
   <data name="Uninstaller.Uninstall" xml:space="preserve">
     <value>הסר את ההתקנה</value>
@@ -1208,7 +1208,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>בדוק תחילה את [Voidstrap Wiki]({0}) כדי לראות אם בעיה זו כבר טופלה עם תיקון.
 
-אם לא, אנא דווחו על חריגה זו למנהלי המזלג הזה. אל תדווח על כך לבעיות GitHub שלVoidstrap , מכיוון שמדובר במבנה לא רשמי.</value>
+אם לא, אנא דווחו על חריגה זו למנהלי המזלג הזה. אל תדווח על כך לבעיות GitHub של Voidstrap, מכיוון שמדובר במבנה לא רשמי.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1257,7 +1257,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
 האם אתה בטוח שאתה רוצה להמשיך?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
-    <value>ההפעלה שלRoblox נכשלה.</value>
+    <value>ההפעלה של Roblox נכשלה.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>לא ניתן היה לטעון נתונים בגלל שגיאת רשת.</value>
@@ -1266,7 +1266,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>טוען, נא המתן...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
-    <value>תומכיVoidstrap</value>
+    <value>תומכי Voidstrap</value>
   </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>היסטוריית המשחק</value>
@@ -1289,7 +1289,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>לא זמין</value>
   </data>
   <data name="Common.NotAvailableOnPlatform" xml:space="preserve">
-    <value>תכונה זו זמינה רק ב- Windows.</value>
+    <value>תכונה זו זמינה רק ב-Windows.</value>
   </data>
   <data name="Menu.Mods.Misc.CompatibilitySettings.Title" xml:space="preserve">
     <value>נהל הגדרות תאימות</value>
@@ -1298,7 +1298,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>הגדר פרמטרים של יישום כגון התנהגות קנה מידה של DPI ו[אופטימיזציות במסך מלא]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox עדיין לא הותקן. אנא הפעל אתRoblox באמצעות Voidstrap לפחות פעם אחת לפני שתנסה להשתמש באפשרות זו.</value>
+    <value>Roblox עדיין לא הותקן. אנא הפעל את Roblox באמצעות Voidstrap לפחות פעם אחת לפני שתנסה להשתמש באפשרות זו.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>האם אתה בטוח שברצונך לבטל את ההתקנה?</value>
@@ -1316,10 +1316,10 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>חלץ סמלי Roblox לתיקיה</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>מאפשר לך להשתמש במגוון של סמלי Roblox של Voidstrapלקיצורי הדרך שלך. [ראה כיצד.]({0})</value>
+    <value>מאפשר לך להשתמש במגוון של סמלי Roblox של Voidstrap לקיצורי הדרך שלך. [ראה כיצד.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap אינו מסוגל לכתוב ל- Windows Registry. סביר להניח שאנטי וירוס מפריע וגורם לבעיות. אנא בדוק כדי לוודא שאין שום דבר שיגביל את הפעולה שלVoidstrap .</value>
+    <value>Voidstrap אינו מסוגל לכתוב ל-Windows Registry. סביר להניח שאנטי וירוס מפריע וגורם לבעיות. אנא בדוק כדי לוודא שאין שום דבר שיגביל את הפעולה של Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>אפס הכל לברירות המחדל</value>
@@ -1334,7 +1334,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
     <value>מצב בדיקה מקל על בדיקה איטרטיבית כיצד ההגדרות שלך משפיעות על Roblox. 
  
-כאשר הוא מופעל, הוא יופעל אוטומטית את Robloxלאחר סגירת ההגדרות, וייפתח מחדש את ההגדרות לאחר סגירת Roblox, במחזוריות עד שתשבית אותו. 
+כאשר הוא מופעל, הוא יופעל אוטומטית את Roblox לאחר סגירת ההגדרות, וייפתח מחדש את ההגדרות לאחר סגירת Roblox, במחזוריות עד שתשבית אותו. 
  
 האם תרצה להפעיל את מצב הבדיקה?</value>
   </data>
@@ -1353,13 +1353,13 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>וולקן</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>לִטעוֹן</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>מבטל שדרוג Roblox .</value>
+    <value>מבטל שדרוג Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>עָרוּץ</value>
@@ -1382,7 +1382,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
-    <value>שנה את הגדרות הפריסה וההתקנה עבור Roblox ו- Voidstrap.</value>
+    <value>שנה את הגדרות הפריסה וההתקנה עבור Roblox ו-Voidstrap.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>גִרְסָה</value>
@@ -1403,7 +1403,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>סטוּדִיוֹ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>סטודיו רובלוקס</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>יומני שחקן</value>
@@ -1428,7 +1428,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>ההשקה נכשלה בגלל לקוח חסר.
-אנא הפעל שדרוגי Roblox .</value>
+אנא הפעל שדרוגי Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>יומני שחקן</value>
@@ -1440,7 +1440,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>תודה על השימוש ב-Bloxshade עם Voidstrap</value>
   </data>
   <data name="Dialog.Bloxshade.Setting" xml:space="preserve">
-    <value>התמיכה ב- Bloxshade הופעלה</value>
+    <value>התמיכה ב-Bloxshade הופעלה</value>
   </data>
   <data name="Common.Profiles" xml:space="preserve">
     <value>פרופילים</value>
@@ -1455,10 +1455,10 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>העתק טקסט</value>
   </data>
   <data name="Menu.Channel.HWAccel.DisableRestart" xml:space="preserve">
-    <value>האצת החומרה תושבת בפעם הבאה ש- Voidstrap יתחיל.</value>
+    <value>האצת החומרה תושבת בפעם הבאה ש-Voidstrap יתחיל.</value>
   </data>
   <data name="Menu.Channel.HWAccel.EnableRestart" xml:space="preserve">
-    <value>האצת החומרה תופעל מחדש בפעם הבאה ש- Voidstrap יתחיל.</value>
+    <value>האצת החומרה תופעל מחדש בפעם הבאה ש-Voidstrap יתחיל.</value>
   </data>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>עדכונים והכרזות אחרונות</value>
@@ -1491,7 +1491,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>אפשר הרשאת gamepad</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>מאפשר ל- Sober לבקש גישה לגיימפדים מחוברים. שינויים בהרשאות עשויים להזדקק להפעלה נוספת של Sober .</value>
+    <value>מאפשר ל-Sober לבקש גישה לגיימפדים מחוברים. שינויים בהרשאות עשויים להזדקק להפעלה נוספת של Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>סוגרים בחופש</value>
@@ -1503,7 +1503,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>אינטגרציה של GameMode</value>
   </data>
   <data name="Menu.Sober.GameMode.Description" xml:space="preserve">
-    <value>מאפשר ל- Sober לבקש כוונון ביצועים של GameMode כאשר GameMode זמין.</value>
+    <value>מאפשר ל-Sober לבקש כוונון ביצועים של GameMode כאשר GameMode זמין.</value>
   </data>
   <data name="Menu.Sober.HiDpi.Title" xml:space="preserve">
     <value>קנה מידה גבוה של DPI</value>
@@ -1515,7 +1515,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>מסך בית נייד</value>
   </data>
   <data name="Menu.Sober.MobileHome.Description" xml:space="preserve">
-    <value>משתמש במסך הבית בסגנון נייד Roblox .</value>
+    <value>משתמש במסך הבית בסגנון נייד Roblox.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Title" xml:space="preserve">
     <value>מצב אופטימיזציה של גרפיקה</value>
@@ -1560,10 +1560,10 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>חנויות נתמכות אישורים דרך השירות החשאי של שולחן העבודה.</value>
   </data>
   <data name="Menu.Sober.OpenGl.Title" xml:space="preserve">
-    <value>מעבדOpenGL</value>
+    <value>מעבד OpenGL</value>
   </data>
   <data name="Menu.Sober.OpenGl.Description" xml:space="preserve">
-    <value>משתמש ב- OpenGL במקום ברירת המחדל של גרפיקה של Sober.</value>
+    <value>משתמש ב-OpenGL במקום ברירת המחדל של גרפיקה של Sober.</value>
   </data>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>רקע וממשק משתמש</value>
@@ -1593,7 +1593,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>נקה גופן</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
-    <value>משתמש בעיבוד טקסט חד יותר לאחר הפעלה מחדש של Voidstrap .</value>
+    <value>משתמש בעיבוד טקסט חד יותר לאחר הפעלה מחדש של Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Background.Title" xml:space="preserve">
     <value>רקע מותאם אישית</value>
@@ -1620,7 +1620,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>רקע חלון</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>בחר את החומר המוצג מאחורי חלונות Voidstrap .</value>
+    <value>בחר את החומר המוצג מאחורי חלונות Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>זום עמוד</value>
@@ -1634,19 +1634,19 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="Vng.Warning" xml:space="preserve">
     <value>עצור: קרא לפני שתמשיך
 
-כניסה ל- Roblox VNG בפעם הראשונה מעבירה את חשבונך ל- VNG . Roblox מציין שלא תוכל יותר להשתמש בחשבון זה באפליקציית Roblox העולמית.
+כניסה ל-Roblox VNG בפעם הראשונה מעבירה את חשבונך ל-VNG. Roblox מציין שלא תוכל יותר להשתמש בחשבון זה באפליקציית Roblox העולמית.
 
 התייחס להעברת חשבון זה כקבוע. Voidstrap לא יכול להפוך אותו. הסרת ההתקנה של VNG או השבתת אפשרות זו אינה משחזרת גישה לחשבון גלובלי. יחולו הגבלות על חשבון VNG והאזוריות.
 
 הורדת הקבצים לבדה אינה מעבירה את חשבונך. כניסה או הפעלה עם חשבון קיים עלולה לחשוף את החשבון להעברה.
 
-המשך רק אם אתה מסכים לאבד גישה לאפליקציה גלובלית עבור כל חשבון שבו אתה משתמש עם VNG . כפתור כן נפתח לאחר עשר שניות.</value>
+המשך רק אם אתה מסכים לאבד גישה לאפליקציה גלובלית עבור כל חשבון שבו אתה משתמש עם VNG. כפתור כן נפתח לאחר עשר שניות.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>אתה בטוח?</value>
   </data>
   <data name="Vng.Agreement" xml:space="preserve">
-    <value>אזהרה אחרונה: כניסה ל- Roblox VNG יכולה להעביר את חשבונך לצמיתות ולהסיר את הגישה לאפליקציית Roblox העולמית. Voidstrap לא יכול להפוך את זה.
+    <value>אזהרה אחרונה: כניסה ל-Roblox VNG יכולה להעביר את חשבונך לצמיתות ולהסיר את הגישה לאפליקציית Roblox העולמית. Voidstrap לא יכול להפוך את זה.
 
 הקלד את הביטוי המדויק שמוצג להלן כדי לקבל הגבלות אלה ולהמשיך.</value>
   </data>
@@ -1654,13 +1654,13 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>{0} ({1}s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>רובלוקס VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>לקוח השחקן בווייטנאם. כניסה מעבירה את חשבונך ומסירה את הגישה לאפליקציות גלובליות.</value>
   </data>
   <data name="Vng.UseForLaunches" xml:space="preserve">
-    <value>השתמש ב- VNG להשקת שחקנים</value>
+    <value>השתמש ב-VNG להשקת שחקנים</value>
   </data>
   <data name="Vng.UninstallWarning" xml:space="preserve">
     <value>הסרת VNG אינה הופכת העברת חשבון או משחזרת גישה גלובלית לאפליקציה.</value>
@@ -1684,7 +1684,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>לא נמצאו מתאמי רשת נתמכים. רענן כדי לנסות שוב.</value>
   </data>
   <data name="Mtu.Invalid" xml:space="preserve">
-    <value>הזן מספר שלם מ- {0} עד {1}. Windows גם בודק את גודל החבילה הנתמך של המתאם.</value>
+    <value>הזן מספר שלם מ-{0} עד {1}. Windows גם בודק את גודל החבילה הנתמך של המתאם.</value>
   </data>
   <data name="Mtu.Apply" xml:space="preserve">
     <value>לִפְנוֹת</value>
@@ -1705,19 +1705,19 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>Windows לא הצליח להחיל את MTU, קוד {0}. ייתכן שהמתאם שלך לא תומך בערך זה.</value>
   </data>
   <data name="Mtu.Applied" xml:space="preserve">
-    <value>MTU מוגדר ל- {0} בתים ומאומת. חל על כל האפליקציות במתאם שנבחר.</value>
+    <value>MTU מוגדר ל-{0} בתים ומאומת. חל על כל האפליקציות במתאם שנבחר.</value>
   </data>
   <data name="Mtu.Restored" xml:space="preserve">
-    <value>MTU הקודם שוחזר ל- {0} בתים ואומת.</value>
+    <value>MTU הקודם שוחזר ל-{0} בתים ואומת.</value>
   </data>
   <data name="Mtu.VerificationFailed" xml:space="preserve">
-    <value>Windows לא דיווח על ה- MTUהמבוקש. רענן כדי לבדוק את הערך הנוכחי.</value>
+    <value>Windows לא דיווח על ה-MTU המבוקש. רענן כדי לבדוק את הערך הנוכחי.</value>
   </data>
   <data name="Mtu.Cancelled" xml:space="preserve">
-    <value>בקשת מנהל המערכת בוטלה. ה- MTU לא השתנה.</value>
+    <value>בקשת מנהל המערכת בוטלה. ה-MTU לא השתנה.</value>
   </data>
   <data name="Mtu.Error" xml:space="preserve">
-    <value>פעולתMTU נכשלה. רענן כדי לבדוק את הערך הנוכחי.</value>
+    <value>פעולת MTU נכשלה. רענן כדי לבדוק את הערך הנוכחי.</value>
   </data>
   <data name="Menu_FastFlagEditor_Rename" xml:space="preserve">
     <value>שנה שם</value>
@@ -1726,7 +1726,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>ערוך ערך</value>
   </data>
   <data name="Menu_FastFlagEditor_CopySelected" xml:space="preserve">
-    <value>העתק נבחר כ- JSON</value>
+    <value>העתק נבחר כ-JSON</value>
   </data>
   <data name="Menu.Appearance.Accent.Title" xml:space="preserve">
     <value>צבע מבטא</value>
@@ -1804,7 +1804,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>אפקטים של משחק</value>
   </data>
   <data name="OverlayDiagnostics.GameLease" xml:space="preserve">
-    <value>השכרת משחקLinux מאושרת</value>
+    <value>השכרת משחק Linux מאושרת</value>
   </data>
   <data name="OverlayDiagnostics.GameSession" xml:space="preserve">
     <value>מפגש משחק צופה בפעילות</value>
@@ -1879,7 +1879,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>דגימה {0:HH:mm:ss.fff zzz}, מתרעננת כל שנייה ובשינויי חלונות</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>קריאות אלו מתארות תהליך Voidstrap זה. ייתכן ש- Windows בבעלות תהליך אחר לא יופיע ברשימה.</value>
+    <value>קריאות אלו מתארות תהליך Voidstrap זה. ייתכן ש-Windows בבעלות תהליך אחר לא יופיע ברשימה.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>שכבת-על של סטטיסטיקות</value>
@@ -1931,7 +1931,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>טָעוּן</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>לא זמין</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>תָלוּי וְעוֹמֵד</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>שמות ייחודיים של{0:N0} שנטענו מ- {1} של מקורות {2} . ראה מקורות נתונים לפרטים.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>שמות ייחודיים של{0:N0} שנטענו מ-{1} של מקורות {2}. ראה מקורות נתונים לפרטים.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>טעינת המקור נכשלה. עיין ביומן לפרטים.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>דגל JSON חייב להכיל אובייקט.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>המקור לא החזיר שמות דגל מוכרים.</value></data>
@@ -1943,7 +1943,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="FlagSearch.NotFound" xml:space="preserve"><value>לא נמצא</value></data>
   <data name="FlagSearch.FoundNote" xml:space="preserve"><value>נמצא במקורות טעונים. תמיכת עקיפה מקומית אינה מאומתת.</value></data>
   <data name="FlagSearch.NotFoundNote" xml:space="preserve"><value>נעדר ממקורות טעונים, זה לא מוכיח שהדגל אינו חוקי.</value></data>
-  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>סמנו דגלים של {0:N0} , כניסות {1:N0} תאמו מקור וסוג ערך צפוי.</value></data>
+  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>סמנו דגלים של {0:N0}, כניסות {1:N0} תאמו מקור וסוג ערך צפוי.</value></data>
   <data name="FlagSearch.NameError" xml:space="preserve"><value>השתמש בשם Fast Flag מוכר ללא רווחים.</value></data>
   <data name="FlagSearch.TooMany" xml:space="preserve"><value>הקלט מכיל יותר מדי דגלים.</value></data>
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>ערכי הדגל חייבים להיות מחרוזות, מספרים או בוליאנים.</value></data>
@@ -1970,7 +1970,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="FlagSearch.Label19" xml:space="preserve"><value>0 תוצאות</value></data>
   <data name="FlagSearch.Label20" xml:space="preserve"><value>אימות בכמות גדולה</value></data>
   <data name="FlagSearch.Label21" xml:space="preserve"><value>אימות דגל בתפזורת</value></data>
-  <data name="FlagSearch.Label22" xml:space="preserve"><value>בדוק חברות מקור וסוגי ערכים. התאמה אינה מבטיחה ש- Roblox מאפשר את העקיפה המקומית.</value></data>
+  <data name="FlagSearch.Label22" xml:space="preserve"><value>בדוק חברות מקור וסוגי ערכים. התאמה אינה מבטיחה ש-Roblox מאפשר את העקיפה המקומית.</value></data>
   <data name="FlagSearch.Label23" xml:space="preserve"><value>טען קובץ</value></data>
   <data name="FlagSearch.Label24" xml:space="preserve"><value>לְאַמֵת</value></data>
   <data name="FlagSearch.Label25" xml:space="preserve"><value>בָּרוּר</value></data>
@@ -1988,7 +1988,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="FlagSearch.Label37" xml:space="preserve"><value>ייצא קלט מסומן</value></data>
   <data name="FlagSearch.Label38" xml:space="preserve"><value>0 תוצאות</value></data>
   <data name="FlagSearch.Label39" xml:space="preserve"><value>מקורות נתונים</value></data>
-  <data name="FlagSearch.Label40" xml:space="preserve"><value>זמינות וזמני אחזור של מקור חי. חברות במקור אינה קובעת ש- Roblox מקבל ביטול מקומי. תאריכי שינויים אחרונים אינם מסופקים על ידי מקורות אלה.</value></data>
+  <data name="FlagSearch.Label40" xml:space="preserve"><value>זמינות וזמני אחזור של מקור חי. חברות במקור אינה קובעת ש-Roblox מקבל ביטול מקומי. תאריכי שינויים אחרונים אינם מסופקים על ידי מקורות אלה.</value></data>
   <data name="FlagSearch.Label41" xml:space="preserve"><value>מָקוֹר</value></data>
   <data name="FlagSearch.Label42" xml:space="preserve"><value>סטָטוּס</value></data>
   <data name="FlagSearch.Label43" xml:space="preserve"><value>דגלים</value></data>
@@ -2014,7 +2014,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="FlagSearch.Message19" xml:space="preserve"><value>שגיאת ייצוא</value></data>
   <data name="FlagSearch.Message20" xml:space="preserve"><value>שגיאה בהדבקה מהלוח:</value></data>
   <data name="FlagSearch.Message21" xml:space="preserve"><value>שגיאת הדבקה</value></data>
-  <data name="FlagSearch.ExportSummary" xml:space="preserve"><value>ייצאו דגלי {0:N0} ל- {1}</value></data>
+  <data name="FlagSearch.ExportSummary" xml:space="preserve"><value>ייצאו דגלי {0:N0} ל-{1}</value></data>
   <data name="FlagSearch.ValueNote" xml:space="preserve"><value>ערך הקלט אינו תואם לסוג שם הדגל. דגלים בוליאניים דורשים אמת או שקר, דגלים שלמים דורשים מספר שלם של 32 סיביות.</value></data>
   <data name="Notifications.Title" xml:space="preserve">
     <value>התראות</value>
@@ -2041,7 +2041,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>הצג התראות אפליקציה.</value>
   </data>
   <data name="Bootstrapper.Uninstall.NvidiaFailed" xml:space="preserve">
-    <value>ניקויNVIDIA נכשל. להסיר בכל זאת? כל הגדרותNVIDIA שנותרו יישארו מיושמות.
+    <value>ניקוי NVIDIA נכשל. להסיר בכל זאת? כל הגדרות NVIDIA שנותרו יישארו מיושמות.
 
 {0}</value>
   </data>
@@ -2103,16 +2103,16 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>{0:N0} במשחק</value>
   </data>
   <data name="ServerInfo.Hint.Updated" xml:space="preserve">
-    <value>עודכן לפני {0} .</value>
+    <value>עודכן לפני {0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimited" xml:space="preserve">
-    <value>Roblox מגביל את חיפושי השרת, מנסה שוב ב- {0}.</value>
+    <value>Roblox מגביל את חיפושי השרת, מנסה שוב ב-{0}.</value>
   </data>
   <data name="ServerInfo.Hint.RateLimitedStale" xml:space="preserve">
-    <value>Roblox מגביל את חיפושי השרת. מציג את הספירה מלפני {0} , מתעדכן שוב ב- {1}.</value>
+    <value>Roblox מגביל את חיפושי השרת. מציג את הספירה מלפני {0}, מתעדכן שוב ב-{1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>שרת זה אינו נמצא בחלק של רשימת השרתים הציבורית Roblox שיתופי, בודק שוב ב- {0}.</value>
+    <value>שרת זה אינו נמצא בחלק מרשימת השרתים הציבורית ש-Roblox משתפת, בודק שוב בעוד {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>נראה לאחרונה {0} לפני. שרת זה אינו נמצא בחלק של רשימת השרתים הציבורית Roblox שיתופי כרגע.</value>
@@ -2121,16 +2121,16 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
     <value>שרת פרטי זה אינו ברשימת השרתים שהחשבון שלך יכול לראות, כך שלא ניתן לקרוא את ספירת השחקנים שלו.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox משתף רק ספירות של שחקנים פרטיים בשרת עם חשבון מחובר. היכנס ל-Roblox ב- Voidstrap כדי לראות את זה.</value>
+    <value>Roblox משתף רק ספירות של שחקנים פרטיים בשרת עם חשבון מחובר. היכנס ל-Roblox ב-Voidstrap כדי לראות את זה.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox אינו מפרט שרתים שמורים, המשמשים לטלפורטים ומסיבות, כך שלא ניתן לקרוא את ספירת השחקנים שלהם.</value>
   </data>
   <data name="ServerInfo.Hint.Unavailable" xml:space="preserve">
-    <value>לא ניתן להגיע ל- Roblox, מנסה שוב ב- {0}.</value>
+    <value>לא ניתן להגיע ל-Roblox, מנסה שוב ב-{0}.</value>
   </data>
   <data name="ServerInfo.Hint.UnavailableStale" xml:space="preserve">
-    <value>לא ניתן היה להגיע ל- Roblox. מציג את הספירה מלפני {0} , מנסה שוב ב- {1}.</value>
+    <value>לא ניתן היה להגיע ל-Roblox. מציג את הספירה מלפני {0}, מנסה שוב ב-{1}.</value>
   </data>
   <data name="ServerInfo.Hint.Full" xml:space="preserve">
     <value>השרת הזה מלא. Roblox משאיר שרתים מלאים מחוץ לרשימת השרתים הציבורית, כך שהספירה מוצגת כמלאה עד שנקודה נפתחת.</value>
@@ -2160,22 +2160,22 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="SettingsProfiles.Apply" xml:space="preserve"><value>החל פרופיל</value></data>
   <data name="SettingsProfiles.Folder" xml:space="preserve"><value>פתח תיקייה</value></data>
   <data name="SettingsProfiles.Empty" xml:space="preserve"><value>עדיין אין פרופילים. הזן שם ובחר שמור פרופיל.</value></data>
-  <data name="SettingsProfiles.Location" xml:space="preserve"><value>נשמר ב- {0}</value></data>
+  <data name="SettingsProfiles.Location" xml:space="preserve"><value>נשמר ב-{0}</value></data>
   <data name="SettingsProfiles.InvalidName" xml:space="preserve"><value>השתמש בשם עם 1 עד 80 תווים, ללא סמלי שם קובץ או שם מכשיר שמור.</value></data>
   <data name="SettingsProfiles.InvalidFile" xml:space="preserve"><value>פרופיל זה אינו חוקי או משתמש בפורמט שאינו נתמך.</value></data>
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>לא ניתן להחיל את הפרופיל ולא ניתן היה לשחזר את ההגדרות הקודמות.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>להחליף את הפרופיל השמור "{0}" בהגדרות הנוכחיות שלך?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>נשמר "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>להחיל "{0}"? זה מחליף את ההגדרות הנוכחיות של Voidstrap ו- FastFlags, ואז פותח מחדש את הגדרות Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>להחיל "{0}"? זה מחליף את ההגדרות הנוכחיות של Voidstrap ו-FastFlags, ואז פותח מחדש את הגדרות Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>הפרופיל הוחל. הפעל מחדש את Voidstrap כדי לרענן את כל דפי ההגדרות.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>הפעל מחדש עכשיו</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>למחוק את הפרופיל השמור "{0}"? ההגדרות הנוכחיות שלך יישארו כפי שהן.</value></data>
   <data name="SettingsProfiles.Deleted" xml:space="preserve"><value>"{0}" נמחק.</value></data>
   <data name="SettingsProfiles.Error" xml:space="preserve"><value>לא ניתן היה להשלים את פעולת הפרופיל: {0}</value></data>
   <data name="GlobalProfiles.Title" xml:space="preserve"><value>פרופילי הגדרות גלובליים</value></data>
-  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>להחיל "{0}"? זה מחליף את ההגדרות הגלובליות הנוכחיות שלך Roblox . הצטרף מחדש ל- Roblox כדי לראות כל שינוי.</value></data>
+  <data name="GlobalProfiles.ApplyConfirm" xml:space="preserve"><value>להחיל "{0}"? זה מחליף את ההגדרות הגלובליות הנוכחיות שלך Roblox. הצטרף מחדש ל-Roblox כדי לראות כל שינוי.</value></data>
   <data name="GlobalProfiles.Applied" xml:space="preserve"><value>הוחל "{0}"</value></data>
-  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>לא ניתן היה לכתוב את קובץ ההגדרות Roblox . סגור את Roblox ונסה שוב.</value></data>
+  <data name="GlobalProfiles.SaveFailed" xml:space="preserve"><value>לא ניתן היה לכתוב את קובץ ההגדרות Roblox. סגור את Roblox ונסה שוב.</value></data>
   <data name="SwiftTunnel.Summary" xml:space="preserve"><value>נתב תעבורת Roblox דרך SwiftTunnel בעוד אפליקציות אחרות משתמשות בחיבור הרגיל שלך</value></data>
   <data name="SwiftTunnel.Description" xml:space="preserve"><value>SwiftTunnel הוא מייעל חיבורי משחק Windows עם מנהור מפוצל ובחירת ממסר אזורי</value></data>
   <data name="SwiftTunnel.Setup" xml:space="preserve"><value>התקן מורידה את המהדורה הרשמית האחרונה של SwiftTunnel ופותחת את אפליקציית שולחן העבודה לאחר ההגדרה. היכנס ובחר את החיבור שלך שם. אופטימיזציה של רשת עשויה לדרוש גישת מנהל</value></data>
@@ -2188,13 +2188,13 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="SwiftTunnel.Working" xml:space="preserve"><value>עובד</value></data>
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>מוריד את SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>לא ניתן היה לפתוח את הגדרות SwiftTunnel</value></data>
-  <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>הגדרתSwiftTunnel החזירה את הקוד {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>לא ניתן להשלים את פעולת SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>ערך הסרת ההתקנה של SwiftTunnel אינו שלם. הסר את SwiftTunnel מהגדרות Windows , יישומים במקום זאת</value></data>
+  <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>הגדרת SwiftTunnel החזירה את הקוד {0}</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>לא ניתן להשלים את פעולת SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>ערך הסרת ההתקנה של SwiftTunnel אינו שלם. הסר את SwiftTunnel מהגדרות Windows, יישומים במקום זאת</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel לא הצליח לשחזר את הגדרות הרשת שלו. הקבצים שלו נשמרו כך שניתן לנסות שוב את הניקוי</value></data>
-  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>להסיר את SwiftTunnel לחלוטין? מנהל התקן הרשת והגדרות המערכת שלו משוחזרות תחילה, ולאחר מכן מסירים את ההתקנה של SwiftTunnel . ברגע שהוא מתחיל לא ניתן לבטל אותו.</value></data>
-  <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>הסרתSwiftTunnel לא הצליחה לסיים. סגור אתSwiftTunnel ונסה שוב עם גישת מנהל</value></data>
-  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel מותקן בתיקייה משותפת או לא מזוהה. העבר אותו לתיקייתSwiftTunnel משלו לפני השימוש בהסרה מלאה</value></data>
+  <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>להסיר את SwiftTunnel לחלוטין? מנהל התקן הרשת והגדרות המערכת שלו משוחזרות תחילה, ולאחר מכן מסירים את ההתקנה של SwiftTunnel. ברגע שהוא מתחיל לא ניתן לבטל אותו.</value></data>
+  <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>הסרת SwiftTunnel לא הצליחה לסיים. סגור את SwiftTunnel ונסה שוב עם גישת מנהל</value></data>
+  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel מותקן בתיקייה משותפת או לא מזוהה. העבר אותו לתיקיית SwiftTunnel משלו לפני השימוש בהסרה מלאה</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel אינו מותקן. התקן אותו תחילה מהרחבות</value></data>
   <data name="SwiftTunnel.Missing" xml:space="preserve"><value>SwiftTunnel רשום אך קבצי האפליקציה שלו חסרים. הסר והתקן אותו שוב כדי לתקן אותו</value></data>
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>המהדורה האחרונה של SwiftTunnel אינה מכילה תוכנית התקנה מאומתת של Windows עבור מחשב זה</value></data>
@@ -2207,7 +2207,7 @@ Roblox יותקן כאשר תפעיל אותו עםVoidstrap בפעם הראשו
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap מוכן.
 
-Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונה. אתה יכול לשנות את ההגדרות שלך לפני ההשקה.
+Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונה. אתה יכול לשנות את ההגדרות שלך לפני ההשקה.
 
 מה תרצה לעשות?</value>
   </data>
@@ -2260,7 +2260,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>ההגדרות השתנו</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>לְפַטֵר</value>
+    <value>התעלם</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>הפעל מחדש את Voidstrap כדי להחיל שינוי זה.</value>
@@ -2287,7 +2287,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>כולכם נתפסים</value>
   </data>
   <data name="Ui.Main.NotificationsEmpty" xml:space="preserve">
-    <value>קריסות, שגיאות ועדכונים חשובים מ- Voidstrap מופיעים כאן.</value>
+    <value>קריסות, שגיאות ועדכונים חשובים מ-Voidstrap מופיעים כאן.</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>קָדִימָה</value>
@@ -2302,10 +2302,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>פתח את תיקיית היומנים</value>
   </data>
   <data name="Ui.Main.VoidstrapLogs" xml:space="preserve">
-    <value>יומניVoidstrap</value>
+    <value>יומני Voidstrap</value>
   </data>
   <data name="Ui.Main.RobloxLogs" xml:space="preserve">
-    <value>יומניRoblox</value>
+    <value>יומני Roblox</value>
   </data>
   <data name="Ui.Main.OpenAppFolder" xml:space="preserve">
     <value>פתח את תיקיית היישומים</value>
@@ -2314,7 +2314,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>תְמִיכָה</value>
   </data>
   <data name="Ui.Main.SupportVoidstrap" xml:space="preserve">
-    <value>תמיכה ב- Voidstrap</value>
+    <value>תמיכה ב-Voidstrap</value>
   </data>
   <data name="Ui.Main.RestartVoidstrap" xml:space="preserve">
     <value>הפעל מחדש את Voidstrap</value>
@@ -2368,10 +2368,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>תְצוּרָה</value>
   </data>
   <data name="Ui.Nav.FastFlagSettings" xml:space="preserve">
-    <value>הגדרותFastFlag</value>
+    <value>הגדרות FastFlag</value>
   </data>
   <data name="Ui.Nav.FastFlagEditor" xml:space="preserve">
-    <value>עורךFastFlag</value>
+    <value>עורך FastFlag</value>
   </data>
   <data name="Ui.Nav.More" xml:space="preserve">
     <value>יוֹתֵר</value>
@@ -2443,7 +2443,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>תמונת רקע</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>ייבא תמונה, וידאו או GIF כרקע Voidstrap .</value>
+    <value>ייבא תמונה, וידאו או GIF כרקע Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>הגדר מתאורת התמונה ביבוא. אתה יכול לשנות את זה לאחר מכן.</value>
@@ -2455,7 +2455,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הצג רקע בכל מקום</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>משתמש ברקע מאחורי כל חלון Voidstrap , לא רק הראשי.</value>
+    <value>משתמש ברקע מאחורי כל חלון Voidstrap, לא רק הראשי.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>שֶׁלֶג</value>
@@ -2473,7 +2473,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>פינות חלונות</value>
   </data>
   <data name="Ui.Appearance.WindowCornersDescription" xml:space="preserve">
-    <value>כמה עגולות הפינות של כל חלון Voidstrap .</value>
+    <value>כמה עגולות הפינות של כל חלון Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.CornerRoundness" xml:space="preserve">
     <value>עיגול פינות</value>
@@ -2497,7 +2497,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>רקע חלון</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>בחר את החומר מאחורי חלונות Voidstrap .</value>
+    <value>בחר את החומר מאחורי חלונות Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>גופן יישום</value>
@@ -2509,10 +2509,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>בחר גופן...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
-    <value>שפת מצבDiscord</value>
+    <value>שפת מצב Discord</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguageDescription" xml:space="preserve">
-    <value>מתרגם את סטטוס ה- Discord שלך לשפה אחרת. שמות המשחקים, היוצרים והמקומות נשארים כפי שהם.</value>
+    <value>מתרגם את סטטוס ה-Discord שלך לשפה אחרת. שמות המשחקים, היוצרים והמקומות נשארים כפי שהם.</value>
   </data>
   <data name="Ui.Appearance.LauncherStyle" xml:space="preserve">
     <value>סגנון משגר</value>
@@ -2647,7 +2647,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הצג ונהל קבצים בהתקנת Roblox שלך.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>בחר אם האופנים שלך יחולו על נגן Roblox , Roblox Studioאו שניהם.</value>
+    <value>בחר אם האופנים שלך יחולו על נגן Roblox, Roblox Studio או שניהם.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>החל אופנים על</value>
@@ -2659,7 +2659,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>סגנון הסמן</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>השתמש בסמן Roblox , בסגנון מובנה, או בתמונות משלך.</value>
+    <value>השתמש בסמן Roblox, בסגנון מובנה, או בתמונות משלך.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>סמן מותאם אישית</value>
@@ -2671,7 +2671,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>סמן גרירה מותאם אישית</value>
   </data>
   <data name="Ui.Mods.ShownWhileDraggingInRobloxStudio" xml:space="preserve">
-    <value>מוצג בזמן גרירה ב- Roblox Studio.</value>
+    <value>מוצג בזמן גרירה ב-Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.CustomShiftlock" xml:space="preserve">
     <value>Shiftlock מותאם אישית</value>
@@ -2722,7 +2722,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הסתר כל סמל CoreGui</value>
   </data>
   <data name="Ui.Mods.BlanksTheRemainingRobloxInterfaceArt" xml:space="preserve">
-    <value>מבטל את אמנות הממשק הנותרת של Roblox . נעול בזמן שהסרגל העליון הישן פועל.</value>
+    <value>מבטל את אמנות הממשק הנותרת של Roblox. נעול בזמן שהסרגל העליון הישן פועל.</value>
   </data>
   <data name="Ui.Mods.Sounds" xml:space="preserve">
     <value>צלילים</value>
@@ -2815,7 +2815,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>חבילות מוד</value>
   </data>
   <data name="Ui.Mods.SearchRobloxMods" xml:space="preserve">
-    <value>חפש ב- Roblox אופנים</value>
+    <value>חפש ב-Roblox אופנים</value>
   </data>
   <data name="Ui.Mods.Categories" xml:space="preserve">
     <value>קטגוריות</value>
@@ -2827,7 +2827,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>אין חבילות מוד להראות</value>
   </data>
   <data name="Ui.Mods.AnythingThatFailsTheRobloxAnd" xml:space="preserve">
-    <value>כל דבר שנכשל ב- Roblox ובבדיקות הבטיחות מוסתר, כך שקטגוריה יכולה להיראות ריקה באופן לגיטימי.</value>
+    <value>כל דבר שנכשל ב-Roblox ובבדיקות הבטיחות מוסתר, כך שקטגוריה יכולה להיראות ריקה באופן לגיטימי.</value>
   </data>
   <data name="Ui.Mods.Page" xml:space="preserve">
     <value>עַמוּד</value>
@@ -2962,7 +2962,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>נגד כינוי</value>
   </data>
   <data name="Ui.Mods.SmoothsJaggedEdgesUsingYourGpu" xml:space="preserve">
-    <value>מחליק קצוות משוננים באמצעות ה- GPUשלך.</value>
+    <value>מחליק קצוות משוננים באמצעות ה-GPU שלך.</value>
   </data>
   <data name="Ui.Mods.MotionBlur" xml:space="preserve">
     <value>טשטוש תנועה</value>
@@ -3061,7 +3061,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>שמור כקובץ</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>עיין בנכסי Roblox , תצוגה מקדימה של קבצים וצור החלפות מוד.</value>
+    <value>עיין בנכסי Roblox, תצוגה מקדימה של קבצים וצור החלפות מוד.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>סגור את סייר המוד</value>
@@ -3103,7 +3103,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מצא מודים</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>בחר אם ה- Fast Flags שלך יוחל על נגן Roblox , Roblox Studioאו שניהם.</value>
+    <value>בחר אם ה-Fast Flags שלך יוחל על נגן Roblox, Roblox Studio או שניהם.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>החל Fast Flags על</value>
@@ -3115,7 +3115,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>קָטֵגוֹרִיָה</value>
   </data>
   <data name="Ui.FastFlags.ReducesOrScalesGrassMovementIn" xml:space="preserve">
-    <value>מפחית או מקטין את תנועת הדשא ב- Roblox לביצועים או נוחות חזותית.</value>
+    <value>מפחית או מקטין את תנועת הדשא ב-Roblox לביצועים או נוחות חזותית.</value>
   </data>
   <data name="Ui.FastFlags.GrassMovementFactor" xml:space="preserve">
     <value>גורם תנועת הדשא</value>
@@ -3154,7 +3154,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>התאם את איכות המרקמים. רמות גבוהות יותר מגבירות את האיכות.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>שולט על מרחק עיבוד הדשא במשחקי Roblox . הגדר את שני הערכים ל-0 כדי להשבית את הדשא.</value>
+    <value>שולט על מרחק עיבוד הדשא במשחקי Roblox. הגדר את שני הערכים ל-0 כדי להשבית את הדשא.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>מרחק דשא</value>
@@ -3166,7 +3166,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מקסימום</value>
   </data>
   <data name="Ui.FastFlags.ConfigureTheRenderingApiForRoblox" xml:space="preserve">
-    <value>הגדר את ממשק ה-API לעיבוד עבור Roblox. הקש Alt Enter בעת מעבר למסך מלא אם אתה משתמש ב- Direct3D. הגדרה ל- Vulkan עלולה לגרום לכמה באגים!.</value>
+    <value>הגדר את ממשק ה-API לעיבוד עבור Roblox. הקש Alt Enter בעת מעבר למסך מלא אם אתה משתמש ב-Direct3D. הגדרה ל-Vulkan עלולה לגרום לכמה באגים!.</value>
   </data>
   <data name="Ui.FastFlags.RenderingMode" xml:space="preserve">
     <value>מצב עיבוד</value>
@@ -3217,7 +3217,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>תצוגה מקדימה של מים</value>
   </data>
   <data name="Ui.FastFlags.ThisIsTheExactRippleTexture" xml:space="preserve">
-    <value>זהו מרקם האדוות המדויק ש- Roblox טוען</value>
+    <value>זהו מרקם האדוות המדויק ש-Roblox טוען</value>
   </data>
   <data name="Ui.FastFlags.WaterAnimationImages" xml:space="preserve">
     <value>תמונות אנימציה של מים</value>
@@ -3256,7 +3256,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>גודל מרקם השטח</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>1x הוא הגודל הרגיל Roblox , נמוך יותר הוא גדול יותר ומטושטש יותר</value>
+    <value>1x הוא הגודל הרגיל Roblox, נמוך יותר הוא גדול יותר ומטושטש יותר</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>הסתרת שטח חוזרת</value>
@@ -3268,7 +3268,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>NVIDIA FFlags מיועדים למשתמשים מתקדמים בלבד</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>הגדרות אלו משנות את פרופיל מנהל ההתקן של NVIDIA ש- Roblox פועל איתו. ערך שגוי יכול להוריד את ה- FPSשלך, להוסיף עיכוב קלט, לגרום לגמגומים, תקלות חזותיות או קריסות, ואפילו לעצור את ההפעלה של Roblox . השינויים נשמרים במנהל ההתקן של NVIDIA שלך, כך שהם נשארים לאחר סגירה או הסרה של Voidstrap.</value>
+    <value>הגדרות אלו משנות את פרופיל מנהל ההתקן של NVIDIA ש-Roblox פועל איתו. ערך שגוי יכול להוריד את ה-FPS שלך, להוסיף עיכוב קלט, לגרום לגמגומים, תקלות חזותיות או קריסות, ואפילו לעצור את ההפעלה של Roblox. השינויים נשמרים במנהל ההתקן של NVIDIA שלך, כך שהם נשארים לאחר סגירה או הסרה של Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>כדי לבטל אותם, פתח את העורך המתקדם והשתמש ב-Reset NIP, שמחזיר כל הגדרות NVIDIA עבור Roblox לברירת המחדל של מנהל ההתקן. רק אם אינך יכול לאפס אותם כאן, עדכן או התקן מחדש את מנהלי ההתקן של NVIDIA כדי לשחזר את ברירות המחדל.</value>
@@ -3286,13 +3286,13 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>השבת את RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>סוגר את RobloxCrashHandler לאחר ש- Robloxסיים את ההפעלה בבטחה</value>
+    <value>סוגר את RobloxCrashHandler לאחר ש-Roblox סיים את ההפעלה בבטחה</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>אופטימיזציה של TASX</value>
   </data>
   <data name="Ui.Bootstrapper.FullSpeedWhileRobloxIsFocused" xml:space="preserve">
-    <value>מהירות מלאה בזמן ש- Roblox ממוקד, מצערת בזמן שאתה משוטט החוצה.</value>
+    <value>מהירות מלאה בזמן ש-Roblox ממוקד, מצערת בזמן שאתה משוטט החוצה.</value>
   </data>
   <data name="Ui.Bootstrapper.AdvancedGeneral" xml:space="preserve">
     <value>כללי מתקדם</value>
@@ -3322,37 +3322,37 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>קובצי יומן ישנים יימחקו.</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogs" xml:space="preserve">
-    <value>יומניVoidstrap</value>
+    <value>יומני Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>יומניVoidstrap יימחקו.</value>
+    <value>יומני Voidstrap יימחקו.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>נקה מטמון Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>מוחק את כל הקבצים בספריות המטמון של Robloxכדי לפנות שטח דיסק. המשחקים ייטענו באופן זמני לאט יותר לאחר מכן!</value>
+    <value>מוחק את כל הקבצים בספריות המטמון של Roblox כדי לפנות שטח דיסק. המשחקים ייטענו באופן זמני לאט יותר לאחר מכן!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>לְנַקוֹת</value>
   </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
-    <value>מגבלתRoblox CPU</value>
+    <value>מגבלת Roblox CPU</value>
   </data>
   <data name="Ui.Bootstrapper.TrimMemoryWhenRobloxIsUnfocused" xml:space="preserve">
     <value>חתוך את הזיכרון כאשר Roblox אינו ממוקד</value>
   </data>
   <data name="Ui.Bootstrapper.AfterRobloxRemainsUnfocusedUnusedWorking" xml:space="preserve">
-    <value>לאחר ש- Roblox נשאר לא ממוקד, סט עבודה שאינו בשימוש משוחרר. זה לא חותך את הזיכרון בזמן שאתה משחק.</value>
+    <value>לאחר ש-Roblox נשאר לא ממוקד, סט עבודה שאינו בשימוש משוחרר. זה לא חותך את הזיכרון בזמן שאתה משחק.</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
-    <value>תן עדיפות ל- Roblox תוך התמקדות</value>
+    <value>תן עדיפות ל-Roblox תוך התמקדות</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>צמצם משאבים כאשר Roblox אינו ממוקד</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>שדכניתVoidstrap</value>
+    <value>שדכנית Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>לְאַפשֵׁר</value>
@@ -3421,7 +3421,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>דילג על משחקים</value>
   </data>
   <data name="Ui.Bootstrapper.AddThoseHereAndVoidstrapJoins" xml:space="preserve">
-    <value>הוסף את אלה כאן ו- Voidstrap יצטרף כרגיל ולעולם לא מזיז לך.</value>
+    <value>הוסף את אלה כאן ו-Voidstrap יצטרף כרגיל ולעולם לא מזיז לך.</value>
   </data>
   <data name="Ui.Bootstrapper.SearchForAGameByName" xml:space="preserve">
     <value>חפש משחק לפי שם, או הדבק מזהה מקום</value>
@@ -3430,13 +3430,13 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>לְדַלֵג</value>
   </data>
   <data name="Ui.Bootstrapper.NeverLetVoidstrapPickAServer" xml:space="preserve">
-    <value>לעולם אל תתנו ל- Voidstrap לבחור שרת למשחק הזה</value>
+    <value>לעולם אל תתנו ל-Voidstrap לבחור שרת למשחק הזה</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
     <value>מזהה מקום</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
-    <value>תן ל- Voidstrap לבחור שוב שרתים למשחק הזה</value>
+    <value>תן ל-Voidstrap לבחור שוב שרתים למשחק הזה</value>
   </data>
   <data name="Ui.Bootstrapper.Advanced" xml:space="preserve">
     <value>מִתקַדֵם</value>
@@ -3457,7 +3457,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>Voidstrap מפסיק לנסות לאחר כל כך הרבה חיבורים מחדש, כך שהוא לעולם לא יוכל ללולאה.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>הצטרף ל- API</value>
+    <value>הצטרף ל-API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>איזו Roblox מצטרפת לנקודת הקצה Voidstrap מבקשת מיקומי שרת. שנה רק אם הצטרפות מפסיקות לעבוד.</value>
@@ -3469,10 +3469,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>כיצד חלון המשחק Roblox ממלא את המסך שלך</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
-    <value>צריך XWayland ב- Linux</value>
+    <value>צריך XWayland ב-Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>הכותרת, שם המשחק, סמל המשחק ופרטי השרת חלים רק על Wayland כאשר הפעל Roblox עד XWayland בדף Sober .</value>
+    <value>הכותרת, שם המשחק, סמל המשחק ופרטי השרת חלים רק על Wayland כאשר הפעל Roblox עד XWayland בדף Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>השאר ריק כדי לשמור על ערכות הכותרת Roblox</value>
@@ -3544,7 +3544,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הופך סמנים כמו [BETA] או WIP בשם המשחק לתג נקי</value>
   </data>
   <data name="Ui.Integrations.FastFlagCount" xml:space="preserve">
-    <value>ספירתFastFlag</value>
+    <value>ספירת FastFlag</value>
   </data>
   <data name="Ui.Integrations.CustomGameName" xml:space="preserve">
     <value>שם משחק מותאם אישית</value>
@@ -3577,10 +3577,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>חוסם טלמטריה</value>
   </data>
   <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>חסום טלמטריית Roblox . נדרשת גישת מנהל פעם אחת.</value>
+    <value>חסום טלמטריית Roblox. נדרשת גישת מנהל פעם אחת.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
-    <value>פתיחת נעילה שלFPS</value>
+    <value>פתיחת נעילה של FPS</value>
   </data>
   <data name="Ui.Integrations.WhenTwoOppositeKeysAreHeld" xml:space="preserve">
     <value>כאשר מחזיקים שני מקשים מנוגדים, האחרון שנלחץ מנצח באופן מיידי.</value>
@@ -3610,10 +3610,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הפרד קבוצות עם פסיקים ומקשים עם רווחים.</value>
   </data>
   <data name="Ui.Integrations.OnLinuxSnapTapTakesOver" xml:space="preserve">
-    <value>ב- Linux, Snap Tap משתלט על המקלדת רק בזמן ש- Sober ממוקד ומחזיר אותו כאשר אתה מתרחק. Sober מתחיל ב-X11 בזמן ש-Snap Tap פועל כך ש- Voidstrap יכול לדעת מתי הוא ממוקד.</value>
+    <value>ב-Linux, Snap Tap משתלט על המקלדת רק בזמן ש-Sober ממוקד ומחזיר אותו כאשר אתה מתרחק. Sober מתחיל ב-X11 בזמן ש-Snap Tap פועל כך ש-Voidstrap יכול לדעת מתי הוא ממוקד.</value>
   </data>
   <data name="Ui.Integrations.OnMacOSAllowAccessibilityAccessFor" xml:space="preserve">
-    <value>ב- macOS, אפשר גישה לנגישות עבור Voidstrap. Snap Tap עוקב אחר פריסת המקלדת שלך, משנה מקשים מזווגים רק בזמן ש- Roblox ממוקד ומשחזר קלט רגיל כאשר אתה מתנתק או מכבה אותו.</value>
+    <value>ב-macOS, אפשר גישה לנגישות עבור Voidstrap. Snap Tap עוקב אחר פריסת המקלדת שלך, משנה מקשים מזווגים רק בזמן ש-Roblox ממוקד ומשחזר קלט רגיל כאשר אתה מתנתק או מכבה אותו.</value>
   </data>
   <data name="Ui.Integrations.StartupAndTray" xml:space="preserve">
     <value>אתחול ומגש</value>
@@ -3631,7 +3631,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הפעל בעת ההפעלה</value>
   </data>
   <data name="Ui.Integrations.LaunchRobloxWhenYouSignIn" xml:space="preserve">
-    <value>הפעל את Roblox כאשר אתה נכנס ל- Windows.</value>
+    <value>הפעל את Roblox כאשר אתה נכנס ל-Windows.</value>
   </data>
   <data name="Ui.Integrations.SteamLibrary" xml:space="preserve">
     <value>ספריית Steam</value>
@@ -3673,7 +3673,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מיקום התקנה</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>העבר למקום שבו מותקן Voidstrap . האפליקציה מופעלת מחדש אוטומטית בסיום.</value>
+    <value>העבר למקום שבו מותקן Voidstrap. האפליקציה מופעלת מחדש אוטומטית בסיום.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>לְדַפדֵף...</value>
@@ -3688,7 +3688,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הפעל את Roblox ללא Voidstrap</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
-    <value>הצטרפות למשחק מהדפדפן שלך פותחת את Roblox ישירות, והשקה מ- Voidstrap סוגרת אותו ברגע ש- Roblox מתחיל. שכבות-על וכל תכונת Voidstrap במשחק מפסיקים לעבוד.</value>
+    <value>הצטרפות למשחק מהדפדפן שלך פותחת את Roblox ישירות, והשקה מ-Voidstrap סוגרת אותו ברגע ש-Roblox מתחיל. שכבות-על וכל תכונת Voidstrap במשחק מפסיקים לעבוד.</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>לְזַהוֹת</value>
@@ -3703,7 +3703,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מחליף רזולוציה (במשחק)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>חל על הצג שנבחר בזמן שאתה במשחק Roblox , ולאחר מכן משחזר את הרזולוציה הקודמת שלך כשאתה עוזב.</value>
+    <value>חל על הצג שנבחר בזמן שאתה במשחק Roblox, ולאחר מכן משחזר את הרזולוציה הקודמת שלך כשאתה עוזב.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>הגש בקשה רק למזהה מקום ספציפי</value>
@@ -3715,7 +3715,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>האצת חומרה</value>
   </data>
   <data name="Ui.Channel.UsesTheGPUToRenderVoidstrap" xml:space="preserve">
-    <value>משתמש ב- GPU לעיבוד Voidstrap. כבה זאת עבור תאימות או שימוש נמוך יותר בזיכרון וידאו.</value>
+    <value>משתמש ב-GPU לעיבוד Voidstrap. כבה זאת עבור תאימות או שימוש נמוך יותר בזיכרון וידאו.</value>
   </data>
   <data name="Ui.Channel.DisplaysVoidstrapsDiscordRPC" xml:space="preserve">
     <value>מציג Voidstraps דיסקורד RPC.</value>
@@ -3790,25 +3790,25 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מוקדם (הצטרפות)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>בודק תחילה את שרת הגירסה של Robloxעצמו, כך שעדכון חדש נאסף ברגע שהוא עולה לאוויר במקום לחכות לעותק השמור</value>
+    <value>בודק תחילה את שרת הגירסה של Roblox עצמו, כך שעדכון חדש נאסף ברגע שהוא עולה לאוויר במקום לחכות לעותק השמור</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>מאוחר (ביטול הסכמה)</value>
   </data>
   <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>שומר את הגרסה שיש לך למשך יום אחד לאחר כל עדכון Roblox , כך שבאגים מוקדמים יתוקנו תחילה, ולאחר מכן מעדכנים לבד. התקנה חסרה או שבורה תמיד מתעדכנת מיד</value>
+    <value>שומר את הגרסה שיש לך למשך יום אחד לאחר כל עדכון Roblox, כך שבאגים מוקדמים יתוקנו תחילה, ולאחר מכן מעדכנים לבד. התקנה חסרה או שבורה תמיד מתעדכנת מיד</value>
   </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>מצב יעילות</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
-    <value>עדיפותRoblox</value>
+    <value>עדיפות Roblox</value>
   </data>
   <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
     <value>כאשר הוא מושבת, Roblox לא יתעדכן לגרסאות חדשות יותר.</value>
   </data>
   <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>עדכוניRoblox</value>
+    <value>עדכוני Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ערוצים</value>
@@ -3835,7 +3835,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>קצה אחורי של renderer</value>
   </data>
   <data name="Ui.Channel.ChoosesTheGraphicsBackendVoidstrapDraws" xml:space="preserve">
-    <value>בוחר את הגרפיקה האחורית איתו Voidstrap מצייר את עצמו. אוטומטית בוחרת את המהיר ביותר שהמערכת שלך תומכת בו. שינוי זה ייכנס לתוקף בפעם הבאה ש- Voidstrap יתחיל.</value>
+    <value>בוחר את הגרפיקה האחורית איתו Voidstrap מצייר את עצמו. אוטומטית בוחרת את המהיר ביותר שהמערכת שלך תומכת בו. שינוי זה ייכנס לתוקף בפעם הבאה ש-Voidstrap יתחיל.</value>
   </data>
   <data name="Ui.SessionNotify.Overlay" xml:space="preserve">
     <value>שכבת-על</value>
@@ -3859,7 +3859,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>הודעת בדיקה</value>
   </data>
   <data name="Ui.SessionNotify.ThisIsHowVoidstrapNotificationsLook" xml:space="preserve">
-    <value>כך נראות התראות Voidstrap .</value>
+    <value>כך נראות התראות Voidstrap.</value>
   </data>
   <data name="Ui.SessionNotify.SendATestNotification" xml:space="preserve">
     <value>שלח הודעת בדיקה</value>
@@ -3928,7 +3928,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מהירות יציאה</value>
   </data>
   <data name="Ui.SessionNotify.VoidstrapHeader" xml:space="preserve">
-    <value>כותרתVoidstrap</value>
+    <value>כותרת Voidstrap</value>
   </data>
   <data name="Ui.SessionNotify.BadgesAndTheShortcutReminderFollow" xml:space="preserve">
     <value>תגים ותזכורת קיצורי הדרך עוקבים אחר השרת</value>
@@ -4069,7 +4069,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>צור מוד</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>אלה הם של Robloxבהגדרות המשחק</value>
+    <value>אלה הם של Roblox בהגדרות המשחק</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>אפס להגדרות ברירת המחדל</value>
@@ -4081,7 +4081,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>נעילת קובץ הגדרות</value>
   </data>
   <data name="Ui.Gbs.MarksTheRobloxSettingsFileRead" xml:space="preserve">
-    <value>מסמן את קובץ ההגדרות של Roblox לקריאה בלבד כך ש- Roblox לא יכול לדרוס את השינויים שלך</value>
+    <value>מסמן את קובץ ההגדרות של Roblox לקריאה בלבד כך ש-Roblox לא יכול לדרוס את השינויים שלך</value>
   </data>
   <data name="Ui.Gbs.UITransparency" xml:space="preserve">
     <value>שקיפות ממשק משתמש</value>
@@ -4228,7 +4228,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>Micro Profiler</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
-    <value>הפעל את שרת המיקרופרופילים Roblox .</value>
+    <value>הפעל את שרת המיקרופרופילים Roblox.</value>
   </data>
   <data name="Ui.Gbs.OnScreenProfiler" xml:space="preserve">
     <value>פרופיל על המסך</value>
@@ -4294,7 +4294,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>פתח תבנית</value>
   </data>
   <data name="Ui.Home.SeeWhatSPossibleOnRoblox" xml:space="preserve">
-    <value>ראה מה אפשרי ב- Roblox בז'אנרים פופולריים עם חוויות מוכנות, או התחל מאפס.</value>
+    <value>ראה מה אפשרי ב-Roblox בז'אנרים פופולריים עם חוויות מוכנות, או התחל מאפס.</value>
   </data>
   <data name="Ui.Session.Browser" xml:space="preserve">
     <value>דפדפן</value>
@@ -4363,7 +4363,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>חיפוש כרטיסיות</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>מפגשVoidstrap</value>
+    <value>מפגש Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>חברים בשרת הזה</value>
@@ -4663,10 +4663,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>כותב את FastFlags מהעורך לתצורת Vinegar Studio.</value>
   </data>
   <data name="Ui.Misc.DiscordRichPresence" xml:space="preserve">
-    <value>נוכחות עשירה שלDiscord</value>
+    <value>נוכחות עשירה של Discord</value>
   </data>
   <data name="Ui.Misc.LetsVinegarShowYourStudioSession" xml:space="preserve">
-    <value>מאפשר ל- Vinegar להציג את סשן הסטודיו שלך ב- Discord.</value>
+    <value>מאפשר ל-Vinegar להציג את סשן הסטודיו שלך ב-Discord.</value>
   </data>
   <data name="Ui.Misc.Renderer" xml:space="preserve">
     <value>מעבד</value>
@@ -4696,7 +4696,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>פקודה ממוקמת מול Studio, למשל gamemoderun או mangohud.</value>
   </data>
   <data name="Ui.Misc.RobloxDeploymentChannelVinegarDownloadsStudio" xml:space="preserve">
-    <value>ערוץ הפריסהRoblox Vinegar מוריד את Studio מ.</value>
+    <value>ערוץ הפריסה Roblox Vinegar מוריד את Studio מ.</value>
   </data>
   <data name="Ui.Misc.ForcedVersion" xml:space="preserve">
     <value>גרסה מאולצת</value>
@@ -4915,7 +4915,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מגבלת קצב מסגרות של יישום רקע</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>מגביל את קצב הפריימים המרבי כאשר האפליקציה פועלת ברקע כדי להפחית את השימוש ב- GPU ו- CPU .</value>
+    <value>מגביל את קצב הפריימים המרבי כאשר האפליקציה פועלת ברקע כדי להפחית את השימוש ב-GPU ו-CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>מצבי אחזור נמוך</value>
@@ -4942,7 +4942,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>BAR ניתן לשינוי גודל</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
-    <value>מאפשר ל- CPU לגשת לכל טווח הזיכרון GPU במערכות נתמכות.</value>
+    <value>מאפשר ל-CPU לגשת לכל טווח הזיכרון GPU במערכות נתמכות.</value>
   </data>
   <data name="Ui.Pages.SILKSmoothness" xml:space="preserve">
     <value>חלקות משי</value>
@@ -4957,7 +4957,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>תוספי חיפוש</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>נכסיVoidstrap</value>
+    <value>נכסי Voidstrap</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>חזרה להרחבות</value>
@@ -4987,7 +4987,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>גרסאות</value>
   </data>
   <data name="Ui.Pages.OpenOnGitHub" xml:space="preserve">
-    <value>פתח ב- GitHub</value>
+    <value>פתח ב-GitHub</value>
   </data>
   <data name="Ui.Pages.WorksWith" xml:space="preserve">
     <value>עובד עם</value>
@@ -4999,7 +4999,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>יוצרים</value>
   </data>
   <data name="Ui.Pages.NVIDIAFFlagEditor" xml:space="preserve">
-    <value>עורךNVIDIA FFlag</value>
+    <value>עורך NVIDIA FFlag</value>
   </data>
   <data name="Ui.Pages.ManageNVIDIASettingsSavedInYour" xml:space="preserve">
     <value>נהל את הגדרות NVIDIA שנשמרו בפרופיל ה-NIP שלך.</value>
@@ -5032,7 +5032,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>העתק דגלים</value>
   </data>
   <data name="Ui.Pages.NVIDIAFlagHistory" xml:space="preserve">
-    <value>היסטוריית דגלNVIDIA</value>
+    <value>היסטוריית דגל NVIDIA</value>
   </data>
   <data name="Ui.Pages.TracksChangesMadeToNVIDIAFlags" xml:space="preserve">
     <value>עוקב אחר שינויים שבוצעו בדגלי NVIDIA בהפעלה זו.</value>
@@ -5050,7 +5050,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>לחץ פעמיים כדי לבטל שינוי זה</value>
   </data>
   <data name="Ui.Pages.ManageYourFastFlagsACheckmarkIn" xml:space="preserve">
-    <value>נהל את ה- FastFlagsשלך. סימן ביקורת ב-Preset פירושו שהדגל זמין בהגדרות FFlag, בעוד שצלב אומר שלא.</value>
+    <value>נהל את ה-FastFlags שלך. סימן ביקורת ב-Preset פירושו שהדגל זמין בהגדרות FFlag, בעוד שצלב אומר שלא.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
     <value>מוגדר מראש</value>
@@ -5110,7 +5110,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>Rojo, פתח ב-Extensions</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>תוסףVoidstrap Studio, פתח בהרחבות</value>
+    <value>תוסף Voidstrap Studio, פתח בהרחבות</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>שנה את מיקום ההתקנה</value>
@@ -5170,7 +5170,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מחולל מוד</value>
   </data>
   <data name="Ui.Misc2.ModGeneratorDescription" xml:space="preserve">
-    <value>מחולל מוד ל- Voidstrap שנוצר על ידי Meddsam ו-SquireDot.</value>
+    <value>מחולל מוד ל-Voidstrap שנוצר על ידי Meddsam ו-SquireDot.</value>
   </data>
   <data name="Ui.Misc2.CanTSeeOverlays" xml:space="preserve">
     <value>אינך יכול לראות שכבות-על?</value>
@@ -5428,7 +5428,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>אִרגוּן</value>
   </data>
   <data name="Ui.Misc2.RobloxNews" xml:space="preserve">
-    <value>חדשותRoblox</value>
+    <value>חדשות Roblox</value>
   </data>
   <data name="Ui.Misc2.OpenFeed" xml:space="preserve">
     <value>פתח עדכון</value>
@@ -5458,7 +5458,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>טוען הערות שחרור</value>
   </data>
   <data name="Ui.Misc2.ViewOnGitHub" xml:space="preserve">
-    <value>הצג ב- GitHub</value>
+    <value>הצג ב-GitHub</value>
   </data>
   <data name="Ui.Misc2.AvailableChannels" xml:space="preserve">
     <value>ערוצים זמינים</value>
@@ -5542,7 +5542,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>טוען הודעות</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>תודה לכל מי שעוזר להמשיך את Voidstrap .</value>
+    <value>תודה לכל מי שעוזר להמשיך את Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>אנשים מיוחדים</value>
@@ -5590,10 +5590,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>בדוק כמה מהנושאים המובנים המותאמים שלנו!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
-    <value>שילוב של שולחן העבודהLinux</value>
+    <value>שילוב של שולחן העבודה Linux</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>Voidstrap יתווסף לתפריט האפליקציה וירשם לקישורי Roblox . אתה יכול גם ליצור משגר על שולחן העבודה.</value>
+    <value>Voidstrap יתווסף לתפריט האפליקציה וירשם לקישורי Roblox. אתה יכול גם ליצור משגר על שולחן העבודה.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>צור משגר לשולחן העבודה</value>
@@ -5667,7 +5667,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>למשחק הזה אין עדיין תגים.</value>
   </data>
   <data name="Library.Badges.SignedOut" xml:space="preserve">
-    <value>היכנס ל- Roblox כדי לראות באילו תגים הרווחת.</value>
+    <value>היכנס ל-Roblox כדי לראות באילו תגים הרווחת.</value>
   </data>
   <data name="Library.Badges.Failed" xml:space="preserve">
     <value>לא ניתן היה לטעון תגים כעת. נסה שוב מאוחר יותר.</value>
@@ -5682,7 +5682,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>טוען שרתים פרטיים</value>
   </data>
   <data name="Library.Servers.PrivateSignedOut" xml:space="preserve">
-    <value>היכנס ל- Roblox כדי לראות את השרתים הפרטיים שלך.</value>
+    <value>היכנס ל-Roblox כדי לראות את השרתים הפרטיים שלך.</value>
   </data>
   <data name="Library.Servers.PrivateUnavailable" xml:space="preserve">
     <value>לא ניתן היה לטעון שרתים פרטיים כעת.</value>
@@ -5709,7 +5709,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>פרוסה של גיליון אייקונים אמיתי</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>סמלים בשם{0} נקראו מהמבנה הזה של Roblox .</value>
+    <value>סמלים בשם{0} נקראו מהמבנה הזה של Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>לא ניתן היה לקרוא את פריסת הסמלים מהמבנה הזה, ולכן סמלים נמצאים מהגליונות במקום זאת.</value>
@@ -5784,7 +5784,7 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>מחכה שהמוד שכבר נוצר יסתיים</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>הרקע של דף הבית זקוק לגישה להקלטת מסך ב- macOS כדי לראות את מסך הבית של Roblox . אפשר Voidstrap בהגדרות מערכת, פרטיות ואבטחה, הקלטת מסך, ואז הפעל מחדש את Voidstrap . הוא קורא רק את חלון Roblox ואף פעם לא מקליט או שומר שום דבר.</value>
+    <value>הרקע של דף הבית זקוק לגישה להקלטת מסך ב-macOS כדי לראות את מסך הבית של Roblox. אפשר Voidstrap בהגדרות מערכת, פרטיות ואבטחה, הקלטת מסך, ואז הפעל מחדש את Voidstrap. הוא קורא רק את חלון Roblox ואף פעם לא מקליט או שומר שום דבר.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>דפי מוד</value>
@@ -5829,14 +5829,10 @@ Roblox יוריד כשתפעיל אותו דרךVoidstrap בפעם הראשונ�
     <value>טוען משחק</value>
   </data>
   <data name="Ui.Shortcuts.LaunchFailed" xml:space="preserve">
-    <value>הפעלת המשחק נכשלה. שגיאה
-
-: {0}</value>
+    <value>הפעלת המשחק נכשלה. שגיאה: {0}</value>
   </data>
   <data name="Ui.Shortcuts.ShortcutFailed" xml:space="preserve">
-    <value>יצירת קיצור הדרך נכשלה. שגיאה
-
-: {0}</value>
+    <value>יצירת קיצור הדרך נכשלה. שגיאה: {0}</value>
   </data>
   <data name="Ui.Shortcuts.DesktopWriteFailed" xml:space="preserve">
     <value>יצירת קיצור הדרך נכשלה.
@@ -5857,9 +5853,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>הזן מזהה מופע שרת חוקי.</value>
   </data>
   <data name="Ui.Shortcuts.LoadFailed" xml:space="preserve">
-    <value>טעינת ההגדרות השמורות נכשלה. שגיאה
-
-: {0}</value>
+    <value>טעינת ההגדרות השמורות נכשלה. שגיאה: {0}</value>
   </data>
   <data name="Ui.Shortcuts.RequestTimedOut" xml:space="preserve">
     <value>תם הזמן הקצוב לבקשה.</value>
@@ -6129,7 +6123,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>איכות וידאו</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>קצב סיביות מוגדר מראש המשמש את מקודד החומרה GPU .</value>
+    <value>קצב סיביות מוגדר מראש המשמש את מקודד החומרה GPU.</value>
   </data>
   <data name="Ui.Clipper.QualityLow" xml:space="preserve">
     <value>נמוך (8 Mbps)</value>
@@ -6174,7 +6168,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>קודן מקודד</value>
   </data>
   <data name="Ui.Clipper.CodecHint" xml:space="preserve">
-    <value>פורמט מקודד חומרה GPU .</value>
+    <value>פורמט מקודד חומרה GPU.</value>
   </data>
   <data name="Ui.Clipper.GameAudio" xml:space="preserve">
     <value>לכידת אודיו של משחק</value>
@@ -6216,7 +6210,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>לכידה ואיכות</value>
   </data>
   <data name="Ui.Clipper.QualitySection" xml:space="preserve">
-    <value>איכות, רזולוציה ו- FPS</value>
+    <value>איכות, רזולוציה ו-FPS</value>
   </data>
   <data name="Ui.Clipper.QualitySectionHint" xml:space="preserve">
     <value>קידוד GPU של החומרה פועל באופן אסינכרוני עם אפס השפעה על מסגרת המשחק.</value>
@@ -6378,7 +6372,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>הצגת לחצני לחיצה ימנית ושמאלית בעכבר</value>
   </data>
   <data name="Ui.Keystrokes.ShowSpaceAndShift" xml:space="preserve">
-    <value>הצג רווח ו- Shift</value>
+    <value>הצג רווח ו-Shift</value>
   </data>
   <data name="Ui.Keystrokes.ShowSpaceAndShiftHint" xml:space="preserve">
     <value>הצג מקשי קפיצה (רווח) ו-Sprint/Crouch (Shift).</value>
@@ -6438,7 +6432,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>בחר קובץ</value>
   </data>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
-    <value>לכידת קלט גלובלית ב- Linux דורשת גישת קריאה ל-/dev/input/event*. אם המפתחות לא נרשמים, הוסף את המשתמש שלך לקבוצת 'קלט': sudo usermod -aG קלט $USER</value>
+    <value>לכידת קלט גלובלית ב-Linux דורשת גישת קריאה ל-/dev/input/event*. אם המפתחות לא נרשמים, הוסף את המשתמש שלך לקבוצת 'קלט': sudo usermod -aG קלט $USER</value>
   </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>סגנון שכבת-על</value>
@@ -6525,7 +6519,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>שגיאת תחביר בקוד</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
-    <value>שחרורRiShade V2!</value>
+    <value>שחרור RiShade V2!</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Blurb" xml:space="preserve">
     <value>ReShade פועל כעת כשכבת-על על גבי Roblox. הצללות אמיתיות, קביעות מוגדרות מראש אמיתיות, ואף בית אחד לא מוזרק למשחק.</value>
@@ -6537,28 +6531,28 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>RiShade V2 כבר כאן</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade מריץ כעת את ה- ReShade הרשמי כשכבת-על על גבי Roblox. ההצללות וההגדרות המוגדרות מראש שלך חלות על כל פריים, ושום דבר לא מוזרק ללקוח Roblox.</value>
+    <value>RiShade מריץ כעת את ה-ReShade הרשמי כשכבת-על על גבי Roblox. ההצללות וההגדרות המוגדרות מראש שלך חלות על כל פריים, ושום דבר לא מוזרק ללקוח Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>הפעל אותו ב-Extensions, ולאחר מכן לחץ על Home in game כדי לפתוח את תפריט ReShade . הגדרות קבועות מראש שצריכות עומק מקבלות הערכה אחת במחשב האישי שלך, וצילומי מסך נראים טוב מתמיד.</value>
+    <value>הפעל אותו ב-Extensions, ולאחר מכן לחץ על Home in game כדי לפתוח את תפריט ReShade. הגדרות קבועות מראש שצריכות עומק מקבלות הערכה אחת במחשב האישי שלך, וצילומי מסך נראים טוב מתמיד.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>פתח בהרחבות</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary מריץ את גרסאות macOS של Roblox ו- Roblox Studio. זה חדש ועדיין ניסיוני.</value>
+    <value>Rosemary מריץ את גרסאות macOS של Roblox ו-Roblox Studio. זה חדש ועדיין ניסיוני.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary עבור Roblox</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerSubtitle" xml:space="preserve">
-    <value>מנגן את גרסת macOS של Roblox ב- Linux</value>
+    <value>מנגן את גרסת macOS של Roblox ב-Linux</value>
   </data>
   <data name="Ui.Downloads.Rosemary.StudioTitle" xml:space="preserve">
     <value>Rosemary עבור Roblox Studio</value>
   </data>
   <data name="Ui.Downloads.Rosemary.StudioSubtitle" xml:space="preserve">
-    <value>מריץ את גרסת macOS של Roblox Studio ב- Linux</value>
+    <value>מריץ את גרסת macOS של Roblox Studio ב-Linux</value>
   </data>
   <data name="Ui.Downloads.Mocktail.Subtitle" xml:space="preserve">
     <value>מריץ את Roblox ב-Linux באמצעות Mocktail.</value>
@@ -6570,7 +6564,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
-    <value>הגדר כיצד Rosemary מריץ את גרסאות macOS של Roblox ו- Roblox Studio ב- Linux.</value>
+    <value>הגדר כיצד Rosemary מריץ את גרסאות macOS של Roblox ו-Roblox Studio ב-Linux.</value>
   </data>
   <data name="Menu.Rosemary.Installed" xml:space="preserve">
     <value>Rosemary {0} מותקן</value>
@@ -6582,7 +6576,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>macOS Roblox {0} מוכן</value>
   </data>
   <data name="Menu.Rosemary.RobloxNotInstalled" xml:space="preserve">
-    <value>הורדותmacOS Roblox בהשקה הראשונה שלך</value>
+    <value>הורדות macOS Roblox בהשקה הראשונה שלך</value>
   </data>
   <data name="Menu.Rosemary.StudioInstalled" xml:space="preserve">
     <value>macOS Roblox Studio {0} מוכן</value>
@@ -6654,10 +6648,10 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>שומר על קליקים שמאליים תוך כדי החזקת Ctrl כלחיצות שמאליות במקום קליקים ימניים, מה שעוזר למשחקים שבהם Ctrl משתופף.</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Title" xml:space="preserve">
-    <value>השתמש ב- OpenGL</value>
+    <value>השתמש ב-OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>מסתיר את Vulkan מ- Rosemary כך ש- Roblox משתמש במעבד ה- OpenGL שלו. נסה זאת אם המשחק לא מציג כלום.</value>
+    <value>מסתיר את Vulkan מ-Rosemary כך ש-Roblox משתמש במעבד ה-OpenGL שלו. נסה זאת אם המשחק לא מציג כלום.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>Rosemary הוא חדש ועדיין ניסיוני.</value>
@@ -6666,25 +6660,25 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>הצג את המועדפים של Roblox בספרייה</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>מוסיף את המשחקים שבחרת ב- Roblox לספריית ה- Voidstrap שלך.</value>
+    <value>מוסיף את המשחקים שבחרת ב-Roblox לספריית ה-Voidstrap שלך.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>התראות עדכון משחק מועדף</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Description" xml:space="preserve">
-    <value>שולח הודעה כאשר משחק שהעדפת ב- Roblox מקבל עדכון.</value>
+    <value>שולח הודעה כאשר משחק שהעדפת ב-Roblox מקבל עדכון.</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Title" xml:space="preserve">
     <value>{0} עודכן</value>
   </data>
   <data name="Ui.Notifications.FavoriteUpdated.Text" xml:space="preserve">
-    <value>למשחק שהעדפת ב- Roblox יש עדכון חדש.</value>
+    <value>למשחק שהעדפת ב-Roblox יש עדכון חדש.</value>
   </data>
   <data name="Ui.Integrations.FriendsAndFavorites.Title" xml:space="preserve">
     <value>חברים ומועדפים</value>
   </data>
   <data name="Ui.Integrations.FriendsAndFavorites.Description" xml:space="preserve">
-    <value>התראות חברים, ה- Roblox המועדפים שלך בספרייה והתראות עדכון משחקים מועדפים.</value>
+    <value>התראות חברים, ה-Roblox המועדפים שלך בספרייה והתראות עדכון משחקים מועדפים.</value>
   </data>
   <data name="Ui.Main.CreateSupportFile" xml:space="preserve">
     <value>צור קובץ תמיכה</value>
@@ -6704,7 +6698,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>טוען את השרתים הפרטיים שלך</value>
   </data>
   <data name="PrivateServers.SignIn" xml:space="preserve">
-    <value>היכנס ל- Roblox ב- Voidstrap כדי לראות את השרתים הפרטיים שלך.</value>
+    <value>היכנס ל-Roblox ב-Voidstrap כדי לראות את השרתים הפרטיים שלך.</value>
   </data>
   <data name="PrivateServers.Failed" xml:space="preserve">
     <value>Roblox לא שלח את השרתים הפרטיים שלך. נסה שוב בעוד רגע.</value>
@@ -6839,7 +6833,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>תוספי סטודיו</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Intro" xml:space="preserve">
-    <value>מצא תוספים ב-Creator Store והוסף אותם ל- Roblox Studio, או ייבא קבצי פלאגין משלך. Studio טוען אותם בפעם הבאה שהוא מתחיל.</value>
+    <value>מצא תוספים ב-Creator Store והוסף אותם ל-Roblox Studio, או ייבא קבצי פלאגין משלך. Studio טוען אותם בפעם הבאה שהוא מתחיל.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Search" xml:space="preserve">
     <value>חפש תוספי סטודיו</value>
@@ -6893,10 +6887,10 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>הוסר. הפעל מחדש את Roblox Studio כדי לפרוק אותו.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RemoveConfirm" xml:space="preserve">
-    <value>להסיר את {0} מ- Roblox Studio?</value>
+    <value>להסיר את {0} מ-Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>היכנס תחילה ל- Roblox . תוספים יורדים עם חשבון Roblox שלך.</value>
+    <value>היכנס תחילה ל-Roblox. תוספים יורדים עם חשבון Roblox שלך.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>תוסף זה בתשלום. תחילה קנה אותו בחנות היוצר.</value>
@@ -6905,7 +6899,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>Roblox לא הצליח לשלוח את התוסף הזה כרגע. נסה שוב מאוחר יותר.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>הקובץ הזה אינו תוסף Roblox Studio .</value>
+    <value>הקובץ הזה אינו תוסף Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>לא ניתן היה להגיע לחנות היוצרים כרגע.</value>
@@ -6947,7 +6941,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>ניהול חשבון</value>
   </data>
   <data name="Accounts.SignIn.Title" xml:space="preserve">
-    <value>היכנס ל- Roblox</value>
+    <value>היכנס ל-Roblox</value>
   </data>
   <data name="Accounts.SignIn.Hint" xml:space="preserve">
     <value>התחבר או צור חשבון. Voidstrap שומר אותו ברגע שאתה מחובר.</value>
@@ -6995,10 +6989,10 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>בדוק את כל המפגשים</value>
   </data>
   <data name="Accounts.SignOut" xml:space="preserve">
-    <value>צא מ- Roblox</value>
+    <value>צא מ-Roblox</value>
   </data>
   <data name="Accounts.RosemaryNotice" xml:space="preserve">
-    <value>החלפת חשבונות צריכה Sober. Rosemary שומר על פרטי הכניסה שלו, אז עבור ל- Soberכדי להשתמש בחשבונות שמורים.</value>
+    <value>החלפת חשבונות צריכה Sober. Rosemary שומר על פרטי הכניסה שלו, אז עבור ל-Sober כדי להשתמש בחשבונות שמורים.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
     <value>הדבק קובץ cookie ROBLOSECURITY</value>
@@ -7016,7 +7010,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>החלף ושחק</value>
   </data>
   <data name="Accounts.Switch" xml:space="preserve">
-    <value>מֶתֶג</value>
+    <value>החלף</value>
   </data>
   <data name="Accounts.ExpiredDetail" xml:space="preserve">
     <value>פג תוקף ההפעלה הזו. היכנס שוב כדי להמשיך להשתמש בחשבון זה.</value>
@@ -7094,13 +7088,13 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>Roblox פועל. לסגור אותו ולהמשיך?</value>
   </data>
   <data name="Accounts.CloseRobloxFailed" xml:space="preserve">
-    <value>לא ניתן היה לסגור אתRoblox . סגור אותו בעצמך ונסה שוב.</value>
+    <value>לא ניתן היה לסגור את Roblox. סגור אותו בעצמך ונסה שוב.</value>
   </data>
   <data name="Accounts.RemoveConfirm" xml:space="preserve">
-    <value>להסיר את {0} מ- Voidstrap? חשבון Roblox שלך אינו מושפע.</value>
+    <value>להסיר את {0} מ-Voidstrap? חשבון Roblox שלך אינו מושפע.</value>
   </data>
   <data name="Accounts.Status.SignedOut" xml:space="preserve">
-    <value>יצא מ- Roblox</value>
+    <value>יצא מ-Roblox</value>
   </data>
   <data name="Accounts.Status.Checked" xml:space="preserve">
     <value>{0} של הפעלות {1} עדיין תקפות</value>
@@ -7115,7 +7109,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>אַף לֹא אֶחָד</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>היכנס או הירשם בחלון Roblox . Voidstrap שומר את החשבון ברגע שאתה מחובר.</value>
+    <value>היכנס או הירשם בחלון Roblox. Voidstrap שומר את החשבון ברגע שאתה מחובר.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>לא מותקנות מפות</value>
@@ -7163,7 +7157,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>לא ניתן היה לטעון ביקורות כרגע.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.SignIn" xml:space="preserve">
-    <value>היכנס ל- Roblox ב- Voidstrap כדי לאהוב, לסקור ולפרסם תוספים.</value>
+    <value>היכנס ל-Roblox ב-Voidstrap כדי לאהוב, לסקור ולפרסם תוספים.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.ReviewPosted" xml:space="preserve">
     <value>הביקורת שלך פורסמה.</value>
@@ -7220,13 +7214,13 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>תחילה בחר קובץ תוסף.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>ניתן לפרסם רק קובצי פלאגין .rbxm ו-.rbxmx.</value>
+    <value>ניתן לפרסם רק קובצי פלאגין.rbxm ו-.rbxmx.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>קובץ הפלאגין חייב להיות מתחת ל-50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>הקובץ הזה אינו קובץ פלאגין Roblox .</value>
+    <value>הקובץ הזה אינו קובץ פלאגין Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>השם חייב להיות בן 3 עד 50 תווים.</value>
@@ -7292,7 +7286,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>אפשר לכל אפליקציית בינה מלאכותית שתומכת ב-MCP לקרוא ולערוך זאת בזמן אמת</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
-    <value>בחר איזו אפליקציית AI להתחבר ל- Voidstrap</value>
+    <value>בחר איזו אפליקציית AI להתחבר ל-Voidstrap</value>
   </data>
   <data name="Ui.Mcp.StatusConnected" xml:space="preserve">
     <value>מְחוּבָּר</value>
@@ -7313,10 +7307,10 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>מְקַשֵׁר...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>מחובר ל- {0}. הפעל מחדש את {0}כך שיטען את Voidstrap.</value>
+    <value>מחובר ל-{0}. הפעל מחדש את {0}כך שיטען את Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>לא ניתן להתחבר ל- {0}. ייתכן שקובץ התצורה שלו פגום, עיין ביומן Voidstrap .</value>
+    <value>לא ניתן להתחבר ל-{0}. ייתכן שקובץ התצורה שלו פגום, עיין ביומן Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>העתיק את ההגדרה. הדבק אותו בהגדרות ה-MCP של אפליקציית הבינה המלאכותית שלך.</value>
@@ -7325,7 +7319,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>לא ניתן היה להעתיק ללוח, נסה שוב.</value>
   </data>
   <data name="Ui.Mcp.Activity.Title" xml:space="preserve">
-    <value>{0} משתמש ב- Voidstrap</value>
+    <value>{0} משתמש ב-Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Reading" xml:space="preserve">
     <value>קריאת {0}</value>
@@ -7355,7 +7349,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>מבטל את השינוי האחרון שלו</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>המצב הנוכחי שלVoidstrap</value>
+    <value>המצב הנוכחי של Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>הגדרות</value>
@@ -7376,7 +7370,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>חשבונות שמורים</value>
   </data>
   <data name="Ui.Mcp.Activity.Problems" xml:space="preserve">
-    <value>בעיותVoidstrap</value>
+    <value>בעיות Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.AppTheme" xml:space="preserve">
     <value>מראה Voidstrap</value>
@@ -7488,7 +7482,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
  Voidstrap יכולים לשנות את אופן הפעולה של Voidstrap ולשנות את ההגדרות שלו. הפעל רק מודים שאתה סומך עליהם.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>אופניVoidstrap</value>
+    <value>אופני Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>אף מוד Voidstrap לא פתח עדיין חלונית. שים מודים בתיקיית המודים והם נטענים אוטומטית.</value>
@@ -7593,7 +7587,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>יְבוּא</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>התקן מוד מקובץ .vsmod או .zip. אתה יכול גם לשחרר את הקובץ לדף זה.</value>
+    <value>התקן מוד מקובץ.vsmod או.zip. אתה יכול גם לשחרר את הקובץ לדף זה.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
     <value>ייצא את המוד הזה כקובץ ‎.vsmod כדי לשתף אותו</value>
@@ -7605,19 +7599,19 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>סמל</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>בחר ב-.ico</value>
+    <value>בחר ב- .ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>קבצי אייקונים (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>אופניVoidstrap (*.vsmod, *.zip)|*.vsmod;*.zip</value>
+    <value>אופני Voidstrap (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
     <value>הקובץ הזה אינו סמל .ico חוקי.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
-    <value>לא ניתן לייבא את{0} :
+    <value>לא ניתן לייבא את{0}:
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportReplacePrompt" xml:space="preserve">
@@ -7634,7 +7628,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>חלונית עם מונה וכפתורי ניווט מהיר.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>מוסיף עמוד משלו לסרגל הצד Voidstrap .</value>
+    <value>מוסיף עמוד משלו לסרגל הצד Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>צובע מחדש את כל האפליקציה ומשנה זום ובאנרים בשידור חי.</value>
@@ -7643,7 +7637,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>משנה שמות, הסתרה ושינוי סמלים של פריטים בסרגל הצד.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateFastFlagsDescription" xml:space="preserve">
-    <value>עורך הגדרות FastFlags ו- Voidstrap מחלונית.</value>
+    <value>עורך הגדרות FastFlags ו-Voidstrap מחלונית.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateGameHooksDescription" xml:space="preserve">
     <value>מגיב למשחק Roblox מצטרף ומשיק מקומות.</value>
@@ -7658,7 +7652,7 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
     <value>לְרַעֲנֵן</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryOpenGitHub" xml:space="preserve">
-    <value>פתח ב- GitHub</value>
+    <value>פתח ב-GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryLoading" xml:space="preserve">
     <value>טוען את הספרייה</value>
@@ -7705,7 +7699,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>צא</value>
   </data>
   <data name="Ui.VoidstrapMods.SignOutPrompt" xml:space="preserve">
-    <value>אתה עומד לצאת מ- Voidstrap (@{0}). האם אתה בטוח שאתה רוצה להמשיך?</value>
+    <value>אתה עומד לצאת מ-Voidstrap (@{0}). האם אתה בטוח שאתה רוצה להמשיך?</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInHint" xml:space="preserve">
     <value>היכנס עם GitHub כדי לפרסם אופנים משלך. התקנת מודים לא צריכה חשבון.</value>
@@ -7717,7 +7711,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>היכנס באמצעות GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>פתח את GitHub, הזן את הקוד הזה ואשר את Voidstrap. Voidstrapמבקש רק גישה למאגרים הציבוריים שלך, כך שהוא יכול לפתוח עבורך בקשות משיכה.</value>
+    <value>פתח את GitHub, הזן את הקוד הזה ואשר את Voidstrap. Voidstrap מבקש רק גישה למאגרים הציבוריים שלך, כך שהוא יכול לפתוח עבורך בקשות משיכה.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>העתק קוד</value>
@@ -7726,7 +7720,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>פתח את GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInWaiting" xml:space="preserve">
-    <value>מחכה שתאשר ב- GitHub</value>
+    <value>מחכה שתאשר ב-GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInFailed" xml:space="preserve">
     <value>הכניסה לא עבדה: {0}</value>
@@ -7750,7 +7744,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>מוד חדש, גרסת {0}</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishSummaryUpdate" xml:space="preserve">
-    <value>עדכון מ- {0} ל- {1}</value>
+    <value>עדכון מ-{0} ל-{1}</value>
   </data>
   <data name="Ui.VoidstrapMods.PublishFiles" xml:space="preserve">
     <value>קבצים להעלאה ({0})</value>
@@ -7822,7 +7816,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} מאת @{2} אינו מאומת.
 
-אל תתקין אותו אלא אם כן אתה סומך על @{2} . רק בדיקות אוטומטיות הסתכלו על המוד הזה, אף אחד לא אישר באופן אישי שהוא בטוח.
+אל תתקין אותו אלא אם כן אתה סומך על @{2}. רק בדיקות אוטומטיות הסתכלו על המוד הזה, אף אחד לא אישר באופן אישי שהוא בטוח.
 
 {3}
 
@@ -7844,7 +7838,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>הסר את ההתקנה</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>מוד זה מבקש להשתמש בחשבון Roblox שלך. Voidstrap שולח את הבקשות שלו ל- Roblox עבורו, כך שהמוד לעולם לא רואה את קובץ ה-cookie שלך לכניסה ולא יכול לשלוח אותו לשום מקום. זה יכול רק לקרוא מידע, לא לקנות, לסחור או לשנות הגדרות. אפשר זאת רק אם אתה סומך על המוד.</value>
+    <value>מוד זה מבקש להשתמש בחשבון Roblox שלך. Voidstrap שולח את הבקשות שלו ל-Roblox עבורו, כך שהמוד לעולם לא רואה את קובץ ה-cookie שלך לכניסה ולא יכול לשלוח אותו לשום מקום. זה יכול רק לקרוא מידע, לא לקנות, לסחור או לשנות הגדרות. אפשר זאת רק אם אתה סומך על המוד.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>משתמש בחשבון Roblox שלך (לקריאה בלבד, אף פעם לא רואה את הכניסה שלך)</value>
@@ -7857,7 +7851,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
 
 {0}
 
-אופנים חופפים יכולים לגרום ל- Roblox להיראות או להתנהג בצורה מוזרה, אבל זה לא יכול לקרוס את Voidstrap. כבה אחד מהם אם משהו נראה לא בסדר.</value>
+אופנים חופפים יכולים לגרום ל-Roblox להיראות או להתנהג בצורה מוזרה, אבל זה לא יכול לקרוס את Voidstrap. כבה אחד מהם אם משהו נראה לא בסדר.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>הגדרות מוד</value>
@@ -7869,7 +7863,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>בעיות ברורות</value>
   </data>
   <data name="Ui.ModCode.Title" xml:space="preserve">
-    <value>קוד מודVoidstrap</value>
+    <value>קוד מוד Voidstrap</value>
   </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>קוד מוד</value>
@@ -7967,7 +7961,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>המוד הזה דורש כוח נוסף. זה יכול להריץ קוד משלו בתוך Voidstrap, לשמור קבצים בתיקייה משלו או לפתוח חלונות אינטרנט.
 
- Voidstrapחוסם תוכניות, תיקיות אחרות והכניסה שלך ל- Roblox , אך אין הגנה מושלמת. המשך רק אם אתה סומך לחלוטין על מי שיצר את המוד הזה. תישאל שוב בכל פעם שהמוד משתנה.
+ Voidstrap חוסם תוכניות, תיקיות אחרות והכניסה שלך ל-Roblox, אך אין הגנה מושלמת. המשך רק אם אתה סומך לחלוטין על מי שיצר את המוד הזה. תישאל שוב בכל פעם שהמוד משתנה.
 
 לאפשר את זה?</value>
   </data>
@@ -7984,7 +7978,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>לחץ כאן, ולאחר מכן הקש על מקשים והזז את העכבר כדי לנסות את שכבת העל שלך</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Reference" xml:space="preserve">
-    <value>התייחסותAPI</value>
+    <value>התייחסות API</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UnsavedPrompt" xml:space="preserve">
     <value>לשמור את השינויים לפני הסגירה?</value>
@@ -8159,13 +8153,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>Void Edit הוא הרחבת אלפא עבור Voidstrap, והעבודה עליו עדיין נמשכת.</value>
   </data>
   <data name="Ui.VoidEdit.AskRecordings.Title" xml:space="preserve">
-    <value>פתיחת הקלטות ב־Void Edit</value>
+    <value>פתיחת הקלטות ב־ Void Edit</value>
   </data>
   <data name="Ui.VoidEdit.AskRecordings.Description" xml:space="preserve">
-    <value>אחרי יציאה ממשחק, לשאול אם לפתוח את ההקלטות השמורות ב־Void Edit כפרויקטים חדשים.</value>
+    <value>אחרי יציאה ממשחק, לשאול אם לפתוח את ההקלטות השמורות ב־ Void Edit כפרויקטים חדשים.</value>
   </data>
   <data name="Ui.VoidEdit.AskRecordings.Prompt" xml:space="preserve">
-    <value>הקלטות שנשמרו: {0}. לפתוח אותן ב־Void Edit כפרויקטים חדשים?</value>
+    <value>הקלטות שנשמרו: {0}. לפתוח אותן ב־ Void Edit כפרויקטים חדשים?</value>
   </data>
   <data name="Ui.VoidEdit.Card.Open" xml:space="preserve">
     <value>פתחו את עורך הווידאו והפכו את ההקלטות שלכם לסרטונים.</value>
@@ -8456,10 +8450,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>אין מודים שתואמים לחיפוש</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>רובלוקס</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>סטודיו רובלוקס</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ייבוא הגדרות</value>
@@ -8480,7 +8474,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>לא נמצא, אפשר לבחור את הקובץ בעצמך</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>סביבת זמן הריצה של .NET</value>
+    <value>סביבת זמן הריצה של.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -8806,7 +8800,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>מונע משורת הכותרת של Roblox לגלוש למטה כשהעכבר מגיע לראש המסך במצב מסך מלא.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>רובלוקס VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>שחק Roblox באוזניות שלך דרך SteamVR</value>
@@ -8890,7 +8884,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>צבעו מחדש את גלגל האימוטים, הוסיפו תמונות משלכם והזיזו אותן</value>
   </data>
   <data name="Ui.EmoteMgr.Intro" xml:space="preserve">
-    <value>מעצב מחדש את גלגל האימוטים של Roblox בכל הגדלים ש־Roblox משתמש בהם ובונה את עצמו מחדש אחרי עדכוני Roblox.</value>
+    <value>מעצב מחדש את גלגל האימוטים של Roblox בכל הגדלים ש־ Roblox משתמש בהם ובונה את עצמו מחדש אחרי עדכוני Roblox.</value>
   </data>
   <data name="Ui.EmoteMgr.DragHint" xml:space="preserve">
     <value>גררו את התצוגה המקדימה כדי להזיז את התמונה שנבחרה וגללו כדי לשנות את גודלה.</value>
@@ -8944,7 +8938,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>מעצב מחדש את טקסטורות האימוטים...</value>
   </data>
   <data name="Ui.EmoteMgr.Generated" xml:space="preserve">
-    <value>{0} טקסטורות אימוטים עוצבו מחדש. הוא בונה את עצמו מחדש כש־Roblox מתעדכן.</value>
+    <value>{0} טקסטורות אימוטים עוצבו מחדש. הוא בונה את עצמו מחדש כש־ Roblox מתעדכן.</value>
   </data>
   <data name="Ui.EmoteMgr.Removed" xml:space="preserve">
     <value>מוד האימוטים הוסר.</value>
@@ -10432,7 +10426,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>Voidstrap עטוף {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap עטוף {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>היכנס אל Roblox או הזן שם משתמש כדי ליצור את {0} Wrapped שלך.</value>
@@ -10796,5 +10790,185 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>רק שני חברים חווים עבודת צוות שיא.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>פעולות בחשבון</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>הסר מ-Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>פעולה זו מוחקת את ההתחברות השמורה מ-Voidstrap. חשבון Roblox שלך לא השתנה.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>עסקאות</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>ראה כל רכישה, מכירה ותשלום של Robux בחשבון זה.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>עסקאות</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>פעילות Robux עבור חשבון זה</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>פתח ב-Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>סוג העסקה</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>טווח תאריכים</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>הסכומים עוקבים אחר טווח התאריכים, הרשימה עוקבת אחר הסוג.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>רכישות</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>מכירות</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>רכישות רובוקס</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>תשלומים קבוצתיים</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>תשלומי פרימיום</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>העברות רובוקס</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>עסקאות</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>חילופי מפתחים</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>מכירות שותפים</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>עמלות</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>הוצאות פרסום</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>החזרים</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>הַיוֹם</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 הימים האחרונים</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 הימים האחרונים</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>שנה שעברה</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>רובוקס נכנס</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>רובוקס יוצא</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>ממתין לרובוקס</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux ממכירות ש-Roblox עדיין מעבד.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>אין פעילות בטווח הזה.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>פְּעִילוּת</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>אין עסקאות לסוג זה בחשבון זה.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>מציג {0} עסקאות</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>כל {0} העסקאות</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>מציג את {0} העסקאות החדשות ביותר. בחר סוג כדי לצמצם את הרשימה.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>תָלוּי וְעוֹמֵד</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>הצג עוד</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>לחשבון זה אין כניסה שמורה. הוסף אותו שוב במנהל החשבונות.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>רובלוקס לא קיבל את התחברות השמורה הזו. היכנס שוב במנהל החשבונות.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>רובלוקס מגביל את הבקשות כרגע. נסה שוב בעוד דקה.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>לא ניתן היה לטעון עסקאות. נסה שוב בעוד רגע.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>מלגות פרמיה</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>מכירת סחורות</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>רכישות רובוקס</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>מלגות פרמיה</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>תשלומי פרימיום</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>תשלומי פרמיה קבוצתיים</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>תשלומים קבוצתיים</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>רווחי סחר</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>מכירות שותפים</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>הכנסות ממודעות</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>רכישות</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>עלויות סחר</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>הוצאות פרסום</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>חילופי מפתחים</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>הכנסות ממודעות קבוצתיות</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>תשלומי אירוסין</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>תשלומי מעורבות קבוצתית</value>
   </data>
 </root>

@@ -2406,7 +2406,7 @@ Ano ang gusto mong gawin?</value>
     <value>Pangunahin</value>
   </data>
   <data name="Ui.Nav.Home" xml:space="preserve">
-    <value>Home</value>
+    <value>Bahay</value>
   </data>
   <data name="Ui.Nav.Configuration" xml:space="preserve">
     <value>Pagsasaayos</value>
@@ -2472,7 +2472,7 @@ Ano ang gusto mong gawin?</value>
     <value>para isara</value>
   </data>
   <data name="Ui.Appearance.TabApplication" xml:space="preserve">
-    <value>Application</value>
+    <value>Aplikasyon</value>
   </data>
   <data name="Ui.Appearance.Subtitle" xml:space="preserve">
     <value>I-customize ang background, UI at mga opsyon</value>
@@ -2982,10 +2982,10 @@ Ano ang gusto mong gawin?</value>
     <value>Direksyon</value>
   </data>
   <data name="Ui.Mods.File" xml:space="preserve">
-    <value>File</value>
+    <value>file</value>
   </data>
   <data name="Ui.Mods.Display" xml:space="preserve">
-    <value>Display</value>
+    <value>Pagpapakita</value>
   </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturation</value>
@@ -3501,7 +3501,7 @@ Ano ang gusto mong gawin?</value>
     <value>Titigil ang Voidstrap pagkatapos ng ganitong dami ng muling pagkonekta para hindi ito umikot nang walang hanggan.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Sumali sa API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Aling Roblox join endpoint ang tinatanong ng Voidstrap para sa lokasyon ng server. Palitan lang kung hindi na gumagana ang pagsali.</value>
@@ -3774,7 +3774,7 @@ Ano ang gusto mong gawin?</value>
     <value>Mag donate</value>
   </data>
   <data name="Ui.Channel.Installer" xml:space="preserve">
-    <value>Installer</value>
+    <value>installer</value>
   </data>
   <data name="Ui.Channel.DownloadServer" xml:space="preserve">
     <value>Server ng pag-download</value>
@@ -3978,7 +3978,7 @@ Ano ang gusto mong gawin?</value>
     <value>Sumusunod sa Server ang mga badge at paalala ng shortcut</value>
   </data>
   <data name="Ui.SessionNotify.Server" xml:space="preserve">
-    <value>Server</value>
+    <value>server</value>
   </data>
   <data name="Ui.SessionNotify.Friends" xml:space="preserve">
     <value>Mga kaibigan</value>
@@ -4170,7 +4170,7 @@ Ano ang gusto mong gawin?</value>
     <value>Ipakita ang mga badge notification habang naglalaro.</value>
   </data>
   <data name="Ui.Gbs.Graphics" xml:space="preserve">
-    <value>Graphics</value>
+    <value>Mga graphic</value>
   </data>
   <data name="Ui.Gbs.FramerateCap" xml:space="preserve">
     <value>FPS cap</value>
@@ -4443,10 +4443,10 @@ Ano ang gusto mong gawin?</value>
     <value>Laro at server</value>
   </data>
   <data name="Ui.Session.Session" xml:space="preserve">
-    <value>Session </value>
+    <value>Sesyon</value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Makipag chat sa mga kaibigan</value>
@@ -4605,7 +4605,7 @@ Ano ang gusto mong gawin?</value>
     <value>Hanapin sa file</value>
   </data>
   <data name="Ui.Misc.Live" xml:space="preserve">
-    <value>Live</value>
+    <value>Mabuhay</value>
   </data>
   <data name="Ui.Misc.RebuildWhileYouType" xml:space="preserve">
     <value>Mag rebuild habang nagta type</value>
@@ -4665,7 +4665,7 @@ Ano ang gusto mong gawin?</value>
     <value>Hinahayaan ang Vinegar na ipakita ang Studio session mo sa Discord.</value>
   </data>
   <data name="Ui.Misc.Renderer" xml:space="preserve">
-    <value>Renderer</value>
+    <value>Tagapag-render</value>
   </data>
   <data name="Ui.Misc.TheGraphicsBackendWineUsesFor" xml:space="preserve">
     <value>Ang graphics backend na ginagamit ng Wine para sa Studio. Bagay ang DXVK sa karamihan ng system.</value>
@@ -4713,7 +4713,7 @@ Ano ang gusto mong gawin?</value>
     <value>Kasama</value>
   </data>
   <data name="Ui.Pages.Library" xml:space="preserve">
-    <value>Library</value>
+    <value>Aklatan</value>
   </data>
   <data name="Ui.Pages.Play" xml:space="preserve">
     <value>Maglaro</value>
@@ -5172,10 +5172,10 @@ Ano ang gusto mong gawin?</value>
     <value>Hindi makita ang mga overlay?</value>
   </data>
   <data name="Ui.Misc2.Info" xml:space="preserve">
-    <value>Info</value>
+    <value>Impormasyon</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Mga FFlag</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Oras ng paglalaro</value>
@@ -5867,7 +5867,7 @@ Error: {0}</value>
     <value>RoReview</value>
   </data>
   <data name="Ui.Session.Review" xml:space="preserve">
-    <value>review</value>
+    <value>pagsusuri</value>
   </data>
   <data name="Ui.Session.Reviews" xml:space="preserve">
     <value>mga review</value>
@@ -6836,7 +6836,7 @@ Error: {0}</value>
     <value>Tumatakbo na ang ReShade bilang overlay sa ibabaw ng Roblox. Totoong shaders, totoong presets, at walang kahit isang byte na ini-inject sa laro.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Tag" xml:space="preserve">
-    <value>Release</value>
+    <value>Palayain</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogTitle" xml:space="preserve">
     <value>Narito na ang RiShade V2</value>
@@ -6905,7 +6905,7 @@ Error: {0}</value>
     <value>Nag-a-update</value>
   </data>
   <data name="Menu.Rosemary.Group.Display" xml:space="preserve">
-    <value>Display</value>
+    <value>Pagpapakita</value>
   </data>
   <data name="Menu.Rosemary.Group.Input" xml:space="preserve">
     <value>Input</value>
@@ -7105,7 +7105,7 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
     <value>Liwanag</value>
   </data>
   <data name="ColorPicker.Lightness" xml:space="preserve">
-    <value>Lightness</value>
+    <value>Kagaanan</value>
   </data>
   <data name="ColorPicker.Opacity" xml:space="preserve">
     <value>Opacity</value>
@@ -7780,7 +7780,7 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
     <value>Subplace ng {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsPlaceFallback" xml:space="preserve">
-    <value>Place {0}</value>
+    <value>Lugar {0}</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsImportFailed" xml:space="preserve">
     <value>Hindi ma-import ang icon: {0}</value>
@@ -7871,7 +7871,7 @@ Kayang baguhin ng mga mod ng Voidstrap kung paano gumagana ang Voidstrap at ang 
     <value>Bagong file</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts o pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Burahin ang file</value>
@@ -7957,7 +7957,7 @@ Kayang baguhin ng mga mod ng Voidstrap kung paano gumagana ang Voidstrap at ang 
     <value>Gumawa</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryTab" xml:space="preserve">
-    <value>Library</value>
+    <value>Aklatan</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRefresh" xml:space="preserve">
     <value>I-refresh</value>
@@ -8183,16 +8183,16 @@ Ang magkakapatong na mod ay maaaring magdulot ng kakaibang hitsura o gawi sa Rob
     <value>I-browse at i-edit ang code ng iyong mga Voidstrap mod</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
-    <value>File</value>
+    <value>file</value>
   </data>
   <data name="Ui.VsEditor.View" xml:space="preserve">
-    <value>View</value>
+    <value>Tingnan</value>
   </data>
   <data name="Ui.VsEditor.Build" xml:space="preserve">
-    <value>Build</value>
+    <value>Bumuo</value>
   </data>
   <data name="Ui.VsEditor.Test" xml:space="preserve">
-    <value>Test</value>
+    <value>Pagsubok</value>
   </data>
   <data name="Ui.VsEditor.SaveAll" xml:space="preserve">
     <value>I-save Lahat</value>
@@ -8283,7 +8283,7 @@ Payagan ba?</value>
     <value>Mga halimbawa</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Preview" xml:space="preserve">
-    <value>Preview</value>
+    <value>Silipin</value>
   </data>
   <data name="Ui.Keystrokes.Editor.OverlayPreviewHint" xml:space="preserve">
     <value>Mag-click dito, pagkatapos ay pumindot ng mga key at igalaw ang mouse para subukan ang overlay mo</value>
@@ -8597,7 +8597,7 @@ Payagan ba?</value>
     <value>Hindi maabot ang paghahanap ng Roblox, subukan muli</value>
   </data>
   <data name="Ui.Main.PalettePlace" xml:space="preserve">
-    <value>Place</value>
+    <value>Lugar</value>
   </data>
   <data name="Ui.Main.PaletteJoinPlace" xml:space="preserve">
     <value>Sumali sa place {0}</value>
@@ -8963,7 +8963,7 @@ Mga player: {2}</value>
     <value>Damit</value>
   </data>
   <data name="Accounts.Avatar.Accessories" xml:space="preserve">
-    <value>Accessories</value>
+    <value>Mga accessories</value>
   </data>
   <data name="Accounts.Avatar.Backgrounds" xml:space="preserve">
     <value>Mga Background</value>
@@ -10078,7 +10078,7 @@ Pumili ng ibang folder at subukang muli.</value>
     <value>Pinoproseso...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Mga Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -10093,7 +10093,7 @@ Pumili ng ibang folder at subukang muli.</value>
     <value>Kalidad</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>Roblox default</value>
+    <value>Default ng Roblox</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Nakatago</value>
@@ -10165,7 +10165,7 @@ Pumili ng ibang folder at subukang muli.</value>
     <value>Lahat</value>
   </data>
   <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Classic</value>
+    <value>Klasiko</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>
@@ -10242,7 +10242,7 @@ Halimbawa:
     <value>Mga reflection</value>
   </data>
   <data name="Ui.RiShade.Linux.Shader.GlobalIllumination" xml:space="preserve">
-    <value>Global Illumination</value>
+    <value>Pandaigdigang Pag-iilaw</value>
   </data>
   <data name="Ui.RiShade.Linux.Shader.ToneMapping" xml:space="preserve">
     <value>Tone Mapping</value>
@@ -11100,5 +11100,185 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Dalawang magkakaibigan lang ang nakakaranas ng peak teamwork.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Mga aksyon sa account</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Alisin mula sa Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Tinatanggal nito ang naka-save na login mula sa Voidstrap. Ang iyong Roblox account ay hindi nabago.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Mga transaksyon</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Tingnan ang bawat pagbili, pagbebenta at pagbabayad ng Robux sa account na ito.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Mga transaksyon</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux na aktibidad para sa account na ito</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Buksan sa Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Uri ng transaksyon</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Saklaw ng petsa</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Ang mga kabuuan ay sumusunod sa hanay ng petsa, ang listahan ay sumusunod sa uri.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Mga pagbili</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Benta</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Mga pagbili ng Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Mga pagbabayad ng pangkat</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Mga premium na payout</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Mga paglilipat ng Robux</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Palitan ng Developer</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Mga benta ng kaakibat</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Mga komisyon</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Gastos sa ad</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Mga refund</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Ngayong araw</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Nakalipas na 7 araw</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Nakalipas na 30 araw</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Nakaraang taon</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Papasok na Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Papalabas na Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Nakabinbing Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux mula sa mga benta na pinoproseso pa rin ng Roblox.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Walang aktibidad sa hanay na ito.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktibidad</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Walang mga transaksyon para sa ganitong uri sa account na ito.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Ipinapakita ang {0} (na) transaksyon</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Lahat ng {0} na transaksyon</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Ipinapakita ang pinakabagong {0} mga transaksyon. Pumili ng uri upang paliitin ang listahan.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Nakabinbin</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Magpakita ng higit pa</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Walang naka-save na login ang account na ito. Idagdag itong muli sa Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Hindi tinanggap ni Roblox ang naka-save na login na ito. Mag-sign in muli sa Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Nililimitahan ng Roblox ang mga kahilingan sa ngayon. Subukan muli sa isang minuto.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Hindi ma-load ang mga transaksyon. Subukan muli sa isang sandali.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Mga premium na stipend</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Pagbebenta ng mga kalakal</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Mga pagbili ng Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Mga premium na stipend</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Mga premium na payout</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Mga premium na payout ng pangkat</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Mga pagbabayad ng pangkat</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Mga kita sa kalakalan</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Mga benta ng kaakibat</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Kita sa ad</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Mga pagbili</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Mga gastos sa kalakalan</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Gastos sa ad</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Palitan ng Developer</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Kita sa ad ng pangkat</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Mga pagbabayad sa pakikipag-ugnayan</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Mga pagbabayad sa pakikipag-ugnayan ng grupo</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Trades</value>
   </data>
 </root>

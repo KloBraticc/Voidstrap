@@ -355,7 +355,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Сачувај</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Дисцорд Рицх Пресенце</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Помоћ</value>
@@ -373,7 +373,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Ново</value>
   </data>
   <data name="Common.No" xml:space="preserve">
-    <value>бр</value>
+    <value>Не</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
     <value>ОК</value>
@@ -590,7 +590,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Наслеђе (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Роблок (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Виста (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Подразумевано (Твемоји)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>Виндовс 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>Виндовс 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>Виндовс 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (В1)</value>
@@ -647,10 +647,10 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Вокел (фаза 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>Дирецт3Д 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>Дирецт3Д 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>Приватни сервер</value>
@@ -701,7 +701,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Плава</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Воидстрап</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap је надограђен на нову верзију</value>
@@ -884,7 +884,7 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Очувајте квалитет рендеровања помоћу скалирања екрана</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>ФастФлагс</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>Датотеке фонтова</value>
@@ -1162,11 +1162,11 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Икона Старт менија</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap је инсталиран!    
+    <value>Voidstrap је инсталиран! 
 
-Roblox ће се инсталирати када га покренете са Voidstrap први пут. Пре тога, можда ћете желети да се прилагодите Voidstrapподешавања.  
+Roblox ће се инсталирати када га покренете са Voidstrap први пут. Пре тога, можда ћете желети да се прилагодите Voidstrapподешавања. 
 
-Не користите "Roblox Плаиер". Voidstrap неће трчати с тим. Ако Voidstrap се не појављује приликом покретања са веб локације, отворите Roblox са Voidstrap једном са радне површине да то поправите.  
+Не користите "Roblox Плаиер". Voidstrap неће трчати с тим. Ако Voidstrap се не појављује приликом покретања са веб локације, отворите Roblox са Voidstrap једном са радне површине да то поправите. 
 
 Шта би волео да радиш?</value>
   </data>
@@ -1186,7 +1186,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Деинсталирај Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Деинсталирање Voidstrap ће га уклонити из вашег система и вратити подразумевано Roblox покретач ако је још увек инсталиран.  
+    <value>Деинсталирање Voidstrap ће га уклонити из вашег система и вратити подразумевано Roblox покретач ако је још увек инсталиран. 
 
 Све што је закључано или у употреби биће аутоматски очишћено када се пусти.</value>
   </data>
@@ -1215,7 +1215,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Конфигуришите како Voidstrap може се лако покренути.</value>
   </data>
   <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
-    <value>генерал</value>
+    <value>Опште</value>
   </data>
   <data name="Menu.Shortcuts.General.Description" xml:space="preserve">
     <value>Ово су пречице које отварају мени за покретање са више опција.</value>
@@ -1350,10 +1350,10 @@ Roblox ће се инсталирати када га покренете са Vo
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>ОпенГЛ</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Вулкан</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Учитај</value>
@@ -1403,7 +1403,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Студио</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Роблок Студио</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Дневници играча</value>
@@ -1464,7 +1464,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Најновија ажурирања и најаве</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Трезан</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Конфигуришите Linux рунтимес Voidstrap лансира Roblox са. Sober покреће играч, Vinegar покреће Студио. Voidstrap мења само опције које експлицитно замењујете.</value>
@@ -1654,7 +1654,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>{0} ({1}с)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>Роблок ВНГ</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>Клијент Вијетнамског играча. Пријављивање мигрира ваш налог и уклања глобални приступ апликацији.</value>
@@ -1666,7 +1666,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Уклањање VNG не поништава миграцију налога нити враћа глобални приступ апликацији.</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>MTU</value>
+    <value>МТУ</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
     <value>Ограничава величину пакета за све апликације, укључујући Roblox. Захтева администраторски приступ и траје након поновног покретања. Можда неће побољшати пинг.</value>
@@ -6564,10 +6564,10 @@ Voidstrap није могао да пише у фасциклу радне по�
     <value>Pokreće Roblox na Linuxu putem Mocktaila.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Моцктаил</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Рузмарин</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Конфигуришите како Rosemary покреће тхе macOS верзије Roblox и Roblox Studio на Linux.</value>
@@ -8456,10 +8456,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Ниједан мод не одговара претрази</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>Роблок</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Роблок Студио</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Увези подешавања</value>
@@ -8483,7 +8483,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Извршно окружење за .NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>.НЕТ {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>Изабери апликацију</value>
@@ -8806,7 +8806,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Спречава да се насловна трака Roblox спусти када миш дође до врха екрана у режиму преко целог екрана.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>Роблок ВР</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>Играјте Roblox у слушалицама преко SteamVR</value>
@@ -9133,7 +9133,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Приватни сервер</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} Р$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Контролор</value>
@@ -9166,7 +9166,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Јака повратна информација</value>
   </data>
   <data name="Ui.Controller.Fps" xml:space="preserve">
-    <value>FPS</value>
+    <value>ФПС</value>
   </data>
   <data name="Ui.Controller.Preview" xml:space="preserve">
     <value>Прегледајте повратне информације</value>
@@ -9253,7 +9253,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Нека Voidstrap буде отворен када се Roblox покрене, поново га отворите на почетној страници када се Roblox затвори или урадите обоје.</value>
   </data>
   <data name="Menu.Mocktail.Group.General" xml:space="preserve">
-    <value>генерал</value>
+    <value>Опште</value>
   </data>
   <data name="Menu.Mocktail.Device.Title" xml:space="preserve">
     <value>Профил уређаја</value>
@@ -10798,5 +10798,185 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Само два другара доживљавају врхунски тимски рад.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Радње налога</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Уклоните са Воидстрапа</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ово брише сачувану пријаву са Воидстрапа. Ваш Роблок налог није промењен.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Трансакције</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Погледајте сваку Робук куповину, продају и исплату на овом налогу.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Трансакције</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Робук активност за овај налог</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Отвори на Роблок-у</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Врста трансакције</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Период</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Укупне вредности прате период, листа прати тип.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Куповине</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Продаја</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Робук куповине</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Групне исплате</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Премијске исплате</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Робук трансфери</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Трговине</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Девелопер Екцханге</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Придружена продаја</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Провизије</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Потрошња на огласе</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Рефундс</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>данас</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Протеклих 7 дана</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Протеклих 30 дана</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Прошле године</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Инцоминг Робук</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Одлазни Робук</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Робук на чекању</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Робук из продаје који Роблок још увек обрађује.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Нема активности у овом опсегу.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Активност</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Нема трансакција за овај тип на овом рачуну.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Приказује се {0} трансакција</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Све {0} трансакције</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Приказ најновијих {0} трансакција. Изаберите тип да бисте сузили листу.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>На чекању</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Покажи више</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Овај налог нема сачувану пријаву. Додајте га поново у Аццоунт Манагер.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Роблок није прихватио ову сачувану пријаву. Пријавите се поново у Аццоунт Манагер.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Роблок тренутно ограничава захтеве. Покушајте поново за минут.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Трансакције се не могу учитати. Покушајте поново за тренутак.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Премиум стипендије</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Продаја робе</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Робук куповине</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Премиум стипендије</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Премијске исплате</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Групне премијске исплате</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Групне исплате</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Зарада од трговине</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Придружена продаја</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Приходи од огласа</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Куповине</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Трошкови трговине</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Потрошња на огласе</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Девелопер Екцханге</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Приход од групних огласа</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Исплате ангажовања</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Исплате групног ангажовања</value>
   </data>
 </root>

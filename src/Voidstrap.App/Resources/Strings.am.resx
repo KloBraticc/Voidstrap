@@ -355,7 +355,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>አስቀምጥ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>አለመግባባት ሀብታም መገኘት</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>እገዛ</value>
@@ -563,7 +563,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
 ካልሆነ፣ እባክዎ ይህን ልዩ ሁኔታ በ[GitHub እትም]({1}) ከተፈጠረው የምዝግብ ማስታወሻ ቅጂ ጋር ያሳውቁ።</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>የVoidstrap ልዩነት</value>
+    <value>የVoidstrap ልዩ ሁኔታ</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>ብጁ</value>
@@ -590,7 +590,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ቅርስ (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>ሮቦሎክስ (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>ቪስታ (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ነባሪ (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>ዊንዶውስ 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>ዊንዶውስ 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>ዊንዶውስ 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -647,10 +647,10 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ቮክሰል (ደረጃ 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>ቀጥታ 3D 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>ቀጥታ 3D 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>የግል አገልጋይ</value>
@@ -701,7 +701,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ሰማያዊ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ባዶ ወጥመድ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ወደ አዲስ ስሪት ተሻሽሏል።</value>
@@ -726,7 +726,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ልዩ ምስጋና</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>አንድ Corestrap ሹካ.</value>
+    <value>የCorestrap ፎርክ።</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord አገልጋይ</value>
@@ -772,7 +772,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ሌሎች የተለያዩ ሊበጁ የሚችሉ አማራጮችን ያዋቅሩ።</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>ባለብዙ መጠን .ico ፋይል ከ16 ፒክስል እስከ 128 ፒክስል መጠን ያለው መሆን አለበት። እሱን ለመጠቀም አዶውን እንደ 'ብጁ' ያቀናብሩት።</value>
+    <value>ባለብዙ መጠን.ico ፋይል ከ16 ፒክስል እስከ 128 ፒክስል መጠን ያለው መሆን አለበት። እሱን ለመጠቀም አዶውን እንደ 'ብጁ' ያቀናብሩት።</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>ብጁ አዶ</value>
@@ -1350,10 +1350,10 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>ጂኤልን ክፈት</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ቩልካን</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ጫን</value>
@@ -1403,7 +1403,7 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <value>ስቱዲዮ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox ስቱዲዮ</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>የተጫዋች ምዝግብ ማስታወሻዎች</value>
@@ -1464,7 +1464,7 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <value>የቅርብ ጊዜ ዝመናዎች እና ማስታወቂያዎች</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ጨዋ</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>የ Linux runtimes Voidstrap Roblox ማስጀመሪያዎችን ያዋቅሩ። Sober ተጫዋቹን ያስኬዳል፣ Vinegar ስቱዲዮን ይሰራል። Voidstrap የሚቀይረው እርስዎ በግልጽ የሻሯቸውን አማራጮች ብቻ ነው።</value>
@@ -4351,7 +4351,7 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
     <value>ዝጋ (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>ጠቃሚ ምክር፡ ያንን ጣቢያ ወዲያውኑ ለመፈለግ በ!yt፣ !w፣ !rbx ወይም !dev ይጀምሩ።</value>
+    <value>ጠቃሚ ምክር፡ ያንን ጣቢያ ወዲያውኑ ለመፈለግ በ!yt፣!w፣!rbx ወይም!dev ይጀምሩ።</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>አሳሹን በመጀመር ላይ</value>
@@ -5026,7 +5026,7 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
     <value>ለመጀመር የ NVIDIA ቅንብር ያክሉ።</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>ወደ ውጪ ላክ .NIP</value>
+    <value>ወደ ውጪ ላክ.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>ባንዲራዎችን ይቅዱ</value>
@@ -6564,10 +6564,10 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>Mocktailን በመጠቀም Robloxን በLinux ያስኬዳል።</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>ሞክቴል</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>ሮዝሜሪ</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary የ Roblox እና Roblox Studio ን በ Linuxላይ የ macOS ስሪቶችን እንዴት እንደሚያሄድ ያዋቅሩ።</value>
@@ -7001,7 +7001,7 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>መለያዎችን መቀየር Soberያስፈልገዋል። Rosemary የራሱን መግቢያ ይይዛል፣ ስለዚህ የተቀመጡ መለያዎችን ለመጠቀም ወደ Soberይቀይሩ።</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>የ .ROBLOSECURITY ኩኪን ለጥፍ</value>
+    <value>የ.ROBLOSECURITY ኩኪን ለጥፍ</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>እስካሁን ምንም የተቀመጡ መለያዎች የሉም። በአንዲት ጠቅታ በመለያዎች መካከል ለመቀያየር አንድ ያክሉ።</value>
@@ -7220,7 +7220,7 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>መጀመሪያ የተሰኪ ፋይል ይምረጡ።</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>.rbxm እና .rbxmx ተሰኪ ፋይሎች ብቻ ሊታተሙ ይችላሉ።</value>
+    <value>.rbxm እና.rbxmx ተሰኪ ፋይሎች ብቻ ሊታተሙ ይችላሉ።</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>የተሰኪው ፋይል ከ50 ሜባ በታች መሆን አለበት።</value>
@@ -7593,10 +7593,10 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>አስመጣ</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>ሞድ ከ.vsmod ወይም .zip ፋይል ይጫኑ። እንዲሁም ፋይሉን ወደዚህ ገጽ መጣል ይችላሉ።</value>
+    <value>ሞድ ከ.vsmod ወይም.zip ፋይል ይጫኑ። እንዲሁም ፋይሉን ወደዚህ ገጽ መጣል ይችላሉ።</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>ይህን ሞድ ለማጋራት እንደ .vsmod ፋይል ወደ ውጭ ላክ</value>
+    <value>ይህን ሞድ ለማጋራት እንደ.vsmod ፋይል ወደ ውጭ ላክ</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>አዶ ቀይር</value>
@@ -7611,7 +7611,7 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>አዶ ፋይሎች (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
+    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.ዚፕ</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
     <value>ያ ፋይል ትክክለኛ የ.ico አዶ አይደለም።</value>
@@ -8455,10 +8455,10 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>ከፍለጋዎ ጋር የሚዛመዱ ሞዶች የሉም</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>ሮቦሎክስ</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox ስቱዲዮ</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ቅንብሮችን አስገባ</value>
@@ -8805,7 +8805,7 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>በሙሉ ማያ ላይ መዳፊትዎ የማያውን ላይኛው ክፍል ሲደርስ የRoblox ርዕስ አሞሌ ወደ ታች እንዳይወርድ ያደርጋል።</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>Roblox ቪአር</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>በጆሮ ማዳመጫዎ ውስጥ Robloxን በSteamVR በኩል ያጫውቱ</value>
@@ -10795,5 +10795,185 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>ሁለት ጓደኞች ብቻ ከፍተኛ የቡድን ስራ እያጋጠማቸው ነው።</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>የመለያ ድርጊቶች</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>ከVoidstrap ያስወግዱ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>ይህ ከVoidstrap የተቀመጠ መግቢያን ይሰርዛል። የ Roblox መለያህ አልተለወጠም።</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>ግብይቶች</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>በዚህ መለያ ላይ እያንዳንዱን የ Robux ግዢ፣ ሽያጭ እና ክፍያ ይመልከቱ።</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>ግብይቶች</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>ለዚህ መለያ የ Robux እንቅስቃሴ</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>በ Roblox ላይ ክፈት</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>የግብይት አይነት</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>የቀን ክልል</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>ጠቅላላ የቀን ክልልን ይከተላሉ, ዝርዝሩ በአይነቱ ይከተላል.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ግዢዎች</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>ሽያጭ</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>የ Robux ግዢዎች</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>የቡድን ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>የፕሪሚየም ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux ማስተላለፎች</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ግብይቶች</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>የገንቢ ልውውጥ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>የተቆራኘ ሽያጭ</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>ኮሚሽኖች</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>የማስታወቂያ ወጪ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ተመላሽ ገንዘብ</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ዛሬ</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>ያለፉት 7 ቀናት</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>ያለፉት 30 ቀናት</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>ያለፈው አመት</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ገቢ Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>ወጪ Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>ሮቦክስ በመጠባበቅ ላይ</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox አሁንም እያስኬደ ያለው ሮቦክስ ከሽያጭ።</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>በዚህ ክልል ውስጥ ምንም እንቅስቃሴ የለም።</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>እንቅስቃሴ</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>በዚህ መለያ ላይ የዚህ አይነት ግብይቶች የሉም።</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} ግብይቶችን በማሳየት ላይ</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>ሁሉም {0} ግብይቶች</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>አዲሶቹን {0} ግብይቶች በማሳየት ላይ። ዝርዝሩን ለማጥበብ አይነት ይምረጡ።</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>በመጠባበቅ ላይ</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>ተጨማሪ አሳይ</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ይህ መለያ ምንም የተቀመጠ መግቢያ የለውም። እንደገና ወደ መለያ አስተዳዳሪ ያክሉት።</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ይህን የተቀመጠ መግቢያ አልተቀበለም። እንደገና በመለያ አስተዳዳሪ ውስጥ ይግቡ።</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox አሁን ጥያቄዎችን እየገደበ ነው። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ግብይቶች ሊጫኑ አልቻሉም። ከአፍታ በኋላ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>የፕሪሚየም ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>የሸቀጦች ሽያጭ</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>የ Robux ግዢዎች</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>የፕሪሚየም ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>የፕሪሚየም ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>የቡድን ፕሪሚየም ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>የቡድን ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>የንግድ ገቢዎች</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>የተቆራኘ ሽያጭ</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>የማስታወቂያ ገቢ</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ግዢዎች</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>የንግድ ወጪዎች</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>የማስታወቂያ ወጪ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>የገንቢ ልውውጥ</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>የቡድን ማስታወቂያ ገቢ</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>የተሳትፎ ክፍያዎች</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>የቡድን ተሳትፎ ክፍያዎች</value>
   </data>
 </root>

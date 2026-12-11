@@ -563,7 +563,7 @@ Windows sizdən növbəti sertifikatın silinməsini təsdiqləməyinizi xahiş 
 Yoxdursa, lütfən, bu istisnanı yaradılmış jurnal faylının surəti ilə birlikdə [GitHub məsələsi]({1}) vasitəsilə bildirin.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Voidstrap İstisna</value>
+    <value>Voidstrap İstisnası</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Xüsusi</value>
@@ -701,7 +701,7 @@ Yoxdursa, lütfən, bu istisnanı yaradılmış jurnal faylının surəti ilə b
     <value>Mavi</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Boşluq</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap yeni versiyaya yüksəldilib</value>
@@ -726,7 +726,7 @@ Hazırda quraşdırılmış versiyanızı təkmilləşdirmək istərdinizmi?</va
     <value>Xüsusi Təşəkkürlər</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap çəngəl.</value>
+    <value>Corestrap forkudur.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serveri</value>
@@ -772,7 +772,7 @@ Hazırda quraşdırılmış versiyanızı təkmilləşdirmək istərdinizmi?</va
     <value>Digər müxtəlif fərdiləşdirilə bilən seçimləri konfiqurasiya edin.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Ölçüləri 16px - 128px olan çoxölçülü .ico faylı olmalıdır. Icon istifadə etmək üçün onu "Xüsusi" olaraq təyin edin.</value>
+    <value>Ölçüləri 16px - 128px olan çoxölçülü.ico faylı olmalıdır. Icon istifadə etmək üçün onu "Xüsusi" olaraq təyin edin.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Fərdi İkon</value>
@@ -1464,7 +1464,7 @@ Test rejimini aktiv etmək istərdinizmi?</value>
     <value>Ən son yeniləmələr və elanlar</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Ayıq</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux iş vaxtlarını konfiqurasiya edin Voidstrap Roblox-ni işə salır. Sober oyunçunu, Vinegar isə Studio-nu idarə edir. Voidstrap yalnız açıq şəkildə ləğv etdiyiniz variantları dəyişir.</value>
@@ -2215,7 +2215,7 @@ Nə etmək istərdiniz?</value>
     <value>macOSüçünRoblox</value>
   </data>
   <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap , siz "Başlat" düyməsini ilk dəfə kliklədiyiniz zaman rəsmi Roblox tətbiqini Tətbiqlərə endirir və bundan sonra onu güncəl saxlayır. Ayrı bir quraşdırma tələb olunmur.</value>
+    <value>Voidstrap, siz "Başlat" düyməsini ilk dəfə kliklədiyiniz zaman rəsmi Roblox tətbiqini Tətbiqlərə endirir və bundan sonra onu güncəl saxlayır. Ayrı bir quraşdırma tələb olunmur.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Seçilmiş media faylı tapılmadı.</value>
@@ -3034,7 +3034,7 @@ Nə etmək istərdiniz?</value>
     <value>GIF keçidi</value>
   </data>
   <data name="Ui.Mods.AnimatedGifUrlToUseAs" xml:space="preserve">
-    <value>Çarpaz işarə kimi istifadə etmək üçün animasiyalı GIF URL .</value>
+    <value>Çarpaz işarə kimi istifadə etmək üçün animasiyalı GIF URL.</value>
   </data>
   <data name="Ui.Mods.FillAndOutline" xml:space="preserve">
     <value>Doldurun və kontur edin.</value>
@@ -4024,7 +4024,7 @@ Nə etmək istərdiniz?</value>
     <value>Nişan ölçüləri</value>
   </data>
   <data name="Ui.ModGen.RobloxDrawsMostNewMenuAnd" xml:space="preserve">
-    <value>Roblox , şəkillərin əvəzinə Builder Icons şrifti ilə əksər yeni menyu və üst panel nişanlarını çəkir. Şəkil doldurma ilə onun orta rəngi istifadə olunur.</value>
+    <value>Roblox, şəkillərin əvəzinə Builder Icons şrifti ilə əksər yeni menyu və üst panel nişanlarını çəkir. Şəkil doldurma ilə onun orta rəngi istifadə olunur.</value>
   </data>
   <data name="Ui.ModGen.RecolourTheIconFont" xml:space="preserve">
     <value>Simge şriftini yenidən rəngləyin</value>
@@ -4351,7 +4351,7 @@ Nə etmək istərdiniz?</value>
     <value>Bağlayın (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>İpucu: həmin saytda dərhal axtarış etmək üçün !yt, !w, !rbx və ya !dev ilə başlayın</value>
+    <value>İpucu: həmin saytda dərhal axtarış etmək üçün!yt,!w,!rbx və ya!dev ilə başlayın</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Brauzer işə salınır</value>
@@ -5026,7 +5026,7 @@ Nə etmək istərdiniz?</value>
     <value>Başlamaq üçün NVIDIA parametri əlavə edin.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>İxrac .NIP</value>
+    <value>İxrac.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Bayraqları kopyalayın</value>
@@ -6564,10 +6564,10 @@ Xətası: {0}</value>
     <value>Roblox-u Linux-da Mocktail ilə işə salır.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Mokteyl</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>rozmarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary -nin Linux-də Roblox və Roblox Studio -in macOS versiyalarını necə işlətdiyini konfiqurasiya edin.</value>
@@ -7220,7 +7220,7 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
     <value>Əvvəlcə plagin faylını seçin.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Yalnız .rbxm və .rbxmx plagin faylları dərc edilə bilər.</value>
+    <value>Yalnız.rbxm və.rbxmx plagin faylları dərc edilə bilər.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Plugin faylı 50 MB-dan az olmalıdır.</value>
@@ -7593,10 +7593,10 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
     <value>İdxal</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>.vsmod və ya .zip faylından mod quraşdırın. Siz həmçinin faylı bu səhifəyə ata bilərsiniz.</value>
+    <value>.vsmod və ya.zip faylından mod quraşdırın. Siz həmçinin faylı bu səhifəyə ata bilərsiniz.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Bu modu paylaşmaq üçün .vsmod faylı kimi ixrac edin</value>
+    <value>Bu modu paylaşmaq üçün.vsmod faylı kimi ixrac edin</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Simgeni dəyişdirin</value>
@@ -7614,7 +7614,7 @@ Həmin faylı sizə kömək edənə göndərin. Kompüterinizin istifadəçi ad�
     <value>Voidstrap modları (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Bu fayl etibarlı .ico simvolu deyil.</value>
+    <value>Bu fayl etibarlı.ico simvolu deyil.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} idxal edilə bilmədi:
@@ -9778,7 +9778,7 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FFlagları</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Balanslı, Tövsiyə olunur</value>
@@ -10797,5 +10797,185 @@ RiShade aktiv edilsin?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Cəmi iki dost pik komanda işini yaşayır.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Hesab hərəkətləri</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap-dan çıxarın</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Bu, Voidstrap-dən saxlanmış girişi silir. Roblox hesabınız dəyişdirilməyib.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Əməliyyatlar</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Bu hesabda hər Robux alışı, satışı və ödənişinə baxın.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Əməliyyatlar</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Bu hesab üçün Robux fəaliyyəti</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox-da açın</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Əməliyyat növü</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Tarix aralığı</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Cəmi tarix aralığına, siyahı isə növə uyğun gəlir.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Satınalmalar</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Satış</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux alışları</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Qrup ödənişləri</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium ödənişlər</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux köçürmələri</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Ticarət</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Ortaq satış</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komissiyalar</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Reklam xərcləri</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Geri qaytarmalar</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Bu gün</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Son 7 gün</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Son 30 gün</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Keçən il</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Gələn Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Gedən Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Gözləyən Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox-un hələ də emal etdiyi satışlardan Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Bu diapazonda fəaliyyət yoxdur.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Fəaliyyət</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Bu hesabda bu növ üçün əməliyyat yoxdur.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} tranzaksiya göstərilir</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Bütün {0} tranzaksiya</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Ən yeni {0} tranzaksiya göstərilir. Siyahını daraltmaq üçün növ seçin.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Gözlənir</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Daha çox göstər</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Bu hesabda yadda saxlanmış giriş yoxdur. Hesab menecerində yenidən əlavə edin.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox bu saxlanan girişi qəbul etmədi. Hesab menecerində yenidən daxil olun.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox hazırda sorğuları məhdudlaşdırır. Bir dəqiqədən sonra yenidən cəhd edin.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Əməliyyatları yükləmək mümkün olmadı. Bir an sonra yenidən cəhd edin.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium təqaüdlər</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Malların satışı</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux alışları</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium təqaüdlər</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium ödənişlər</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Qrup mükafat ödənişləri</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Qrup ödənişləri</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Ticarət qazancı</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Ortaq satış</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Reklam gəliri</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Satınalmalar</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Ticarət xərcləri</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Reklam xərcləri</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Qrup reklam gəliri</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Nişan ödənişləri</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Qrup nişan ödənişləri</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

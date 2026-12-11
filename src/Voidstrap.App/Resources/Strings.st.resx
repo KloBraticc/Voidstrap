@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap ha e khone ho tlosa tsela e setseng ea AssetWarp ho file ea mabotho a Windows . Roblox e ke ke ea khona ho kenya litlolo kapa thepa e 'ngoe ho fihlela e tlosoa. MathaVoidstrap joalo ka motsamaisi ho e hlakola.</value>
+    <value>Voidstrap ha e khone ho tlosa tsela e setseng ea AssetWarp ho file ea mabotho a Windows. Roblox e ke ke ea khona ho kenya litlolo kapa thepa e 'ngoe ho fihlela e tlosoa. Matha Voidstrap joalo ka motsamaisi ho e hlakola.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox e kentse Fleasion le AssetWarp, kahoo ha e sa sebetsa. Voidstrap joale e tlosa ntho e 'ngoe le e' ngoe ea AssetWarp e setseng tsamaisong ea hau, ho kenyelletsa le litlhophiso tsa eona, cache le setifikeiti sa tšireletso.
 
-Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobetsa E ho qeta ho hloekisa horeRoblox e lule e sebetsa ka mokhoa o tloaelehileng.</value>
+Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobetsa E ho qeta ho hloekisa hore Roblox e lule e sebetsa ka mokhoa o tloaelehileng.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox e ntse e sebetsa, 'me ho hlahisa mohlala o mong ho tla e koala. Na ehlile u batla ho tsoela pele ho qala?</value>
@@ -135,7 +135,7 @@ Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobet
     <value>Voidstrap ha e na sebaka sa disk se lekaneng ho khoasolla le ho kenya Roblox. Ka kopo, bula sebaka se seng sa disk ebe u leka hape.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>E sebelisa liphetoho tsa Voidstrap ...</value>
+    <value>E sebelisa liphetoho tsa Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>E lokisa {product}...</value>
@@ -184,13 +184,13 @@ Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobet
     <value>Li-bootstrappers tse tloaelehileng li ka ba le boholo ba likarolo tsa {0} feela, li fumane {1}.</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
-    <value>Mofuta oa{0} ha o so beoe</value>
+    <value>Mofuta oa {0} ha o so beoe</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
-    <value>Mofuta oa{0} ha se nomoro</value>
+    <value>Mofuta oa {0} ha se nomoro</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
-    <value>Mofuta oa{0} {1} ha o sa tšehetsoa</value>
+    <value>Mofuta oa {0} {1} ha o sa tšehetsoa</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ha e khone ho ba le ngoana ea {1}</value>
@@ -331,10 +331,10 @@ Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobet
     <value>Voidstrap e atlehile ho e ntša</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox e ntse e sebetsa, empa e tlameha ho koaloa pele e ntša Voidstrap. O ka thabela ho koalaRoblox hona joale?</value>
+    <value>Roblox e ntse e sebetsa, empa e tlameha ho koaloa pele e ntša Voidstrap. O ka thabela ho koala Roblox hona joale?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox e hloka tšebeliso ea likarolo tsa Windows Media Foundation. U bonahala u li hloloheloa, mohlomong hobane u sebelisa khatiso ea N ea Windows . Ka kopo, li kenye pele, ebe u qalaRoblox .</value>
+    <value>Roblox e hloka tšebeliso ea likarolo tsa Windows Media Foundation. U bonahala u li hloloheloa, mohlomong hobane u sebelisa khatiso ea N ea Windows. Ka kopo, li kenye pele, ebe u qala Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Kenya e le 'ngoe</value>
@@ -467,7 +467,7 @@ Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobet
     <value>{0} ea libapali tsa {1}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
-    <value>Libapali tsa{0}</value>
+    <value>Libapali tsa {0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Papali e ntle ka ho fetisisa</value>
@@ -563,7 +563,7 @@ Windows e tla u kopa hore u netefatse ho hlakola setifikeiti ka mor'a moo. Tobet
 Haeba ho se joalo, ka kopo tlaleha mokhelo ona ka [ khatiso eaGitHub ]({1}) hammoho le kopi ea faele ea log e entsoeng.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Mokhelo oaVoidstrap</value>
+    <value>Phoso ea Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Tloaelo</value>
@@ -726,10 +726,10 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
     <value>Liteboho tse khethehileng</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Fork ea Corestrap.</value>
+    <value>Lekala la Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>Seva eaDiscord</value>
+    <value>Seva ea Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Setšoantšo saGitHub</value>
@@ -772,7 +772,7 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
     <value>Lokisa likhetho tse ling tse fapaneng tseo u ka li khethang.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>E tšwanetse ho ba faele ea .ico e nang le boholo bo bongata le boholo ba 16px ho isa ho 128px. Beha Lets'oao joalo ka 'Custom' ho le sebelisa.</value>
+    <value>E tšwanetse ho ba faele ea.ico e nang le boholo bo bongata le boholo ba 16px ho isa ho 128px. Beha Lets'oao joalo ka 'Custom' ho le sebelisa.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Letšoao le Tloaelehileng</value>
@@ -805,7 +805,7 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
     <value>Voidstrap e tla itlhahloba le ho inchafatsa ha e qala Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>Ntlafatsa Voidstrapka bo eona</value>
+    <value>Ntlafatsa Voidstrap ka bo eona</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>Thibela khahlanong le ho koaloa ha papali ea hau e teng hore u se ke ua qala e 'ngoe ka phoso.</value>
@@ -870,7 +870,7 @@ Lintlha tse ling:
     <value>Na u tseba seo u se etsang?</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>Fast Flags e matla haholo, kaha e reretsoe ho sebelisoa feela ke lienjiniere tsa Roblox . Le ha li ka ba molemo haholo, ho li hlophisa ka letsoho ho ka baka mathata a tebileng ka botsitso le ts'ebetso. SE KE UA sebelisa mohlophisi haeba u sa kholisehe ka seo u se etsang.
+    <value>Fast Flags e matla haholo, kaha e reretsoe ho sebelisoa feela ke lienjiniere tsa Roblox. Le ha li ka ba molemo haholo, ho li hlophisa ka letsoho ho ka baka mathata a tebileng ka botsitso le ts'ebetso. SE KE UA sebelisa mohlophisi haeba u sa kholisehe ka seo u se etsang.
 
 O SE KE oa sebelisa sena ho kenya "lenane la lifolakha" tse kholo tse entsoeng ke batho ba bang ba ts'episang ho ntlafatsa ts'ebetso kapa joalo. Li tlas'a lintlha tse boletsoeng ka holimo, 'me li tla u bakela mathata kaha u ke ke ua hlokomela ka botlalo seo li se fetolang. Haeba u ne u le mothating oa ho etsa joalo, KHUTELA.</value>
   </data>
@@ -915,13 +915,13 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
     <value>Ts'ebetso ea morao-rao</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
-    <value>E lumella mang kapa mang ho kenela papali eo u leng ho eona hajoale ka boemo ba hau ba Discord .</value>
+    <value>E lumella mang kapa mang ho kenela papali eo u leng ho eona hajoale ka boemo ba hau ba Discord.</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>Lumella ho kopanya</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
-    <value>E bonts'a ak'haonte ea Roblox eo u bapalang ka eona profaeleng ea hau ea Discord .</value>
+    <value>E bonts'a ak'haonte ea Roblox eo u bapalang ka eona profaeleng ea hau ea Discord.</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
     <value>Hlahisa akhaonto ea Roblox</value>
@@ -960,7 +960,7 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
     <value>Se ke oa tsoa ho app ea komporo</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Description" xml:space="preserve">
-    <value>E lumella Voidstrap ho bona hore na u bapala papali efe ea Roblox . Likarolo tse ling li ka hloka sena.</value>
+    <value>E lumella Voidstrap ho bona hore na u bapala papali efe ea Roblox. Likarolo tse ling li ka hloka sena.</value>
   </data>
   <data name="Menu.Integrations.EnableActivityTracking.Title" xml:space="preserve">
     <value>Lumella ho lekola tšebetso</value>
@@ -969,7 +969,7 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
     <value>Tšobotsi ena e hloka hore ho lateloa ha ts'ebetso ho lumelloe le hore sesebelisoa sa Discord sa komporo se kenngoe le ho sebetsa. [Ithute haholoanyane]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>Papali ea Roblox eo u e bapalang e tla hlahisoa profaeleng ea hau ea Discord . [Ha e sebetse?]({0})</value>
+    <value>Papali ea Roblox eo u e bapalang e tla hlahisoa profaeleng ea hau ea Discord. [Ha e sebetse?]({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>Hlahisa mosebetsi oa papali</value>
@@ -984,7 +984,7 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
     <value>Kopanyo</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Laola le ho sebelisa li-mods tsa faele ho moreki oa papali ea Roblox .</value>
+    <value>Laola le ho sebelisa li-mods tsa faele ho moreki oa papali ea Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Sheba lintlha tse mabapi le ho laola le ho etsa li-mods.</value>
@@ -1039,10 +1039,10 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
     <value>Liphetoho li tla qala ho sebetsa nakong e tlang ha u qala Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>Litlhophiso tsaVoidstrap li bolokiloe!</value>
+    <value>Litlhophiso tsa Voidstrap li bolokiloe!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Litlhophiso tsaVoidstrap</value>
+    <value>Litlhophiso tsa Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Khetha puo eo u e ratang</value>
@@ -1119,7 +1119,7 @@ Sengoloa se seng se kanna sa se fetoleloe puong e ratoang.</value>
     <value>Sistimi ea kamehla</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>Sesebelisoa saVoidstrap</value>
+    <value>Sesebelisoa sa Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Rea u amohela</value>
@@ -1140,7 +1140,7 @@ Sengoloa se seng se kanna sa se fetoleloe puong e ratoang.</value>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Kea leboha ka ho khoasolla Voidstrap.
 
-Ts'ebetso ena ea ho kenya e tla ba kapele le e bonolo, 'me u tla khona ho lokisa litlhophiso tsa Voidstrapkamora ho kenya.</value>
+Ts'ebetso ena ea ho kenya e tla ba kapele le e bonolo, 'me u tla khona ho lokisa litlhophiso tsa Voidstrap kamora ho kenya.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1162,12 +1162,12 @@ Ts'ebetso ena ea ho kenya e tla ba kapele le e bonolo, 'me u tla khona ho lokisa
     <value>Qala aekhone ea Menu</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap e kentsoe! 
- 
-Roblox e tla kenya ha o e qala kaVoidstrap lekgetlo la pele. Pele ho moo, o kanna oa batla ho fetola litlhophiso tsaVoidstrap . 
- 
-Se ke oa sebelisa sekhechana sa "Roblox Player"Voidstrap e ke ke ea sebetsa le eona. HaebaVoidstrap e sa hlahe ha e qala ho tsoa webosaeteng, bulaRoblox kaVoidstrap hang ho tsoa komporong ho e lokisa. 
- 
+    <value>Voidstrap e kentsoe!
+
+Roblox e tla kenya ha o e qala ka Voidstrap lekgetlo la pele. Pele ho moo, o kanna oa batla ho fetola litlhophiso tsa Voidstrap.
+
+Se ke oa sebelisa sekhechana sa "Roblox Player"Voidstrap e ke ke ea sebetsa le eona. Haeba Voidstrap e sa hlahe ha e qala ho tsoa webosaeteng, bula Roblox ka Voidstrap hang ho tsoa komporong ho e lokisa.
+
 U ka rata ho etsa eng?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
@@ -1186,8 +1186,8 @@ U ka rata ho etsa eng?</value>
     <value>Tlosa Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Ho notlolla Voidstrap ho tla e tlosa ho sistimi ea hau le ho khutlisetsa sebui sa kamehla sa Roblox haeba se ntse se kentsoe. 
- 
+    <value>Ho notlolla Voidstrap ho tla e tlosa ho sistimi ea hau le ho khutlisetsa sebui sa kamehla sa Roblox haeba se ntse se kentsoe.
+
 Ntho efe kapa efe e notletsoeng kapa e sebelisoang e tla hloekisoa ka bo eona hang ha e lokolloa.</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
@@ -1208,7 +1208,7 @@ Ntho efe kapa efe e notletsoeng kapa e sebelisoang e tla hloekisoa ka bo eona ha
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Sheba [Voidstrap Wiki]({0}) pele ho bona hore na bothata bona bo se bo rarollotsoe ka tokiso.
 
-Haeba ho se joalo, ka kopo tlaleha mokhelo ona ho bahlokomeli ba fereko ena. SE KE UA tlaleha sena ho litaba tsaVoidstrap tsa GitHub , kaha ona ke moaho o seng molaong.</value>
+Haeba ho se joalo, ka kopo tlaleha mokhelo ona ho bahlokomeli ba fereko ena. SE KE UA tlaleha sena ho litaba tsa Voidstrap tsa GitHub, kaha ona ke moaho o seng molaong.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1281,8 +1281,8 @@ Na u tiile u batla ho tsoela pele?</value>
     <value>Ka kopo, leka hape hamorao.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Voidstrap e se e kentsoe sebakeng sena pele 'me e ntse e le teng, leha ho le joalo sets'oants'o se ke ke sa hlakola se ka sebetsoang sa khale. 
- 
+    <value>Voidstrap e se e kentsoe sebakeng sena pele 'me e ntse e le teng, leha ho le joalo sets'oants'o se ke ke sa hlakola se ka sebetsoang sa khale.
+
 Ka kopo, hlakola Voidstrap.exe ka bowena sebakeng seo u se kentseng kapa u leke ho qala sistimi ea hau bocha, ebe u leka ho e kenya hape ka mor'a moo.</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
@@ -1298,7 +1298,7 @@ Ka kopo, hlakola Voidstrap.exe ka bowena sebakeng seo u se kentseng kapa u leke 
     <value>Beakanya liparamente tsa ts'ebeliso joalo ka boitšoaro ba DPI le [tiiso ea skrineng e felletseng]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox ha e so kengoe. Ka kopo qalaRoblox u sebelisa Voidstrap bonyane hang pele u leka ho sebelisa khetho ena.</value>
+    <value>Roblox ha e so kengoe. Ka kopo qala Roblox u sebelisa Voidstrap bonyane hang pele u leka ho sebelisa khetho ena.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>A na u na le bonnete ba hore u batla ho hlakola kopo?</value>
@@ -1316,10 +1316,10 @@ Ka kopo, hlakola Voidstrap.exe ka bowena sebakeng seo u se kentseng kapa u leke 
     <value>Ntša litšoantšo tsa Roblox ho foldara</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>E u lumella ho sebelisa mefuta ea Voidstrapea litšoantšo tsa Roblox bakeng sa likhutšoane tsa hau. [Bona kamoo.]({0})</value>
+    <value>E u lumella ho sebelisa mefuta ea Voidstrap ea litšoantšo tsa Roblox bakeng sa likhutšoane tsa hau. [Bona kamoo.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap ha e khone ho ngolla Registry ea Windows . Antivirus e kanna ea kena-kenana le ho baka mathata. Ka kopo, hlahloba ho netefatsa hore ha ho letho le ka thibelang ts'ebetso eaVoidstrap .</value>
+    <value>Voidstrap ha e khone ho ngolla Registry ea Windows. Antivirus e kanna ea kena-kenana le ho baka mathata. Ka kopo, hlahloba ho netefatsa hore ha ho letho le ka thibelang ts'ebetso ea Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Seta tsohle ho li-default</value>
@@ -1332,10 +1332,10 @@ Ka kopo, hlakola Voidstrap.exe ka bowena sebakeng seo u se kentseng kapa u leke 
     <comment>See the prompt for more context</comment>
   </data>
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
-    <value>Mokhoa oa teko o etsa hore ho be bonolo ho lekola khafetsa hore na litlhophiso tsa hau li ama Robloxjoang. 
- 
-Ha e ntse e sebelisoa, e tla itlhahisa Robloxka bo eona ka mor'a ho koala Litlhophiso, ebe e bula Litlhophiso ka mor'a ho koala Roblox, ka potoloho ho fihlela u e tima. 
- 
+    <value>Mokhoa oa teko o etsa hore ho be bonolo ho lekola khafetsa hore na litlhophiso tsa hau li ama Roblox joang.
+
+Ha e ntse e sebelisoa, e tla itlhahisa Roblox ka bo eona ka mor'a ho koala Litlhophiso, ebe e bula Litlhophiso ka mor'a ho koala Roblox, ka potoloho ho fihlela u e tima.
+
 O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
@@ -1359,7 +1359,7 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
     <value>Laela</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>E hlakola ntlafatso ea Roblox .</value>
+    <value>E hlakola ntlafatso ea Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Channel</value>
@@ -1403,7 +1403,7 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
     <value>Setudio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio ea Roblox</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Lirafshoa tsa libapali</value>
@@ -1428,7 +1428,7 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>E hlolehile ho qala ka lebaka la moreki ea sieo.
-Ka kopo lumella lintlafatso tsa Roblox .</value>
+Ka kopo lumella lintlafatso tsa Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Lirafshoa tsa libapali</value>
@@ -1464,7 +1464,7 @@ Ka kopo lumella lintlafatso tsa Roblox .</value>
     <value>Lintlafatso tsa morao-rao le litsebiso</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Ho hlaphohetsoe kelellong</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Lokisa linako tsa Linux Voidstrap e qala Roblox ka. Sober e tsamaisa sebapali, Vinegar e tsamaisa Studio. Voidstrap e fetola feela likhetho tseo u li hlakolang ka ho hlaka.</value>
@@ -1515,7 +1515,7 @@ Ka kopo lumella lintlafatso tsa Roblox .</value>
     <value>Skrine sa lapeng sa mobile</value>
   </data>
   <data name="Menu.Sober.MobileHome.Description" xml:space="preserve">
-    <value>E sebelisa skrine sa lapeng sa mofuta oa Roblox .</value>
+    <value>E sebelisa skrine sa lapeng sa mofuta oa Roblox.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Title" xml:space="preserve">
     <value>Mokhoa oa ho ntlafatsa litšoantšo</value>
@@ -1551,7 +1551,7 @@ Ka kopo lumella lintlafatso tsa Roblox .</value>
     <value>Boiphihlelo ba console</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>E sebelisa mokhoa oa console oa Roblox .</value>
+    <value>E sebelisa mokhoa oa console oa Roblox.</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>Sephiri sa polokelo ea litšebeletso</value>
@@ -1620,7 +1620,7 @@ Ka kopo lumella lintlafatso tsa Roblox .</value>
     <value>Ka morao ea fensetere</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Khetha thepa e bontšitsoeng ka morao ho lifensetere tsa Voidstrap .</value>
+    <value>Khetha thepa e bontšitsoeng ka morao ho lifensetere tsa Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Atometsa leqephe</value>
@@ -1634,19 +1634,19 @@ Ka kopo lumella lintlafatso tsa Roblox .</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>EMA: BALA PELE U TSOELA PELE
 
-Ho kena ka har'a Roblox VNG khetlo la pele ho fetisetsa akhaonto ea hau ho VNG . Roblox e re ha u sa tla khona ho sebelisa ak'haonte eo ho app ea Roblox ea lefats'e.
+Ho kena ka har'a Roblox VNG khetlo la pele ho fetisetsa akhaonto ea hau ho VNG. Roblox e re ha u sa tla khona ho sebelisa ak'haonte eo ho app ea Roblox ea lefats'e.
 
 Tšoara ho falla ha ak'haonte ena e le ka ho sa feleng. Voidstrap ha e khone ho e khutlisa. Ho notlolla VNG kapa ho tima khetho ena ha ho tsosolose phihlello ea akhaonto ea lefats'e. Ak'haonte ea VNG le lithibelo tsa libaka li tla sebetsa.
 
 Ho khoasolla lifaele feela ha ho fallise ak'haonte ea hau. Ho kena kapa ho qala ka ak'haonte e teng ho ka pepesetsa ak'haonte eo ho falla.
 
-Tsoela pele ha feela u amohela ho lahleheloa ke phihlello ea app ea lefats'e bakeng sa akhaonto efe kapa efe eo u e sebelisang le VNG . Konopo ea E e bula ka mor'a metsotsoana e leshome.</value>
+Tsoela pele ha feela u amohela ho lahleheloa ke phihlello ea app ea lefats'e bakeng sa akhaonto efe kapa efe eo u e sebelisang le VNG. Konopo ea E e bula ka mor'a metsotsoana e leshome.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>U na le bonnete?</value>
   </data>
   <data name="Vng.Agreement" xml:space="preserve">
-    <value>Tlhokomeliso ea ho qetela: ho saena ho Roblox VNG ho ka fallisetsa ak'haonte ea hau ka ho sa feleng le ho tlosa phihlello ea sesebelisoa sa lefats'e sa Roblox . Voidstrap ha e khone ho fetola sena.
+    <value>Tlhokomeliso ea ho qetela: ho saena ho Roblox VNG ho ka fallisetsa ak'haonte ea hau ka ho sa feleng le ho tlosa phihlello ea sesebelisoa sa lefats'e sa Roblox. Voidstrap ha e khone ho fetola sena.
 
 Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsena 'me u tsoele pele.</value>
   </data>
@@ -1678,7 +1678,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>MTU e Tloaelehileng (li-byte)</value>
   </data>
   <data name="Mtu.Current" xml:space="preserve">
-    <value>Hona joale: li-byte tsa {0} . Bonyane: li-byte tsa {1} .</value>
+    <value>Hona joale: li-byte tsa {0}. Bonyane: li-byte tsa {1}.</value>
   </data>
   <data name="Mtu.NoAdapters" xml:space="preserve">
     <value>Ha ho li-adapter tsa marang-rang tse tšehetsoeng tse fumanoeng. Qala bocha ho leka hape.</value>
@@ -1693,7 +1693,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Khutlisa</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Ho bala li-adapter tsa marang-rang tsa Windows ...</value>
+    <value>Ho bala li-adapter tsa marang-rang tsa Windows...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>E emetse tumello ea motsamaisi le ho sebelisa MTU...</value>
@@ -1786,7 +1786,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Litlhahlobo tse koaheletsoeng li tlameha ho sebetsa ho fensetere ea dispatcher.</value>
   </data>
   <data name="OverlayDiagnostics.FakeBorderless" xml:space="preserve">
-    <value>Fake Borderless Fullscreen</value>
+    <value>Skrine e feletseng e se nang moeli ea bohata</value>
   </data>
   <data name="OverlayDiagnostics.FakeExclusive" xml:space="preserve">
     <value>Skrine e tletseng e ikgethang ka maiketsetso</value>
@@ -1834,7 +1834,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Crosshair e hlophisitsoe, empa ha ho fensetere ea crosshair kapa crosshair e sebetsang e ileng ea fumanoa ts'ebetsong ena.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Lipalo-palo li hlophisitsoe, empa ha ho fensetere ea lipalo e fumanoeng ts'ebetsong ena. Sena ha se thehe ho hloleha ha pōpo kapa ho thibela ts'ebetso e 'ngoe ea Voidstrap .</value>
+    <value>Lipalo-palo li hlophisitsoe, empa ha ho fensetere ea lipalo e fumanoeng ts'ebetsong ena. Sena ha se thehe ho hloleha ha pōpo kapa ho thibela ts'ebetso e 'ngoe ea Voidstrap.</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>Moreki ea se nang moeli o koahela leihlo la hae</value>
@@ -1879,7 +1879,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Mohlala oa {0:HH:mm:ss.fff zzz}, o khatholla motsotsoana o mong le o mong le liphetohong tsa lifensetere</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Litemana tsena li hlalosa ts'ebetso ena ea Voidstrap . Windows ea ts'ebetso e 'ngoe e kanna ea se be teng lethathamong.</value>
+    <value>Litemana tsena li hlalosa ts'ebetso ena ea Voidstrap. Windows ea ts'ebetso e 'ngoe e kanna ea se be teng lethathamong.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Lipalo li aparetse</value>
@@ -1931,7 +1931,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>E laisitsoe</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>Ha e fumanehe</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>E emetse</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} mabitso a ikhethileng a kentsoeng ho tsoa ho {1} ea mehloli ea {2} . Sheba Mehloli ea Lintlha bakeng sa lintlha.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} mabitso a ikhethileng a kentsoeng ho tsoa ho {1} ea mehloli ea {2}. Sheba Mehloli ea Lintlha bakeng sa lintlha.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>Ho hloleha ho kenya mohloling. Sheba logi bakeng sa lintlha.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>Folakha JSON e tlameha ho ba le ntho.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>Mohloli ha oa khutlisa mabitso a lifolakha a tsebahalang.</value></data>
@@ -1943,7 +1943,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="FlagSearch.NotFound" xml:space="preserve"><value>Ha ea fumanoa</value></data>
   <data name="FlagSearch.FoundNote" xml:space="preserve"><value>E fumaneha mehloling e kentsoeng. Tšehetso ea sebaka sa heno ha e ea netefatsoa.</value></data>
   <data name="FlagSearch.NotFoundNote" xml:space="preserve"><value>Ha e eo mehloling e laetsoeng, sena ha se pake hore folakha ha e sebetse.</value></data>
-  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>E hlahlobiloe lifolakha tsa {0:N0} , likenyeletso tsa {1:N0} li tsamaellana le mohloli le mofuta oa boleng bo lebelletsoeng.</value></data>
+  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>E hlahlobiloe lifolakha tsa {0:N0}, likenyeletso tsa {1:N0} li tsamaellana le mohloli le mofuta oa boleng bo lebelletsoeng.</value></data>
   <data name="FlagSearch.NameError" xml:space="preserve"><value>Sebelisa lebitso le tsebahalang la Fast Flag ntle le libaka.</value></data>
   <data name="FlagSearch.TooMany" xml:space="preserve"><value>Kenyelletso e na le lifolakha tse ngata haholo.</value></data>
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>Boleng ba lifolakha e tlameha ho ba likhoele, linomoro kapa booleans.</value></data>
@@ -2112,7 +2112,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Roblox e fokotsa ho hlahlojoa ha li-server. E bonts'a palo ea {0} e fetileng, e nchafatsoa hape ho {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Seva sena ha se karolo ea lenane la seva sa sechaba se arolelanang likarolo tsa Roblox , ho hlahloba hape ho {0}.</value>
+    <value>Seva sena ha se karolo ea lenane la seva sa sechaba se arolelanang likarolo tsa Roblox, ho hlahloba hape ho {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>E qetetse ho bonoa {0} e fetileng. Seva sena ha se karolo ea lenane la li-server tsa Roblox tse arolelanoang hona joale.</value>
@@ -2121,7 +2121,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
     <value>Seva ena ea poraefete ha e lethathamong la li-server tse ka bonoang ke akhaonto ea hau, kahoo palo ea libapali tsa eona e ke ke ea baloa.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox e arolelana feela lipalo tsa sebapali sa poraefete ka ak'haonte e saenneng. Kena hoRoblox ho Voidstrap ho e bona.</value>
+    <value>Roblox e arolelana feela lipalo tsa sebapali sa poraefete ka ak'haonte e saenneng. Kena ho Roblox ho Voidstrap ho e bona.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox ha e thathamise li-server tse bolokiloeng, tse sebelisetsoang lithelefono le meketjana, kahoo palo ea libapali tsa bona e ke ke ea baloa.</value>
@@ -2189,8 +2189,8 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>E khoasolla SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Ha e khone ho bula ho seta ha SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel e khutlisitse khoutu ea {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ha e khone ho phethela ketso ea SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Ho kenya SwiftTunnel ha hoa phethahala. Tlosa SwiftTunnel ho Litlhophiso tsa Windows , Lisebelisoa ho fapana le hoo</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ha e khone ho phethela ketso ea SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Ho kenya SwiftTunnel ha hoa phethahala. Tlosa SwiftTunnel ho Litlhophiso tsa Windows, Lisebelisoa ho fapana le hoo</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel ha e khone ho khutlisetsa litlhophiso tsa marang-rang a eona. Lifaele tsa eona li ile tsa bolokoa e le hore li ka hloekisoa hape</value></data>
   <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Tlosa SwiftTunnel ka botlalo? Mokhanni oa eona oa marang-rang le litlhophiso tsa tsamaiso li tsosolosoa pele, ebe SwiftTunnel e tlosoa. Hang ha e qala e ke ke ea hlakoloa.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>Ho tlosoa haSwiftTunnel ha hoa khona ho qeta. KoalaSwiftTunnel 'me u leke hape ka phihlello ea motsamaisi</value></data>
@@ -2207,7 +2207,7 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap e se e lokile.
 
-Roblox e tla khoasolloa ha u e qala kaVoidstrap lekhetlo la pele. U ka fetola litlhophiso tsa hau pele u qala.
+Roblox e tla khoasolloa ha u e qala ka Voidstrap lekhetlo la pele. U ka fetola litlhophiso tsa hau pele u qala.
 
 U ka rata ho etsa eng?</value>
   </data>
@@ -2302,10 +2302,10 @@ U ka rata ho etsa eng?</value>
     <value>Bula Sephutheli sa Li-Logs</value>
   </data>
   <data name="Ui.Main.VoidstrapLogs" xml:space="preserve">
-    <value>Setšoantšo saVoidstrap</value>
+    <value>Setšoantšo sa Voidstrap</value>
   </data>
   <data name="Ui.Main.RobloxLogs" xml:space="preserve">
-    <value>Setšoantšo saRoblox</value>
+    <value>Setšoantšo sa Roblox</value>
   </data>
   <data name="Ui.Main.OpenAppFolder" xml:space="preserve">
     <value>Bula Sephutheli sa Sesebelisoa</value>
@@ -2443,7 +2443,7 @@ U ka rata ho etsa eng?</value>
     <value>Setšoantšo sa bokamorao</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Kenya setšoantšo, video kapa GIF joalo ka bokamorao ba Voidstrap .</value>
+    <value>Kenya setšoantšo, video kapa GIF joalo ka bokamorao ba Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Beha ho tloha setšoantšong ho bonesoa ha thepa. U ka e fetola ka mor'a moo.</value>
@@ -2455,7 +2455,7 @@ U ka rata ho etsa eng?</value>
     <value>Hlahisa bokamorao hohle</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>E sebelisa bokamorao bo ka morao ho fensetere e 'ngoe le e' ngoe ea Voidstrap , eseng ea mantlha feela.</value>
+    <value>E sebelisa bokamorao bo ka morao ho fensetere e 'ngoe le e' ngoe ea Voidstrap, eseng ea mantlha feela.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Lehloa</value>
@@ -2503,13 +2503,13 @@ U ka rata ho etsa eng?</value>
     <value>Fonte ea Kopo</value>
   </data>
   <data name="Ui.Appearance.AppFontDescription" xml:space="preserve">
-    <value>Fetola fonte e sebelisoang ho pholletsa le Voidstrapkaofela.</value>
+    <value>Fetola fonte e sebelisoang ho pholletsa le Voidstrap kaofela.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
     <value>Khetha Fonte...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
-    <value>Puo ea boemo baDiscord</value>
+    <value>Puo ea boemo ba Discord</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguageDescription" xml:space="preserve">
     <value>E fetolela boemo ba hau ba Discord puong e 'ngoe. Mabitso a lipapali, baqapi le libaka li lula li le joalo.</value>
@@ -2644,10 +2644,10 @@ U ka rata ho etsa eng?</value>
     <value>Mofuputsi wa di mod</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Bona le ho laola difaele ho instola ya hao ya Roblox .</value>
+    <value>Bona le ho laola difaele ho instola ya hao ya Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Khetha hore na li-mods tsa hau li sebelisoa ho sebapali sa Roblox , Roblox Studio, kapa ka bobeli.</value>
+    <value>Khetha hore na li-mods tsa hau li sebelisoa ho sebapali sa Roblox, Roblox Studio, kapa ka bobeli.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Kenya li-mods ho</value>
@@ -2659,7 +2659,7 @@ U ka rata ho etsa eng?</value>
     <value>Setaele sa cursor</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Sebelisa sekhechana sa Roblox , se hahiloeng ka setaele, kapa litšoantšo tsa hau.</value>
+    <value>Sebelisa sekhechana sa Roblox, se hahiloeng ka setaele, kapa litšoantšo tsa hau.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Cursor e ikgethileng</value>
@@ -2722,7 +2722,7 @@ U ka rata ho etsa eng?</value>
     <value>Pata setšoantšo se seng le se seng sa CoreGui</value>
   </data>
   <data name="Ui.Mods.BlanksTheRemainingRobloxInterfaceArt" xml:space="preserve">
-    <value>Ha e na letho ka bonono bo setseng ba Roblox . E notletsoe ha topbar ea khale e butse.</value>
+    <value>Ha e na letho ka bonono bo setseng ba Roblox. E notletsoe ha topbar ea khale e butse.</value>
   </data>
   <data name="Ui.Mods.Sounds" xml:space="preserve">
     <value>Melumo</value>
@@ -3061,7 +3061,7 @@ U ka rata ho etsa eng?</value>
     <value>Boloka joalo ka faele</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Batla thepa ea Roblox , sheba lifaele pele, 'me u thehe mekhoa e meng.</value>
+    <value>Batla thepa ea Roblox, sheba lifaele pele, 'me u thehe mekhoa e meng.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Koala Mod Explorer</value>
@@ -3103,7 +3103,7 @@ U ka rata ho etsa eng?</value>
     <value>Fumana li-mods</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Khetha hore na Fast Flags ea hau e sebelisoa ho sebapali sa Roblox , Roblox Studio, kapa ka bobeli.</value>
+    <value>Khetha hore na Fast Flags ea hau e sebelisoa ho sebapali sa Roblox, Roblox Studio, kapa ka bobeli.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Etsa kopo ea Fast Flags ho</value>
@@ -3154,7 +3154,7 @@ U ka rata ho etsa eng?</value>
     <value>Fetola boleng ba libopeho. Maemo a phahameng a eketsa boleng.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>E laola joang bo fana ka sebaka lipapaling tsa Roblox . Beha litekanyetso ka bobeli ho 0 ho tima joang.</value>
+    <value>E laola joang bo fana ka sebaka lipapaling tsa Roblox. Beha litekanyetso ka bobeli ho 0 ho tima joang.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Sebaka sa joang</value>
@@ -3181,7 +3181,7 @@ U ka rata ho etsa eng?</value>
     <value>Sebelisa Profaele</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>Likhetho tsena li fapanyetsana feela tse ling tsa Robloxtse hahiloeng ka har'a lifaele tsa sebopeho, joalo ka likaroloana, li-studs, terrain le metsi. Lipapali tse ngata li sebelisa libopeho le litlamorao tsa tsona, kahoo u kanna oa se bone phapang e ngata.</value>
+    <value>Likhetho tsena li fapanyetsana feela tse ling tsa Roblox tse hahiloeng ka har'a lifaele tsa sebopeho, joalo ka likaroloana, li-studs, terrain le metsi. Lipapali tse ngata li sebelisa libopeho le litlamorao tsa tsona, kahoo u kanna oa se bone phapang e ngata.</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>Likaroloana</value>
@@ -3256,7 +3256,7 @@ U ka rata ho etsa eng?</value>
     <value>Boemo ba sebopeho sa mobu</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>1x ke boholo bo tloaelehileng ba Roblox , e tlase e kholoanyane ebile e le lerootho</value>
+    <value>1x ke boholo bo tloaelehileng ba Roblox, e tlase e kholoanyane ebile e le lerootho</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>Ho ipata hape sebakeng</value>
@@ -3268,7 +3268,7 @@ U ka rata ho etsa eng?</value>
     <value>NVIDIA FFlags ke tsa basebelisi ba tsoetseng pele feela</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Litlhophiso tsena li fetola profil ea NVIDIA ea mokhanni Roblox e tsamaeang le eona. Boleng bo fosahetseng bo ka theola FPSea hau, ea eketsa tieho ea ho kenya, ea baka stutters, glitches glitches kapa ho senyeha, 'me e ka ba ea emisa Roblox ho qala. Liphetoho li bolokiloe ho mokhanni oa hau oa NVIDIA , kahoo li lula ka mor'a hore u koale kapa u ntše Voidstrap.</value>
+    <value>Litlhophiso tsena li fetola profil ea NVIDIA ea mokhanni Roblox e tsamaeang le eona. Boleng bo fosahetseng bo ka theola FPSea hau, ea eketsa tieho ea ho kenya, ea baka stutters, glitches glitches kapa ho senyeha, 'me e ka ba ea emisa Roblox ho qala. Liphetoho li bolokiloe ho mokhanni oa hau oa NVIDIA, kahoo li lula ka mor'a hore u koale kapa u ntše Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Ho li etsolla, bula Advanced Editor 'me u sebelise Reset NIP, e behang boemo bo bong le bo bong ba NVIDIA bakeng sa Roblox ho khutlela ho mokhanni oa kamehla. Ke feela ha o sa khone ho li hlophisa bocha mona, ntlafatsa kapa kenya hape li-driver tsa NVIDIA tsa hau ho khutlisa li-default.</value>
@@ -3286,7 +3286,7 @@ U ka rata ho etsa eng?</value>
     <value>Tlosa RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>E koala RobloxCrashHandler kamora hore Robloxe qete ho qala ka mokhoa o sireletsehileng</value>
+    <value>E koala RobloxCrashHandler kamora hore Roblox e qete ho qala ka mokhoa o sireletsehileng</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>Ntlafatso ea TASX</value>
@@ -3322,16 +3322,16 @@ U ka rata ho etsa eng?</value>
     <value>Lifaele tsa khale tsa log li tla hlakoloa.</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogs" xml:space="preserve">
-    <value>Setšoantšo saVoidstrap</value>
+    <value>Setšoantšo sa Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>Li-log tsaVoidstrap li tla hlakoloa.</value>
+    <value>Li-log tsa Voidstrap li tla hlakoloa.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>Hloekisa cache ea Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>E hlakola lifaele tsohle ho li-directory tsa cache tsa Robloxho lokolla sebaka sa disk. Lipapali li tla jara butle butle ka mor'a sena!</value>
+    <value>E hlakola lifaele tsohle ho li-directory tsa cache tsa Roblox ho lokolla sebaka sa disk. Lipapali li tla jara butle butle ka mor'a sena!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Hloekileng</value>
@@ -3352,7 +3352,7 @@ U ka rata ho etsa eng?</value>
     <value>Fokotsa lisebelisoa ha Roblox e sa tsepame</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Moetsi oa lipapali oaVoidstrap</value>
+    <value>Moetsi oa lipapali oa Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Thusa</value>
@@ -3472,7 +3472,7 @@ U ka rata ho etsa eng?</value>
     <value>E hloka XWayland ho Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Sehlooho, lebitso la papali, letšoao la papali le lintlha tsa seva li sebetsa feela ho Wayland ha Run Roblox ka XWayland e le leqepheng la Sober .</value>
+    <value>Sehlooho, lebitso la papali, letšoao la papali le lintlha tsa seva li sebetsa feela ho Wayland ha Run Roblox ka XWayland e le leqepheng la Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Tlohela letho ho boloka sehlooho sa Roblox se sete</value>
@@ -3571,7 +3571,7 @@ U ka rata ho etsa eng?</value>
     <value>Lerata la li-headset</value>
   </data>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
-    <value>Leka-lekanya molumo o phahameng le o khutsitseng oa Roblox .</value>
+    <value>Leka-lekanya molumo o phahameng le o khutsitseng oa Roblox.</value>
   </data>
   <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
     <value>Sethibela telemetry</value>
@@ -3703,7 +3703,7 @@ U ka rata ho etsa eng?</value>
     <value>Resolution Changer (In Papaling)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>E sebetsa ho sebali se khethiloeng ha u ntse u le papaling ea Roblox , ebe e khutlisetsa qeto ea hau ea pele ha u tloha.</value>
+    <value>E sebetsa ho sebali se khethiloeng ha u ntse u le papaling ea Roblox, ebe e khutlisetsa qeto ea hau ea pele ha u tloha.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>Etsa kopo feela bakeng sa PlaceId e itseng</value>
@@ -3790,7 +3790,7 @@ U ka rata ho etsa eng?</value>
     <value>Esale Pele (Khetha ho Kena)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>E lekola seva sa mofuta oa Robloxpele, ka hona, ntlafatso e ncha e nkuoa ha e qala ho phela ho fapana le ho emela kopi e bolokiloeng.</value>
+    <value>E lekola seva sa mofuta oa Roblox pele, ka hona, ntlafatso e ncha e nkuoa ha e qala ho phela ho fapana le ho emela kopi e bolokiloeng.</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>Late (Khetha ho Tsoa)</value>
@@ -3808,7 +3808,7 @@ U ka rata ho etsa eng?</value>
     <value>Ha e holofalitsoe, Roblox e ke ke ea nchafatsa liphetolelong tse ncha.</value>
   </data>
   <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Lintlafatso tsaRoblox</value>
+    <value>Lintlafatso tsa Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Likanale</value>
@@ -3928,7 +3928,7 @@ U ka rata ho etsa eng?</value>
     <value>Lebelo la ho tsoa</value>
   </data>
   <data name="Ui.SessionNotify.VoidstrapHeader" xml:space="preserve">
-    <value>Sehlooho saVoidstrap</value>
+    <value>Sehlooho sa Voidstrap</value>
   </data>
   <data name="Ui.SessionNotify.BadgesAndTheShortcutReminderFollow" xml:space="preserve">
     <value>Libeche le khopotso ea khaoletso li latela Seva</value>
@@ -4069,7 +4069,7 @@ U ka rata ho etsa eng?</value>
     <value>Hlahisa mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Tsena ke tsa Robloxka litlhophiso tsa papali</value>
+    <value>Tsena ke tsa Roblox ka litlhophiso tsa papali</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Khutlisa ho Litlhophiso tsa kamehla</value>
@@ -4228,7 +4228,7 @@ U ka rata ho etsa eng?</value>
     <value>Micro Profiler</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
-    <value>Numella seva ea microprofiler ea Roblox .</value>
+    <value>Numella seva ea microprofiler ea Roblox.</value>
   </data>
   <data name="Ui.Gbs.OnScreenProfiler" xml:space="preserve">
     <value>Ho Screen Profiler</value>
@@ -4351,7 +4351,7 @@ U ka rata ho etsa eng?</value>
     <value>Kwala (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Keletso: qala ka !yt, !w, !rbx kapa !dev ho batla sebaka seo hanghang</value>
+    <value>Keletso: qala ka!yt,!w,!rbx kapa!dev ho batla sebaka seo hanghang</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Ho qala sebatli</value>
@@ -4363,7 +4363,7 @@ U ka rata ho etsa eng?</value>
     <value>Li-tab tsa ho batla</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>Setšoantšo saVoidstrap</value>
+    <value>Setšoantšo sa Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Metsoalle ho seva sena</value>
@@ -4696,7 +4696,7 @@ U ka rata ho etsa eng?</value>
     <value>Taelo e behiloeng ka pel'a Studio, mohlala gamemoderun kapa mangohud.</value>
   </data>
   <data name="Ui.Misc.RobloxDeploymentChannelVinegarDownloadsStudio" xml:space="preserve">
-    <value>Seteishene sa phepelo saRoblox Vinegar se khoasolla Studio ho tsoa.</value>
+    <value>Seteishene sa phepelo sa Roblox Vinegar se khoasolla Studio ho tsoa.</value>
   </data>
   <data name="Ui.Misc.ForcedVersion" xml:space="preserve">
     <value>Phetolelo e qobelloang</value>
@@ -4915,7 +4915,7 @@ U ka rata ho etsa eng?</value>
     <value>Meeli ea Sekhahla sa Moralo oa Tšebeliso ea Ka morao</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>E fokotsa boholo ba sekhahla sa foreimi ha sesebelisoa se sebetsa ka morao ho fokotsa ts'ebeliso ea GPU le CPU .</value>
+    <value>E fokotsa boholo ba sekhahla sa foreimi ha sesebelisoa se sebetsa ka morao ho fokotsa ts'ebeliso ea GPU le CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Mekhoa e tlaase ea Latency</value>
@@ -4957,7 +4957,7 @@ U ka rata ho etsa eng?</value>
     <value>Batla likeketso</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>Theko ea thepa eaVoidstrap</value>
+    <value>Theko ea thepa ea Voidstrap</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Khutlela ho likeketso</value>
@@ -5026,13 +5026,13 @@ U ka rata ho etsa eng?</value>
     <value>Kenya litlhophiso tsa NVIDIA ho qala.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Export .NIP</value>
+    <value>Export.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Kopitsa lifolakha</value>
   </data>
   <data name="Ui.Pages.NVIDIAFlagHistory" xml:space="preserve">
-    <value>Nalane eaNVIDIA ea folakha</value>
+    <value>Nalane ea FastFlags ea NVIDIA</value>
   </data>
   <data name="Ui.Pages.TracksChangesMadeToNVIDIAFlags" xml:space="preserve">
     <value>E latela liphetoho tse entsoeng ho lifolakha tsa NVIDIA nakong ena.</value>
@@ -5428,7 +5428,7 @@ U ka rata ho etsa eng?</value>
     <value>Mokhatlo</value>
   </data>
   <data name="Ui.Misc2.RobloxNews" xml:space="preserve">
-    <value>Litaba tsaRoblox</value>
+    <value>Litaba tsa Roblox</value>
   </data>
   <data name="Ui.Misc2.OpenFeed" xml:space="preserve">
     <value>Bula phepelo</value>
@@ -5437,7 +5437,7 @@ U ka rata ho etsa eng?</value>
     <value>Bula phepelo ea liphatlalatso ho sebatli sa hau</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>E kenya liphatlalatso tsa morao-rao tsa Roblox ...</value>
+    <value>E kenya liphatlalatso tsa morao-rao tsa Roblox...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>Khoasolla Seva</value>
@@ -5578,7 +5578,7 @@ U ka rata ho etsa eng?</value>
     <value>Beha motheo64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? ha e khone ho hokela ho ?</value>
+    <value>? ha e khone ho hokela ho?</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>Tlhahlobo ea Cursor</value>
@@ -5593,7 +5593,7 @@ U ka rata ho etsa eng?</value>
     <value>Khokahano ea komporo eaLinux</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>Voidstrap e tla kenyelletsoa lethathamong la likopo mme e ngolisetsoe lihokelo tsa Roblox . U ka boela ua etsa se hlahisang mochine ho desktop.</value>
+    <value>Voidstrap e tla kenyelletsoa lethathamong la likopo mme e ngolisetsoe lihokelo tsa Roblox. U ka boela ua etsa se hlahisang mochine ho desktop.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>Etsa sebui sa komporo</value>
@@ -5709,7 +5709,7 @@ Leka ho e tlosa hape?</value>
     <value>Selae sa leqephe la setšoantšo sa 'nete</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Litšoantšo tsa{0} tse reheletsoeng li ile tsa baloa moahong ona oa Roblox .</value>
+    <value>Litšoantšo tsa {0} tse reheletsoeng li ile tsa baloa moahong ona oa Roblox.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>Sebopeho sa setšoantšo ha se khone ho baloa mohahong ona, kahoo litšoantšo li fumanoa maqepheng.</value>
@@ -5784,7 +5784,7 @@ Leka ho e tlosa hape?</value>
     <value>E emetse mod e seng e ntse e etsoa ho qeta</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Bokaholimo ba leqephe la lapeng bo hloka phihlello ea Screen Recording ho macOS ho bona skrini sa lapeng sa Roblox . Lumella Voidstrap ho Litlhophiso tsa Sistimi, Lekunutu le Tšireletseho, Ho Rekota skrineng, ebe u qala Voidstrap bocha. E bala feela fensetere ea Roblox mme ha ho mohla e tlalehang kapa ho boloka letho.</value>
+    <value>Bokaholimo ba leqephe la lapeng bo hloka phihlello ea Screen Recording ho macOS ho bona skrini sa lapeng sa Roblox. Lumella Voidstrap ho Litlhophiso tsa Sistimi, Lekunutu le Tšireletseho, Ho Rekota skrineng, ebe u qala Voidstrap bocha. E bala feela fensetere ea Roblox mme ha ho mohla e tlalehang kapa ho boloka letho.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Maqephe a Mod</value>
@@ -5805,7 +5805,7 @@ Leka ho e tlosa hape?</value>
     <value>1 sephetho</value>
   </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
-    <value>Liphetho tsa{0}</value>
+    <value>Liphetho tsa {0}</value>
   </data>
   <data name="Ui.Bootstrapper.FullscreenNormal" xml:space="preserve">
     <value>Fesetere e tloaelehileng</value>
@@ -5829,14 +5829,10 @@ Leka ho e tlosa hape?</value>
     <value>Papali ea ho kenya</value>
   </data>
   <data name="Ui.Shortcuts.LaunchFailed" xml:space="preserve">
-    <value>E hlolehile ho qala papali. Phoso ea
-
-: {0}</value>
+    <value>E hlolehile ho qala papali. Phoso ea: {0}</value>
   </data>
   <data name="Ui.Shortcuts.ShortcutFailed" xml:space="preserve">
-    <value>E hlolehile ho etsa kgaoletso. Phoso ea
-
-: {0}</value>
+    <value>E hlolehile ho etsa kgaoletso. Phoso ea: {0}</value>
   </data>
   <data name="Ui.Shortcuts.DesktopWriteFailed" xml:space="preserve">
     <value>E hlolehile ho etsa kgaoletso.
@@ -5857,9 +5853,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>Kenya ID e nepahetseng ea mohlala oa seva.</value>
   </data>
   <data name="Ui.Shortcuts.LoadFailed" xml:space="preserve">
-    <value>E hlolehile ho kenya litlhophiso tse bolokiloeng. Phoso ea
-
-: {0}</value>
+    <value>E hlolehile ho kenya litlhophiso tse bolokiloeng. Phoso ea: {0}</value>
   </data>
   <data name="Ui.Shortcuts.RequestTimedOut" xml:space="preserve">
     <value>Kopo e feletsoe ke nako.</value>
@@ -6174,7 +6168,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>Encoder codec</value>
   </data>
   <data name="Ui.Clipper.CodecHint" xml:space="preserve">
-    <value>Sebopeho sa encoder ea Hardware GPU .</value>
+    <value>Sebopeho sa encoder ea Hardware GPU.</value>
   </data>
   <data name="Ui.Clipper.GameAudio" xml:space="preserve">
     <value>Tšoara molumo oa papali</value>
@@ -6285,7 +6279,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>E qala ho Nka...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>E qala pompo ea ho hapa GPU ...</value>
+    <value>E qala pompo ea ho hapa GPU...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>Likotlolo tse Bolokiloeng</value>
@@ -6540,7 +6534,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>RiShade joale e tsamaisa ReShade ea semmuso joalo ka sekoaelo se kaholimo ho Roblox. Li-shader le li-presets tsa hau li sebetsa ho foreimi e 'ngoe le e' ngoe, 'me ha ho letho le kileng la kenngoa ho moreki oa Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>E bulele ho Extensions, ebe o tobetsa Lehae ho game ho bula menyetla ea ReShade . Li-presets tse hlokang botebo li hakanyetsoa ho PC ea hau, 'me li-skrini li shebahala li le betere ho feta leha e le neng pele.</value>
+    <value>E bulele ho Extensions, ebe o tobetsa Lehae ho game ho bula menyetla ea ReShade. Li-presets tse hlokang botebo li hakanyetsoa ho PC ea hau, 'me li-skrini li shebahala li le betere ho feta leha e le neng pele.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Bula ho Li-extensions</value>
@@ -6657,7 +6651,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>Sebelisa OpenGL</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Description" xml:space="preserve">
-    <value>E pata Vulkan ho Rosemary kahoo Roblox e sebelise sehlahi sa eona sa OpenGL . Leka sena haeba papali e sa bontše letho.</value>
+    <value>E pata Vulkan ho Rosemary kahoo Roblox e sebelise sehlahi sa eona sa OpenGL. Leka sena haeba papali e sa bontše letho.</value>
   </data>
   <data name="Menu.Rosemary.Notice" xml:space="preserve">
     <value>Rosemary e ncha ebile e ntse e lekoa.</value>
@@ -6666,7 +6660,7 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
     <value>Hlahisa lithatohatsi tsa Roblox Laeboraring</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>E eketsa lipapali tseo u li ratileng ho Roblox ho Laeborari ea hau ea Voidstrap .</value>
+    <value>E eketsa lipapali tseo u li ratileng ho Roblox ho Laeborari ea hau ea Voidstrap.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>Litemoso tsa ntlafatso ea papali eo u e ratang</value>
@@ -6896,7 +6890,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Tlosa {0} ho Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Kena ho Roblox pele. Li-plugins li jarolleloa ka ak'haonte ea hau ea Roblox .</value>
+    <value>Kena ho Roblox pele. Li-plugins li jarolleloa ka ak'haonte ea hau ea Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Plugin ena e lefelletsoe. E reke Lebenkeleng la Baetsi pele.</value>
@@ -6905,7 +6899,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Roblox ha e khone ho romela plugin ena hona joale. Leka hape hamorao.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Faele eo ha se plugin ea Roblox Studio .</value>
+    <value>Faele eo ha se plugin ea Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>The Creator Store ha e fumanehe hona joale.</value>
@@ -7001,7 +6995,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Ho fetola li-account ho hloka Sober. Rosemary e boloka ho kena ha eona, kahoo fetohela ho Soberho sebelisa liakhaonto tse bolokiloeng.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Beha kuku .ROBLOSECURITY</value>
+    <value>Beha kuku.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Ha hona liakhaonto tse bolokiloeng. Kenya e le 'ngoe ho chencha lipakeng tsa li-account ka ho tobetsa hanngoe feela.</value>
@@ -7115,7 +7109,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Ha ho letho</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Kena kapa ingolise ka fensetere ea Roblox . Voidstrap e boloka akhaonto hang ha o kena.</value>
+    <value>Kena kapa ingolise ka fensetere ea Roblox. Voidstrap e boloka akhaonto hang ha o kena.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Ha ho limmapa tse kentsoeng</value>
@@ -7220,13 +7214,13 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Khetha faele ea plugin pele.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Ke lifaele tsa .rbxm le .rbxmx feela tse ka phatlalatsoang.</value>
+    <value>Ke lifaele tsa.rbxm le.rbxmx feela tse ka phatlalatsoang.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Faele ea plugin e tlameha ho ba ka tlase ho 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Faele eo ha se faele ea plugin ea Roblox .</value>
+    <value>Faele eo ha se faele ea plugin ea Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Lebitso le tlameha ho ba litlhaku tse 3 ho isa ho tse 50.</value>
@@ -7247,7 +7241,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Khetha litšoantšo</value>
   </data>
   <data name="Ui.ModGen.SwappedCount" xml:space="preserve">
-    <value>Litšoantšo tsa{0} li fetotsoe</value>
+    <value>Litšoantšo tsa {0} li fetotsoe</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
     <value>Ha hona litšoantšo tse fetotsoeng</value>
@@ -7262,7 +7256,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Khutlisa</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>Ho bala litšoantšo ho tsoa mohahong oa hau oa Roblox ...</value>
+    <value>Ho bala litšoantšo ho tsoa mohahong oa hau oa Roblox...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>Litšoantšo li ne li sa balehe. Qala Roblox hang, ebe u leka hape.</value>
@@ -7313,10 +7307,10 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>E ea hokela...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>E hokahane le {0}. Qala hape {0}kahoo e tla kenya Voidstrap.</value>
+    <value>E hokahane le {0}. Qala hape {0} kahoo e tla kenya Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Ha e khone ho hokela ho {0}. Faele ea eona ea config e kanna ea senyeha, bona lethathamo la Voidstrap .</value>
+    <value>Ha e khone ho hokela ho {0}. Faele ea eona ea config e kanna ea senyeha, bona lethathamo la Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>E kopitsitse setup. E manehe ho litlhophiso tsa MCP tsa sesebelisoa sa hau sa AI.</value>
@@ -7355,7 +7349,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Ho etsolla phetoho ea eona ea ho qetela</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Boemo ba hona joale baVoidstrap</value>
+    <value>Boemo ba hona joale ba Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>litlhophiso</value>
@@ -7448,7 +7442,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Papali e le 'ngoe kapa sebaka se ka tlase se sebelisa lets'oao le ikhethileng la fensetere.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Lipapali tsa{0} kapa libaka tse tlase li sebelisa litšoantšo tsa lifensetere tse tloaelehileng.</value>
+    <value>Lipapali tsa {0} kapa libaka tse tlase li sebelisa litšoantšo tsa lifensetere tse tloaelehileng.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Lifaele tsa litšoantšo le litšoantšo|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
@@ -7488,7 +7482,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
  Voidstrap mods e ka fetola tsela eo Voidstrap e sebetsang ka yona mme ya fetola maemo a yona. Laeta li-mods tseo u li tšepang feela.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>Setšoantšo saVoidstrap</value>
+    <value>Setšoantšo sa Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>Ha ho na Voidstrap mod e kileng ea bula pane. Kenya li-mods ho foldareng ea li-mods 'me li jara ka bo eona.</value>
@@ -7593,10 +7587,10 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Kenya</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Kenya mod ho tsoa faeleng ea .vsmod kapa .zip. U ka boela ua lahlela faele leqepheng lena.</value>
+    <value>Kenya mod ho tsoa faeleng ea.vsmod kapa.zip. U ka boela ua lahlela faele leqepheng lena.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Romella mokhoa ona e le faele ea .vsmod ho e arolelana</value>
+    <value>Romella mokhoa ona e le faele ea.vsmod ho e arolelana</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Fetola letšoao</value>
@@ -7605,19 +7599,19 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Letšoao</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Khetha .ico</value>
+    <value>Khetha.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Lifaele tsa matšoao (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Voidstrap mods (* .vsmod, *.zip)|*.vsmod;*.zip</value>
+    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Faele eo ha se lets'oao le nepahetseng la .ico.</value>
+    <value>Faele eo ha se lets'oao le nepahetseng la.ico.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
-    <value>{0} ha e khone ho rekoa kantle ho naha:
+    <value>{0} ha e khone ho kenngoa:
 {1}</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportReplacePrompt" xml:space="preserve">
@@ -7634,7 +7628,7 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
     <value>Pane e nang le khaontara le likonopo tsa ho tsamaea kapele.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>E eketsa leqephe la eona ka lehlakoreng la Voidstrap .</value>
+    <value>E eketsa leqephe la eona ka lehlakoreng la Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>E fetola sesebelisoa kaofela 'me e fetole zoom le lifolakha ka ho phela.</value>
@@ -7717,7 +7711,7 @@ Voidstrap e hlahloba faele e 'ngoe le e' ngoe khahlanong le laebrari pele e e ke
     <value>Kena ka GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Bula GitHub, kenya khoutu ena 'me u lumelle Voidstrap. Voidstrape kopa feela phihlello ea polokelo ea hau ea sechaba, kahoo e ka u bulela likopo tsa ho hula.</value>
+    <value>Bula GitHub, kenya khoutu ena 'me u lumelle Voidstrap. Voidstrap e kopa feela phihlello ea polokelo ea hau ea sechaba, kahoo e ka u bulela likopo tsa ho hula.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Kopitsa khoutu</value>
@@ -7822,7 +7816,7 @@ Voidstrap e hlahloba faele e 'ngoe le e' ngoe khahlanong le laebrari pele e e ke
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} ka @{2} ha e ea netefatsoa.
 
-U SE KE UA e kenya ntle le haeba u tšepa @{2} . Ke licheke tse ikemetseng feela tse shebileng mod ena, ha ho motho ea netefalitseng hore e bolokehile.
+U SE KE UA e kenya ntle le haeba u tšepa @{2}. Ke licheke tse ikemetseng feela tse shebileng mod ena, ha ho motho ea netefalitseng hore e bolokehile.
 
 {3}
 
@@ -7844,7 +7838,7 @@ kenya leha ho le joalo?</value>
     <value>Tlosa</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Mod ena e kopa ho sebelisa ak'haonte ea hau ea Roblox . Voidstrap e romella likopo tsa eona ho Roblox bakeng sa eona, kahoo mod ha e bone cookie ea hau ea ho kena 'me ha e khone ho e romela kae kapa kae. E ka bala tlhahisoleseling feela, eseng ho reka, ho rekisa kapa ho fetola litlhophiso. Lumella sena feela haeba u tšepa mod.</value>
+    <value>Mod ena e kopa ho sebelisa ak'haonte ea hau ea Roblox. Voidstrap e romella likopo tsa eona ho Roblox bakeng sa eona, kahoo mod ha e bone cookie ea hau ea ho kena 'me ha e khone ho e romela kae kapa kae. E ka bala tlhahisoleseling feela, eseng ho reka, ho rekisa kapa ho fetola litlhophiso. Lumella sena feela haeba u tšepa mod.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>E sebelisa ak'haonte ea hau ea Roblox (bala feela, ha e bone ho kena ha hau)</value>
@@ -7967,7 +7961,7 @@ Li-mods tse fetang li ka etsa hore Roblox e shebahale kapa e itšoare ka mokhoa 
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Mod ena e kopa matla a eketsehileng. E ka tsamaisa khoutu ea eona ka hare ho Voidstrap, boloka lifaele ka har'a foldara ea eona kapa e bula lifensetere tsa webo.
 
- Voidstrape thibela mananeo, lifoldara tse ling le ho kena ha Roblox ea hau, empa ha ho tšireletso e phethahetseng. Tsoela pele feela haeba u tšepa ka botlalo hore na ke mang ea entseng mod ena. U tla botsoa hape neng kapa neng ha mod e fetoha.
+ Voidstrap e thibela mananeo, lifoldara tse ling le ho kena ha Roblox ea hau, empa ha ho tšireletso e phethahetseng. Tsoela pele feela haeba u tšepa ka botlalo hore na ke mang ea entseng mod ena. U tla botsoa hape neng kapa neng ha mod e fetoha.
 
 E lumella?</value>
   </data>
@@ -8086,10 +8080,10 @@ E lumella?</value>
     <value>Ha ho na nako e rekotiloeng</value>
   </data>
   <data name="Library.Minutes" xml:space="preserve">
-    <value>{0} min</value>
+    <value>{0} mets</value>
   </data>
   <data name="Library.Hours" xml:space="preserve">
-    <value>{0} hr</value>
+    <value>{0} hor</value>
   </data>
   <data name="Library.HoursMinutes" xml:space="preserve">
     <value>Lihora tse {0} {1} mots</value>
@@ -8458,7 +8452,7 @@ E lumella?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio ea Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Kenya disetting</value>
@@ -8479,7 +8473,7 @@ E lumella?</value>
     <value>Ha di a fumanwa, o ka kgetha faele ka bowena</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Tikoloho ea ho tsamaisa .NET</value>
+    <value>Tikoloho ea ho tsamaisa.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -9084,7 +9078,7 @@ Kenya SteamVR hona joale?</value>
     <value>Bula Voidstrap hape ka mor'a hore Roblox e kwalwe</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
-    <value>GNU GPL 3.0 License</value>
+    <value>Laesense ea GNU GPL 3.0</value>
   </data>
   <data name="Menu.SaveAndLaunchStudio" xml:space="preserve">
     <value>Boloka le ho Qala Studio</value>
@@ -9874,8 +9868,8 @@ Khetha sephutheli se seng 'me u leke hape.</value>
     <value>Ngola kapa u manamise lifolakha mona ka mokhoa oa JSON...
 Mohlala:
 {
-  "FFlagDebugDisplayFPS": "True",
-  "DFIntTaskSchedulerTargetFps": "120"
+ "FFlagDebugDisplayFPS": "True",
+ "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
@@ -10797,5 +10791,185 @@ Bulela RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Ke balekane ba babeli feela ba nang le ts'ebetso e phahameng ea sehlopha.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Liketso tsa akhaonto</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Tlosa ho Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Sena se hlakola ho kena ho bolokiloeng ho Voidstrap. Ak'haonte ea hau ea Roblox ha e so fetohe.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Litšebelisano</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Sheba theko e 'ngoe le e 'ngoe ea Robux, thekiso le tefo akhaonteng ena.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Litšebelisano</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Mesebetsi ea Robux bakeng sa akhaonto ena</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Bula ho Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Mofuta oa khoebo</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Nako ea matsatsi</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Lipalopalo li latela mofuta oa matsatsi, lenane le latela mofuta.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Theko</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Thekiso</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Litheko tsa Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Litefiso tsa sehlopha</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Litefiso tsa Premium</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux e fetisoa</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Khoebo</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Thekiso e kopanetsoeng</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Likhomishene</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Chelete ea lipapatso</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Puseletso</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Kajeno</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Matsatsi a 7 a fetileng</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Matsatsi a 30 a fetileng</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Selemong se fetileng</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux e kenang</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux e tswang</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux e ntseng e emetse</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux ho tsoa thekisong eo Roblox e ntseng e e sebetsa.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ha ho ts'ebetso sebakeng sena.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Ketsahalo</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Ha ho na transactions bakeng sa mofuta ona akhaonteng ena.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>E hlahisa {0} litšebetso</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Lits'ebetso {0} tsohle</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>E hlahisa {0} mekhoa e mecha. Khetha mofuta ho fokotsa lenane.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>E emetse</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Hlahisa ho feta</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Ak'haonte ena ha e na ho kena ho bolokiloeng. E kenye hape ho Taolo ea Akhaonto.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ha a ka a amohela ho kena hona ho bolokiloeng. Kena hape ho Motsamaisi oa Akhaonto.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox e fokotsa likopo hona joale. Leka hape kamora motsotso.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Lichelete ha li khone ho kenngoa. Leka hape ka mor'a nakoana.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Litefiso tsa Premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Thekiso ea thepa</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Litheko tsa Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Litefiso tsa Premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Litefiso tsa Premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Litefiso tsa sehlopha sa premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Litefiso tsa sehlopha</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Meputso ea khoebo</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Thekiso e kopanetsoeng</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Lekeno la lipapatso</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Theko</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Litšenyehelo tsa khoebo</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Chelete ea lipapatso</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Lekeno la lipapatso tsa sehlopha</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Litefiso tsa boikopanyo</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Litefiso tsa boitlamo ba sehlopha</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

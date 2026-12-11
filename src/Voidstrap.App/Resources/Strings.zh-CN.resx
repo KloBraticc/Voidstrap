@@ -3409,7 +3409,7 @@
     <value>方块看起来有多实</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>螺柱</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>零件上的 studs 图案</value>
@@ -3565,7 +3565,7 @@
     <value>Roblox 失去焦点时减少资源</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>虚空带媒婆</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>启用</value>
@@ -3646,7 +3646,7 @@
     <value>永不让 Voidstrap 为此游戏选择服务器</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>地点编号</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>让 Voidstrap 重新为此游戏选择服务器</value>
@@ -3670,7 +3670,7 @@
     <value>Voidstrap 在达到此重连次数后停止尝试，避免陷入循环。</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>加入API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Voidstrap 用于查询服务器位置的 Roblox 加入端点。仅在加入失效时更改。</value>
@@ -3880,7 +3880,7 @@
     <value>离开该游戏时关闭</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>地点 ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>安装位置</value>
@@ -3934,7 +3934,7 @@
     <value>显示 Voidstrap 的 Discord RPC。</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>虚空带 RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>恢复出厂设置</value>
@@ -4438,7 +4438,7 @@
     <value>启用暗角以减轻晕动症。</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>微观轮廓仪</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>启用 Roblox 微型分析器服务器。</value>
@@ -4840,7 +4840,7 @@
     <value>Wine 为 Studio 使用的图形后端。DXVK 适合大多数系统。</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>野性游戏模式</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>在 Studio 运行时请求 GameMode 调整系统。</value>
@@ -5104,7 +5104,7 @@
     <value>影响 GPU 行为和驱动功能的覆盖设置。</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>可调整大小的条形图</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>在受支持的系统上允许 CPU 访问全部 GPU 显存。</value>
@@ -5218,7 +5218,7 @@
     <value>管理您的 FastFlags。Preset 中的对勾表示该标志在 FFlag 设置中可用，叉号表示不可用。</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>预设</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>前往 FFlag 设置以添加 Preset FFlags。</value>
@@ -5344,7 +5344,7 @@
     <value>信息</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FF标志</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>游玩时长</value>
@@ -5743,7 +5743,7 @@
     <value>粘贴 Base64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>? 无法连接到 ?</value>
+    <value>? 无法连接到?</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>光标预览</value>
@@ -6636,7 +6636,7 @@ Voidstrap 无法写入桌面文件夹。</value>
     <value>罗布乐思工作室</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>清醒</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>罗布乐思 VNG</value>
@@ -7307,7 +7307,7 @@ Voidstrap 无法写入桌面文件夹。</value>
     <value>切换账号需要 Sober。Rosemary 使用独立的登录，请切换到 Sober 以使用已保存的账号。</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>粘贴 .ROBLOSECURITY Cookie</value>
+    <value>粘贴.ROBLOSECURITY Cookie</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>还没有已保存的账号。添加一个即可一键切换账号。</value>
@@ -7331,10 +7331,10 @@ Voidstrap 无法写入桌面文件夹。</value>
     <value>会话已过期</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>罗布克斯</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>优质的</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>好友</value>
@@ -7526,7 +7526,7 @@ Voidstrap 无法写入桌面文件夹。</value>
     <value>请先选择插件文件。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>只能发布 .rbxm 和 .rbxmx 插件文件。</value>
+    <value>只能发布.rbxm 和.rbxmx 插件文件。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>插件文件必须小于 50 MB。</value>
@@ -7872,7 +7872,7 @@ Voidstrap 模组可以更改 Voidstrap 的工作方式和设置。请只启用�
     <value>新建文件</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts 或 pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>删除文件</value>
@@ -7899,10 +7899,10 @@ Voidstrap 模组可以更改 Voidstrap 的工作方式和设置。请只启用�
     <value>导入</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>从 .vsmod 或 .zip 文件安装模组。您也可以将文件拖放到此页面。</value>
+    <value>从.vsmod 或.zip 文件安装模组。您也可以将文件拖放到此页面。</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>将此模组导出为 .vsmod 文件以便分享</value>
+    <value>将此模组导出为.vsmod 文件以便分享</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>更改图标</value>
@@ -8514,7 +8514,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>完成</value>
   </data>
   <data name="Ui.Home.ResetLayout" xml:space="preserve">
-    <value>完成</value>
+    <value>重置布局</value>
   </data>
   <data name="Ui.Home.HiddenSections" xml:space="preserve">
     <value>重置布局</value>
@@ -8761,10 +8761,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>没有与您的搜索匹配的模组</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>罗布乐思</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>罗布乐思工作室</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>导入设置</value>
@@ -8788,7 +8788,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>.NET 运行时</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>.NET{0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>选择应用</value>
@@ -8895,7 +8895,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>玩{0}</value>
   </data>
   <data name="Ui.Friends.InStudio" xml:space="preserve">
-    <value>在Roblox Studio</value>
+    <value>在 Roblox Studio 中</value>
   </data>
   <data name="Ui.Friends.LastSeen" xml:space="preserve">
     <value>上次见到 {0} 前</value>
@@ -9111,7 +9111,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>全屏时，鼠标移到屏幕顶部也不会让 Roblox 标题栏滑下来。</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>罗布乐思 VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>通过 SteamVR 在耳机中播放 Roblox</value>
@@ -9123,7 +9123,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>SteamVR 未安装。首先从管理器页面的 VR 部分安装它。</value>
   </data>
   <data name="Vr.VulkanWarning" xml:space="preserve">
-    <value>您的 FastFlags 使 Roblox 更喜欢 Vulkan，但 Roblox VR 只能与 DirectX 11 配合使用。无论如何都要在 VR 中推出吗？</value>
+    <value>您的 FastFlags 使 Roblox 更喜欢 Vulkan，但 Roblox VR 只能与 DirectX 11 配合使用。无论如何都要在 VR 中启动吗？</value>
   </data>
   <data name="Vr.InstallWarning" xml:space="preserve">
     <value>Voidstrap 通过 Steam 安装 SteamVR 并在耳机中启动 Roblox，但某些 Voidstrap 功能无法到达 SteamVR：
@@ -9438,7 +9438,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>私人服务器</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>零售价：{0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>控制器</value>
@@ -10737,7 +10737,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>虚空束带包裹 {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>虚空束带包裹 {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>登录 Roblox 或输入用户名以生成您的 {0} Wrapped。</value>
@@ -11040,7 +11040,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>{0} 徽章</value>
   </data>
   <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
-    <value>{0} 比赛时间</value>
+    <value>{0} 小时游戏时间</value>
   </data>
   <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
     <value>{2} 中 {1} 活跃天数的 {0} 会话。</value>
@@ -11101,5 +11101,185 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>只有两个经历巅峰团队合作的朋友。</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>账户操作</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>从虚空束带中移除</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>这将从 Voidstrap 中删除已保存的登录信息。您的 Roblox 帐户未更改。</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>查看此帐户上的每笔 Robux 购买、销售和付款。</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>此帐户的 Robux 活动</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>在 Roblox 上打开</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>交易类型</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>日期范围</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>总计遵循日期范围，列表遵循类型。</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>购买</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>销售量</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux 购买</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>团体支出</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>保费支出</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux 转账</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>开发者交流</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>联营销售</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>佣金</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>广告支出</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>退款</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>过去 7 天</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>过去 30 天</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>去年</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>传入 Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>传出 Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>待处理的 Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox 仍在处理的销售中的 Robux。</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>在此范围内无活动。</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>该账户没有该类型的交易。</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>显示 {0} 笔交易</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>所有 {0} 笔交易</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>显示最新的 {0} 笔交易。选择一种类型来缩小列表范围。</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>待办的</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>显示更多</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>该帐户没有保存的登录信息。在帐户管理器中再次添加。</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox 不接受此保存的登录信息。再次登录帐户管理器。</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox 目前正在限制请求。请稍后重试。</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>无法加载交易。稍后再试一次。</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>优质津贴</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>商品销售</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux 购买</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>优质津贴</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>保费支出</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>团体保费支付</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>团体支出</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>贸易收入</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>联营销售</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>广告收入</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>购买</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>贸易成本</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>广告支出</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>开发者交流</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>群组广告收入</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>参与支出</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>团体参与支出</value>
   </data>
 </root>

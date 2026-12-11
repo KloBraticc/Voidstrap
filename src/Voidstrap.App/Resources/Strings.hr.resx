@@ -3415,7 +3415,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Koliko kvadrati izgledaju čvrsto</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>klinovi</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Uzorak studs na dijelovima</value>
@@ -3652,7 +3652,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Nikad ne dopusti Voidstrapu da bira poslužitelj za ovu igru</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>ID mjesta</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Ponovno dopusti Voidstrapu da bira poslužitelje za ovu igru</value>
@@ -3676,7 +3676,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Voidstrap prestaje pokušavati nakon toliko ponovnih spajanja kako nikad ne bi ušao u petlju.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Pridružite se API-ju</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Koju Roblox krajnju točku za pridruživanje Voidstrap pita za lokacije poslužitelja. Mijenjaj samo ako pridruživanje prestane raditi.</value>
@@ -3886,7 +3886,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Zatvori pri izlasku iz te igre</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID mjesta</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Lokacija instalacije</value>
@@ -5110,7 +5110,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Nadjačavanja koja utječu na ponašanje GPU a i značajke upravljačkog programa.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>TRAKA promjenjive veličine</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Omogućuje CPU u pristup cijeloj memoriji GPU a na podržanim sustavima.</value>
@@ -5224,7 +5224,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Upravljaj svojim FastFlags. Kvačica u stupcu Preset znači da je zastavica dostupna u FFlag postavkama, a križić da nije.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Unaprijed postavljeno</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Idi u FFlag postavke za dodavanje Preset FFlags.</value>
@@ -5350,7 +5350,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Info</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Oznake FF</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Vrijeme igranja</value>
@@ -5512,7 +5512,7 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
     <value>Aktivno</value>
   </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Chat</value>
+    <value>Razgovor</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Učitavanje tvojih razgovora</value>
@@ -6576,7 +6576,7 @@ Pogreška: {0}</value>
     <value>HTML</value>
   </data>
   <data name="Common.Save" xml:space="preserve">
-    <value>spremiti</value>
+    <value>Spremi</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
     <value>Discord bogata prisutnost</value>
@@ -7334,7 +7334,7 @@ Pošalji tu datoteku osobi koja ti pomaže. Osobni podaci poput korisničkog ime
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Premija</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Prijatelji</value>
@@ -7872,7 +7872,7 @@ Voidstrap modovi mogu promijeniti način rada aplikacije Voidstrap i njezine pos
     <value>Nova datoteka</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>kuke/helper.ts ili pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Izbriši datoteku</value>
@@ -8765,7 +8765,7 @@ Dopustiti?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Studio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Uvezi postavke</value>
@@ -9439,7 +9439,7 @@ Instalirati SteamVR sada?</value>
     <value>Privatni poslužitelj</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Kontrolor</value>
@@ -10080,10 +10080,10 @@ Odaberite drugu mapu i pokušajte ponovno.</value>
     <value>Obrada...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Roblox FF zastavice</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Oznake NVIDIA FF</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Uravnotežen, preporučeno</value>
@@ -11102,5 +11102,185 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Samo dva prijatelja koji doživljavaju vrhunski timski rad.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Radnje na računu</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Ukloni iz Voidstrapa</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ovo briše spremljenu prijavu iz Voidstrapa. Vaš Roblox račun nije promijenjen.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transakcije</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Pogledajte svaku Robux kupnju, prodaju i isplatu na ovom računu.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transakcije</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux aktivnost za ovaj račun</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Otvorite na Robloxu</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Vrsta transakcije</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Razdoblje</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Ukupni iznosi slijede datumski raspon, popis slijedi vrstu.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Kupnja</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Prodajni</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux kupnje</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grupne isplate</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium isplate</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux transferi</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>obrta</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Razmjena programera</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate prodaja</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>provizije</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Potrošnja na oglase</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Povrat novca</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Danas</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Proteklih 7 dana</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Proteklih 30 dana</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Prošle godine</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Dolazni Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Odlazni Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux na čekanju</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux iz prodaje koji Roblox još obrađuje.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Nema aktivnosti u ovom rasponu.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivnost</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Nema transakcija za ovu vrstu na ovom računu.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Prikazuje se {0} transakcija</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Sve {0} transakcije</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Prikazuju se najnovije {0} transakcije. Odaberite vrstu da suzite popis.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Prikaži više</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Ovaj račun nema spremljenu prijavu. Ponovno ga dodajte u Upravitelju računa.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox nije prihvatio ovu spremljenu prijavu. Ponovno se prijavite u Upravitelju računa.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox trenutno ograničava zahtjeve. Pokušajte ponovno za minutu.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transakcije se ne mogu učitati. Pokušajte ponovno za trenutak.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premijske stipendije</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Prodaja robe</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux kupnje</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premijske stipendije</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium isplate</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupne premijske isplate</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grupne isplate</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Zarada od trgovine</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate prodaja</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Prihod od oglasa</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Kupnja</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Troškovi trgovine</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Potrošnja na oglase</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Razmjena programera</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Grupni prihod od oglasa</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Isplate za angažman</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Isplate grupnog angažmana</value>
   </data>
 </root>

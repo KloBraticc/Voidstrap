@@ -135,7 +135,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>Voidstrap האט נישט גענוג דיסק פּלאַץ צו אָפּלאָדירן און ינסטאַלירן Roblox. ביטע פריי אַ ביסל דיסק פּלאַץ און פּרובירן ווידער.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>אַפּלייינג Voidstrap מאָדיפיקאַטיאָנס ...</value>
+    <value>אַפּלייינג Voidstrap מאָדיפיקאַטיאָנס...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>קאַנפיגיער {product}...</value>
@@ -148,7 +148,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
-    <value>ווארטן פֿאַר אנדערע קאַסעס ...</value>
+    <value>ווארטן פֿאַר אנדערע קאַסעס...</value>
   </data>
   <data name="Menu.About.Licenses.Apache" xml:space="preserve">
     <value>אַפּאַטשי ליסענסע 2.0</value>
@@ -334,7 +334,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>Roblox איז דערווייַל פליסנדיק, אָבער מוזן זיין פארמאכט איידער איר ונינסטאַללינג Voidstrap. וואָלט איר ווי צו פאַרמאַכןRoblox איצט?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox ריקווייערז די נוצן פון Windows Media Foundation קאַמפּאָונאַנץ. איר ויסקומען צו פעלן זיי, מיסטאָמע ווייַל איר נוצן אַן N אַדישאַן פון Windows . ביטע ינסטאַלירן זיי ערשטער, און דאַן קאַטערRoblox .</value>
+    <value>Roblox ריקווייערז די נוצן פון Windows Media Foundation קאַמפּאָונאַנץ. איר ויסקומען צו פעלן זיי, מיסטאָמע ווייַל איר נוצן אַן N אַדישאַן פון Windows. ביטע ינסטאַלירן זיי ערשטער, און דאַן קאַטערRoblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>לייג איין</value>
@@ -355,7 +355,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>היט</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>דיסקאָרד ריטש פּרעסענסע</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>הילף</value>
@@ -590,7 +590,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>לעגאַט (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>ראָבלאָקס (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>וויסטאַ (2008 - 2011)</value>
@@ -701,7 +701,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>בלוי</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>וואָידסטראַפּ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap איז אַפּגריידיד צו אַ נייַע ווערסיע</value>
@@ -726,7 +726,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>ספּעציעלע דאַנקען</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>א בלאָקססטראַפּ פאָרק.</value>
+    <value>אַ Corestrap פאָרק.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord סערווער</value>
@@ -772,7 +772,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>קאַנפיגיער אנדערע פאַרשידן קוסטאָמיזאַבלע אָפּציעס.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>מוזן זיין אַ .יקאָ טעקע מיט מאַלטי-גרייס מיט סיזעס 16px צו 128px. באַשטעטיק יקאָן ווי 'קאַסטאַם' צו נוצן עס.</value>
+    <value>מוזן זיין אַ.יקאָ טעקע מיט מאַלטי-גרייס מיט סיזעס 16px צו 128px. באַשטעטיק יקאָן ווי 'קאַסטאַם' צו נוצן עס.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>מנהג ייקאַן</value>
@@ -884,7 +884,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>ופהיטן רענדערינג קוואַליטעט מיט אַרויסווייַזן סקיילינג</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>פאַסטפלאַגס</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>פאָנט טעקעס</value>
@@ -933,7 +933,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
     <value>אַוטאָ נאָענט ווען Roblox קלאָוזיז</value>
   </data>
   <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
-    <value>דאָ איר קענען אויטאָמאַטיש אָנהייבן אנדערע מגילה מיט Roblox .</value>
+    <value>דאָ איר קענען אויטאָמאַטיש אָנהייבן אנדערע מגילה מיט Roblox.</value>
   </data>
   <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
     <value>קאַטער אַרגומענטן</value>
@@ -1164,7 +1164,7 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Installer.Completion.Text" xml:space="preserve">
     <value>Voidstrap איז אינסטאַלירן! 
  
-Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoidstrap פֿאַר די ערשטער מאָל. איידער איר, איר קען וועלן צו סטרויערן די סעטטינגס פוןVoidstrap . 
+Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoidstrap פֿאַר די ערשטער מאָל. איידער איר, איר קען וועלן צו סטרויערן די סעטטינגס פוןVoidstrap. 
  
 דו זאלסט נישט נוצן די "Roblox Player" דורכוועגVoidstrap וועט נישט לויפן מיט אים. אויבVoidstrap קען נישט דערשייַנען ווען לאָנטשינג פֿון דער וועבזייטל, עפֿענעןRoblox מיטVoidstrap אַמאָל פֿון די דעסקטאַפּ צו פאַרריכטן עס. 
  
@@ -1263,7 +1263,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>קען נישט לאָדן דאַטן ווייַל פון אַ נעץ טעות.</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
-    <value>לאָודינג, ביטע וואַרטן ...</value>
+    <value>לאָודינג, ביטע וואַרטן...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap סופּפּאָרטערס</value>
@@ -1319,7 +1319,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>אַלאַוז איר צו נוצן Voidstrapס קייט פון Roblox ייקאַנז פֿאַר דיין שאָרטקאַץ. [זען ווי.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap קען נישט שרייַבן צו די Windows רעגיסטרי. אַן אַנטיווירוס איז מסתּמא ינטערפירינג און פאַרשאַפן ישוז. ביטע טשעק צו מאַכן זיכער אַז עס איז נישט עפּעס וואָס קען באַגרענעצן די אָפּעראַציע פון Voidstrap .</value>
+    <value>Voidstrap קען נישט שרייַבן צו די Windows רעגיסטרי. אַן אַנטיווירוס איז מסתּמא ינטערפירינג און פאַרשאַפן ישוז. ביטע טשעק צו מאַכן זיכער אַז עס איז נישט עפּעס וואָס קען באַגרענעצן די אָפּעראַציע פון Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>באַשטעטיק אַלץ צו דיפאָלץ</value>
@@ -1353,7 +1353,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ווולקאַן</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>מאַסע</value>
@@ -1403,7 +1403,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>סטודיאָ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ראָבלאָקס סטודיאָ</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>שפּילער לאָגס</value>
@@ -1464,7 +1464,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>לעצטע דערהייַנטיקונגען און מודעות</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>ניכטער</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>קאַנפיגיער די Linux רונטימע Voidstrap לאָנטשיז Roblox מיט. Sober לויפט די שפּילער, Vinegar לויפט סטודיאָ. Voidstrap ענדערונגען בלויז אָפּציעס איר בפירוש אָווועררייד.</value>
@@ -1634,13 +1634,13 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
   <data name="Vng.Warning" xml:space="preserve">
     <value>האַלטן: לייענען איידער איר פאָרזעצן
 
-לאָגינג אין Roblox VNG פֿאַר די ערשטער מאָל מייגרייץ דיין חשבון צו VNG . Roblox זאגט אַז איר וועט ניט מער קענען צו נוצן דעם חשבון אין די גלאבאלע Roblox אַפּ.
+לאָגינג אין Roblox VNG פֿאַר די ערשטער מאָל מייגרייץ דיין חשבון צו VNG. Roblox זאגט אַז איר וועט ניט מער קענען צו נוצן דעם חשבון אין די גלאבאלע Roblox אַפּ.
 
 מייַכל דעם מיגראַטיאָן פון דעם חשבון ווי שטענדיק. Voidstrap קען נישט פאַרקערט עס. ונינסטאַללינג VNG אָדער דיסייבאַלינג דעם אָפּציע קען נישט ומקערן גלאבאלע חשבון אַקסעס. VNG חשבון און רעגיאָנאַל ריסטריקשאַנז וועט צולייגן.
 
 דאַונלאָודינג די טעקעס אַליין קען נישט מייגרייט דיין חשבון. סיינינג אין אָדער קאַטער מיט אַ יגזיסטינג חשבון קענען ויסשטעלן דעם חשבון צו מייגריישאַן.
 
-פאָרזעצן בלויז אויב איר אָננעמען לוזינג גלאבאלע אַפּ אַקסעס פֿאַר קיין חשבון איר נוצן מיט VNG . די יאָ קנעפּל אַנלאַקס נאָך צען סעקונדעס.</value>
+פאָרזעצן בלויז אויב איר אָננעמען לוזינג גלאבאלע אַפּ אַקסעס פֿאַר קיין חשבון איר נוצן מיט VNG. די יאָ קנעפּל אַנלאַקס נאָך צען סעקונדעס.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>ביסטו זיכער?</value>
@@ -1651,7 +1651,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
 טיפּ די פּינטלעך פראַזע געוויזן אונטן צו אָננעמען די ריסטריקשאַנז און פאָרזעצן.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} ס)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1693,7 +1693,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
     <value>ריסטאָר</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>לייענען Windows נעץ אַדאַפּטערז ...</value>
+    <value>לייענען Windows נעץ אַדאַפּטערז...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>ווארטן פֿאַר אַדמיניסטראַטאָר האַסקאָמע און אַפּלייינג MTU...</value>
@@ -1958,7 +1958,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
   <data name="FlagSearch.Label7" xml:space="preserve"><value>לעבן זוך</value></data>
   <data name="FlagSearch.Label8" xml:space="preserve"><value>לעבן פלאַג זוך</value></data>
   <data name="FlagSearch.Label9" xml:space="preserve"><value>זוכן פול נעמען אָדער טערמינען. פּינטלעך שוועבעלעך דערשייַנען ערשטער. עקספּאָרט כולל אַלע וואָס ריכטן באַוווסט וואַלועס.</value></data>
-  <data name="FlagSearch.Label10" xml:space="preserve"><value>אַרייַן פאָן נאָמען אָדער קיווערד ...</value></data>
+  <data name="FlagSearch.Label10" xml:space="preserve"><value>אַרייַן פאָן נאָמען אָדער קיווערד...</value></data>
   <data name="FlagSearch.Label11" xml:space="preserve"><value>אַרויספירן רעזולטאַטן</value></data>
   <data name="FlagSearch.Label12" xml:space="preserve"><value>אַלע וואַלועס</value></data>
   <data name="FlagSearch.Label13" xml:space="preserve"><value>אמת וואַלועס</value></data>
@@ -2142,7 +2142,7 @@ Roblox וועט ינסטאַלירן ווען איר קאַטער עס מיטVoi
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>אַרייַן אַ שפּיל שייַן צו לאָדן די סאַבפּלייסיז אויטאָמאַטיש.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>ריאָופּן דעם קוויטל צו פּרובירן ווידער.</value></data>
   <data name="Shortcuts.SubplaceInvalidId" xml:space="preserve"><value>אַרייַן אַ גילטיק נומעריק שפּיל שייַן.</value></data>
-  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>לאָודינג סאַבפּלאַץ ...</value></data>
+  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>לאָודינג סאַבפּלאַץ...</value></data>
   <data name="Shortcuts.SubplaceEmpty" xml:space="preserve"><value>די דערפאַרונג האט קיין ליסטעד סאַבפּלייסיז.</value></data>
   <data name="Shortcuts.SubplaceChoose" xml:space="preserve"><value>קלייַבן אַ סאַבפּלאַס אונטן.</value></data>
   <data name="Shortcuts.SubplaceTimeout" xml:space="preserve"><value>די בקשה האט צייט אויס. ריאָופּן דעם קוויטל צו פּרובירן ווידער.</value></data>
@@ -2506,7 +2506,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>טוישן די שריפֿט געניצט אין אַלע Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
-    <value>קלייַבן פאָנט ...</value>
+    <value>קלייַבן פאָנט...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
     <value>Discord סטאַטוס שפּראַך</value>
@@ -2734,7 +2734,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>ריפּלייסיז די טויט געזונט מיט דיין אייגענע אַודיאָ.</value>
   </data>
   <data name="Ui.Mods.ChooseSound" xml:space="preserve">
-    <value>קלייַבן געזונט ...</value>
+    <value>קלייַבן געזונט...</value>
   </data>
   <data name="Ui.Mods.RemoveCustomDeathSound" xml:space="preserve">
     <value>אַראָפּנעמען Custom Death Sound</value>
@@ -2875,7 +2875,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>דערפרישן די רשימה</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
-    <value>זוכן מאָדס ...</value>
+    <value>זוכן מאָדס...</value>
   </data>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>לייג מאָד</value>
@@ -3268,7 +3268,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>NVIDIA FFlags זענען בלויז פֿאַר אַוואַנסירטע ניצערס</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>די סעטטינגס טוישן די NVIDIA שאָפער פּראָפיל מיט Roblox . א פאַלש ווערט קענען נידעריקער דיין FPS, לייגן אַרייַנשרייַב פאַרהאַלטן, פאַרשאַפן סטאַטערז, וויזשאַוואַל גליטשיז אָדער קראַשיז און אפילו האַלטן Roblox פון סטאַרטינג. די ענדערונגען זענען געראטעוועט אין דיין NVIDIA שאָפער, אַזוי זיי בלייבן נאָך איר נאָענט אָדער נעם אַוועק Voidstrap.</value>
+    <value>די סעטטינגס טוישן די NVIDIA שאָפער פּראָפיל מיט Roblox. א פאַלש ווערט קענען נידעריקער דיין FPS, לייגן אַרייַנשרייַב פאַרהאַלטן, פאַרשאַפן סטאַטערז, וויזשאַוואַל גליטשיז אָדער קראַשיז און אפילו האַלטן Roblox פון סטאַרטינג. די ענדערונגען זענען געראטעוועט אין דיין NVIDIA שאָפער, אַזוי זיי בלייבן נאָך איר נאָענט אָדער נעם אַוועק Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>צו ופמאַכן זיי, עפֿענען דעם אַוואַנסירטע עדיטאָר און נוצן באַשטעטיק ניפּ, וואָס שטעלן יעדער NVIDIA באַשטעטיקן פֿאַר Roblox צוריק צו די שאָפער פעליקייַט. בלויז אויב איר קענען נישט באַשטעטיק זיי דאָ, דערהייַנטיקן אָדער ריינסטאַל דיין NVIDIA דריווערס צו ומקערן די דיפאָלץ.</value>
@@ -3676,7 +3676,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>מאַך ווו Voidstrap איז אינסטאַלירן. די אַפּ ריסטאַרט אויטאָמאַטיש ווען געטאן.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
-    <value>בלעטער ...</value>
+    <value>בלעטער...</value>
   </data>
   <data name="Ui.Channel.IncludePreReleaseVersions" xml:space="preserve">
     <value>אַרייַננעמען פאַר מעלדונג ווערסיעס</value>
@@ -4351,7 +4351,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>נאָענט (עסק)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>עצה: אָנהייבן מיט !yt, !w, !rbx אָדער !dev צו זוכן דעם פּלאַץ גלייך</value>
+    <value>עצה: אָנהייבן מיט!yt,!w,!rbx אָדער!dev צו זוכן דעם פּלאַץ גלייך</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>סטאַרטינג דעם בלעטערער</value>
@@ -4573,7 +4573,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>עפענען אין אן אנדער רעדאַקטאָר</value>
   </data>
   <data name="Ui.Misc.SavingThereUpdatesVoidstrapRightAway" xml:space="preserve">
-    <value>גלייך שפּאָרן דערהייַנטיקונגען Voidstrap .</value>
+    <value>גלייך שפּאָרן דערהייַנטיקונגען Voidstrap.</value>
   </data>
   <data name="Ui.Misc.SearchOptions" xml:space="preserve">
     <value>זוכן אָפּציעס</value>
@@ -4915,7 +4915,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>הינטערגרונט אַפּפּליקאַטיאָן ראַם קורס לימיט</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>לימאַץ די מאַקסימום ראַם קורס ווען די אַפּלאַקיישאַן איז פליסנדיק אין דער הינטערגרונט צו רעדוצירן די נוצן פון GPU און CPU .</value>
+    <value>לימאַץ די מאַקסימום ראַם קורס ווען די אַפּלאַקיישאַן איז פליסנדיק אין דער הינטערגרונט צו רעדוצירן די נוצן פון GPU און CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>נידעריק לאַטאַנסי מאָדעס</value>
@@ -5026,7 +5026,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>לייג אַן NVIDIA באַשטעטיקן צו אָנהייבן.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>אַרויספירן .ניפּ</value>
+    <value>אַרויספירן.ניפּ</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>קאָפּי פלאַגס</value>
@@ -5077,7 +5077,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>קלאָר אַלע</value>
   </data>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
-    <value>זוכן דורך שפּיל נאָמען, קריייטערז אָדער אָרט שייַן ...</value>
+    <value>זוכן דורך שפּיל נאָמען, קריייטערז אָדער אָרט שייַן...</value>
   </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>אינסטאַלירן</value>
@@ -5212,7 +5212,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>קאָליר טעמפּעראַטור</value>
   </data>
   <data name="Ui.Misc2.SearchLibraryByTitleArtistOr" xml:space="preserve">
-    <value>זוך ביבליאָטעק לויט טיטל, קינסטלער אָדער טיפּ ...</value>
+    <value>זוך ביבליאָטעק לויט טיטל, קינסטלער אָדער טיפּ...</value>
   </data>
   <data name="Ui.Misc2.RemoveTrack" xml:space="preserve">
     <value>אַראָפּנעמען שפּור</value>
@@ -5437,7 +5437,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>עפֿענען די אַנאַונסיז פיטער אין דיין בלעטערער</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>לאָודינג די לעצטע Roblox מודעות ...</value>
+    <value>לאָודינג די לעצטע Roblox מודעות...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>אראפקאפיע סערווירער</value>
@@ -5467,7 +5467,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>בלעטער און אויסקלייַבן פון אַלע דערווייַל בנימצא דיפּלוימאַנט טשאַנאַלז.</value>
   </data>
   <data name="Ui.Misc2.LoadingChannels" xml:space="preserve">
-    <value>לאָודינג טשאַנאַלז ...</value>
+    <value>לאָודינג טשאַנאַלז...</value>
   </data>
   <data name="Ui.Misc2.ChannelName" xml:space="preserve">
     <value>קאַנאַל נאָמען</value>
@@ -5542,7 +5542,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>לאָודינג נאטיצן</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>דאנק איר צו אַלעמען וואָס העלפּס צו האַלטן Voidstrap .</value>
+    <value>דאנק איר צו אַלעמען וואָס העלפּס צו האַלטן Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>ספּעציעלע מענטשן</value>
@@ -5784,7 +5784,7 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
     <value>ווארטן פֿאַר די מאָד וואָס איז שוין דזשענערייטאַד צו ענדיקן</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>דער הינטערגרונט פון די האָמעפּאַגע דאַרף סקרין רעקאָרדינג אַקסעס אויף macOS צו זען די Roblox היים פאַרשטעלן. לאָזן Voidstrap אין סיסטעם סעטטינגס, פּריוואַטקייט און זיכערהייט, סקרין רעקאָרדינג, און ריסטאַרט Voidstrap . עס לייענט בלויז די Roblox פֿענצטער און קיינמאָל רעקאָרדירן אָדער סאַוועס עפּעס.</value>
+    <value>דער הינטערגרונט פון די האָמעפּאַגע דאַרף סקרין רעקאָרדינג אַקסעס אויף macOS צו זען די Roblox היים פאַרשטעלן. לאָזן Voidstrap אין סיסטעם סעטטינגס, פּריוואַטקייט און זיכערהייט, סקרין רעקאָרדינג, און ריסטאַרט Voidstrap. עס לייענט בלויז די Roblox פֿענצטער און קיינמאָל רעקאָרדירן אָדער סאַוועס עפּעס.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>מאָד בלעטער</value>
@@ -6267,7 +6267,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>קער אויף די באַשטימען אָדער גיט אָנהייב רעקאָרדינג צו אָנהייבן.</value>
   </data>
   <data name="Ui.Clipper.StatusPreparingEncoder" xml:space="preserve">
-    <value>פּריפּערינג ייַזנוואַרג ווידעא ענקאָדער ...</value>
+    <value>פּריפּערינג ייַזנוואַרג ווידעא ענקאָדער...</value>
   </data>
   <data name="Ui.Clipper.StatusRecording" xml:space="preserve">
     <value>רעקאָרדינג</value>
@@ -6282,10 +6282,10 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>קלעמערל באַפער גרייט</value>
   </data>
   <data name="Ui.Clipper.StatusStarting" xml:space="preserve">
-    <value>אָנהייב כאַפּן ...</value>
+    <value>אָנהייב כאַפּן...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>יניטיאַליזינג GPU כאַפּן רערנ - ליניע ...</value>
+    <value>יניטיאַליזינג GPU כאַפּן רערנ - ליניע...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>געראטעוועט קליפּס</value>
@@ -6564,10 +6564,10 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>לויפֿט ראָבלאָקס אויף לינוקס דורך Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>מאָקטייל</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>ראָסעמאַרי</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>קאַנפיגיער ווי Rosemary לויפט די macOS ווערסיעס פון Roblox און Roblox Studio אויף Linux.</value>
@@ -7001,7 +7001,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>באַשטימען אַקאַונץ דאַרף Sober. Rosemary האלט זיין אייגענע לאָגין, אַזוי באַשטימען צו Soberצו נוצן געראטעוועט אַקאַונץ.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>פּאַפּ אַ .ROBLOSECURITY קיכל</value>
+    <value>פּאַפּ אַ.ROBLOSECURITY קיכל</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>קיין געראטעוועט אַקאַונץ נאָך. לייג איינער צו באַשטימען צווישן אַקאַונץ מיט אַ איין גיט.</value>
@@ -7016,7 +7016,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>באַשטימען און שפּיל</value>
   </data>
   <data name="Accounts.Switch" xml:space="preserve">
-    <value>באַשטימען</value>
+    <value>איבערבייטן</value>
   </data>
   <data name="Accounts.ExpiredDetail" xml:space="preserve">
     <value>די סעסיע איז אויסגעגאנגען. קלאָץ אין ווידער צו פאָרזעצן ניצן דעם חשבון.</value>
@@ -7220,7 +7220,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>קלייַבן אַ פּלוגין טעקע ערשטער.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>בלויז .רבקסם און .רבקסמקס פּלוגין טעקעס קענען זיין ארויס.</value>
+    <value>בלויז.רבקסם און.רבקסמקס פּלוגין טעקעס קענען זיין ארויס.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>די פּלוגין טעקע מוזן זיין אונטער 50 מב.</value>
@@ -7262,7 +7262,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>ריסטאָר</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>לייענען די ייקאַנז פון דיין Roblox בויען ...</value>
+    <value>לייענען די ייקאַנז פון דיין Roblox בויען...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>די ייקאַנז קען ניט זיין לייענען. קאַטער Roblox אַמאָל, און פּרובירן ווידער.</value>
@@ -7310,7 +7310,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>פאַרבינדן</value>
   </data>
   <data name="Ui.Mcp.Connecting" xml:space="preserve">
-    <value>קאַנעקטינג ...</value>
+    <value>קאַנעקטינג...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
     <value>קאָננעקטעד צו {0}. ריסטאַרט {0}אַזוי עס לאָודז Voidstrap.</value>
@@ -7593,7 +7593,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>אַרייַנפיר</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>ינסטאַלירן אַ מאָד פֿון אַ .ווסמאָד אָדער .זיפּ טעקע. איר קענט אויך פאַלן די טעקע אויף דעם בלאַט.</value>
+    <value>ינסטאַלירן אַ מאָד פֿון אַ.ווסמאָד אָדער.זיפּ טעקע. איר קענט אויך פאַלן די טעקע אויף דעם בלאַט.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
     <value>אַרויספירן דעם מאָד ווי אַ. ווסמאָד טעקע צו טיילן עס</value>
@@ -7605,7 +7605,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>בילדל</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>קלייַבן .יקאָ</value>
+    <value>קלייַבן.יקאָ</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>ייקאַן טעקעס (*.יקאָ)|*.ico</value>
@@ -7614,7 +7614,7 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
     <value>Voidstrap מאָדס (*. ווסמאָד, *. זיפּ)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>דער טעקע איז נישט אַ גילטיק .יקאָ בילדל.</value>
+    <value>דער טעקע איז נישט אַ גילטיק.יקאָ בילדל.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} קען נישט זיין ימפּאָרטיד:
@@ -7822,7 +7822,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} דורך @{2} איז נישט וועראַפייד.
 
-טאָן ניט ינסטאַלירן עס סייַדן איר צוטרוי @{2} . בלויז אָטאַמייטיד טשעקס געקוקט אין דעם מאָד, קיינער האט פּערסנאַלי באשטעטיקט אַז עס איז זיכער.
+טאָן ניט ינסטאַלירן עס סייַדן איר צוטרוי @{2}. בלויז אָטאַמייטיד טשעקס געקוקט אין דעם מאָד, קיינער האט פּערסנאַלי באשטעטיקט אַז עס איז זיכער.
 
 {3}
 
@@ -8455,10 +8455,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>קיין מאָדס פּאַסן נישט צו דײַן זוכן</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>ראָבלאָקס</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>ראָבלאָקס סטודיאָ</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>אימפּאָרטירן באַשטימונגען</value>
@@ -8482,7 +8482,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>.NET לויפֿצײַט־סבֿיבֿה</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>.נעץ {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>קלײַב אַן אַפּ</value>
@@ -9132,7 +9132,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>פּריוואַטער סערווער</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>ר$ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>קאָנטראָללער</value>
@@ -9572,13 +9572,13 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>דאַונלאָודיד</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>טשעק פֿאַר Sober ...</value>
+    <value>טשעק פֿאַר Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>טשעק פֿאַר Roblox ...</value>
+    <value>טשעק פֿאַר Roblox...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>ינסטאָלינג Sober, דאָס קען נעמען אַ ביסל מינוט ...</value>
+    <value>ינסטאָלינג Sober, דאָס קען נעמען אַ ביסל מינוט...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
     <value>Sober קען נישט זיין אינסטאַלירן</value>
@@ -9605,7 +9605,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>אַראָפּנעמען Sober און אַלע זייַן דאַטן? Roblox וועט דאַרפֿן צו זיין דאַונלאָודיד ווידער.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>רימוווינג Sober ...</value>
+    <value>רימוווינג Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
     <value>Sober איז אַוועקגענומען.</value>
@@ -9869,7 +9869,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ראַדיאַל</value>
   </data>
   <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
-    <value>טיפּ אָדער פּאַפּ פלאַגס דאָ אין JSON פֿאָרמאַט ...
+    <value>טיפּ אָדער פּאַפּ פלאַגס דאָ אין JSON פֿאָרמאַט...
 בייַשפּיל:
 {
   "FFlagDebugDisplayFPS": "True",
@@ -10443,7 +10443,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>Roblox Wrapped קען נישט ענדיקן לאָודינג רעכט איצט. פּרוּווט רעפרעשינג אָדער קאָנטראָלירן דיין קשר.</value>
   </data>
   <data name="Ui.Wrapped.Loading" xml:space="preserve">
-    <value>קלייַבן דיין {0} Roblox געשיכטע ...</value>
+    <value>קלייַבן דיין {0} Roblox געשיכטע...</value>
   </data>
   <data name="Ui.Wrapped.SignIn" xml:space="preserve">
     <value>צייכן אין מיט Roblox</value>
@@ -10506,7 +10506,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>ראָבלאָקס אָפּגעשטעלט די ריסיץ און {0} געקומען צוריק ליידיק.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
-    <value>מי ר האב ן אומעטום געקוקט . אפילו אונטער דער מאַפּע. גאָרנישט.</value>
+    <value>מי ר האב ן אומעטום געקוקט. אפילו אונטער דער מאַפּע. גאָרנישט.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
     <value>{0}? קיינמאָל געהערט פון איר.</value>
@@ -10795,5 +10795,185 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>נאָר צוויי פרענדז דערפאַרונג שפּיץ צוזאַמענאַרבעט.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>חשבון אַקשאַנז</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>אַראָפּנעמען פון Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>דאָס דיליץ די געראטעוועט לאָגין פֿון Voidstrap. דיין Roblox חשבון איז נישט פארענדערט.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>טראַנזאַקשאַנז</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>זען יעדער Robux קויפן, פאַרקויף און פּייאַוט אויף דעם חשבון.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>טראַנזאַקשאַנז</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux טעטיקייט פֿאַר דעם חשבון</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>עפענען אויף ראָבלאָקס</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>טיפּ פון טראַנסאַקטיאָן</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>דאַטע קייט</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>טאָטאַלס ​​נאָכגיין די דאַטע קייט, די רשימה גייט די טיפּ.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>פּערטשאַסאַז</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>סאַלעס</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>ראָבוקס פּערטשאַסיז</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>גרופע פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>פּרעמיע פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>ראָבוקס טראַנספערס</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>טריידז</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>דעוועלאָפּער עקסטשאַנגע</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>צוגעבן פארקויפונג</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>קאָמיסיעס</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>אַד פאַרברענגען</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ריפאַנדז</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>היינט</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>לעצטע 7 טעג</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>לעצטע 30 טעג</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>לעצטע יאָר</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ינקאַמינג Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>אַוטגאָוינג ראָבוקס</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>פּענדינג Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>ראָבוקס פון פארקויפונג אַז ראָבלאָקס איז נאָך פּראַסעסינג.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>קיין טעטיקייט אין דעם קייט.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>אַקטיוויטעט</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>קיין טראַנזאַקשאַנז פֿאַר דעם טיפּ אויף דעם חשבון.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>ווייזן {0} טראַנזאַקשאַנז</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>אַלע {0} טראַנזאַקשאַנז</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ווייזונג די לעצטע {0} טראַנזאַקשאַנז. קלייַבן אַ טיפּ צו פאַרמינערן די רשימה.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>פּענדינג</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>ווייַזן מער</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>דעם חשבון האט קיין געראטעוועט לאָגין. לייג עס ווידער אין אַקאַונט מאַנאַגער.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox האט נישט אָננעמען דעם געראטעוועט לאָגין. קלאָץ אין ווידער אין אַקאַונט מאַנאַגער.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox איז לימיטעד ריקוועס רעכט איצט. פּרוּווט ווידער אין אַ מינוט.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>טראַנזאַקשאַנז קען ניט זיין לאָודיד. פּרוּווט ווידער אין אַ מאָמענט.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>פּרעמיום סטיפּענדיעס</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>פארקויפונג פון סכוירע</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>ראָבוקס פּערטשאַסיז</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>פּרעמיום סטיפּענדיעס</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>פּרעמיע פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>גרופע פּרעמיע פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>גרופע פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>האַנדל פאַרדינסט</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>צוגעבן פארקויפונג</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>אַד רעוועך</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>פּערטשאַסאַז</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>האַנדל קאָס</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>אַד פאַרברענגען</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>דעוועלאָפּער עקסטשאַנגע</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>גרופע אַד רעוועך</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>באַשטעלונג פּייאַוץ</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>גרופּע באַשטעלונג פּייאַוץ</value>
   </data>
 </root>

@@ -355,7 +355,7 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
     <value>Sábháil</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Láithreacht Saibhir Discord</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Cabhrú</value>
@@ -563,7 +563,7 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
 Mura bhfuil, tuairiscigh an eisceacht seo trí [ eisiúintGitHub ]({1}) mar aon le cóip den logchomhad a cruthaíodh.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>EisceachtVoidstrap</value>
+    <value>Eisceacht Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Saincheaptha</value>
@@ -647,10 +647,10 @@ Mura bhfuil, tuairiscigh an eisceacht seo trí [ eisiúintGitHub ]({1}) mar aon 
     <value>Voxel (Céim 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>Díreach 3D 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>Díreach 3D 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>Freastalaí príobháideach</value>
@@ -701,7 +701,7 @@ Mura bhfuil, tuairiscigh an eisceacht seo trí [ eisiúintGitHub ]({1}) mar aon 
     <value>Gorm</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Strap folamh</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>UasghrádaíodhVoidstrap go leagan nua</value>
@@ -1353,7 +1353,7 @@ Ar mhaith leat mód tástála a chumasú?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Vulcán</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Luchtaigh</value>
@@ -1403,7 +1403,7 @@ Ar mhaith leat mód tástála a chumasú?</value>
     <value>Stiúideo</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox Stiúideo</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Logs imreoir</value>
@@ -3721,7 +3721,7 @@ Cad ba mhaith leat a dhéanamh?</value>
     <value>Taispeánann sé Voidstraps discord RPC.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>Strap neamhní RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Athshocrú monarchan</value>
@@ -8459,7 +8459,7 @@ Ceadaigh é?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox Stiúideo</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Iompórtáil socruithe</value>
@@ -8806,7 +8806,7 @@ Rannpháirtithe: {2}</value>
     <value>Cuireann sé cosc ar bharra teidil Roblox sleamhnú anuas nuair a shroicheann do luch barr an scáileáin i lánscáileán.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>Cluiche Roblox VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>Seinn Roblox i do headset trí SteamVR</value>
@@ -9166,7 +9166,7 @@ Suiteáil SteamVR anois?</value>
     <value>Aiseolas láidir</value>
   </data>
   <data name="Ui.Controller.Fps" xml:space="preserve">
-    <value>FPS</value>
+    <value>CCT</value>
   </data>
   <data name="Ui.Controller.Preview" xml:space="preserve">
     <value>Aiseolas réamhamhairc</value>
@@ -9774,10 +9774,10 @@ Roghnaigh fillteán eile agus bain triail eile as.</value>
     <value>Próiseáil...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Cluiche Roblox FFlag</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Tiománaithe NVIDIA</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Cothromaithe, Molta</value>
@@ -10796,5 +10796,185 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Níl ach beirt chairde ag fulaingt buaicobair foirne.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Gníomhartha cuntais</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Bain as Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Scriosann sé seo an logáil isteach sábháilte ó Voidstrap. Níl do chuntas Roblox athraithe.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Idirbhearta</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Féach ar gach ceannachán, díolachán agus íocaíocht Robux ar an gcuntas seo.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Idirbhearta</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Gníomhaíocht Robux don chuntas seo</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Oscail ar Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Cineál idirbhirt</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Raon dáta</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Leanann iomláin an raon dáta, leanann an liosta an cineál.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Ceannacháin</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Díolacháin</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Ceannaíonn Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Íocaíochtaí grúpa</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Íocaíochtaí préimhe</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Aistrithe Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Ceirdeanna</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Malartú Forbróirí</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Díolacháin chleamhnaithe</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Coimisiúin</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Caitheamh fógraí</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Aisíocaíochtaí</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Inniu</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 lá anuas</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 lá anuas</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>An bhliain seo caite</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux ag teacht isteach</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ag dul as oifig</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux ar feitheamh</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux ó dhíolacháin go bhfuil Roblox fós ag próiseáil.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Níl aon ghníomhaíocht sa raon seo.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Gníomhaíocht</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Níl aon idirbhearta don chineál seo ar an gcuntas seo.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} idirbheart á dtaispeáint</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Gach {0} idirbheart</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Na {0} idirbheart is nuaí á dtaispeáint. Roghnaigh cineál chun an liosta a chaolú.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Ar feitheamh</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Taispeáin níos mó</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Níl aon logáil isteach sábháilte ag an gcuntas seo. Cuir leis arís é sa Bhainisteoir Cuntas.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Níor ghlac Roblox leis an logáil isteach sábháilte seo. Sínigh isteach arís sa Bhainisteoir Cuntas.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Tá Roblox ag cur teorainn le hiarratais faoi láthair. Bain triail eile as i gceann nóiméid.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Níorbh fhéidir na hidirbhearta a lódáil. Bain triail eile as i gceann nóiméad.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Páirteanna préimhe</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Díolachán earraí</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Ceannaíonn Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Páirteanna préimhe</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Íocaíochtaí préimhe</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Íocaíochtaí préimhe grúpa</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Íocaíochtaí grúpa</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Tuilleamh trádála</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Díolacháin chleamhnaithe</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Ioncam ó fhógraíocht</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Ceannacháin</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Costais trádála</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Caitheamh fógraí</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Malartú Forbróirí</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Ioncam fógraíochta grúpa</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Íocaíochtaí rannpháirtíochta</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Íocaíochtaí rannpháirtíochta grúpa</value>
   </data>
 </root>

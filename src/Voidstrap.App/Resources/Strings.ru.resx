@@ -712,7 +712,7 @@
     <value>Настройте другие различные настраиваемые параметры.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Должен быть в формате .ico с размерами 16пикс до 128пикс. Чтобы использовать его, установите Иконку как "Пользовательский".</value>
+    <value>Должен быть файлом .ico с несколькими размерами от 16 до 128 пикселей. Чтобы использовать его, выберите «Пользовательский» в поле иконки.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Пользовательская Иконка</value>
@@ -2545,10 +2545,10 @@ Roblox будет скачан при первом запуске через Voi
     <value>Хотите пропустить это базовое руководство?</value>
   </data>
   <data name="Tutorial.Home" xml:space="preserve">
-    <value>Домашние шоу представлены и рекомендованы игры Roblox. Выберите «Играть в игре», чтобы запустить ее.</value>
+    <value>На главной странице показаны избранные и рекомендованные игры Roblox. Выберите «Играть» у игры, чтобы запустить её.</value>
   </data>
   <data name="Tutorial.Sidebar" xml:space="preserve">
-    <value>Используйте боковую панель для переключения между основными страницами настроек. Развертывание управляет запуском Roblox, а внешний вид меняет внешний вид Voidstrap.</value>
+    <value>Используйте боковую панель для переключения между основными страницами настроек. Развертывание управляет запуском Roblox, а раздел «Внешний вид» меняет оформление Voidstrap.</value>
   </data>
   <data name="Tutorial.SidebarToggle" xml:space="preserve">
     <value>Используйте эту кнопку, чтобы свернуть боковую панель до значков или развернуть ее, чтобы отобразить названия страниц.</value>
@@ -3571,7 +3571,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Снижать потребление ресурсов, когда Roblox не в фокусе</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Сваха из ремней Бездны</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Включить</value>
@@ -3652,7 +3652,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Никогда не позволять Voidstrap выбирать сервер для этой игры</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Идентификатор места</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Снова разрешить Voidstrap выбирать серверы для этой игры</value>
@@ -3676,7 +3676,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Voidstrap прекращает попытки после стольких переподключений, чтобы никогда не зациклиться.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Присоединиться к API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Какую точку подключения Roblox Voidstrap запрашивает для расположения серверов. Меняйте, только если подключение перестало работать.</value>
@@ -3886,7 +3886,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Закрывать при выходе из этой игры</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Идентификатор места</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Место установки</value>
@@ -3940,7 +3940,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Показывает Discord RPC от Voidstrap.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>RPC Бездны</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>Сброс до заводских настроек</value>
@@ -4444,7 +4444,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Включить виньетку для уменьшения укачивания.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Микропрофилировщик</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Включить сервер микропрофайлера Roblox.</value>
@@ -4846,7 +4846,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Графический движок, который Wine использует для Studio. DXVK подходит большинству систем.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Дикий игровой режим</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Просит GameMode настроить систему, пока работает Studio.</value>
@@ -5110,7 +5110,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Переопределения, влияющие на работу GPU и функции драйвера.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>БАР изменяемого размера</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Позволяет CPU обращаться ко всей памяти GPU на поддерживаемых системах.</value>
@@ -5224,7 +5224,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Управляйте своими FastFlags. Галочка в Preset означает, что флаг есть в настройках FFlag, крестик означает, что его нет.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Предустановка</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Перейдите в настройки FFlag, чтобы добавить Preset FFlags.</value>
@@ -5350,7 +5350,7 @@ Roblox будет скачан при первом запуске через Voi
     <value>Сведения</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>ФФлаги</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Время в игре</value>
@@ -6039,7 +6039,7 @@ Voidstrap не смог записать в папку рабочего стол
     <value>Меню приложений</value>
   </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
-    <value>RoReview</value>
+    <value>РоОбзор</value>
   </data>
   <data name="Ui.Session.Review" xml:space="preserve">
     <value>отзыв</value>
@@ -6870,10 +6870,10 @@ Voidstrap не смог записать в папку рабочего стол
     <value>Запускает Roblox в Linux через Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Моктейль</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Розмари</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Настройте, как Rosemary запускает версии Roblox и Roblox Studio для macOS в Linux.</value>
@@ -7331,10 +7331,10 @@ Voidstrap не смог записать в папку рабочего стол
     <value>Сеанс истёк</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>Робукс</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Премиум</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Друзья</value>
@@ -7872,7 +7872,7 @@ Voidstrap не смог записать в папку рабочего стол
     <value>Новый файл</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>хуки/helper.ts или pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Удалить файл</value>
@@ -8163,7 +8163,7 @@ Voidstrap перед установкой сверяет каждый файл �
 
 {0}
 
-Перекрывающиеся моды могут привести к странному виду или поведению Roblox, но это не может привести к сбою Voidstrap. Отключите один из них, если что то работает не так.</value>
+Перекрывающиеся моды могут привести к странному виду или поведению Roblox, но это не может привести к сбою Voidstrap. Отключите один из них, если что-то работает не так.</value>
   </data>
   <data name="Ui.VoidstrapMods.ModSettings" xml:space="preserve">
     <value>Настройки мода</value>
@@ -8762,10 +8762,10 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Нет модов, соответствующих Вашему поиску</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>Роблокс</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Роблокс Студия</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Импорт настроек</value>
@@ -9112,7 +9112,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Не даёт строке заголовка Roblox выезжать, когда мышь доходит до верхнего края экрана в полноэкранном режиме.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>Роблокс VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>Играйте в Roblox в гарнитуре через SteamVR</value>
@@ -9124,7 +9124,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>SteamVR не установлен. Сначала установите его из раздела VR на странице Менеджера.</value>
   </data>
   <data name="Vr.VulkanWarning" xml:space="preserve">
-    <value>Из-за вашего FastFlags Roblox предпочитает Vulkan, но Roblox VR работает только с DirectX 11. Все равно запустить в VR?</value>
+    <value>Из-за ваших FastFlags Roblox предпочитает Vulkan, но Roblox VR работает только с DirectX 11. Всё равно запустить в VR?</value>
   </data>
   <data name="Vr.InstallWarning" xml:space="preserve">
     <value>Voidstrap устанавливает SteamVR через Steam и запускает Roblox в вашей гарнитуре, но некоторые функции Voidstrap не могут достичь SteamVR:
@@ -9439,7 +9439,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Приватный сервер</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} реалов $</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Контроллер</value>
@@ -9472,7 +9472,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Сильная обратная связь</value>
   </data>
   <data name="Ui.Controller.Fps" xml:space="preserve">
-    <value>FPS</value>
+    <value>ФПС</value>
   </data>
   <data name="Ui.Controller.Preview" xml:space="preserve">
     <value>Предварительный просмотр отзыва</value>
@@ -10080,7 +10080,7 @@ Voidstrap блокирует программы, другие папки и Ва
     <value>Обработка...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Роблокс FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -11102,5 +11102,185 @@ Voidstrap блокирует программы, другие папки и Ва
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Всего два приятеля, переживающие пик командной работы.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Действия с аккаунтом</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Удалить из Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Это удалит сохраненный логин из Voidstrap. Ваша учетная запись Roblox не изменилась.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Транзакции</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Просматривайте все покупки, продажи и выплаты Robux на этом аккаунте.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Транзакции</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Активность Robux для этого аккаунта</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Открыть в Роблоксе</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Тип транзакции</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Диапазон дат</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Итоговые значения соответствуют диапазону дат, а список соответствует типу.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Покупки</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Продажи</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Покупки Робукса</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Групповые выплаты</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Премиальные выплаты</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Робакс трансферы</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Сделки</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Обмен разработчиками</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Партнерские продажи</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>комиссии</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Расходы на рекламу</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Возвраты</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Прошлые 7 дней</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Прошлые 30 дней</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Прошлый год</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Входящий Робукс</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Исходящий Робукс</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>В ожидании Робакса</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux от продаж, которые Roblox все еще обрабатывает.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>В этом диапазоне активности нет.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>На этом счете нет транзакций данного типа.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Показаны транзакции: {0}</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Все транзакции {0}</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Показаны новейшие транзакции {0}. Выберите тип, чтобы сузить список.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>В ожидании</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Показать больше</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>В этой учетной записи нет сохраненного логина. Добавьте его еще раз в Менеджере аккаунта.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox не принял этот сохраненный логин. Войдите еще раз в Менеджер аккаунта.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox сейчас ограничивает количество запросов. Повторите попытку через минуту.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Не удалось загрузить транзакции. Повторите попытку через минуту.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Премиальные стипендии</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Продажа товаров</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Покупки Робукса</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Премиальные стипендии</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Премиальные выплаты</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Выплаты групповых премий</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Групповые выплаты</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Торговый доход</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Партнерские продажи</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Доход от рекламы</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Покупки</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Торговые издержки</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Расходы на рекламу</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Обмен разработчиками</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Доход от рекламы группы</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Выплаты за участие</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Выплаты за участие в группе</value>
   </data>
 </root>

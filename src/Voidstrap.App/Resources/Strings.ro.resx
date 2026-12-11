@@ -2893,7 +2893,7 @@ Ce vrei să faci?</value>
     <value>Încă nu ai seturi de cursoare. Apasă Nou pentru a crea unul sau importă un zip.</value>
   </data>
   <data name="Ui.Mods.Folder" xml:space="preserve">
-    <value>Folder</value>
+    <value>Pliant</value>
   </data>
   <data name="Ui.Mods.OpenTheCursorSetsFolder" xml:space="preserve">
     <value>Deschide folderul cu seturi de cursoare</value>
@@ -3400,7 +3400,7 @@ Ce vrei să faci?</value>
     <value>Cât de solide par pătratele</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Știfturi</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Modelul de studs de pe piese</value>
@@ -3637,7 +3637,7 @@ Ce vrei să faci?</value>
     <value>Nu lăsa niciodată Voidstrap să aleagă serverul pentru acest joc</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Id-ul locului</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Lasă din nou Voidstrap să aleagă serverele pentru acest joc</value>
@@ -3661,7 +3661,7 @@ Ce vrei să faci?</value>
     <value>Voidstrap se oprește după atâtea reconectări ca să nu intre niciodată în buclă.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Alăturați-vă API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Ce endpoint de alăturare Roblox interoghează Voidstrap pentru locația serverelor. Schimbă doar dacă alăturările nu mai funcționează.</value>
@@ -3871,7 +3871,7 @@ Ce vrei să faci?</value>
     <value>Închide la ieșirea din acel joc</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID loc</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Locația instalării</value>
@@ -4606,7 +4606,7 @@ Ce vrei să faci?</value>
     <value>Sesiune </value>
   </data>
   <data name="Ui.Session.Server" xml:space="preserve">
-    <value>  ·  Server </value>
+    <value>· Server</value>
   </data>
   <data name="Ui.Session.ChatWithFriends" xml:space="preserve">
     <value>Discută cu prietenii</value>
@@ -4765,7 +4765,7 @@ Ce vrei să faci?</value>
     <value>Caută în fișier</value>
   </data>
   <data name="Ui.Misc.Live" xml:space="preserve">
-    <value>Live</value>
+    <value>Trăi</value>
   </data>
   <data name="Ui.Misc.RebuildWhileYouType" xml:space="preserve">
     <value>Reconstruiește în timp ce scrii</value>
@@ -5095,7 +5095,7 @@ Ce vrei să faci?</value>
     <value>Suprascrieri care afectează comportamentul GPU și funcțiile driverului.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>BAR redimensionabil</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Permite procesorului accesul la toată memoria GPU pe sistemele compatibile.</value>
@@ -5209,7 +5209,7 @@ Ce vrei să faci?</value>
     <value>Gestionează FastFlags. O bifă la Preset înseamnă că flagul e disponibil în setările FFlag, iar un X că nu e.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Presetat</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Mergi la setările FFlag pentru a adăuga FFlags Preset.</value>
@@ -5335,7 +5335,7 @@ Ce vrei să faci?</value>
     <value>Informații</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>Fflags</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Timp de joc</value>
@@ -6567,7 +6567,7 @@ Eroare: {0}</value>
     <value>Prezență bogată în discord</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
-    <value>OK</value>
+    <value>Bine</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
@@ -6873,7 +6873,7 @@ Eroare: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rozmarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Setează cum rulează Rosemary versiunile macOS ale Roblox și Roblox Studio pe Linux.</value>
@@ -7872,7 +7872,7 @@ Modurile Voidstrap pot schimba modul în care funcționează Voidstrap și setă
     <value>Fișier nou</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts sau pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Șterge fișier</value>
@@ -9439,7 +9439,7 @@ Instalați SteamVR acum?</value>
     <value>Server privat</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Controler</value>
@@ -11102,5 +11102,185 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Doar doi prieteni care se confruntă cu lucrul în echipă de vârf.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Acțiuni în cont</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Scoateți din Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Aceasta șterge autentificarea salvată din Voidstrap. Contul tău Roblox nu este schimbat.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Tranzacții</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Vedeți fiecare achiziție, vânzare și plată Robux din acest cont.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Tranzacții</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Activitate Robux pentru acest cont</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Deschide pe Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Tipul tranzacției</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Interval de date</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totalurile urmează intervalul de date, lista urmează tipul.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Achizitii</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Vânzări</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Achiziții Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Plăți de grup</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Plăți premium</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Transferuri Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>meserii</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Schimb pentru dezvoltatori</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Vânzări afiliate</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>comisioane</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Cheltuieli publicitare</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Rambursări</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Astăzi</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Ultimele 7 zile</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Ultimele 30 de zile</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Anul trecut</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux sosit</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ieșit</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux în așteptare</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux din vânzările pe care Roblox încă le procesează.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Nicio activitate în acest interval.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Activitate</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Nu există tranzacții pentru acest tip în acest cont.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Se afișează {0} tranzacții</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Toate cele {0} tranzacții</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Se afișează cele mai noi {0} tranzacții. Alegeți un tip pentru a restrânge lista.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Arată mai multe</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Acest cont nu are date de conectare salvate. Adăugați-l din nou în Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox nu a acceptat această autentificare salvată. Conectați-vă din nou în Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox limitează solicitările chiar acum. Încercați din nou peste un minut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Tranzacțiile nu au putut fi încărcate. Încercați din nou peste un moment.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Stipendii premium</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Vânzări de mărfuri</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Achiziții Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Stipendii premium</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Plăți premium</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Plăți premium de grup</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Plăți de grup</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Câștiguri comerciale</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Vânzări afiliate</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Venituri din reclame</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Achizitii</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Costurile comerciale</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Cheltuieli publicitare</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Schimb pentru dezvoltatori</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Venituri din anunțuri de grup</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Plăți de implicare</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Plăți de implicare în grup</value>
   </data>
 </root>

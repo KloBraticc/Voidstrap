@@ -3421,7 +3421,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>사각형이 얼마나 단단해 보이는지</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>스터드</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>파트의 studs 무늬</value>
@@ -3577,7 +3577,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>Roblox에 포커스가 없을 때 리소스 줄이기</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>보이드스트랩 매치메이커</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>사용</value>
@@ -3658,7 +3658,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>이 게임에서는 Voidstrap이 서버를 선택하지 않도록 함</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>장소 ID</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>이 게임에서 다시 Voidstrap이 서버를 선택하도록 함</value>
@@ -3682,7 +3682,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>Voidstrap은 루프에 빠지지 않도록 이 횟수만큼 재연결한 후 시도를 멈춥니다.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>API 가입</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Voidstrap이 서버 위치를 묻는 Roblox 참여 엔드포인트입니다. 참여가 작동하지 않을 때만 변경하십시오.</value>
@@ -3892,7 +3892,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>해당 게임을 나가면 닫기</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>장소 ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>설치 위치</value>
@@ -3946,7 +3946,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>Voidstrap의 Discord RPC를 표시합니다.</value>
   </data>
   <data name="Ui.Channel.VoidstrapRPC" xml:space="preserve">
-    <value>Voidstrap RPC</value>
+    <value>보이드스트랩 RPC</value>
   </data>
   <data name="Ui.Channel.FactoryReset" xml:space="preserve">
     <value>초기화</value>
@@ -4450,7 +4450,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>멀미를 줄이기 위해 비네트를 사용합니다.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>마이크로 프로파일러</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Roblox 마이크로프로파일러 서버를 사용합니다.</value>
@@ -4852,7 +4852,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>Wine이 Studio에 사용하는 그래픽 백엔드입니다. 대부분의 시스템에는 DXVK가 적합합니다.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>야생 게임 모드</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Studio가 실행되는 동안 GameMode에 시스템 조정을 요청합니다.</value>
@@ -5116,7 +5116,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>GPU 동작과 드라이버 기능에 영향을 주는 재정의입니다.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>크기 조정 가능한 바</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>지원되는 시스템에서 CPU가 GPU 메모리 전체에 접근할 수 있게 합니다.</value>
@@ -5203,7 +5203,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>시작하려면 NVIDIA 설정을 추가하십시오.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>.NIP 내보내기</value>
+    <value> .NIP 내보내기</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>플래그 복사</value>
@@ -5230,7 +5230,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>FastFlags를 관리합니다. Preset의 체크 표시는 플래그가 FFlag 설정에 있다는 뜻이고, X 표시는 없다는 뜻입니다.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>프리셋</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Preset FFlags를 추가하려면 FFlag 설정으로 이동하십시오.</value>
@@ -5341,7 +5341,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>커뮤니티 모드는 TheKliko가 Kliko의 모드 로더용으로 관리하는 Kliko's Mods와 GameBanana의 Roblox 제출물을 보여 줍니다. Voidstrap은 어느 쪽과도 제휴하거나 보증받지 않았습니다. 모든 모드, 이미지, 설명은 각 항목에 표기된 제작자의 것입니다. Voidstrap은 공개 데이터만 읽으며 사용자를 대신해 아무것도 업로드하지 않습니다.</value>
   </data>
   <data name="Ui.Misc2.GithubComKlikosModloaderMarketplace" xml:space="preserve">
-    <value>github.com/klikos modloader/marketplace</value>
+    <value>github.com/klikos 모드로더/마켓플레이스</value>
   </data>
   <data name="Ui.Misc2.ModGenerator" xml:space="preserve">
     <value>모드 생성기</value>
@@ -5356,7 +5356,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>정보</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>F플래그</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>플레이 시간</value>
@@ -5755,7 +5755,7 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
     <value>Base64 붙여 넣기</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>?이(가) ?에 연결할 수 없습니다</value>
+    <value>?이(가)?에 연결할 수 없습니다</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>커서 미리 보기</value>
@@ -6639,7 +6639,7 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
     <value>로블록스 스튜디오</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>냉정한</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>로블록스 VNG</value>
@@ -7331,10 +7331,10 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
     <value>세션 만료됨</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>로벅스</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>프리미엄</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>친구</value>
@@ -7526,7 +7526,7 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
     <value>먼저 플러그인 파일을 선택하십시오.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>.rbxm 및 .rbxmx 플러그인 파일만 게시할 수 있습니다.</value>
+    <value>.rbxm 및.rbxmx 플러그인 파일만 게시할 수 있습니다.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>플러그인 파일은 50MB 미만이어야 합니다.</value>
@@ -7872,7 +7872,7 @@ Voidstrap 모드는 Voidstrap의 작동 방식과 설정을 변경할 수 있습
     <value>새 파일</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>후크/helper.ts 또는 Pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>파일 삭제</value>
@@ -7899,10 +7899,10 @@ Voidstrap 모드는 Voidstrap의 작동 방식과 설정을 변경할 수 있습
     <value>가져오기</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>.vsmod 또는 .zip 파일에서 모드를 설치합니다. 이 페이지에 파일을 끌어다 놓을 수도 있습니다.</value>
+    <value>.vsmod 또는.zip 파일에서 모드를 설치합니다. 이 페이지에 파일을 끌어다 놓을 수도 있습니다.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>이 모드를 공유할 수 있도록 .vsmod 파일로 내보냅니다</value>
+    <value>이 모드를 공유할 수 있도록.vsmod 파일로 내보냅니다</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>아이콘 변경</value>
@@ -7911,7 +7911,7 @@ Voidstrap 모드는 Voidstrap의 작동 방식과 설정을 변경할 수 있습
     <value>아이콘</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>.ico 선택</value>
+    <value> .ico 선택</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>아이콘 파일 (*.ico)|*.ico</value>
@@ -8762,10 +8762,10 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>검색과 일치하는 모드가 없습니다</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>로블록스</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>로블록스 스튜디오</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>설정 가져오기</value>
@@ -9112,7 +9112,7 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>전체 화면에서 마우스가 화면 위쪽 끝에 닿을 때 Roblox 제목 표시줄이 내려오지 않도록 합니다.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>로블록스VR</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR를 통해 헤드셋에서 Roblox를 플레이하세요</value>
@@ -10080,10 +10080,10 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
     <value>처리 중...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Roblox FF플래그</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA F플래그</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>균형잡힌, 권장</value>
@@ -10738,7 +10738,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>공허끈으로 포장됨 {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>공허끈으로 포장된 {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>Roblox에 로그인하거나 사용자 이름을 입력하여 {0} Wrapped을(를) 생성하세요.</value>
@@ -11102,5 +11102,185 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>최고의 팀워크를 경험하고 있는 두 명의 친구입니다.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>계정 작업</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>보이드스트랩에서 제거</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>이렇게 하면 Voidstrap에 저장된 로그인이 삭제됩니다. 귀하의 Roblox 계정은 변경되지 않습니다.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>업무</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>이 계정에서 Robux의 모든 구매, 판매 및 지급을 확인하세요.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>업무</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>이 계정의 Robux 활동</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox에서 열기</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>거래 유형</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>기간</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>총계는 날짜 범위를 따르고 목록은 유형을 따릅니다.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>구매</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>매상</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux 구매</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>그룹 지급</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>프리미엄 지불금</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux 전송</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>거래</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>개발자 교류</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>제휴판매</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>커미션</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>광고비</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>환불</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>지난 7일</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>지난 30일</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>작년</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>들어오는 Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>나가는 Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>보류 중인 Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox가 아직 처리 중인 판매의 Robux입니다.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>이 범위에는 활동이 없습니다.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>활동</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>이 계정에는 이 유형의 거래가 없습니다.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} 거래 표시 중</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>모든 {0} 거래</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>최신 {0} 거래를 표시합니다. 목록 범위를 좁히려면 유형을 선택하세요.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>보류 중</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>이 계정에는 저장된 로그인이 없습니다. 계정 관리자에서 다시 추가하세요.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox는 이 저장된 로그인을 승인하지 않았습니다. 계정 관리자에 다시 로그인하세요.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox는 현재 요청을 제한하고 있습니다. 잠시 후에 다시 시도해 보세요.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>거래를 로드할 수 없습니다. 잠시 후에 다시 시도해 보세요.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>보험료</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>상품 판매</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux 구매</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>보험료</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>프리미엄 지불금</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>그룹 보험료 지급</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>그룹 지급</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>무역 수익</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>제휴판매</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>광고 수익</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>구매</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>무역비용</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>광고비</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>개발자 교류</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>단체광고 수익</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>약혼금 지급</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>그룹 참여 지급</value>
   </data>
 </root>

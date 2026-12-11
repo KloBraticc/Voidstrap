@@ -590,7 +590,7 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Мерос (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -1353,7 +1353,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Вулкан</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Бор кардан</value>
@@ -1403,7 +1403,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Студия</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Студияи Roblox</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Сабти плеер</value>
@@ -1464,7 +1464,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Навсозиҳои охирин ва эълонҳо</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Ҳушёр</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Вақтҳои кории Linux-ро танзим кунед Voidstrap Roblox-ро бо. Sober плеерро идора мекунад, Vinegar Studio -ро идора мекунад. Voidstrap танҳо вариантҳоеро, ки шумо ба таври возеҳ бекор мекунед, тағир медиҳад.</value>
@@ -1666,7 +1666,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Хориҷ кардани VNG муҳоҷирати ҳисобро бозмегардонад ё дастрасии глобалии барномаро барқарор намекунад.</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>MTU</value>
+    <value>МТУ</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
     <value>Андозаи бастаҳоро барои ҳама барномаҳо, аз ҷумла Roblox, маҳдуд мекунад. Дастрасии администраторро талаб мекунад ва пас аз бозоғозӣ боқӣ мемонад. Шояд пингро беҳтар накунад.</value>
@@ -6564,10 +6564,10 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
     <value>Roblox-ро дар Linux тавассути Mocktail иҷро мекунад.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Моктейл</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Розмари</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Танзим кунед, ки чӣ тавр Rosemary версияҳои macOS-и Roblox ва Roblox Studio -ро дар Linuxиҷро мекунад.</value>
@@ -8458,7 +8458,7 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Студияи Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Воридоти танзимот</value>
@@ -9673,7 +9673,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Аниқии диагоналҳои пеш (W+A, W+D). Поён = бештар паҳлӯ, баландтар = бештар ба пеш.</value>
   </data>
   <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
-    <value>Angle Strafe</value>
+    <value>Кунҷи Strafe</value>
   </data>
   <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
     <value>Нирӯи диагоналҳои ақиб (S+A, S+D). Поён = бештар паҳлӯ, баландтар = бештар ақиб.</value>
@@ -9775,7 +9775,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Коркард...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
     <value>NVIDIA FFlags</value>
@@ -10797,5 +10797,185 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Танҳо ду рафиқ кори баландтарини дастаҷамъиро аз сар мегузаронанд.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Амалҳои ҳисоб</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Аз Voidstrap хориҷ кунед</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ин вуруди захирашударо аз Voidstrap нест мекунад. Ҳисоби Roblox-и шумо тағир наёфтааст.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Муомилот</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Ҳар як харид, фурӯш ва пардохти Robux-ро дар ин ҳисоб бубинед.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Муомилот</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Фаъолияти Robux барои ин ҳисоб</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Дар Roblox кушоед</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Навъи транзаксия</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Диапазони сана</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Ҳамагӣ ба диапазони санаҳо, рӯйхат аз рӯи намуд пайравӣ мекунанд.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Харидхо</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Фурӯш</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Хариди Robux</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Пардохтҳои гурӯҳӣ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Пардохтҳои мукофотӣ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Интиқоли Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Савдо</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Мубодилаи таҳиягарон</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Фурӯши шарикӣ</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Комиссияхо</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Харҷ кардани таблиғ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Баргардонидани маблағҳо</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Имруз</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 рӯзи гузашта</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 рӯзи гузашта</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Соли гузашта</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux воридшаванда</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux содиротӣ</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux интизор аст</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux аз фурӯше, ки Roblox ҳоло ҳам коркард мекунад.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Дар ин диапазон фаъолият нест.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Фаъолият</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Дар ин ҳисоб транзаксия барои ин намуд вуҷуд надорад.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Намоиши {0} транзаксия</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Ҳама {0} транзаксия</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Намоиши {0} амалиёти навтарин. Барои танг кардани рӯйхат навъеро интихоб кунед.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Дар интизорӣ</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Бештар нишон диҳед</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Ин ҳисоб логини захирашуда надорад. Онро боз дар менеҷери ҳисоб илова кунед.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ин воридшавии захирашударо қабул накард. Дар менеҷери ҳисоб дубора ворид шавед.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ҳоло дархостҳоро маҳдуд мекунад. Пас аз як дақиқа бори дигар кӯшиш кунед.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Муомилот бор карда нашуд. Пас аз як лаҳза бори дигар кӯшиш кунед.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Стипендияҳои мукофотӣ</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Фурӯши молҳо</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Хариди Robux</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Стипендияҳои мукофотӣ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Пардохтҳои мукофотӣ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Пардохтҳои мукофоти гурӯҳӣ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Пардохтҳои гурӯҳӣ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Даромади тиҷоратӣ</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Фурӯши шарикӣ</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Даромад аз реклама</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Харидхо</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Хароҷоти тиҷорат</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Харҷ кардани таблиғ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Мубодилаи таҳиягарон</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Даромад аз рекламаи гурӯҳӣ</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Пардохтҳои ҷалб</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Пардохтҳои ҷалби гурӯҳҳо</value>
   </data>
 </root>

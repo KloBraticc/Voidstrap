@@ -3448,7 +3448,7 @@ Ką norėtumėte daryti?</value>
     <value>Kiek vientisi atrodo kvadratai</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>Smeigės</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Studs raštas ant dalių</value>
@@ -3604,7 +3604,7 @@ Ką norėtumėte daryti?</value>
     <value>Mažinti išteklius, kai Roblox neaktyvus</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>Voidstrap piršlys</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Įjungti</value>
@@ -3685,7 +3685,7 @@ Ką norėtumėte daryti?</value>
     <value>Niekada neleisti Voidstrap rinktis serverio šiam žaidimui</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>Vietos id</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Vėl leisti Voidstrap rinktis serverius šiam žaidimui</value>
@@ -3709,7 +3709,7 @@ Ką norėtumėte daryti?</value>
     <value>Voidstrap nustoja bandyti po tiek pakartotinių prisijungimų, kad niekada neužsiciklintų.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Prisijunkite prie API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Kurio Roblox prisijungimo galinio taško Voidstrap klausia apie serverių vietas. Keiskite tik jei prisijungimai nustoja veikti.</value>
@@ -3919,7 +3919,7 @@ Ką norėtumėte daryti?</value>
     <value>Uždaryti išėjus iš to žaidimo</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>Vietos ID</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Diegimo vieta</value>
@@ -4477,7 +4477,7 @@ Ką norėtumėte daryti?</value>
     <value>Įjungti vinjetę judesio ligai sumažinti.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>Mikro profiliuotojas</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>Įjungti Roblox mikroprofiliuotojo serverį.</value>
@@ -4879,7 +4879,7 @@ Ką norėtumėte daryti?</value>
     <value>Grafikos sąsaja, kurią Wine naudoja Studio. DXVK tinka daugumai sistemų.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>Laukinis žaidimo režimas</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Prašo GameMode pritaikyti sistemą, kol veikia Studio.</value>
@@ -5143,7 +5143,7 @@ Ką norėtumėte daryti?</value>
     <value>Nepaisymai, kurie veikia GPU elgseną ir tvarkyklės funkcijas.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>Keičiamo dydžio juosta</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Leidžia CPU pasiekti visą GPU atmintį palaikomose sistemose.</value>
@@ -5257,7 +5257,7 @@ Ką norėtumėte daryti?</value>
     <value>Tvarkykite savo FastFlags. Varnelė stulpelyje Preset reiškia, kad vėliavėlė yra FFlag nustatymuose, o kryžiukas, kad nėra.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Iš anksto nustatytas</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Eikite į FFlag nustatymus, kad pridėtumėte Preset FFlags.</value>
@@ -5383,7 +5383,7 @@ Ką norėtumėte daryti?</value>
     <value>Informacija</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>FFlagos</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>Žaidimo laikas</value>
@@ -6873,7 +6873,7 @@ Klaida: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rozmarinas</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Nustatykite, kaip Rosemary paleidžia Roblox ir Roblox Studio macOS versijas sistemoje Linux.</value>
@@ -7872,7 +7872,7 @@ Voidstrap modifikacijos gali pakeisti Voidstrap veikimą ir nustatymus. Įjunkit
     <value>Naujas failas</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts arba pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Ištrinti failą</value>
@@ -8765,7 +8765,7 @@ Leisti?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox studija</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importuoti nustatymus</value>
@@ -9439,7 +9439,7 @@ Veikimo laikas: {1}
     <value>Privatus serveris</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>{0} R$</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Valdiklis</value>
@@ -10083,7 +10083,7 @@ Pasirinkite kitą aplanką ir bandykite dar kartą.</value>
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FFlagai</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Subalansuota, rekomenduojama</value>
@@ -10528,7 +10528,7 @@ Pavyzdys:
     <value>2S</value>
   </data>
   <data name="Stats.Range.Month" xml:space="preserve">
-    <value>1M</value>
+    <value>1 mln</value>
   </data>
   <data name="Stats.Range.ThreeMonths" xml:space="preserve">
     <value>3M</value>
@@ -11102,5 +11102,185 @@ Pavyzdys:
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Tik du draugai patiria puikų komandinį darbą.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Veiksmai paskyroje</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Pašalinti iš Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Tai ištrina išsaugotą prisijungimą iš Voidstrap. Jūsų Roblox paskyra nepasikeitė.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Sandoriai</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Peržiūrėkite kiekvieną Robux pirkimą, pardavimą ir išmokėjimą šioje paskyroje.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Sandoriai</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux veikla šioje paskyroje</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Atidarykite „Roblox“.</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Sandorio tipas</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datų diapazonas</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Sumos pateikiamos pagal dienų seką, sąrašas – pagal tipą.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Pirkiniai</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Pardavimai</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux pirkiniai</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Grupiniai išmokėjimai</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium išmokos</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux pervedimai</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Prekiauja</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Kūrėjų birža</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Partnerių pardavimas</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>komisiniai</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Reklamos išlaidos</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Grąžinamos lėšos</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Šiandien</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Pastarosios 7 dienos</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Pastarosios 30 dienų</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Praėję metai</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Atvyksta Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Išeinantis Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Laukiama Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux iš pardavimo, kurį Roblox vis dar apdoroja.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Šiame diapazone nėra jokios veiklos.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Veikla</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Šioje paskyroje nėra šio tipo operacijų.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Rodomos {0} operacijos</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Visos {0} operacijos</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Rodomos naujausios {0} operacijos. Norėdami susiaurinti sąrašą, pasirinkite tipą.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Laukiama</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Rodyti daugiau</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Šioje paskyroje nėra išsaugotų prisijungimo duomenų. Dar kartą pridėkite jį paskyros tvarkytuvėje.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox nepriėmė šio išsaugoto prisijungimo. Dar kartą prisijunkite prie paskyros tvarkytuvės.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>„Roblox“ šiuo metu riboja užklausas. Po minutės bandykite dar kartą.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Nepavyko įkelti operacijų. Po akimirkos bandykite dar kartą.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium stipendijos</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Prekių pardavimas</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux pirkiniai</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium stipendijos</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium išmokos</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupinės premijos išmokos</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Grupiniai išmokėjimai</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Prekybos pajamos</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Partnerių pardavimas</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Pajamos iš reklamos</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Pirkiniai</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Prekybos išlaidos</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Reklamos išlaidos</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Kūrėjų birža</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Grupės reklamos pajamos</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Sužadėtuvių išmokos</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Grupės įsipareigojimo išmokos</value>
   </data>
 </root>

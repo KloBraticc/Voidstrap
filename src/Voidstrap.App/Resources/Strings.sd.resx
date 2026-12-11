@@ -590,7 +590,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>وراثت (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>روبلوڪس (~2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>وسٽا (2008 - 2011)</value>
@@ -617,13 +617,13 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>ڊفالٽ (Twemoji)</value>
   </data>
   <data name="Enums.EmojiType.Windows10" xml:space="preserve">
-    <value>Windows 10</value>
+    <value>ونڊوز 10</value>
   </data>
   <data name="Enums.EmojiType.Windows11" xml:space="preserve">
-    <value>Windows 11</value>
+    <value>ونڊوز 11</value>
   </data>
   <data name="Enums.EmojiType.Windows8" xml:space="preserve">
-    <value>Windows 8</value>
+    <value>ونڊوز 8</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
     <value>2015 (V1)</value>
@@ -701,7 +701,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>نيرو</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>وائڊ اسٽريپ</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap هڪ نئين ورزن ڏانهن اپڊيٽ ڪيو ويو آهي</value>
@@ -884,7 +884,7 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>ڊسپلي اسڪيلنگ سان رينجر جي معيار کي محفوظ ڪريو</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>فاسٽ فليگس</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>فونٽ فائلون</value>
@@ -1350,10 +1350,10 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>اوپن جي ايل</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>ولڪن</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>لوڊ</value>
@@ -1403,7 +1403,7 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
     <value>اسٽوڊيو</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>روبلوڪس اسٽوڊيو</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>رانديگر لاگ</value>
@@ -1464,7 +1464,7 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
     <value>تازه ترين تازه ڪاريون ۽ اعلان</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>سڳورو</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux رن ٽائمز کي ترتيب ڏيو Voidstrap لانچ ڪري ٿو Roblox سان. Sober پليئر هلندو آهي، Vinegar اسٽوڊيو هلندو آهي. Voidstrap صرف اختيارن کي تبديل ڪري ٿو جيڪو توهان واضح طور تي اوور رائڊ ڪيو.</value>
@@ -1654,7 +1654,7 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
     <value>{0} ({1}s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Roblox VNG</value>
+    <value>روبلوڪس VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>ويٽنام پليئر ڪلائنٽ. سائن ان ڪرڻ توهان جي اڪائونٽ کي لڏپلاڻ ڪري ٿو ۽ عالمي ايپ جي رسائي کي هٽائي ٿو.</value>
@@ -5179,7 +5179,7 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
     <value>ڄاڻ</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>Fflags</value>
+    <value>FFlags</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>راند جو وقت</value>
@@ -6564,10 +6564,10 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
     <value>Mocktail ذريعي Linux تي Roblox هلائي ٿو.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>ٺٺولي</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>روزميري</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>ترتيب ڏيو ته ڪيئن Rosemary هلندو آهي macOS جا Roblox ۽ Roblox Studio جا نسخا Linuxتي.</value>
@@ -8456,10 +8456,10 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>توهان جي ڳولا سان ڪو موڊ نٿو ملي</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>روبلوڪس</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>روبلوڪس اسٽوڊيو</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>سيٽنگون درآمد ڪريو</value>
@@ -8806,7 +8806,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>مڪمل اسڪرين ۾ جڏهن توهان جو مائوس اسڪرين جي مٿي تائين پهچي ته Roblox جي عنوان واري پٽي کي هيٺ لهڻ کان روڪي ٿو.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>روبلوڪس وي آر</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>SteamVR ذريعي پنهنجي هيڊ سيٽ ۾ Roblox کيڏيو</value>
@@ -9166,7 +9166,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>مضبوط موٽ</value>
   </data>
   <data name="Ui.Controller.Fps" xml:space="preserve">
-    <value>FPS</value>
+    <value>ايف پي ايس</value>
   </data>
   <data name="Ui.Controller.Preview" xml:space="preserve">
     <value>راءِ ڏيک</value>
@@ -9514,7 +9514,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>وڌ ۾ وڌ</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>PC (Windows 11)</value>
+    <value>پي سي (ونڊوز 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
     <value>موبائل (Pixel 7)</value>
@@ -10796,5 +10796,185 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>صرف ٻه دوست چوٽي ٽيم ورڪ جو تجربو ڪري رهيا آهن.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>اڪائونٽ جي عملن</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap مان هٽايو</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>هي Voidstrap مان محفوظ ٿيل لاگ ان کي ختم ڪري ٿو. توهان جو Roblox اڪائونٽ تبديل نه ڪيو ويو آهي.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>معاملو</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>هن اڪائونٽ تي هر Robux خريداري، وڪرو ۽ ادائيگي ڏسو.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>معاملو</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>هن اڪائونٽ لاء Robux سرگرمي</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>روبلوڪس تي کوليو</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>ٽرانزيڪشن جو قسم</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>تاريخ جي حد</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>مجموعا تاريخ جي حد جي تابعداري ڪريو، فهرست قسم جي پٺيان.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>خريداريون</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>وڪرو</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux خريداري</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>گروپ جي ادائيگين</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>پريميئم ادائگيون</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>روبوڪس منتقلي</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>واپار</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>ڊولپر ايڪسچينج</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>ملندڙ وڪرو</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>ڪميشنون</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>اشتهار خرچ</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>واپسي</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>اڄ</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>گذريل 7 ڏينهن</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>گذريل 30 ڏينهن</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>گذريل سال</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ايندڙ Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>ٻاهر نڪرندڙ Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>التوا ۾ Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>سيلز مان روبوڪس جيڪو روبلوڪس اڃا تائين پروسيس ڪري رهيو آهي.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>هن حد ۾ ڪابه سرگرمي ناهي.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>سرگرمي</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>هن اڪائونٽ تي هن قسم جي ڪا به ٽرانزيڪشن ناهي.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>ڏيکاريندي {0} ٽرانزيڪشن</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>سڀ {0} ٽرانزيڪشن</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>ڏيکاريندي جديد ترين {0} ٽرانزيڪشن. فهرست کي تنگ ڪرڻ لاءِ هڪ قسم چونڊيو.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>باقي رهيو</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>وڌيڪ ڏيکاريو</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>هن اڪائونٽ ۾ ڪو به محفوظ ٿيل لاگ ان ناهي. ان کي ٻيهر شامل ڪريو اڪائونٽ مئنيجر ۾.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox هن محفوظ ٿيل لاگ ان کي قبول نه ڪيو. اڪائونٽ مئنيجر ۾ ٻيهر سائن ان ڪريو.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox هن وقت درخواستن کي محدود ڪري رهيو آهي. هڪ منٽ ۾ ٻيهر ڪوشش ڪريو.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ٽرانزيڪشن لوڊ نه ٿي سگهيو. هڪ لمحي ۾ ٻيهر ڪوشش ڪريو.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>پريميئم وظيفو</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>سامان جو وڪرو</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux خريداري</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>پريميئم وظيفو</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>پريميئم ادائگيون</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>گروپ پريميئم ادائيگيون</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>گروپ جي ادائيگين</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>واپار جي آمدني</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>ملندڙ وڪرو</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>اشتهار آمدني</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>خريداريون</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>واپار جي قيمت</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>اشتهار خرچ</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>ڊولپر ايڪسچينج</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>گروپ اشتهار آمدني</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>مصروفيت جي ادائيگي</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>گروپ مصروفيت جي ادائيگي</value>
   </data>
 </root>

@@ -346,7 +346,7 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
     <value>Elatyr</value>
   </data>
   <data name="Common.Close" xml:space="preserve">
-    <value>.Akyn</value>
+    <value>Ýap</value>
   </data>
   <data name="Common.Delete" xml:space="preserve">
     <value>Öçür</value>
@@ -355,7 +355,7 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
     <value>Saklaň</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Diskord baý barlyk</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Kömek</value>
@@ -590,7 +590,7 @@ Eger ýok bolsa, bu kadadan çykmany döredilen gündelik faýlyň göçürmesi 
     <value>Miras (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -726,7 +726,7 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
     <value>Specialörite sag boluň</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap çeňňegi.</value>
+    <value>Corestrap forky.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serweri</value>
@@ -1353,7 +1353,7 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Wulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Adük</value>
@@ -1403,7 +1403,7 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
     <value>Studiýa</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>“Roblox” studiýasy</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Pleýer surnallary</value>
@@ -1651,7 +1651,7 @@ Diňe VNG bilen ulanýan islendik hasabyňyz üçin global programma girişini �
 Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk sözlemi ýazyň.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -2260,7 +2260,7 @@ Näme etmek isleýärsiňiz?</value>
     <value>Sazlamalar üýtgedi</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Işden aýyrmak</value>
+    <value>Ret etmek</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Bu üýtgetmäni ulanmak üçin Voidstrap-i täzeden açyň.</value>
@@ -6564,7 +6564,7 @@ roralňyşlyk: {0}</value>
     <value>Roblox-y Linux-da Mocktail arkaly işledýär.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Moktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
     <value>Rosemary</value>
@@ -7016,7 +7016,7 @@ roralňyşlyk: {0}</value>
     <value>Geç we oýna</value>
   </data>
   <data name="Accounts.Switch" xml:space="preserve">
-    <value>Geçmek</value>
+    <value>Çalyşmak</value>
   </data>
   <data name="Accounts.ExpiredDetail" xml:space="preserve">
     <value>Bu sessiýanyň möhleti gutardy. Bu hasaby ulanmagy dowam etdirmek üçin gaýtadan giriň.</value>
@@ -8458,7 +8458,7 @@ Rugsat beriň?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>“Roblox” studiýasy</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Sazlamalary import et</value>
@@ -9132,7 +9132,7 @@ Indi SteamVR guruň?</value>
     <value>Şahsy serwer</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>R $ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Dolandyryjy</value>
@@ -10290,7 +10290,7 @@ RiShade açylsynmy?</value>
     <value>{0}dan {1} çenli</value>
   </data>
   <data name="Stats.Length.MoreThan" xml:space="preserve">
-    <value>{0}+</value>
+    <value>{0} +</value>
   </data>
   <data name="Stats.UnknownGame" xml:space="preserve">
     <value>Näbelli oýun</value>
@@ -10795,5 +10795,185 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Toparlaýyn işleşmegi başdan geçirýän diňe iki pals.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Hasap amallary</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap-dan aýyryň</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Bu, Voidstrap-dan saklanan logini pozýar. Roblox hasabyňyz üýtgedilmedi.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Geleşikler</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Bu hasapda her “Robux” -yň satyn alynmagyna, satylmagyna we tölegine serediň.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Amallar</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Bu hasap üçin Robux işjeňligi</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox-da açyň</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Geleşigiň görnüşi</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Sene aralygy</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Jemi senäniň aralygy, sanaw görnüşi boýunça.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Satyn almalar</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Satyş</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux satyn almak</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Topar tölegleri</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium tölegler</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux geçirýär</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Söwda</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Ösüşçi alyş-çalyş</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Şahamça satuwlary</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komissiýalar</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Mahabat çykdajylary</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Yzyna gaýtaryp bermek</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Bu gün</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Geçen 7 gün</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Geçen 30 gün</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Geçen ýyl</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Gelýän Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Çykýan Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Garaşylýan Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox henizem gaýtadan işleýän satuwdan Robux.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Bu aralykda hiç hili işjeňlik ýok.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Işjeňlik</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Bu hasapda bu görnüş üçin amallar ýok.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>{0} amallary görkezmek</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>{Hli {0} amallar</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Iň täze {0} amallary görkezmek. Sanawy daraltmak üçin bir görnüşi saýlaň.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Garaşylýar</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Has köp görkez</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Bu hasapda giriş ýok. Hasap dolandyryjysyna ýene goşuň.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox bu saklanan girişi kabul etmedi. Hasap dolandyryjysyna gaýtadan giriň.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox häzirki wagtda haýyşlary çäklendirýär. Bir minutdan gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Geleşikleri ýükläp bolmady. Bir salymdan gaýtadan synanyşyň.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium stipendiýasy</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Harytlaryň satuwy</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux satyn almak</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium stipendiýasy</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium tölegler</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Topar premium tölegleri</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Topar tölegleri</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Söwda girdejileri</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Şahamça satuwlary</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Mahabat girdejisi</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Satyn almalar</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Söwda çykdajylary</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Mahabat çykdajylary</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Ösüşçi alyş-çalyş</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Topar mahabat girdejileri</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Gatnaşyk tölegleri</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Topar gatnaşygy tölegleri</value>
   </data>
 </root>

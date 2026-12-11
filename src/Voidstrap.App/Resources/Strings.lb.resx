@@ -355,7 +355,7 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
     <value>Spueren</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Rich Präsenz</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Hëllef</value>
@@ -726,7 +726,7 @@ Wëllt Dir Är aktuell installéiert Versioun upgraden?</value>
     <value>Besonnesch Merci</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Eng Corestrap Gabel.</value>
+    <value>Eng Corestrap-Fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord Server</value>
@@ -842,7 +842,7 @@ Et gi {0} konfliktende Fändeldefinitioune:
     <value>Läschen ausgewielt</value>
   </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
-    <value>Export JSON</value>
+    <value>JSON exportéieren</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Den JSON deen Dir aginn hutt schéngt net valabel ze sinn. W.e.g. duebel kontrolléiert a probéiert nach eng Kéier.
@@ -2260,7 +2260,7 @@ Wat géift Dir gären maachen?</value>
     <value>Astellunge geännert</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Entlooss</value>
+    <value>Ofweisen</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Restart Voidstrap fir dës Ännerung z'applizéieren.</value>
@@ -2407,7 +2407,7 @@ Wat géift Dir gären maachen?</value>
     <value>Wielt Roblox Versioun</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
-    <value>Wielt wat Save and Launch soll ufänken.</value>
+    <value>Wielt wat Späicheren a Start soll ufänken.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Sich Säiten an Astellungen</value>
@@ -8704,7 +8704,7 @@ Spiller: {2}</value>
     <value>Proportiounen</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Emotiounen</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Accessoiren upassen</value>
@@ -9929,7 +9929,7 @@ Beispill:
     <value>Vignette</value>
   </data>
   <data name="Ui.RiShade.Linux.Shader.Bloom" xml:space="preserve">
-    <value>Bloom</value>
+    <value>Bléien</value>
   </data>
   <data name="Ui.RiShade.Linux.Shader.AmbientOcclusion" xml:space="preserve">
     <value>Ëmgéigendverdeckung</value>
@@ -10345,7 +10345,7 @@ RiShade aktivéieren?</value>
     <value>Inspiratioun a Kreditter</value>
   </data>
   <data name="Ui.About.Credits.Intro" xml:space="preserve">
-    <value>Voidstrap would not exist without the projects and people below. Merci iech all.</value>
+    <value>Voidstrap wier net entstane wann et d'Projeten an d'Leit hei drënner net géif ginn. Merci iech all.</value>
   </data>
   <data name="Ui.About.Credits.Inspiration" xml:space="preserve">
     <value>Inspiratioun</value>
@@ -10796,5 +10796,185 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Just zwee Frënn erliewen Peak Teamwork.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kont Aktiounen</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Ewechzehuelen aus Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Dëst läscht de gespäicherten Login vu Voidstrap. Äre Roblox Kont gëtt net geännert.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaktiounen</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Kuckt all Robux Kaf, Verkaf a Bezuelung op dësem Kont.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaktiounen</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux Aktivitéit fir dëse Kont</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Open op Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Zort vun Transaktioun</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datum Gamme</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totals verfollegen den Datumbereich, d'Lëscht follegt den Typ.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Akeef</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Verkaf</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux kaaft</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium Auszahlungen</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux Transfere</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Handel</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Entwéckler Exchange</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate Verkaf</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Kommissiounen</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Annonce verbréngen</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Remboursementer</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Haut</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Déi lescht 7 Deeg</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Déi lescht 30 Deeg</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Lescht Joer</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Ausgaang Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Erwaardung Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux vu Verkaf, déi Roblox nach ëmmer veraarbecht.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Keng Aktivitéit an dësem Beräich.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitéit</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Keng Transaktioune fir dës Zort op dësem Kont.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Weist {0} Transaktiounen</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>All {0} Transaktiounen</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Weist déi neisten {0} Transaktiounen. Wielt en Typ fir d'Lëscht ze schmuel.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Erwaardung</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Méi weisen</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Dëse Kont huet kee gespäichert Login. Füügt et nach eng Kéier am Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox huet dëse gespäicherten Login net akzeptéiert. Mellt Iech erëm an Account Manager un.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox limitéiert Ufroe grad elo. Probéiert nach eng Kéier an enger Minutt.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transaktioune konnten net gelueden ginn. Probéiert nach eng Kéier.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Premium Stipendien</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Verkaf vu Wueren</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux kaaft</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Premium Stipendien</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium Auszahlungen</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Grupp Premium Auszahlungen</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handel Akommes</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate Verkaf</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Annonce Recetten</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Akeef</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handel Käschten</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Annonce verbréngen</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Entwéckler Exchange</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Grupp Annonce Recetten</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Group Engagement payouts</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Group payouts</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Incoming Robux</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Group payouts</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Engagement payouts</value>
   </data>
 </root>

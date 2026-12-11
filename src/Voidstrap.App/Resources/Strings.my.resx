@@ -355,7 +355,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>သိမ်းဆည်းပါ။</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>သဘောထားကွဲလွဲမှု ကြွယ်ဝမှုရှိနေခြင်း။</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ကူညီကြပါ</value>
@@ -647,10 +647,10 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>Voxel (အဆင့် 1)</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
-    <value>Direct3D 10</value>
+    <value>Direct3D ၁၀</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>Direct3D ၁၁</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>သီးသန့်ဆာဗာ</value>
@@ -701,7 +701,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>အပြာ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>ခါးပတ်ကြိုး</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ကို ဗားရှင်းအသစ်သို့ အဆင့်မြှင့်တင်ထားပါသည်။</value>
@@ -1464,7 +1464,7 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
     <value>နောက်ဆုံးရ အပ်ဒိတ်များနှင့် ကြေငြာချက်များ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>သမ္မာသတိ၊</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux runtimes Voidstrap ကို Roblox ဖြင့် သတ်မှတ်ပါ။ Sober သည် ပလေယာကိုလုပ်ဆောင်သည်၊ Vinegar သည် Studio ကိုလုပ်ဆောင်သည်။ Voidstrap သည် သင် အထူးတလည် အစားထိုးထားသော ရွေးချယ်မှုများကိုသာ ပြောင်းလဲပါသည်။</value>
@@ -1476,7 +1476,7 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
     <value>ဖွင့်ထားသည်။</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
-    <value>မသန်စွမ်း</value>
+    <value>ပိတ်ထားသည်</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>အပိုင်းနှင့် လှုပ်ရှားမှု</value>
@@ -2094,7 +2094,7 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
     <value>Robloxကို ဖွင့်၍မရပါ။</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>အများဆုံး {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>မသိ</value>
@@ -10795,5 +10795,185 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>အပေါင်းအသင်း နှစ်ယောက်သာ အထွတ်အထိပ် အဖွဲ့လိုက် လုပ်နေရသည်။</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>အကောင့်လုပ်ဆောင်ချက်များ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Voidstrap မှဖယ်ရှားပါ။</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>၎င်းသည် Voidstrap မှသိမ်းဆည်းထားသောဝင်ရောက်မှုကိုဖျက်သည်။ သင်၏ Roblox အကောင့်ကို မပြောင်းလဲပါ။</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>ငွေပေးငွေယူ</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>ဤအကောင့်ရှိ Robux ဝယ်ယူမှု၊ ရောင်းချမှုနှင့် ပေးချေမှုတိုင်းကို ကြည့်ပါ။</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>ငွေပေးငွေယူ</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>ဤအကောင့်အတွက် Robux လုပ်ဆောင်ချက်</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Roblox တွင်ဖွင့်ပါ။</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>အရောင်းအဝယ်အမျိုးအစား</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>ရက်စွဲအပိုင်းအခြား</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>စုစုပေါင်းသည် ရက်စွဲအပိုင်းအခြားကို လိုက်နာသည်၊ စာရင်းသည် အမျိုးအစားကို လိုက်နာသည်။</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>ဝယ်ယူမှုများ</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>အရောင်း</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux ဝယ်ယူမှုများ</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>အဖွဲ့လိုက် ဆုကြေးငွေများ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>ပရီမီယံဆုကြေးငွေများ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux လွှဲပြောင်းမှုများ</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>ကုန်သွယ်မှုများ</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate အရောင်း</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>ကော်မရှင်များ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>ကြော်ငြာနေမယ်။</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>ပြန်အမ်းမယ်။</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>ဒီနေ့</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>လွန်ခဲ့သော 7 ရက်</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>လွန်ခဲ့သော ရက် 30</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>လွန်ခဲ့သောနှစ်</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>ဝင်လာသော Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>အထွက် Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux ကို ဆိုင်းငံ့ထားသည်။</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Roblox သည် ဆက်လက်လုပ်ဆောင်နေဆဲဖြစ်သော အရောင်းမှ Robux ဖြစ်သည်။</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>ဤအကွာအဝေးတွင် လှုပ်ရှားမှုမရှိပါ။</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>လုပ်ဆောင်ချက်</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>ဤအကောင့်တွင် ဤအမျိုးအစားအတွက် ငွေပေးချေမှုများမရှိပါ။</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>အရောင်းအဝယ် {0} ခုကို ပြနေသည်။</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>အရောင်းအဝယ် {0} ခုလုံး</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>နောက်ဆုံးပေါ် ငွေပေးငွေယူ {0} ခုကို ပြနေသည်။ စာရင်းကျဉ်းစေရန် အမျိုးအစားတစ်ခုကို ရွေးပါ။</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>ဆိုင်းငံ့ထားသည်။</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>ပိုပြပါ။</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>ဤအကောင့်တွင် သိမ်းဆည်းထားသော အကောင့်ဝင်ခြင်း မရှိပါ။ ၎င်းကို အကောင့်မန်နေဂျာတွင် ထပ်ထည့်ပါ။</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox သည် ဤသိမ်းဆည်းထားသော အကောင့်ကို လက်မခံပါ။ အကောင့်မန်နေဂျာတွင် ထပ်မံဝင်ရောက်ပါ။</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox သည် တောင်းဆိုမှုများကို ကန့်သတ်ထားသည်။ တစ်မိနစ်အတွင်း ထပ်လုပ်ကြည့်ပါ။</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>ငွေပေးငွေယူများကို တင်၍မရပါ။ ခဏအကြာတွင် ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>ပရီမီယံ ထောက်ပံ့ကြေးများ</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>ကုန်စည်ရောင်းချမှု</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux ဝယ်ယူမှုများ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>ပရီမီယံ ထောက်ပံ့ကြေးများ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>ပရီမီယံဆုကြေးငွေများ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>အုပ်စုပရီမီယံငွေပေးချေမှုများ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>အဖွဲ့လိုက် ဆုကြေးငွေများ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>ကုန်သွယ်မှုဝင်ငွေ</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate အရောင်း</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>ကြော်ငြာဝင်ငွေ</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>ဝယ်ယူမှုများ</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>ကုန်သွယ်မှုကုန်ကျစရိတ်</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>ကြော်ငြာနေမယ်။</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>အုပ်စုကြော်ငြာဝင်ငွေ</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>စေ့စပ်ရေးကြေးငွေ</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Group engagement ပေးငွေများ</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Developer Exchange</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Developer Exchange</value>
   </data>
 </root>

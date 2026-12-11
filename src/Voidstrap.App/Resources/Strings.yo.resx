@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap ko le yọ ipalọlọ AssetWarp ti o ṣẹku kuro ninu faili awọn agbalejo Windows . Roblox kii yoo ni anfani lati gbe awọn awoara tabi awọn ohun-ini miiran titi yoo fi yọ kuro. ṢiṣeVoidstrap bi olutọju lati ko o.</value>
+    <value>Voidstrap ko le yọ ipalọlọ AssetWarp ti o ṣẹku kuro ninu faili awọn agbalejo Windows. Roblox kii yoo ni anfani lati gbe awọn awoara tabi awọn ohun-ini miiran titi yoo fi yọ kuro. Ṣiṣe Voidstrap bi olutọju lati ko o.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox ti patched Fleasion ati AssetWarp, nitorina wọn ko ṣiṣẹ mọ. Voidstrap n yọ ohun gbogbo AssetWarp ti o ku lori ẹrọ rẹ kuro, pẹlu awọn atunto rẹ, kaṣe ati ijẹrisi aabo.
 
-Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle. Tẹ Bẹẹni lati pari afọmọ naa kiRoblox ma ṣiṣẹ ni deede.</value>
+Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle. Tẹ Bẹẹni lati pari afọmọ naa ki Roblox ma ṣiṣẹ ni deede.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox n ṣiṣẹ lọwọlọwọ, ati ifilọlẹ apẹẹrẹ miiran yoo tii. Ṣe o da ọ loju pe o fẹ tẹsiwaju ifilọlẹ?</value>
@@ -135,7 +135,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Voidstrap ko ni aaye disk to lati ṣe igbasilẹ ati fi sori ẹrọ Roblox. Jọwọ gba aaye disk diẹ silẹ ki o tun gbiyanju lẹẹkansi.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>Lilo awọn iyipada Voidstrap ...</value>
+    <value>Lilo awọn iyipada Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>Ṣiṣeto {product}...</value>
@@ -187,10 +187,10 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>{0} version ko ṣeto</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
-    <value>Ẹya{0} kii ṣe nọmba kan</value>
+    <value>Ẹya {0} kii ṣe nọmba kan</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
-    <value>Ẹya{0} {1} ko ni atilẹyin mọ</value>
+    <value>Ẹya {0} {1} ko ni atilẹyin mọ</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ko le ni ọmọ {1}</value>
@@ -202,13 +202,13 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Kuna lati tutumọ faili akori: {0}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
-    <value>{0} ni {1}ti ko tọ : {2}</value>
+    <value>{0} ni {1} ti ko tọ: {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
     <value>Ano {0} sonu abuda {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
-    <value>{0} {1} kii ṣe {2}ti o wulo</value>
+    <value>{0} {1} kii ṣe {2} ti o wulo</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
     <value>{0} {1} gbọdọ jẹ tobi ju {2}</value>
@@ -232,7 +232,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>{0}.{1} sonu o omo</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
-    <value>{0}.{1} ko le ṣe itupalẹ sinu {2}kan</value>
+    <value>{0}.{1} ko le ṣe itupalẹ sinu {2} kan</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseErrorNull" xml:space="preserve">
     <value>{0}.{1} {2} jẹ asan</value>
@@ -331,10 +331,10 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Voidstrap ti yọkuro ni aṣeyọri</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox n ṣiṣẹ lọwọlọwọ, ṣugbọn o gbọdọ wa ni pipade ṣaaju yiyọ Voidstrapkuro. Ṣe o fẹ lati paRoblox ni bayi?</value>
+    <value>Roblox n ṣiṣẹ lọwọlọwọ, ṣugbọn o gbọdọ wa ni pipade ṣaaju yiyọ Voidstrap kuro. Ṣe o fẹ lati pa Roblox ni bayi?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox nilo lilo awọn paati Windows Media Foundation. O dabi ẹni pe o padanu wọn, o ṣee ṣe nitori pe o nlo ẹya N ti Windows . Jọwọ fi wọn sii akọkọ, ati lẹhinna ṣe ifilọlẹRoblox .</value>
+    <value>Roblox nilo lilo awọn paati Windows Media Foundation. O dabi ẹni pe o padanu wọn, o ṣee ṣe nitori pe o nlo ẹya N ti Windows. Jọwọ fi wọn sii akọkọ, ati lẹhinna ṣe ifilọlẹRoblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Fi ẹyọkan kun</value>
@@ -346,7 +346,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Fagilee</value>
   </data>
   <data name="Common.Close" xml:space="preserve">
-    <value>Sunmọ</value>
+    <value>Pa</value>
   </data>
   <data name="Common.Delete" xml:space="preserve">
     <value>Paarẹ</value>
@@ -355,7 +355,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Fipamọ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord Rich Wiwa</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Egba Mi O</value>
@@ -563,7 +563,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
 Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]({1}) pẹlu ẹda faili log ti o ṣẹda.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Voidstrap Iyatọ</value>
+    <value>Aṣiṣe Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Aṣa</value>
@@ -726,10 +726,10 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
     <value>O ṣeun pataki</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Corestrap orita.</value>
+    <value>Ẹka Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>olupinDiscord</value>
+    <value>olupin Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>GitHub ibi ipamọ</value>
@@ -772,7 +772,7 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
     <value>Tunto awọn aṣayan isọdi oriṣiriṣi miiran.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Gbọdọ jẹ olona-iwọn .ico faili pẹlu titobi 16px si 128px. Ṣeto Aami bi 'Aṣa' lati lo.</value>
+    <value>Gbọdọ jẹ olona-iwọn.ico faili pẹlu titobi 16px si 128px. Ṣeto Aami bi 'Aṣa' lati lo.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Aṣa Aami</value>
@@ -805,7 +805,7 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
     <value>Voidstrap yoo ṣayẹwo laifọwọyi ati imudojuiwọn ararẹ nigbati o ba ṣe ifilọlẹ Roblox.</value>
   </data>
   <data name="Menu.Behaviour.AutoUpdate.Title" xml:space="preserve">
-    <value>Ṣe imudojuiwọn Voidstraplaifọwọyi</value>
+    <value>Ṣe imudojuiwọn Voidstrap laifọwọyi</value>
   </data>
   <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
     <value>Ṣe idiwọ awọn pipade ti ere ti o wa tẹlẹ lati ṣe ifilọlẹ ọkan miiran lairotẹlẹ.</value>
@@ -984,7 +984,7 @@ Iyipada si ipo atẹle ni a daba:
     <value>Awọn akojọpọ</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Ṣakoso ati lo awọn mods faili si alabara ere Roblox .</value>
+    <value>Ṣakoso ati lo awọn mods faili si alabara ere Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Wo alaye nipa iṣakoso ati ṣiṣẹda awọn mods.</value>
@@ -997,7 +997,7 @@ Iyipada si ipo atẹle ni a daba:
     <value>Ṣii Mods Folda</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
-    <value>Yan iru emoji yẹ ki o lo Roblox .</value>
+    <value>Yan iru emoji yẹ ki o lo Roblox.</value>
   </data>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Iru emoji ti o fẹ</value>
@@ -1039,10 +1039,10 @@ Iyipada si ipo atẹle ni a daba:
     <value>Awọn ayipada yoo ni ipa nigbamii ti o ba ṣe ifilọlẹ Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>Awọn EtoVoidstrap ti fipamọ!</value>
+    <value>Awọn Eto Voidstrap ti fipamọ!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Awọn etoVoidstrap</value>
+    <value>Awọn eto Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Yan ede ti o fẹ</value>
@@ -1119,7 +1119,7 @@ Diẹ ninu awọn ọrọ le ma ṣe tumọ si ede ti o fẹ.</value>
     <value>Eto Aiyipada</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
-    <value>InsitolaVoidstrap</value>
+    <value>Insitola Voidstrap</value>
   </data>
   <data name="Installer.Welcome.Title" xml:space="preserve">
     <value>Kaabo</value>
@@ -1140,7 +1140,7 @@ Diẹ ninu awọn ọrọ le ma ṣe tumọ si ede ti o fẹ.</value>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>O ṣeun fun igbasilẹ Voidstrap.
 
-Ilana fifi sori ẹrọ yoo yara ati rọrun, ati pe iwọ yoo ni anfani lati tunto eyikeyi awọn eto Voidstraplẹhin fifi sori ẹrọ.</value>
+Ilana fifi sori ẹrọ yoo yara ati rọrun, ati pe iwọ yoo ni anfani lati tunto eyikeyi awọn eto Voidstrap lẹhin fifi sori ẹrọ.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1162,12 +1162,12 @@ Ilana fifi sori ẹrọ yoo yara ati rọrun, ati pe iwọ yoo ni anfani lati tu
     <value>Bẹrẹ Akojọ aṣyn aami</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ti fi sori ẹrọ! 
- 
-Roblox yoo fi sori ẹrọ nigbati o ṣe ifilọlẹ pẹluVoidstrap fun igba akọkọ. Ṣaaju pe, o le fẹ lati ṣatunṣe awọn etoVoidstrap . 
- 
-Maṣe lo ọna abuja "Roblox Player"Voidstrap kii yoo ṣiṣẹ pẹlu rẹ. TiVoidstrap ko ba han nigbati o ṣe ifilọlẹ lati oju opo wẹẹbu, ṣiiRoblox pẹluVoidstrap lẹẹkan lati tabili tabili lati ṣatunṣe. 
- 
+    <value>Voidstrap ti fi sori ẹrọ!
+
+Roblox yoo fi sori ẹrọ nigbati o ṣe ifilọlẹ pẹlu Voidstrap fun igba akọkọ. Ṣaaju pe, o le fẹ lati ṣatunṣe awọn eto Voidstrap.
+
+Maṣe lo ọna abuja "Roblox Player"Voidstrap kii yoo ṣiṣẹ pẹlu rẹ. Ti Voidstrap ko ba han nigbati o ṣe ifilọlẹ lati oju opo wẹẹbu, ṣii Roblox pẹlu Voidstrap lẹẹkan lati tabili tabili lati ṣatunṣe.
+
 Kini iwọ yoo fẹ lati ṣe?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
@@ -1183,11 +1183,11 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Yoo sọ ọ silẹ sinu ohun elo tabili ni kete ti ohun gbogbo ti ṣe</value>
   </data>
   <data name="Uninstaller.Title" xml:space="preserve">
-    <value>Yọ Voidstrapkuro</value>
+    <value>Yọ Voidstrap kuro</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Yiyokuro Voidstrap yoo yọ kuro ninu eto rẹ ki o mu ifilọlẹ Roblox aiyipada pada ti o ba tun fi sii. 
- 
+    <value>Yiyokuro Voidstrap yoo yọ kuro ninu eto rẹ ki o mu ifilọlẹ Roblox aiyipada pada ti o ba tun fi sii.
+
 Ohunkohun ti o wa ni titiipa tabi ni lilo yoo di mimọ laifọwọyi ni kete ti o ba ti tu silẹ.</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
@@ -1208,7 +1208,7 @@ Ohunkohun ti o wa ni titiipa tabi ni lilo yoo di mimọ laifọwọyi ni kete ti
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Ṣayẹwo [Voidstrap Wiki]({0}) ni akọkọ lati rii boya iṣoro yii ti ti koju tẹlẹ pẹlu atunṣe kan.
 
-Ti kii ba ṣe bẹ, jọwọ jabo iyasọtọ yii si awọn olutọju orita yii. Maṣe ṣe ijabọ eyi si awọn ọranVoidstrap 's GitHub , nitori eyi jẹ kikọ laigba aṣẹ.</value>
+Ti kii ba ṣe bẹ, jọwọ jabo iyasọtọ yii si awọn olutọju orita yii. Maṣe ṣe ijabọ eyi si awọn ọran Voidstrap 's GitHub, nitori eyi jẹ kikọ laigba aṣẹ.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1281,8 +1281,8 @@ le waye ati pe awọn eto rẹ le yipada. A tun fi sii ni a ṣe iṣeduro.
     <value>Jọwọ gbiyanju lẹẹkansi nigbamii.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Voidstrap ti fi sori ẹrọ si ipo yii ṣaaju ati pe o tun wa, sibẹsibẹ insitola ko le kọ iṣẹ ṣiṣe atijọ. 
- 
+    <value>Voidstrap ti fi sori ẹrọ si ipo yii ṣaaju ati pe o tun wa, sibẹsibẹ insitola ko le kọ iṣẹ ṣiṣe atijọ.
+
 Jọwọ pa Voidstrap.exe pẹlu ọwọ lati ipo fifi sori ẹrọ tabi gbiyanju tun eto rẹ bẹrẹ, lẹhinna tun gbiyanju fifi sori ẹrọ lẹhinna.</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
@@ -1316,10 +1316,10 @@ Jọwọ pa Voidstrap.exe pẹlu ọwọ lati ipo fifi sori ẹrọ tabi gbiyanj
     <value>Jade awọn aami Roblox si folda</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Gba ọ laaye lati lo iwọn Voidstrapti awọn aami Roblox fun awọn ọna abuja rẹ. [Wo bii.]({0})</value>
+    <value>Gba ọ laaye lati lo iwọn Voidstrap ti awọn aami Roblox fun awọn ọna abuja rẹ. [Wo bii.]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap ko le kọ si iforukọsilẹ Windows . Ohun elo antivirus ṣee ṣe kikọlu ati fa awọn ọran. Jọwọ ṣayẹwo lati rii daju pe ko si ohunkohun ti yoo ṣe ihamọ iṣẹVoidstrap .</value>
+    <value>Voidstrap ko le kọ si iforukọsilẹ Windows. Ohun elo antivirus ṣee ṣe kikọlu ati fa awọn ọran. Jọwọ ṣayẹwo lati rii daju pe ko si ohunkohun ti yoo ṣe ihamọ iṣẹVoidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Tun ohun gbogbo to awọn aiyipada</value>
@@ -1332,10 +1332,10 @@ Jọwọ pa Voidstrap.exe pẹlu ọwọ lati ipo fifi sori ẹrọ tabi gbiyanj
     <comment>See the prompt for more context</comment>
   </data>
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
-    <value>Ipo idanwo jẹ ki o rọrun lati ṣe idanwo leralera bi awọn eto rẹ ṣe ni ipa lori Roblox. 
- 
-Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Robloxlaifọwọyi lẹhin titii Awọn Eto, ati tun ṣi Eto lẹhin pipade Roblox, ni ọna kan titi iwọ o fi mu u ṣiṣẹ. 
- 
+    <value>Ipo idanwo jẹ ki o rọrun lati ṣe idanwo leralera bi awọn eto rẹ ṣe ni ipa lori Roblox.
+
+Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin titii Awọn Eto, ati tun ṣi Eto lẹhin pipade Roblox, ni ọna kan titi iwọ o fi mu u ṣiṣẹ.
+
 Ṣe o fẹ lati mu ipo idanwo ṣiṣẹ?</value>
   </data>
   <data name="About.Translators.Description" xml:space="preserve">
@@ -1350,7 +1350,7 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Robloxlaifọwọyi lẹhin titi
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>Ṣii GL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
@@ -1359,7 +1359,7 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Robloxlaifọwọyi lẹhin titi
     <value>Fifuye</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Ifagile igbesoke Roblox .</value>
+    <value>Ifagile igbesoke Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>ikanni</value>
@@ -1374,7 +1374,7 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Robloxlaifọwọyi lẹhin titi
     <value>Aṣa</value>
   </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
-    <value>Ile ifipamọ Zip</value>
+    <value>Àkójọpọ̀ Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
   </data>
   <data name="Common.Export" xml:space="preserve">
@@ -1551,7 +1551,7 @@ Jọwọ mu awọn iṣagbega Roblox ṣiṣẹ.</value>
     <value>iriri console</value>
   </data>
   <data name="Menu.Sober.ConsoleExperience.Description" xml:space="preserve">
-    <value>Nlo iriri console ara Roblox .</value>
+    <value>Nlo iriri console ara Roblox.</value>
   </data>
   <data name="Menu.Sober.Libsecret.Title" xml:space="preserve">
     <value>Secret Service ipamọ</value>
@@ -1620,7 +1620,7 @@ Jọwọ mu awọn iṣagbega Roblox ṣiṣẹ.</value>
     <value>Ẹ̀yìn fèrèsé</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Yan ohun elo ti o han lẹhin awọn window Voidstrap .</value>
+    <value>Yan ohun elo ti o han lẹhin awọn window Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Sun-un oju-iwe</value>
@@ -1634,13 +1634,13 @@ Jọwọ mu awọn iṣagbega Roblox ṣiṣẹ.</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>Duro: KA Šaaju Ilọsiwaju
 
-Wọle si Roblox VNG fun igba akọkọ gbe akọọlẹ rẹ lọ si VNG . Roblox sọ pe iwọ kii yoo ni anfani lati lo akọọlẹ yẹn ni ohun elo Roblox agbaye.
+Wọle si Roblox VNG fun igba akọkọ gbe akọọlẹ rẹ lọ si VNG. Roblox sọ pe iwọ kii yoo ni anfani lati lo akọọlẹ yẹn ni ohun elo Roblox agbaye.
 
 Ṣe itọju ijira akọọlẹ yii bi ayeraye. Voidstrap ko le yi pada. Yiyo VNG kuro tabi pipaarẹ aṣayan yii ko mu iraye si akọọlẹ agbaye pada. Iwe akọọlẹ VNG ati awọn ihamọ agbegbe yoo lo.
 
 Gbigbasilẹ awọn faili nikan ko ṣe ṣipopada akọọlẹ rẹ. Wíwọlé tabi ifilọlẹ pẹlu akọọlẹ ti o wa tẹlẹ le fi akọọlẹ yẹn han si ijira.
 
-Tẹsiwaju nikan ti o ba gba sisọnu wiwọle app agbaye fun eyikeyi akọọlẹ ti o lo pẹlu VNG . Bọtini Bẹẹni yoo ṣii lẹhin iṣẹju-aaya mẹwa.</value>
+Tẹsiwaju nikan ti o ba gba sisọnu wiwọle app agbaye fun eyikeyi akọọlẹ ti o lo pẹlu VNG. Bọtini Bẹẹni yoo ṣii lẹhin iṣẹju-aaya mẹwa.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>Ṣe o da ọ loju?</value>
@@ -1693,7 +1693,7 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
     <value>Mu pada</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Kika awọn oluyipada nẹtiwọki Windows ...</value>
+    <value>Kika awọn oluyipada nẹtiwọki Windows...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>Nduro fun ifọwọsi alakoso ati lilo MTU...</value>
@@ -1931,7 +1931,7 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>Ti kojọpọ</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>Ko si</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>Ni isunmọtosi</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>Awọn orukọ alailẹgbẹ{0:N0} ti kojọpọ lati {1} ti awọn orisun {2} . Wo Awọn orisun data fun awọn alaye.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>Awọn orukọ alailẹgbẹ{0:N0} ti kojọpọ lati {1} ti awọn orisun {2}. Wo Awọn orisun data fun awọn alaye.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>Ikojọpọ orisun kuna. Wo log fun awọn alaye.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>Flag JSON gbọdọ ni ohun kan ninu.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>Orisun naa ko da awọn orukọ asia ti a mọ pada.</value></data>
@@ -2121,7 +2121,7 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
     <value>Olupin aladani yii ko si ninu atokọ olupin ti akọọlẹ rẹ le rii, nitorinaa iye ẹrọ orin rẹ ko le ka.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox nikan ṣe alabapin awọn iṣiro ẹrọ orin aladani pẹlu akọọlẹ ti o wọle. Wọle siRoblox ni Voidstrap lati rii.</value>
+    <value>Roblox nikan ṣe alabapin awọn iṣiro ẹrọ orin aladani pẹlu akọọlẹ ti o wọle. Wọle si Roblox ni Voidstrap lati rii.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox ko ṣe atokọ awọn olupin ti a fi pamọ, ti a lo fun awọn teleports ati awọn ayẹyẹ, nitorinaa iye ẹrọ orin wọn ko le ka.</value>
@@ -2189,12 +2189,12 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>Gbigba lati ayelujara SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Ko le ṣi iṣeto SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>SwiftTunnel setup pada koodu {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ko le pari iṣẹ SwiftTunnel : {0}</value></data>
-  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Titẹ sii aifi sipo SwiftTunnel ko pe. Yọ SwiftTunnel kuro ni Eto Windows , Awọn ohun elo dipo</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ko le pari iṣẹ SwiftTunnel: {0}</value></data>
+  <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>Titẹ sii aifi sipo SwiftTunnel ko pe. Yọ SwiftTunnel kuro ni Eto Windows, Awọn ohun elo dipo</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel ko le mu awọn eto nẹtiwọki rẹ pada. Awọn faili rẹ ti wa ni ipamọ nitoribẹẹ o le tun ṣe atunwo</value></data>
   <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Yọ SwiftTunnel kuro patapata? Awakọ nẹtiwọọki rẹ ati awọn eto eto jẹ atunṣe ni akọkọ, lẹhinna SwiftTunnel ti yọkuro. Ni kete ti o ba bẹrẹ ko le fagilee.</value></data>
   <data name="SwiftTunnel.UninstallIncomplete" xml:space="preserve"><value>YiyọSwiftTunnel ko le pari. PaSwiftTunnel ki o tun gbiyanju pẹlu iraye si alabojuto</value></data>
-  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel ti fi sori ẹrọ ni pinpin tabi folda ti a ko mọ. Gbe lọ si foldaSwiftTunnel tirẹ ṣaaju lilo yiyọ kuro patapata</value></data>
+  <data name="SwiftTunnel.UnsafeDirectory" xml:space="preserve"><value>SwiftTunnel ti fi sori ẹrọ ni pinpin tabi folda ti a ko mọ. Gbe lọ si folda SwiftTunnel tirẹ ṣaaju lilo yiyọ kuro patapata</value></data>
   <data name="SwiftTunnel.NotInstalledError" xml:space="preserve"><value>SwiftTunnel ko fi sii. Fi sii lati Awọn amugbooro akọkọ</value></data>
   <data name="SwiftTunnel.Missing" xml:space="preserve"><value>SwiftTunnel ti forukọsilẹ ṣugbọn awọn faili app rẹ nsọnu. Yọọ kuro ki o fi sii lẹẹkansi lati tunse</value></data>
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Itusilẹ SwiftTunnel tuntun ko ni insitola Windows ti o jẹrisi fun kọnputa yii</value></data>
@@ -2317,7 +2317,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ṣe atilẹyin Voidstrap</value>
   </data>
   <data name="Ui.Main.RestartVoidstrap" xml:space="preserve">
-    <value>Tun Voidstrapbẹrẹ</value>
+    <value>Tun Voidstrap bẹrẹ</value>
   </data>
   <data name="Tutorial.Title" xml:space="preserve">
     <value>Ikẹkọ ipilẹ</value>
@@ -2443,7 +2443,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Aworan abẹlẹ</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Ṣe agbewọle aworan, fidio tabi GIF bi abẹlẹ Voidstrap .</value>
+    <value>Ṣe agbewọle aworan, fidio tabi GIF bi abẹlẹ Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Ṣeto lati itanna aworan lori agbewọle. O le yipada lẹhinna.</value>
@@ -2455,7 +2455,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ṣe afihan ipilẹṣẹ nibi gbogbo</value>
   </data>
   <data name="Ui.Appearance.BackgroundEverywhereDescription" xml:space="preserve">
-    <value>Nlo abẹlẹ lẹhin gbogbo window Voidstrap , kii ṣe akọkọ nikan.</value>
+    <value>Nlo abẹlẹ lẹhin gbogbo window Voidstrap, kii ṣe akọkọ nikan.</value>
   </data>
   <data name="Ui.Appearance.Snow" xml:space="preserve">
     <value>Òjò dídì</value>
@@ -2497,7 +2497,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ẹ̀yìn fèrèsé</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>Yan ohun elo lẹhin awọn window Voidstrap .</value>
+    <value>Yan ohun elo lẹhin awọn window Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>Ohun elo Font</value>
@@ -2509,7 +2509,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Yan Font...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
-    <value>ede ipoDiscord</value>
+    <value>ede ipo Discord</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguageDescription" xml:space="preserve">
     <value>Ṣe itumọ ipo Discord rẹ si ede miiran. Awọn orukọ ere, awọn olupilẹṣẹ ati awọn aaye duro bi wọn ṣe jẹ.</value>
@@ -2647,7 +2647,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Wo ati ṣakoso awọn faili ni fifi sori Roblox rẹ.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
-    <value>Yan boya awọn mods rẹ lo si ẹrọ orin Roblox , Roblox Studio, tabi awọn mejeeji.</value>
+    <value>Yan boya awọn mods rẹ lo si ẹrọ orin Roblox, Roblox Studio, tabi awọn mejeeji.</value>
   </data>
   <data name="Ui.Mods.ApplyModsTo" xml:space="preserve">
     <value>Waye awọn mods si</value>
@@ -2659,7 +2659,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ara kọsọ</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Lo kọsọ Roblox , ara ti a ṣe sinu, tabi awọn aworan tirẹ.</value>
+    <value>Lo kọsọ Roblox, ara ti a ṣe sinu, tabi awọn aworan tirẹ.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Kọsọ aṣa</value>
@@ -3061,7 +3061,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Fipamọ bi faili</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Ṣawakiri awọn ohun-ini Roblox , ṣe awotẹlẹ awọn faili, ati ṣẹda awọn rirọpo mod.</value>
+    <value>Ṣawakiri awọn ohun-ini Roblox, ṣe awotẹlẹ awọn faili, ati ṣẹda awọn rirọpo mod.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Pa Mod Explorer</value>
@@ -3103,7 +3103,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Wa awọn mods</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Yan boya Fast Flags rẹ ti lo si ẹrọ orin Roblox , Roblox Studio, tabi awọn mejeeji.</value>
+    <value>Yan boya Fast Flags rẹ ti lo si ẹrọ orin Roblox, Roblox Studio, tabi awọn mejeeji.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Waye Fast Flags si</value>
@@ -3154,7 +3154,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ṣatunṣe didara awọn awoara. Awọn ipele ti o ga julọ mu didara.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>Awọn iṣakoso koriko n ṣe ijinna ni awọn ere Roblox . Ṣeto awọn iye mejeeji si 0 lati mu koriko kuro.</value>
+    <value>Awọn iṣakoso koriko n ṣe ijinna ni awọn ere Roblox. Ṣeto awọn iye mejeeji si 0 lati mu koriko kuro.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Ijinna koriko</value>
@@ -3181,7 +3181,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Waye Profaili</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>Awọn aṣayan wọnyi nikan paarọ diẹ ninu awọn Robloxti a ṣe sinu awọn faili awoara, bii awọn patikulu, studs, ilẹ ati omi. Pupọ awọn ere lo awọn awoara ati awọn ipa tiwọn, nitorinaa o le ma ṣe akiyesi pupọ ti iyatọ.</value>
+    <value>Awọn aṣayan wọnyi nikan paarọ diẹ ninu awọn Roblox ti a ṣe sinu awọn faili awoara, bii awọn patikulu, studs, ilẹ ati omi. Pupọ awọn ere lo awọn awoara ati awọn ipa tiwọn, nitorinaa o le ma ṣe akiyesi pupọ ti iyatọ.</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>Awọn patikulu</value>
@@ -3268,7 +3268,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>NVIDIA FFlags wa fun awọn olumulo to ti ni ilọsiwaju nikan</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Awọn eto wọnyi yipada profaili awakọ NVIDIA Roblox nṣiṣẹ pẹlu. Iye ti ko tọ le dinku FPSrẹ, ṣafikun idaduro titẹ sii, fa awọn stutters, awọn glitches wiwo tabi awọn ipadanu, ati paapaa le da Roblox duro lati bẹrẹ. Awọn iyipada ti wa ni fipamọ sinu awakọ NVIDIA rẹ, nitorinaa wọn duro lẹhin ti o tii tabi yọ Voidstrapkuro.</value>
+    <value>Awọn eto wọnyi yipada profaili awakọ NVIDIA Roblox nṣiṣẹ pẹlu. Iye ti ko tọ le dinku FPSrẹ, ṣafikun idaduro titẹ sii, fa awọn stutters, awọn glitches wiwo tabi awọn ipadanu, ati paapaa le da Roblox duro lati bẹrẹ. Awọn iyipada ti wa ni fipamọ sinu awakọ NVIDIA rẹ, nitorinaa wọn duro lẹhin ti o tii tabi yọ Voidstrap kuro.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Lati mu wọn pada, ṣii Olootu To ti ni ilọsiwaju ki o lo NIP Tunto, eyiti o fi gbogbo eto NVIDIA fun Roblox pada si aiyipada awakọ. Nikan ti o ko ba le tun wọn pada nibi, ṣe imudojuiwọn tabi tun fi awọn awakọ NVIDIA rẹ sori ẹrọ lati mu awọn aṣiṣe pada.</value>
@@ -3286,7 +3286,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Pa RobloxCrashHandler kuro</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Tilekun RobloxCrashHandler lẹhin ti Robloxti pari bibẹrẹ lailewu</value>
+    <value>Tilekun RobloxCrashHandler lẹhin ti Roblox ti pari bibẹrẹ lailewu</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>TASX iṣapeye</value>
@@ -3331,7 +3331,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Mọ kaṣe Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>Pa gbogbo awọn faili rẹ ni awọn ilana kaṣe Robloxlati sọ aaye disk laaye. Awọn ere yoo igba die fifuye losokepupo lẹhin ti yi!</value>
+    <value>Pa gbogbo awọn faili rẹ ni awọn ilana kaṣe Roblox lati sọ aaye disk laaye. Awọn ere yoo igba die fifuye losokepupo lẹhin ti yi!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Mọ</value>
@@ -3472,7 +3472,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Nilo XWayland lori Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Akọle, orukọ ere, aami ere ati alaye olupin lo nikan lori Wayland nigbati Ṣiṣe Roblox nipasẹ XWayland wa ni oju-iwe Sober .</value>
+    <value>Akọle, orukọ ere, aami ere ati alaye olupin lo nikan lori Wayland nigbati Ṣiṣe Roblox nipasẹ XWayland wa ni oju-iwe Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Fi silẹ ni ofifo lati tọju akọle Roblox ṣeto</value>
@@ -3595,7 +3595,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Awọn eto Tẹ ni kia kia</value>
   </data>
   <data name="Ui.Integrations.ChooseWhichKeysArePairedAnd" xml:space="preserve">
-    <value>Yan eyi ti awọn bọtini ti wa ni so pọ ati eyi ti ọkan AamiEye .</value>
+    <value>Yan eyi ti awọn bọtini ti wa ni so pọ ati eyi ti ọkan AamiEye.</value>
   </data>
   <data name="Ui.Integrations.Priority" xml:space="preserve">
     <value>Ni ayo</value>
@@ -3790,7 +3790,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ni kutukutu (Jade)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Ṣayẹwo olupin ti ararẹ Robloxni akọkọ, nitorinaa imudojuiwọn tuntun ni a mu ni akoko ti o lọ laaye dipo iduro fun ẹda ti o fipamọ.</value>
+    <value>Ṣayẹwo olupin ti ararẹ Roblox ni akọkọ, nitorinaa imudojuiwọn tuntun ni a mu ni akoko ti o lọ laaye dipo iduro fun ẹda ti o fipamọ.</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>O pẹ (Jade)</value>
@@ -3808,7 +3808,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Nigbati o ba jẹ alaabo, Roblox kii yoo ṣe imudojuiwọn si awọn ẹya tuntun.</value>
   </data>
   <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Awọn imudojuiwọnRoblox</value>
+    <value>Awọn imudojuiwọn Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Awọn ikanni</value>
@@ -4069,7 +4069,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ṣe ina mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Iwọnyi jẹ ti ara Robloxni awọn eto ere</value>
+    <value>Iwọnyi jẹ ti ara Roblox ni awọn eto ere</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Tunto si Eto Aiyipada</value>
@@ -4129,7 +4129,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Awọn aworan</value>
   </data>
   <data name="Ui.Gbs.FramerateCap" xml:space="preserve">
-    <value>Fila fireemu</value>
+    <value>Ààlà fireemu</value>
   </data>
   <data name="Ui.Gbs.LimitMaximumFPS" xml:space="preserve">
     <value>Ṣe opin si FPSti o pọju.</value>
@@ -4351,7 +4351,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Pade (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Imọran: bẹrẹ pẹlu !yt, !w, !rbx tabi !dev lati wa aaye yẹn lẹsẹkẹsẹ</value>
+    <value>Imọran: bẹrẹ pẹlu!yt,!w,!rbx tabi!dev lati wa aaye yẹn lẹsẹkẹsẹ</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Bibẹrẹ ẹrọ aṣawakiri naa</value>
@@ -4363,7 +4363,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Wa awọn taabu</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>IkoniVoidstrap</value>
+    <value>Ikoni Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Awọn ọrẹ ni olupin yii</value>
@@ -4660,7 +4660,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Waye Voidstrap FastFlags</value>
   </data>
   <data name="Ui.Misc.WritesTheFastFlagsFromTheEditor" xml:space="preserve">
-    <value>Kọ FastFlags lati ọdọ olootu sinu iṣeto ile isise Vinegar .</value>
+    <value>Kọ FastFlags lati ọdọ olootu sinu iṣeto ile isise Vinegar.</value>
   </data>
   <data name="Ui.Misc.DiscordRichPresence" xml:space="preserve">
     <value>Discord ọlọrọ niwaju</value>
@@ -4672,7 +4672,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Oluṣeto</value>
   </data>
   <data name="Ui.Misc.TheGraphicsBackendWineUsesFor" xml:space="preserve">
-    <value>Awọn eya backend Waini nlo fun Studio. DXVK baamu awọn ọna ṣiṣe pupọ julọ.</value>
+    <value>Ẹ̀yà ìṣètò àwòrán tí Wine ń lò fún Studio. DXVK baamu awọn ọna ṣiṣe pupọ julọ.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
     <value>Feral GameMode</value>
@@ -4915,7 +4915,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Opin Iwọn fireemu Ohun elo abẹlẹ</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Fi opin si iwọn fireemu ti o pọju nigbati ohun elo nṣiṣẹ ni abẹlẹ lati dinku lilo GPU ati CPU .</value>
+    <value>Fi opin si iwọn fireemu ti o pọju nigbati ohun elo nṣiṣẹ ni abẹlẹ lati dinku lilo GPU ati CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Awọn ipo Aiduro Kekere</value>
@@ -5026,7 +5026,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Ṣafikun eto NVIDIA kan lati bẹrẹ.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>okeere .NIP</value>
+    <value>okeere.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Da awọn asia</value>
@@ -5110,7 +5110,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Rojo, ṣii ni Awọn amugbooro</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Ohun itanna StudioVoidstrap , ṣii ni Awọn amugbooro</value>
+    <value>Ohun itanna Studio Voidstrap, ṣii ni Awọn amugbooro</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Yi ipo fifi sori ẹrọ pada</value>
@@ -5542,7 +5542,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Awọn akiyesi ikojọpọ</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>O ṣeun si gbogbo eniyan ti o ṣe iranlọwọ lati tọju Voidstrap .</value>
+    <value>O ṣeun si gbogbo eniyan ti o ṣe iranlọwọ lati tọju Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>Eniyan Pataki</value>
@@ -5593,7 +5593,7 @@ Kini iwọ yoo fẹ lati ṣe?</value>
     <value>Linux tabili Integration</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>Voidstrap yoo wa ni afikun si akojọ aṣayan ohun elo ati forukọsilẹ fun awọn ọna asopọ Roblox . O tun le ṣẹda ifilọlẹ kan lori deskitọpu.</value>
+    <value>Voidstrap yoo wa ni afikun si akojọ aṣayan ohun elo ati forukọsilẹ fun awọn ọna asopọ Roblox. O tun le ṣẹda ifilọlẹ kan lori deskitọpu.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>Ṣẹda ifilọlẹ tabili tabili kan</value>
@@ -5691,7 +5691,7 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
     <value>O ni ko si ikọkọ olupin fun ere yi.</value>
   </data>
   <data name="Ui.ModGen.LastGenerated" xml:space="preserve">
-    <value>Ti ipilẹṣẹ kẹhin {0}. O tun ṣe ararẹ nigbati awọn imudojuiwọn Roblox .</value>
+    <value>Ti ipilẹṣẹ kẹhin {0}. O tun ṣe ararẹ nigbati awọn imudojuiwọn Roblox.</value>
   </data>
   <data name="Ui.ModGen.RegenerateMod" xml:space="preserve">
     <value>Atunse moodi</value>
@@ -5709,7 +5709,7 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
     <value>Bibẹ pẹlẹbẹ ti aami aami gidi kan</value>
   </data>
   <data name="Ui.ModGen.NamedIconsRead" xml:space="preserve">
-    <value>Awọn aami{0} ti a darukọ ni a ka lati inu ile Roblox yii.</value>
+    <value>Awọn aami {0} ti a darukọ ni a ka lati inu ile Roblox yii.</value>
   </data>
   <data name="Ui.ModGen.LayoutUnreadable" xml:space="preserve">
     <value>Ifilelẹ aami ko le ka lati inu kikọ yii, nitorinaa awọn aami ni a rii lati awọn iwe dipo.</value>
@@ -5784,7 +5784,7 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
     <value>Nduro fun moodi ti o ti wa ni ipilẹṣẹ tẹlẹ lati pari</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Ipilẹ oju-iwe akọkọ nilo iraye si Gbigbasilẹ iboju lori macOS lati wo iboju ile Roblox . Gba Voidstrap laaye ni Eto Eto, Asiri ati Aabo, Gbigbasilẹ iboju, lẹhinna tun bẹrẹ Voidstrap . O nikan ka window Roblox ati pe ko ṣe igbasilẹ tabi fipamọ ohunkohun.</value>
+    <value>Ipilẹ oju-iwe akọkọ nilo iraye si Gbigbasilẹ iboju lori macOS lati wo iboju ile Roblox. Gba Voidstrap laaye ni Eto Eto, Asiri ati Aabo, Gbigbasilẹ iboju, lẹhinna tun bẹrẹ Voidstrap. O nikan ka window Roblox ati pe ko ṣe igbasilẹ tabi fipamọ ohunkohun.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Mod ojúewé</value>
@@ -5805,7 +5805,7 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
     <value>1 esi</value>
   </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
-    <value>Awọn abajade{0}</value>
+    <value>Awọn abajade {0}</value>
   </data>
   <data name="Ui.Bootstrapper.FullscreenNormal" xml:space="preserve">
     <value>Ferese deede</value>
@@ -5829,14 +5829,10 @@ Gbiyanju yiyọ kuro lẹẹkansi bi?</value>
     <value>Ere ikojọpọ</value>
   </data>
   <data name="Ui.Shortcuts.LaunchFailed" xml:space="preserve">
-    <value>Kuna lati ṣe ifilọlẹ ere naa. Aṣiṣe
-
-: {0}</value>
+    <value>Kuna lati ṣe ifilọlẹ ere naa. Aṣiṣe: {0}</value>
   </data>
   <data name="Ui.Shortcuts.ShortcutFailed" xml:space="preserve">
-    <value>Kuna lati ṣẹda ọna abuja. Aṣiṣe
-
-: {0}</value>
+    <value>Kuna lati ṣẹda ọna abuja. Aṣiṣe: {0}</value>
   </data>
   <data name="Ui.Shortcuts.DesktopWriteFailed" xml:space="preserve">
     <value>Kuna lati ṣẹda ọna abuja.
@@ -5857,9 +5853,7 @@ Voidstrap ko le kọ si folda tabili.</value>
     <value>Tẹ ID apẹẹrẹ olupin to wulo.</value>
   </data>
   <data name="Ui.Shortcuts.LoadFailed" xml:space="preserve">
-    <value>Kuna lati kojọpọ awọn eto ti o fipamọ. Aṣiṣe
-
-: {0}</value>
+    <value>Kuna lati kojọpọ awọn eto ti o fipamọ. Aṣiṣe: {0}</value>
   </data>
   <data name="Ui.Shortcuts.RequestTimedOut" xml:space="preserve">
     <value>Ìbéèrè ti pẹ́.</value>
@@ -5931,7 +5925,7 @@ Voidstrap ko le kọ si folda tabili.</value>
     <value>Awọn iwifunni</value>
   </data>
   <data name="Ui.OverlayStudio.LayerDock" xml:space="preserve">
-    <value>Dock Ikoni</value>
+    <value>Dock Ìgbà</value>
   </data>
   <data name="Ui.OverlayStudio.DockActionLayout" xml:space="preserve">
     <value>Ìgbékalẹ̀ Dock Ikoni</value>
@@ -6285,7 +6279,7 @@ Voidstrap ko le kọ si folda tabili.</value>
     <value>Bibẹrẹ Gbigba...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>Bibẹrẹ opo gigun ti epo gbigba GPU ...</value>
+    <value>Bibẹrẹ opo gigun ti epo gbigba GPU...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>Awọn agekuru ti a fipamọ</value>
@@ -6537,10 +6531,10 @@ Voidstrap ko le kọ si folda tabili.</value>
     <value>RiShade V2 wa nibi</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogIntro" xml:space="preserve">
-    <value>RiShade ni bayi n ṣiṣẹ ReShade osise gẹgẹbi agbekọja lori oke Roblox. Awọn iboji rẹ ati awọn tito tẹlẹ lo si gbogbo fireemu, ati pe ko si nkankan ti a fi itasi sinu alabara Robloxlailai.</value>
+    <value>RiShade ni bayi n ṣiṣẹ ReShade osise gẹgẹbi agbekọja lori oke Roblox. Awọn iboji rẹ ati awọn tito tẹlẹ lo si gbogbo fireemu, ati pe ko si nkankan ti a fi itasi sinu alabara Roblox lailai.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Tan-an ni Awọn amugbooro, lẹhinna tẹ Ile ni ere lati ṣii akojọ aṣayan ReShade . Awọn tito tẹlẹ ti o nilo ijinle gba iṣiro kan lori PC rẹ, ati awọn sikirinisoti wo dara julọ ju lailai.</value>
+    <value>Tan-an ni Awọn amugbooro, lẹhinna tẹ Ile ni ere lati ṣii akojọ aṣayan ReShade. Awọn tito tẹlẹ ti o nilo ijinle gba iṣiro kan lori PC rẹ, ati awọn sikirinisoti wo dara julọ ju lailai.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Ṣii ni Awọn amugbooro</value>
@@ -6651,7 +6645,7 @@ Voidstrap ko le kọ si folda tabili.</value>
     <value>Ctrl tẹ duro ni titẹ osi</value>
   </data>
   <data name="Menu.Rosemary.PlainCtrlClick.Description" xml:space="preserve">
-    <value>Ṣe itọju awọn jinna osi ti a ṣe lakoko didimu Konturolu bi awọn jinna osi dipo awọn jinna ọtun, eyiti o ṣe iranlọwọ fun awọn ere nibiti Konturolu crouches.</value>
+    <value>Ṣe itọju awọn jinna osi ti a ṣe lakoko didimu Konturolu bi awọn jinna osi dipo awọn jinna ọtun, eyiti o ṣe iranlọwọ fun awọn ere nibiti Konturolu ń kúnlẹ̀.</value>
   </data>
   <data name="Menu.Rosemary.OpenGl.Title" xml:space="preserve">
     <value>Lo OpenGL</value>
@@ -6905,7 +6899,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Roblox ko le fi ohun itanna yi ranṣẹ ni bayi. Gbiyanju lẹẹkansi nigbamii.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Faili yẹn kii ṣe ohun itanna Roblox Studio .</value>
+    <value>Faili yẹn kii ṣe ohun itanna Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Ile itaja Ẹlẹda ko le de ọdọ ni bayi.</value>
@@ -6929,7 +6923,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Iye owo</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.RatingLabel" xml:space="preserve">
-    <value>Rating</value>
+    <value>Idiwon</value>
   </data>
   <data name="Ui.Main.ClearSearch" xml:space="preserve">
     <value>Ko wiwa kuro</value>
@@ -7001,7 +6995,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Awọn akọọlẹ iyipada nilo Sober. Rosemary tọju iwọle tirẹ, nitorinaa yipada si Soberlati lo awọn akọọlẹ ti o fipamọ.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Lẹẹmọ kukisi .ROBLOSECURITY</value>
+    <value>Lẹẹmọ kukisi.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Ko si awọn akọọlẹ ti o fipamọ sibẹsibẹ. Ṣafikun ọkan lati yipada laarin awọn akọọlẹ pẹlu titẹ ẹyọkan.</value>
@@ -7115,7 +7109,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Ko si</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Wọle tabi forukọsilẹ ni window Roblox . Voidstrap fi akọọlẹ pamọ ni kete ti o ti wọle.</value>
+    <value>Wọle tabi forukọsilẹ ni window Roblox. Voidstrap fi akọọlẹ pamọ ni kete ti o ti wọle.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Ko si awọn maapu ti a fi sori ẹrọ</value>
@@ -7220,13 +7214,13 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Yan faili itanna ni akọkọ.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Awọn faili itanna .rbxm ati .rbxmx nikan ni o le ṣe atẹjade.</value>
+    <value>Awọn faili itanna.rbxm ati.rbxmx nikan ni o le ṣe atẹjade.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Faili ohun itanna gbọdọ wa labẹ 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Faili yẹn kii ṣe faili itanna Roblox .</value>
+    <value>Faili yẹn kii ṣe faili itanna Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Orukọ gbọdọ jẹ awọn ohun kikọ mẹta si 50.</value>
@@ -7247,7 +7241,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Yan awọn aami</value>
   </data>
   <data name="Ui.ModGen.SwappedCount" xml:space="preserve">
-    <value>Awọn aami{0} paarọ</value>
+    <value>Awọn aami {0} paarọ</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
     <value>Ko si awọn aami ti a paarọ rẹ sibẹsibẹ</value>
@@ -7316,7 +7310,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Ti sopọ si {0}. Tun {0}bẹrẹ ki o jẹ fifuye Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Ko le sopọ si {0}. Faili atunto rẹ le bajẹ, wo akọọlẹ Voidstrap .</value>
+    <value>Ko le sopọ si {0}. Faili atunto rẹ le bajẹ, wo akọọlẹ Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Daakọ iṣeto naa. Lẹẹmọ rẹ sinu awọn eto MCP ti AI app rẹ.</value>
@@ -7376,7 +7370,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>ti o ti fipamọ iroyin</value>
   </data>
   <data name="Ui.Mcp.Activity.Problems" xml:space="preserve">
-    <value>Awọn iṣoroVoidstrap</value>
+    <value>Awọn iṣoro Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.AppTheme" xml:space="preserve">
     <value>iwo Voidstrap</value>
@@ -7448,7 +7442,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>1 ere tabi subplace nlo aami window aṣa.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Awọn ere{0} tabi awọn aaye abẹlẹ lo awọn aami window aṣa.</value>
+    <value>Awọn ere {0} tabi awọn aaye abẹlẹ lo awọn aami window aṣa.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Aami ati aworan awọn faili|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
@@ -7488,7 +7482,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
  Voidstrap mods le yipada bi Voidstrap ṣe n ṣiṣẹ ati yi awọn eto rẹ pada. Tan awọn mods ti o gbẹkẹle.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
-    <value>Awọn modsVoidstrap</value>
+    <value>Awọn mods Voidstrap</value>
   </data>
   <data name="Ui.VoidstrapMods.Empty" xml:space="preserve">
     <value>Ko si Voidstrap moodi ti ṣii iwe kan sibẹsibẹ. Fi awọn mods sinu folda mods ati pe wọn fifuye laifọwọyi.</value>
@@ -7593,10 +7587,10 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>gbe wọle</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Fi mod kan sori ẹrọ lati faili .vsmod tabi .zip kan. O tun le fi faili naa silẹ si oju-iwe yii.</value>
+    <value>Fi mod kan sori ẹrọ lati faili.vsmod tabi.zip kan. O tun le fi faili naa silẹ si oju-iwe yii.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Mod yi okeere bi faili .vsmod lati pin</value>
+    <value>Mod yi okeere bi faili.vsmod lati pin</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Yi aami</value>
@@ -7605,16 +7599,16 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>Aami</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Yan .ico</value>
+    <value>Yan.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Awọn faili aami (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Voidstrap mods (* .vsmod, * .zip)|*.vsmod;*.zip</value>
+    <value>Voidstrap mods (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Faili yẹn kii ṣe aami .ico to wulo.</value>
+    <value>Faili yẹn kii ṣe aami.ico to wulo.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} ko le gbe wọle:
@@ -7634,7 +7628,7 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
     <value>PAN pẹlu counter ati awọn bọtini lilọ kiri ni iyara.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>Ṣe afikun oju-iwe tirẹ si ẹgbẹ ẹgbẹ Voidstrap .</value>
+    <value>Ṣe afikun oju-iwe tirẹ si ẹgbẹ ẹgbẹ Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>Ṣe atunṣe gbogbo ohun elo naa ati yipada sun-un ati awọn asia laaye.</value>
@@ -7717,7 +7711,7 @@ Voidstrap ṣayẹwo gbogbo faili lodi si ile-ikawe ṣaaju fifi sii, ati beere 
     <value>Wọle pẹlu GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Ṣii GitHub, tẹ koodu sii ki o fọwọsi Voidstrap. Voidstrapnikan beere fun iraye si awọn ibi ipamọ gbogbo eniyan, nitorinaa o le ṣii awọn ibeere fa fun ọ.</value>
+    <value>Ṣii GitHub, tẹ koodu sii ki o fọwọsi Voidstrap. Voidstrap nikan beere fun iraye si awọn ibi ipamọ gbogbo eniyan, nitorinaa o le ṣii awọn ibeere fa fun ọ.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Da koodu</value>
@@ -7822,7 +7816,7 @@ Voidstrap ṣayẹwo gbogbo faili lodi si ile-ikawe ṣaaju fifi sii, ati beere 
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} nipasẹ @{2} ko jẹ iṣeduro.
 
-Ma ṣe fi sii ayafi ti o ba gbẹkẹle @{2} . Awọn sọwedowo adaṣe nikan wo mod yii, ko si ẹnikan ti o jẹrisi tikalararẹ pe o jẹ ailewu.
+Ma ṣe fi sii ayafi ti o ba gbẹkẹle @{2}. Awọn sọwedowo adaṣe nikan wo mod yii, ko si ẹnikan ti o jẹrisi tikalararẹ pe o jẹ ailewu.
 
 {3}
 
@@ -7967,7 +7961,7 @@ Awọn mods agbekọja le jẹ ki Roblox wo tabi ṣe ihuwasi, ṣugbọn eyi ko
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Mod yii n beere fun agbara afikun. O le ṣiṣẹ koodu tirẹ inu Voidstrap, tọju awọn faili sinu folda tirẹ tabi ṣii awọn window wẹẹbu.
 
- Voidstrapṣe idiwọ awọn eto, awọn folda miiran ati iwọle Roblox rẹ, ṣugbọn ko si aabo ti o pe. Tẹsiwaju nikan ti o ba ni igbẹkẹle ni kikun ẹniti o ṣe moodi yii. O yoo beere lẹẹkansi nigbakugba ti mod ba yipada.
+ Voidstrap ṣe idiwọ awọn eto, awọn folda miiran ati iwọle Roblox rẹ, ṣugbọn ko si aabo ti o pe. Tẹsiwaju nikan ti o ba ni igbẹkẹle ni kikun ẹniti o ṣe moodi yii. O yoo beere lẹẹkansi nigbakugba ti mod ba yipada.
 
 Gba laaye?</value>
   </data>
@@ -8479,7 +8473,7 @@ Gba laaye?</value>
     <value>A ko ri i, o le yan faili naa funrararẹ</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Ayíká ìṣísẹ́ .NET</value>
+    <value>Ayíká ìṣísẹ́.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -9219,7 +9213,7 @@ Fi sori ẹrọ SteamVR bayi?</value>
     <value>Mu awọn esi haptic Roblox ṣiṣẹ</value>
   </data>
   <data name="Ui.Controller.HapticsConflictWarning" xml:space="preserve">
-    <value>Roblox ati Voidstrap le kọ awọn esi oludari kọọkan miiran nigbati awọn mejeeji ba ṣiṣẹ.</value>
+    <value>Roblox ati Voidstrap lè pa ìdáhùn olùṣàkóso ara wọn kuro nigbati awọn mejeeji ba ṣiṣẹ.</value>
   </data>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Ṣe atunto gbigbọn oludari ati awọn okunfa adaṣe.</value>
@@ -9580,7 +9574,7 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Ṣiṣayẹwo fun XP0X...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>Fifi Sober sori ẹrọ, eyi le gba iṣẹju diẹ ...</value>
+    <value>Fifi Sober sori ẹrọ, eyi le gba iṣẹju diẹ...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
     <value>XP0X ko le fi sii</value>
@@ -9874,8 +9868,8 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Tẹ tabi lẹẹmọ awọn asia nibi ni ọna kika JSON...
 Apeere:
 {
-  "FFlagDebugDisplayFPS": "True",
-  "DFIntTaskSchedulerTargetFps": "120"
+ "FFlagDebugDisplayFPS": "True",
+ "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
@@ -10797,5 +10791,185 @@ Apeere:
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Awọn ọrẹ meji nikan ni iriri iṣẹ-ṣiṣe ẹgbẹ ti o ga julọ.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Awọn iṣẹ akọọlẹ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Yọ kuro lati Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Eyi npa iwọle ti o fipamọ kuro lati Voidstrap. Akọọlẹ Roblox rẹ ko yipada.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Awọn iṣowo</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Wo gbogbo rira Robux, tita ati sisanwo lori akọọlẹ yii.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Awọn iṣowo</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux aṣayan iṣẹ-ṣiṣe fun yi iroyin</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Ṣii lori Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Iru idunadura</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Iwọn ọjọ</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Lapapọ tẹle iwọn ọjọ, atokọ naa tẹle iru.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Awọn rira</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Titaja</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux rira</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Awọn sisanwo ẹgbẹ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Ere payouts</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux awọn gbigbe</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Awọn iṣowo</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Olùgbéejáde Exchange</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Awọn tita alafaramo</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Awọn igbimọ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Ipolowo inawo</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Awọn agbapada</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Loni</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Awọn ọjọ 7 sẹhin</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Ti o ti kọja 30 ọjọ</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Odun to koja</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux ti nwọle</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux ti njade</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Robux ni isunmọtosi</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux lati awọn tita ti Roblox tun n ṣiṣẹ.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ko si iṣẹ-ṣiṣe ni sakani yii.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Iṣẹ-ṣiṣe</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Ko si awọn iṣowo fun iru yii lori akọọlẹ yii.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Nfihan awọn iṣowo {0}</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Gbogbo awọn iṣowo {0}</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Ṣe afihan awọn iṣowo {0} tuntun. Yan iru kan lati dín atokọ naa.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Ni isunmọtosi</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Ṣe afihan diẹ sii</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Iwe akọọlẹ yii ko ni iwọle ti o fipamọ. Fi sii lẹẹkansi ni Oluṣeto owo ifipamọ.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ko gba iwọle ti o fipamọ. Wọle lẹẹkansi ni Oluṣeto owo ifipamọ.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox n ṣe opin awọn ibeere ni bayi. Gbiyanju lẹẹkansi ni iṣẹju kan.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Awọn iṣowo ko le ṣe kojọpọ. Gbiyanju lẹẹkansi ni iṣẹju kan.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Ere stipends</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Tita ti awọn ọja</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux rira</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Ere stipends</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Ere payouts</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Ẹgbẹ Ere payouts</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Awọn sisanwo ẹgbẹ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Awọn owo-owo iṣowo</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Awọn tita alafaramo</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Ad wiwọle</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Awọn rira</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Awọn idiyele iṣowo</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Ipolowo inawo</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Olùgbéejáde Exchange</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Ẹgbẹ ad wiwọle</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Ibaṣepọ payouts</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Awọn payouts adehun igbeyawo</value>
   </data>
 </root>

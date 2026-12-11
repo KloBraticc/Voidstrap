@@ -3412,7 +3412,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Колко плътни изглеждат квадратите</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>шпилки</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>Шарката от studs върху частите</value>
@@ -3649,7 +3649,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Никога да не позволява на Voidstrap да избира сървър за тази игра</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>ID на място</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>Отново да позволи на Voidstrap да избира сървъри за тази игра</value>
@@ -3673,7 +3673,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Voidstrap спира след толкова повторни свързвания, за да не влезе никога в цикъл.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>Присъединете се към API</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>Коя крайна точка за присъединяване на Roblox Voidstrap пита за местоположението на сървърите. Променяйте само ако присъединяването спре да работи.</value>
@@ -3883,7 +3883,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Затваряне при излизане от тази игра</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>ID на място</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>Място на инсталацията</value>
@@ -5107,7 +5107,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Замени, които влияят на поведението на GPU и функциите на драйвера.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>ЛЕНТА с възможност за промяна на размера</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>Позволява на CPU достъп до цялата памет на GPU при поддържани системи.</value>
@@ -5221,7 +5221,7 @@ Roblox ще бъде изтеглен, когато го стартирате з
     <value>Управлявайте FastFlags. Отметка в Preset означава, че флагът е наличен в настройките на FFlag, а кръстче, че не е.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>Предварителна настройка</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>Отидете в настройките на FFlag, за да добавите Preset FFlags.</value>
@@ -6873,7 +6873,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Розмарин</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Настройте как Rosemary стартира версиите за macOS на Roblox и Roblox Studio в Linux.</value>
@@ -7334,7 +7334,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Robux</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>Премиум</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>Приятели</value>
@@ -7872,7 +7872,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Нов файл</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>hooks/helper.ts или pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>Изтрий файл</value>
@@ -10082,7 +10082,7 @@ Voidstrap блокира програми, други папки и Вашия �
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>NVIDIA FF флагове</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Балансиран, препоръчан</value>
@@ -11101,5 +11101,185 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Само двама приятели, които изпитват върхова работа в екип.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Действия по акаунта</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Премахнете от Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Това изтрива запазеното влизане от Voidstrap. Вашият акаунт в Roblox не е променен.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Транзакции</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Вижте всяка покупка, продажба и изплащане на Robux в този акаунт.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Транзакции</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Активност на Robux за този акаунт</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Отворете в Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Вид транзакция</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Период от време</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Общите стойности следват периода от време, списъкът следва типа.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>покупки</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Продажби</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux покупки</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Групови изплащания</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Премиум изплащания</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux трансфери</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Търговия</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Борса за разработчици</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Партньорски продажби</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Комисионни</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Рекламни разходи</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Възстановявания</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Днес</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Последните 7 дни</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Последните 30 дни</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Миналата година</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Входящ Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Изходящ Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>В очакване на Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux от продажби, които Roblox все още обработва.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Няма активност в този диапазон.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>активност</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Няма транзакции за този тип в тази сметка.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Показани са {0} транзакции</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Всички {0} транзакции</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Показани са най-новите {0} транзакции. Изберете тип, за да стесните списъка.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>В очакване</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Покажи повече</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Този акаунт няма запазени данни за вход. Добавете го отново в управлението на акаунти.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox не прие това запазено влизане. Влезте отново в управлението на акаунти.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox ограничава заявките в момента. Опитайте отново след минута.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Транзакциите не можаха да бъдат заредени. Опитайте отново след малко.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Премиум стипендии</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Продажба на стоки</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux покупки</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Премиум стипендии</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Премиум изплащания</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Групови премиум изплащания</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Групови изплащания</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Печалби от търговия</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Партньорски продажби</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Приходи от реклами</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>покупки</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Търговски разходи</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Рекламни разходи</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Борса за разработчици</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Групови приходи от реклами</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Изплащания за ангажираност</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Изплащания за групова ангажираност</value>
   </data>
 </root>

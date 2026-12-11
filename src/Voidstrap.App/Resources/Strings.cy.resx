@@ -355,7 +355,7 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
     <value>Arbed</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Presenoldeb Cyfoethog Discord</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Help</value>
@@ -563,7 +563,7 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
 Os na, yna rhowch wybod am yr eithriad hwn trwy [ rhifynGitHub ] ({1}) ynghyd â chopi o'r ffeil log a grëwyd.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>EithriadVoidstrap</value>
+    <value>Eithriad Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Custom</value>
@@ -650,7 +650,7 @@ Os na, yna rhowch wybod am yr eithriad hwn trwy [ rhifynGitHub ] ({1}) ynghyd â
     <value>Direct3D 10</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
-    <value>Direct3D 11</value>
+    <value>Uniongyrchol 3D 11</value>
   </data>
   <data name="Enums.ServerType.Private" xml:space="preserve">
     <value>Gweinydd preifat</value>
@@ -884,7 +884,7 @@ PEIDIWCH â defnyddio hwn i fewnforio "rhestrau baner" mawr a wneir gan bobl era
     <value>Cadw ansawdd rendro gyda graddio arddangos</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>Fflagiau Cyflym</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>Ffeiliau ffont</value>
@@ -1353,7 +1353,7 @@ Hoffech chi alluogi modd prawf?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Vulcan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Llwyth</value>
@@ -1403,7 +1403,7 @@ Hoffech chi alluogi modd prawf?</value>
     <value>Stiwdio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Stiwdio Roblox</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Logiau chwaraewr</value>
@@ -1464,7 +1464,7 @@ Galluogwch uwchraddiadau Roblox .</value>
     <value>Diweddariadau a chyhoeddiadau diweddaraf</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Sobr</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Ffurfweddu'r Linux runtimes Voidstrap yn lansio Roblox gyda. Mae Sober yn rhedeg y chwaraewr, mae Vinegar yn rhedeg Stiwdio. Mae Voidstrap yn newid opsiynau rydych chi'n eu diystyru'n benodol yn unig.</value>
@@ -1651,7 +1651,7 @@ Parhewch dim ond os ydych yn derbyn colli mynediad ap byd-eang ar gyfer unrhyw g
 Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharhau.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1}au)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -2094,7 +2094,7 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
     <value>Methu lansio Roblox.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Uchafswm o {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Anhysbys</value>
@@ -6564,10 +6564,10 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
     <value>Yn rhedeg Roblox ar Linux drwy Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktail</value>
+    <value>Moctel</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rhosmari</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ffurfweddwch sut mae Rosemary yn rhedeg y fersiynau macOS o Roblox a Roblox Studio ar Linux.</value>
@@ -8458,7 +8458,7 @@ Caniatáu iddo?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Stiwdio Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Mewnforio gosodiadau</value>
@@ -9776,7 +9776,7 @@ Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
     <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>FFlags NVIDIA</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Cytbwys, Argymhellir</value>
@@ -10206,7 +10206,7 @@ Galluogi RiShade?</value>
     <value>Dyddiau wedi chwarae</value>
   </data>
   <data name="Stats.Days" xml:space="preserve">
-    <value>{0}d</value>
+    <value>{0}ch</value>
   </data>
   <data name="Stats.DailyPlaytime" xml:space="preserve">
     <value>Amser chwarae dyddiol</value>
@@ -10795,5 +10795,185 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Dim ond dau ffrind sy'n profi gwaith tîm brig.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Gweithredoedd cyfrif</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Tynnwch o Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Mae hyn yn dileu'r mewngofnodi sydd wedi'i gadw o Voidstrap. Nid yw eich cyfrif Roblox wedi'i newid.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Trafodion</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Gweler pob pryniant, gwerthiant a thaliad Robux ar y cyfrif hwn.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Trafodion</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Gweithgarwch Robux ar gyfer y cyfrif hwn</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Agor ar Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Math o drafodiad</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Ystod dyddiadau</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Mae cyfansymiau yn dilyn yr ystod dyddiad, mae'r rhestr yn dilyn y math.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Pryniannau</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Gwerthiant</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux yn prynu</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Taliadau grŵp</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Taliadau premiwm</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Trosglwyddiadau Robux</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Crefftau</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Cyfnewidfa Datblygwyr</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Gwerthiannau Affiliate</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Comisiynau</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Gwario hysbysebion</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Ad-daliadau</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Heddiw</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>7 diwrnod diwethaf</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>30 diwrnod diwethaf</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Y flwyddyn ddiwethaf</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux yn dod i mewn</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Robux sy'n mynd allan</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Yn aros Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux o werthiannau y mae Roblox yn dal i'w prosesu.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Dim gweithgaredd yn yr ystod hon.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Gweithgaredd</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Dim trafodion ar gyfer y math hwn ar y cyfrif hwn.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Yn dangos {0} trafodion</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Pob {0} trafodiad</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Yn dangos y {0} trafodion diweddaraf. Dewiswch fath i gyfyngu'r rhestr.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Arfaeth</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Dangos mwy</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Nid oes gan y cyfrif hwn unrhyw fewngofnodi sydd wedi'i gadw. Ychwanegwch ef eto yn y Rheolwr Cyfrif.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Ni dderbyniodd Roblox y mewngofnodi hwn a gadwyd. Mewngofnodwch eto yn y Rheolwr Cyfrif.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Mae Roblox yn cyfyngu ar geisiadau ar hyn o bryd. Ceisiwch eto mewn munud.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Nid oedd modd llwytho trafodion. Ceisiwch eto mewn eiliad.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Cyflogau premiwm</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Gwerthu nwyddau</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux yn prynu</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Cyflogau premiwm</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Taliadau premiwm</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Taliadau premiwm grŵp</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Taliadau grŵp</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Enillion masnach</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Gwerthiannau Affiliate</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Refeniw hysbysebu</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Pryniannau</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Costau masnach</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Gwario hysbysebion</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Cyfnewidfa Datblygwyr</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Refeniw hysbysebu grŵp</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Taliadau ymgysylltu</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Taliadau ymgysylltu grŵp</value>
   </data>
 </root>

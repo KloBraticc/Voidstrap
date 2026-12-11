@@ -355,7 +355,7 @@ Windows vil bede dig om at bekræfte sletning af certifikatet næste gang. Klik 
     <value>Spare</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Discord rig tilstedeværelse</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Hjælp</value>
@@ -726,7 +726,7 @@ Vil du opgradere din aktuelt installerede version?</value>
     <value>Særlig tak</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>En Corestrap-gaffel.</value>
+    <value>En Corestrap-fork.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
@@ -1208,7 +1208,7 @@ Alt, der er låst eller i brug, bliver ryddet op automatisk, når det er frigive
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Tjek først [Voidstrap Wiki]({0}) for at se, om dette problem allerede er blevet løst med en rettelse.
 
-Hvis ikke, så rapporter venligst denne undtagelse til vedligeholderne af denne gaffel. Rapporter IKKE dette tilVoidstrap 's GitHub -problemer, da dette er en uofficiel build.</value>
+Hvis ikke, så rapporter venligst denne undtagelse til vedligeholderne af denne gaffel. Rapporter IKKE dette til Voidstraps GitHub-problemer, da dette er en uofficiel build.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -2094,7 +2094,7 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
     <value>Kunne ikke starte Roblox.</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Maks. {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Ukendt</value>
@@ -2260,7 +2260,7 @@ Hvad vil du gerne lave?</value>
     <value>Indstillinger ændret</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Afskedige</value>
+    <value>Afvis</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Genstart Voidstrap for at anvende denne ændring.</value>
@@ -2407,7 +2407,7 @@ Hvad vil du gerne lave?</value>
     <value>Vælg Roblox version</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
-    <value>Vælg, hvad Gem og start skal starte.</value>
+    <value>Vælg, hvad Gem og start skal køre.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Søg på sider og indstillinger</value>
@@ -6567,7 +6567,7 @@ Fejl: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Rosmarin</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfigurer, hvordan Rosemary kører macOS-versionerne af Roblox og Roblox Studio på Linux.</value>
@@ -6905,7 +6905,7 @@ Send den fil til den, der hjælper dig. Personlige detaljer som dit computerbrug
     <value>Roblox kunne ikke sende dette plugin lige nu. Prøv igen senere.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Den fil er ikke et Roblox Studio -plugin.</value>
+    <value>Den fil er ikke et Roblox Studio-plugin.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Creator Store kunne ikke nås lige nu.</value>
@@ -7485,7 +7485,7 @@ Send den fil til den, der hjælper dig. Personlige detaljer som dit computerbrug
 
 {1}
 
- Voidstrap-mods kan ændre, hvordan Voidstrap fungerer, og ændre dens indstillinger. Tænd kun mods, du har tillid til.</value>
+Voidstrap-mods kan ændre, hvordan Voidstrap fungerer, og ændre dens indstillinger. Tænd kun mods, du har tillid til.</value>
   </data>
   <data name="Ui.Nav.VoidstrapMods" xml:space="preserve">
     <value>Voidstrap-mods</value>
@@ -7850,7 +7850,7 @@ Installer alligevel?</value>
     <value>Bruger din Roblox-konto (skrivebeskyttet, ser aldrig dit login)</value>
   </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
-    <value>Søge</value>
+    <value>Søg</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Denne mods erstatter filer, som andre aktiverede mods også erstatter:
@@ -8703,7 +8703,7 @@ Spillere: {2}</value>
     <value>Proportioner</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Følelser</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Juster tilbehør</value>
@@ -9336,7 +9336,7 @@ Installer SteamVR nu?</value>
     <value>Lyd</value>
   </data>
   <data name="Menu.Mocktail.AudioOutput.Title" xml:space="preserve">
-    <value>Output enhed</value>
+    <value>Udgangsenhed</value>
   </data>
   <data name="Menu.Mocktail.AudioOutput.Description" xml:space="preserve">
     <value>Standard følger dit system. Eller skriv et nøjagtigt enhedsnavn.</value>
@@ -9647,13 +9647,13 @@ Vælg en anden mappe, og prøv igen.</value>
     <value>Controlleremuleringsindstillinger</value>
   </data>
   <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
-    <value>Replaces WASD keyboard input with a virtual Xbox 360 or DualShock 4 analog stick. Andre taster og mus påvirkes ikke. System automatically disengages when Roblox is not focused.</value>
+    <value>Erstatter WASD-tastaturets input med en virtuel Xbox 360- eller DualShock 4-analogstick. Andre taster og mus påvirkes ikke. Systemet kobler automatisk fra, når Roblox ikke har fokus.</value>
   </data>
   <data name="DoubleMovement.Enable.Title" xml:space="preserve">
     <value>Aktiver dobbelt bevægelse</value>
   </data>
   <data name="DoubleMovement.Enable.Description" xml:space="preserve">
-    <value>WASD is blocked from reaching Roblox and converted to analog stick. Andre nøgler og mus passerer normalt igennem.</value>
+    <value>WASD blokeres fra at nå Roblox og omdannes til analog stick. Andre taster og mus passerer normalt igennem.</value>
   </data>
   <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
     <value>Controller type</value>
@@ -9689,7 +9689,7 @@ Vælg en anden mappe, og prøv igen.</value>
     <value>Indgangskurve</value>
   </data>
   <data name="DoubleMovement.InputCurve.Description" xml:space="preserve">
-    <value>Responskurve for analog bevægelse. Linear = direct mapping, Exponential = more precise at low speeds.</value>
+    <value>Responskurve for analog bevægelse. Lineær = direkte mapping, Eksponentiel = mere præcis ved lave hastigheder.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
     <value>SOCD-tilstand</value>
@@ -10795,5 +10795,185 @@ Aktivér RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Kun to venner oplever top teamwork.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Kontohandlinger</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Fjern fra Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Dette sletter det gemte login fra Voidstrap. Din Roblox-konto er ikke ændret.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Transaktioner</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Se alle Robux køb, salg og udbetalinger på denne konto.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Transaktioner</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-aktivitet for denne konto</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Åbn på Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Transaktionstype</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Datointerval</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Totalerne følger datointervallet, listen følger typen.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Indkøb</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Salg</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux køb</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Gruppeudbetalinger</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Premium udbetalinger</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux overførsler</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Handler</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Udviklerudveksling</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Affiliate salg</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Kommissioner</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Annonceudgifter</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Tilbagebetalinger</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Sidste 7 dage</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Sidste 30 dage</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Sidste år</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Indgående Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Udgående Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Afventer Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux fra salg, som Roblox stadig behandler.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Ingen aktivitet i dette område.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Ingen transaktioner for denne type på denne konto.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Viser {0} transaktioner</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Alle {0} transaktioner</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Viser de nyeste {0} transaktioner. Vælg en type for at indsnævre listen.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Indtil</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Vis mere</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Denne konto har intet gemt login. Tilføj det igen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox accepterede ikke dette gemte login. Log ind igen i Account Manager.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox begrænser anmodninger lige nu. Prøv igen om et minut.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Transaktioner kunne ikke indlæses. Prøv igen om et øjeblik.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Præmiestipendier</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Salg af varer</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux køb</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Præmiestipendier</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Premium udbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Gruppepræmieudbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Gruppeudbetalinger</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Handelsindtjening</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Affiliate salg</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Annonceindtægter</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Indkøb</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Handelsomkostninger</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Annonceudgifter</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Udviklerudveksling</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Gruppeannonceomsætning</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Forlovelsesudbetalinger</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Udbetalinger for gruppeengagement</value>
   </data>
 </root>

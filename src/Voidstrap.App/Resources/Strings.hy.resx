@@ -355,7 +355,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Պահպանել</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Տարաձայնություն հարուստ ներկայություն</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Օգնություն</value>
@@ -590,7 +590,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Ժառանգություն (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -726,7 +726,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Հատուկ շնորհակալություն</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>A Corestrap պատառաքաղ.</value>
+    <value>Corestrap-ի ֆորկ։</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord սերվեր</value>
@@ -772,7 +772,7 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Կազմաձևեք այլ կարգավորելի այլ տարբերակներ:</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Պետք է լինի բազմաչափ .ico ֆայլ՝ 16px-ից 128px չափերով: Սահմանեք պատկերակը որպես «Պատվիրված»՝ այն օգտագործելու համար:</value>
+    <value>Պետք է լինի բազմաչափ.ico ֆայլ՝ 16px-ից 128px չափերով: Սահմանեք պատկերակը որպես «Պատվիրված»՝ այն օգտագործելու համար:</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Պատվերով պատկերակ</value>
@@ -1353,7 +1353,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkan</value>
+    <value>Վուլկան</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Բեռնել</value>
@@ -1403,7 +1403,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>Ստուդիա</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox ստուդիա</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Խաղացողների տեղեկամատյանները</value>
@@ -1464,7 +1464,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>Վերջին թարմացումները և հայտարարությունները</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sober</value>
+    <value>Սթափ</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Կարգավորեք Linux-ի գործարկման ժամանակները Voidstrap-ով գործարկում է Roblox-ը: Sober-ն աշխատեցնում է նվագարկիչը, Vinegar-ը՝ Studio-ն: Voidstrap-ը փոխում է միայն այն տարբերակները, որոնք դուք բացահայտորեն անտեսում եք:</value>
@@ -1634,7 +1634,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Vng.Warning" xml:space="preserve">
     <value>ԴԱԴԱՐԵՑԵՔ. ԿԱՐԴԱՑԵՔ ԱՌԱՋ ՇԱՐՈՒՆԱԿԵԼԸ
 
-Առաջին անգամ մուտք գործելը Roblox VNG տեղափոխում է ձեր հաշիվը VNG : Roblox-ը նշում է, որ դուք այլևս չեք կարողանա օգտագործել այդ հաշիվը համաշխարհային Roblox հավելվածում:
+Առաջին անգամ մուտք գործելը Roblox VNG տեղափոխում է ձեր հաշիվը VNG: Roblox-ը նշում է, որ դուք այլևս չեք կարողանա օգտագործել այդ հաշիվը համաշխարհային Roblox հավելվածում:
 
 Հաշվի այս տեղափոխումը դիտարկեք որպես մշտական: Voidstrap-ը չի կարող հակադարձել այն: VNG -ի հեռացումը կամ այս ընտրանքն անջատելը չի վերականգնում գլոբալ հաշվի հասանելիությունը: VNG հաշիվը և տարածաշրջանային սահմանափակումները կկիրառվեն:
 
@@ -1651,7 +1651,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
 Մուտքագրեք ստորև ներկայացված ճշգրիտ արտահայտությունը՝ ընդունելու այս սահմանափակումները և շարունակելու համար:</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} վրկ)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -2094,7 +2094,7 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>Չհաջողվեց գործարկել Roblox-ը:</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
-    <value>Max {0}</value>
+    <value>Առավելագույն {0}</value>
   </data>
   <data name="ServerInfo.PlayerCount.Unknown" xml:space="preserve">
     <value>Անհայտ</value>
@@ -3673,7 +3673,7 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
     <value>Տեղադրեք Տեղադրությունը</value>
   </data>
   <data name="Ui.Channel.MoveWhereVoidstrapIsInstalledThe" xml:space="preserve">
-    <value>Տեղափոխեք այնտեղ, որտեղ տեղադրված է Voidstrap : Ավարտվելուց հետո հավելվածն ինքնաբերաբար վերագործարկվում է:</value>
+    <value>Տեղափոխեք այնտեղ, որտեղ տեղադրված է Voidstrap: Ավարտվելուց հետո հավելվածն ինքնաբերաբար վերագործարկվում է:</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
     <value>Թերթիր...</value>
@@ -4351,7 +4351,7 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
     <value>Փակել (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Հուշում. սկսեք !yt, !w, !rbx կամ !dev-ով անմիջապես այդ կայքը որոնելու համար</value>
+    <value>Հուշում. սկսեք!yt,!w,!rbx կամ!dev-ով անմիջապես այդ կայքը որոնելու համար</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Բրաուզերի գործարկում</value>
@@ -4669,7 +4669,7 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
     <value>Թույլ է տալիս Vinegar-ին ցուցադրել ձեր Studio նիստը Discord-ում:</value>
   </data>
   <data name="Ui.Misc.Renderer" xml:space="preserve">
-    <value>Renderer</value>
+    <value>Ներկայացնող</value>
   </data>
   <data name="Ui.Misc.TheGraphicsBackendWineUsesFor" xml:space="preserve">
     <value>Գրաֆիկական ֆոնդը Wine-ն օգտագործում է Studio-ի համար: DXVK-ն համապատասխանում է համակարգերի մեծամասնությանը:</value>
@@ -5026,7 +5026,7 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
     <value>Սկսելու համար ավելացրեք NVIDIA կարգավորում:</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Արտահանել .NIP</value>
+    <value>Արտահանել.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Պատճենել դրոշները</value>
@@ -6567,7 +6567,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosemary</value>
+    <value>Ռոզմարին</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Կարգավորեք, թե ինչպես է Rosemary -ն աշխատում Roblox-ի և Roblox Studio -ի macOS տարբերակները Linux-ում:</value>
@@ -6576,7 +6576,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Տեղադրված էRosemary {0}</value>
   </data>
   <data name="Menu.Rosemary.NotInstalled" xml:space="preserve">
-    <value>Դեռ տեղադրված չէ, Voidstrap-ը տեղադրում է Rosemary , երբ գործարկում եք</value>
+    <value>Դեռ տեղադրված չէ, Voidstrap-ը տեղադրում է Rosemary, երբ գործարկում եք</value>
   </data>
   <data name="Menu.Rosemary.RobloxInstalled" xml:space="preserve">
     <value>macOS Roblox {0} պատրաստ է</value>
@@ -7001,7 +7001,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Հաշիվները փոխելու համար անհրաժեշտ է Sober: Rosemary -ը պահպանում է իր սեփական մուտքը, այնպես որ անցեք Sober՝ պահպանված հաշիվներից օգտվելու համար:</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Տեղադրեք .ROBLOSECURITY թխուկ</value>
+    <value>Տեղադրեք.ROBLOSECURITY թխուկ</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Պահված հաշիվներ դեռ չկան: Ավելացրեք մեկը՝ մեկ սեղմումով հաշիվների միջև անցնելու համար:</value>
@@ -7016,7 +7016,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Անցեք և խաղացեք</value>
   </data>
   <data name="Accounts.Switch" xml:space="preserve">
-    <value>Անջատիչ</value>
+    <value>Փոխել</value>
   </data>
   <data name="Accounts.ExpiredDetail" xml:space="preserve">
     <value>Այս նիստի ժամկետն ավարտվել է։ Նորից մուտք գործեք՝ այս հաշիվն օգտագործելու համար:</value>
@@ -7220,7 +7220,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Նախ ընտրեք plugin ֆայլը:</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Միայն .rbxm և .rbxmx plugin ֆայլերը կարող են հրապարակվել:</value>
+    <value>Միայն.rbxm և.rbxmx plugin ֆայլերը կարող են հրապարակվել:</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Փլագին ֆայլը պետք է լինի 50 ՄԲ-ից պակաս:</value>
@@ -7593,10 +7593,10 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Ներմուծում</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Տեղադրեք ռեժիմ .vsmod կամ .zip ֆայլից: Կարող եք նաև ֆայլը թողնել այս էջ:</value>
+    <value>Տեղադրեք ռեժիմ.vsmod կամ.zip ֆայլից: Կարող եք նաև ֆայլը թողնել այս էջ:</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Արտահանեք այս ռեժիմը որպես .vsmod ֆայլ՝ այն համօգտագործելու համար</value>
+    <value>Արտահանեք այս ռեժիմը որպես.vsmod ֆայլ՝ այն համօգտագործելու համար</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Փոխել պատկերակը</value>
@@ -7605,7 +7605,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Սրբապատկեր</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Ընտրեք .ico</value>
+    <value>Ընտրեք.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
     <value>Icon ֆայլեր (*.ico)|*.ico</value>
@@ -7614,7 +7614,7 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
     <value>Voidstrap ռեժիմներ (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Այդ ֆայլը վավեր .ico պատկերակ չէ:</value>
+    <value>Այդ ֆայլը վավեր.ico պատկերակ չէ:</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} -ը հնարավոր չէ ներմուծել՝
@@ -8456,10 +8456,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
     <value>Ձեր որոնմանը համապատասխան մոդեր չկան</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>Ռոբլոքս</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Roblox ստուդիա</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Ներմուծել կարգավորումները</value>
@@ -10796,5 +10796,185 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Ընդամենը երկու ընկերներ, որոնք գագաթնակետին թիմային աշխատանք են զգում:</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Հաշվի գործողություններ</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Հեռացնել Voidstrap-ից</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Սա կջնջի պահպանված մուտքը Voidstrap-ից: Ձեր Roblox հաշիվը չի փոխվել:</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Գործարքներ</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Տեսեք Robux-ի յուրաքանչյուր գնում, վաճառք և վճարում այս հաշվի վրա:</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Գործարքներ</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Robux-ի գործունեությունը այս հաշվի համար</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Բացեք Roblox-ում</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Գործարքի տեսակը</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Ամսաթվերի միջակայք</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Գումարները հետևում են ամսաթվերի միջակայքին, ցուցակը հետևում է տեսակին:</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Գնումներ</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Վաճառք</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Robux գնումներ</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Խմբային վճարումներ</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Պրեմիում վճարումներ</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux փոխանցումներ</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Առևտուրներ</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Մշակողների փոխանակում</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Գործընկերային վաճառք</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Հանձնաժողովներ</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Գովազդային ծախսեր</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Փոխհատուցումներ</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Այսօր</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Անցած 7 օր</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Անցած 30 օր</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Անցած տարի</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Մուտքային Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Արտագնա Robux</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Սպասվող Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux վաճառքից, որը Roblox-ը դեռ մշակում է:</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Այս տիրույթում գործունեություն չկա:</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Գործունեություն</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Այս հաշվում այս տեսակի գործարքներ չկան:</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Ցուցադրվում է {0} գործարք</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Բոլոր {0} գործարքները</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Ցուցադրվում են ամենաթարմ {0} գործարքները: Ընտրեք տեսակ՝ ցանկը նեղացնելու համար:</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Սպասվում է</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Ցույց տալ ավելին</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Այս հաշիվը չունի պահպանված մուտք: Կրկին ավելացրեք այն Հաշվի կառավարիչում:</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox-ը չընդունեց այս պահպանված մուտքը: Նորից մուտք գործեք Հաշվի կառավարիչ:</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox-ը սահմանափակում է հարցումները հենց հիմա: Մեկ րոպեից նորից փորձեք:</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Գործարքները չհաջողվեց բեռնել: Մի պահ նորից փորձեք:</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Պրեմիում կրթաթոշակներ</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Ապրանքների վաճառք</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Robux գնումներ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Պրեմիում կրթաթոշակներ</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Պրեմիում վճարումներ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Խմբային պրեմիում վճարումներ</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Խմբային վճարումներ</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Առևտրային եկամուտներ</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Գործընկերային վաճառք</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Գովազդային եկամուտ</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Գնումներ</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Առևտրի ծախսեր</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Գովազդային ծախսեր</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Մշակողների փոխանակում</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Խմբային գովազդից եկամուտ</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Ներգրավման վճարումներ</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Խմբային ներգրավվածության վճարումներ</value>
   </data>
 </root>

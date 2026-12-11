@@ -3442,7 +3442,7 @@
     <value>مدى صلابة مظهر المربعات</value>
   </data>
   <data name="Ui.FastFlags.Studs" xml:space="preserve">
-    <value>Studs</value>
+    <value>ترصيع</value>
   </data>
   <data name="Ui.FastFlags.TheStudPatternOnParts" xml:space="preserve">
     <value>نمط studs على الأجزاء</value>
@@ -3598,7 +3598,7 @@
     <value>تقليل الموارد عندما لا يكون Roblox في التركيز</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Voidstrap Matchmaker</value>
+    <value>صانع الثقاب Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>تفعيل</value>
@@ -3679,7 +3679,7 @@
     <value>لا تدع Voidstrap يختار خادمًا لهذه اللعبة أبدًا</value>
   </data>
   <data name="Ui.Bootstrapper.PlaceId" xml:space="preserve">
-    <value>Place id</value>
+    <value>معرف المكان</value>
   </data>
   <data name="Ui.Bootstrapper.LetVoidstrapPickServersForThis" xml:space="preserve">
     <value>دع Voidstrap يختار الخوادم لهذه اللعبة مجددًا</value>
@@ -3703,7 +3703,7 @@
     <value>يتوقف Voidstrap عن المحاولة بعد هذا العدد من إعادات الاتصال كي لا يدخل في حلقة أبدًا.</value>
   </data>
   <data name="Ui.Bootstrapper.JoinAPI" xml:space="preserve">
-    <value>Join API</value>
+    <value>انضم إلى واجهة برمجة التطبيقات</value>
   </data>
   <data name="Ui.Bootstrapper.WhichRobloxJoinEndpointVoidstrapAsks" xml:space="preserve">
     <value>نقطة الانضمام في Roblox التي يسألها Voidstrap عن مواقع الخوادم. غيّرها فقط إذا توقف الانضمام عن العمل.</value>
@@ -3913,7 +3913,7 @@
     <value>إغلاق عند مغادرة تلك اللعبة</value>
   </data>
   <data name="Ui.Integrations.PlaceID" xml:space="preserve">
-    <value>Place ID</value>
+    <value>معرف المكان</value>
   </data>
   <data name="Ui.Channel.InstallLocation" xml:space="preserve">
     <value>موقع التثبيت</value>
@@ -4471,7 +4471,7 @@
     <value>تفعيل التظليل الجانبي لتقليل دوار الحركة.</value>
   </data>
   <data name="Ui.Gbs.MicroProfiler" xml:space="preserve">
-    <value>Micro Profiler</value>
+    <value>ملف التعريف الصغير</value>
   </data>
   <data name="Ui.Gbs.EnableRobloxMicroprofilerServer" xml:space="preserve">
     <value>تفعيل خادم المحلل الدقيق في Roblox.</value>
@@ -4873,7 +4873,7 @@
     <value>الواجهة الرسومية التي يستخدمها Wine لـ Studio. يناسب DXVK معظم الأنظمة.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Feral GameMode</value>
+    <value>وضع اللعب الوحشي</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>يطلب من GameMode ضبط النظام أثناء تشغيل Studio.</value>
@@ -5137,7 +5137,7 @@
     <value>تجاوزات تؤثر في سلوك GPU وميزات التعريف.</value>
   </data>
   <data name="Ui.Pages.ResizableBAR" xml:space="preserve">
-    <value>Resizable BAR</value>
+    <value>شريط يمكن تغيير حجمه</value>
   </data>
   <data name="Ui.Pages.AllowsTheCPUToAccessThe" xml:space="preserve">
     <value>يسمح لـ CPU بالوصول إلى كامل ذاكرة GPU في الأنظمة المدعومة.</value>
@@ -5251,7 +5251,7 @@
     <value>أدر FastFlags الخاصة بك. علامة الصح في Preset تعني أن العلامة متاحة في إعدادات FFlag، والإكس يعني أنها غير متاحة.</value>
   </data>
   <data name="Ui.Pages.Preset" xml:space="preserve">
-    <value>Preset</value>
+    <value>محددة مسبقا</value>
   </data>
   <data name="Ui.Pages.GoToFFlagSettingsToAdd" xml:space="preserve">
     <value>انتقل إلى إعدادات FFlag لإضافة FFlags من Preset.</value>
@@ -5377,7 +5377,7 @@
     <value>معلومات</value>
   </data>
   <data name="Ui.Misc2.FFlags" xml:space="preserve">
-    <value>FFlags</value>
+    <value>علامات FF</value>
   </data>
   <data name="Ui.Misc2.PlayTime" xml:space="preserve">
     <value>وقت اللعب</value>
@@ -5776,7 +5776,7 @@
     <value>لصق Base64</value>
   </data>
   <data name="Ui.Misc3.IsUnableToConnectTo" xml:space="preserve">
-    <value>يتعذر على ? الاتصال بـ ?</value>
+    <value>يتعذر على? الاتصال بـ?</value>
   </data>
   <data name="Ui.Misc3.CursorPreview" xml:space="preserve">
     <value>معاينة المؤشر</value>
@@ -6639,7 +6639,7 @@
     <value>استوديو روبلوكس</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>رصين</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>روبلوكس في إن جي</value>
@@ -7307,7 +7307,7 @@
     <value>يتطلب تبديل الحسابات Sober. يحتفظ Rosemary بتسجيل دخول خاص به، لذا انتقل إلى Sober لاستخدام الحسابات المحفوظة.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>الصق ملف تعريف الارتباط .ROBLOSECURITY</value>
+    <value>الصق ملف تعريف الارتباط.ROBLOSECURITY</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>لا توجد حسابات محفوظة بعد. أضف حسابًا للتبديل بين الحسابات بنقرة واحدة.</value>
@@ -7331,10 +7331,10 @@
     <value>انتهت صلاحية الجلسة</value>
   </data>
   <data name="Accounts.Robux" xml:space="preserve">
-    <value>Robux</value>
+    <value>روبوكس</value>
   </data>
   <data name="Accounts.Premium" xml:space="preserve">
-    <value>Premium</value>
+    <value>غالي</value>
   </data>
   <data name="Accounts.Friends" xml:space="preserve">
     <value>الأصدقاء</value>
@@ -7526,7 +7526,7 @@
     <value>اختر ملف إضافة أولًا.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>يمكن نشر ملفات الإضافات بصيغة .rbxm و .rbxmx فقط.</value>
+    <value>يمكن نشر ملفات الإضافات بصيغة.rbxm و.rbxmx فقط.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>يجب أن يكون حجم ملف الإضافة أقل من 50 ميغابايت.</value>
@@ -7872,7 +7872,7 @@
     <value>ملف جديد</value>
   </data>
   <data name="Ui.VoidstrapMods.NewFilePlaceholder" xml:space="preserve">
-    <value>hooks/helper.ts or pane.test.tsx</value>
+    <value>الخطافات/helper.ts أو pane.test.tsx</value>
   </data>
   <data name="Ui.VoidstrapMods.DeleteFileButton" xml:space="preserve">
     <value>حذف ملف</value>
@@ -7899,10 +7899,10 @@
     <value>استيراد</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>ثبّت تعديلاً من ملف .vsmod أو .zip. يمكنك أيضاً إفلات الملف على هذه الصفحة.</value>
+    <value>ثبّت تعديلاً من ملف.vsmod أو.zip. يمكنك أيضاً إفلات الملف على هذه الصفحة.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>صدّر هذا التعديل كملف .vsmod لمشاركته</value>
+    <value>صدّر هذا التعديل كملف.vsmod لمشاركته</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>تغيير الأيقونة</value>
@@ -8761,10 +8761,10 @@
     <value>لا توجد تعديلات تطابق بحثك</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Roblox</value>
+    <value>روبلوكس</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>استوديو روبلوكس</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>استيراد الإعدادات</value>
@@ -8785,10 +8785,10 @@
     <value>لم يُعثر عليها، يمكنك اختيار الملف بنفسك</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>بيئة تشغيل .NET</value>
+    <value>بيئة تشغيل.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
-    <value>.NET {0}</value>
+    <value>صافي {0}</value>
   </data>
   <data name="Menu.Import.Choose" xml:space="preserve">
     <value>اختر التطبيق</value>
@@ -9111,7 +9111,7 @@
     <value>يمنع شريط عنوان Roblox من الظهور عندما يصل مؤشر الماوس إلى أعلى الشاشة في وضع ملء الشاشة.</value>
   </data>
   <data name="Vr.Title" xml:space="preserve">
-    <value>Roblox VR</value>
+    <value>روبلوكس في آر</value>
   </data>
   <data name="Vr.Description" xml:space="preserve">
     <value>قم بتشغيل Roblox في سماعة الرأس الخاصة بك من خلال SteamVR</value>
@@ -9438,7 +9438,7 @@
     <value>خادم خاص</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>ريال برازيلي {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>المراقب المالي</value>
@@ -9471,7 +9471,7 @@
     <value>ردود فعل قوية</value>
   </data>
   <data name="Ui.Controller.Fps" xml:space="preserve">
-    <value>FPS</value>
+    <value>إطارا في الثانية</value>
   </data>
   <data name="Ui.Controller.Preview" xml:space="preserve">
     <value>معاينة التعليقات</value>
@@ -10737,7 +10737,7 @@
     <value>شريط فارغ ملفوف {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Voidstrap ملفوفة {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
     <value>قم بتسجيل الدخول إلى Roblox أو أدخل اسم مستخدم لإنشاء {0} Wrapped.</value>
@@ -11101,5 +11101,185 @@
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>مجرد صديقين يختبران ذروة العمل الجماعي.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>إجراءات الحساب</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>إزالة من Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>يؤدي هذا إلى حذف تسجيل الدخول المحفوظ من Voidstrap. لم يتم تغيير حساب Roblox الخاص بك.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>المعاملات</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>شاهد كل عملية شراء وبيع ودفع تعويضات لـ Robux على هذا الحساب.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>المعاملات</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>نشاط Robux لهذا الحساب</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>افتح على roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>نوع الصفقة</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>النطاق الزمني</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>تتبع الإجماليات النطاق الزمني، وتتبع القائمة النوع.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>المشتريات</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>مبيعات</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>مشتريات روبوكس</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>دفعات المجموعة</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>دفعات قسط</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>تحويلات روبوكس</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>الصفقات</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>تبادل المطور</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>المبيعات التابعة</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>اللجان</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>الإنفاق الإعلاني</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>المبالغ المستردة</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>آخر 7 أيام</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>آخر 30 يومًا</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>العام الماضي</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>روبوكس الواردة</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>روبوكس المنتهية ولايته</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>في انتظار روبوكس</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux من المبيعات التي لا يزال Roblox يعالجها.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>لا يوجد نشاط في هذا النطاق.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>نشاط</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>لا توجد معاملات لهذا النوع على هذا الحساب.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>جارٍ عرض {0} معاملة</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>جميع المعاملات الـ {0}.</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>عرض أحدث المعاملات {0}. اختر نوعًا لتضييق القائمة.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>عرض المزيد</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>لا يحتوي هذا الحساب على تسجيل دخول محفوظ. قم بإضافته مرة أخرى في مدير الحساب.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>لم يقبل Roblox تسجيل الدخول المحفوظ هذا. قم بتسجيل الدخول مرة أخرى في مدير الحساب.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox يحد من الطلبات في الوقت الحالي. حاول مرة أخرى خلال دقيقة.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>لا يمكن تحميل المعاملات. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>رواتب متميزة</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>مبيعات البضائع</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>مشتريات روبوكس</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>رواتب متميزة</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>دفعات قسط</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>دفعات قسط المجموعة</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>دفعات المجموعة</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>أرباح التجارة</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>المبيعات التابعة</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>إيرادات الإعلانات</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>المشتريات</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>تكاليف التجارة</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>الإنفاق الإعلاني</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>تبادل المطور</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>إيرادات الإعلانات الجماعية</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>مدفوعات المشاركة</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>مدفوعات المشاركة الجماعية</value>
   </data>
 </root>

@@ -118,12 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Bootstrapper.AssetWarpRoutingLeftover" xml:space="preserve">
-    <value>Voidstrap ntishobora gukuraho inzira isigaye ya AssetWarp muri dosiye ya Windows . Roblox ntizashobora gupakira imiterere cyangwa indi mitungo kugeza ikuweho. KoreshaVoidstrap nkumuyobozi kugirango ubisibe.</value>
+    <value>Voidstrap ntishobora gukuraho inzira isigaye ya AssetWarp muri dosiye ya Windows. Roblox ntizashobora gupakira imiterere cyangwa indi mitungo kugeza ikuweho. Koresha Voidstrap nkumuyobozi kugirango ubisibe.</value>
   </data>
   <data name="Bootstrapper.AssetWarpCertificateRemoval" xml:space="preserve">
     <value>Roblox yapanze Fleasion na AssetWarp, ntabwo rero bagikora. Voidstrap ubu ikuraho ibintu byose AssetWarp isigaye kuri sisitemu, harimo ibiyikubiyemo, cache nicyemezo cyumutekano.
 
-Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urangize isuku kugirangoRoblox ikomeze gukora bisanzwe.</value>
+Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urangize isuku kugirango Roblox ikomeze gukora bisanzwe.</value>
   </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox kuri ubu ikora, kandi gutangiza urundi rugero bizayifunga. Uzi neza ko ushaka gukomeza gutangiza?</value>
@@ -135,7 +135,7 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>Voidstrap ntabwo ifite umwanya uhagije wa disiki yo gukuramo no kwinjizamo Roblox. Nyamuneka fungura umwanya wa disiki hanyuma ugerageze.</value>
   </data>
   <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
-    <value>Gukoresha Voidstrap ihinduka ...</value>
+    <value>Gukoresha Voidstrap ihinduka...</value>
   </data>
   <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
     <value>Kugena {product}...</value>
@@ -148,7 +148,7 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
-    <value>Gutegereza izindi ngero ...</value>
+    <value>Gutegereza izindi ngero...</value>
   </data>
   <data name="Menu.About.Licenses.Apache" xml:space="preserve">
     <value>Uruhushya rwa Apache 2.0</value>
@@ -184,10 +184,10 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>Customer bootstrappers irashobora kugira gusa ntarengwa {0} yibintu, yabonye {1}.</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
-    <value>Verisiyo ya{0} ntabwo yashyizweho</value>
+    <value>Verisiyo ya {0} ntabwo yashyizweho</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
-    <value>Verisiyo ya{0} ntabwo ari umubare</value>
+    <value>Verisiyo ya {0} ntabwo ari umubare</value>
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} verisiyo {1} ntagishyigikiwe</value>
@@ -202,13 +202,13 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>Kunanirwa gusesengura dosiye yinsanganyamatsiko: {0}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
-    <value>{0} ifite {1}itemewe: {2}</value>
+    <value>{0} ifite {1} itemewe: {2}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
     <value>Element {0} yabuze ikiranga {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
-    <value>{0} {1} ntabwo ari {2}yemewe</value>
+    <value>{0} {1} ntabwo ari {2} yemewe</value>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
     <value>{0} {1} igomba kuba nini kuruta {2}</value>
@@ -331,10 +331,10 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>Voidstrap yarangije gukuramo</value>
   </data>
   <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
-    <value>Roblox kuri ubu ikora, ariko igomba gufungwa mbere yo gukuramo Voidstrap. Urashaka gufungaRoblox ubu?</value>
+    <value>Roblox kuri ubu ikora, ariko igomba gufungwa mbere yo gukuramo Voidstrap. Urashaka gufunga Roblox ubu?</value>
   </data>
   <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
-    <value>Roblox isaba gukoresha ibice bya Windows Media Foundation. Urasa nkaho wabuze, birashoboka kuko ukoresha N verisiyo ya Windows . Nyamuneka ubanze ushyireho, hanyuma utangireRoblox .</value>
+    <value>Roblox isaba gukoresha ibice bya Windows Media Foundation. Urasa nkaho wabuze, birashoboka kuko ukoresha N verisiyo ya Windows. Nyamuneka ubanze ushyireho, hanyuma utangire Roblox.</value>
   </data>
   <data name="Common.AddSingle" xml:space="preserve">
     <value>Ongeraho ingaragu</value>
@@ -355,7 +355,7 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>Bika</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presence</value>
+    <value>Ukutumvikana Kubaho</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Ubufasha</value>
@@ -467,7 +467,7 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
     <value>{0} y'abakinnyi ba {1}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
-    <value>Abakinnyi ba{0}</value>
+    <value>Abakinnyi ba {0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Umukino mwiza</value>
@@ -563,7 +563,7 @@ Windows izagusaba kwemeza gusiba icyemezo gikurikira. Kanda Yego kugirango urang
 Niba atariyo, nyamuneka menyesha ibi bidasanzwe ukoresheje ikibazo cya [GitHub ] ({1}) hamwe na kopi ya dosiye yinjira yakozwe.</value>
   </data>
   <data name="Dialog.Exception.Title" xml:space="preserve">
-    <value>Voidstrap</value>
+    <value>Ikosa rya Voidstrap</value>
   </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Custom</value>
@@ -590,7 +590,7 @@ Niba atariyo, nyamuneka menyesha ibi bidasanzwe ukoresheje ikibazo cya [GitHub ]
     <value>Umurage (2011 - 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
-    <value>Roblox (~2014)</value>
+    <value>Roblox (~ 2014)</value>
   </data>
   <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
     <value>Vista (2008 - 2011)</value>
@@ -726,10 +726,10 @@ Urashaka kuzamura verisiyo yawe yashyizweho ubu?</value>
     <value>Murakoze bidasanzwe</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
-    <value>Ikirangantego.</value>
+    <value>Ishami rya Corestrap.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>SeriveriDiscord</value>
+    <value>Seriveri Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Ububiko bwaGitHub</value>
@@ -753,14 +753,14 @@ Urashaka kuzamura verisiyo yawe yashyizweho ubu?</value>
     <value>Ibyerekeye</value>
   </data>
   <data name="Menu.About.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Verisiyo {0}</value>
     <comment>{0} is replaced with the version, i.e. "Version 1.0.3.6"</comment>
   </data>
   <data name="Menu.AllFiles" xml:space="preserve">
     <value>Amadosiye yose</value>
   </data>
   <data name="Menu.AlreadyRunning.Caption" xml:space="preserve">
-    <value>Nyamuneka menya ko impinduka zawe zose zitazahita zikurikizwa kugeza ufunze ingero zose za Roblox .</value>
+    <value>Nyamuneka menya ko impinduka zawe zose zitazahita zikurikizwa kugeza ufunze ingero zose za Roblox.</value>
   </data>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap isanzwe ikora</value>
@@ -772,7 +772,7 @@ Urashaka kuzamura verisiyo yawe yashyizweho ubu?</value>
     <value>Hindura andi mahitamo atandukanye.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
-    <value>Ugomba kuba dosiye nini .ico ifite ubunini bwa 16px kugeza 128px. Shiraho Agashusho nka 'Custom' kugirango uyikoreshe.</value>
+    <value>Ugomba kuba dosiye nini.ico ifite ubunini bwa 16px kugeza 128px. Shiraho Agashusho nka 'Custom' kugirango uyikoreshe.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
     <value>Agashusho</value>
@@ -820,7 +820,7 @@ Urashaka kuzamura verisiyo yawe yashyizweho ubu?</value>
     <value>Roblox izashyirwaho shyashya kumurongo utaha.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
-    <value>Imbaraga Roblox</value>
+    <value>Gusubiramo Roblox ku gahato</value>
   </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Ongeraho ibishya</value>
@@ -870,7 +870,7 @@ Andi makuru:
     <value>Waba uzi icyo ukora?</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
-    <value>Fast Flags irakomeye cyane, kuba igenewe gukoreshwa gusa naba injeniyeri ba Roblox . Mugihe bishobora kuba ingirakamaro cyane, kubiganza byintoki birashobora gutera ibibazo bikomeye hamwe no gutuza no gukora. Ntukoreshe umwanditsi niba utazi neza ibyo ukora.
+    <value>Fast Flags irakomeye cyane, kuba igenewe gukoreshwa gusa naba injeniyeri ba Roblox. Mugihe bishobora kuba ingirakamaro cyane, kubiganza byintoki birashobora gutera ibibazo bikomeye hamwe no gutuza no gukora. Ntukoreshe umwanditsi niba utazi neza ibyo ukora.
 
 Ntukoreshe ibi kugirango winjize "urutonde rwibendera" rukozwe nabandi bantu basezeranya kunoza imikorere cyangwa nibindi. Bakurikiza ibibazo bimaze kuvugwa, kandi bizagutera ibibazo kuva utazamenya neza ibyo bahindura. Niba wari ugiye gukora ibyo, subira inyuma.</value>
   </data>
@@ -884,7 +884,7 @@ Ntukoreshe ibi kugirango winjize "urutonde rwibendera" rukozwe nabandi bantu bas
     <value>Komeza gutanga ubuziranenge hamwe no kwerekana ibipimo</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
-    <value>FastFlags</value>
+    <value>Byihuta</value>
   </data>
   <data name="Menu.FontFiles" xml:space="preserve">
     <value>Idosiye y'imyandikire</value>
@@ -915,13 +915,13 @@ Guhitamo 'Oya' bizirengagiza iyi miburo hanyuma ukomeze kwishyiriraho.</value>
     <value>Gukurikirana ibikorwa</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
-    <value>Emerera umuntu uwo ari we wese kwinjira mu mukino urimo ukoresheje umwirondoro wawe wa Discord .</value>
+    <value>Emerera umuntu uwo ari we wese kwinjira mu mukino urimo ukoresheje umwirondoro wawe wa Discord.</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>Emera ibikorwa</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
-    <value>Erekana konte ya Roblox ukina na profil yawe ya Discord .</value>
+    <value>Erekana konte ya Roblox ukina na profil yawe ya Discord.</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
     <value>Erekana konte ya Roblox</value>
@@ -969,7 +969,7 @@ Guhitamo 'Oya' bizirengagiza iyi miburo hanyuma ukomeze kwishyiriraho.</value>
     <value>Iyi mikorere isaba ibikorwa byo gukurikirana kugirango bishoboke hamwe na porogaramu ya desktop ya Discord gushyirwaho no gukora. [Shakisha byinshi] ({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>Umukino wa Roblox ukina uzerekanwa kumwirondoro wawe Discord . [Ntabwo akora?] ({0})</value>
+    <value>Umukino wa Roblox ukina uzerekanwa kumwirondoro wawe Discord. [Ntabwo akora?] ({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>Erekana ibikorwa byimikino</value>
@@ -984,7 +984,7 @@ Guhitamo 'Oya' bizirengagiza iyi miburo hanyuma ukomeze kwishyiriraho.</value>
     <value>Kwishyira hamwe</value>
   </data>
   <data name="Menu.Mods.Description" xml:space="preserve">
-    <value>Gucunga no gukoresha uburyo bwa dosiye kubakiriya ba Roblox .</value>
+    <value>Gucunga no gukoresha uburyo bwa dosiye kubakiriya ba Roblox.</value>
   </data>
   <data name="Menu.Mods.Help.Description" xml:space="preserve">
     <value>Reba amakuru ajyanye no gucunga no gukora uburyo.</value>
@@ -1039,10 +1039,10 @@ Guhitamo 'Oya' bizirengagiza iyi miburo hanyuma ukomeze kwishyiriraho.</value>
     <value>Impinduka zizatangira gukurikizwa ubutaha uzatangiza Roblox.</value>
   </data>
   <data name="Menu.SettingsSaved.Title" xml:space="preserve">
-    <value>Igenamiterere ryaVoidstrap !</value>
+    <value>Igenamiterere rya Voidstrap!</value>
   </data>
   <data name="Menu.Title" xml:space="preserve">
-    <value>Igenamiterere ryaVoidstrap</value>
+    <value>Igenamiterere rya Voidstrap</value>
   </data>
   <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
     <value>Hitamo ururimi ukunda</value>
@@ -1140,7 +1140,7 @@ Inyandiko zimwe ntizishobora guhindurwa mururimi rwatoranijwe.</value>
   <data name="Installer.Welcome.MainText" xml:space="preserve">
     <value>Urakoze gukuramo Voidstrap.
 
-Iyi gahunda yo kwishyiriraho izihuta kandi yoroshye, kandi uzashobora gushiraho icyaricyo cyose cya Voidstrapnyuma yo kwishyiriraho.</value>
+Iyi gahunda yo kwishyiriraho izihuta kandi yoroshye, kandi uzashobora gushiraho icyaricyo cyose cya Voidstrap nyuma yo kwishyiriraho.</value>
     <comment>{0} and {1} are URLs</comment>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
@@ -1162,12 +1162,12 @@ Iyi gahunda yo kwishyiriraho izihuta kandi yoroshye, kandi uzashobora gushiraho 
     <value>Tangira menu</value>
   </data>
   <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap yashyizweho! 
- 
-Roblox izashyiraho mugihe uyitangije hamwe naVoidstrap kunshuro yambere. Mbere yibyo, urashobora guhindura igenamiterere ryaVoidstrap . 
- 
-Ntukoreshe shortcut ya "Roblox Player"Voidstrap ntizakorana nayo. NibaVoidstrap itagaragara mugihe utangiriye kurubuga, funguraRoblox hamwe naVoidstrap rimwe kuva kuri desktop kugirango ukosore. 
- 
+    <value>Voidstrap yashyizweho!
+
+Roblox izashyiraho mugihe uyitangije hamwe na Voidstrap kunshuro yambere. Mbere yibyo, urashobora guhindura igenamiterere rya Voidstrap.
+
+Ntukoreshe shortcut ya "Roblox Player"Voidstrap ntizakorana nayo. Niba Voidstrap itagaragara mugihe utangiriye kurubuga, fungura Roblox hamwe na Voidstrap rimwe kuva kuri desktop kugirango ukosore.
+
 Urashaka gukora iki?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
@@ -1186,8 +1186,8 @@ Urashaka gukora iki?</value>
     <value>Kuramo Voidstrap</value>
   </data>
   <data name="Uninstaller.Text" xml:space="preserve">
-    <value>Kuramo Voidstrap bizayikuraho muri sisitemu hanyuma usubize Roblox isanzwe niba ikomeje gushyirwaho. 
- 
+    <value>Kuramo Voidstrap bizayikuraho muri sisitemu hanyuma usubize Roblox isanzwe niba ikomeje gushyirwaho.
+
 Ikintu cyose gifunze cyangwa gikoreshwa kizahanagurwa mu buryo bwikora nikimara gusohoka.</value>
   </data>
   <data name="Uninstaller.KeepData.Label" xml:space="preserve">
@@ -1208,7 +1208,7 @@ Ikintu cyose gifunze cyangwa gikoreshwa kizahanagurwa mu buryo bwikora nikimara 
   <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
     <value>Reba [Voidstrap Wiki] ({0}) banza urebe niba iki kibazo kimaze gukemurwa.
 
-Niba atariyo, nyamuneka nyamuneka menyesha ibi bidasanzwe kubashinzwe iki cyuma. Ntukabimenyeshe kubibazo byaVoidstrap GitHub , kuko iyi ari inyubako idasanzwe.</value>
+Niba atariyo, nyamuneka nyamuneka menyesha ibi bidasanzwe kubashinzwe iki cyuma. Ntukabimenyeshe kubibazo bya Voidstrap GitHub, kuko iyi ari inyubako idasanzwe.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
@@ -1263,10 +1263,10 @@ Uzi neza ko ushaka gukomeza?</value>
     <value>Ntushobora gupakira amakuru kubera ikosa ryurusobe.</value>
   </data>
   <data name="Common.Loading" xml:space="preserve">
-    <value>Kuremera, nyamuneka utegereze ...</value>
+    <value>Kuremera, nyamuneka utegereze...</value>
   </data>
   <data name="About.Supporters.Title" xml:space="preserve">
-    <value>AbashyigikiyeVoidstrap</value>
+    <value>Abashyigikiye Voidstrap</value>
   </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Amateka yimikino</value>
@@ -1281,8 +1281,8 @@ Uzi neza ko ushaka gukomeza?</value>
     <value>Nyamuneka gerageza nyuma.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
-    <value>Voidstrap yashizwe aha hantu mbere kandi iracyahari, icyakora ushyiraho ntashobora kwandika hejuru ya kera ikorwa. 
- 
+    <value>Voidstrap yashizwe aha hantu mbere kandi iracyahari, icyakora ushyiraho ntashobora kwandika hejuru ya kera ikorwa.
+
 Nyamuneka siba intoki Voidstrap.exe aho washyizeho cyangwa ugerageze gutangira sisitemu yawe, hanyuma usubire kwinjizamo nyuma.</value>
   </data>
   <data name="Common.NotAvailable" xml:space="preserve">
@@ -1298,7 +1298,7 @@ Nyamuneka siba intoki Voidstrap.exe aho washyizeho cyangwa ugerageze gutangira s
     <value>Shyiramo ibipimo bya porogaramu nka DPI imyitwarire yo gupima na [optimizasiyo yuzuye] ({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
-    <value>Roblox ntirashyirwaho. Nyamuneka utangireRoblox ukoresheje Voidstrap byibuze rimwe mbere yo kugerageza gukoresha ubu buryo.</value>
+    <value>Roblox ntirashyirwaho. Nyamuneka utangire Roblox ukoresheje Voidstrap byibuze rimwe mbere yo kugerageza gukoresha ubu buryo.</value>
   </data>
   <data name="Installer.ShouldCancel" xml:space="preserve">
     <value>Uzi neza ko ushaka guhagarika kwishyiriraho?</value>
@@ -1316,10 +1316,10 @@ Nyamuneka siba intoki Voidstrap.exe aho washyizeho cyangwa ugerageze gutangira s
     <value>Kuramo amashusho Roblox mububiko</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>Emerera gukoresha Voidstrapurwego rwa Roblox amashusho ya shortcuts yawe. [Reba uko.] ({0})</value>
+    <value>Emerera gukoresha Voidstrap urwego rwa Roblox amashusho ya shortcuts yawe. [Reba uko.] ({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
-    <value>Voidstrap ntishobora kwandika kuri rejisitiri ya Windows . Antivirus irashobora kwivanga no gutera ibibazo. Nyamuneka reba neza ko ntakintu cyabuza imikorere yaVoidstrap .</value>
+    <value>Voidstrap ntishobora kwandika kuri rejisitiri ya Windows. Antivirus irashobora kwivanga no gutera ibibazo. Nyamuneka reba neza ko ntakintu cyabuza imikorere ya Voidstrap.</value>
   </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Ongera usubize ibintu byose mubisanzwe</value>
@@ -1332,7 +1332,7 @@ Nyamuneka siba intoki Voidstrap.exe aho washyizeho cyangwa ugerageze gutangira s
     <comment>See the prompt for more context</comment>
   </data>
   <data name="Menu.TestMode.Prompt" xml:space="preserve">
-    <value>Uburyo bwikizamini bworoshe kugerageza gusubiramo uburyo igenamiterere ryawe rigira ingaruka Roblox. 
+    <value>Uburyo bwikizamini bworoshe kugerageza gusubiramo uburyo igenamiterere ryawe rigira ingaruka Roblox.
 
 Mugihe bishobotse, bizahita bitangira Roblox nyuma yo gufunga Igenamiterere, no gufungura Igenamiterere nyuma yo gufunga Roblox, mukuzenguruka kugeza igihe ubihagaritse.
 
@@ -1350,7 +1350,7 @@ Urashaka gukora uburyo bwikizamini?</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>OpenGL</value>
+    <value>Gufungura</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
@@ -1359,7 +1359,7 @@ Urashaka gukora uburyo bwikizamini?</value>
     <value>Umutwaro</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
-    <value>Guhagarika kuzamura Roblox .</value>
+    <value>Guhagarika kuzamura Roblox.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Umuyoboro</value>
@@ -1368,7 +1368,7 @@ Urashaka gukora uburyo bwikizamini?</value>
     <value>Tangiza Roblox Studio</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Verisiyo {0}</value>
   </data>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Custom</value>
@@ -1403,7 +1403,7 @@ Urashaka gukora uburyo bwikizamini?</value>
     <value>Sitidiyo</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Sitidiyo ya Roblox</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Ibiti byabakinnyi</value>
@@ -1428,7 +1428,7 @@ Urashaka gukora uburyo bwikizamini?</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Gutangiza byananiranye kubera kubura umukiriya.
-Nyamuneka ushoboze kuzamura Roblox .</value>
+Nyamuneka ushoboze kuzamura Roblox.</value>
   </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Ibiti byabakinnyi</value>
@@ -1449,7 +1449,7 @@ Nyamuneka ushoboze kuzamura Roblox .</value>
     <value>Fungura</value>
   </data>
   <data name="Common.Refresh" xml:space="preserve">
-    <value>Ongera</value>
+    <value>Vugurura</value>
   </data>
   <data name="Common.CopyText" xml:space="preserve">
     <value>Gukoporora inyandiko</value>
@@ -1491,7 +1491,7 @@ Nyamuneka ushoboze kuzamura Roblox .</value>
     <value>Emerera gamepad uruhushya</value>
   </data>
   <data name="Menu.Sober.AllowGamepad.Description" xml:space="preserve">
-    <value>Emerera Sober gusaba kwinjira kumikino ihuza. Impinduka zuruhushya zishobora gukenera indi Sober .</value>
+    <value>Emerera Sober gusaba kwinjira kumikino ihuza. Impinduka zuruhushya zishobora gukenera indi Sober.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Title" xml:space="preserve">
     <value>Funga ikiruhuko</value>
@@ -1620,7 +1620,7 @@ Nyamuneka ushoboze kuzamura Roblox .</value>
     <value>Idirishya</value>
   </data>
   <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Hitamo ibikoresho byerekanwe inyuma ya Windows Voidstrap .</value>
+    <value>Hitamo ibikoresho byerekanwe inyuma ya Windows Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Urupapuro</value>
@@ -1634,13 +1634,13 @@ Nyamuneka ushoboze kuzamura Roblox .</value>
   <data name="Vng.Warning" xml:space="preserve">
     <value>Hagarara: SOMA MBERE YO GUKOMEZA
 
-Kwinjira muri Roblox VNG kunshuro yambere yimura konte yawe kuri VNG . Roblox ivuga ko utazongera gukoresha iyo konte muri porogaramu ya Roblox ku isi.
+Kwinjira muri Roblox VNG kunshuro yambere yimura konte yawe kuri VNG. Roblox ivuga ko utazongera gukoresha iyo konte muri porogaramu ya Roblox ku isi.
 
 Fata iyi konti kwimuka nkibisanzwe. Voidstrap ntishobora kuyihindura. Kuramo VNG cyangwa guhagarika iyi option ntabwo bigarura konti yisi yose. Konti ya VNG nibisabwa mukarere bizakurikizwa.
 
 Gukuramo dosiye byonyine ntibimura konte yawe. Kwinjira cyangwa gutangiza hamwe na konti ihari birashobora kwerekana iyo konti kwimuka.
 
-Komeza gusa niba wemeye gutakaza porogaramu yisi yose kuri konti iyo ari yo yose ukoresha hamwe na VNG . Yego buto irakingura nyuma yamasegonda icumi.</value>
+Komeza gusa niba wemeye gutakaza porogaramu yisi yose kuri konti iyo ari yo yose ukoresha hamwe na VNG. Yego buto irakingura nyuma yamasegonda icumi.</value>
   </data>
   <data name="Vng.Confirmation" xml:space="preserve">
     <value>Urabyizeye?</value>
@@ -1651,7 +1651,7 @@ Komeza gusa niba wemeye gutakaza porogaramu yisi yose kuri konti iyo ari yo yose
 Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukomeze.</value>
   </data>
   <data name="Vng.Countdown" xml:space="preserve">
-    <value>{0} ({1}s)</value>
+    <value>{0} ({1} s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -1693,7 +1693,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Kugarura</value>
   </data>
   <data name="Mtu.Loading" xml:space="preserve">
-    <value>Gusoma imiyoboro ya Windows ...</value>
+    <value>Gusoma imiyoboro ya Windows...</value>
   </data>
   <data name="Mtu.Applying" xml:space="preserve">
     <value>Gutegereza ibyemezo byabayobozi no gusaba MTU...</value>
@@ -1834,7 +1834,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Intambamyi yarashizweho, ariko ntamadirishya yambukiranya imipaka cyangwa intebe ikora neza yabonetse muriki gikorwa.</value>
   </data>
   <data name="OverlayDiagnostics.MissingStats" xml:space="preserve">
-    <value>Imibare yarashyizweho, ariko nta idirishya ryibarurishamibare ryabonetse muriki gikorwa. Ibi ntabwo byerekana kunanirwa kurema cyangwa guhagarika ubundi buryo bwa Voidstrap .</value>
+    <value>Imibare yarashyizweho, ariko nta idirishya ryibarurishamibare ryabonetse muriki gikorwa. Ibi ntabwo byerekana kunanirwa kurema cyangwa guhagarika ubundi buryo bwa Voidstrap.</value>
   </data>
   <data name="OverlayDiagnostics.MonitorCoverage" xml:space="preserve">
     <value>Umukiriya utagira umupaka apfukirana monitor yayo</value>
@@ -1879,7 +1879,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Icyitegererezo {0:HH:mm:ss.fff zzz}, igarura buri segonda no kumadirishya ihinduka</value>
   </data>
   <data name="OverlayDiagnostics.Scope" xml:space="preserve">
-    <value>Ibi bisomwa bisobanura iyi nzira ya Voidstrap . Windows ifitwe nubundi buryo ntishobora kurutonde.</value>
+    <value>Ibi bisomwa bisobanura iyi nzira ya Voidstrap. Windows ifitwe nubundi buryo ntishobora kurutonde.</value>
   </data>
   <data name="OverlayDiagnostics.Stats" xml:space="preserve">
     <value>Imibare irenze</value>
@@ -1931,7 +1931,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="FlagSearch.Loaded" xml:space="preserve"><value>Yaremerewe</value></data>
   <data name="FlagSearch.Unavailable" xml:space="preserve"><value>Ntibishoboka</value></data>
   <data name="FlagSearch.Pending" xml:space="preserve"><value>Bitegereje</value></data>
-  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} amazina yihariye yakuwe muri {1} yinkomoko ya {2} . Reba amakuru yatanzwe kugirango ubone ibisobanuro.</value></data>
+  <data name="FlagSearch.LoadedSummary" xml:space="preserve"><value>{0:N0} amazina yihariye yakuwe muri {1} yinkomoko ya {2}. Reba amakuru yatanzwe kugirango ubone ibisobanuro.</value></data>
   <data name="FlagSearch.LoadError" xml:space="preserve"><value>Gutanga isoko byananiranye. Reba igitabo kugirango ubone ibisobanuro birambuye.</value></data>
   <data name="FlagSearch.ObjectRequired" xml:space="preserve"><value>Ibendera JSON rigomba kuba rifite ikintu.</value></data>
   <data name="FlagSearch.EmptySource" xml:space="preserve"><value>Inkomoko ntiyasubije amazina y'ibendera yamenyekanye.</value></data>
@@ -1943,7 +1943,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="FlagSearch.NotFound" xml:space="preserve"><value>Ntibabonetse</value></data>
   <data name="FlagSearch.FoundNote" xml:space="preserve"><value>Byabonetse mumasoko yuzuye. Inkunga yibanze yaho ntabwo igenzurwa.</value></data>
   <data name="FlagSearch.NotFoundNote" xml:space="preserve"><value>Kubura isoko yuzuye, ibi ntibigaragaza ko ibendera ritemewe.</value></data>
-  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>Kugenzura ibendera rya {0:N0} , {1:N0} inyongeramusaruro ihuye ninkomoko nubwoko bwagaciro buteganijwe.</value></data>
+  <data name="FlagSearch.ValidationSummary" xml:space="preserve"><value>Kugenzura ibendera rya {0:N0}, {1:N0} inyongeramusaruro ihuye ninkomoko nubwoko bwagaciro buteganijwe.</value></data>
   <data name="FlagSearch.NameError" xml:space="preserve"><value>Koresha izina rya Fast Flag ryemewe ridafite umwanya.</value></data>
   <data name="FlagSearch.TooMany" xml:space="preserve"><value>Iyinjiza irimo amabendera menshi.</value></data>
   <data name="FlagSearch.ScalarRequired" xml:space="preserve"><value>Indangagaciro zibendera zigomba kuba imirongo, imibare cyangwa booleans.</value></data>
@@ -1958,7 +1958,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="FlagSearch.Label7" xml:space="preserve"><value>Shakisha Live</value></data>
   <data name="FlagSearch.Label8" xml:space="preserve"><value>Gushakisha Ibendera</value></data>
   <data name="FlagSearch.Label9" xml:space="preserve"><value>Shakisha amazina yuzuye cyangwa ijambo ryibanze. Imikino nyayo igaragara mbere. Kwohereza hanze birimo indangagaciro zose zizwi.</value></data>
-  <data name="FlagSearch.Label10" xml:space="preserve"><value>Injiza izina ryibendera cyangwa ijambo ryibanze ...</value></data>
+  <data name="FlagSearch.Label10" xml:space="preserve"><value>Injiza izina ryibendera cyangwa ijambo ryibanze...</value></data>
   <data name="FlagSearch.Label11" xml:space="preserve"><value>Ibisubizo byohereza hanze</value></data>
   <data name="FlagSearch.Label12" xml:space="preserve"><value>Indangagaciro zose</value></data>
   <data name="FlagSearch.Label13" xml:space="preserve"><value>Indangagaciro</value></data>
@@ -2112,7 +2112,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Roblox igabanya seriveri ishakisha. Kwerekana kubara kuva {0} ishize, kuvugurura nanone muri {1}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListed" xml:space="preserve">
-    <value>Iyi seriveri ntabwo iri mubice byurutonde rusange rwa seriveri Roblox , igenzura nanone muri {0}.</value>
+    <value>Iyi seriveri ntabwo iri mubice byurutonde rusange rwa seriveri Roblox, igenzura nanone muri {0}.</value>
   </data>
   <data name="ServerInfo.Hint.NotListedStale" xml:space="preserve">
     <value>Iheruka kubona {0} ishize. Seriveri ntabwo iri mubice byurutonde rusange rwa seriveri Roblox igabana nonaha.</value>
@@ -2121,7 +2121,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
     <value>Iyi seriveri yihariye ntabwo iri murutonde rwa seriveri konte yawe ishobora kubona, kubara kwabakinnyi bayo ntibishobora gusomwa.</value>
   </data>
   <data name="ServerInfo.Hint.PrivateSignedOut" xml:space="preserve">
-    <value>Roblox isangira gusa seriveri yumukinnyi wigenga ibara hamwe na konte yasinywe. Injira kuriRoblox muri Voidstrap kugirango ubone.</value>
+    <value>Roblox isangira gusa seriveri yumukinnyi wigenga ibara hamwe na konte yasinywe. Injira kuri Roblox muri Voidstrap kugirango ubone.</value>
   </data>
   <data name="ServerInfo.Hint.Reserved" xml:space="preserve">
     <value>Roblox ntabwo itondekanya seriveri zabitswe, zikoreshwa kuri tereviziyo hamwe n’ibirori, bityo kubara kwabakinnyi ntibishobora gusomwa.</value>
@@ -2142,7 +2142,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Injira ID ID kugirango yikoreze ibibanza byayo mu buryo bwikora.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Fungura iyi tab kugirango ugerageze.</value></data>
   <data name="Shortcuts.SubplaceInvalidId" xml:space="preserve"><value>Injiza numero yimikino yemewe.</value></data>
-  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>Gupakira ahantu ...</value></data>
+  <data name="Shortcuts.SubplaceLoading" xml:space="preserve"><value>Gupakira ahantu...</value></data>
   <data name="Shortcuts.SubplaceEmpty" xml:space="preserve"><value>Inararibonye ntizifite urutonde.</value></data>
   <data name="Shortcuts.SubplaceChoose" xml:space="preserve"><value>Hitamo ikibanza gikurikira.</value></data>
   <data name="Shortcuts.SubplaceTimeout" xml:space="preserve"><value>Icyifuzo cyarageze. Fungura iyi tab kugirango ugerageze.</value></data>
@@ -2166,7 +2166,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="SettingsProfiles.RestoreFailed" xml:space="preserve"><value>Umwirondoro ntushobora gukoreshwa kandi igenamiterere ryabanje ntirishobora kugarurwa.</value></data>
   <data name="SettingsProfiles.Overwrite" xml:space="preserve"><value>Simbuza umwirondoro wabitswe "{0}" hamwe nigenamiterere ryawe?</value></data>
   <data name="SettingsProfiles.SavedStatus" xml:space="preserve"><value>Yakijijwe "{0}"</value></data>
-  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Koresha "{0}"? Ibi bisimbuza igenamiterere rya Voidstrap hamwe na FastFlags, hanyuma wongere ufungure Voidstrap .</value></data>
+  <data name="SettingsProfiles.ApplyConfirm" xml:space="preserve"><value>Koresha "{0}"? Ibi bisimbuza igenamiterere rya Voidstrap hamwe na FastFlags, hanyuma wongere ufungure Voidstrap.</value></data>
   <data name="SettingsProfiles.RestartFailed" xml:space="preserve"><value>Umwirondoro washyizwe mu bikorwa. Ongera utangire Voidstrap kugirango uhindure urupapuro rwose.</value></data>
   <data name="SettingsProfiles.Restart" xml:space="preserve"><value>Ongera utangire nonaha</value></data>
   <data name="SettingsProfiles.DeleteConfirm" xml:space="preserve"><value>Siba umwirondoro wabitswe "{0}"? Igenamiterere ryawe rizaguma uko rimeze.</value></data>
@@ -2189,7 +2189,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="SwiftTunnel.Downloading" xml:space="preserve"><value>Gukuramo SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerFailed" xml:space="preserve"><value>Ntushobora gufungura SwiftTunnel</value></data>
   <data name="SwiftTunnel.InstallerExit" xml:space="preserve"><value>GushirahoSwiftTunnel yagaruye kode {0}</value></data>
-  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ntabwo washoboye kurangiza ibikorwa bya SwiftTunnel : {0}</value></data>
+  <data name="SwiftTunnel.Error" xml:space="preserve"><value>Ntabwo washoboye kurangiza ibikorwa bya SwiftTunnel: {0}</value></data>
   <data name="SwiftTunnel.UninstallUnavailable" xml:space="preserve"><value>SwiftTunnel gukuramo ibyinjira ntabwo byuzuye. Kuraho SwiftTunnel muri Windows Igenamiterere, Porogaramu aho</value></data>
   <data name="SwiftTunnel.CleanupFailed" xml:space="preserve"><value>SwiftTunnel ntishobora kugarura imiyoboro yayo. Amadosiye yayo yabitswe kugirango isuku isubirwemo</value></data>
   <data name="SwiftTunnel.ConfirmUninstall" xml:space="preserve"><value>Kuraho SwiftTunnel burundu? Umuyoboro wumuyoboro hamwe na sisitemu igenamigambi mbere, hanyuma SwiftTunnel ikuweho. Iyo itangiye ntishobora guhagarikwa.</value></data>
@@ -2207,7 +2207,7 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
     <value>Voidstrap iriteguye.
 
-Roblox izakururwa mugihe uyitangije ukoreshejeVoidstrap kunshuro yambere. Urashobora guhindura igenamiterere ryawe mbere yo gutangira.
+Roblox izakururwa mugihe uyitangije ukoresheje Voidstrap kunshuro yambere. Urashobora guhindura igenamiterere ryawe mbere yo gutangira.
 
 Urashaka gukora iki?</value>
   </data>
@@ -2260,7 +2260,7 @@ Urashaka gukora iki?</value>
     <value>Igenamiterere ryahinduwe</value>
   </data>
   <data name="Ui.Main.Dismiss" xml:space="preserve">
-    <value>Kwirukana</value>
+    <value>Funga</value>
   </data>
   <data name="Ui.Main.RestartToApply" xml:space="preserve">
     <value>Ongera utangire Voidstrap kugirango ukoreshe iyi mpinduka.</value>
@@ -2395,7 +2395,7 @@ Urashaka gukora iki?</value>
     <value>Kurura kugirango uhindure, kanda inshuro ebyiri kugirango usubiremo</value>
   </data>
   <data name="Ui.Main.SearchPlaceholder" xml:space="preserve">
-    <value>Shakisha ...</value>
+    <value>Shakisha...</value>
   </data>
   <data name="Ui.Main.ZoomOut" xml:space="preserve">
     <value>Kwegera</value>
@@ -2443,7 +2443,7 @@ Urashaka gukora iki?</value>
     <value>Ishusho yinyuma</value>
   </data>
   <data name="Ui.Appearance.BackgroundImageDescription" xml:space="preserve">
-    <value>Kuzana ishusho, videwo cyangwa GIF nkinyuma ya Voidstrap .</value>
+    <value>Kuzana ishusho, videwo cyangwa GIF nkinyuma ya Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.GradientOpacityDescription" xml:space="preserve">
     <value>Shiraho uhereye kumashusho kumurika kubitumizwa hanze. Urashobora kubihindura nyuma.</value>
@@ -2497,19 +2497,19 @@ Urashaka gukora iki?</value>
     <value>Idirishya</value>
   </data>
   <data name="Ui.Appearance.WindowBackdropDescription" xml:space="preserve">
-    <value>Hitamo ibikoresho inyuma ya Windows Voidstrap .</value>
+    <value>Hitamo ibikoresho inyuma ya Windows Voidstrap.</value>
   </data>
   <data name="Ui.Appearance.AppFont" xml:space="preserve">
     <value>Imyandikire</value>
   </data>
   <data name="Ui.Appearance.AppFontDescription" xml:space="preserve">
-    <value>Hindura imyandikire ikoreshwa muri Voidstrapyose.</value>
+    <value>Hindura imyandikire ikoreshwa muri Voidstrap yose.</value>
   </data>
   <data name="Ui.Appearance.ChooseFont" xml:space="preserve">
-    <value>Hitamo Imyandikire ...</value>
+    <value>Hitamo Imyandikire...</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguage" xml:space="preserve">
-    <value>Ururimi rwaDiscord</value>
+    <value>Ururimi rwa Discord</value>
   </data>
   <data name="Ui.Appearance.DiscordLanguageDescription" xml:space="preserve">
     <value>Hindura status yawe Discord murundi rurimi. Amazina yimikino, abayashizeho n ahantu haguma uko biri.</value>
@@ -2644,7 +2644,7 @@ Urashaka gukora iki?</value>
     <value>Igishakisha mod</value>
   </data>
   <data name="Ui.Mods.ViewAndManageFilesInYour" xml:space="preserve">
-    <value>Reba kandi ucunge dosiye mugushiraho kwa Roblox .</value>
+    <value>Reba kandi ucunge dosiye mugushiraho kwa Roblox.</value>
   </data>
   <data name="Ui.Mods.ChooseWhetherYourModsAreApplied" xml:space="preserve">
     <value>Hitamo niba uburyo bwawe bukoreshwa kuri Roblox umukinnyi, Roblox Studio, cyangwa byombi.</value>
@@ -2659,7 +2659,7 @@ Urashaka gukora iki?</value>
     <value>Indanga</value>
   </data>
   <data name="Ui.Mods.UseTheRobloxCursorABuilt" xml:space="preserve">
-    <value>Koresha indanga ya Roblox , yubatswe muburyo, cyangwa amashusho yawe.</value>
+    <value>Koresha indanga ya Roblox, yubatswe muburyo, cyangwa amashusho yawe.</value>
   </data>
   <data name="Ui.Mods.CustomCursor" xml:space="preserve">
     <value>Indanga</value>
@@ -2734,7 +2734,7 @@ Urashaka gukora iki?</value>
     <value>Simbuza amajwi y'urupfu n'amajwi yawe bwite.</value>
   </data>
   <data name="Ui.Mods.ChooseSound" xml:space="preserve">
-    <value>Hitamo Ijwi ...</value>
+    <value>Hitamo Ijwi...</value>
   </data>
   <data name="Ui.Mods.RemoveCustomDeathSound" xml:space="preserve">
     <value>Kuraho Ijwi Ryurupfu</value>
@@ -2875,7 +2875,7 @@ Urashaka gukora iki?</value>
     <value>Ongera urutonde</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
-    <value>Shakisha uburyo ...</value>
+    <value>Shakisha uburyo...</value>
   </data>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Ongeraho Mod</value>
@@ -3061,7 +3061,7 @@ Urashaka gukora iki?</value>
     <value>Bika nka dosiye</value>
   </data>
   <data name="Ui.Mods.BrowseRobloxAssetsPreviewFilesAnd" xml:space="preserve">
-    <value>Shakisha umutungo Roblox , reba dosiye, hanyuma ukore abasimbuye mod.</value>
+    <value>Shakisha umutungo Roblox, reba dosiye, hanyuma ukore abasimbuye mod.</value>
   </data>
   <data name="Ui.Mods.CloseModExplorer" xml:space="preserve">
     <value>Funga Mod Explorer</value>
@@ -3103,7 +3103,7 @@ Urashaka gukora iki?</value>
     <value>Shakisha uburyo</value>
   </data>
   <data name="Ui.FastFlags.ChooseWhetherYourFastFlagsAre" xml:space="preserve">
-    <value>Hitamo niba Fast Flags yawe ikoreshwa kumukinnyi wa Roblox , Roblox Studio, cyangwa byombi.</value>
+    <value>Hitamo niba Fast Flags yawe ikoreshwa kumukinnyi wa Roblox, Roblox Studio, cyangwa byombi.</value>
   </data>
   <data name="Ui.FastFlags.ApplyFastFlagsTo" xml:space="preserve">
     <value>Koresha Fast Flags kuri</value>
@@ -3154,7 +3154,7 @@ Urashaka gukora iki?</value>
     <value>Hindura ubwiza bwimiterere. Inzego zo hejuru zongera ubuziranenge.</value>
   </data>
   <data name="Ui.FastFlags.ControlsGrassRenderDistanceInRoblox" xml:space="preserve">
-    <value>Igenzura ibyatsi bitanga intera mumikino Roblox . Shyira indangagaciro zombi kuri 0 kugirango uhagarike ibyatsi.</value>
+    <value>Igenzura ibyatsi bitanga intera mumikino Roblox. Shyira indangagaciro zombi kuri 0 kugirango uhagarike ibyatsi.</value>
   </data>
   <data name="Ui.FastFlags.GrassDistance" xml:space="preserve">
     <value>Intera y'ibyatsi</value>
@@ -3181,7 +3181,7 @@ Urashaka gukora iki?</value>
     <value>Koresha Umwirondoro</value>
   </data>
   <data name="Ui.FastFlags.TheseOptionsOnlySwapSomeOf" xml:space="preserve">
-    <value>Ihitamo rihinduranya gusa bimwe mubya Robloxbyubatswe mumadosiye yimiterere, nkibice, sitidiyo, terrain namazi. Imikino myinshi ikoresha imiterere n'ingaruka zayo, ntushobora kubona byinshi bitandukanye.</value>
+    <value>Ihitamo rihinduranya gusa bimwe mubya Roblox byubatswe mumadosiye yimiterere, nkibice, sitidiyo, terrain namazi. Imikino myinshi ikoresha imiterere n'ingaruka zayo, ntushobora kubona byinshi bitandukanye.</value>
   </data>
   <data name="Ui.FastFlags.Particles" xml:space="preserve">
     <value>Ibice</value>
@@ -3256,7 +3256,7 @@ Urashaka gukora iki?</value>
     <value>Ingano yubutaka</value>
   </data>
   <data name="Ui.FastFlags.1xIsTheNormalRobloxSize" xml:space="preserve">
-    <value>1x nubunini busanzwe bwa Roblox , hepfo ni nini kandi itagaragara</value>
+    <value>1x nubunini busanzwe bwa Roblox, hepfo ni nini kandi itagaragara</value>
   </data>
   <data name="Ui.FastFlags.TerrainRepeatHiding" xml:space="preserve">
     <value>Terrain gusubiramo kwihisha</value>
@@ -3268,7 +3268,7 @@ Urashaka gukora iki?</value>
     <value>NVIDIA FFlags ni iy'abakoresha bateye imbere gusa</value>
   </data>
   <data name="Ui.FastFlags.TheseSettingsChangeTheNVIDIADriver" xml:space="preserve">
-    <value>Igenamiterere rihindura umwirondoro wa NVIDIA Roblox ikorana na. Agaciro kadakwiye gashobora kugabanya FPSyawe, kongeramo gutinda kwinjiza, gutera stutter, glitike igaragara cyangwa impanuka, ndetse irashobora guhagarika Roblox gutangira. Impinduka zabitswe muri shoferi yawe ya NVIDIA , bityo zigumaho nyuma yo gufunga cyangwa gukuramo Voidstrap.</value>
+    <value>Igenamiterere rihindura umwirondoro wa NVIDIA Roblox ikorana na. Agaciro kadakwiye gashobora kugabanya FPSyawe, kongeramo gutinda kwinjiza, gutera stutter, glitike igaragara cyangwa impanuka, ndetse irashobora guhagarika Roblox gutangira. Impinduka zabitswe muri shoferi yawe ya NVIDIA, bityo zigumaho nyuma yo gufunga cyangwa gukuramo Voidstrap.</value>
   </data>
   <data name="Ui.FastFlags.ToUndoThemOpenTheAdvanced" xml:space="preserve">
     <value>Kubikuraho, fungura Muhinduzi wambere hanyuma ukoreshe Reset NIP, ishyira buri NVIDIA igenamiterere rya Roblox igaruka kubushoferi busanzwe. Gusa niba udashobora kubisubiramo hano, vugurura cyangwa wongere usubize abashoferi bawe NVIDIA kugirango ugarure ibisanzwe.</value>
@@ -3286,7 +3286,7 @@ Urashaka gukora iki?</value>
     <value>Hagarika RobloxCrashHandler</value>
   </data>
   <data name="Ui.Bootstrapper.ClosesRobloxCrashHandlerAfterRobloxHasSafely" xml:space="preserve">
-    <value>Ifunga RobloxCrashHandler nyuma Robloxyarangije gutangira neza</value>
+    <value>Ifunga RobloxCrashHandler nyuma Roblox yarangije gutangira neza</value>
   </data>
   <data name="Ui.Bootstrapper.TASXOptimization" xml:space="preserve">
     <value>Kunoza TASX</value>
@@ -3322,16 +3322,16 @@ Urashaka gukora iki?</value>
     <value>Amadosiye ashaje azasibwa.</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogs" xml:space="preserve">
-    <value>Ibiti byaVoidstrap</value>
+    <value>Ibiti bya Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapLogsWillBeDeleted" xml:space="preserve">
-    <value>Ibiti byaVoidstrap bizasibwa.</value>
+    <value>Ibiti bya Voidstrap bizasibwa.</value>
   </data>
   <data name="Ui.Bootstrapper.CleanRobloxCache" xml:space="preserve">
     <value>Sukura cache Roblox</value>
   </data>
   <data name="Ui.Bootstrapper.DeletesAllFilesInRobloxS" xml:space="preserve">
-    <value>Gusiba dosiye zose ziri muri cache ububiko bwa Robloxkugirango ubone umwanya wa disiki. Imikino izatwara igihe gito nyuma yibi!</value>
+    <value>Gusiba dosiye zose ziri muri cache ububiko bwa Roblox kugirango ubone umwanya wa disiki. Imikino izatwara igihe gito nyuma yibi!</value>
   </data>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Isuku</value>
@@ -3352,7 +3352,7 @@ Urashaka gukora iki?</value>
     <value>Mugabanye umutungo mugihe Roblox idakoreshwa</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Umukino waVoidstrap</value>
+    <value>Umukino wa Voidstrap</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Gushoboza</value>
@@ -3472,7 +3472,7 @@ Urashaka gukora iki?</value>
     <value>Ukeneye XWayland kuri Linux</value>
   </data>
   <data name="Ui.Bootstrapper.TheTitleGameNameGameIcon" xml:space="preserve">
-    <value>Umutwe, izina ryumukino, agashusho k'imikino na seriveri yamakuru akurikizwa gusa kuri Wayland mugihe Run Roblox unyuze kuri XWayland iri kurupapuro rwa Sober .</value>
+    <value>Umutwe, izina ryumukino, agashusho k'imikino na seriveri yamakuru akurikizwa gusa kuri Wayland mugihe Run Roblox unyuze kuri XWayland iri kurupapuro rwa Sober.</value>
   </data>
   <data name="Ui.Bootstrapper.LeaveBlankToKeepTheTitle" xml:space="preserve">
     <value>Kureka ubusa kugirango ugumane umutwe Roblox</value>
@@ -3496,7 +3496,7 @@ Urashaka gukora iki?</value>
     <value>Erekana seriveri akarere hamwe nabakinnyi babara mumutwe wumurongo</value>
   </data>
   <data name="Ui.Bootstrapper.BackdropMaterialToRobloxSWindow" xml:space="preserve">
-    <value>Ibikoresho byinyuma kuri Robloxya idirishya. Irasaba Windows 11</value>
+    <value>Ibikoresho byinyuma kuri Roblox ya idirishya. Irasaba Windows 11</value>
   </data>
   <data name="Ui.Integrations.Activity" xml:space="preserve">
     <value>Igikorwa</value>
@@ -3571,13 +3571,13 @@ Urashaka gukora iki?</value>
     <value>Urusaku rwinshi</value>
   </data>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
-    <value>Kuringaniza amajwi menshi kandi atuje Roblox .</value>
+    <value>Kuringaniza amajwi menshi kandi atuje Roblox.</value>
   </data>
   <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
     <value>Guhagarika telemetrie</value>
   </data>
   <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Hagarika telemeteri Roblox . Ubuyobozi bukenewe rimwe.</value>
+    <value>Hagarika telemeteri Roblox. Ubuyobozi bukenewe rimwe.</value>
   </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS gufungura</value>
@@ -3676,7 +3676,7 @@ Urashaka gukora iki?</value>
     <value>Himura aho Voidstrap yashizwemo. Porogaramu itangira mu buryo bwikora iyo irangiye.</value>
   </data>
   <data name="Ui.Channel.Browse" xml:space="preserve">
-    <value>Gushakisha ...</value>
+    <value>Gushakisha...</value>
   </data>
   <data name="Ui.Channel.IncludePreReleaseVersions" xml:space="preserve">
     <value>Shyiramo verisiyo yo gusohora mbere</value>
@@ -3703,7 +3703,7 @@ Urashaka gukora iki?</value>
     <value>Guhindura imyanzuro (Mu mukino)</value>
   </data>
   <data name="Ui.Channel.AppliesToTheSelectedMonitorWhile" xml:space="preserve">
-    <value>Koresha kuri monitor yatoranijwe mugihe uri mumikino ya Roblox , hanyuma igarura ibyemezo byawe byambere mugihe ugiye.</value>
+    <value>Koresha kuri monitor yatoranijwe mugihe uri mumikino ya Roblox, hanyuma igarura ibyemezo byawe byambere mugihe ugiye.</value>
   </data>
   <data name="Ui.Channel.OnlyApplyForASpecificPlaceId" xml:space="preserve">
     <value>Gusa usabe ahantu runakaId</value>
@@ -3790,7 +3790,7 @@ Urashaka gukora iki?</value>
     <value>Kera (Opt In)</value>
   </data>
   <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Reba mbere verisiyo ya Robloxya seriveri ubanza, bityo ivugurura rishya rifatwa mugihe rijya ahagaragara aho gutegereza kopi yabitswe</value>
+    <value>Reba mbere verisiyo ya Roblox ya seriveri ubanza, bityo ivugurura rishya rifatwa mugihe rijya ahagaragara aho gutegereza kopi yabitswe</value>
   </data>
   <data name="Ui.Channel.LateOptOut" xml:space="preserve">
     <value>Byatinze (Hitamo)</value>
@@ -3928,7 +3928,7 @@ Urashaka gukora iki?</value>
     <value>Sohora umuvuduko</value>
   </data>
   <data name="Ui.SessionNotify.VoidstrapHeader" xml:space="preserve">
-    <value>Umutwe waVoidstrap</value>
+    <value>Umutwe wa Voidstrap</value>
   </data>
   <data name="Ui.SessionNotify.BadgesAndTheShortcutReminderFollow" xml:space="preserve">
     <value>Badges hamwe na shortcut yibutsa gukurikira Serveri</value>
@@ -3976,7 +3976,7 @@ Urashaka gukora iki?</value>
     <value>Moderi</value>
   </data>
   <data name="Ui.ModGen.RecolourRobloxSMenuAndTop" xml:space="preserve">
-    <value>Ongera usubiremo menu ya Robloxhamwe nibishusho byo hejuru, hanyuma ubike nka mod.</value>
+    <value>Ongera usubiremo menu ya Roblox hamwe nibishusho byo hejuru, hanyuma ubike nka mod.</value>
   </data>
   <data name="Ui.ModGen.Original" xml:space="preserve">
     <value>Umwimerere</value>
@@ -4069,7 +4069,7 @@ Urashaka gukora iki?</value>
     <value>Gukora mod</value>
   </data>
   <data name="Ui.Gbs.TheseAreRobloxSOwnIn" xml:space="preserve">
-    <value>Izi ni Robloxzonyine muburyo bwimikino</value>
+    <value>Izi ni Roblox zonyine muburyo bwimikino</value>
   </data>
   <data name="Ui.Gbs.ResetToDefaultSettings" xml:space="preserve">
     <value>Ongera usubiremo igenamiterere</value>
@@ -4351,7 +4351,7 @@ Urashaka gukora iki?</value>
     <value>Funga (Esc)</value>
   </data>
   <data name="Ui.Session.TipStartWithYtWRbx" xml:space="preserve">
-    <value>Inama: tangira na! Yt ,! W ,! Rbx cyangwa! Dev gushakisha urwo rubuga ako kanya</value>
+    <value>Inama: tangira na! Yt,! W,! Rbx cyangwa! Dev gushakisha urwo rubuga ako kanya</value>
   </data>
   <data name="Ui.Session.StartingTheBrowser" xml:space="preserve">
     <value>Gutangira mushakisha</value>
@@ -4363,7 +4363,7 @@ Urashaka gukora iki?</value>
     <value>Shakisha ibisobanuro</value>
   </data>
   <data name="Ui.Session.VoidstrapSession" xml:space="preserve">
-    <value>Isomo ryaVoidstrap</value>
+    <value>Isomo rya Voidstrap</value>
   </data>
   <data name="Ui.Session.FriendsInThisServer" xml:space="preserve">
     <value>Inshuti muri iyi seriveri</value>
@@ -4471,10 +4471,10 @@ Urashaka gukora iki?</value>
     <value>Nta bisubirwamo</value>
   </data>
   <data name="Ui.Session.WriteReview" xml:space="preserve">
-    <value>Andika isubiramo ...</value>
+    <value>Andika isubiramo...</value>
   </data>
   <data name="Ui.Session.SigningIn" xml:space="preserve">
-    <value>Kwinjira ...</value>
+    <value>Kwinjira...</value>
   </data>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Wowe</value>
@@ -4618,7 +4618,7 @@ Urashaka gukora iki?</value>
     <value>Ongera wubake</value>
   </data>
   <data name="Ui.Misc.NothingToShowYet" xml:space="preserve">
-    <value>Ntakintu cyo kwerekana ??</value>
+    <value>Ntakintu cyo kwerekana??</value>
   </data>
   <data name="Ui.Misc.GoToLine" xml:space="preserve">
     <value>Jya kumurongo</value>
@@ -4660,7 +4660,7 @@ Urashaka gukora iki?</value>
     <value>Koresha Voidstrap FastFlags</value>
   </data>
   <data name="Ui.Misc.WritesTheFastFlagsFromTheEditor" xml:space="preserve">
-    <value>Yandika FastFlags kuva mwanditsi muburyo bwa Vinegar .</value>
+    <value>Yandika FastFlags kuva mwanditsi muburyo bwa Vinegar.</value>
   </data>
   <data name="Ui.Misc.DiscordRichPresence" xml:space="preserve">
     <value>Discord ikungahaye</value>
@@ -4696,7 +4696,7 @@ Urashaka gukora iki?</value>
     <value>Itegeko ryashyizwe imbere ya Studio, urugero gamemoderun cyangwa mangohud.</value>
   </data>
   <data name="Ui.Misc.RobloxDeploymentChannelVinegarDownloadsStudio" xml:space="preserve">
-    <value>Umuyoboro waRoblox Vinegar ukuramo Studio kuva.</value>
+    <value>Umuyoboro wa Roblox Vinegar ukuramo Studio kuva.</value>
   </data>
   <data name="Ui.Misc.ForcedVersion" xml:space="preserve">
     <value>Guhatirwa</value>
@@ -4915,7 +4915,7 @@ Urashaka gukora iki?</value>
     <value>Amavu n'amavuko yo gusaba Ikadiri ntarengwa</value>
   </data>
   <data name="Ui.Pages.LimitsTheMaximumFrameRateWhen" xml:space="preserve">
-    <value>Kugabanya igipimo ntarengwa cyo kugereranya mugihe porogaramu ikora inyuma kugirango igabanye imikoreshereze ya GPU na CPU .</value>
+    <value>Kugabanya igipimo ntarengwa cyo kugereranya mugihe porogaramu ikora inyuma kugirango igabanye imikoreshereze ya GPU na CPU.</value>
   </data>
   <data name="Ui.Pages.LowLatencyModes" xml:space="preserve">
     <value>Uburyo Buke Buke</value>
@@ -4957,7 +4957,7 @@ Urashaka gukora iki?</value>
     <value>Shakisha umugereka</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>Umutungo waVoidstrap</value>
+    <value>Umutungo wa Voidstrap</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Subira ku kwaguka</value>
@@ -5026,7 +5026,7 @@ Urashaka gukora iki?</value>
     <value>Ongeraho igenamiterere rya NVIDIA kugirango utangire.</value>
   </data>
   <data name="Ui.Pages.ExportNIP" xml:space="preserve">
-    <value>Kohereza hanze .NIP</value>
+    <value>Kohereza hanze.NIP</value>
   </data>
   <data name="Ui.Pages.CopyFlags" xml:space="preserve">
     <value>Gukoporora amabendera</value>
@@ -5077,7 +5077,7 @@ Urashaka gukora iki?</value>
     <value>Kuraho Byose</value>
   </data>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
-    <value>Shakisha izina ryumukino, uwashizeho, cyangwa indangamuntu ...</value>
+    <value>Shakisha izina ryumukino, uwashizeho, cyangwa indangamuntu...</value>
   </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Yashizweho</value>
@@ -5110,7 +5110,7 @@ Urashaka gukora iki?</value>
     <value>Rojo, fungura muri Kwagura</value>
   </data>
   <data name="Ui.Pages.VoidstrapStudioPluginOpenInExtensions" xml:space="preserve">
-    <value>Amacomeka yaVoidstrap , fungura muri Kwagura</value>
+    <value>Amacomeka ya Voidstrap, fungura muri Kwagura</value>
   </data>
   <data name="Ui.Pages.ChangeInstallLocation" xml:space="preserve">
     <value>Hindura aho ushyira</value>
@@ -5212,7 +5212,7 @@ Urashaka gukora iki?</value>
     <value>Ubushyuhe bw'amabara</value>
   </data>
   <data name="Ui.Misc2.SearchLibraryByTitleArtistOr" xml:space="preserve">
-    <value>Shakisha isomero ukurikije umutwe, umuhanzi, cyangwa ubwoko ...</value>
+    <value>Shakisha isomero ukurikije umutwe, umuhanzi, cyangwa ubwoko...</value>
   </data>
   <data name="Ui.Misc2.RemoveTrack" xml:space="preserve">
     <value>Kuraho inzira</value>
@@ -5335,7 +5335,7 @@ Urashaka gukora iki?</value>
     <value>Impanuro: Ibi bizerekana ishusho mugihe urinze gukorera mu mucyo.</value>
   </data>
   <data name="Ui.Misc2.Loading" xml:space="preserve">
-    <value>Kuremera ...</value>
+    <value>Kuremera...</value>
   </data>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Bikora</value>
@@ -5437,7 +5437,7 @@ Urashaka gukora iki?</value>
     <value>Fungura amatangazo agaburira muri mushakisha yawe</value>
   </data>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
-    <value>Gupakira amatangazo ya Roblox aheruka ...</value>
+    <value>Gupakira amatangazo ya Roblox aheruka...</value>
   </data>
   <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
     <value>Kuramo Seriveri</value>
@@ -5467,7 +5467,7 @@ Urashaka gukora iki?</value>
     <value>Shakisha hanyuma uhitemo inzira zose zihari zoherejwe.</value>
   </data>
   <data name="Ui.Misc2.LoadingChannels" xml:space="preserve">
-    <value>Gutwara imiyoboro ...</value>
+    <value>Gutwara imiyoboro...</value>
   </data>
   <data name="Ui.Misc2.ChannelName" xml:space="preserve">
     <value>Izina ry'umuyoboro</value>
@@ -5500,7 +5500,7 @@ Urashaka gukora iki?</value>
     <value>Kurekura</value>
   </data>
   <data name="Ui.Misc2.SearchReleases" xml:space="preserve">
-    <value>Shakisha Ibyasohotse ...</value>
+    <value>Shakisha Ibyasohotse...</value>
   </data>
   <data name="Ui.Misc2.PreRelease" xml:space="preserve">
     <value>Kurekura</value>
@@ -5542,7 +5542,7 @@ Urashaka gukora iki?</value>
     <value>Kumenyesha amatangazo</value>
   </data>
   <data name="Ui.Misc3.ThankYouToEveryoneWhoHelps" xml:space="preserve">
-    <value>Ndashimira abantu bose bafasha gukomeza Voidstrap .</value>
+    <value>Ndashimira abantu bose bafasha gukomeza Voidstrap.</value>
   </data>
   <data name="Ui.Misc3.SpecialPeople" xml:space="preserve">
     <value>Abantu badasanzwe</value>
@@ -5593,7 +5593,7 @@ Urashaka gukora iki?</value>
     <value>Kwinjiza desktop yaLinux</value>
   </data>
   <data name="Ui.Misc3.VoidstrapWillBeAddedToThe" xml:space="preserve">
-    <value>Voidstrap izongerwa kurutonde rwibisabwa hanyuma yandikirwe kuri Roblox . Urashobora kandi gukora utangiza kuri desktop.</value>
+    <value>Voidstrap izongerwa kurutonde rwibisabwa hanyuma yandikirwe kuri Roblox. Urashobora kandi gukora utangiza kuri desktop.</value>
   </data>
   <data name="Ui.Misc3.CreateADesktopLauncher" xml:space="preserve">
     <value>Kora desktop</value>
@@ -5784,7 +5784,7 @@ Gerageza kongera gukuraho?</value>
     <value>Gutegereza mod isanzwe imaze gukorwa kugirango irangire</value>
   </data>
   <data name="Ui.Mods.HomepageScreenRecording" xml:space="preserve">
-    <value>Urupapuro rwibanze rukeneye ecran ya ecran kuri macOS kugirango urebe Roblox murugo. Emerera Voidstrap muri Igenamiterere rya Sisitemu, Ibanga n'Umutekano, Gufata amajwi, hanyuma utangire Voidstrap . Irasoma gusa idirishya rya Roblox kandi ntizigera yandika cyangwa ibika ikintu cyose.</value>
+    <value>Urupapuro rwibanze rukeneye ecran ya ecran kuri macOS kugirango urebe Roblox murugo. Emerera Voidstrap muri Igenamiterere rya Sisitemu, Ibanga n'Umutekano, Gufata amajwi, hanyuma utangire Voidstrap. Irasoma gusa idirishya rya Roblox kandi ntizigera yandika cyangwa ibika ikintu cyose.</value>
   </data>
   <data name="Ui.Main.ModPages" xml:space="preserve">
     <value>Impapuro</value>
@@ -5805,7 +5805,7 @@ Gerageza kongera gukuraho?</value>
     <value>Igisubizo 1</value>
   </data>
   <data name="Ui.Main.PaletteResults" xml:space="preserve">
-    <value>Ibisubizo bya{0}</value>
+    <value>Ibisubizo bya {0}</value>
   </data>
   <data name="Ui.Bootstrapper.FullscreenNormal" xml:space="preserve">
     <value>Idirishya risanzwe</value>
@@ -6129,7 +6129,7 @@ Ikosa: {0}</value>
     <value>Ubwiza bwa Video</value>
   </data>
   <data name="Ui.Clipper.VideoQualityHint" xml:space="preserve">
-    <value>Bitrate preset ikoreshwa nibikoresho bya GPU .</value>
+    <value>Bitrate preset ikoreshwa nibikoresho bya GPU.</value>
   </data>
   <data name="Ui.Clipper.QualityLow" xml:space="preserve">
     <value>Hasi (8 Mbps)</value>
@@ -6237,7 +6237,7 @@ Ikosa: {0}</value>
     <value>Shyiramo Ctrl, Alt, Shift, cyangwa ukoreshe urufunguzo rwimikorere F1 kugeza F12.</value>
   </data>
   <data name="Ui.Clipper.PressKeys" xml:space="preserve">
-    <value>Kanda urufunguzo ...</value>
+    <value>Kanda urufunguzo...</value>
   </data>
   <data name="Ui.Clipper.Reset" xml:space="preserve">
     <value>Gusubiramo</value>
@@ -6252,7 +6252,7 @@ Ikosa: {0}</value>
     <value>Bika Clip</value>
   </data>
   <data name="Ui.Clipper.Saving" xml:space="preserve">
-    <value>Kuzigama ...</value>
+    <value>Kuzigama...</value>
   </data>
   <data name="Ui.Clipper.SaveFailed" xml:space="preserve">
     <value>Ntushobora kubika clip.</value>
@@ -6267,7 +6267,7 @@ Ikosa: {0}</value>
     <value>Fungura kuri switch cyangwa ukande Tangira gufata amajwi kugirango utangire.</value>
   </data>
   <data name="Ui.Clipper.StatusPreparingEncoder" xml:space="preserve">
-    <value>Gutegura ibyuma byerekana amashusho ...</value>
+    <value>Gutegura ibyuma byerekana amashusho...</value>
   </data>
   <data name="Ui.Clipper.StatusRecording" xml:space="preserve">
     <value>Gufata amajwi</value>
@@ -6282,10 +6282,10 @@ Ikosa: {0}</value>
     <value>Clip Buffer Yiteguye</value>
   </data>
   <data name="Ui.Clipper.StatusStarting" xml:space="preserve">
-    <value>Gutangira Gufata ...</value>
+    <value>Gutangira Gufata...</value>
   </data>
   <data name="Ui.Clipper.StatusStartingSub" xml:space="preserve">
-    <value>Gutangiza umuyoboro wa GPU ...</value>
+    <value>Gutangiza umuyoboro wa GPU...</value>
   </data>
   <data name="Ui.Clipper.SavedClips" xml:space="preserve">
     <value>Amashusho Yabitswe</value>
@@ -6345,7 +6345,7 @@ Ikosa: {0}</value>
     <value>1 Uburyo bukoreshwa</value>
   </data>
   <data name="Ui.Main.ModsApplied" xml:space="preserve">
-    <value>Uburyo bwa{0}</value>
+    <value>Uburyo bwa {0}</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Urufunguzo</value>
@@ -6540,7 +6540,7 @@ Ikosa: {0}</value>
     <value>RiShade ubu ikoresha ReShade yemewe nkigicucu hejuru ya Roblox. Igicucu cyawe nibisanzwe bikurikizwa kuri buri kintu, kandi ntakintu na kimwe cyinjizwa mubakiriya ba Roblox.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.DialogDetails" xml:space="preserve">
-    <value>Zifungura muri Extensions, hanyuma ukande Murugo mumikino kugirango ufungure menu ya ReShade . Ibikenewe byimbitse ubone kimwe cyagereranijwe kuri PC yawe, kandi amashusho asa neza kurusha mbere.</value>
+    <value>Zifungura muri Extensions, hanyuma ukande Murugo mumikino kugirango ufungure menu ya ReShade. Ibikenewe byimbitse ubone kimwe cyagereranijwe kuri PC yawe, kandi amashusho asa neza kurusha mbere.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Fungura mu Kwagura</value>
@@ -6666,7 +6666,7 @@ Ikosa: {0}</value>
     <value>Erekana Roblox ukunda mubitabo</value>
   </data>
   <data name="Ui.Integrations.LibraryFavorites.Description" xml:space="preserve">
-    <value>Ongeraho imikino wakunze kuri Roblox mubitabo bya Voidstrap .</value>
+    <value>Ongeraho imikino wakunze kuri Roblox mubitabo bya Voidstrap.</value>
   </data>
   <data name="Ui.Integrations.FavoriteUpdateAlerts.Title" xml:space="preserve">
     <value>Umukino ukunda kuvugurura</value>
@@ -6896,7 +6896,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Kuraho {0} muri Roblox Studio?</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsLogin" xml:space="preserve">
-    <value>Injira muri Roblox banza. Amacomeka yakuwe hamwe na konte yawe ya Roblox .</value>
+    <value>Injira muri Roblox banza. Amacomeka yakuwe hamwe na konte yawe ya Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.NeedsPurchase" xml:space="preserve">
     <value>Gucomeka kwishura. Banza ugure kububiko bwa Rurema.</value>
@@ -6905,7 +6905,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Roblox ntishobora kohereza iyi plugin nonaha. Gerageza nanone nyuma.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.InvalidFile" xml:space="preserve">
-    <value>Iyo dosiye ntabwo ari Roblox Studio .</value>
+    <value>Iyo dosiye ntabwo ari Roblox Studio.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.StoreUnavailable" xml:space="preserve">
     <value>Ububiko bwa Rurema ntibushobora kuboneka nonaha.</value>
@@ -7001,7 +7001,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Guhindura konti bikenera Sober. Rosemary ibika kwinjira kwayo, hindura rero kuri Soberkugirango ukoreshe konti zabitswe.</value>
   </data>
   <data name="Accounts.CookiePlaceholder" xml:space="preserve">
-    <value>Shyiramo kuki .ROBLOSECURITY kuki</value>
+    <value>Shyiramo kuki.ROBLOSECURITY kuki</value>
   </data>
   <data name="Accounts.Empty" xml:space="preserve">
     <value>Nta konti zabitswe kugeza ubu. Ongeraho imwe kugirango uhindure hagati ya konti ukanze rimwe.</value>
@@ -7115,7 +7115,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Nta na kimwe</value>
   </data>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
-    <value>Injira cyangwa wiyandikishe mu idirishya rya Roblox . Voidstrap ibika konte ukimara kwinjira.</value>
+    <value>Injira cyangwa wiyandikishe mu idirishya rya Roblox. Voidstrap ibika konte ukimara kwinjira.</value>
   </data>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Nta makarita yashyizweho</value>
@@ -7211,7 +7211,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Tangaza</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishWorking" xml:space="preserve">
-    <value>Gutangaza ...</value>
+    <value>Gutangaza...</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishDone" xml:space="preserve">
     <value>Byatangajwe, plugin ID ni {0}.</value>
@@ -7220,13 +7220,13 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Hitamo mbere plugin dosiye.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileType" xml:space="preserve">
-    <value>Gusa .rbxm na .rbxmx dosiye ya plugin irashobora gutangazwa.</value>
+    <value>Gusa.rbxm na.rbxmx dosiye ya plugin irashobora gutangazwa.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileTooLarge" xml:space="preserve">
     <value>Idosiye ya plugin igomba kuba munsi ya 50 MB.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishFileNotRoblox" xml:space="preserve">
-    <value>Iyo dosiye ntabwo ari dosiye ya Roblox .</value>
+    <value>Iyo dosiye ntabwo ari dosiye ya Roblox.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.PublishNameLength" xml:space="preserve">
     <value>Izina rigomba kuba inyuguti 3 kugeza kuri 50.</value>
@@ -7247,7 +7247,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Hitamo amashusho</value>
   </data>
   <data name="Ui.ModGen.SwappedCount" xml:space="preserve">
-    <value>Udushushondanga{0} twahinduye</value>
+    <value>Udushushondanga {0} twahinduye</value>
   </data>
   <data name="Ui.ModGen.NoSwaps" xml:space="preserve">
     <value>Nta shusho yahinduwe</value>
@@ -7262,7 +7262,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Kugarura</value>
   </data>
   <data name="Ui.ModGen.LoadingIcons" xml:space="preserve">
-    <value>Gusoma amashusho kuva Roblox yawe yubaka ...</value>
+    <value>Gusoma amashusho kuva Roblox yawe yubaka...</value>
   </data>
   <data name="Ui.ModGen.IconsUnavailable" xml:space="preserve">
     <value>Udushushondanga ntushobora gusomwa. Tangiza Roblox rimwe, hanyuma ugerageze.</value>
@@ -7310,13 +7310,13 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Ihuze</value>
   </data>
   <data name="Ui.Mcp.Connecting" xml:space="preserve">
-    <value>Guhuza ...</value>
+    <value>Guhuza...</value>
   </data>
   <data name="Ui.Mcp.ConnectedRestart" xml:space="preserve">
-    <value>Kwihuza na {0}. Ongera utangire {0}kugirango itware Voidstrap.</value>
+    <value>Kwihuza na {0}. Ongera utangire {0} kugirango itware Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConnectFailed" xml:space="preserve">
-    <value>Ntushobora guhuza {0}. Idosiye yayo ishobora kwangirika, reba logi ya Voidstrap .</value>
+    <value>Ntushobora guhuza {0}. Idosiye yayo ishobora kwangirika, reba logi ya Voidstrap.</value>
   </data>
   <data name="Ui.Mcp.ConfigCopied" xml:space="preserve">
     <value>Wandukuye. Shyira muri porogaramu ya AI ya MCP.</value>
@@ -7355,7 +7355,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Gukuraho impinduka zanyuma</value>
   </data>
   <data name="Ui.Mcp.Activity.Overview" xml:space="preserve">
-    <value>Imiterere yaVoidstrap</value>
+    <value>Imiterere ya Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.Settings" xml:space="preserve">
     <value>Igenamiterere</value>
@@ -7376,7 +7376,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>kubika konti</value>
   </data>
   <data name="Ui.Mcp.Activity.Problems" xml:space="preserve">
-    <value>Ibibazo byaVoidstrap</value>
+    <value>Ibibazo bya Voidstrap</value>
   </data>
   <data name="Ui.Mcp.Activity.AppTheme" xml:space="preserve">
     <value>reba Voidstrap</value>
@@ -7448,13 +7448,13 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Umukino 1 cyangwa gusimbuza ikoresha idirishya ryihariye.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSummaryMany" xml:space="preserve">
-    <value>Imikino ya{0} cyangwa insimburangingo ikoresha amashusho yihariye.</value>
+    <value>Imikino ya {0} cyangwa insimburangingo ikoresha amashusho yihariye.</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsFilter" xml:space="preserve">
     <value>Agashusho n'amashusho ya dosiye|*.png;*.jpg;*.jpeg;*.bmp;*.ico</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsSearching" xml:space="preserve">
-    <value>Gushakisha ...</value>
+    <value>Gushakisha...</value>
   </data>
   <data name="Ui.Bootstrapper.WindowIconsNoGamesFound" xml:space="preserve">
     <value>Nta mukino wabonetse.</value>
@@ -7593,10 +7593,10 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Kuzana ibicuruzwa</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportTooltip" xml:space="preserve">
-    <value>Shyiramo mod kuva muri .vsmod cyangwa .zip dosiye. Urashobora kandi guta dosiye kururu rupapuro.</value>
+    <value>Shyiramo mod kuva muri.vsmod cyangwa.zip dosiye. Urashobora kandi guta dosiye kururu rupapuro.</value>
   </data>
   <data name="Ui.VoidstrapMods.ExportTooltip" xml:space="preserve">
-    <value>Kohereza ubu buryo nka dosiye .vsmod kugirango uyisangire</value>
+    <value>Kohereza ubu buryo nka dosiye.vsmod kugirango uyisangire</value>
   </data>
   <data name="Ui.VoidstrapMods.ChangeIcon" xml:space="preserve">
     <value>Hindura igishushanyo</value>
@@ -7605,16 +7605,16 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Agashusho</value>
   </data>
   <data name="Ui.VoidstrapMods.ChooseIcon" xml:space="preserve">
-    <value>Hitamo .ico</value>
+    <value>Hitamo.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFilter" xml:space="preserve">
-    <value>Amashusho ya dosiye (* .ico)|*.ico</value>
+    <value>Amashusho ya dosiye (*.ico)|*.ico</value>
   </data>
   <data name="Ui.VoidstrapMods.PackageFilter" xml:space="preserve">
-    <value>Uburyo bwaVoidstrap (* .vsmod, * .zip)|*.vsmod;*.zip</value>
+    <value>Uburyo bwa Voidstrap (*.vsmod, *.zip)|*.vsmod;*.zip</value>
   </data>
   <data name="Ui.VoidstrapMods.IconFailed" xml:space="preserve">
-    <value>Iyo dosiye ntabwo igishusho cyemewe .ico.</value>
+    <value>Iyo dosiye ntabwo igishusho cyemewe.ico.</value>
   </data>
   <data name="Ui.VoidstrapMods.ImportFailed" xml:space="preserve">
     <value>{0} ntishobora gutumizwa mu mahanga:
@@ -7634,7 +7634,7 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
     <value>Umwanya hamwe na compteur hamwe na buto yo kugenda byihuse.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateSidebarPageDescription" xml:space="preserve">
-    <value>Ongeraho page yayo kuruhande rwa Voidstrap .</value>
+    <value>Ongeraho page yayo kuruhande rwa Voidstrap.</value>
   </data>
   <data name="Ui.VoidstrapMods.TemplateThemeCustomizerDescription" xml:space="preserve">
     <value>Ongera uhindure porogaramu yose kandi uhindure zoom na banners live.</value>
@@ -7717,7 +7717,7 @@ Voidstrap igenzura buri dosiye irwanya isomero mbere yo kuyishiraho, ikabaza mbe
     <value>Injira hamwe na GitHub</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInSteps" xml:space="preserve">
-    <value>Fungura GitHub, andika iyi code hanyuma wemeze Voidstrap. Voidstrapisaba gusa kwinjira mububiko rusange bwawe, bityo irashobora gufungura ibyifuzo byawe.</value>
+    <value>Fungura GitHub, andika iyi code hanyuma wemeze Voidstrap. Voidstrap isaba gusa kwinjira mububiko rusange bwawe, bityo irashobora gufungura ibyifuzo byawe.</value>
   </data>
   <data name="Ui.VoidstrapMods.SignInCopy" xml:space="preserve">
     <value>Gukoporora kode</value>
@@ -7822,7 +7822,7 @@ Voidstrap igenzura buri dosiye irwanya isomero mbere yo kuyishiraho, ikabaza mbe
   <data name="Ui.VoidstrapMods.LibraryUnverifiedPrompt" xml:space="preserve">
     <value>"{0}" {1} na @{2} ntabwo yagenzuwe.
 
-Ntugashyireho keretse wizeye @{2} . Gusa cheque zikoresha zarebye kuri ubu buryo, ntamuntu numwe wemeje ko ari umutekano.
+Ntugashyireho keretse wizeye @{2}. Gusa cheque zikoresha zarebye kuri ubu buryo, ntamuntu numwe wemeje ko ari umutekano.
 
 {3}
 
@@ -7844,7 +7844,7 @@ Shyira uko byagenda kose?</value>
     <value>Kuramo</value>
   </data>
   <data name="Plugins.RobloxAccountWarning" xml:space="preserve">
-    <value>Ubu buryo busaba gukoresha konte yawe ya Roblox . Voidstrap yohereza ibyifuzo byayo kuri Roblox kubwibyo, kuburyo mod itigera ibona kuki yawe yinjira kandi ntishobora kohereza ahantu hose. Irashobora gusoma gusa amakuru, ntabwo kugura, gucuruza cyangwa guhindura igenamiterere. Gusa wemere ibi niba wizeye mod.</value>
+    <value>Ubu buryo busaba gukoresha konte yawe ya Roblox. Voidstrap yohereza ibyifuzo byayo kuri Roblox kubwibyo, kuburyo mod itigera ibona kuki yawe yinjira kandi ntishobora kohereza ahantu hose. Irashobora gusoma gusa amakuru, ntabwo kugura, gucuruza cyangwa guhindura igenamiterere. Gusa wemere ibi niba wizeye mod.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Koresha konte yawe ya Roblox (soma gusa, ntuzigera ubona kwinjira)</value>
@@ -7869,7 +7869,7 @@ Uburyo bwo guhuzagurika bushobora gutuma Roblox isa cyangwa ikitwara nabi, ariko
     <value>Gukemura ibibazo</value>
   </data>
   <data name="Ui.ModCode.Title" xml:space="preserve">
-    <value>Kode yaVoidstrap</value>
+    <value>Kode ya Voidstrap</value>
   </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Kode y'icyitegererezo</value>
@@ -7967,7 +7967,7 @@ Uburyo bwo guhuzagurika bushobora gutuma Roblox isa cyangwa ikitwara nabi, ariko
   <data name="Plugins.PowerfulModWarning" xml:space="preserve">
     <value>Ubu buryo busaba imbaraga zinyongera. Irashobora gukoresha code yayo imbere muri Voidstrap, kubika dosiye mububiko bwayo cyangwa gufungura urubuga rwa Windows.
 
- Voidstrapihagarika porogaramu, ubundi bubiko hamwe na Roblox yinjira, ariko nta kurinda biratunganye. Gusa komeza niba wizeye byimazeyo uwakoze ubu buryo. Uzongera kubazwa igihe cyose mod ihinduka.
+ Voidstrap ihagarika porogaramu, ubundi bubiko hamwe na Roblox yinjira, ariko nta kurinda biratunganye. Gusa komeza niba wizeye byimazeyo uwakoze ubu buryo. Uzongera kubazwa igihe cyose mod ihinduka.
 
 Emera?</value>
   </data>
@@ -8459,7 +8459,7 @@ Emera?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Studio</value>
+    <value>Sitidiyo ya Roblox</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Injiza igenamiterere</value>
@@ -8480,7 +8480,7 @@ Emera?</value>
     <value>Ntiryabonetse, ushobora guhitamo dosiye wowe ubwawe</value>
   </data>
   <data name="Menu.DotNetRuntime.Title" xml:space="preserve">
-    <value>Ibidukikije byo gukoresha .NET</value>
+    <value>Ibidukikije byo gukoresha.NET</value>
   </data>
   <data name="Menu.DotNetRuntime.Version" xml:space="preserve">
     <value>.NET {0}</value>
@@ -8704,7 +8704,7 @@ Abakinnyi: {2}</value>
     <value>Ingano</value>
   </data>
   <data name="Accounts.Avatar.Emotes" xml:space="preserve">
-    <value>Emotes</value>
+    <value>Amarangamutima</value>
   </data>
   <data name="Accounts.Avatar.AdjustAccessories" xml:space="preserve">
     <value>Tunganya imitako</value>
@@ -9133,7 +9133,7 @@ Shyiramo SteamVR ubungubu?</value>
     <value>Seriveri yihariye</value>
   </data>
   <data name="Ui.Session.Robux.Amount" xml:space="preserve">
-    <value>R$ {0}</value>
+    <value>R $ {0}</value>
   </data>
   <data name="Ui.Controller.Tab" xml:space="preserve">
     <value>Umugenzuzi</value>
@@ -9573,13 +9573,13 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
     <value>Kuramo</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Kugenzura Sober ...</value>
+    <value>Kugenzura Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>Kugenzura Roblox ...</value>
+    <value>Kugenzura Roblox...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>Gushyira Sober, ibi birashobora gufata iminota mike ...</value>
+    <value>Gushyira Sober, ibi birashobora gufata iminota mike...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
     <value>Sober ntishobora gushyirwaho</value>
@@ -9606,7 +9606,7 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
     <value>Kuraho Sober namakuru yayo yose? Roblox izakenera kongera gukururwa.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Kuraho Sober ...</value>
+    <value>Kuraho Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
     <value>Sober yakuweho.</value>
@@ -9771,13 +9771,13 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
     <value>Bika igenamiterere hanyuma ufunge idirishya</value>
   </data>
   <data name="DoubleMovement.Processing" xml:space="preserve">
-    <value>Gutunganya ...</value>
+    <value>Gutunganya...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox FFlags</value>
+    <value>Ibendera rya Roblox</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA FFlags</value>
+    <value>Ibendera rya NVIDIA</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Kuringaniza, Birasabwa</value>
@@ -9870,11 +9870,11 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
     <value>Imirasire</value>
   </data>
   <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
-    <value>Andika cyangwa wandike amabendera hano muburyo bwa JSON ...
+    <value>Andika cyangwa wandike amabendera hano muburyo bwa JSON...
 Urugero:
 {
-  "FFlagDebugDisplayFPS": "True",
-  "DFIntTaskSchedulerTargetFps": "120"
+ "FFlagDebugDisplayFPS": "True",
+ "DFIntTaskSchedulerTargetFps": "120"
 }</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
@@ -10258,7 +10258,7 @@ Gufungura RiShade?</value>
     <value>kwinjira {0}</value>
   </data>
   <data name="Stats.Duration.Minutes" xml:space="preserve">
-    <value>{0}m</value>
+    <value>{0} m</value>
   </data>
   <data name="Stats.Duration.HoursMinutes" xml:space="preserve">
     <value>{0}s {1}m</value>
@@ -10291,7 +10291,7 @@ Gufungura RiShade?</value>
     <value>{0} kugeza {1}</value>
   </data>
   <data name="Stats.Length.MoreThan" xml:space="preserve">
-    <value>{0}+</value>
+    <value>{0} +</value>
   </data>
   <data name="Stats.UnknownGame" xml:space="preserve">
     <value>Umukino utazwi</value>
@@ -10444,7 +10444,7 @@ Gufungura RiShade?</value>
     <value>Roblox Wrapped ntabwo yashoboraga kurangiza gupakira nonaha. Gerageza kugarura cyangwa kugenzura isano yawe.</value>
   </data>
   <data name="Ui.Wrapped.Loading" xml:space="preserve">
-    <value>Gukusanya inkuru yawe {0} Roblox inkuru ...</value>
+    <value>Gukusanya inkuru yawe {0} Roblox inkuru...</value>
   </data>
   <data name="Ui.Wrapped.SignIn" xml:space="preserve">
     <value>Injira hamwe na Roblox</value>
@@ -10796,5 +10796,185 @@ Gufungura RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
     <value>Amapali abiri gusa yiboneye gukorera hamwe.</value>
+  </data>
+  <data name="Accounts.Actions" xml:space="preserve">
+    <value>Ibikorwa bya konti</value>
+  </data>
+  <data name="Accounts.RemoveSection.Title" xml:space="preserve">
+    <value>Kuraho muri Voidstrap</value>
+  </data>
+  <data name="Accounts.RemoveSection.Description" xml:space="preserve">
+    <value>Ibi bisiba kwinjira byabitswe muri Voidstrap. Konte yawe ya Roblox ntabwo yahinduwe.</value>
+  </data>
+  <data name="Accounts.Transactions.Title" xml:space="preserve">
+    <value>Gucuruza</value>
+  </data>
+  <data name="Accounts.Transactions.Description" xml:space="preserve">
+    <value>Reba buri kugura, kugurisha no kwishyura kuri iyi konti.</value>
+  </data>
+  <data name="Transactions.Title" xml:space="preserve">
+    <value>Gucuruza</value>
+  </data>
+  <data name="Transactions.Subtitle" xml:space="preserve">
+    <value>Igikorwa cya Robux kuriyi konti</value>
+  </data>
+  <data name="Transactions.OpenWeb" xml:space="preserve">
+    <value>Fungura kuri Roblox</value>
+  </data>
+  <data name="Transactions.Filter.Type" xml:space="preserve">
+    <value>Ubwoko bw'ubucuruzi</value>
+  </data>
+  <data name="Transactions.Filter.Range" xml:space="preserve">
+    <value>Itariki</value>
+  </data>
+  <data name="Transactions.Filter.Hint" xml:space="preserve">
+    <value>Igiteranyo gikurikiza itariki, urutonde rukurikira ubwoko.</value>
+  </data>
+  <data name="Transactions.Type.Purchase" xml:space="preserve">
+    <value>Kugura</value>
+  </data>
+  <data name="Transactions.Type.Sale" xml:space="preserve">
+    <value>Kugurisha</value>
+  </data>
+  <data name="Transactions.Type.CurrencyPurchase" xml:space="preserve">
+    <value>Kugura</value>
+  </data>
+  <data name="Transactions.Type.GroupPayout" xml:space="preserve">
+    <value>Amatsinda yo kwishyura</value>
+  </data>
+  <data name="Transactions.Type.PremiumPayout" xml:space="preserve">
+    <value>Amafaranga yishyuwe</value>
+  </data>
+  <data name="Transactions.Type.RobuxTransfer" xml:space="preserve">
+    <value>Robux yimura</value>
+  </data>
+  <data name="Transactions.Type.Trade" xml:space="preserve">
+    <value>Ubucuruzi</value>
+  </data>
+  <data name="Transactions.Type.Devex" xml:space="preserve">
+    <value>Kungurana ibitekerezo</value>
+  </data>
+  <data name="Transactions.Type.AffiliateSale" xml:space="preserve">
+    <value>Igurisha rishamikiyeho</value>
+  </data>
+  <data name="Transactions.Type.Commission" xml:space="preserve">
+    <value>Komisiyo</value>
+  </data>
+  <data name="Transactions.Type.AdSpend" xml:space="preserve">
+    <value>Koresha amafaranga</value>
+  </data>
+  <data name="Transactions.Type.Refund" xml:space="preserve">
+    <value>Gusubizwa</value>
+  </data>
+  <data name="Transactions.Range.Day" xml:space="preserve">
+    <value>Uyu munsi</value>
+  </data>
+  <data name="Transactions.Range.Week" xml:space="preserve">
+    <value>Iminsi 7 ishize</value>
+  </data>
+  <data name="Transactions.Range.Month" xml:space="preserve">
+    <value>Iminsi 30 ishize</value>
+  </data>
+  <data name="Transactions.Range.Year" xml:space="preserve">
+    <value>Umwaka ushize</value>
+  </data>
+  <data name="Transactions.Incoming" xml:space="preserve">
+    <value>Robux</value>
+  </data>
+  <data name="Transactions.Outgoing" xml:space="preserve">
+    <value>Imashini isohoka</value>
+  </data>
+  <data name="Transactions.Pending" xml:space="preserve">
+    <value>Kurindira Robux</value>
+  </data>
+  <data name="Transactions.PendingHint" xml:space="preserve">
+    <value>Robux kuva kugurisha Roblox aracyatunganya.</value>
+  </data>
+  <data name="Transactions.Summary.Empty" xml:space="preserve">
+    <value>Nta gikorwa muriki cyiciro.</value>
+  </data>
+  <data name="Transactions.History" xml:space="preserve">
+    <value>Igikorwa</value>
+  </data>
+  <data name="Transactions.History.Empty" xml:space="preserve">
+    <value>Nta bicuruzwa kuri ubu bwoko kuri iyi konti.</value>
+  </data>
+  <data name="Transactions.History.Count" xml:space="preserve">
+    <value>Kwerekana {0} ibikorwa</value>
+  </data>
+  <data name="Transactions.History.All" xml:space="preserve">
+    <value>Byose {0} ibikorwa</value>
+  </data>
+  <data name="Transactions.History.Capped" xml:space="preserve">
+    <value>Kwerekana ibikorwa bishya {0}. Toranya ubwoko bwo kugabanya urutonde.</value>
+  </data>
+  <data name="Transactions.History.Pending" xml:space="preserve">
+    <value>Bitegereje</value>
+  </data>
+  <data name="Transactions.ShowMore" xml:space="preserve">
+    <value>Erekana byinshi</value>
+  </data>
+  <data name="Transactions.Error.Login" xml:space="preserve">
+    <value>Iyi konte ntabwo yinjiye. Ongera wongere muri Manager wa konti.</value>
+  </data>
+  <data name="Transactions.Error.Unauthorized" xml:space="preserve">
+    <value>Roblox ntabwo yemeye iyi kwinjira. Ongera winjire muri Manager wa Konti.</value>
+  </data>
+  <data name="Transactions.Error.RateLimit" xml:space="preserve">
+    <value>Roblox igabanya ibyifuzo muri kano kanya. Gerageza nanone mumunota umwe.</value>
+  </data>
+  <data name="Transactions.Error.Failed" xml:space="preserve">
+    <value>Ibicuruzwa ntibishobora kuremerwa. Gerageza nanone mu kanya.</value>
+  </data>
+  <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
+    <value>Amafaranga atangwa</value>
+  </data>
+  <data name="Transactions.Summary.Sales" xml:space="preserve">
+    <value>Kugurisha ibicuruzwa</value>
+  </data>
+  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
+    <value>Kugura</value>
+  </data>
+  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
+    <value>Amafaranga atangwa</value>
+  </data>
+  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
+    <value>Amafaranga yishyuwe</value>
+  </data>
+  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
+    <value>Amatsinda yo kwishyura</value>
+  </data>
+  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
+    <value>Amatsinda yo kwishyura</value>
+  </data>
+  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
+    <value>Amafaranga yinjira mu bucuruzi</value>
+  </data>
+  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
+    <value>Igurisha rishamikiyeho</value>
+  </data>
+  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
+    <value>Amafaranga yinjira</value>
+  </data>
+  <data name="Transactions.Summary.Purchases" xml:space="preserve">
+    <value>Kugura</value>
+  </data>
+  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
+    <value>Ibiciro byubucuruzi</value>
+  </data>
+  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
+    <value>Koresha amafaranga</value>
+  </data>
+  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
+    <value>Kungurana ibitekerezo</value>
+  </data>
+  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
+    <value>Amatsinda yinjira</value>
+  </data>
+  <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
+    <value>Kwishyura</value>
+  </data>
+  <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
+    <value>Kwishyura mu matsinda</value>
   </data>
 </root>
