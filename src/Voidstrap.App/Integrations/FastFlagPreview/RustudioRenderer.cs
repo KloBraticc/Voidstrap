@@ -30,7 +30,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private static readonly Dictionary<string, BitmapSource> Frames = new();
         public static readonly bool LowEnd = Environment.ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
 
-        private static readonly int Concurrency = LowEnd ? 1 : Math.Clamp(Environment.ProcessorCount / 3, 2, 4);
+        private static readonly int Concurrency = LowEnd ? 1 : 2;
 
         private static readonly SemaphoreSlim RenderGate = new(Concurrency, Concurrency);
 
@@ -40,10 +40,17 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static string? _placeHash;
         private static int _failures;
+        private static int _warmStarted;
+
+        private static readonly Dictionary<string, FastFlagPreviewFrame> FrameParams = new();
+        private static readonly List<FastFlagPreviewFrame> Pending = new();
+        private static readonly object IndexSync = new();
 
         public static bool IsSupported =>
             System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64
             && (Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsLinux);
+
+        public static bool Ready => Marked(ContentMarkerPath) && File.Exists(ExePath);
 
         public static int FrameWidth => LowEnd ? 256 : 384;
 
@@ -69,6 +76,8 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static string PlacePath => Path.Combine(RootDir, "FastFlagPreview.rbxl");
 
+        private static string IndexPath => Path.Combine(FramesDir, "index.txt");
+
         private static bool Marked(string path)
         {
             try
@@ -87,16 +96,84 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 return Frames.TryGetValue(CacheKey(frame, RobloxCookie.Exists), out BitmapSource? image) ? image : null;
         }
 
+        public static BitmapSource? TryGetNearest(FastFlagPreviewFrame frame)
+        {
+            bool signedIn = RobloxCookie.Exists;
+            lock (Frames)
+            {
+                if (Frames.TryGetValue(CacheKey(frame, signedIn), out BitmapSource? exact))
+                    return exact;
+                BitmapSource? best = null;
+                int bestScore = int.MaxValue;
+                foreach (KeyValuePair<string, BitmapSource> pair in Frames)
+                {
+                    if (!FrameParams.TryGetValue(pair.Key, out FastFlagPreviewFrame? candidate) || candidate.Large != frame.Large)
+                        continue;
+                    int score = Score(candidate, frame)
+                        + (pair.Key.EndsWith("-a", StringComparison.Ordinal) == signedIn ? 0 : 2);
+                    if (score >= bestScore)
+                        continue;
+                    bestScore = score;
+                    best = pair.Value;
+                }
+                if (best != null)
+                    return best;
+                FastFlagPreviewFrame standard = FastFlagPreviewFrame.Default with { Large = frame.Large };
+                if (Frames.TryGetValue(CacheKey(standard, signedIn), out BitmapSource? cached))
+                    return cached;
+                foreach (KeyValuePair<string, FastFlagPreviewFrame> pair in FrameParams)
+                {
+                    if (pair.Value.Large == frame.Large && Frames.TryGetValue(pair.Key, out BitmapSource? any))
+                        return any;
+                }
+                return null;
+            }
+        }
+
+        private static int Score(FastFlagPreviewFrame candidate, FastFlagPreviewFrame target)
+        {
+            int score = Math.Abs(candidate.Quality - target.Quality) * 100;
+            score += Math.Abs(Rank(candidate.Detail, "low", "medium", "high") - Rank(target.Detail, "low", "medium", "high")) * 20;
+            score += Math.Abs(Rank(candidate.Grass, "off", "reduced", "full") - Rank(target.Grass, "off", "reduced", "full")) * 10;
+            score += Math.Abs(candidate.AliasScale - target.AliasScale) / 5;
+            if (candidate.GraySky != target.GraySky)
+                score += 5;
+            return score;
+        }
+
+        private static int Rank(string value, string low, string medium, string high)
+        {
+            if (value == low)
+                return 0;
+            if (value == medium)
+                return 1;
+            if (value == high)
+                return 2;
+            return 3;
+        }
+
         private static readonly LinkedList<FastFlagPreviewFrame> Queue = new();
         private static int _workers;
 
         public static void Prewarm(IEnumerable<FastFlagPreviewFrame> frames, bool urgent)
         {
-            if (!IsSupported || _failures >= MaxFailures || !Marked(ContentMarkerPath) || !File.Exists(ExePath))
+            if (!IsSupported || _failures >= MaxFailures)
                 return;
+            FastFlagPreviewFrame[] requested = frames.Distinct().ToArray();
+            if (!Ready)
+            {
+                lock (Pending)
+                {
+                    foreach (FastFlagPreviewFrame frame in requested)
+                        if (Pending.Count < 24 && !Pending.Contains(frame))
+                            Pending.Add(frame);
+                }
+                Warm();
+                return;
+            }
             lock (Queue)
             {
-                foreach (FastFlagPreviewFrame frame in urgent ? frames.Reverse() : frames)
+                foreach (FastFlagPreviewFrame frame in urgent ? requested.Reverse() : requested)
                 {
                     if (TryGetCached(frame) != null)
                         continue;
@@ -141,6 +218,60 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
         }
 
+        public static void Warm()
+        {
+            const string LOG_IDENT = "RustudioRenderer::Warm";
+            if (!IsSupported || _failures >= MaxFailures)
+                return;
+            if (Interlocked.Exchange(ref _warmStarted, 1) == 1)
+                return;
+            FastFlagPreviewFrame[] baseline;
+            try
+            {
+                baseline = BaselineFrames().ToArray();
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                App.Logger.WriteException(LOG_IDENT, ex);
+                baseline = new[] { FastFlagPreviewFrame.Default };
+            }
+            App.Logger.WriteLine(LOG_IDENT, "Preparing the preview renderer");
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    LoadIndex();
+                    if (!Ready)
+                        await EnsureInstalledAsync(null, CancellationToken.None);
+                    if (!Ready)
+                        throw new InvalidOperationException("The preview renderer is not ready");
+                    App.Logger.WriteLine(LOG_IDENT, "The preview renderer is ready");
+                    FastFlagPreviewFrame[] pending;
+                    lock (Pending)
+                    {
+                        pending = Pending.ToArray();
+                        Pending.Clear();
+                    }
+                    Prewarm(baseline.Concat(pending), true);
+                }
+                catch (Exception ex) when (ex is not OutOfMemoryException)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                    Interlocked.Exchange(ref _warmStarted, 0);
+                }
+            });
+        }
+
+        private static IEnumerable<FastFlagPreviewFrame> BaselineFrames()
+        {
+            yield return FastFlagPreviewFrame.Default;
+            yield return FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Quality);
+            yield return FastFlagPreviewFrame.Current(FastFlagPreviewAspect.TextureQuality);
+            yield return FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Grass);
+            yield return FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Msaa);
+            yield return FastFlagPreviewFrame.Current(FastFlagPreviewAspect.GraySky);
+        }
+
         private static string CacheKey(FastFlagPreviewFrame frame, bool signedIn) => frame.Key + (signedIn ? "-a" : "-g");
 
         private static readonly Dictionary<string, SemaphoreSlim> FrameGates = new();
@@ -180,7 +311,11 @@ namespace Voidstrap.Integrations.FastFlagPreview
                             await RenderFileAsync(frame, path, cookie, token);
                         BitmapSource image = Load(await File.ReadAllBytesAsync(path, token));
                         lock (Frames)
+                        {
                             Frames[key] = image;
+                            FrameParams[key] = frame;
+                        }
+                        SaveIndex(frame, key, path);
                         _failures = 0;
                         return image;
                     }
@@ -562,6 +697,80 @@ namespace Voidstrap.Integrations.FastFlagPreview
         {
             string[] order = { "off", "low", "reduced", "medium", "high", "full" };
             return Array.IndexOf(order, a) <= Array.IndexOf(order, b) ? a : b;
+        }
+
+        private static void SaveIndex(FastFlagPreviewFrame frame, string key, string path)
+        {
+            try
+            {
+                Directory.CreateDirectory(FramesDir);
+                string line = key + "\t" + path + "\t" + frame.Quality + "\t" + frame.Detail + "\t" + frame.Grass + "\t"
+                    + (frame.GraySky ? "1" : "0") + "\t" + frame.AliasScale + "\t" + (frame.Large ? "1" : "0");
+                lock (IndexSync)
+                {
+                    List<string> lines = File.Exists(IndexPath)
+                        ? File.ReadAllLines(IndexPath).Where(existing => existing.Length > 0 && existing.Split('\t')[0] != key).TakeLast(200).ToList()
+                        : new List<string>();
+                    lines.Add(line);
+                    File.WriteAllLines(IndexPath, lines);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+            {
+            }
+        }
+
+        private static void LoadIndex()
+        {
+            try
+            {
+                if (!File.Exists(IndexPath))
+                    return;
+                string[] lines = File.ReadAllLines(IndexPath);
+                int count = 0;
+                int largeCount = 0;
+                for (int i = lines.Length - 1; i >= 0 && count < 60; i--)
+                {
+                    string[] parts = lines[i].Split('\t');
+                    if (parts.Length != 8)
+                        continue;
+                    bool large = parts[7] == "1";
+                    if (large && largeCount >= 4)
+                        continue;
+                    if (!int.TryParse(parts[2], out int quality) || !int.TryParse(parts[6], out int alias))
+                        continue;
+                    FastFlagPreviewFrame frame = new(quality, parts[3], parts[4], parts[5] == "1") { AliasScale = alias, Large = large };
+                    bool signedIn = parts[0].EndsWith("-a", StringComparison.Ordinal);
+                    if (CacheKey(frame, signedIn) != parts[0] || !File.Exists(parts[1]))
+                        continue;
+                    string expected = Path.Combine(FramesDir, PlaceHash + "-r3-" + parts[0] + "-" + Width(frame) + "x" + Height(frame) + ".png");
+                    if (!string.Equals(expected, parts[1], StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    lock (Frames)
+                    {
+                        if (Frames.ContainsKey(parts[0]))
+                            continue;
+                    }
+                    try
+                    {
+                        BitmapSource image = Load(File.ReadAllBytes(parts[1]));
+                        lock (Frames)
+                        {
+                            Frames[parts[0]] = image;
+                            FrameParams[parts[0]] = frame;
+                        }
+                        count++;
+                        if (large)
+                            largeCount++;
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or FileFormatException)
+                    {
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or FormatException)
+            {
+            }
         }
 
         private static void TryDelete(string path)

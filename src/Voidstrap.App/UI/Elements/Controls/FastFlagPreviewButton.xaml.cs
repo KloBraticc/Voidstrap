@@ -47,9 +47,8 @@ namespace Voidstrap.UI.Elements.Controls
                 _card.MouseLeave += OnCardHover;
             }
             UpdateEyeVisibility();
+            RustudioRenderer.Warm();
             RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
-            if (!RustudioRenderer.LowEnd)
-                RustudioRenderer.Prewarm(FastFlagPreviewFrame.Variants(Aspect), false);
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -104,12 +103,7 @@ namespace Voidstrap.UI.Elements.Controls
             UpdateEyeVisibility();
         }
 
-        private void OnTipOpened(object? sender, EventArgs e)
-        {
-            LoadFrames();
-            if (!RustudioRenderer.LowEnd)
-                RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default with { Large = true }, FastFlagPreviewFrame.Current(Aspect) with { Large = true } }, false);
-        }
+        private void OnTipOpened(object? sender, EventArgs e) => LoadFrames();
 
         private void OnTipClosed(object? sender, EventArgs e) => _version++;
 
@@ -120,11 +114,13 @@ namespace Voidstrap.UI.Elements.Controls
             PreviewPopup.IsOpen = false;
             FastFlagPreviewFrame before = FastFlagPreviewFrame.Default with { Large = true };
             FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect) with { Large = true };
-            Image beforeImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(before) ?? BeforeImage.Source };
-            Image afterImage = new() { Stretch = Stretch.Uniform, Source = RustudioRenderer.TryGetCached(after) ?? AfterImage.Source };
+            ImageSource? beforeSource = SourceFor(before, BeforeImage);
+            ImageSource? afterSource = SourceFor(after, AfterImage);
+            Image beforeImage = new() { Stretch = Stretch.Uniform, Source = beforeSource };
+            Image afterImage = new() { Stretch = Stretch.Uniform, Source = afterSource };
             UniformGrid grid = new() { Columns = 2, Margin = new Thickness(16) };
-            Wpf.Ui.Controls.ProgressRing beforeRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = RustudioRenderer.TryGetCached(before) == null ? Visibility.Visible : Visibility.Collapsed };
-            Wpf.Ui.Controls.ProgressRing afterRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = RustudioRenderer.TryGetCached(after) == null ? Visibility.Visible : Visibility.Collapsed };
+            Wpf.Ui.Controls.ProgressRing beforeRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = beforeSource is null ? Visibility.Visible : Visibility.Collapsed };
+            Wpf.Ui.Controls.ProgressRing afterRing = new() { IsIndeterminate = true, Width = 48, Height = 48, Visibility = afterSource is null ? Visibility.Visible : Visibility.Collapsed };
             grid.Children.Add(Labeled(beforeImage, beforeRing, Strings.Ui_FastFlags_Preview_Before));
             grid.Children.Add(Labeled(afterImage, afterRing, Strings.Ui_FastFlags_Preview_After));
             Window window = new()
@@ -162,6 +158,9 @@ namespace Voidstrap.UI.Elements.Controls
             window.MouseLeftButtonUp -= OnFullscreenMouseUp;
         }
 
+        private static ImageSource? SourceFor(FastFlagPreviewFrame frame, Image fallback) =>
+            RustudioRenderer.TryGetCached(frame) ?? RustudioRenderer.TryGetNearest(frame) ?? fallback.Source;
+
         private static Grid Labeled(Image image, Wpf.Ui.Controls.ProgressRing ring, string label)
         {
             Grid cell = new() { Margin = new Thickness(8) };
@@ -198,25 +197,35 @@ namespace Voidstrap.UI.Elements.Controls
             int version = ++_version;
             FastFlagPreviewFrame before = FastFlagPreviewFrame.Default;
             FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect);
-            BeforeImage.Source = RustudioRenderer.TryGetCached(before);
-            AfterImage.Source = RustudioRenderer.TryGetCached(after);
-            if (BeforeImage.Source != null && AfterImage.Source != null)
-            {
-                StatusPanel.Visibility = Visibility.Collapsed;
+            BitmapSource? beforeCached = RustudioRenderer.TryGetCached(before);
+            BitmapSource? afterCached = RustudioRenderer.TryGetCached(after);
+            BitmapSource? beforeFallback = beforeCached ?? RustudioRenderer.TryGetNearest(before);
+            BitmapSource? afterFallback = afterCached ?? RustudioRenderer.TryGetNearest(after);
+            BeforeImage.Source = beforeFallback;
+            AfterImage.Source = afterFallback;
+            StatusPanel.Visibility = afterFallback == null ? Visibility.Visible : Visibility.Collapsed;
+            if (beforeCached != null && afterCached != null)
                 return;
-            }
-            StatusPanel.Visibility = Visibility.Visible;
-            OnProgress(new FastFlagPreviewProgress(FastFlagPreviewStage.Rendering, null));
+            if (afterFallback == null)
+                OnProgress(new FastFlagPreviewProgress(FastFlagPreviewStage.Rendering, null));
             Progress<FastFlagPreviewProgress> progress = new(OnProgress);
             try
             {
-                BitmapSource beforeImage = await Task.Run(() => RustudioRenderer.RenderAsync(before, progress, CancellationToken.None));
-                if (version != _version)
-                    return;
+                BitmapSource? beforeImage = beforeCached;
+                if (beforeImage == null)
+                {
+                    beforeImage = await Task.Run(() => RustudioRenderer.RenderAsync(before, progress, CancellationToken.None));
+                    if (version != _version)
+                        return;
+                }
                 BeforeImage.Source = beforeImage;
-                BitmapSource afterImage = await Task.Run(() => RustudioRenderer.RenderAsync(after, progress, CancellationToken.None));
-                if (version != _version)
-                    return;
+                BitmapSource? afterImage = afterCached;
+                if (afterImage == null)
+                {
+                    afterImage = await Task.Run(() => RustudioRenderer.RenderAsync(after, progress, CancellationToken.None));
+                    if (version != _version)
+                        return;
+                }
                 AfterImage.Source = afterImage;
                 StatusPanel.Visibility = Visibility.Collapsed;
             }
@@ -232,6 +241,12 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void OnProgress(FastFlagPreviewProgress value)
         {
+            if (AfterImage.Source != null)
+            {
+                StatusPanel.Visibility = Visibility.Collapsed;
+                return;
+            }
+            StatusPanel.Visibility = Visibility.Visible;
             Ring.Visibility = Visibility.Visible;
             Ring.IsIndeterminate = value.Percent == null;
             if (value.Percent is double percent)

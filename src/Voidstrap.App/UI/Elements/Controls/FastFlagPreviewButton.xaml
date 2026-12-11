@@ -29,13 +29,13 @@
             <Border Margin="6" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="4" Background="#AA000000">
               <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="White" Text="{resources:Loc Ui_FastFlags_Preview_After}" />
             </Border>
+            <Border x:Name="StatusPanel" MaxWidth="212" Margin="6" Padding="8,4" HorizontalAlignment="Center" VerticalAlignment="Bottom" CornerRadius="4" Background="#CC000000" IsHitTestVisible="False">
+              <StackPanel Orientation="Horizontal">
+                <ui:ProgressRing x:Name="Ring" Width="16" Height="16" IsIndeterminate="True" />
+                <TextBlock x:Name="StatusText" Margin="6,0,0,0" MaxWidth="170" VerticalAlignment="Center" FontSize="11" Foreground="White" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
           </Grid>
-          <Border x:Name="StatusPanel" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="12,8" CornerRadius="6" Background="#CC000000">
-            <StackPanel Orientation="Horizontal">
-              <ui:ProgressRing x:Name="Ring" Width="22" Height="22" IsIndeterminate="True" />
-              <TextBlock x:Name="StatusText" Margin="10,0,0,0" MaxWidth="320" VerticalAlignment="Center" FontSize="12" Foreground="White" TextWrapping="Wrap" />
-            </StackPanel>
-          </Border>
         </Grid>
         <ui:Button Margin="0,8,0,0" HorizontalAlignment="Stretch" Icon="FullScreenMaximize24" Content="{resources:Loc Ui_FastFlags_Preview_Fullscreen}" Click="OnFullscreenClick" />
         </StackPanel>

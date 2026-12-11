@@ -114,6 +114,7 @@ public partial class FastFlagsPage : UiPage
         SetupViewModel();
         InitializeComponent();
         base.Loaded += LoadFlagsOnLoaded;
+        base.Loaded += WarmPreviewFrames;
         base.Loaded += StartWaterPreview;
         base.Loaded += RestartNvidiaWarning;
         base.Unloaded += FastFlagsPage_Unloaded;
@@ -276,6 +277,11 @@ public partial class FastFlagsPage : UiPage
             .FirstOrDefault(tab => !ReferenceEquals(tab, NvidiaTab) && tab.IsEnabled && tab.Visibility == Visibility.Visible);
         if (target is not null)
             FlagTabs.SelectedItem = target;
+    }
+
+    private void WarmPreviewFrames(object sender, RoutedEventArgs e)
+    {
+        Voidstrap.Integrations.FastFlagPreview.PreviewWarmup.WarmFramesForPage();
     }
 
     private void StartWaterPreview(object sender, RoutedEventArgs e)
