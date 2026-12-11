@@ -45,7 +45,7 @@ public static class TelemetryBlockCleanup
             {
                 return true;
             }
-            WriteHosts(kept);
+            Voidstrap.Core.AssetProxy.HostsFileWriter.WriteAllLines(hostsPath, kept);
             if (Voidstrap.Utility.Platform.IsWindows)
             {
                 FlushDns();
@@ -124,10 +124,8 @@ public static class TelemetryBlockCleanup
         const string LOG_IDENT = "TelemetryBlockCleanup::RemovePortableAsync";
         App.Logger?.WriteLine(LOG_IDENT, "Asking for administrator approval to remove the telemetry block from the hosts file");
         Voidstrap.Platform.OperationResult result = OperatingSystem.IsMacOS()
-            ? await Voidstrap.Platform.MacOS.MacOSHostsBlock.WriteAsync(Marker, new List<string>(), cancellationToken)
-                .ConfigureAwait(false)
-            : await Voidstrap.Platform.Linux.LinuxHostsBlock.WriteAsync(Marker, new List<string>(), cancellationToken)
-                .ConfigureAwait(false);
+            ? await Voidstrap.Platform.MacOS.MacOSHostsBlock.WriteAsync(Marker, [], cancellationToken).ConfigureAwait(false)
+            : await Voidstrap.Platform.Linux.LinuxHostsBlock.WriteAsync(Marker, [], cancellationToken).ConfigureAwait(false);
         if (!result.Succeeded)
         {
             App.Logger?.WriteLine(LOG_IDENT, result.Failure?.Message ?? "The hosts file could not be changed");
@@ -187,50 +185,6 @@ public static class TelemetryBlockCleanup
             return false;
         }
         return !IsApplied();
-    }
-
-    private static void WriteHosts(IEnumerable<string> lines)
-    {
-        const string LOG_IDENT = "TelemetryBlockCleanup::WriteHosts";
-        string hostsPath = HostsPath;
-        string[] content = lines as string[] ?? lines.ToArray();
-        FileAttributes? original = null;
-        if (File.Exists(hostsPath))
-        {
-            FileAttributes attributes = File.GetAttributes(hostsPath);
-            if ((attributes & FileAttributes.ReadOnly) != 0)
-            {
-                original = attributes;
-                File.SetAttributes(hostsPath, attributes & ~FileAttributes.ReadOnly);
-                App.Logger?.WriteLine(LOG_IDENT, "The hosts file was read only, cleared that for the change");
-            }
-        }
-        try
-        {
-            try
-            {
-                File.WriteAllLines(hostsPath, content);
-            }
-            catch (IOException ex) when (ex is not FileNotFoundException and not DirectoryNotFoundException)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "The hosts file was busy, trying once more: " + ex.Message);
-                File.WriteAllLines(hostsPath, content);
-            }
-        }
-        finally
-        {
-            if (original is FileAttributes restore)
-            {
-                try
-                {
-                    File.SetAttributes(hostsPath, restore);
-                }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                {
-                    App.Logger?.WriteLine(LOG_IDENT, "Could not restore the read only flag on the hosts file: " + ex.Message);
-                }
-            }
-        }
     }
 
     private static void FlushDns()
