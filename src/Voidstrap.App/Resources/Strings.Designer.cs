@@ -228,6 +228,120 @@ namespace Voidstrap.Resources {
         public static string Ui_RiShade_Linux_Sky_Aurora => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Aurora", resourceCulture);
         public static string Ui_RiShade_Linux_EnablePrompt => ResourceManager.GetString("Ui.RiShade.Linux.EnablePrompt", resourceCulture);
         public static string Stats_Title => ResourceManager.GetString("Stats.Title", resourceCulture);
+        public static string Accounts_Transactions_Title => ResourceManager.GetString("Accounts.Transactions.Title", resourceCulture);
+
+        public static string Accounts_Transactions_Description => ResourceManager.GetString("Accounts.Transactions.Description", resourceCulture);
+
+        public static string Transactions_Title => ResourceManager.GetString("Transactions.Title", resourceCulture);
+
+        public static string Transactions_Subtitle => ResourceManager.GetString("Transactions.Subtitle", resourceCulture);
+
+        public static string Transactions_OpenWeb => ResourceManager.GetString("Transactions.OpenWeb", resourceCulture);
+
+        public static string Transactions_Filter_Type => ResourceManager.GetString("Transactions.Filter.Type", resourceCulture);
+
+        public static string Transactions_Filter_Range => ResourceManager.GetString("Transactions.Filter.Range", resourceCulture);
+
+        public static string Transactions_Filter_Hint => ResourceManager.GetString("Transactions.Filter.Hint", resourceCulture);
+
+        public static string Transactions_Type_Purchase => ResourceManager.GetString("Transactions.Type.Purchase", resourceCulture);
+
+        public static string Transactions_Type_Sale => ResourceManager.GetString("Transactions.Type.Sale", resourceCulture);
+
+        public static string Transactions_Type_CurrencyPurchase => ResourceManager.GetString("Transactions.Type.CurrencyPurchase", resourceCulture);
+
+        public static string Transactions_Type_GroupPayout => ResourceManager.GetString("Transactions.Type.GroupPayout", resourceCulture);
+
+        public static string Transactions_Type_PremiumPayout => ResourceManager.GetString("Transactions.Type.PremiumPayout", resourceCulture);
+
+        public static string Transactions_Type_RobuxTransfer => ResourceManager.GetString("Transactions.Type.RobuxTransfer", resourceCulture);
+
+        public static string Transactions_Type_Trade => ResourceManager.GetString("Transactions.Type.Trade", resourceCulture);
+
+        public static string Transactions_Type_Devex => ResourceManager.GetString("Transactions.Type.Devex", resourceCulture);
+
+        public static string Transactions_Type_AffiliateSale => ResourceManager.GetString("Transactions.Type.AffiliateSale", resourceCulture);
+
+        public static string Transactions_Type_Commission => ResourceManager.GetString("Transactions.Type.Commission", resourceCulture);
+
+        public static string Transactions_Type_AdSpend => ResourceManager.GetString("Transactions.Type.AdSpend", resourceCulture);
+
+        public static string Transactions_Type_Refund => ResourceManager.GetString("Transactions.Type.Refund", resourceCulture);
+
+        public static string Transactions_Range_Day => ResourceManager.GetString("Transactions.Range.Day", resourceCulture);
+
+        public static string Transactions_Range_Week => ResourceManager.GetString("Transactions.Range.Week", resourceCulture);
+
+        public static string Transactions_Range_Month => ResourceManager.GetString("Transactions.Range.Month", resourceCulture);
+
+        public static string Transactions_Range_Year => ResourceManager.GetString("Transactions.Range.Year", resourceCulture);
+
+        public static string Transactions_Incoming => ResourceManager.GetString("Transactions.Incoming", resourceCulture);
+
+        public static string Transactions_Outgoing => ResourceManager.GetString("Transactions.Outgoing", resourceCulture);
+
+        public static string Transactions_Pending => ResourceManager.GetString("Transactions.Pending", resourceCulture);
+
+        public static string Transactions_PendingHint => ResourceManager.GetString("Transactions.PendingHint", resourceCulture);
+
+        public static string Transactions_Summary_Empty => ResourceManager.GetString("Transactions.Summary.Empty", resourceCulture);
+
+        public static string Transactions_History => ResourceManager.GetString("Transactions.History", resourceCulture);
+
+        public static string Transactions_History_Empty => ResourceManager.GetString("Transactions.History.Empty", resourceCulture);
+
+        public static string Transactions_History_Count => ResourceManager.GetString("Transactions.History.Count", resourceCulture);
+
+        public static string Transactions_History_All => ResourceManager.GetString("Transactions.History.All", resourceCulture);
+
+        public static string Transactions_History_Capped => ResourceManager.GetString("Transactions.History.Capped", resourceCulture);
+
+        public static string Transactions_History_Pending => ResourceManager.GetString("Transactions.History.Pending", resourceCulture);
+
+        public static string Transactions_ShowMore => ResourceManager.GetString("Transactions.ShowMore", resourceCulture);
+
+        public static string Transactions_Error_Login => ResourceManager.GetString("Transactions.Error.Login", resourceCulture);
+
+        public static string Transactions_Error_Unauthorized => ResourceManager.GetString("Transactions.Error.Unauthorized", resourceCulture);
+
+        public static string Transactions_Error_RateLimit => ResourceManager.GetString("Transactions.Error.RateLimit", resourceCulture);
+
+        public static string Transactions_Error_Failed => ResourceManager.GetString("Transactions.Error.Failed", resourceCulture);
+
+        public static string Transactions_Type_PremiumStipend => ResourceManager.GetString("Transactions.Type.PremiumStipend", resourceCulture);
+
+        public static string Transactions_Summary_Sales => ResourceManager.GetString("Transactions.Summary.Sales", resourceCulture);
+
+        public static string Transactions_Summary_CurrencyPurchases => ResourceManager.GetString("Transactions.Summary.CurrencyPurchases", resourceCulture);
+
+        public static string Transactions_Summary_PremiumStipends => ResourceManager.GetString("Transactions.Summary.PremiumStipends", resourceCulture);
+
+        public static string Transactions_Summary_PremiumPayouts => ResourceManager.GetString("Transactions.Summary.PremiumPayouts", resourceCulture);
+
+        public static string Transactions_Summary_GroupPremiumPayouts => ResourceManager.GetString("Transactions.Summary.GroupPremiumPayouts", resourceCulture);
+
+        public static string Transactions_Summary_GroupPayouts => ResourceManager.GetString("Transactions.Summary.GroupPayouts", resourceCulture);
+
+        public static string Transactions_Summary_TradeEarnings => ResourceManager.GetString("Transactions.Summary.TradeEarnings", resourceCulture);
+
+        public static string Transactions_Summary_AffiliateSales => ResourceManager.GetString("Transactions.Summary.AffiliateSales", resourceCulture);
+
+        public static string Transactions_Summary_AdRevenue => ResourceManager.GetString("Transactions.Summary.AdRevenue", resourceCulture);
+
+        public static string Transactions_Summary_Purchases => ResourceManager.GetString("Transactions.Summary.Purchases", resourceCulture);
+
+        public static string Transactions_Summary_TradeCosts => ResourceManager.GetString("Transactions.Summary.TradeCosts", resourceCulture);
+
+        public static string Transactions_Summary_AdSpend => ResourceManager.GetString("Transactions.Summary.AdSpend", resourceCulture);
+
+        public static string Transactions_Summary_DeveloperExchange => ResourceManager.GetString("Transactions.Summary.DeveloperExchange", resourceCulture);
+
+        public static string Transactions_Summary_GroupAdRevenue => ResourceManager.GetString("Transactions.Summary.GroupAdRevenue", resourceCulture);
+
+        public static string Transactions_Type_EngagementPayout => ResourceManager.GetString("Transactions.Type.EngagementPayout", resourceCulture);
+
+        public static string Transactions_Type_GroupEngagementPayout => ResourceManager.GetString("Transactions.Type.GroupEngagementPayout", resourceCulture);
+
         public static string Stats_Card_Description => ResourceManager.GetString("Stats.Card.Description", resourceCulture);
         public static string Stats_Subtitle => ResourceManager.GetString("Stats.Subtitle", resourceCulture);
         public static string Stats_Empty => ResourceManager.GetString("Stats.Empty", resourceCulture);

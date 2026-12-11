@@ -444,16 +444,26 @@
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <ui:CardAction Grid.Column="0" Margin="0,0,5,0" HorizontalAlignment="Stretch" Icon="Person24" Click="OpenAvatar_Click" Visibility="{Binding AvatarToolsVisibility}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ui:CardAction Grid.Row="0" Grid.Column="0" Margin="0,0,5,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Icon="Person24" Click="OpenAvatar_Click" Visibility="{Binding AvatarToolsVisibility}">
               <StackPanel>
-                <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Accounts_Avatar_Title}" />
+                <TextBlock FontSize="14" FontWeight="Medium" TextWrapping="Wrap" Text="{resources:Loc Accounts_Avatar_Title}" />
                 <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Accounts_Avatar_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </ui:CardAction>
-            <ui:CardAction Grid.Column="1" Margin="5,0,0,0" HorizontalAlignment="Stretch" Icon="DataHistogram24" Click="OpenStatistics_Click">
+            <ui:CardAction Grid.Row="0" Grid.Column="1" Margin="5,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Icon="DataHistogram24" Click="OpenStatistics_Click">
               <StackPanel>
-                <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Stats_Title}" />
+                <TextBlock FontSize="14" FontWeight="Medium" TextWrapping="Wrap" Text="{resources:Loc Stats_Title}" />
                 <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Stats_Card_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+              </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction Grid.Row="1" Grid.ColumnSpan="2" Margin="0,5,0,0" HorizontalAlignment="Stretch" Icon="Money24" Click="OpenTransactions_Click">
+              <StackPanel>
+                <TextBlock FontSize="14" FontWeight="Medium" TextWrapping="Wrap" Text="{resources:Loc Accounts_Transactions_Title}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{resources:Loc Accounts_Transactions_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
               </StackPanel>
             </ui:CardAction>
           </Grid>
