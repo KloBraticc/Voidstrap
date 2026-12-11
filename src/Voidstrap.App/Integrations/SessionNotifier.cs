@@ -30,7 +30,7 @@ public sealed class SessionNotifier : IDisposable
     private const int MaxApiResponseBytes = 2 * 1024 * 1024;
     private const int MaxFriendNotesPerCheck = 3;
     private static readonly TimeSpan FriendsInterval = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan BadgesInterval = TimeSpan.FromSeconds(8);
+    private static readonly TimeSpan BadgesInterval = TimeSpan.FromSeconds(30);
     private static readonly HttpClient Client = CreateClient();
 
     private readonly Func<ActivityData?> _session;

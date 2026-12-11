@@ -18,7 +18,12 @@ public partial class OptionControl : UserControl
 
     private bool _descriptionWidthQueued;
 
-    public static readonly DependencyProperty HeaderExtraProperty = DependencyProperty.Register(nameof(HeaderExtra), typeof(object), typeof(OptionControl));
+    public static readonly DependencyProperty HeaderExtraProperty = DependencyProperty.Register(
+        nameof(HeaderExtra),
+        typeof(object),
+        typeof(OptionControl),
+        new FrameworkPropertyMetadata(null, OnHeaderExtraChanged)
+    );
 
     public object? HeaderExtra
     {
@@ -122,6 +127,7 @@ public partial class OptionControl : UserControl
     public OptionControl()
     {
         InitializeComponent();
+        HeaderExtraPresenter.Content = HeaderExtra;
         ApplyHeader(Header);
         ApplyDescription(Description);
         ApplyHelpLink(HelpLink);
@@ -130,6 +136,14 @@ public partial class OptionControl : UserControl
         if (ConstrainDescriptionWidth)
         {
             base.SizeChanged += OnSizeChangedForDescription;
+        }
+    }
+
+    private static void OnHeaderExtraChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is OptionControl control && control.HeaderExtraPresenter != null)
+        {
+            control.HeaderExtraPresenter.Content = e.NewValue;
         }
     }
 

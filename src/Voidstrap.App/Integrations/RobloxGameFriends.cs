@@ -4,11 +4,11 @@ namespace Voidstrap.Integrations;
 
 public static class RobloxGameFriends
 {
-    private const int MaxFriendsChecked = 200;
+    private const int MaxFriendsChecked = 60;
 
-    private const int Concurrency = 6;
+    private const int Concurrency = 3;
 
-    private const int ProbeBadges = 100;
+    private const int ProbeBadges = 50;
 
     private const int MaxActivity = 40;
 
@@ -152,38 +152,55 @@ public static class RobloxGameFriends
         if (friendIds.Count == 0)
             return new GameFriendsReport { Status = GameFriendsStatus.Ready, Complete = true };
 
-        Task<IReadOnlyList<RobloxBadges.Badge>> badgesTask = LoadBadgesAsync(universeId, token);
+        Task<IReadOnlyList<RobloxBadges.Badge>?> badgesTask = LoadBadgesAsync(universeId, token);
         Task<HashSet<long>?> playingTask = LoadPlayingAsync(userId, universeId, token);
         await Task.WhenAll(badgesTask, playingTask).ConfigureAwait(false);
+        IReadOnlyList<RobloxBadges.Badge>? badges = await badgesTask.ConfigureAwait(false);
+        bool badgesUnavailable = badges == null;
         Snapshot state = new()
         {
-            Badges = await badgesTask.ConfigureAwait(false),
+            Badges = badges ?? [],
             Playing = await playingTask.ConfigureAwait(false) ?? [],
         };
 
         List<long> checkedIds = friendIds.OrderByDescending(state.Playing.Contains).Take(MaxFriendsChecked).ToList();
-        int skipped = checkedIds.Count;
+        int skipped = 0;
+        int checkedCount = 0;
         if (state.Badges.Count > 0)
         {
             List<RobloxBadges.Badge> probe = state.Badges.OrderByDescending(badge => badge.AwardedCount).Take(ProbeBadges).ToList();
             bool probeComplete = probe.Count == state.Badges.Count;
             ConcurrentDictionary<long, IReadOnlyDictionary<long, DateTime>> found = new();
             skipped = await CheckFriendsAsync(universeId, state, checkedIds, probe, probeComplete, found, token).ConfigureAwait(false);
+            checkedCount = checkedIds.Count - skipped;
             if (skipped == 0 && !probeComplete && !found.IsEmpty)
             {
                 HashSet<long> probed = probe.Select(badge => badge.Id).ToHashSet();
                 List<RobloxBadges.Badge> rest = state.Badges.Where(badge => !probed.Contains(badge.Id)).ToList();
-                await CheckFriendsAsync(universeId, state, found.Keys.ToList(), rest, false, found, token).ConfigureAwait(false);
+                int restSkipped = await CheckFriendsAsync(universeId, state, found.Keys.ToList(), rest, false, found, token).ConfigureAwait(false);
+                if (restSkipped > 0)
+                    skipped += restSkipped;
             }
             state.Awarded = new Dictionary<long, IReadOnlyDictionary<long, DateTime>>(found);
         }
 
         await EnrichAsync(state, token).ConfigureAwait(false);
-        GameFriendsReport report = Compose(state, true);
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"Checked {checkedIds.Count - skipped} of {friendIds.Count} friends for universe {universeId}: {report.Recent.Count} recent, {report.Previous.Count} previous, {report.Activity.Count} activity entries"
-        );
+        GameFriendsReport report = Compose(state, skipped == 0 && !badgesUnavailable);
+        if (badgesUnavailable)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Badge checks were skipped for universe " + universeId + " because the badge list could not be loaded");
+        }
+        else if (state.Badges.Count == 0)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "No badge checks ran for universe " + universeId + " because the badge list is empty");
+        }
+        else
+        {
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                $"Checked {checkedCount} of {friendIds.Count} friends for universe {universeId}: {report.Recent.Count} recent, {report.Previous.Count} previous, {report.Activity.Count} activity entries"
+            );
+        }
         return report;
     }
 
@@ -262,7 +279,7 @@ public static class RobloxGameFriends
                 await work.ConfigureAwait(false);
             }
             if (skipped > 0)
-                App.Logger.WriteLine(LOG_IDENT, $"Roblox kept rate limiting badge requests, {skipped} of {friendIds.Count} friends were not checked for universe {universeId}");
+                App.Logger.WriteLine(LOG_IDENT, $"Roblox kept rate limiting badge requests, {skipped} of {friendIds.Count} friends were not fully checked for universe {universeId}");
             return skipped;
         }
         finally
@@ -271,7 +288,7 @@ public static class RobloxGameFriends
         }
     }
 
-    private static async Task<IReadOnlyList<RobloxBadges.Badge>> LoadBadgesAsync(long universeId, CancellationToken token)
+    private static async Task<IReadOnlyList<RobloxBadges.Badge>?> LoadBadgesAsync(long universeId, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxGameFriends::LoadBadgesAsync";
 
@@ -282,7 +299,7 @@ public static class RobloxGameFriends
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             App.Logger.WriteLine(LOG_IDENT, "The badge list could not be loaded: " + ex.Message);
-            return [];
+            return null;
         }
     }
 

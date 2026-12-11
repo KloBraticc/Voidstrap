@@ -408,7 +408,6 @@
                         FontSize="12"
                         FontWeight="SemiBold"
                         Visibility="Collapsed"
-                        AutomationProperties.Name="{Binding Content, RelativeSource={RelativeSource Self}}"
                         Click="ToggleLookupBar_Click">
                     <Button.ContentTemplate>
                         <DataTemplate>

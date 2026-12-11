@@ -305,6 +305,9 @@ public sealed class MocktailViewModel : NotifyPropertyChangedViewModel
 
 	private async Task LoadAsync()
 	{
+		if (!Voidstrap.Utility.Platform.IsLinux)
+			return;
+
 		try
 		{
 			MocktailConfiguration.ConfigLocation location = await MocktailConfiguration.ResolveAsync().ConfigureAwait(true);

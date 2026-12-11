@@ -3113,6 +3113,11 @@ public class LibraryViewModel : INotifyPropertyChanged
                 {
                     throw;
                 }
+                catch (RobloxBadges.RateLimitedException)
+                {
+                    App.Logger.WriteLine("LibraryViewModel", "Badge progress paused because Roblox asked to slow down");
+                    break;
+                }
                 catch (Exception ex)
                 {
                     App.Logger.WriteLine("LibraryViewModel", "Badge progress skipped for universe " + universeId + ": " + ex.Message);

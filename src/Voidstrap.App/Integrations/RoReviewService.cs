@@ -1226,7 +1226,8 @@ public static class RoReviewService
                 return false;
             }
 
-            for (int attempt = 0; attempt < 15; attempt++)
+            const int VerificationPollAttempts = 60;
+            for (int attempt = 0; attempt < VerificationPollAttempts; attempt++)
             {
                 await Task.Delay(TimeSpan.FromSeconds(2), ct).ConfigureAwait(false);
                 if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
@@ -1345,7 +1346,7 @@ public static class RoReviewService
                 }
             }
 
-            App.Logger.WriteLine("RoReviewService", "Verification polling timed out");
+            App.Logger.WriteLine("RoReviewService", "Verification window ended after about 2 minutes without confirmation");
             return false;
         }
         catch (OperationCanceledException)

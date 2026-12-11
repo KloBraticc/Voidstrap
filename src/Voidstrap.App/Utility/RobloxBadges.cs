@@ -28,11 +28,11 @@ public static class RobloxBadges
             : base("Roblox is rate limiting badge requests") { }
     }
 
-    private const int MaxThrottleLevel = 4;
+    private const int MaxThrottleLevel = 5;
 
-    private const int MaxRateLimitedAttempts = 6;
+    private const int MaxRateLimitedAttempts = 3;
 
-    private static readonly TimeSpan MaxCooldown = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan MaxCooldown = TimeSpan.FromSeconds(60);
 
     private static readonly object CooldownLock = new();
 

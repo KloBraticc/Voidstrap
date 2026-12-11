@@ -14,7 +14,7 @@
                      FontSize="{DynamicResource DefaultIconFontSize}" Cursor="Hand" Visibility="Collapsed"
                      Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" ToolTip="{resources:Loc Menu_MoreInfo}"
                      AutomationProperties.Name="{resources:Loc Menu_MoreInfo}" />
-          <ContentPresenter Grid.Column="2" Margin="4,0,0,0" VerticalAlignment="Center" Content="{Binding HeaderExtra, RelativeSource={RelativeSource AncestorType=local:OptionControl}}" />
+          <ContentPresenter x:Name="HeaderExtraPresenter" Grid.Column="2" Margin="4,0,0,0" VerticalAlignment="Center" />
         </Grid>
         <local:MarkdownTextBlock x:Name="DescriptionTextBlock" Margin="0,2,0,0" HorizontalAlignment="Left" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
       </StackPanel>

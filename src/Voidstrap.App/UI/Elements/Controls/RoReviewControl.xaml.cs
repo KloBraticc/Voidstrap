@@ -69,12 +69,15 @@ public partial class RoReviewControl : UserControl
         set => SetValue(GameNameProperty, value);
     }
 
+    private static readonly TimeSpan ReloadFreshWindow = TimeSpan.FromSeconds(30);
+
     private CancellationTokenSource? _loadCts;
 
     private (long, long) _lastRequest;
     private CancellationTokenSource? _lifetimeCts;
     private readonly ObservableCollection<RoReviewService.ReviewEntry> _reviews = new();
     private long _activePlaceId;
+    private DateTime _lastLoadedAtUtc;
     private string? _userVote;
     private int _upCount;
     private int _downCount;
@@ -374,6 +377,16 @@ public partial class RoReviewControl : UserControl
         if (_isUnloaded)
             return;
         (long, long) request = (PlaceId, UniverseId);
+        if (
+            !force
+            && PlaceId > 0
+            && PlaceId == _activePlaceId
+            && request == _lastRequest
+            && (_reviews.Count > 0 || DateTime.UtcNow - _lastLoadedAtUtc < ReloadFreshWindow)
+        )
+        {
+            return;
+        }
         if (!force && PlaceId > 0 && PlaceId == _activePlaceId && _loadCts is { IsCancellationRequested: false })
         {
             _lastRequest = request;
@@ -540,6 +553,8 @@ public partial class RoReviewControl : UserControl
                 });
                 return;
             }
+
+            _lastLoadedAtUtc = DateTime.UtcNow;
 
             App.Logger.WriteLine(
                 "RoReviewControl",

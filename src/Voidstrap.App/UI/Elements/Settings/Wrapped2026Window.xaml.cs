@@ -1327,6 +1327,7 @@ public partial class Wrapped2026Window : Window
             if (result.Status != WrappedLoadStatus.Ready)
             {
                 ActiveUserPill.Visibility = Visibility.Collapsed;
+                AutomationProperties.SetName(ActiveUserPill, string.Empty);
                 FallbackTitle.Text = result.Status == WrappedLoadStatus.NeedsAccount
                     ? (Voidstrap.Utility.Platform.IsWindows ? Strings.Ui_Wrapped_ConnectTitle : Strings.Ui_Wrapped_LookupTitle)
                     : Strings.Ui_Wrapped_ProfileUnavailable;
@@ -1336,7 +1337,9 @@ public partial class Wrapped2026Window : Window
                 return;
             }
 
-            ActiveUserPill.Content = "@" + result.Username;
+            string activeUserLabel = "@" + result.Username;
+            ActiveUserPill.Content = activeUserLabel;
+            AutomationProperties.SetName(ActiveUserPill, activeUserLabel);
             ActiveUserPill.Visibility = Visibility.Visible;
             QuickLookupBar.Visibility = Visibility.Collapsed;
 
@@ -1368,7 +1371,10 @@ public partial class Wrapped2026Window : Window
         SlideViewport.Visibility = !loading && !fallback ? Visibility.Visible : Visibility.Collapsed;
         RefreshButton.IsEnabled = !loading;
         if (loading)
+        {
             ActiveUserPill.Visibility = Visibility.Collapsed;
+            AutomationProperties.SetName(ActiveUserPill, string.Empty);
+        }
         if (loading || fallback)
         {
             PrevButton.Visibility = Visibility.Hidden;

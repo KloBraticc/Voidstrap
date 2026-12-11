@@ -340,6 +340,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private DateTime _discordRetryAtUtc;
 
+    private bool _discordFailureLogged;
+
+    private bool _discordClearedLogged;
+
     private bool _discordRpcEnabled = App.Settings.Prop.VoidRPC;
 
     private readonly DateTime _voidRpcSessionStart = DateTime.UtcNow;
@@ -5384,6 +5388,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         catch
         {
+            LogDiscordDisconnectOnce();
             ReleaseDiscordRpcClient();
         }
     }
@@ -5409,6 +5414,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_isClosed || !ReferenceEquals(sender, _discordClient) || ReferenceEquals(sender, _discordConfirmedClient))
             return;
         _discordConfirmedClient = sender;
+        _discordFailureLogged = false;
+        _discordClearedLogged = false;
         App.Logger.WriteLine("DiscordRPC", "Discord confirmed the Voidstrap activity");
     }
 
@@ -5417,12 +5424,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (!ReferenceEquals(client, _discordClient))
             return;
 
+        LogDiscordDisconnectOnce();
+        _discordRetryAtUtc = DateTime.UtcNow + DiscordIpc.RetryDelay;
+        ReleaseDiscordRpcClient();
+    }
+
+    private void LogDiscordDisconnectOnce()
+    {
+        if (_discordFailureLogged)
+            return;
+        _discordFailureLogged = true;
+        _discordClearedLogged = false;
         App.Logger.WriteLine(
             "DiscordRPC",
             "Discord connection failed, retrying in " + (int)DiscordIpc.RetryDelay.TotalSeconds + " seconds"
         );
-        _discordRetryAtUtc = DateTime.UtcNow + DiscordIpc.RetryDelay;
-        ReleaseDiscordRpcClient();
     }
 
     private void ReleaseDiscordRpcClient()
@@ -5439,7 +5455,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         client.OnClose -= DiscordClient_OnClose;
         client.OnPresenceUpdate -= DiscordClient_OnPresenceUpdate;
         DiscordIpc.Close(client);
-        App.Logger.WriteLine("DiscordRPC", "Cleared the Voidstrap status and closed the connection");
+        if (!_discordClearedLogged)
+        {
+            _discordClearedLogged = true;
+            App.Logger.WriteLine("DiscordRPC", "Cleared the Voidstrap status and closed the connection");
+        }
     }
 
     private void DiscordClient_OnReady(object sender, ReadyMessage e)
@@ -5452,6 +5472,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 if (_isClosed || !ReferenceEquals(sender, _discordClient))
                     return;
                 _discordReady = true;
+                _discordFailureLogged = false;
+                _discordClearedLogged = false;
                 _lastVoidRpcDetails = null;
                 _lastVoidRpcState = null;
                 _lastVoidRpcExtra = null;

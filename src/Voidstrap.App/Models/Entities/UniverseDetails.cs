@@ -369,27 +369,42 @@ public class UniverseDetails
     private static async Task ResolvePlaceBatch(List<long> placeIds, CancellationToken token)
     {
         string query = string.Join(',', placeIds);
-        ApiArrayResponse<PlaceDetailResponse>? response = null;
         string? json = await RobloxCookie
             .GetAuthenticatedStringAsync("https://games.roblox.com/v1/games/multiget-place-details?placeIds=" + query, token)
             .ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
-        if (json != null)
+        if (!string.IsNullOrWhiteSpace(json))
         {
             try
             {
-                response = JsonSerializer.Deserialize<ApiArrayResponse<PlaceDetailResponse>>(json);
+                using JsonDocument document = JsonDocument.Parse(json);
+                JsonElement root = document.RootElement;
+                if (root.ValueKind == JsonValueKind.Array)
+                {
+                    RememberPlaceDetails(root);
+                }
+                else if (
+                    root.ValueKind == JsonValueKind.Object
+                    && root.TryGetProperty("data", out JsonElement data)
+                    && data.ValueKind == JsonValueKind.Array
+                )
+                {
+                    RememberPlaceDetails(data);
+                }
+                else
+                {
+                    App.Logger.WriteLine(
+                        "UniverseDetails::ResolvePlaces",
+                        "The bulk place lookup returned an unexpected response for " + placeIds.Count + " places"
+                    );
+                }
             }
-            catch (JsonException ex)
+            catch (JsonException)
             {
-                App.Logger.WriteLine("UniverseDetails::ResolvePlaces", "The bulk place lookup could not be read: " + ex.Message);
-            }
-        }
-        foreach (PlaceDetailResponse detail in response?.Data ?? Enumerable.Empty<PlaceDetailResponse>())
-        {
-            if (detail.PlaceId > 0 && detail.UniverseId > 0)
-            {
-                _placeToUniverse[detail.PlaceId] = detail.UniverseId;
+                App.Logger.WriteLine(
+                    "UniverseDetails::ResolvePlaces",
+                    "The bulk place lookup returned unreadable data for " + placeIds.Count + " places"
+                );
             }
         }
         List<long> unresolved = placeIds.Where(placeId => !_placeToUniverse.ContainsKey(placeId)).ToList();
@@ -430,13 +445,22 @@ public class UniverseDetails
         await Task.WhenAll(lookups).ConfigureAwait(false);
     }
 
-    private sealed class PlaceDetailResponse
+    private static void RememberPlaceDetails(JsonElement items)
     {
-        [JsonPropertyName("placeId")]
-        public long PlaceId { get; set; }
-
-        [JsonPropertyName("universeId")]
-        public long UniverseId { get; set; }
+        foreach (JsonElement item in items.EnumerateArray())
+        {
+            if (
+                item.ValueKind != JsonValueKind.Object
+                || !item.TryGetProperty("placeId", out JsonElement placeElement)
+                || !placeElement.TryGetInt64(out long placeId)
+                || placeId <= 0
+                || !item.TryGetProperty("universeId", out JsonElement universeElement)
+                || !universeElement.TryGetInt64(out long universeId)
+                || universeId <= 0
+            )
+                continue;
+            _placeToUniverse[placeId] = universeId;
+        }
     }
 
     private sealed class PlaceUniverseResponse
