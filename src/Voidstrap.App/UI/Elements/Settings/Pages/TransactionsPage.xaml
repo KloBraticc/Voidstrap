@@ -32,7 +32,7 @@
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
       </Style>
-      <Style x:Key="FilterBox" TargetType="{x:Type ComboBox}">
+      <Style x:Key="FilterBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
         <Setter Property="Margin" Value="0,6,0,0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
       </Style>
