@@ -10,6 +10,8 @@ internal static class RobloxWrappedService
     private const int MaxSidekickMessagePages = 10;
     private const int MaxResponseBytes = 4 * 1024 * 1024;
 
+    private static readonly TimeSpan SnapshotMaxAge = TimeSpan.FromHours(6);
+
     private sealed class GameAccumulator
     {
         public long UniverseId { get; set; }
@@ -103,7 +105,6 @@ internal static class RobloxWrappedService
                 }
             }
 
-            bool hasLiveCookie = isSignedIn && !string.IsNullOrEmpty(cookie) && string.Equals(cookie, RobloxCookie.Get(), StringComparison.Ordinal);
             App.Logger?.WriteLine(LOG_IDENT, $"Loading Roblox Wrapped {App.WrappedYear} for user {userId} (signedIn: {isSignedIn}, lookup: {isLookup})");
 
             Task<JsonDocument?> userTask = GetJsonAsync($"https://users.roblox.com/v1/users/{userId}", null, token);
@@ -126,7 +127,7 @@ internal static class RobloxWrappedService
 
             Task<BadgeFetchSummary> badgesTask = LoadBadges2026Async(userId, cookie, token);
             Task<ContinueAndFavoriteSummary> discoveryTask = LoadContinueAndFavoritesAsync(userId, cookie, token);
-            Task<FriendsSummary> friendsTask = LoadFriendsAndSquadAsync(userId, hasLiveCookie, cookie, token);
+            Task<FriendsSummary> friendsTask = LoadFriendsAndSquadAsync(userId, isSignedIn, cookie, token);
             Task<GroupsSummary> groupsTask = LoadGroupsAsync(userId, cookie, token);
             Task<AvatarSummary> avatarTask = LoadAvatarDetailsAsync(userId, cookie, token);
             Task<(int Count, bool Capped)> purchasesTask = isSignedIn
@@ -314,6 +315,7 @@ internal static class RobloxWrappedService
         CancellationToken token
     )
     {
+        const string LOG_IDENT = "RobloxWrappedService::ResolveTargetUserAsync";
         RobloxChatResult<long> self = await RobloxChat.GetSelfAsync(token).ConfigureAwait(false);
         long signedInId = self.Status == RobloxChatStatus.Ready ? self.Value : 0;
         string? liveCookie = signedInId > 0 ? RobloxCookie.Get() : null;
@@ -372,10 +374,28 @@ internal static class RobloxWrappedService
             if (best != null)
             {
                 string? savedCookie = SavedAccounts.ReadCurrentCookie(best);
-                RobloxAccount? savedAccount = string.IsNullOrEmpty(savedCookie)
-                    ? null
-                    : await RobloxCookie.GetAccountAsync(savedCookie, token).ConfigureAwait(false);
-                bool validSaved = savedAccount != null && savedAccount.UserId == best.UserId;
+                bool validSaved = false;
+                if (!string.IsNullOrEmpty(savedCookie))
+                {
+                    try
+                    {
+                        RobloxAccount? savedAccount = await RobloxCookie.VerifyAccountAsync(savedCookie, token).ConfigureAwait(false);
+                        if (savedAccount != null)
+                            validSaved = savedAccount.UserId == best.UserId;
+                    }
+                    catch (OperationCanceledException) when (token.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger?.WriteLine(
+                            LOG_IDENT,
+                            "The saved login could not be verified, keeping it: " + ex.GetBaseException().Message
+                        );
+                        validSaved = best.UserId > 0;
+                    }
+                }
                 return (best.UserId, validSaved, false, validSaved ? savedCookie : null, null);
             }
         }
@@ -399,9 +419,39 @@ internal static class RobloxWrappedService
 
     private static long ReadUserIdFromAppStorage()
     {
+        foreach (string path in AppStoragePaths())
+        {
+            long userId = ReadUserIdFromAppStorageFile(path);
+            if (userId > 0)
+                return userId;
+        }
+        return 0;
+    }
+
+    private static IEnumerable<string> AppStoragePaths()
+    {
+        yield return RobloxAppStorage.Location;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            string home = Environment.GetEnvironmentVariable("HOME") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            yield return Path.Combine(
+                home,
+                ".var",
+                "app",
+                "org.vinegarhq.Sober",
+                "data",
+                "sober",
+                "appData",
+                "LocalStorage",
+                "appStorage.json"
+            );
+        }
+    }
+
+    private static long ReadUserIdFromAppStorageFile(string path)
+    {
         try
         {
-            string path = RobloxAppStorage.Location;
             if (!File.Exists(path) || new FileInfo(path).Length > MaxResponseBytes)
                 return 0;
             using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -1278,7 +1328,7 @@ internal static class RobloxWrappedService
                     for (int page = 0; page < MaxSquadConversationPages; page++)
                     {
                         token.ThrowIfCancellationRequested();
-                        RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(cursor, token).ConfigureAwait(false);
+                        RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(cursor, token, cookie).ConfigureAwait(false);
                         if (convos.Status != RobloxChatStatus.Ready || convos.Value == null || convos.Value.Count == 0)
                             break;
                         foreach (RobloxConversation c in convos.Value)
@@ -1325,8 +1375,8 @@ internal static class RobloxWrappedService
         List<long> candidateIds = scored.Take(12).Select(x => x.Id).ToList();
         if (isSignedIn && candidateIds.Count > 0)
         {
-            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(candidateIds, token);
-            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(candidateIds, token);
+            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(candidateIds, token, cookie);
+            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(candidateIds, token, cookie);
             try
             {
                 await Task.WhenAll(nickTask, presenceTask).ConfigureAwait(false);
@@ -1776,6 +1826,9 @@ internal static class RobloxWrappedService
         try
         {
             if (!File.Exists(path))
+                return null;
+
+            if (DateTime.UtcNow - File.GetLastWriteTimeUtc(path) > SnapshotMaxAge)
                 return null;
 
             string json = File.ReadAllText(path);

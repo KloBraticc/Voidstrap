@@ -243,6 +243,13 @@
 
         <Canvas x:Name="StarFieldCanvas" IsHitTestVisible="False" />
 
+        <Viewbox MaxWidth="900"
+                 MaxHeight="900"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Stretch="Uniform"
+                 StretchDirection="DownOnly"
+                 IsHitTestVisible="False">
         <Grid x:Name="RingBackdropLayer"
               Width="660"
               Height="660"
@@ -271,8 +278,9 @@
                 </Canvas.RenderTransform>
             </Canvas>
         </Grid>
+        </Viewbox>
 
-        <Grid x:Name="StageRoot" Margin="92,84,92,92">
+        <Grid x:Name="StageRoot" Margin="56,72,56,76">
             <Viewbox HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" StretchDirection="DownOnly">
                 <Grid Width="1120" Height="800">
                     <StackPanel x:Name="LoadingView" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Visible">
@@ -296,6 +304,12 @@
                 <ui:ProgressRing Width="28" Height="28" Margin="0,20,0,0" IsIndeterminate="True" Foreground="#FFC074FF" HorizontalAlignment="Center" />
             </StackPanel>
 
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Background="Transparent"
+                          Focusable="False"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
             <Border x:Name="FallbackView"
                     MaxWidth="520"
                     Padding="34,30"
@@ -372,6 +386,7 @@
                                Text="{resources:Loc Ui_Wrapped_LookupPlaceholder}" />
                 </StackPanel>
             </Border>
+            </ScrollViewer>
 
             <Grid x:Name="SlideViewport" Visibility="Collapsed">
                 <ContentPresenter x:Name="SlideHost"

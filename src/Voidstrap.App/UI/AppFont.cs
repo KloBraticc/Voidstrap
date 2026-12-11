@@ -42,6 +42,8 @@ public static class AppFont
 
     public static FontFamily CurrentFontFamily => _current ?? DefaultFontFamily;
 
+    public static FontFamily MonoFamily { get; } = new("Cascadia Mono, Consolas, Menlo, SF Mono, Monaco, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, Ubuntu Mono, Courier New, monospace");
+
     private static FontFamily DefaultFontFamily
     {
         get

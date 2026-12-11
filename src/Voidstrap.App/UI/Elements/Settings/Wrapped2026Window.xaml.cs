@@ -159,19 +159,25 @@ public partial class Wrapped2026Window : Window
     private long _lastPointerMoveTick;
     private long _lastMouseSampleTick;
     private long _squadOrbitStartTicks;
+    private readonly bool _reducedMotion = LinuxUiPerformance.ReducedMotion;
     private bool _closingAnimated;
     private bool _disposed;
+
+    public bool IsClosing => _closingAnimated;
 
     public Wrapped2026Window(Window? ownerWindow)
     {
         _ownerWindow = ownerWindow;
-        if (!Voidstrap.Utility.Platform.IsWindows)
-            RoundedWindowChrome.Prepare(this);
         InitializeComponent();
+
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            LinuxWindowMode.Attach(this);
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            ShowInTaskbar = true;
 
         _countTimer = new DispatcherTimer(DispatcherPriority.Render)
         {
-            Interval = TimeSpan.FromMilliseconds(16),
+            Interval = _reducedMotion ? TimeSpan.FromMilliseconds(33) : TimeSpan.FromMilliseconds(16),
         };
         _countTimer.Tick += OnCountTimerTick;
 
@@ -208,14 +214,18 @@ public partial class Wrapped2026Window : Window
         BuildDotRing();
         BuildStarField();
 
-        if (Voidstrap.Utility.Platform.IsWindows && ownerWindow != null)
+        if ((Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsMacOS) && ownerWindow != null)
             Owner = ownerWindow;
         else if (!Voidstrap.Utility.Platform.IsWindows)
             LinuxDialogOwnership.Adopt(this);
 
-#if CROSSPLAT
-        FallbackSignInButton.Visibility = Visibility.Collapsed;
-#endif
+        if (!Voidstrap.Utility.Platform.IsWindows)
+        {
+            bool signInAvailable = Voidstrap.Utility.Platform.IsMacOS
+                || (Voidstrap.Utility.Platform.UsesLinuxHost
+                    && (LinuxRuntimeChoice.PlayerUsesRosemary || LinuxRuntimeChoice.PlayerUsesMocktail));
+            FallbackSignInButton.Visibility = signInAvailable ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         RootViewport.MouseMove += OnViewportMouseMove;
         RootViewport.MouseLeave += OnViewportMouseLeave;
@@ -265,12 +275,27 @@ public partial class Wrapped2026Window : Window
         }
         else
         {
-            _pixelBounds = new System.Drawing.Rectangle(
-                0,
-                0,
-                Math.Max(640, (int)Math.Round(SystemParameters.PrimaryScreenWidth)),
-                Math.Max(480, (int)Math.Round(SystemParameters.PrimaryScreenHeight))
-            );
+            nint macOwner = Voidstrap.Utility.Platform.IsMacOS && owner != null ? MacWindowMode.ResolveNativeWindow(owner) : 0;
+            if (macOwner != 0)
+            {
+                Voidstrap.Platform.MacOS.MacOSWindow.Rect macWork = Voidstrap.Platform.MacOS.MacOSWindow.GetWorkArea(macOwner);
+                _pixelBounds = new System.Drawing.Rectangle(
+                    (int)Math.Round(macWork.X),
+                    (int)Math.Round(Voidstrap.Platform.MacOS.MacOSWindow.PrimaryScreenHeight() - macWork.Y - macWork.Height),
+                    Math.Max(640, (int)Math.Round(macWork.Width)),
+                    Math.Max(480, (int)Math.Round(macWork.Height))
+                );
+            }
+            else
+            {
+                Rect work = SystemParameters.WorkArea;
+                _pixelBounds = new System.Drawing.Rectangle(
+                    (int)Math.Round(work.Left),
+                    (int)Math.Round(work.Top),
+                    Math.Max(640, (int)Math.Round(work.Width)),
+                    Math.Max(480, (int)Math.Round(work.Height))
+                );
+            }
         }
 
         DpiScale dpi = owner != null ? PortableOverlay.Scale(owner) : new DpiScale(1, 1);
@@ -298,12 +323,27 @@ public partial class Wrapped2026Window : Window
             Topmost = true;
             PositionOverTaskbar();
         }
+        else if (Voidstrap.Utility.Platform.IsMacOS)
+        {
+            Topmost = true;
+            nint native = MacWindowMode.ResolveNativeWindow(this);
+            if (native != 0)
+                Voidstrap.Platform.MacOS.MacOSWindow.SetFrame(native, Voidstrap.Platform.MacOS.MacOSWindow.GetWorkArea(native), false);
+        }
     }
 
     private void OnWindowDpiChanged(object sender, DpiChangedEventArgs e)
     {
-        if (!Voidstrap.Utility.Platform.IsWindows || _closingAnimated || _disposed)
+        if (_closingAnimated || _disposed)
             return;
+
+        if (!Voidstrap.Utility.Platform.IsWindows)
+        {
+            Rect work = SystemParameters.WorkArea;
+            Width = Math.Max(640, work.Width);
+            Height = Math.Max(480, work.Height);
+            return;
+        }
 
         double scaleX = e.NewDpi.DpiScaleX > 0 ? e.NewDpi.DpiScaleX : 1.0;
         double scaleY = e.NewDpi.DpiScaleY > 0 ? e.NewDpi.DpiScaleY : 1.0;
@@ -317,11 +357,19 @@ public partial class Wrapped2026Window : Window
         if (Voidstrap.Utility.Platform.UsesLinuxHost && !LinuxWindowMode.IsFullscreen(this))
             LinuxWindowMode.ToggleFullscreen(this);
 
-        StartAmbientRingAnimations();
-        _ambientPaused = false;
-        if (!IsActive)
-            PauseAmbientAnimations();
-        AnimateOpacity(RootViewport, 0.0, 1.0, TimeSpan.FromMilliseconds(240));
+        if (_reducedMotion)
+        {
+            _ambientPaused = true;
+            AnimateOpacity(RootViewport, 0.0, 1.0, TimeSpan.FromMilliseconds(120));
+        }
+        else
+        {
+            StartAmbientRingAnimations();
+            _ambientPaused = false;
+            if (!IsActive)
+                PauseAmbientAnimations();
+            AnimateOpacity(RootViewport, 0.0, 1.0, TimeSpan.FromMilliseconds(240));
+        }
         _ = LoadWrappedAsync(null);
         Focus();
     }
@@ -331,17 +379,17 @@ public partial class Wrapped2026Window : Window
         if (_closingAnimated || _disposed)
             return;
 
-        if (Voidstrap.Utility.Platform.IsWindows)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             Topmost = true;
 
         long now = Environment.TickCount64;
         _lastStarTick = now;
         _lastHackerTick = now;
 
-        if (IsLoaded && (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0))
+        if (!_reducedMotion && IsLoaded && (_ringNodes.Count > 0 || _stars.Count > 0 || _hackerStreams.Count > 0))
             _ringNodeTimer.Start();
 
-        if (_squadOrbs.Count > 0)
+        if (!_reducedMotion && _squadOrbs.Count > 0)
             _squadOrbitTimer.Start();
 
         ResumeAmbientAnimations();
@@ -356,7 +404,7 @@ public partial class Wrapped2026Window : Window
 
     private void OnWindowDeactivated(object? sender, EventArgs e)
     {
-        if (Voidstrap.Utility.Platform.IsWindows)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             Topmost = false;
 
         _ringPointerActive = false;
@@ -375,6 +423,9 @@ public partial class Wrapped2026Window : Window
 
     private void OnWindowPreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
+        if (e.Handled)
+            return;
+
         if (e.Key == Key.Escape)
         {
             if (QuickLookupBar.Visibility == Visibility.Visible)
@@ -543,7 +594,7 @@ public partial class Wrapped2026Window : Window
         double height = !double.IsNaN(Height) && Height > 0 ? Height : 900.0;
 
         Brush streamBrush = CreateFrozenBrush(Color.FromArgb(0x9A, 0xC0, 0x74, 0xFF));
-        System.Windows.Media.FontFamily mono = new("Consolas, Cascadia Mono, Courier New");
+        System.Windows.Media.FontFamily mono = AppFont.MonoFamily;
 
         const int columns = 18;
         double stepX = width / columns;
@@ -1271,6 +1322,7 @@ public partial class Wrapped2026Window : Window
         Storyboard.SetTarget(anim, target);
         Storyboard.SetTargetProperty(anim, new PropertyPath(property));
         sb.Children.Add(anim);
+        Timeline.SetDesiredFrameRate(sb, 30);
         sb.Begin(this, true);
         _ambientStoryboards.Add(sb);
     }
@@ -1576,7 +1628,15 @@ public partial class Wrapped2026Window : Window
             NextButton.IsEnabled = false;
             _nextDelayTimer.Start();
         }
-        AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, entry.RingOpacity, TimeSpan.FromMilliseconds(isSlowIntro ? 950 : 360));
+        if (_reducedMotion)
+        {
+            RingBackdropLayer.BeginAnimation(OpacityProperty, null);
+            RingBackdropLayer.Opacity = entry.RingOpacity;
+        }
+        else
+        {
+            AnimateOpacity(RingBackdropLayer, RingBackdropLayer.Opacity, entry.RingOpacity, TimeSpan.FromMilliseconds(isSlowIntro ? 950 : 360));
+        }
 
         FrameworkElement content;
         try
@@ -1591,76 +1651,97 @@ public partial class Wrapped2026Window : Window
         }
         SlideHost.Content = content;
 
-        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
-        TimeSpan duration = TimeSpan.FromMilliseconds(isSlowIntro ? 1150 : 320);
-
-        SlideHost.BeginAnimation(OpacityProperty, null);
-        SlideHost.Opacity = 0;
-        DoubleAnimation fade = new(0, 1, duration) { EasingFunction = ease };
-        SlideHost.BeginAnimation(OpacityProperty, fade);
-
-        double startX = direction * 28.0;
-        double startY = direction == 0 ? 18.0 : 8.0;
-        switch (entry.Key)
+        if (_reducedMotion)
         {
-            case "welcome":
-                startX = 0;
-                startY = 12.0;
-                break;
-            case "hero":
-                startX = 0;
-                startY = 42.0;
-                break;
-            case "experiences":
-                startX = direction >= 0 ? 56.0 : -56.0;
-                startY = 0;
-                break;
-            case "account_age":
-                startX = 0;
-                startY = 24.0;
-                break;
-            case "badge":
-                startX = 0;
-                startY = -36.0;
-                break;
-            case "friends_intro":
-                startX = 0;
-                startY = 16.0;
-                break;
-            case "squad":
-                startX = 0;
-                startY = 0;
-                break;
-            case "sidekick":
-                startX = -48.0;
-                startY = 18.0;
-                break;
-            case "identity":
-                startX = 0;
-                startY = 36.0;
-                break;
-            case "summary":
-                startX = 0;
-                startY = 0;
-                break;
+            SlideHost.BeginAnimation(OpacityProperty, null);
+            SlideHost.Opacity = 1;
+            SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
+            SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
+            SlideTranslate.X = 0;
+            SlideTranslate.Y = 0;
         }
+        else
+        {
+            CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
+            TimeSpan duration = TimeSpan.FromMilliseconds(isSlowIntro ? 1150 : 320);
 
-        SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
-        SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
-        SlideTranslate.X = startX;
-        SlideTranslate.Y = startY;
-        SlideTranslate.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(startX, 0, duration) { EasingFunction = ease });
-        SlideTranslate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(startY, 0, duration) { EasingFunction = ease });
+            SlideHost.BeginAnimation(OpacityProperty, null);
+            SlideHost.Opacity = 0;
+            DoubleAnimation fade = new(0, 1, duration) { EasingFunction = ease };
+            SlideHost.BeginAnimation(OpacityProperty, fade);
+
+            double startX = direction * 28.0;
+            double startY = direction == 0 ? 18.0 : 8.0;
+            switch (entry.Key)
+            {
+                case "welcome":
+                    startX = 0;
+                    startY = 12.0;
+                    break;
+                case "hero":
+                    startX = 0;
+                    startY = 42.0;
+                    break;
+                case "experiences":
+                    startX = direction >= 0 ? 56.0 : -56.0;
+                    startY = 0;
+                    break;
+                case "account_age":
+                    startX = 0;
+                    startY = 24.0;
+                    break;
+                case "badge":
+                    startX = 0;
+                    startY = -36.0;
+                    break;
+                case "friends_intro":
+                    startX = 0;
+                    startY = 16.0;
+                    break;
+                case "squad":
+                    startX = 0;
+                    startY = 0;
+                    break;
+                case "sidekick":
+                    startX = -48.0;
+                    startY = 18.0;
+                    break;
+                case "identity":
+                    startX = 0;
+                    startY = 36.0;
+                    break;
+                case "summary":
+                    startX = 0;
+                    startY = 0;
+                    break;
+            }
+
+            SlideTranslate.BeginAnimation(TranslateTransform.XProperty, null);
+            SlideTranslate.BeginAnimation(TranslateTransform.YProperty, null);
+            SlideTranslate.X = startX;
+            SlideTranslate.Y = startY;
+            SlideTranslate.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(startX, 0, duration) { EasingFunction = ease });
+            SlideTranslate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(startY, 0, duration) { EasingFunction = ease });
+        }
 
         if (_countTargets.Count > 0)
         {
-            _countStartTicks = Environment.TickCount64;
-            if (IsActive)
-                _countTimer.Start();
+            if (_reducedMotion)
+            {
+                foreach ((TextBlock target, long goal, string suffix) in _countTargets)
+                    target.Text = goal.ToString("N0", CultureInfo.CurrentCulture) + suffix;
+                _countTargets.Clear();
+            }
             else
             {
-                _countPaused = true;
-                _countPausedAtTicks = _countStartTicks;
+                _countStartTicks = Environment.TickCount64;
+                if (IsActive)
+                    _countTimer.Start();
+                else
+                {
+                    _countPaused = true;
+                    _countPausedAtTicks = _countStartTicks;
+                }
             }
         }
     }
@@ -2445,7 +2526,7 @@ public partial class Wrapped2026Window : Window
         {
             _squadOrbitStartTicks = Environment.TickCount64;
             UpdateSquadOrbPositions(0);
-            if (IsActive)
+            if (IsActive && !_reducedMotion)
                 _squadOrbitTimer.Start();
         }
 
@@ -3105,19 +3186,15 @@ public partial class Wrapped2026Window : Window
             .Replace('+', '-')
             .Replace('/', '_');
         string url = $"https://voidstrapp.pages.dev/wrapped/{App.WrappedYear}/{_data.UserId}?d={token}";
-        try
+        if (!ClipboardService.SetText(url))
         {
-            System.Windows.Clipboard.SetText(url);
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteException(LOG_IDENT, ex);
+            App.Logger?.WriteLine(LOG_IDENT, "The share link could not be copied to the clipboard");
             ShowTopmostMessage(Strings.Ui_Mcp_CopyFailed, MessageBoxImage.Warning);
             return;
         }
 
         BeginClose();
-        Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
+        ShowTopmostMessage(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
     }
 
     private static Border BuildSummaryTile(string label, string value, string detail, Thickness margin)
@@ -3223,6 +3300,14 @@ public partial class Wrapped2026Window : Window
             Clip = new EllipseGeometry(new Point(radius, radius), radius, radius),
             Background = CardBgBrush,
         };
+        host.Children.Add(new SymbolIcon
+        {
+            Symbol = fallbackSymbol,
+            FontSize = Math.Max(22, diameter * 0.42),
+            Foreground = CyanBrush,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+        });
         if (!string.IsNullOrEmpty(url))
         {
             Image img = new()
@@ -3234,17 +3319,6 @@ public partial class Wrapped2026Window : Window
             RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
             DynamicRenderSystem.SetLazyImageSource(img, url);
             host.Children.Add(img);
-        }
-        else
-        {
-            host.Children.Add(new SymbolIcon
-            {
-                Symbol = fallbackSymbol,
-                FontSize = Math.Max(22, diameter * 0.42),
-                Foreground = CyanBrush,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            });
         }
         return host;
     }
@@ -3346,6 +3420,12 @@ public partial class Wrapped2026Window : Window
 
     private void ApplyStaggerSlideIn(UIElement element, double offsetX, double offsetY, TimeSpan beginTime, TimeSpan duration)
     {
+        if (_reducedMotion)
+        {
+            element.Opacity = 1;
+            return;
+        }
+
         TranslateTransform translate = new(offsetX, offsetY);
         if (element.RenderTransform is Transform existing && existing != Transform.Identity)
         {
@@ -3419,7 +3499,7 @@ public partial class Wrapped2026Window : Window
         _nextDelayTimer.Stop();
         _nextDelayed = false;
 
-        if (Voidstrap.Utility.Platform.IsWindows)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             Topmost = false;
 
         DoubleAnimation fade = new(RootViewport.Opacity, 0.0, TimeSpan.FromMilliseconds(160))
@@ -3438,10 +3518,10 @@ public partial class Wrapped2026Window : Window
 
     private void ShowTopmostMessage(string message, MessageBoxImage icon)
     {
-        if (Voidstrap.Utility.Platform.IsWindows)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             Topmost = false;
         Frontend.ShowMessageBox(message, icon);
-        if (Voidstrap.Utility.Platform.IsWindows && !_closingAnimated && !_disposed)
+        if (!Voidstrap.Utility.Platform.UsesLinuxHost && !_closingAnimated && !_disposed)
             Topmost = true;
     }
 
@@ -3543,6 +3623,13 @@ public partial class Wrapped2026Window : Window
                 ShowTopmostMessage(Strings.Ui_Wrapped_LoadFailedMessage, MessageBoxImage.Warning);
         }
 #else
+        if (_ownerWindow is MainWindow mainWindow)
+        {
+            mainWindow.Show();
+            mainWindow.Activate();
+            mainWindow.OpenView("accounts");
+            BeginClose();
+        }
         await Task.CompletedTask;
 #endif
     }

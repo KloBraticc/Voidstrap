@@ -187,10 +187,10 @@ public static class RobloxFriends
         return Ready(requests);
     }
 
-    public static async Task<Dictionary<long, FriendPresenceInfo>> GetPresenceAsync(IReadOnlyList<long> userIds, CancellationToken token)
+    public static async Task<Dictionary<long, FriendPresenceInfo>> GetPresenceAsync(IReadOnlyList<long> userIds, CancellationToken token, string? cookie = null)
     {
         Dictionary<long, FriendPresenceInfo> result = new();
-        string? cookie = Cookie();
+        cookie ??= Cookie();
         for (int i = 0; i < userIds.Count; i += PresenceBatch)
         {
             string body = JsonSerializer.Serialize(new { userIds = userIds.Skip(i).Take(PresenceBatch) });
@@ -232,10 +232,10 @@ public static class RobloxFriends
         return result;
     }
 
-    public static async Task<Dictionary<long, string>> GetNicknamesAsync(IReadOnlyList<long> userIds, CancellationToken token)
+    public static async Task<Dictionary<long, string>> GetNicknamesAsync(IReadOnlyList<long> userIds, CancellationToken token, string? cookie = null)
     {
         Dictionary<long, string> result = new();
-        string? cookie = Cookie();
+        cookie ??= Cookie();
         if (string.IsNullOrEmpty(cookie))
             return result;
         for (int i = 0; i < userIds.Count; i += TagBatch)

@@ -647,6 +647,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         RootNavigation.NavigateExternal(_voidstrapModsPage);
                     _voidstrapModsPage.RequestPendingInstall();
                     break;
+                case "accounts":
+                    _accountsPage ??= new AccountsPage();
+                    if (!ReferenceEquals(RootFrame.Content, _accountsPage))
+                        RootNavigation.NavigateExternal(_accountsPage);
+                    break;
                 case Voidstrap.UI.TaskbarJumpList.NotificationsView:
                     if (RootFrame.Content is ChannelPage channel && channel.IsLoaded)
                     {
@@ -9343,10 +9348,18 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (_wrapped2026Window != null)
         {
-            if (_wrapped2026Window.WindowState == System.Windows.WindowState.Minimized)
-                _wrapped2026Window.WindowState = System.Windows.WindowState.Normal;
-            _wrapped2026Window.Activate();
-            return;
+            if (_wrapped2026Window.IsClosing)
+            {
+                _wrapped2026Window.Closed -= OnWrapped2026Closed;
+                _wrapped2026Window = null;
+            }
+            else
+            {
+                if (_wrapped2026Window.WindowState == System.Windows.WindowState.Minimized)
+                    _wrapped2026Window.WindowState = System.Windows.WindowState.Normal;
+                _wrapped2026Window.Activate();
+                return;
+            }
         }
         CloseActiveModal();
         Wrapped2026Window window = new(this);

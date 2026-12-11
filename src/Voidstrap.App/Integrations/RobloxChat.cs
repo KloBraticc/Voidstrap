@@ -145,9 +145,9 @@ public static class RobloxChat
         }
     }
 
-    public static async Task<RobloxChatResult<List<RobloxConversation>>> GetConversationsAsync(string? cursor, CancellationToken token)
+    public static async Task<RobloxChatResult<List<RobloxConversation>>> GetConversationsAsync(string? cursor, CancellationToken token, string? cookie = null)
     {
-        string? cookie = RobloxCookie.Get();
+        cookie ??= RobloxCookie.Get();
         if (string.IsNullOrEmpty(cookie))
             return RobloxChatResult<List<RobloxConversation>>.Fail(RobloxChatStatus.NotSignedIn);
         string url = ChatApi + "get-user-conversations?include_user_data=true&pageSize=30";
